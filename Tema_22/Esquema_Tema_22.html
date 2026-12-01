@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 22</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>📁 Tema 22 · El expediente de autorización de comercialización</h1>
+<div class="subtitle">Estructura y contenido del expediente de autorización de comercialización de un medicamento de uso humano y veterinario</div>
+<div class="flow-bar">
+<div class="flow-step">Introducción (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Concepto y principios (7')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Documento Técnico Común (24')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Expediente veterinario (21')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (3')</div>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · las dos normas que deciden el contenido</div>
+<div class="card full c-slate">
+<div class="card-header">📚 Marco normativo, en dos regímenes separados</div>
+<div class="card-body">
+<p>La <b>autorización de comercialización</b> es el acto administrativo por el que la autoridad competente permite poner un medicamento en el mercado, acreditadas las garantías exigibles. Su soporte documental es el <b>expediente</b>: el conjunto de datos y documentos con los que el solicitante demuestra la <span class="hl">calidad</span>, la <span class="hl">seguridad</span> y la <span class="hl">eficacia</span>, y propone la información con la que el medicamento se identificará, se prescribirá y se usará.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>🧑 Uso humano</h4>
+<ul>
+<li><b>Directiva 2001/83/CE</b>, por la que se establece un código comunitario sobre medicamentos para uso humano: su <b>Anexo I</b> ordena la documentación en el <b>Documento Técnico Común</b>.</li>
+<li><b>Real Decreto 1345/2007</b>, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente: reproduce ese anexo en España.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>🐄 Uso veterinario</h4>
+<ul>
+<li><b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios: su <b>Anexo II</b>, en la redacción del <b>Reglamento Delegado (UE) 2021/805</b>, desarrolla la documentación técnica.</li>
+<li><b>Real Decreto 1157/2021</b>, por el que se regulan los medicamentos veterinarios fabricados industrialmente: lo aplica en España.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Dos normas enmarcan sin decidir el contenido:</b> el <b>Reglamento (CE) 726/2004</b>, que regula el procedimiento centralizado y se remite para los datos exigibles a la Directiva 2001/83/CE, y el <b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, que fija el régimen interno de garantías.</div>
+</div>
+</div>
+<div class="section-divider">1 · Concepto y principios comunes del expediente</div>
+<div class="card c-blue">
+<div class="card-header">⚖️ Exhaustividad y veracidad</div>
+<div class="card-body">
+<p>El expediente debe incluir toda la información pertinente para la evaluación, tanto la <b>favorable</b> como la <b>desfavorable</b>:</p>
+<ul>
+<li>los <b>ensayos incompletos o abandonados</b>;</li>
+<li>los estudios relativos a <b>indicaciones terapéuticas no cubiertas</b> por la solicitud.</li>
+</ul>
+<p>La documentación se ajusta a las <b>directrices científicas</b> de la Agencia Europea de Medicamentos y de la Comisión. En la parte de calidad rigen las monografías de la <b>Farmacopea Europea</b> y, cuando la sustancia no figure en ella, las de la farmacopea de un Estado miembro.</p>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🧱 Un formato único para todas las vías</div>
+<div class="card-body">
+<p>El Anexo I de la Directiva ordena la documentación de uso humano en <span class="hl">cinco módulos</span>. Ese formato sirve para cualquier procedimiento —centralizado, de reconocimiento mutuo o nacional— y para cualquier tipo de solicitud, completa o abreviada, de modo que cambiar de vía deja intacto el expediente.</p>
+<ul>
+<li><b>Núcleo científico:</b> los módulos <b>2 a 5</b>, con el mismo formato que emplean los Estados Unidos, Japón, Canadá y Suiza.</li>
+<li><b>Módulo propio de la Unión:</b> el <b>1</b>.</li>
+<li><b>Presentación ordinaria:</b> electrónica, en <b>eCTD</b>.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · El expediente de uso humano: el Documento Técnico Común</div>
+<div class="card full c-purple">
+<div class="card-header">🗂️ Los cinco módulos y su numeración</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Módulo</th><th>Contenido</th><th>Índice</th><th>Cuerpo de datos</th><th>Referencias</th></tr>
+<tr><td><b>1</b></td><td>datos administrativos específicos de la Unión Europea</td><td>1.1</td><td>1.0 a 1.10</td><td>—</td></tr>
+<tr><td><b>2</b></td><td>resúmenes</td><td>2.1</td><td>2.2 a 2.7</td><td>—</td></tr>
+<tr><td><b>3</b></td><td>información química, farmacéutica y biológica</td><td>3.1</td><td>3.2</td><td>3.3</td></tr>
+<tr><td><b>4</b></td><td>informes no clínicos</td><td>4.1</td><td>4.2</td><td>4.3</td></tr>
+<tr><td><b>5</b></td><td>informes de estudios clínicos</td><td>5.1</td><td>5.2 y 5.3</td><td>5.4</td></tr>
+</table>
+<div class="mnem"><b>Patrón de los módulos científicos:</b> el primer epígrafe es siempre el <b>índice</b> y el último las <b>referencias bibliográficas</b>; en medio va el cuerpo de datos. Esa numeración decimal es la que emplean el evaluador y las guías para remitirse a un punto concreto del expediente.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📋 Módulo 1 · información administrativa</div>
+<div class="card-body">
+<p>Recoge los requisitos propios de la Unión y queda fuera de la parte común. Su contenido y su numeración los fija el Aviso a los solicitantes, detallados en la especificación del Módulo 1 del eCTD:</p>
+<ul>
+<li><b>1.0</b> carta de presentación;</li>
+<li><b>1.1</b> índice global de los cinco módulos, suplido en eCTD por la estructura XML;</li>
+<li><b>1.2</b> <span class="hl">formulario de solicitud</span>;</li>
+<li><b>1.3</b> información del producto: ficha técnica o resumen de las características, etiquetado y prospecto (1.3.1), maquetas (1.3.2) y muestras del acondicionamiento (1.3.3);</li>
+<li><b>1.4</b> informes y declaración firmada de los <b>expertos</b> de calidad, no clínica y clínica;</li>
+<li><b>1.5</b> requisitos según el tipo de solicitud;</li>
+<li><b>1.6</b> <span class="hl">evaluación del riesgo medioambiental</span>, con apartado propio para los organismos modificados genéticamente;</li>
+<li><b>1.7</b> similitud y exclusividad comercial de los huérfanos;</li>
+<li><b>1.8</b> <span class="hl">farmacovigilancia</span>: sistema de farmacovigilancia (1.8.1) y sistema de gestión de riesgos (1.8.2);</li>
+<li><b>1.9</b> información sobre ensayos clínicos;</li>
+<li><b>1.10</b> información relativa a pediatría.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">✍️ Dentro del módulo 1: solicitud y farmacovigilancia</div>
+<div class="card-body">
+<p>El <b>formulario de solicitud</b> reúne tres bloques:</p>
+<ul>
+<li><b>Identificación:</b> nombre del medicamento y de su sustancia o sustancias activas, forma farmacéutica, vía de administración, dosificación y presentación final;</li>
+<li><b>Sujetos:</b> nombre y dirección del solicitante y de los fabricantes;</li>
+<li><b>Fundamento jurídico</b> de la solicitud.</li>
+</ul>
+<p>El <b>resumen del sistema de farmacovigilancia</b> (1.8.1) reúne cinco elementos:</p>
+<ul>
+<li>la prueba de que el solicitante dispone de los servicios de una <b>persona cualificada</b> responsable de la farmacovigilancia;</li>
+<li>el Estado miembro en que esa persona reside y desempeña sus funciones;</li>
+<li>sus datos de contacto;</li>
+<li>la declaración firmada de que el solicitante cuenta con los medios para asumir esas responsabilidades;</li>
+<li>la referencia a la ubicación del <b>archivo maestro</b> del sistema de farmacovigilancia.</li>
+</ul>
+<p>En <b>1.8.2</b> se presenta el <b>plan de gestión de riesgos</b> que el solicitante vaya a elaborar, junto con un resumen.</p>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📝 Módulo 2 · resúmenes</div>
+<div class="card-body">
+<p>Condensa los datos de los módulos 3, 4 y 5 y remite a ellos. Sus siete epígrafes:</p>
+<ul>
+<li><b>2.1</b> índice del Documento Técnico Común, módulos 2 a 5;</li>
+<li><b>2.2</b> introducción, con la clase farmacológica, el modo de acción y el uso clínico previsto;</li>
+<li><b>2.3</b> <span class="hl">resumen global de la calidad</span>;</li>
+<li><b>2.4</b> visión general no clínica;</li>
+<li><b>2.5</b> visión general clínica;</li>
+<li><b>2.6</b> resúmenes no clínicos escritos y tabulados de farmacología, farmacocinética y toxicología;</li>
+<li><b>2.7</b> resumen clínico, con los estudios biofarmacéuticos, la farmacología clínica, la eficacia, la seguridad y la sinopsis de cada estudio.</li>
+</ul>
+<div class="mnem"><b>Las visiones generales</b> (2.4 y 2.5) son <b>valoraciones críticas de los expertos</b> y dan al evaluador una lectura ordenada antes de la documentación primaria.</div>
+</div>
+</div>
+<div class="card full c-green">
+<div class="card-header">🧪 Módulo 3 · calidad: dos conjuntos paralelos</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Sustancia activa · 3.2.S</h4>
+<ul>
+<li><b>3.2.S.1</b> información general: nomenclatura, estructura y propiedades;</li>
+<li><b>3.2.S.2</b> fabricación;</li>
+<li><b>3.2.S.3</b> caracterización, incluidas las impurezas;</li>
+<li><b>3.2.S.4</b> control: especificación (S.4.1), procedimientos analíticos (S.4.2) y su validación (S.4.3);</li>
+<li><b>3.2.S.5</b> patrones de referencia;</li>
+<li><b>3.2.S.6</b> envase y sistema de cierre;</li>
+<li><b>3.2.S.7</b> <span class="hl">estabilidad</span>.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Producto terminado · 3.2.P</h4>
+<ul>
+<li><b>3.2.P.1</b> descripción y composición;</li>
+<li><b>3.2.P.2</b> desarrollo farmacéutico;</li>
+<li><b>3.2.P.3</b> fabricación: fabricantes (P.3.1) y fórmula del lote (P.3.2);</li>
+<li><b>3.2.P.4</b> control de los excipientes;</li>
+<li><b>3.2.P.5</b> control del producto terminado;</li>
+<li><b>3.2.P.6</b> patrones de referencia;</li>
+<li><b>3.2.P.7</b> envase y sistema de cierre;</li>
+<li><b>3.2.P.8</b> <span class="hl">estabilidad</span>.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Simetría S/P:</b> ambos conjuntos abren con la descripción y cierran con la <b>estabilidad</b>; los patrones de referencia y el envase ocupan la misma posición relativa en los dos.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🔀 Dos vías alternativas para la sustancia activa</div>
+<div class="card-body">
+<ul>
+<li><b>Archivo maestro:</b> el fabricante remite la descripción del proceso, el control de calidad durante la fabricación y la validación en un documento separado dirigido a la autoridad, que es la <b>parte cerrada</b> del <b>Archivo Maestro de la Sustancia Activa</b>; el solicitante recibe la <b>parte abierta</b>.</li>
+<li><b>Certificado de idoneidad:</b> cuando la sustancia tiene monografía en la <b>Farmacopea Europea</b>, el solicitante se remite al <b>Certificado de Idoneidad</b> expedido por la <b>Dirección Europea de Calidad del Medicamento</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">📎 Apéndices e información regional</div>
+<div class="card-body">
+<p>Los <b>apéndices</b> (3.2.A) son tres:</p>
+<ul>
+<li><b>3.2.A.1</b> instalaciones y equipos, solo para medicamentos biológicos;</li>
+<li><b>3.2.A.2</b> evaluación de la seguridad respecto a los agentes extraños, donde se documenta la <b>seguridad viral</b> con las medidas de control de agentes endógenos y adventicios y el resumen tabulado de los <b>factores de reducción viral</b>;</li>
+<li><b>3.2.A.3</b> excipientes.</li>
+</ul>
+<p>La <b>información suplementaria para la Unión Europea</b> (3.2.R) tiene cuatro contenidos:</p>
+<ul>
+<li>el esquema de validación del proceso del producto terminado;</li>
+<li>el <b>producto sanitario</b>;</li>
+<li>los certificados de idoneidad;</li>
+<li>los medicamentos con materiales de origen animal o humano, con el procedimiento de las <b>encefalopatías espongiformes transmisibles</b>.</li>
+</ul>
+<div class="mnem"><b>Combinación de medicamento y dispositivo:</b> cuando el conjunto se regula como medicamento, la conformidad de la parte que constituye producto sanitario con los requisitos del <b>Reglamento (UE) 2017/745</b> se acredita por tres vías escalonadas: declaración de conformidad del fabricante, certificado del organismo notificado y, a falta de esos resultados, dictamen que la autoridad exige a un organismo notificado.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🐁 Módulo 4 · informes no clínicos</div>
+<div class="card-body">
+<p>Estudios de farmacología, farmacocinética y toxicología en animales o <i>in vitro</i>, agrupados en el epígrafe <b>4.2</b> en tres bloques.</p>
+<ul>
+<li><b>Farmacología (4.2.1):</b> farmacodinámica primaria (4.2.1.1), farmacodinámica secundaria (4.2.1.2), farmacología de seguridad (4.2.1.3) e interacciones farmacodinámicas (4.2.1.4).</li>
+<li><b>Farmacocinética (4.2.2):</b> métodos analíticos y validación (4.2.2.1); absorción, distribución, metabolismo y excreción (4.2.2.2 a 4.2.2.5); interacciones no clínicas (4.2.2.6); otros estudios (4.2.2.7).</li>
+<li><b>Toxicología (4.2.3):</b> dosis única y dosis repetida (4.2.3.1 y 4.2.3.2); genotoxicidad (4.2.3.3); carcinogenicidad (4.2.3.4); reproducción y desarrollo (4.2.3.5); tolerancia local (4.2.3.6); otros estudios de toxicidad (4.2.3.7).</li>
+</ul>
+<div class="mnem"><b>Caso por caso:</b> el epígrafe 4.2.3.7 acoge antigenicidad, inmunotoxicidad, estudios mecanicistas, dependencia, metabolitos, impurezas y otros, según el perfil del producto. Todos los informes se ajustan a las <b>buenas prácticas de laboratorio</b> y a la normativa de protección de los animales de experimentación.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🧍 Módulo 5 · informes clínicos</div>
+<div class="card-body">
+<p>Tras el índice (5.1) figura el <b>listado tabulado de todos los estudios clínicos</b> (5.2); los informes van en <b>5.3</b> y las referencias en 5.4.</p>
+<ul>
+<li><b>5.3.1</b> estudios biofarmacéuticos: biodisponibilidad, <span class="hl">bioequivalencia</span>, correlación <i>in vitro</i>-<i>in vivo</i> y métodos bioanalíticos;</li>
+<li><b>5.3.2</b> farmacocinética con biomateriales humanos;</li>
+<li><b>5.3.3</b> farmacocinética humana;</li>
+<li><b>5.3.4</b> farmacodinamia humana;</li>
+<li><b>5.3.5</b> estudios de <span class="hl">eficacia</span> y <span class="hl">seguridad</span>: ensayos controlados pertinentes para la indicación (5.3.5.1), no controlados (5.3.5.2) y análisis de datos de más de un estudio (5.3.5.3);</li>
+<li><b>5.3.6</b> experiencia poscomercialización;</li>
+<li><b>5.3.7</b> cuadernos de recogida de datos y listados individuales de pacientes.</li>
+</ul>
+<p>Los ensayos se ajustan a las <b>buenas prácticas clínicas</b> y a los principios éticos de la <b>Declaración de Helsinki</b>.</p>
+</div>
+</div>
+<div class="section-divider">3 · El expediente del medicamento veterinario</div>
+<div class="card full c-blue">
+<div class="card-header">🗂️ La solicitud y las cuatro partes del Anexo II</div>
+<div class="card-body">
+<p>La solicitud reúne la <b>información del Anexo I</b>, la <b>documentación técnica del Anexo II</b> y un <b>resumen del archivo maestro</b> del sistema de farmacovigilancia. El Anexo II, sustituido íntegramente por el <b>Reglamento Delegado (UE) 2021/805</b>, ordena las dos primeras en un único expediente:</p>
+<table class="via-table">
+<tr><th>Parte</th><th>Contenido</th><th>Bloques</th></tr>
+<tr><td><b>1</b></td><td>resumen del expediente</td><td>1A · 1B · 1C</td></tr>
+<tr><td><b>2</b></td><td>calidad</td><td>2A a 2G</td></tr>
+<tr><td><b>3</b></td><td>seguridad: pruebas de seguridad y residuos</td><td>3A · 3B</td></tr>
+<tr><td><b>4</b></td><td>eficacia: estudios preclínicos y ensayos clínicos</td><td>4A · 4B</td></tr>
+</table>
+<div class="mnem"><b>Cómo se cita:</b> sección del Anexo II + parte + bloque. Las cuatro partes se desarrollan en las secciones <b>II</b> (no biológicos), <b>IIIa</b> (biológicos no inmunológicos) e <b>IIIb</b> (inmunológicos): <b>II.3B</b> es el estudio de residuos de un no biológico. La sección <b>I</b> fija los principios; la <b>IV</b>, las solicitudes específicas; la <b>V</b>, determinados medicamentos, como los de nuevas terapias o los homeopáticos.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📋 Parte 1 · resumen del expediente</div>
+<div class="card-body">
+<p>Recoge la información administrativa del Anexo I en tres bloques:</p>
+<ul>
+<li><b>1A</b> base jurídica, solicitante, fabricantes e instalaciones, identificación del medicamento, autorización de fabricación, número de referencia del archivo maestro de farmacovigilancia y países donde se solicitó, concedió o rechazó la autorización;</li>
+<li><b>1B</b> propuesta de ficha técnica, presentación final y textos del acondicionamiento y el prospecto;</li>
+<li><b>1C</b> <span class="hl">informes periciales críticos</span> de calidad, seguridad y eficacia.</li>
+</ul>
+<p>Incluye además la confirmación de que ningún dato está sujeto a <b>protección de la documentación técnica</b> y, si se propone que el medicamento no esté sujeto a <b>prescripción veterinaria</b>, una revisión crítica que lo justifique.</p>
+<div class="mnem"><b>Por qué se llama «resumen»:</b> los informes periciales evalúan los ensayos y remiten a la documentación técnica. En calidad sirve de informe el <b>resumen global de la calidad</b> si se usa el formato del Documento Técnico Común; en seguridad y eficacia se añade un <b>resumen tabulado</b> de toda la documentación. La parte 1 equivale a los módulos 1 y 2 del Documento Técnico Común.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🧪 Parte 2 · calidad</div>
+<div class="card-body">
+<ul>
+<li><b>2A</b> descripción del producto: composición cualitativa y cuantitativa (2A1) y desarrollo farmacéutico (2A2);</li>
+<li><b>2B</b> método de fabricación;</li>
+<li><b>2C</b> materiales de partida: principios activos (2C1), excipientes (2C2), envases y sistemas de cierre (2C3) y sustancias de origen biológico (2C4);</li>
+<li><b>2D</b> controles de las sustancias intermedias aisladas durante la fabricación;</li>
+<li><b>2E</b> controles del producto terminado, incluidos los microbiológicos y la <span class="hl">constancia entre lotes</span>;</li>
+<li><b>2F</b> <span class="hl">estabilidad</span> del principio activo y del producto terminado;</li>
+<li><b>2G</b> otra información.</li>
+</ul>
+<div class="mnem"><b>Orden de la parte 2:</b> qué es (A) → cómo se hace (B) → con qué (C) → controles en proceso (D) y finales (E) → cuánto dura (F).</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🛡️ Parte 3 · seguridad</div>
+<div class="card-body">
+<p><b>3A · pruebas de seguridad</b></p>
+<ul>
+<li><b>3A1</b> identificación exacta del medicamento y sus principios activos;</li>
+<li><b>3A2</b> farmacología: farmacodinamia y farmacocinética;</li>
+<li><b>3A3</b> toxicología: dosis única, administración repetida, tolerancia en la especie de destino, reproducción y teratogenicidad, genotoxicidad y carcinogenicidad;</li>
+<li><b>3A4</b> estudios especiales, observaciones en personas y <b>resistencias</b> con su riesgo para las personas;</li>
+<li><b>3A5</b> <span class="hl">seguridad para el usuario</span>;</li>
+<li><b>3A6</b> <span class="hl">riesgo medioambiental</span>.</li>
+</ul>
+<p><b>3B · estudio de los residuos</b>: identificación del medicamento (3B1), eliminación de los residuos (3B2) y método de análisis (3B3).</p>
+<div class="mnem"><b>3B, exclusivo del veterinario:</b> en especies productoras de alimentos la autorización exige que la sustancia esté <b>permitida</b> conforme al <b>Reglamento (CE) 470/2009</b>; el estudio de residuos fija el <span class="hl2">tiempo de espera</span>.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🐄 Parte 4 · eficacia</div>
+<div class="card-body">
+<ul>
+<li><b>4A</b> estudios preclínicos: farmacología (4A1), resistencias y riesgo para los animales (4A2), determinación y confirmación de la dosis (4A3) y tolerancia en la especie de destino (4A4);</li>
+<li><b>4B</b> ensayos clínicos: principios generales (4B1) y documentación de resultados (4B2).</li>
+</ul>
+<p>Los ensayos clínicos examinan, <b>en condiciones de campo</b>, la seguridad y la eficacia tras la administración a la <b>especie de destino</b>, con la posología y las vías propuestas.</p>
+<div class="mnem"><b>Resistencias en dos sitios:</b> riesgo para las <b>personas</b> en 3A4 y para los <b>animales</b> en 4A2.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">➕ Variantes y documentación adicional</div>
+<div class="card-body">
+<p>En los <b>inmunológicos</b> (sección IIIb) la constancia entre lotes es un bloque propio de la parte 2; la parte 3 se ordena en requisitos generales, estudios preclínicos, ensayos clínicos, riesgo medioambiental, organismos modificados genéticamente y residuos, y la parte 4 en requisitos generales, estudios preclínicos y ensayos clínicos.</p>
+<p>Tres supuestos añaden documentación a la solicitud:</p>
+<ul>
+<li><b>Antimicrobianos:</b> riesgos para la salud pública, la sanidad animal o el medio ambiente, y medidas para limitar las <b>resistencias</b>.</li>
+<li><b>Sustancias sin límite fijado:</b> certificado de haber presentado a la Agencia una solicitud válida de <b>límites máximos de residuos</b>.</li>
+<li><b>Organismos modificados genéticamente:</b> autorización de liberación, expediente técnico, evaluación del riesgo medioambiental y resultados de investigación.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexos · deslindes que se confunden</div>
+<div class="card c-slate">
+<div class="card-header">🔬 Farmacodinámica secundaria e interacciones</div>
+<div class="card-body">
+<ul>
+<li><b>Primaria (4.2.1.1):</b> acciones relacionadas con el uso terapéutico propuesto, en curvas dosis-efecto y tiempo-efecto.</li>
+<li><b>Secundaria (4.2.1.2):</b> modo de acción o efectos <b>ajenos a la diana terapéutica</b>, sobre un solo compuesto: cribados frente a paneles de receptores, enzimas, canales iónicos y transportadores.</li>
+<li><b>Farmacología de seguridad (4.2.1.3):</b> repercusiones no deseadas sobre las <b>funciones vitales</b>, dentro y por encima de la gama terapéutica.</li>
+<li><b>Interacciones (4.2.1.4):</b> el objeto son <b>dos sustancias administradas juntas</b>, justificadas por necesidades farmacológicas o por indicaciones clínicas.</li>
+</ul>
+<div class="mnem"><b>El deslinde está en el diseño:</b> la secundaria se investiga con un compuesto y responde a qué más hace la molécula; la interacción compara la combinación con cada componente y responde a qué cambia al administrarlos juntos.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">📑 Los apartados del módulo 5, uno por uno</div>
+<div class="card-body">
+<ul>
+<li><b>5.3.1 biofarmacéuticos:</b> comparan formulaciones y vías; biodisponibilidad, biodisponibilidad comparativa y bioequivalencia, correlación <i>in vitro</i>-<i>in vivo</i> y métodos bioanalíticos.</li>
+<li><b>5.3.2 biomateriales humanos:</b> trabajo sobre material humano fuera del organismo, sin administrar el medicamento a nadie.</li>
+<li><b>5.3.3 farmacocinética humana:</b> qué hace el organismo con el medicamento ya administrado a personas.</li>
+<li><b>5.3.4 farmacodinamia humana:</b> qué hace el medicamento en el organismo, medido como efecto.</li>
+<li><b>5.3.5 eficacia y seguridad:</b> los ensayos que sostienen la indicación solicitada.</li>
+<li><b>5.3.6 poscomercialización:</b> la experiencia reunida con el producto ya comercializado.</li>
+</ul>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">⚖️ Los dos expedientes, uno frente a otro</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Rasgo</th><th>Uso humano</th><th>Veterinario</th></tr>
+<tr><td><b>Formato</b></td><td>Documento Técnico Común de <b>cinco módulos</b>, en numeración decimal</td><td>Anexo II de <b>cuatro partes</b> con bloques con letra (2A, 3B), precedidas de la sección en numeración romana (II.3B)</td></tr>
+<tr><td><b>Administrativo y resúmenes</b></td><td>módulos 1 y 2, separados</td><td>la <b>parte 1</b> integra lo que allí son dos módulos</td></tr>
+<tr><td><b>Residuos</b></td><td>—</td><td>documentación de residuos y límites máximos, exclusivos del destinado a especies productoras de alimentos</td></tr>
+<tr><td><b>Farmacovigilancia</b></td><td>apartado del módulo administrativo (1.8)</td><td>el resumen del archivo maestro es <b>bloque autónomo</b> de la solicitud y su número de referencia figura en el Anexo I</td></tr>
+</table>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">🔖 Tipos de solicitud en el medicamento de uso humano</div>
+<div class="card-body">
+<p>El formato del Documento Técnico Común es siempre el mismo. Cambia qué módulos se cumplimentan con datos propios y cuáles se sustituyen por bibliografía, por bioequivalencia o por una referencia al expediente de otro titular.</p>
+<ul>
+<li><b>Completa o autónoma:</b> expediente íntegro con datos propios de calidad, no clínicos y clínicos.</li>
+<li><b>Genérico:</b> dispensa de los ensayos preclínicos y clínicos al medicamento de igual composición cualitativa y cuantitativa en sustancias activas e igual forma farmacéutica que el de referencia, cuya <b>bioequivalencia</b> se demuestra con estudios de biodisponibilidad.</li>
+<li><b>Híbrida:</b> aporta los ensayos adecuados en tres supuestos: el medicamento no encaja en la definición de genérico; la bioequivalencia no puede demostrarse; cambian las sustancias activas, las indicaciones, la dosificación, la forma farmacéutica o la vía.</li>
+<li><b>Biosimilar:</b> el biológico similar a uno de referencia que no cumple la definición de genérico por diferencias en las materias primas o en el proceso aporta los ensayos relativos a esas diferencias.</li>
+<li><b>Uso médico bien establecido:</b> sustituye los ensayos por documentación bibliográfico-científica adecuada.</li>
+<li><b>Combinación fija:</b> para sustancias activas ya presentes en medicamentos autorizados y todavía no combinadas con fines terapéuticos, aporta los ensayos nuevos relativos a la combinación.</li>
+<li><b>Consentimiento informado:</b> el titular consiente el uso de la documentación de su expediente para una solicitud posterior de igual composición y forma farmacéutica.</li>
+</ul>
+</div>
+</div>
+<div class="card full c-green">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>El expediente demuestra <b>calidad, seguridad y eficacia</b>, con exhaustividad y veracidad.</li>
+<li>Uso humano: <b>Documento Técnico Común</b> de cinco módulos, formato único para toda vía y todo tipo de solicitud.</li>
+<li>Veterinario: <b>Anexo II</b> de cuatro partes (resumen, calidad, seguridad y eficacia), con bloques con letra y desarrolladas en las secciones II y III.</li>
+<li>La <b>seguridad alimentaria</b> separa los dos regímenes: residuos, límites máximos y tiempo de espera.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 22 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Directiva 2001/83/CE · Real Decreto 1345/2007 · Reglamento (CE) 726/2004 · Real Decreto Legislativo 1/2015 · Reglamento (UE) 2019/6 · Reglamento Delegado (UE) 2021/805 · Real Decreto 1157/2021 · Reglamento (CE) 470/2009 · Reglamento (UE) 2017/745 · Farmacopea Europea.</p>
+</body></html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 12 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 12 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«La lucha contra las resistencias a los antibióticos: el Plan Nacional frente a la Resistencia a los Antibióticos (PRAN): consideraciones generales, objetivos, líneas estratégicas. Otros planes de acción frente a la resistencia a los antimicrobianos (Europa y Global Action Plan de la OMS).»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + control de cobertura del modelo · Área: parte común del cuestionario, con un bloque propio en Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título. Después analiza el <b>cuarto ejercicio</b> y comprueba si el modelo de examen permite responder a las preguntas del ámbito. Las de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+<div class="note"><b>Dónde se pregunta.</b> El tema pertenece a la <b>parte común</b> del cuestionario, así que la pregunta de 2022A sobre el PRAN aparece repetida en los ocho cuestionarios de área de esa convocatoria y se cuenta una sola vez. La mayor parte del material específico, en cambio, procede del cuestionario de <b>Medicamentos Veterinarios</b>: es allí donde el PRAN se pregunta con detalle —líneas de sanidad animal, grupos de trabajo, programas REDUCE y recogida de datos de venta y uso—. Quien prepare este tema por la parte común y no mire ese cuestionario pierde nueve de las trece preguntas.</div>
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados y el tercero nombra dos objetos distintos —Europa y la Organización Mundial de la Salud—, de modo que se desdobla. Toda pregunta del informe lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① La lucha contra las resistencias a los antibióticos</h4>Marco conceptual e institucional. <b>Resistencia a los antimicrobianos</b>: bacterias, virus, hongos y parásitos dejan de responder a los medicamentos que antes los eliminaban. Magnitud: <span class="hl">4,7 millones de muertes asociadas</span> a la resistencia bacteriana en el mundo en 2021 y <span class="hl2">1 de cada 6 infecciones bacterianas confirmadas</span> resistente en 2023. El enfoque que gobierna la materia es <span class="hl">«Una sola salud»</span>: planteamiento integral y unificador que equilibra la salud de las personas, los animales y los ecosistemas, y que los exámenes miden por sus <b>errores típicos</b> —decir que es un enfoque «independiente» por sectores, o que deja fuera el medio ambiente y las plantas—. Reparto institucional: la <b>Alianza Cuatripartita</b> (Organización Mundial de la Salud, Organización de las Naciones Unidas para la Alimentación y la Agricultura, Organización Mundial de Sanidad Animal y Programa de las Naciones Unidas para el Medio Ambiente); en la Unión, la coordinación entre la Agencia Europea de Medicamentos, el Centro Europeo para la Prevención y el Control de las Enfermedades y la Autoridad Europea de Seguridad Alimentaria.</div>
+<div class="card t"><h4>② El PRAN: consideraciones generales y objetivos</h4>Iniciativa de <span class="hl">«Una sola salud»</span> coordinada por la <b>Agencia Española de Medicamentos y Productos Sanitarios</b>, creada en <span class="hl2">2014</span> y hoy en su cuarto plan, el <b>2025-2027</b>. Objetivo permanente: <span class="hl">reducir el riesgo de selección y diseminación de resistencia a los antibióticos</span> y su impacto sobre la salud de las personas, los animales y el medio ambiente. Lo que el examen premia: el carácter <b>multisectorial y no independiente</b> del plan; su gobernanza (diez ministerios, todas las comunidades autónomas, setenta sociedades científicas y más de 300 colaboradores); los <b>logros</b> de la primera década —reducción del <span class="hl3">17 %</span> del consumo en salud humana y del <span class="hl3">69,5 %</span> en sanidad animal—; y los objetivos cuantificados que la Recomendación del Consejo trasladó a España.</div>
+<div class="card p"><h4>③ Las líneas estratégicas del PRAN</h4>El apartado más preguntado, y el que más confusiones admite. <span class="hl">Seis líneas</span>: vigilancia, control, prevención, investigación, formación y comunicación —«coordinación» no es una de ellas—. Cada línea se despliega en <b>salud humana</b>, <b>sanidad animal</b> y <b>medio ambiente</b>. Nombres propios que el examen pide reconocer: <b>PROA</b> y <b>CertificaPROA</b>, los grupos de trabajo y programas <b>REDUCE</b>, <b>ESUAvet</b> (antes ESVAC) para ventas y uso veterinarios, <b>PRESVET</b> para prescripciones, <b>RedLabRA</b> para laboratorios, <b>JIACRA España</b> para el análisis conjunto de consumo y resistencia, y <b>PRANteca</b> como biblioteca de recursos formativos. Trampa recurrente: colocar en «vigilancia» algo que pertenece a «prevención».</div>
+<div class="card a"><h4>④ Otros planes de acción: Europa</h4>Cadena de instrumentos: <b>Estrategia comunitaria de 2001</b> → <b>Plan de Acción de la Comisión de 2011</b> → <b>Plan de Acción europeo «Una sola salud» de 2017</b>, con sus <span class="hl">tres pilares</span> (región modelo de buenas prácticas, investigación e innovación, agenda mundial) → <b>Recomendación del Consejo de 2023</b>, que es la novedad: fija por primera vez <span class="hl2">objetivos cuantificados para 2030</span> —reducir un <b>20 %</b> el consumo humano total de antibióticos frente a 2019, que al menos el <b>65 %</b> sea del grupo «acceso» de la clasificación AWaRe, y reducir la incidencia de tres septicemias resistentes—, más el <b>50 %</b> de reducción de ventas para animales de granja y acuicultura de la Estrategia «De la Granja a la Mesa».</div>
+<div class="card g"><h4>⑤ El plan de acción mundial de la OMS</h4>Adoptado por la <b>68.ª Asamblea Mundial de la Salud</b> en 2015 y construido sobre <span class="hl">cinco objetivos estratégicos</span>: concienciación y formación, vigilancia e investigación, reducción de la incidencia de infecciones, uso óptimo de los antimicrobianos e inversión sostenible. De él nace la obligación de que cada país tenga su <b>plan de acción nacional</b> —el mandato del que cuelga el PRAN—. Segunda edición vigente: <b>PAM-RAM 2026-2036</b>, con <span class="hl2">seis objetivos</span> y la meta de reducir un <b>10 %</b> las muertes humanas asociadas a la resistencia bacteriana para 2030, conforme a la declaración política de la Asamblea General de las Naciones Unidas de 2024.</div>
+
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible.</p>
+<h3>Eje ① · La lucha contra las resistencias: «Una sola salud»</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q130 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El enfoque «One Health» o «Una sola salud»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un enfoque integrado y unificador que tiene como objetivo equilibrar y optimizar de manera sostenible la salud de las personas y de los animales y algunos ecosistemas protegidos.</button>
+<button data-correct="1" onclick="qz(this)">B) Reconoce que la salud de los seres humanos y la salud de los animales domésticos y salvajes, las plantas y el medio ambiente en general (incluidos los ecosistemas) están estrechamente vinculados y son interdependientes.</button>
+<button onclick="qz(this)">C) Implica exclusivamente a los profesionales sanitarios del sector humano.</button>
+<button onclick="qz(this)">D) No tiene en cuenta el cambio climático ni el desarrollo sostenible.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Las tres opciones falsas recortan el alcance del enfoque: por ecosistemas, por profesionales o por materias. La verdadera no excluye nada.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q120 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Referente al concepto «One Health», indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un enfoque integral y unificador cuyo objetivo es equilibrar y optimizar la salud de las personas, los animales y los ecosistemas.</button>
+<button data-correct="1" onclick="qz(this)">B) La FAO es la secretaría del Cuadro de Expertos de Alto Nivel para el Enfoque de «Una sola salud».</button>
+<button onclick="qz(this)">C) Se aplica a la vigilancia y control de enfermedades transmitidas por vectores.</button>
+<button onclick="qz(this)">D) Se aplica a la vigilancia y control de las zoonosis.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La pregunta mide quién sostiene el panel de expertos dentro de la alianza de las cuatro organizaciones internacionales.</div>
+</div>
+<h3>Eje ② · El PRAN: consideraciones generales y objetivos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · parte común (los ocho cuestionarios de área) · Q50 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el Plan Nacional frente a la Resistencia a los Antibióticos (PRAN), señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Es una iniciativa que, por sus características, requiere un enfoque independiente desde la Salud Humana, Sanidad Animal y Medioambiente.</button>
+<button onclick="qz(this)">B) Incluye seis líneas estratégicas: vigilancia, control, prevención, investigación, formación y comunicación.</button>
+<button onclick="qz(this)">C) Tiene como objetivo reducir el riesgo de selección y diseminación de resistencia a los antibióticos.</button>
+<button onclick="qz(this)">D) Incluye acciones clave tales como, los programas de higiene de manos, Programas de Uso Optimizado de Antibióticos (PROA) o los Programas Reduce.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Es la pregunta matriz del tema: una sola tarjeta contiene el objetivo, las seis líneas, las acciones emblemáticas y el error clásico sobre el enfoque.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q40 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el marco del Plan Nacional frente a la Resistencia a los Antibióticos (PRAN), qué papel desempeña PRANteca dentro del enfoque One Health:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es una base de datos veterinaria para registrar consumos de antibióticos en explotaciones ganaderas.</button>
+<button onclick="qz(this)">B) Es un programa obligatorio de certificación de centros educativos en bioseguridad para prevención de infecciones en el ámbito de salud humana, sanidad animal y medioambiente.</button>
+<button onclick="qz(this)">C) Es un sistema de alerta rápida para brotes de bacterias multirresistentes en fauna silvestre.</button>
+<button data-correct="1" onclick="qz(this)">D) Es una biblioteca de recursos formativos para docentes y estudiantes destinada a promover la prevención de infecciones y el uso prudente de antibióticos en salud humana, sanidad animal y medioambiente.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La convocatoria de 2025 pregunta por los nombres propios del plan. Conviene saber a qué línea pertenece cada uno: PRANteca es formación y divulgación, no vigilancia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q119 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con el Plan Nacional frente a la Resistencia a los Antibióticos (PRAN), señale la afirmación FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Entre sus líneas estratégicas está la vigilancia del consumo de los antibióticos, si bien por el momento los antibióticos críticos no están incluidos dentro de esta estrategia</button>
+<button onclick="qz(this)">B) El PRAN tiene un enfoque conjunto, que incluye tanto la sanidad humana como la sanidad animal</button>
+<button onclick="qz(this)">C) Entre sus participantes se incluyen diversas asociaciones profesionales</button>
+<button onclick="qz(this)">D) Para alcanzar su objetivo, se han establecido seis líneas estratégicas de acción, que se corresponden con las áreas prioritarias identificadas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Las líneas estratégicas del PRAN</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q114 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro de las principales líneas estratégicas en sanidad animal desarrolladas en el marco del Plan Nacional frente a las Resistencias a los Antibióticos (PRAN) NO se encuentra la:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Vigilancia.</button>
+<button onclick="qz(this)">B) Prevención.</button>
+<button onclick="qz(this)">C) Investigación.</button>
+<button data-correct="1" onclick="qz(this)">D) Coordinación.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Las seis líneas son las mismas en salud humana, sanidad animal y medio ambiente; lo que cambia es su despliegue.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q119 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De las líneas estratégicas en sanidad animal desarrolladas en el marco del Plan Nacional frente a la Resistencia a los Antibióticos (PRAN), señale cuál de ellas NO pertenece a la línea de «Vigilancia»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Indicadores de consumo.</button>
+<button onclick="qz(this)">B) Indicadores de resistencia.</button>
+<button data-correct="1" onclick="qz(this)">C) Recomendaciones para prevenir infecciones.</button>
+<button onclick="qz(this)">D) Mapa epidemiológico en sanidad animal.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Vigilar es medir; recomendar para evitar la infección pertenece a la línea de prevención.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q108 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el marco del Plan Nacional frente a la Resistencia a los Antibióticos (PRAN), cuál de los siguientes Grupos es un grupo de trabajo dentro de la sanidad animal:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Grupo de trabajo de control de consumo.</button>
+<button onclick="qz(this)">B) Grupo de trabajo de inspección de resistencias.</button>
+<button data-correct="1" onclick="qz(this)">C) Grupo de trabajo «Reduce».</button>
+<button onclick="qz(this)">D) Grupo de trabajo «Previene».</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Los nombres inventados imitan a los reales. El grupo que existe es el que da nombre a los programas de reducción por especies.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q127 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro del Plan Nacional frente a la Resistencia a los Antibióticos (PRAN) se han puesto en marcha una serie de programas para el uso prudente de antibióticos en veterinaria y la reducción voluntaria del consumo de determinados antibióticos, denominados:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) REDUCE.</button>
+<button onclick="qz(this)">B) MICROCOMBACT.</button>
+<button onclick="qz(this)">C) ESVAC.</button>
+<button onclick="qz(this)">D) IRAS.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Las tres opciones falsas son siglas reales del entorno del plan con otra función: juego divulgativo, red de ventas veterinarias e infecciones asociadas a la asistencia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q110 <span class="tag core">EJE ③</span> <span class="tag anul">ANULADA</span></div>
+<div class="quiz-q">Cuál de los siguientes NO es un programa de reducción de antibióticos por especies dentro del Plan Nacional frente a la Resistencia a los Antibióticos (PRAN):</div>
+<div class="quiz-opts">
+<button disabled="">A) Programa de reducción de antibióticos en Bovino de Carne.</button>
+<button disabled="">B) Programa de reducción de antibióticos en Bovino de Leche.</button>
+<button disabled="">C) Programa de reducción de antibióticos en Pequeños animales.</button>
+<button disabled="">D) Programa de reducción de antibióticos en Acuicultura.</button>
+</div>
+<div class="qcov">Anulada en la plantilla oficial. Interesa igual: mide que los programas REDUCE se organizan <b>por especie de producción</b>, y el plan 2025-2027 extiende ya la optimización del uso a los pequeños animales.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q116 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el marco del Plan Nacional frente a la Resistencia a los Antibióticos, se lleva a cabo la recogida y análisis de datos de ventas de antibióticos veterinarios provenientes de las siguientes fuentes (señale la opción FALSA):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Laboratorios farmacéuticos.</button>
+<button onclick="qz(this)">B) Entidades minoristas y farmacias.</button>
+<button onclick="qz(this)">C) Datos provenientes de la venta de premezclas medicamentosas.</button>
+<button data-correct="1" onclick="qz(this)">D) Clínicas veterinarias.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La red de ventas recoge quien <b>comercializa o dispensa</b>. La clínica veterinaria prescribe, y su dato entra por la vía de las recetas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q109 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto al Proyecto ESVAC, señale cuál de los siguientes agentes NO tiene que declarar la dispensación de medicamentos antimicrobianos de uso en animales:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Clínica veterinaria.</button>
+<button onclick="qz(this)">B) Entidades ganaderas.</button>
+<button onclick="qz(this)">C) Farmacias.</button>
+<button onclick="qz(this)">D) Entidades detallistas.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La misma frontera que la anterior, preguntada un año después: dispensación frente a prescripción.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q120 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto al Proyecto ESVAC España, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está incluido dentro del Plan Nacional frente a Resistencias a los Antibióticos (PRAN).</button>
+<button onclick="qz(this)">B) Es una iniciativa de ámbito europeo para la recogida y evaluación de datos sobre la venta y el consumo de medicamentos veterinarios con antibióticos como principio activo.</button>
+<button onclick="qz(this)">C) Los datos de comercialización se obtendrán mediante declaración de los laboratorios, distribuidores minoristas, farmacias y entidades ganaderas con permiso de distribución.</button>
+<button data-correct="1" onclick="qz(this)">D) Los minoristas y entidades ganaderas no tienen que registrarse en la aplicación si no han efectuado ninguna venta de antibióticos veterinarios.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La declaración es obligatoria aunque el resultado sea cero: el registro no depende de haber vendido.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q117 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes actividades NO está incluida en el ámbito del proyecto ESVAC-España:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Análisis y evaluación de los datos recogidos.</button>
+<button data-correct="1" onclick="qz(this)">B) Recomendaciones para un uso prudente de los antibióticos veterinarios.</button>
+<button onclick="qz(this)">C) Comunicación de los resultados obtenidos tras el análisis de los datos.</button>
+<button onclick="qz(this)">D) Recogida y validación de los datos de venta y consumo de antibióticos veterinarios.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Otra vez la frontera entre líneas: la red de ventas recoge, valida, analiza y comunica; recomendar el uso prudente corresponde a la línea de control.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q120 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA respecto al programa de reducción del consumo de colistina en ganado porcino de España:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Este programa se dirige a aquellas explotaciones, profesionales y asociaciones que superaban el valor umbral establecido de consumo de colistina</button>
+<button onclick="qz(this)">B) Se estima un periodo de tiempo máximo de 5 años para alcanzar el objetivo</button>
+<button data-correct="1" onclick="qz(this)">C) El programa tiene también como objetivo controlar el uso de otros antibióticos alternativos a la colistina</button>
+<button onclick="qz(this)">D) Los participantes deben alcanzar un valor umbral establecido de consumo de colistina, neomicina y apramicina</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q118 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA en relación con el uso prudente de los antibióticos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para limitar la aparición de resistencias, es preferible el uso de antibióticos de amplio espectro</button>
+<button onclick="qz(this)">B) El uso de antimicrobianos tras un diagnóstico correcto es una de las principales causas de aparición de resistencias</button>
+<button data-correct="1" onclick="qz(this)">C) Es importante establecer adecuadamente la duración del tratamiento y respetarla para obtener éxito terapéutico y reducir el riesgo de aparición de resistencias</button>
+<button onclick="qz(this)">D) Es preferible infradosificar a sobredosificar un antimicrobiano, ya que de este modo se reduce la probabilidad de desarrollar resistencias y los posibles problemas de toxicidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ④ · Otros planes de acción: Europa</h3>
+
+<h3>Eje ⑤ · El plan de acción mundial de la OMS</h3>
+<p>Ninguna pregunta de las convocatorias disponibles ataca directamente el plan mundial. El eje se estudia igual: es un apartado expreso del título, y la lógica del examen —preguntar por el número de objetivos, por su enumeración y por la obligación de dotarse de planes nacionales— es la misma que ya emplea con el PRAN.</p>
+<h3>Tabla de reparto por tema: preguntas del barrido que pertenecen a otro título</h3>
+<p>Regla del dueño: cada pregunta descartada por ser de otro tema se anota con el número de ese tema y con el veredicto de si aquel modelo la cubre. Lo que aparezca sin cubrir se reporta al final y no se corrige aquí.</p>
+<table>
+<thead><tr><th>Pregunta (convocatoria)</th><th>Materia real</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr></thead>
+<tbody>
+<tr><td>2022 · parte común · Q50 — definición de la categoría C de la categorización de antibióticos de la Agencia Europea de Medicamentos</td><td>Categorías A-D de uso veterinario y sus restricciones</td><td>21</td><td>Sí — el modelo del 21 enumera las cuatro categorías con su definición</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q72 — prescripción y receta veterinaria en el Reglamento sobre medicamentos veterinarios</td><td>Régimen de prescripción</td><td>21</td><td>Sí</td></tr>
+
+
+<tr><td>2023 · Med. Veterinarios · Q93 — riesgos ambientales de los medicamentos veterinarios y papel del medio ambiente en la difusión de resistencias</td><td>Evaluación del riesgo medioambiental y pata ambiental del plan</td><td>42</td><td>Sí — el modelo del 42 desarrolla la línea ambiental del PRAN</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q115 y Q114; 2023 · Med. Veterinarios — eficacia de los medicamentos veterinarios antimicrobianos y cinética de muerte bacteriana</td><td>Evaluación de la eficacia en la especie de destino</td><td>33</td><td>Sí</td></tr>
+<tr><td>2022-2024 · varias áreas — clases de antibióticos, mecanismos de acción y mecanismos de resistencia bacteriana</td><td>Farmacología antiinfecciosa</td><td>Sí — ambos con modelo</td></tr>
+<tr><td>2022-2025 · varias áreas — órganos, regiones y gobernanza de la Organización Mundial de la Salud; agencias especializadas de Naciones Unidas; Organización Panamericana de la Salud</td><td>Estructura de los organismos internacionales</td><td>No — tema sin modelo</td></tr>
+
+<tr><td>2022-2024 · varias áreas — conservantes antimicrobianos, ensayo de esterilidad, valoración microbiológica de antibióticos, fermentación</td><td>Calidad microbiológica y fabricación</td><td>46, 70 y 93</td><td>Sí</td></tr>
+
+<tr><td>2022-2023 · Inspección — punto nodal y punto focal del sistema de alerta temprana sobre nuevas sustancias psicoactivas</td><td>Alerta temprana en drogas</td><td>78</td><td>Sí</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, supuesto práctico): dónde aparece el tema</h2>
+<p>Se han barrido los <b>30 casos</b> de la base con las raíces «antibiótic», «antimicrobian», «resistenci», «PRAN», «One Health», «una sola salud» y «prudente». Solo dos casos devuelven acierto y los dos son falsos positivos:</p>
+<ul>
+<li><b>2022 · Med. Biológicos</b>: un plásmido con el <b>gen de resistencia al antibiótico ampicilina</b> como marcador de selección del vector. La materia es el diseño del banco celular, del tema 66.</li>
+<li><b>2024 · Med. Biológicos</b>: un <b>conservante antimicrobiano</b> en una suspensión oral multidosis. La materia es la especificación del producto terminado, del tema 53.</li>
+</ul>
+<p>El cuarto ejercicio, tal como está construido —un expediente de un medicamento ficticio con preguntas de calidad, seguridad, eficacia y procedimiento—, <b>no toca la política de salud pública</b>. Este tema, como el resto de la parte común, se juega en el primer ejercicio.</p>
+<h2 class="sec">4 · Modelo de respuesta del cuarto ejercicio</h2>
+<div class="note"><b>Sin materia.</b> Cerrado sobre el modelo verificado: ninguno de los treinta casos del cuarto ejercicio contiene sub-preguntas de este título, según el barrido del apartado anterior. No hay respuestas que fundamentar ni contenido que trasladar al anexo por esta vía.</div>
+<h2 class="sec">5 · Control inverso: ¿responde el modelo a las preguntas del ámbito?</h2>
+<p>Veredicto pregunta a pregunta sobre el modelo generado y verificado (<code> 12</code>: todos los checks pasan; cuerpo de 2.966 palabras más un anexo de 278).</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Eje</th><th>Dónde responde el modelo</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>2024 · MedVet · Q130 — definición de «Una sola salud»</td><td>①</td><td>Caja de definición del apartado 1.1</td><td>Cubierta</td></tr>
+<tr><td>2023 · MedVet · Q120 — secretaría del Cuadro de Expertos de Alto Nivel</td><td>①</td><td>Apartado 1.3: la secretaría del Cuadro la ejerce la OMS</td><td>Cubierta — se añadió la frase durante el control de cobertura, comprimiendo el listado de agencias europeas</td></tr>
+<tr><td>2022A · parte común · Q50 — PRAN, respuesta falsa</td><td>②③</td><td>Apartado 2 (objetivo y enfoque) y apartado 3 (seis líneas, PROA, REDUCE, higiene de manos)</td><td>Cubierta</td></tr>
+<tr><td>2025 · Garantías · Q40 — PRANteca</td><td>②③</td><td>Apartado 3.4, línea de formación</td><td>Cubierta</td></tr>
+<tr><td>2024 · MedVet · Q114 — «coordinación» no es una línea</td><td>③</td><td>Apertura del apartado 3</td><td>Cubierta</td></tr>
+<tr><td>2022A · MedVet · Q119 — qué no pertenece a «Vigilancia»</td><td>③</td><td>Cierre del apartado 3.1: indicadores y mapa epidemiológico frente a prevención y control</td><td>Cubierta</td></tr>
+<tr><td>2023 · MedVet · Q108 — grupo de trabajo «Reduce»</td><td>③</td><td>Apartado 3.2</td><td>Cubierta — se nombraron los grupos de trabajo junto a los programas</td></tr>
+<tr><td>2024 · MedVet · Q127 — programas REDUCE</td><td>③</td><td>Apartado 3.2</td><td>Cubierta</td></tr>
+<tr><td>2023 · MedVet · Q110 (anulada) — REDUCE por especies</td><td>③</td><td>Apartado 3.2, lista de especies</td><td>Cubierta</td></tr>
+<tr><td>2022 · MedVet · Q116 — fuentes de los datos de ventas</td><td>③</td><td>Apartado 3.1, viñeta de ventas veterinarias</td><td>Cubierta</td></tr>
+<tr><td>2023 · MedVet · Q109 — quién no declara la dispensación</td><td>③</td><td>Apartado 3.1: la clínica veterinaria entra por la receta</td><td>Cubierta</td></tr>
+<tr><td>2022A · MedVet · Q120 — ESVAC España, opción falsa</td><td>③</td><td>Apartado 3.1: el registro es obligatorio aunque no haya habido ventas</td><td>Cubierta</td></tr>
+<tr><td>2022 · MedVet · Q117 — qué queda fuera del ámbito de ESVAC</td><td>③</td><td>Cierre del apartado 3.1: recoger, validar, analizar y comunicar frente a recomendar</td><td>Cubierta — se añadió la distinción, sustituyendo la frase anterior</td></tr>
+
+</tbody>
+</table>
+<p><b>Resultado:</b> 13 preguntas del ámbito, 13 cubiertas. Tres obligaron a añadir texto durante el control de cobertura, y en los tres casos se comprimió o sustituyó material del mismo apartado; el cuerpo se mantuvo por debajo del techo.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li>El barrido devolvió una decena de preguntas de esa materia —órganos, regiones, Asamblea Mundial de la Salud, Organización Panamericana de la Salud, agencias especializadas de Naciones Unidas—, que quedan registradas bajo su tema dueño y sin cobertura.</li>
+<li><b>Tema 3 ETGOA</b> (Ley General de Salud Pública): sin modelo.</li>
+<li><b>Tema 21 ETGOA</b>: cubre la categorización de antibióticos de uso veterinario y PRESVET, pero <b>no menciona el Real Decreto 992/2022</b> ni el indicador de referencia nacional. Ese marco se ha desarrollado aquí, por ser el instrumento del uso sostenible en la explotación; conviene que el tema 21 remita a él en lugar de duplicarlo.</li>
+</ul></div>
+<div class="note"><b>Deslinde con los temas 21 y 42.</b> El reparto acordado al elaborar este modelo: aquí, el plan y sus programas —líneas estratégicas, PROA y CertificaPROA, programas REDUCE, redes de vigilancia ESUAvet y RedLabRA, y el marco de uso sostenible en la explotación ganadera—; en el <b>tema 21</b>, los instrumentos jurídicos del medicamento veterinario —categorías A a D de la Agencia Europea de Medicamentos, prohibición de los promotores del crecimiento, condiciones de la profilaxis y creación de PRESVET—; en el <b>tema 42</b>, la dimensión ambiental de la resistencia con su detalle técnico —depuradoras, lodos, tratamiento cuaternario y responsabilidad ampliada del productor—. La línea ambiental del PRAN se nombra aquí y se desarrolla allí.</div>
+<div class="note"><b>Nota de construcción.</b> Informe hecho en dos tiempos, conforme a la regla de tema nuevo. Primer tiempo (partes 1 a 3), antes de redactar el modelo: mapa de ejes, análisis del primer ejercicio con la tabla de reparto y mapa del cuarto. Segundo tiempo (partes 4 y 5), sobre el modelo verificado: modelo de respuesta del cuarto ejercicio —sin materia— y control de cobertura. El juicio de ámbito del primer tiempo no se reabrió.</div>
+<div class="src">Real Decreto por el que se establece el marco de actuación para un uso sostenible de antibióticos en especies de interés ganadero; Real Decreto por el que se crea la Red Estatal de Vigilancia en Salud Pública; Reglamento sobre medicamentos veterinarios; Plan de Acción europeo «Una sola salud» para luchar contra la resistencia a los antimicrobianos; Recomendación del Consejo sobre la intensificación de las acciones de la UE para combatir la resistencia a los antimicrobianos; Plan de acción mundial sobre la resistencia a los antimicrobianos de la Organización Mundial de la Salud y la resolución que lo adopta; Plan de Acción Mundial sobre la Resistencia a los Antimicrobianos 2026-2036; notas descriptivas de la Organización Mundial de la Salud sobre resistencia a los antimicrobianos y sobre «Una sola salud». Claves del primer ejercicio: plantillas definitivas oficiales de cada convocatoria (<code></code>, <code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

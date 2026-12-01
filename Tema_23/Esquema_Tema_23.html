@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 23</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .trio-box p { margin: 0; }
+</style></head>
+<body>
+<h1>🇪🇺 Tema 23 · Procedimientos de autorización de medicamentos en la Unión Europea</h1>
+<div class="subtitle">Procedimiento centralizado, nacional, descentralizado y de reconocimiento mutuo · uso humano y veterinario</div>
+<div class="flow-bar">
+<div class="flow-step">Introducción (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Centralizado (17')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Nacional (9')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Descentralizado (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Reconocimiento mutuo (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">5 · Coordinación y arbitraje (10')</div><div class="flow-arrow">→</div>
+<div class="flow-step">6 · Elección y conclusión (3')</div>
+</div>
+<div style="text-align:center;margin:-8px 0 24px;">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_23.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;
+     color:#c2185b;border:1.5px solid #c2185b;border-radius:20px;font-size:.8rem;font-weight:700;
+     padding:7px 16px;" target="_blank">🔍 Informe EJ1/EJ4 — qué se pregunta y modelo de respuesta</a>
+<a class="access-btn" href="#casos" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff; color:#4f46e5;border:1.5px solid #4f46e5;border-radius:20px;font-size:.8rem;font-weight:700; padding:7px 16px;margin-left:8px;">🚦 Casos que abren o cierran cada vía</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · el armazón de las cuatro vías</div>
+<div class="card full c-slate">
+<div class="card-header">📚 Marco normativo</div>
+<div class="card-body">
+<p>La libre circulación de los medicamentos exige una autorización previa con estándares armonizados de <b>calidad, seguridad y eficacia</b>; para conciliar esa armonización con la pluralidad de autoridades nacionales, el Derecho de la Unión configura varias vías que conviven y se complementan.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>🧑 Uso humano</h4>
+<ul>
+<li><b>Reglamento (CE) 726/2004</b>, por el que se establecen procedimientos de la Unión para la autorización y el control de los medicamentos de uso humano y por el que se crea la Agencia Europea de Medicamentos: sede del <span class="hl">centralizado</span>.</li>
+<li><b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos para uso humano: ordena las vías <span class="hl">nacional, descentralizada y de reconocimiento mutuo</span>.</li>
+<li><b>Real Decreto 1345/2007</b>, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente: transposición española.</li>
+<li><b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios: marco interno.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>🐄 Uso veterinario</h4>
+<ul>
+<li><b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios: integra <span class="hl">las cuatro vías en un único texto</span>.</li>
+<li><b>Real Decreto 1157/2021</b>, por el que se regulan los medicamentos veterinarios fabricados industrialmente: desarrollo español.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Regla de entrada:</b> en uso humano el reparto es <b>Reglamento</b> para el centralizado y <b>Directiva</b> para las demás vías; en veterinario un <b>único Reglamento</b> lo cubre todo.</div>
+</div>
+</div>
+<div class="section-divider">1 · El procedimiento centralizado</div>
+<div class="card c-blue">
+<div class="card-header">🏛️ Qué es y qué efecto tiene</div>
+<div class="card-body">
+<div class="kv"><div class="k">Se sustancia ante</div><div class="v">la <b>Agencia Europea de Medicamentos</b>: evalúa el <b>CHMP</b> en uso humano y el <b>CVMP</b> en veterinario</div></div>
+<div class="kv"><div class="k">Decide</div><div class="v">la <b>Comisión Europea</b>, mediante acto de ejecución y previo dictamen del <b>Comité Permanente</b></div></div>
+<div class="kv"><div class="k">Resultado</div><div class="v"><span class="hl">autorización única</span> válida en toda la Unión, con los mismos derechos y obligaciones en cada Estado miembro</div></div>
+<div class="kv"><div class="k">Publicidad</div><div class="v">inscripción en el <b>registro de la Unión</b> de medicamentos</div></div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🗣️ Sobre qué dictamina el CHMP</div>
+<div class="card-body">
+<p>El Comité emite el dictamen de la Agencia en tres supuestos:</p>
+<ul>
+<li><b>Expedientes del centralizado:</b> sobre su admisibilidad y sobre la concesión, modificación, suspensión o revocación de las autorizaciones.</li>
+<li><b>Cuestiones científicas:</b> sobre cualquier cuestión de evaluación, a petición del Director Ejecutivo o de la Comisión.</li>
+<li><b>Desacuerdos:</b> en los surgidos en el reconocimiento mutuo.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">✅ Ámbito obligatorio · uso humano</div>
+<div class="card-body">
+<p>Los medicamentos enumerados en el anexo del <b>Reglamento (CE) 726/2004</b>:</p>
+<ul>
+<li><b>Biotecnológicos:</b> técnica del ADN recombinante, expresión controlada de genes que codifican proteínas biológicamente activas en procariotas y eucariotas —incluidas las células de mamífero transformadas— y métodos del hibridoma y del anticuerpo monoclonal.</li>
+<li><b>Terapia avanzada:</b> terapia génica, terapia celular somática e ingeniería tisular, en el sentido del <b>Reglamento (CE) 1394/2007</b>.</li>
+<li><b>Sustancia activa nueva</b> indicada para sida, cáncer, trastornos neurodegenerativos, diabetes, enfermedades autoinmunes y otras disfunciones inmunitarias, o enfermedades víricas.</li>
+<li><b>Huérfanos</b> designados conforme al <b>Reglamento (CE) 141/2000</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🐄 Ámbito obligatorio veterinario y acceso opcional</div>
+<div class="card-body">
+<p>El <b>Reglamento (UE) 2019/6</b> impone la vía centralizada a:</p>
+<ul>
+<li>los desarrollados por los mismos <b>procesos biotecnológicos</b>;</li>
+<li>los destinados principalmente a usarse como <b>promotores del rendimiento</b>, para fomentar el crecimiento o el rendimiento de los animales;</li>
+<li>los que contengan un <b>principio activo nuevo</b> no autorizado aún como medicamento veterinario en la Unión;</li>
+<li>los <b>biológicos con células o tejidos alogénicos</b> obtenidos por ingeniería;</li>
+<li>los destinados a <b>nuevas terapias</b>.</li>
+</ul>
+<div class="mnem"><b>Acceso facultativo</b> fuera de esos supuestos, en tres casos: sustancia activa no autorizada en la Unión a la fecha de referencia · <b>innovación significativa</b> terapéutica, científica o técnica · <b>interés</b> de los pacientes o de la sanidad animal.</div>
+</div>
+</div>
+<div class="card full c-amber">
+<div class="card-header">⏱️ Tramitación y plazos · uso humano</div>
+<div class="card-body">
+<p>La evaluación del CHMP corre sobre un <b>reloj de <span class="hl">210 días</span> activos</b> —solo el tiempo de trabajo de los evaluadores—, interrumpido por una o dos <b>paradas de reloj</b> que no lo consumen, por lo que el trámite real suele durar cerca de un año.</p>
+<table class="via-table">
+<tr><th>Hito</th><th>Qué ocurre</th><th>Parada</th></tr>
+<tr><td><b>Día 120</b><br/>lista de preguntas</td><td>los <b>ponentes</b> que el comité designa entre sus miembros —uno titular y, en su caso, uno adjunto— analizan el expediente durante un mínimo de <span class="hl">80 días</span> y elaboran sus informes; en paralelo el <b>PRAC</b> evalúa el plan de gestión de riesgos; el CHMP consolida todo en un <b>informe único</b> y adopta la lista de preguntas</td><td><b>1.ª parada</b>, hasta 3 meses</td></tr>
+<tr><td><b>Día 180</b><br/>cuestiones pendientes</td><td>reanudado el reloj, ponentes, CHMP y PRAC valoran las respuestas y el comité adopta un informe actualizado que suele incluir una <b>lista de cuestiones pendientes</b></td><td><b>2.ª parada</b>, hasta 1 mes, con posible explicación oral</td></tr>
+<tr><td><b>Día 210</b><br/>dictamen</td><td>el CHMP adopta su <b>dictamen</b>, favorable o desfavorable y <b>no vinculante</b>, con la recomendación de autorizar o no, y acuerda la <b>información del producto</b>: ficha técnica, etiquetado y prospecto</td><td>—</td></tr>
+</table>
+<div class="mnem"><b>Dos salidas del cauce ordinario:</b> el <b>reexamen</b> del dictamen a instancia del solicitante, que resuelven <b>ponentes distintos</b> de los iniciales, y la <b>evaluación acelerada</b>, que reduce el reloj a <span class="hl2">150 días</span> en asuntos de especial interés para la salud pública.</div>
+<p>Emitido el dictamen, la <b>Comisión Europea</b> adopta la <b>decisión definitiva</b>, vinculante en toda la Unión, mediante acto de ejecución y previo dictamen del <b>Comité Permanente de Medicamentos de Uso Humano</b>, o del Comité Permanente de Medicamentos Veterinarios en veterinaria.</p>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🐄 Tramitación y plazos · uso veterinario</div>
+<div class="card-body">
+<div class="kv"><div class="k">Dictamen</div><div class="v"><span class="hl">210 días</span></div></div>
+<div class="kv"><div class="k">Prórroga</div><div class="v"><b>noventa días</b> más cuando se exijan conocimientos especializados</div></div>
+<div class="kv"><div class="k">Acelerado</div><div class="v"><span class="hl2">150 días</span></div></div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧩 Comités de apoyo de la Agencia</div>
+<div class="card-body">
+<div class="kv"><div class="k">CAT</div><div class="v"><b>Comité de Terapias Avanzadas</b>: elabora el <b>proyecto de dictamen</b> de los medicamentos de terapia avanzada, que el CHMP aprueba</div></div>
+<div class="kv"><div class="k">PRAC</div><div class="v"><b>Comité para la Evaluación de Riesgos en Farmacovigilancia</b>: evalúa el plan de gestión de riesgos y sustenta las decisiones de farmacovigilancia</div></div>
+<div class="kv"><div class="k">COMP</div><div class="v"><b>Comité de Medicamentos Huérfanos</b>: interviene en la designación huérfana</div></div>
+<div class="kv"><div class="k">Veterinario</div><div class="v">el <b>CVMP</b> asume el papel central equivalente</div></div>
+</div>
+</div>
+<div class="section-divider">2 · El procedimiento nacional</div>
+<div class="card c-rose">
+<div class="card-header">🇪🇸 Cuatro fases ante la AEMPS · uso humano</div>
+<div class="card-body">
+<p>Vía propia de los medicamentos destinados a comercializarse en <b>un único Estado miembro</b>. La autoridad competente es la <b>Agencia Española de Medicamentos y Productos Sanitarios</b> (AEMPS).</p>
+<ul>
+<li><b>Presentación:</b> expediente en formato del <b>Documento Técnico Común</b>, con la documentación de calidad, seguridad y eficacia.</li>
+<li><b>Admisión a trámite:</b> validación en <span class="hl">10 días</span> naturales, con requerimiento de subsanación si faltan datos.</li>
+<li><b>Evaluación:</b> aclaraciones del solicitante en <b>3 meses</b>, ampliables a 6 (en veterinaria, 90 días ampliables a 180), con <b>suspensión</b> del plazo, automática en uso humano y facultativa en veterinaria; cabe el examen del medicamento por los <b>Laboratorios Oficiales de Control</b>.</li>
+<li><b>Resolución:</b> concesión o denegación en un máximo de <span class="hl">210 días</span> naturales desde la solicitud válida, con eficacia limitada al territorio español.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🗂️ El Comité de Medicamentos de Uso Humano de la AEMPS</div>
+<div class="card-body">
+<p>Sobre estos procedimientos informa el <b>Comité de Medicamentos de Uso Humano</b> de la AEMPS, órgano distinto del CHMP europeo:</p>
+<ul>
+<li><b>Informes preceptivos</b> cuando así se establece, y <b>en ningún caso vinculantes</b>;</li>
+<li><b>informe facultativo</b>, a solicitud del Director de la Agencia, sobre los procedimientos relacionados con los medicamentos de uso humano.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🐄 Régimen veterinario de la vía nacional</div>
+<div class="card-body">
+<div class="kv"><div class="k">Ante quién</div><div class="v">la autoridad del Estado miembro para el que se pide la autorización</div></div>
+<div class="kv"><div class="k">Plazo</div><div class="v"><span class="hl">210 días</span> desde la solicitud válida, con publicación del informe de evaluación</div></div>
+<div class="kv"><div class="k">Eficacia</div><div class="v">solo en el Estado que la concede</div></div>
+<div class="kv"><div class="k">Exclusión</div><div class="v">queda cerrada si el medicamento ya está <b>autorizado o pendiente</b> de autorización nacional en otro Estado miembro</div></div>
+<div class="mnem"><b>De la vía nacional salen las otras dos:</b> el informe de evaluación y el expediente que genera sirven de base a las vías descentralizada y de reconocimiento mutuo.</div>
+</div>
+</div>
+<div class="section-divider">3 · El procedimiento descentralizado</div>
+<div class="card c-blue">
+<div class="card-header">🌍 Tres hitos · uso humano</div>
+<div class="card-body">
+<p>Se utiliza cuando el medicamento <b>no ha sido autorizado todavía en ningún Estado miembro</b> y el solicitante busca la autorización <b>simultáneamente en varios</b>: elige uno como <b>Estado miembro de referencia</b> y designa los <b>Estados afectados</b>.</p>
+<ul>
+<li><b>Informe de referencia:</b> el Estado de referencia elabora en <span class="hl">120 días</span> desde la solicitud válida el proyecto de informe de evaluación, junto con los proyectos de resumen de características, etiquetado y prospecto, y los transmite a los afectados.</li>
+<li><b>Aprobación:</b> los Estados afectados disponen de <span class="hl">90 días</span> para aprobarlos y reconocer la evaluación, tras lo cual el Estado de referencia da fe del acuerdo y cierra el procedimiento.</li>
+<li><b>Concesión nacional:</b> cada Estado adopta su propia resolución conforme al expediente común en <span class="hl">30 días</span> desde la constatación del acuerdo.</li>
+</ul>
+<p>La vía concentra el trabajo científico en un único Estado y mantiene la decisión formal en cada autoridad nacional.</p>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🐄 Plazos propios del descentralizado veterinario</div>
+<div class="card-body">
+<ul>
+<li><b>Informe de referencia:</b> el Estado de referencia elabora el informe de evaluación en <span class="hl">120 días</span> desde la solicitud válida.</li>
+<li><b>Examen y objeciones:</b> los Estados interesados disponen de <span class="hl">90 días</span> para examinarlo y comunicar objeciones por riesgo grave para la salud humana, la sanidad animal o el medio ambiente.</li>
+<li><b>Concesión nacional:</b> sin objeciones, cada Estado interesado concede la autorización en <span class="hl">30 días</span>.</li>
+</ul>
+<div class="mnem"><b>Cadena 120 · 90 · 30</b> en el descentralizado, humano y veterinario: informe de referencia, aprobación u objeciones, y resolución de cada Estado.</div>
+</div>
+</div>
+<div class="section-divider">4 · El procedimiento de reconocimiento mutuo</div>
+<div class="card c-green">
+<div class="card-header">🔁 Tres hitos · uso humano</div>
+<div class="card-body">
+<p>Opera cuando el medicamento <b>ya cuenta con una autorización nacional</b> en un Estado miembro y el titular desea extenderla a otros; el Estado que concedió la primera autorización actúa como <b>Estado de referencia</b>.</p>
+<ul>
+<li><b>Informe actualizado:</b> a petición del titular, el Estado de referencia prepara o actualiza el informe de evaluación en <span class="hl">90 días</span> desde la solicitud válida y lo transmite a los afectados.</li>
+<li><b>Reconocimiento:</b> los Estados afectados deben <b>reconocer</b> la autorización existente en otros <span class="hl">90 días</span>.</li>
+<li><b>Concesión nacional:</b> resolución de cada Estado en <span class="hl">30 días</span> desde la constatación del acuerdo.</li>
+</ul>
+<div class="mnem"><b>Descentralizado de cero, reconocimiento mutuo de uno:</b> en el primero se autoriza por primera vez de forma coordinada; en el segundo existe ya una autorización de partida que se reconoce.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🐄 Especialidad veterinaria</div>
+<div class="card-body">
+<div class="kv"><div class="k">Espera mínima</div><div class="v"><b>seis meses</b> entre la concesión de la autorización nacional y la solicitud de reconocimiento mutuo</div></div>
+<div class="kv"><div class="k">Informe</div><div class="v">el Estado de referencia lo actualiza en <span class="hl">90 días</span></div></div>
+<div class="kv"><div class="k">Examen</div><div class="v">los Estados interesados disponen de otros <span class="hl">90 días</span> para comunicar objeciones</div></div>
+</div>
+</div>
+<div class="section-divider">5 · Los grupos de coordinación y el arbitraje</div>
+<div class="card c-purple">
+<div class="card-header">🤝 CMDh y CMDv · composición y funcionamiento</div>
+<div class="card-body">
+<p>El papel coordinador y de resolución de discrepancias corresponde al <b>Grupo de coordinación</b>: el <b>CMDh</b> para uso humano, del código comunitario, y el <b>CMDv</b> para uso veterinario, del <b>Reglamento (UE) 2019/6</b>.</p>
+<ul>
+<li><b>Composición:</b> un representante de cada Estado miembro, nombrado por período renovable de <b>tres años</b>, con posible suplente y acompañado de expertos.</li>
+<li><b>Secretaría y sede:</b> la <b>Agencia Europea de Medicamentos</b> la asume, y el CMDh se reúne <b>mensualmente</b> en su sede.</li>
+<li><b>Decisión:</b> procura el <b>consenso</b> y, de no alcanzarse, prevalece la <b>posición de la mayoría</b> de los Estados representados.</li>
+<li><b>Reglas internas:</b> elabora su propio reglamento, que se hace público, y sus miembros quedan sujetos al <b>secreto profesional</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">📋 Funciones del grupo</div>
+<div class="card-body">
+<ul>
+<li><b>Cuestiones multiestado:</b> examina toda cuestión relativa a la autorización de un medicamento en <b>dos o más Estados miembros</b> por las vías de reconocimiento mutuo y descentralizada.</li>
+<li><b>Farmacovigilancia:</b> de los medicamentos autorizados por los Estados, apoyándose en uso humano en las evaluaciones del PRAC.</li>
+<li><b>Modificaciones:</b> examina las de las autorizaciones nacionales.</li>
+<li><b>Armonización:</b> promueve la de los resúmenes de características, con una <b>lista anual</b> de medicamentos de referencia que deben armonizarse.</li>
+<li><b>Añadido veterinario:</b> el CMDv recomienda si un producto debe considerarse medicamento veterinario y coordina la autoridad principal en la gestión de señales de farmacovigilancia.</li>
+</ul>
+<p>Su intervención más característica es la <b>resolución de discrepancias</b> entre Estados antes de llegar al arbitraje.</p>
+</div>
+</div>
+<div class="card full c-rose">
+<div class="card-header">⚖️ El arbitraje, paso a paso</div>
+<div class="card-body">
+<p><b>Detonante:</b> un Estado afectado no puede reconocer la evaluación por un <span class="hl2">riesgo potencial grave para la salud pública</span> —o para la salud humana, animal o el medio ambiente en el caso veterinario—, comunica de forma motivada su desacuerdo y el asunto se remite al <b>Grupo de coordinación</b>, que procura un acuerdo en <span class="hl">60 días</span> en uso humano y <span class="hl">90 días</span> en veterinario. De lograrse, el Estado de referencia cierra el procedimiento.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>🧑 Sin acuerdo · ruta humana</h4>
+<ul>
+<li><b>Dictamen del CHMP:</b> motivado, en <span class="hl">60 días</span>; el solicitante puede pedir su reexamen en los <b>15 días</b> siguientes.</li>
+<li><b>Traslado a la Comisión:</b> la Agencia envía el dictamen definitivo a la Comisión, a los Estados miembros y al solicitante en <b>15 días</b>.</li>
+<li><b>Proyecto y decisión:</b> la Comisión prepara un proyecto en <b>15 días</b> y lo somete al <b>Comité Permanente</b>, donde los Estados formulan observaciones por escrito en <b>22 días</b>; la decisión definitiva llega en los <b>15 días</b> siguientes al cierre de ese trámite.</li>
+<li><b>Ejecución nacional:</b> la decisión vincula a los Estados afectados y al de referencia, que conceden, revocan o modifican la autorización en <span class="hl">30 días</span> desde su notificación.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>🐄 Sin acuerdo · ruta veterinaria</h4>
+<ul>
+<li>El Grupo de Coordinación remite el expediente <b>directamente a la Comisión</b>.</li>
+<li>La Comisión decide por <b>acto de ejecución</b>, con la asistencia del Comité Permanente de Medicamentos Veterinarios.</li>
+</ul>
+<p>El camino veterinario prescinde del arbitraje científico previo.</p>
+</div>
+</div>
+<div class="mnem"><b>Remisiones en interés de la Unión:</b> junto al desacuerdo entre Estados existen arbitrajes para armonizar posiciones divergentes sobre un mismo principio activo.</div>
+</div>
+</div>
+<div class="section-divider">6 · Elección de procedimiento</div>
+<div class="card full c-slate">
+<div class="card-header">📊 Cuadro comparativo de las cuatro vías</div>
+<div class="card-body">
+<p>La elección depende del producto y de la estrategia comercial: el centralizado es obligatorio o aconsejable para la innovación y los productos biotecnológicos; el nacional sirve a un mercado único; el descentralizado y el reconocimiento mutuo dan presencia multinacional partiendo, respectivamente, de cero o de una autorización ya existente.</p>
+<table class="via-table">
+<tr><th>Vía</th><th>Punto de partida</th><th>Órgano clave</th><th>Decisión y efecto</th><th>Plazo eje</th></tr>
+<tr><td><b>Centralizado</b></td><td>solicitud única ante la Agencia</td><td>CHMP o CVMP, y Comisión</td><td>autorización única para toda la Unión</td><td><b>210 días</b> de dictamen</td></tr>
+<tr><td><b>Nacional</b></td><td>un solo Estado miembro</td><td>autoridad nacional, la AEMPS en España</td><td>autorización con eficacia en ese Estado</td><td><b>210 días</b> de resolución</td></tr>
+<tr><td><b>Descentralizado</b></td><td>sin autorización previa, varios Estados</td><td>Estado de referencia y afectados, con CMDh o CMDv</td><td>autorizaciones nacionales sobre expediente común</td><td><b>120 · 90 · 30</b></td></tr>
+<tr><td><b>Reconocimiento mutuo</b></td><td>autorización nacional previa</td><td>Estado de referencia y afectados, con CMDh o CMDv</td><td>reconocimiento de la autorización en otros Estados</td><td><b>90 · 90 · 30</b></td></tr>
+</table>
+<div class="mnem"><b>Plazos que caen en el examen:</b> <b>210</b> dictamen centralizado y resolución nacional · <b>150</b> evaluación acelerada · <b>120-90-30</b> descentralizado · <b>90-90-30</b> reconocimiento mutuo · <b>60</b> y <b>90</b> del grupo de coordinación, humano y veterinario · <b>10</b> validación española · <b>seis meses</b> de espera antes del reconocimiento mutuo veterinario.</div>
+</div>
+</div>
+<div class="section-divider" id="casos">6 bis · Casos que abren o cierran cada vía</div>
+<div class="card full c-indigo">
+<div class="card-header">🚦 Tres preguntas, siempre en este orden</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>① ¿Qué es el producto?</h4>
+<p>Si cae en el <span class="hl">ámbito obligatorio</span> del centralizado, la respuesta termina aquí: solo cabe la autorización de la Unión.</p>
+</div>
+<div class="trio-box">
+<h4>② ¿Qué hay ya en el mapa?</h4>
+<p>Una autorización concedida o una solicitud <span class="hl2">pendiente</span> en otro Estado cierran la vía nacional y el descentralizado, y desvían al reconocimiento.</p>
+</div>
+<div class="trio-box">
+<h4>③ ¿Cuántos Estados quiere?</h4>
+<p>Con el mapa en blanco: <b>uno</b> → nacional; <b>varios</b> → descentralizado; <b>toda la Unión</b> → centralizado opcional, si se cumple su criterio.</p>
+</div>
+</div>
+<div class="mnem"><b>Regla de lectura del enunciado:</b> primero el producto, después el mapa y al final el número de Estados. Quien empieza por el número de Estados elige el descentralizado para un biotecnológico.</div>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">🗺️ Situación del medicamento → vías que se abren 🟢 y se cierran 🔴</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th style="width:22%">Situación</th><th>🧑 Uso humano</th><th>🐄 Uso veterinario</th></tr>
+<tr>
+<td><b>Ámbito obligatorio del centralizado</b></td>
+<td><span class="tag green">abre</span> centralizado<br/><span class="tag rose">cierra</span> nacional, descentralizado y reconocimiento mutuo: el medicamento del anexo del Reglamento (CE) 726/2004 no se comercializa sin autorización de la Unión</td>
+<td><span class="tag green">abre</span> centralizado<br/><span class="tag rose">cierra</span> nacional y descentralizado, que el Reglamento (UE) 2019/6 excluye expresamente; sin autorización nacional tampoco hay reconocimiento mutuo</td>
+</tr>
+<tr>
+<td><b>Mapa en blanco</b>: ni autorización ni solicitud en ningún Estado</td>
+<td><span class="tag green">abre</span> nacional (un Estado), descentralizado (varios) y centralizado opcional si hay <b>sustancia activa nueva</b>, <b>innovación significativa</b> o <b>interés de los pacientes</b></td>
+<td><span class="tag green">abre</span> nacional, con declaración de no haber pedido ni obtenido autorización en otro Estado ni en la Unión; descentralizado; centralizado opcional con un <b>criterio único</b>: que no exista otra autorización del mismo medicamento en la Unión</td>
+</tr>
+<tr>
+<td><b>Solicitud en evaluación en otro Estado</b></td>
+<td><span class="tag rose">cierra</span> nacional: España no evalúa la solicitud y la archiva, porque otro Estado ya está evaluando el mismo medicamento<br/><span class="tag green">abre</span> la AEMPS reconduce al solicitante a una vía europea: <b>reconocimiento mutuo</b> de la autorización que conceda el otro Estado, o <b>descentralizado</b> con todos los Estados a la vez</td>
+<td><span class="tag rose">cierra</span> nacional y descentralizado<br/><span class="tag green">abre</span> en España, la AEMPS solo admite la solicitud por <b>reconocimiento mutuo</b> o <b>reconocimiento posterior</b></td>
+</tr>
+<tr>
+<td><b>Autorización nacional en otro Estado</b></td>
+<td><span class="tag rose">cierra</span> nacional, que se rechaza, y descentralizado, reservado al medicamento sin autorización<br/><span class="tag green">abre</span> reconocimiento mutuo; en España se admite además la <b>extensión de línea</b> de un medicamento autorizado aquí por vía nacional</td>
+<td><span class="tag rose">cierra</span> nacional, descentralizado y centralizado opcional<br/><span class="tag green">abre</span> reconocimiento mutuo, pasados <span class="hl">6 meses</span> desde la autorización nacional</td>
+</tr>
+<tr>
+<td><b>Descentralizado o reconocimiento mutuo ya concluido</b>, con nuevos Estados</td>
+<td><span class="tag green">abre</span> <b>uso repetido</b>, figura equivalente al reconocimiento posterior</td>
+<td><span class="tag green">abre</span> <b>reconocimiento posterior</b>: solicitud a los nuevos Estados y al de referencia, que transmite la decisión y el informe actualizado en <span class="hl">60 días</span>; cada nuevo Estado concede en otros <span class="hl">60 días</span></td>
+</tr>
+<tr>
+<td><b>Genérico de un medicamento autorizado por la Unión</b></td>
+<td><span class="tag green">abre</span> autorización por las autoridades nacionales, con resumen de características ajustado al de referencia, salvo las partes aún protegidas por patente, y el <b>mismo nombre</b> en todos los Estados</td>
+<td>—</td>
+</tr>
+</table>
+<div class="mnem"><b>Asimetría que cae en el examen:</b> en humano la solicitud pendiente obliga al Estado a <b>abstenerse</b> y reconduce al reconocimiento mutuo o al descentralizado; en veterinario esa misma solicitud pendiente <b>cierra también el descentralizado</b>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⛔ Cuando la puerta se atasca a mitad de camino</div>
+<div class="card-body">
+<ul>
+<li><b>Objeción de un Estado:</b> solo por riesgo potencial grave, para la salud pública en humano y para la salud humana, la sanidad animal o el medio ambiente en veterinario.</li>
+<li><b>Grupo de coordinación:</b> busca el acuerdo en <span class="hl">60 días</span> en humano y <span class="hl">90 días</span> en veterinario.</li>
+<li><b>Sin acuerdo:</b> arbitraje ante el CHMP y decisión de la Comisión en humano; procedimiento de revisión y decisión de la Comisión en veterinario.</li>
+<li><b>Alcance de la revisión veterinaria:</b> descentralizado, reconocimiento mutuo, reconocimiento posterior y modificaciones que exigen evaluación; nunca la vía nacional.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔢 Leer el número de procedimiento del enunciado</div>
+<div class="card-body">
+<div class="mnem"><b>ES / V / XXXX / 001 / DC</b> → Estado de referencia · dominio veterinario (H en humano) · número del medicamento · número de especialidad (dosis, forma o especie) · vía.</div>
+<div class="kv"><div class="k">DC</div><div class="v">descentralizado</div></div>
+<div class="kv"><div class="k">MR</div><div class="v">reconocimiento mutuo</div></div>
+<div class="kv"><div class="k">E + nº de orden</div><div class="v">reconocimiento posterior, sobre la raíz del número inicial</div></div>
+<div class="kv"><div class="k">Quién lo asigna</div><div class="v">el Estado miembro de referencia</div></div>
+<p style="margin-top:6px"><span class="tag purple">EJ4 2022 A · Med. Veterinarios · P1</span> FLOXPRIM, <b>ES/V/XXXX/001/DC</b>, autorizado en España y Portugal en 2011; en 2022 se suman Hungría, Francia e Italia en un único reconocimiento posterior: <b>ES/V/XXXX/001/E/001</b>.</p>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🎯 Dónde ha caído la elección de vía</div>
+<div class="card-body">
+
+<p style="margin-top:6px">En verde, los casos veterinarios. En SYNTRALEUTIN, tres solicitudes nacionales sucesivas chocan con la solicitud pendiente en otro Estado; en FLOXPRIM, el descentralizado concluido abre el reconocimiento posterior.</p>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>Una vía <b>centralizada</b> que culmina en autorización única de la Comisión previa evaluación de la Agencia.</li>
+<li>Tres vías de <b>base nacional</b> —nacional, descentralizada y de reconocimiento mutuo— con decisión de cada autoridad.</li>
+<li>Coordinación en manos de <b>CMDh y CMDv</b> y cierre del sistema por <b>arbitraje</b>.</li>
+<li>El <b>Reglamento (UE) 2019/6</b> reproduce las cuatro vías en veterinario con plazos y condiciones propios.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 23 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (CE) 726/2004 · Directiva 2001/83/CE · Reglamento (UE) 2019/6 · Reglamento (CE) 141/2000 · Reglamento (CE) 1394/2007 · Real Decreto 1345/2007 · Real Decreto 1157/2021 · Real Decreto Legislativo 1/2015. Verificación literal por afirmación en Trazabilidad_Tema_23.html.</p>
+</body></html>

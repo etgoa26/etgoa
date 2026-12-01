@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 82</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+</style></head>
+<body>
+<h1>🏷️ Tema 82 · Marcado CE y evaluación de la conformidad de productos sanitarios</h1>
+<div class="subtitle"><b>Condiciones para la colocación del marcado CE</b> en productos sanitarios (PS) y en productos sanitarios para diagnóstico <i>in vitro</i> (PSDIV) · <b>Procedimientos de evaluación de la conformidad</b> en función del tipo de producto, su clasificación y sus riesgos</div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco + Nuevo Enfoque (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Condiciones del marcado CE (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Clasificación (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Procedimientos PS (20')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Procedimientos diagnóstico <i>in vitro</i> (12')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (3')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_82.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 32 preguntas reales del primer ejercicio + los cuatro casos prácticos resueltos</span>
+</span>
+</a>
+</div>
+<div style="text-align:center;margin:-8px auto 22px;max-width:1100px">
+<a href="../assets/planes_informes_poscomercializacion_MDR.svg" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;background:linear-gradient(135deg,#00897b,#00695c);color:#fff;font-weight:700;font-size:0.8rem;padding:10px 19px;border-radius:24px;box-shadow:0 3px 10px rgba(0,105,92,.28)" target="_blank">
+<span style="font-size:1.05rem">🔄</span>
+<span>Esquema — planes e informes de poscomercialización
+      <span style="font-weight:500;font-size:0.72rem;opacity:.85"> · del plan al informe periódico, al resumen y a Eudamed</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-blue">
+<div class="card-header">🏷️ El marcado CE y el «Nuevo Enfoque»</div>
+<div class="card-body">
+<ul>
+<li>El marcado CE declara que el producto cumple la legislación de armonización de la Unión y puede <b>circular libremente</b> en el mercado interior.</li>
+<li><b>Nuevo Enfoque:</b> se armonizan <span class="hl">requisitos esenciales</span> comunes de obligado cumplimiento y se dejan a la aplicación <b>voluntaria</b> las <span class="hl3">normas armonizadas</span>, que otorgan presunción de conformidad.</li>
+<li>Colocar el marcado es el resultado de una <b>evaluación de la conformidad</b> previa, graduada según el riesgo del producto.</li>
+</ul>
+<div class="mnem"><b>Examen 2025:</b> el Nuevo Enfoque = <span class="hl">requisitos esenciales comunes + normas armonizadas voluntarias</span>; no es certificación centralizada ni armonización exhaustiva de detalles técnicos.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">📚 Marco normativo (por rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Reglamento (UE) 2017/745</span><span class="v">productos sanitarios (<b>MDR</b>) · aplicable desde el 26 de mayo de 2021.</span></div>
+<div class="kv"><span class="k">Reglamento (UE) 2017/746</span><span class="v">productos sanitarios para diagnóstico <i>in vitro</i> (<b>IVDR</b>) · aplicable desde el 26 de mayo de 2022.</span></div>
+<div class="kv"><span class="k">Reglamento (CE) 765/2008</span><span class="v">acreditación y vigilancia del mercado · principios generales del marcado CE.</span></div>
+<div class="kv"><span class="k">Real Decreto 192/2023</span><span class="v">productos sanitarios · desarrollo nacional.</span></div>
+<div class="kv"><span class="k">Real Decreto 942/2025</span><span class="v">productos para diagnóstico <i>in vitro</i> · sustituyó al Real Decreto 1662/2000.</span></div>
+<div class="kv"><span class="k">Real Decreto Legislativo 1/2015</span><span class="v">texto refundido de la ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS) · marco general español.</span></div>
+<div class="mnem"><b>Sustituyeron a</b> las Directivas 93/42/CEE, 90/385/CEE y 98/79/CE.</div>
+</div>
+</div>
+<div class="section-divider">1 · Condiciones para la colocación del marcado CE</div>
+<div class="card c-indigo full">
+<div class="card-header">✅ Tres condiciones encadenadas</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>① Sustantiva</h4>El producto cumple los <b>requisitos generales de seguridad y funcionamiento</b> (RGSF) del <span class="hl">Anexo I</span> que le sean aplicables según su finalidad prevista, con <b>evaluación clínica</b> en el MDR o <b>evaluación del funcionamiento</b> en el IVDR, exigible en <span class="hl">todos los casos</span> y articulada en validez científica, funcionamiento analítico y funcionamiento clínico.</div>
+<div class="trio-box"><h4>② Documental</h4>El fabricante firma la <b>declaración UE de conformidad</b>, con el contenido mínimo del <span class="hl">Anexo IV</span>, continuamente actualizada y traducida a las lenguas exigidas por los Estados miembros donde se comercialice.</div>
+<div class="trio-box"><h4>③ Formal</h4>El marcado se coloca siguiendo las <b>reglas materiales</b> de colocación del MDR, idénticas en el IVDR.</div>
+</div>
+<div class="mnem"><b>Jerarquía de control del riesgo (Anexo I):</b> 1.º eliminar o reducir por el <span class="hl">diseño</span> y la fabricación seguros → 2.º <span class="hl">medidas de protección</span> → 3.º <span class="hl">informar</span> de los riesgos residuales. La información <b>nunca</b> sustituye al diseño.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📐 Colocación material del marcado</div>
+<div class="card-body">
+<ul>
+<li><b>Visible, legible e indeleble</b> en el producto o su envase estéril —o, si no es posible, en el envase—; figura también en las instrucciones de uso y en el envase de venta.</li>
+<li>Se coloca <span class="hl">antes</span> de introducir el producto en el mercado.</li>
+<li>Si el procedimiento exige un Organismo Notificado (ON), el marcado va seguido de su <span class="hl2">número de identificación</span> de cuatro dígitos.</li>
+<li>Solo lo coloca el <b>fabricante</b> o su representante autorizado.</li>
+<li>Es el <b>único</b> marcado que certifica la conformidad con la legislación de armonización aplicable; se prohíbe cualquier otra marca que induzca a confusión sobre su significado.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🚫 Productos que no llevan marcado CE</div>
+<div class="card-body">
+<ul>
+<li><b>Productos a medida:</b> el fabricante emite su propia declaración conforme al Anexo XIII.</li>
+<li><b>Productos en investigación:</b> quedan al margen del marcado.</li>
+<li><b>Fabricación en el propio centro</b> (<i>in house</i>): los productos fabricados y utilizados por centros sanitarios de la Unión quedan exentos de los requisitos del Reglamento —salvo de los RGSF del Anexo I— si no se ceden a otra persona jurídica, se fabrican bajo un <b>sistema de gestión de la calidad</b> (SGC) apropiado y no existe equivalente comercializado que cubra la necesidad. <span class="hl2">No</span> se aplica a la fabricación a escala industrial.</li>
+</ul>
+</div>
+</div>
+<div class="card c-pink full">
+<div class="card-header">🧩 Sistemas y kits para procedimientos</div>
+<div class="card-body">
+<p>Quien combina productos con marcado CE para introducirlos en el mercado como sistema o kit <span class="hl">no coloca un marcado CE adicional</span>. En su lugar redacta una <b>declaración</b> propia.</p>
+<ul>
+<li><b>Contenido de la declaración:</b> ha verificado la compatibilidad mutua de los productos, los ha embalado con su información y ha sometido la combinación a control interno, verificación y validación; consigna su nombre y dirección.</li>
+<li><b>Kit esterilizado:</b> aplica el Anexo IX o la parte A del Anexo XI, con la intervención del ON <span class="hl2">limitada a la esterilidad</span>.</li>
+<li><b>Kit sin marcado previo:</b> si incorpora productos sin marcado CE, o la combinación no es compatible con la finalidad original, el kit se considera <span class="hl">producto por sí mismo</span>, sigue el procedimiento de evaluación que le corresponda y quien lo introduce asume las <b>obligaciones del fabricante</b>.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Clasificación: el paso previo que fija el procedimiento</div>
+<div class="card c-purple">
+<div class="card-header">🩺 Productos sanitarios — cuatro clases (Anexo VIII MDR)</div>
+<div class="card-body">
+<p><span class="tag purple">I</span><span class="tag teal">IIa</span><span class="tag amber">IIb</span><span class="tag rose">III</span> de menor a mayor riesgo, según la <b>finalidad prevista</b> y los riesgos inherentes: la clase I reúne el riesgo más bajo y la III el más alto.</p>
+<ul>
+<li><b>Subgrupos de clase I:</b> <span class="hl">Is</span> estéril, <span class="hl">Im</span> con función de medición e <span class="hl">Ir</span> instrumental quirúrgico reutilizable.</li>
+<li><b>Efecto del subgrupo:</b> pese a su bajo riesgo, exigen intervención puntual del ON, y ese dato condiciona su procedimiento.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🧪 <span>Diagnóstico <i>in vitro</i> — cuatro clases (Anexo VIII IVDR)</span></div>
+<div class="card-body">
+<p><span class="tag green">A</span><span class="tag teal">B</span><span class="tag amber">C</span><span class="tag rose">D</span> de menor a mayor riesgo.</p>
+<ul>
+<li><b>Cambio de sistema:</b> el Anexo VIII del IVDR sustituyó las <span class="hl2">listas cerradas</span> de la Directiva 98/79/CE por reglas.</li>
+<li><b>Doble riesgo ponderado:</b> las reglas atienden al riesgo para el <b>paciente</b> y al riesgo para la <b>salud pública</b>.</li>
+</ul>
+<div class="mnem"><b>Gradación común:</b> <span class="hl">I a III</span> en el MDR y <span class="hl">A a D</span> en el IVDR determinan qué procedimiento debe seguir el fabricante.</div>
+</div>
+</div>
+<div class="section-divider">3 · Procedimientos de evaluación de la conformidad — productos sanitarios</div>
+<div class="card c-indigo full">
+<div class="card-header">🗃️ La documentación técnica y qué hace cada anexo</div>
+<div class="card-body">
+<p><b>Base común de todas las vías:</b> lo que el fabricante elabora y el ON evalúa es la <span class="hl">documentación técnica</span> de los <b>Anexos II y III</b>.</p>
+<ul>
+<li><b>Anexo II — documentación técnica:</b> descripción y especificaciones del producto · información que ha de proporcionar el fabricante · diseño y fabricación · RGSF · análisis de la relación beneficio-riesgo y gestión de riesgos · verificación y validación con los datos preclínicos y clínicos.</li>
+<li><b>Anexo III — seguimiento poscomercialización:</b> plan de seguimiento poscomercialización · informes periódicos de seguridad actualizados · informe sobre el seguimiento poscomercialización.</li>
+</ul>
+<div class="duo">
+<div class="duo-box">
+<b>Anexo IX — SGC más evaluación de la documentación técnica</b>
+<ul>
+<li><b>Capítulo I:</b> el fabricante mantiene un SGC durante todo el ciclo de vida y el ON lo <b>audita</b> → <span class="hl3">certificado de evaluación del SGC</span>.</li>
+<li><b>Capítulo II:</b> evaluación de la documentación técnica (EDT) sobre <b>muestra representativa</b> en IIa y IIb, o de <b>cada</b> producto en clase III e implantables de clase IIb → <span class="hl3">certificado UE de evaluación de la documentación técnica</span>.</li>
+<li><b>Capítulo III:</b> disposiciones administrativas · conservación de la documentación <span class="hl">10 años</span> tras la última comercialización, <span class="hl">15</span> en implantables.</li>
+<li><b>Vigilancia continua:</b> auditorías de seguimiento al menos cada <span class="hl2">12 meses</span> y auditorías <b>sin previo aviso</b> al menos una vez cada <span class="hl2">5 años</span>.</li>
+</ul>
+</div>
+<div class="duo-box">
+<b>Anexo X — examen UE de tipo</b> (valida el <i>diseño</i>, no la fabricación)
+          <ul>
+<li><b>Solicitud:</b> documentación técnica de los Anexos II y III más una muestra representativa de la producción prevista, el «tipo».</li>
+<li><b>Trabajo del ON:</b> examina la documentación, <b>comprueba que el tipo se ha fabricado conforme a ella</b>, efectúa ensayos físicos o de laboratorio y revisa las pruebas clínicas del informe de evaluación clínica → informe y <span class="hl3">certificado de examen UE de tipo</span>, elaborado conforme al Anexo XII.</li>
+<li><b>Modificaciones:</b> el cambio que pueda afectar a los RGSF exige aprobación adicional y se plasma en un <span class="hl2">suplemento</span>; el cambio de <b>finalidad prevista o condiciones de uso</b>, salvo que sea una limitación, obliga a <span class="hl">nueva solicitud</span>.</li>
+<li><b>No basta por sí solo:</b> se combina obligatoriamente con el Anexo XI.</li>
+</ul>
+</div>
+</div>
+<div class="duo">
+<div class="duo-box">
+<b>Anexo XI — verificación de la conformidad del producto</b>
+<ul>
+<li><b>Parte A</b>, garantía de calidad de la producción: SGC limitado a la <b>fabricación e inspección final</b>; la solicitud incluye la documentación técnica de los tipos aprobados y copia de los certificados de examen UE de tipo → <span class="hl3">certificado UE de garantía de calidad</span>.</li>
+<li><b>Parte B</b>, verificación de los productos: el fabricante documenta los procedimientos de fabricación antes de producir —y en productos estériles se somete además al SGC para la obtención y el mantenimiento de la esterilidad—; todos los productos se examinan <b>individualmente</b> y el ON coloca su número en cada uno → <span class="hl3">certificado UE de verificación de los productos</span>.</li>
+<li><b>Vía propia de la clase IIa:</b> <span class="hl">sin examen de tipo previo</span>; el ON evalúa la documentación técnica sobre productos seleccionados de forma representativa (parte A) o verifica que los productos son conformes con ella (parte B).</li>
+</ul>
+</div>
+<div class="duo-box">
+<b>Anexo XIII — productos a medida</b>
+<ul>
+<li><b>Regla general:</b> declaración propia del fabricante, sin certificado de ON.</li>
+<li><b>Excepción:</b> los productos a medida implantables de <b>clase III</b> requieren intervención del ON sobre el SGC.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Regla de oro:</b> el Anexo X valida el <b>diseño</b> y el Anexo XI valida la <b>producción</b>, y por eso van juntos; el Anexo IX cubre ambos frentes con el SGC más la documentación técnica. Todo certificado del ON tiene validez que <b>no excede de 5 años</b>, prorrogable a solicitud del fabricante.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🧭 Combinaciones según la clase de riesgo</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Clase</th><th>Procedimiento</th><th>Organismo Notificado</th></tr>
+<tr><td><b>I</b> sin subgrupo</td><td>Autocertificación: documentación técnica (Anexos II y III) y declaración UE</td><td><span class="tag rose">No interviene</span></td></tr>
+<tr><td><b>Is / Im / Ir</b></td><td>Autocertificación con Anexo IX o Anexo XI parte A</td><td>Limitado a esterilidad, metrología o reutilización</td></tr>
+<tr><td><b>IIa</b></td><td>Anexo IX (SGC + evaluación de la documentación técnica de una muestra representativa por categoría) <i>o</i> documentación técnica (Anexos II y III) con el Anexo XI en su vía propia</td><td>Interviene</td></tr>
+<tr><td><b>IIb</b> no implantable</td><td>Anexo IX (muestra representativa por grupo genérico) <i>o</i> Anexo X más Anexo XI</td><td>Interviene</td></tr>
+<tr><td><b>IIb implantable y III</b></td><td>Anexo IX con evaluación de la documentación técnica de <b>cada</b> producto <i>o</i> Anexo X más Anexo XI</td><td>Interviene, con escrutinio reforzado</td></tr>
+<tr><td><b>A medida</b></td><td>Anexo XIII; si es implantable de clase III, además intervención sobre el SGC</td><td>Solo en implantables de clase III</td></tr>
+</table>
+<div class="mnem"><b>Anexos de un vistazo:</b> IX = SGC y evaluación de la documentación técnica · X = examen UE de tipo, el diseño · XI = verificación del producto, la producción · XIII = productos a medida.<br/><b>Examen 2025:</b> la clase I requiere ON <span class="hl">solo</span> si es estéril, tiene función de medición o es instrumental quirúrgico reutilizable.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔍 Consultas y escrutinio reforzado</div>
+<div class="card-body">
+<ul>
+<li><b>Sustancia medicinal incorporada:</b> el ON consulta a la autoridad de medicamentos o a la Agencia Europea de Medicamentos (EMA).</li>
+<li><b>Consulta de la evaluación clínica:</b> ante un <span class="hl2">Panel de Expertos</span> de la Unión, para implantables de clase III y productos activos de clase IIb destinados a administrar o retirar un medicamento.</li>
+<li><b>Designación de los ON:</b> corresponde a las <b>autoridades nacionales</b> —en España, la AEMPS—, <span class="hl2">no</span> al Grupo de Coordinación de Productos Sanitarios (MDCG), que solo coordina y asesora.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">4 · Procedimientos de evaluación de la conformidad — diagnóstico <i>in vitro</i></div>
+<div class="card c-orange full">
+<div class="card-header">🧪 Combinaciones según la clase de riesgo (IVDR)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Clase</th><th>Procedimiento</th><th>Organismo Notificado</th></tr>
+<tr><td><b>A</b> no estéril</td><td>Autocertificación: documentación técnica y declaración UE</td><td><span class="tag rose">No interviene</span></td></tr>
+<tr><td><b>A estéril</b></td><td>Interviene el ON</td><td>Limitado a los aspectos de esterilidad</td></tr>
+<tr><td><b>B</b></td><td>Anexo IX (SGC + evaluación de la documentación técnica de una muestra representativa por categoría)</td><td>Interviene</td></tr>
+<tr><td><b>C</b></td><td>Anexo IX (muestra por grupo genérico) <i>o</i> Anexo X más Anexo XI</td><td>Interviene</td></tr>
+<tr><td><b>D</b></td><td>Opciones de la clase C con controles reforzados: verificación del funcionamiento declarado por un <span class="hl">Laboratorio de Referencia de la Unión Europea</span> (EURL) y, si no existen especificaciones comunes y es la primera certificación de ese tipo de producto, consulta a un <span class="hl2">Panel de Expertos</span></td><td>Interviene, con EURL</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">⭐ Particularidades del IVDR</div>
+<div class="card-body">
+<ul>
+<li><b>Autodiagnóstico y asistencia al paciente:</b> los productos de autodiagnóstico y los de uso en el lugar de asistencia al paciente (<i>near-patient</i>) siguen un procedimiento específico de evaluación de la documentación técnica, en las clases B, C y D.</li>
+<li><b>Selección terapéutica:</b> las pruebas diagnósticas asociadas a un medicamento (diagnósticos complementarios) obligan al ON a consultar a una autoridad de medicamentos designada o a la EMA.</li>
+<li><b>Transparencia:</b> el fabricante elabora un <b>resumen sobre seguridad y funcionamiento</b> para los productos de clase C y D.</li>
+</ul>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">📏 Normas armonizadas de soporte</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>UNE-EN ISO 13485</h4>Sistema de gestión de la calidad de los productos sanitarios.</div>
+<div class="duo-box"><h4>UNE-EN ISO 14971</h4>Gestión de riesgos de los productos sanitarios.</div>
+</div>
+<p style="margin-top:8px">La referencia a normas armonizadas comprende además las <b>monografías de la Farmacopea Europea</b> publicadas en el Diario Oficial, en particular las de <span class="hl">suturas quirúrgicas</span> y las de <span class="hl">interacción entre medicamentos y materiales</span> de los productos que sirven de recipiente.</p>
+<div class="mnem"><b>Alcance de la presunción:</b> cumplir una norma armonizada da presunción de conformidad <span class="hl2">solo</span> respecto de los requisitos que la norma cubre, no de todas las obligaciones del fabricante.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Síntesis</div>
+<div class="card-body">
+<ul>
+<li>El marcado CE exige cumplir el <b>Anexo I</b>, firmar la <b>declaración UE</b> y respetar las <b>reglas de colocación</b>.</li>
+<li>El procedimiento que conduce a esa conformidad se <b>gradúa por la clase de riesgo</b>: I a III en el MDR, A a D en el IVDR.</li>
+<li>El control del ON, los <b>Paneles de Expertos</b> y el <b>EURL</b> crecen con el riesgo del producto.</li>
+<li>La <b>autocertificación</b> se reserva a la clase I sin subgrupo y a la clase A no estéril.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexo de repaso · material para el cuarto ejercicio</div>
+<div class="card c-blue full">
+<div class="card-header">📜 Contenido de la declaración UE de conformidad (Anexo IV MDR)</div>
+<div class="card-body">
+<ul>
+<li>Nombre o marca registrada y <span class="hl">número de registro único</span> (SRN) del fabricante y, en su caso, del representante autorizado, con la dirección de contacto.</li>
+<li>Declaración de que se emite bajo la <span class="hl">exclusiva responsabilidad</span> del fabricante.</li>
+<li><span class="hl">UDI-DI básico</span>, el identificador único del producto.</li>
+<li>Denominación, nombre comercial, código o referencia inequívoca del producto y su finalidad prevista.</li>
+<li>Clase de riesgo conforme al Anexo VIII.</li>
+<li>Declaración de conformidad con el Reglamento y con la demás legislación de la Unión aplicable.</li>
+<li>Referencia a las especificaciones comunes utilizadas.</li>
+<li>En su caso, nombre y número de identificación del ON, procedimiento de evaluación seguido e identificación de los certificados expedidos.</li>
+<li>En su caso, información adicional.</li>
+<li>Lugar y fecha, nombre y cargo del firmante y firma.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">⏳ Régimen transitorio de los certificados</div>
+<div class="card-body">
+<p>Los productos con certificado expedido conforme a las Directivas 90/385/CEE o 93/42/CEE pueden introducirse en el mercado hasta:</p>
+<ul>
+<li><span class="hl">31 de diciembre de 2027</span> — clase III e implantables de clase IIb, salvo la lista de productos excluidos: suturas, grapas, obturaciones dentales, ortodoncia, coronas, tornillos, cuñas, placas, cables, alfileres, clips y conexiones.</li>
+<li><span class="hl">31 de diciembre de 2028</span> — resto de clase IIb, clase IIa y clase I estéril o con función de medición.</li>
+</ul>
+<p style="margin-top:6px"><b>Condiciones acumulativas:</b></p>
+<ul>
+<li>seguir cumpliendo la Directiva;</li>
+<li>sin cambios significativos de diseño ni de finalidad;</li>
+<li>sin riesgo inaceptable;</li>
+<li>SGC implantado a más tardar el 26 de mayo de 2024;</li>
+<li>solicitud formal al ON antes del 26 de mayo de 2024;</li>
+<li>acuerdo escrito firmado antes del 26 de septiembre de 2024.</li>
+</ul>
+<div class="mnem">Los productos a medida implantables de clase III podían introducirse sin certificado de ON hasta el <span class="hl2">26 de mayo de 2026</span> con esas mismas solicitud y acuerdo. Base: Reglamento (UE) 2023/607, que modificó el régimen transitorio del MDR.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🎯 Reglas de clasificación que aparecen en los casos prácticos</div>
+<div class="card-body">
+<ul>
+<li><b>Regla 10</b> — productos activos de diagnóstico y vigilancia: clase <span class="hl">IIa</span>; pasan a <span class="hl">IIb</span> si vigilan parámetros fisiológicos vitales cuya variación suponga peligro inmediato —función cardíaca, respiración, sistema nervioso central— o si diagnostican en situación de peligro inmediato. Un tensiómetro digital es clase IIa.</li>
+<li><b>Regla 14</b> — productos que incorporan como parte integrante una sustancia medicinal de acción accesoria: clase <span class="hl">III</span>, por ejemplo el cemento óseo con gentamicina.</li>
+<li><b>Regla 15</b> — productos anticonceptivos o de prevención de enfermedades de transmisión sexual: clase <span class="hl">IIb</span>, salvo los implantables o invasivos de uso prolongado, que son clase <span class="hl">III</span>, por ejemplo un dispositivo intrauterino.</li>
+<li><b>Controversias de clasificación</b> — si fabricante y ON discrepan sobre la aplicación del Anexo VIII, decide la <span class="hl2">autoridad competente del Estado miembro del domicilio social del fabricante</span>, que notifica su decisión al MDCG y a la Comisión.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 82 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (UE) 2017/745 (MDR) · Reglamento (UE) 2017/746 (IVDR) · Reglamento (UE) 2023/607 · Reglamento (CE) 765/2008 · Real Decreto 192/2023 · Real Decreto 942/2025 · Real Decreto Legislativo 1/2015 · UNE-EN ISO 13485 y UNE-EN ISO 14971.</p>
+</body></html>

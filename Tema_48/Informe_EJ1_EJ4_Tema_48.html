@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 48 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935} .tag.vet{background:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 48 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Validación de métodos analíticos. Nomenclatura y metodología. Normas de referencia aplicables a medicamentos de uso humano y veterinarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Química y Tecnología Farmacéutica</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Segundo, analiza el <b>EJ4</b> (caso práctico del área de Química) y resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 48. Tercero, <b>comprueba si el modelo de examen permite responder</b> a esas preguntas.</p>
+
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Validación (concepto y parámetros)</h4>Validar = demostrar que el método es <span class="hl">apto para el fin previsto</span> (<i>fit for purpose</i>). Definiciones de los <b>parámetros / características de desempeño</b>: <span class="hl">especificidad/selectividad, exactitud, precisión (repetibilidad, intermedia, reproducibilidad), rango, DL, QL, robustez</span>. Parámetros exigibles <b>según el tipo de ensayo</b> (identificación / valoración / cuantificación de impurezas / ensayo límite). Es el eje más preguntado del EJ1.</div>
+<div class="card p"><h4>② Nomenclatura y metodología</h4><b>ICH Q2(R2)</b> (deroga Q2(R1)): cambio clave = <span class="hl2">suprime la «linealidad» como parámetro y la integra en el rango</span>. Metodología del estudio (protocolo/informe, enfoque combinado exactitud-precisión), <b>rango notificable</b>. <b>Verificación</b> de métodos de Farmacopea vs. <b>validación</b> de métodos propios. <i>El desarrollo y ciclo de vida del método (ICH Q14: ATP, PAR, MODR, condiciones establecidas) completa el apartado «nomenclatura» del título, pero <b>no se ha preguntado en ningún examen 2022–2025</b>; es riesgo prospectivo, no materia ya evaluada.</i></div>
+<div class="card a"><h4>③ Normas de referencia (humano / veterinario)</h4>Humano: <b>ICH Q2(R2)</b> y <b>Q14</b>, apoyadas en <b>Q6A/Q6B</b> (especificaciones) y <b>M4Q</b> (CTD). Veterinario: <b>VICH GL1</b> (definición) y <b>GL2</b> (metodología) —conservan la linealidad—, y <b>GL49</b> (validación de métodos de residuos). Comunes: <b>Ph. Eur.</b> y <b>Real Farmacopea Española (RFE)</b>, de obligado cumplimiento (RD 294/1995; RDL 1/2015).</div>
+<div class="card g"><h4>Conceptos transversales</h4>Dónde vive la validación en el <b>expediente CTD</b> (3.2.S.4.3 / 3.2.P.5.3; intermedios en 3.2.S.2.4). Qué es una <b>especificación</b> (ICH Q6A). <b>Patrones de referencia</b> (CRS de Ph. Eur., estándar primario/secundario). <b>Competencia del laboratorio</b>: UNE-EN ISO/IEC 17025, acreditación ENAC, intercomparaciones (G-ENAC-14). Idoneidad del sistema (SST).</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 48, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<p class="legend">Calibración: las preguntas de <b>2025</b> (especialidad ya fusionada) pesan más. El buscador arrastra por solape de términos («método analítico», «validación», «medicamentos de uso humano y veterinario») muchas preguntas de <b>autorización (descentralizado, RMR), esterilización, farmacovigilancia, BPC, biosimilares y productos sanitarios</b> que pertenecen a otros temas: se descartan y se listan al final.</p>
+<h3>Eje ① · Parámetros de validación y su definición</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q74 <span class="tag core">EJE ①</span> <span class="tag y2025">2025</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la Guía ICH Q2(R2) de validación de procedimientos analíticos, indique la opción que aplica al parámetro exactitud:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es la mínima cantidad de analito en una muestra que puede ser detectada</button>
+<button onclick="qz(this)">B) Es directamente proporcional a la concentración de analito en la muestra</button>
+<button onclick="qz(this)">C) Se expresa, generalmente, como la varianza, la desviación estándar o el coeficiente de variación de una serie de medidas</button>
+<button data-correct="1" onclick="qz(this)">D) Grado de concordancia entre el valor aceptado como valor verdadero o como valor de referencia aceptado y el valor o conjunto de valores medidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: el modelo define exactitud como «proximidad entre el valor hallado y el verdadero o de referencia».</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q97 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía ICH Q2(R1) «Validation of Analytical Procedures: Text and Methodology», la robustez de un método analítico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Expresa el grado de concordancia o de dispersión, entre una serie de medidas obtenidas de preparaciones múltiples de una misma muestra homogénea bajo las condiciones prescritas</button>
+<button onclick="qz(this)">B) Es la habilidad de evaluar inequívocamente el analito en presencia de otros componentes potencialmente presentes</button>
+<button data-correct="1" onclick="qz(this)">C) Es la medida de su capacidad para permanecer inalterado ante pequeñas pero deliberadas modificaciones en los parámetros del método, proporcionando una idea de su confiabilidad en su empleo en rutina</button>
+<button onclick="qz(this)">D) Expresa el grado de concordancia entre el valor encontrado y el valor aceptado como verdadero o un valor de referencia aceptado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta (distractores útiles: A = precisión, B = especificidad, D = exactitud).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q86 <span class="tag core">EJE ①</span> <span class="tag vet">VETERINARIO</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la directriz VICH GL1 sobre validación de métodos analíticos, la capacidad de un método analítico de no verse afectado por variaciones pequeñas en métodos paramétricos indicando su fiabilidad en condiciones normales de uso, es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Exactitud</button>
+<button onclick="qz(this)">B) Precisión</button>
+<button onclick="qz(this)">C) Linealidad</button>
+<button data-correct="1" onclick="qz(this)">D) Robustez</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: el modelo trata VICH GL1/GL2 con los mismos parámetros que ICH Q2.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q87 <span class="tag core">EJE ①</span> <span class="tag vet">VETERINARIO</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la directriz VICH GL1 sobre validación de métodos analíticos, la capacidad de un método analítico de obtener resultados (dentro de un determinado rango) que sean directamente proporcionales a la concentración (cantidad) de analito en la muestra, se denomina:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Límite de detección</button>
+<button data-correct="1" onclick="qz(this)">B) Linealidad</button>
+<button onclick="qz(this)">C) Precisión</button>
+<button onclick="qz(this)">D) Robustez</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta y matiz clave del tema: en <b>VICH GL1/GL2</b> (esquema de Q2(R1)) la <b>linealidad sigue siendo parámetro independiente</b>; en la vigente ICH Q2(R2) se integra en el rango. Justo la diferencia humano/veterinario del modelo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q79 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se ha desarrollado un método analítico para la determinación de un disolvente residual en un producto terminado. En la validación de dicho método se indica el límite de detección (LOD), ¿qué otro parámetro es necesario incluir en el informe de validación del método analítico?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Exactitud</button>
+<button data-correct="1" onclick="qz(this)">B) Especificidad</button>
+<button onclick="qz(this)">C) Precisión intermedia</button>
+<button onclick="qz(this)">D) Repetibilidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: es un <b>ensayo límite</b> (LOD) → el modelo fija que exige <b>especificidad + DL</b>; no se piden exactitud ni precisión porque no cuantifica.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (reserva) · Inspección · Q86 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al enfoque usado para la determinación del límite de cuantificación en la validación de un método analítico, NO se encuentra:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La evaluación visual</button>
+<button onclick="qz(this)">B) La curva de calibración</button>
+<button onclick="qz(this)">C) La desviación estándar de la respuesta y la pendiente</button>
+<button data-correct="1" onclick="qz(this)">D) La reproducibilidad entre laboratorios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta tras la actualización del modelo: el §1.2 enumera ahora los enfoques del DL/QL (evaluación visual, señal/ruido 3:1 y 10:1, σ/pendiente); la reproducibilidad interlaboratorio no es uno de ellos.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q75 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El límite de detección de un método analítico instrumental se define como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La capacidad para discriminar entre pequeñas concentraciones de analito</button>
+<button onclick="qz(this)">B) La ordenada en el origen de la recta de calibrado</button>
+<button onclick="qz(this)">C) La concentración mínima de analito que puede cuantificarse sin error</button>
+<button data-correct="1" onclick="qz(this)">D) La concentración de analito que proporciona una señal instrumental diferente de la señal del blanco o señal de fondo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q91 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes NO es una medida de la precisión de un método analítico de control en la calidad de un medicamento veterinario:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Exactitud</button>
+<button onclick="qz(this)">B) Precisión intermedia</button>
+<button onclick="qz(this)">C) Reproducibilidad</button>
+<button onclick="qz(this)">D) Repetibilidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q105 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De entre las siguientes opciones, indicar la que aplica al parámetro especificidad según la Guía ICH Q2(R1) de validación de procedimientos analíticos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La concentración de analito que proporciona una señal instrumental diferente de la señal del blanco o señal de fondo</button>
+<button data-correct="1" onclick="qz(this)">B) La capacidad de detectar inequívocamente el analito en presencia de componentes que puedan estar presentes en la muestra</button>
+<button onclick="qz(this)">C) La capacidad dentro de un rango, de obtener resultados directamente proporcionales a la concentración de analito en la muestra</button>
+<button onclick="qz(this)">D) Es la mínima cantidad de analito en una muestra que puede ser detectada cuantitativamente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q89 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El límite de detección de un método analítico instrumental se define como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La capacidad para discriminar entre pequeñas concentraciones de analito</button>
+<button onclick="qz(this)">B) La ordenada en el origen de la recta de calibrado</button>
+<button onclick="qz(this)">C) La concentración mínima de analito que puede cuantificarse sin error</button>
+<button data-correct="1" onclick="qz(this)">D) La concentración de analito que proporciona una señal instrumental diferente de la señal del blanco o señal de fondo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ① · Parámetros exigibles según el tipo de ensayo</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q79 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía «ICH Q2(R1) Guideline on Validation of Analytical Procedures», en el estudio de validación del método analítico utilizado en la valoración del principio activo, indique el listado completo de parámetros a considerar:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificidad, rango y precisión</button>
+<button data-correct="1" onclick="qz(this)">B) Especificidad, rango, exactitud y precisión</button>
+<button onclick="qz(this)">C) Rango, exactitud y precisión</button>
+<button onclick="qz(this)">D) Especificidad, rango, exactitud y límite de cuantificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: el modelo desarrolla la tabla «parámetros exigibles por tipo de ensayo» → valoración: especificidad, rango, exactitud y precisión (sin límite inferior porque se trabaja cerca del 100 %).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (reserva) · Med. Biológicos · Q92 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En la validación de un procedimiento analítico (cuantitativo, HPLC) para el control de productos de degradación en un medicamento que contiene un antibiótico obtenido por fermentación, ¿cuál de las siguientes afirmaciones es FALSA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los parámetros de validación que se deberían estudiar se recogen en la ICH Q2R1</button>
+<button data-correct="1" onclick="qz(this)">B) Los parámetros de validación que se deberían estudiar se recogen en la ICH Q2R1, junto con los criterios de aceptación correspondientes</button>
+<button onclick="qz(this)">C) El límite de cuantificación se relaciona con el umbral de información (reporting threshold) que se debe aplicar</button>
+<button onclick="qz(this)">D) La idoneidad del sistema (SST) debe comprobarse antes de realizar cualquier análisis</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: matiz importante — ICH Q2 fija <b>qué</b> parámetros estudiar, pero <b>no</b> los criterios de aceptación (esos derivan de la especificación / del uso previsto).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q101 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En la validación de un procedimiento analítico para la cuantificación de impurezas y/o productos de degradación, que característica de validación es absolutamente necesaria tener en cuenta:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Exactitud</button>
+<button data-correct="1" onclick="qz(this)">B) Límite de cuantificación</button>
+<button onclick="qz(this)">C) Especificidad</button>
+<button onclick="qz(this)">D) Precisión Intermedia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Nomenclatura, metodología y verificación vs. validación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q114 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Para los métodos de cromatografía de líquidos descritos en las monografías de Farmacopea Europea que hacen referencia al capítulo general 2.2.46 «Chromatographic Separation Techniques»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No se puede realizar ningún ajuste en las condiciones cromatográficas, puesto que los métodos han sido ya validados durante la elaboración de la monografía</button>
+<button data-correct="1" onclick="qz(this)">B) Se pueden realizar ajustes siempre y cuando no se realicen modificaciones fundamentales de los métodos analíticos descritos</button>
+<button onclick="qz(this)">C) Si se realizan ajustes distintos a los indicados en el capítulo general 2.2.46, se deben justificar sin necesidad de realizar una re-validación del método</button>
+<button onclick="qz(this)">D) Está permitido realizar ajustes múltiples sin necesidad de ser evaluados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: el modelo explica que los métodos de Ph. Eur. se consideran validados y solo se <b>verifican</b>; los ajustes dentro de 2.2.46 se admiten sin revalidar mientras no haya modificación fundamental.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q96 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Dónde podemos encontrar la fecha de re-análisis o caducidad de un lote de un patrón de referencia de Farmacopea Europea?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Exclusivamente en la etiqueta que acompaña al envase del patrón</button>
+<button onclick="qz(this)">B) Exclusivamente en el certificado analítico que acompaña al patrón</button>
+<button onclick="qz(this)">C) Tanto en el envase, como en el certificado analítico que acompañan al patrón</button>
+<button data-correct="1" onclick="qz(this)">D) La validez del lote se consulta en una base de datos de Farmacopea Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">⚠ Detalle hiper-específico de los patrones EDQM (CRS): la validez se consulta en la base de datos del EDQM. No está en el modelo (ver §5, descartable en 60 min).</div>
+</div>
+<h3>Eje ③ · Normas de referencia: especificaciones (ICH Q6A/Q6B) y RFE</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q78 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía «ICH Topic Q6A Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances» una especificación se define como:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Una lista de ensayos, referencias a procedimientos analíticos y criterios de aceptación apropiados</button>
+<button onclick="qz(this)">B) Una lista de ensayos, referencias a procedimientos analíticos, criterios de aceptación apropiados y resultados</button>
+<button onclick="qz(this)">C) Una lista de ensayos y criterios de aceptación apropiados que pueden ser límites numéricos, rangos u otros criterios para los ensayos descritos</button>
+<button onclick="qz(this)">D) Una lista de ensayos y referencias a procedimientos analíticos que la sustancia activa debe cumplir</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: la introducción del modelo da la definición literal de especificación (lista de ensayos + referencias a procedimientos analíticos + criterios de aceptación).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química · Q77 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes aspectos NO forma parte de la definición de especificación de medicamentos de acuerdo a la «ICH Q6A Specifications…»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Lista de ensayos</button>
+<button onclick="qz(this)">B) Referencia a los métodos analíticos</button>
+<button data-correct="1" onclick="qz(this)">C) Referencia de la acreditación de ENAC</button>
+<button onclick="qz(this)">D) Criterios de aceptación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: misma definición ICH Q6A (los tres elementos), el distractor mezcla acreditación de laboratorio (ISO 17025/ENAC), que es otra cosa.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q88 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones NO es conforme a la guía ICH Q6B de Especificaciones?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las especificaciones son una lista de tests, referencias a procedimientos analíticos y criterios de aceptación apropiados que son límites numéricos, rangos u otros criterios para esos tests</button>
+<button onclick="qz(this)">B) Las especificaciones son propuestas y justificadas por el fabricante y aprobadas por las autoridades regulatorias</button>
+<button data-correct="1" onclick="qz(this)">C) En el caso de productos biotecnológicos, las especificaciones de liberación del producto final son suficientes para tener una estrategia de control adecuada que asegure la calidad y consistencia del medicamento</button>
+<button onclick="qz(this)">D) Las especificaciones del principio activo se escogen de entre los estudios realizados en la caracterización, y su objetivo es confirmar la calidad de los lotes producidos de principio activo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta: el modelo remite Q6B como contraparte biotecnológica de Q6A; en biológicos las especificaciones de liberación no bastan (la estrategia de control abarca proceso y caracterización).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q88 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 294/1995, por el que se regula la Real Farmacopea Española…, NO es una especificación de las sustancias medicinales y excipientes destinados a uso humano y veterinario de la Real Farmacopea Española:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los métodos de ensayo y analíticos que permiten el control de calidad</button>
+<button onclick="qz(this)">B) Los medios que permiten su identificación</button>
+<button onclick="qz(this)">C) Las normas especiales del etiquetado</button>
+<button data-correct="1" onclick="qz(this)">D) La información al paciente o, en caso de medicamentos veterinarios, al veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">⚠ Parcial: el modelo cita la RFE como norma de referencia común, pero <b>no enumera</b> qué integra una «especificación» de la RFE (métodos, identificación, etiquetado). Se acierta con lógica. Ver §5.</div>
+</div>
+<h3>Transversal · Engarce con el CTD y competencia del laboratorio</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química · Q61 <span class="tag core">CTD 3.2.S</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto a la información requerida en el apartado 3.2.S.2.4 sobre los intermedios de reacción en la fabricación de una sustancia activa, indique la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe presentarse información de la calidad y el control de los intermedios aislados</button>
+<button onclick="qz(this)">B) Se debe presentar información sobre su caracterización</button>
+<button onclick="qz(this)">C) Los métodos analíticos deberán estar correctamente validados, o presentar justificación en caso contrario</button>
+<button data-correct="1" onclick="qz(this)">D) Los datos de validación de métodos analíticos deben presentarse en todos los casos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta por la lógica del modelo (método propio → se valida <b>o se justifica</b>; no siempre se aportan datos completos de validación de los intermedios). El apartado exacto 3.2.S.2.4 es engarce CTD.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q99 <span class="tag core">ISO 17025</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según indica la guía G-ENAC-14, Rev 1, «Guía sobre la participación en programas de intercomparaciones», mediante la participación en ejercicios de intercomparación los laboratorios pueden demostrar que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los métodos analíticos están validados</button>
+<button onclick="qz(this)">B) Los equipos están calibrados</button>
+<button data-correct="1" onclick="qz(this)">C) Se mantiene la competencia técnica del laboratorio</button>
+<button onclick="qz(this)">D) Se mantiene la confidencialidad del laboratorio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">⚠ Transversal (competencia del laboratorio, ISO/IEC 17025 / ENAC): no es validación de método stricto sensu. No está en el modelo; pertenece al eje transversal. Ver §5.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q93 <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto a la validación de los métodos analíticos propuestos para el control de un producto en fase de investigación, indique la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe incluirse la validación de los mismos en el expediente, independientemente de la fase del desarrollo del producto en fase de investigación</button>
+<button onclick="qz(this)">B) Debe incluirse la validación de los mismos en el expediente, para los productos en fase I y II</button>
+<button data-correct="1" onclick="qz(this)">C) No es necesario incluir la validación de los mismos en el expediente, para los productos en fase I</button>
+<button onclick="qz(this)">D) No es necesario incluir la validación de los mismos en el expediente, para los productos en fase II</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="note"><b>Lectura para el opositor:</b> el EJ1 del tema se juega, sobre todo, en el <b>eje ①</b>: (1) <b>definir cada parámetro</b> (los distractores intercambian exactitud/precisión/especificidad/robustez); (2) saber <b>qué parámetros exige cada tipo de ensayo</b> (identificación→especificidad; valoración→especificidad+rango+exactitud+precisión; impurezas cuantitativas→+QL; ensayo límite→especificidad+DL); (3) el matiz <b>humano/veterinario</b>: VICH GL1/GL2 conservan la <b>linealidad</b> como parámetro, ICH Q2(R2) la integra en el rango. La <b>especificación</b> (Q6A) y la <b>RFE</b> completan el eje ③.</div>
+<h3>Descartadas (ruido del buscador — pertenecen a otros temas)</h3>
+<p class="legend">Aparecen entre las candidatas por compartir términos, pero su contenido es de otro tema; no se resuelven aquí:</p>
+<ul class="legend">
+<li><b>Autorización de medicamentos</b> (Tema 27/otros): 2024·Quim·53 y 2024·MedVet·60 (procedimiento descentralizado), 2023·Quim·53 y 2025·Garantías·51 (reconocimiento mutuo).</li>
+<li><b>Esterilización / esterilidad</b> (Tema 46): 2022·Quim·73 (calor seco), 2023·Quim·73 (guía EMA esterilización), 2024·MedVet·87 (procesos de esterilización), 2023·Insp·58 (gases medicinales).</li>
+<li><b>Buenas Prácticas Clínicas</b> (Tema 34): 2023·Insp·113 y 2025·Garantías·48 (ICH E6), 2022·MedVet·105 (BPC veterinaria).</li>
+<li><b>Farmacovigilancia</b> (2024·FV·129, estudios de utilización), <b>biosimilares/comparabilidad</b> (2022·MedBio·90, 2023·MedBio·89), <b>QP declaration</b> (2024·Quim·62), <b>autorización de lotes de vacunas</b> (2024·Insp·86), <b>productos sanitarios/cosméticos</b> (2023·ProdSan·59, 2022·ProdSan·91 y 120), <b>procedimientos comunitarios de inspección</b> (2022·Insp·128), <b>eficacia EMA artritis</b> (2022·EvalCli·107).</li>
+</ul>
+
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span> 2024·Quim·103</div>
+<div class="quiz-q">De acuerdo con la guía de EDQM, PA/PH/OMCL (13) 82 R5 “Validation/ Verification of Analytical Procedures”, los nuevos métodos analíticos desarrollados en los laboratorios pertenecientes a la Red Europea de Laboratorios Oficiales de Control de Medicamentos (OMCL):</div>
+<div class="quiz-opts" data-correct="B">
+<button data-opt="A" onclick="answer(this)">A) No requieren una validación formal</button>
+<button data-opt="B" onclick="answer(this)">B) Requieren una validación formal</button>
+<button data-opt="C" onclick="answer(this)">C) Requieren una validación formal si los métodos están publicados en Farmacopea Europea</button>
+<button data-opt="D" onclick="answer(this)">D) Es suficiente con llevar a cabo la verificación del método en las condiciones de uso</button>
+</div>
+<button class="quiz-reset" onclick="resetQ(this)">↺ Reintentar</button>
+</div>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El EJ4 del área de <b>Química y Tecnología Farmacéutica</b> es un <b>caso integrado</b>: un medicamento ficticio del que se recorre todo el expediente de calidad (CEP, disolventes residuales, nitrosaminas, estabilidad, especificaciones, disolución, ISO 17025…). El Tema 48 <b>no ocupa el caso entero</b>, pero es de los que más aparece: en los <b>tres años</b> hay al menos una sub-pregunta que pide <b>qué se debe validar de un método analítico y cómo describirlo</b>. El resto pertenece a otros temas.</p>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 48</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · Aempsina Dorvir 0,4 mg (síntesis química, comp. liberación prolongada)</td><td><b>P1</b> (1.ª parte): en un EC fase III no se presenta la validación de los métodos de control del producto terminado → ¿procede alguna consideración? <i>Engarce</i>: la <b>regla de validación</b> es del Tema 48, pero el detalle de «qué exige un IMPD de fase III» / validación adecuada a la fase es de <b>ensayos clínicos (Tema 15)</b>. · <b>P10</b>: técnicas para identificar la sustancia activa en un complemento alimenticio y <b>grado de validación requerido</b>.</td><td>① + engarce T15</td></tr>
+<tr><td><b>2023</b> · Alzheimina HCl OPOS 10 mg comprimidos (EFG)</td><td><b>P4</b> — el ensayo de disolventes residuales por CG es un <b>ensayo límite</b>: a) información mínima de la descripción del método; b) <span class="hl">características mínimas a validar y sus procedimientos</span>. Es el punto donde el Tema 48 se resuelve de verdad.</td><td>①/②</td></tr>
+<tr><td><b>2024</b> · Luverter 100 mg comprimidos recubiertos</td><td><b>P6</b> — en base a <span class="hl">ICH Q2(R2)</span>, parámetros de validación del método de cromatografía líquida del ensayo de disolución. · <b>P7</b>: qué condiciones cromatográficas faltan en un método incompleto para poder ejecutarlo.</td><td>①/②</td></tr>
+</tbody>
+</table>
+<p class="legend">El grueso de cada caso (CEP y calidad de la sustancia activa, polimorfismo, disolventes residuales clase 2/3, nitrosaminas y su AI, ICP-MS, estabilidad ICH Q1, disolución Ph. Eur. 2.9.3, ISO/IEC 17025, estándares primario/secundario, QP declaration) pertenece a <b>otros temas</b> y se lista pero no se resuelve aquí.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales (ver pie). Cada respuesta cita, al pie, la norma o guía habilitante.</p>
+<div class="case-head">
+<h3>Caso 2023 — Alzheimina HCl 10 mg comprimidos (EFG)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Solicitud de autorización por procedimiento nacional de <b>Alzheimina HCl OPOS 10 mg comprimidos</b> (EFG); dosis máxima diaria 20 mg. La sustancia activa se sintetiza con acetona, metanol, etanol y tolueno como disolventes. La sub-pregunta <b>P4</b> parte de que el <b>ensayo de disolventes residuales se realiza por Cromatografía de Gases (CG) y es un ensayo límite</b>, y pide: (a) la <b>información mínima</b> que debe incluir la descripción del método para poder ejecutarlo; (b) las <b>características mínimas</b> a evaluar en su validación y los <b>procedimientos</b> para hacerlo.</div>
+<div class="ans"><h4>P4 · Método de disolventes residuales: descripción y validación como ensayo límite</h4>
+<p><b>a) Información mínima de la descripción del método.</b></p>
+<p>Para que el método sea <b>reproducible</b>, la descripción debe permitir a un tercer laboratorio ejecutarlo sin ambigüedad. Como mínimo:</p>
+<ul>
+<li><b>Reactivos, patrones y muestras:</b> disolventes a controlar (acetona, etanol, tolueno; y justificación sobre metanol), patrón(es) de referencia y preparación de las soluciones de muestra, patrón y blanco.</li>
+<li><b>Equipo y columna:</b> cromatógrafo de gases con detector (habitualmente <b>FID</b>), tipo y dimensiones de la columna y fase estacionaria; técnica de introducción de muestra (p. ej. <b>espacio de cabeza / headspace</b>).</li>
+<li><b>Condiciones cromatográficas:</b> gas portador y caudal, programa de temperaturas (horno, inyector y detector), relación de <i>split</i>, volumen de inyección.</li>
+<li><b>Idoneidad del sistema (SST)</b> y criterios de aceptación; forma de <b>cálculo</b> e informe del resultado frente al límite.</li>
+</ul>
+<p><b>b) Características a validar en un ensayo límite.</b></p>
+<p>Un <b>ensayo límite de impurezas</b> no cuantifica: solo decide si el disolvente supera un umbral (pasa/no pasa). Por eso, según la tabla de parámetros por tipo de ensayo, se exigen <b>solo dos</b>:</p>
+<ul>
+<li><b>Especificidad / selectividad</b> — demostrar que el pico del disolvente se distingue inequívocamente de la matriz y de los demás disolventes; procedimiento: análisis de blancos, muestra sin analito y muestra enriquecida (<i>spike</i>) al nivel del límite, comprobando resolución frente a interferencias.</li>
+<li><b>Límite de detección (DL)</b> — confirmar que el método detecta el disolvente <b>a la concentración del límite</b>; procedimientos admitidos: <b>evaluación visual</b>, <b>relación señal/ruido</b> (≈ 3:1) o cálculo a partir de la <b>desviación estándar de la respuesta y la pendiente</b> de la recta.</li>
+</ul>
+<p>No se piden exactitud, precisión ni rango/linealidad, porque el ensayo no mide cantidad. (Si se convirtiera en cuantitativo, pasaría a exigir los parámetros de la valoración más el <b>QL</b>.)</p>
+<div class="fund"><b>Fundamento:</b> ICH Q2(R2) y su contraparte veterinaria VICH GL2 (metodología de validación e idoneidad del sistema); requisitos de un método cromatográfico de la Farmacopea Europea (cap. 2.2.28/2.2.46). Límites de disolventes residuales conforme a ICH Q3C · ICH Q2(R2) — parámetros exigibles al «ensayo límite» (especificidad + DL) y métodos de determinación del DL; VICH GL1/GL2 para el equivalente veterinario.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2024 — Luverter 100 mg comprimidos recubiertos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Solicitud de autorización por procedimiento nacional de <b>Luverter 100 mg comprimidos recubiertos</b> (dosis máxima diaria 100 mg). <b>P6</b> pide, en base a <b>ICH Q2(R2)</b>, los parámetros de validación del método de <b>cromatografía líquida empleado en el ensayo de disolución</b>. <b>P7</b> aporta un método con equipo, columna (C8 5 µm), temperatura de horno (30 ℃) e inyector (10 ℃) y pide qué <b>condiciones cromatográficas faltan</b> para poder ejecutar el ensayo.</div>
+<div class="ans"><h4>P6 · Parámetros de validación del método de disolución según ICH Q2(R2)</h4>
+<p>El ensayo de disolución cuantifica por cromatografía líquida el principio activo liberado: es un <b>procedimiento cuantitativo</b>, que la guía del Consejo Internacional para la Armonización (ICH) Q2(R2), de validación de procedimientos analíticos, trata como una valoración. Su ejemplo para la disolución de una forma de liberación inmediata concreta estos parámetros:</p>
+<ul>
+<li><b>Especificidad o selectividad.</b> Los excipientes y el medio de disolución no interfieren en la cuantificación del principio activo.</li>
+<li><b>Rango.</b> Validación del modelo de calibración, con su linealidad, desde Q − 45 % de la dosis más baja hasta el 130 % de la más alta si la especificación es de un punto; con Q = 75 %, del 30 % al 130 %. En la guía revisada, la respuesta dentro del rango engloba la antigua linealidad.</li>
+<li><b>Exactitud.</b> Recuperación de cantidades conocidas del material de referencia añadidas al vaso con la mezcla de excipientes en el medio de disolución.</li>
+<li><b>Precisión.</b> Repetibilidad y precisión intermedia sobre una muestra homogénea, por ejemplo varias alícuotas del mismo vaso con el comprimido ya disuelto.</li>
+</ul>
+<p>Los límites de detección y de cuantificación se validan solo si se esperan concentraciones próximas al límite de cuantificación. La robustez, incluida la estabilidad de las preparaciones de muestra y de los reactivos, se evalúa habitualmente durante el desarrollo, antes del estudio de validación.</p>
+<div class="fund"><b>Fundamento:</b> ICH Q2(R2), validación de procedimientos analíticos (características de una valoración; intervalo para la disolución; ejemplo de la tabla 5, disolución con cromatografía líquida de una forma de liberación inmediata; robustez).</div></div>
+<div class="ans"><h4>P7 · Condiciones cromatográficas que faltan para ejecutar el método</h4>
+<p>El apartado da el equipo, la columna C8 de 5 µm y las temperaturas del horno y del inyector. Para ejecutar el ensayo faltan:</p>
+<ul>
+<li>dimensiones de la columna, longitud y diámetro interno;</li>
+<li>composición de la fase móvil, con el tampón, su concentración y su pH, el disolvente orgánico y la proporción;</li>
+<li>modo de elución, isocrática o en gradiente con su programa;</li>
+<li>caudal;</li>
+<li>volumen de inyección;</li>
+<li>longitud de onda de detección;</li>
+<li>tiempo de análisis y tiempo de retención esperado;</li>
+<li>diluyente y preparación de las disoluciones patrón y problema, con sus concentraciones;</li>
+<li>criterios de idoneidad del sistema y forma de cálculo del resultado.</li>
+</ul>
+<p>Estos valores nominales son la referencia de los <b>ajustes permitidos</b> por el capítulo general 2.2.46 de la Farmacopea Europea, de técnicas de separación cromatográfica, para alcanzar la idoneidad del sistema sin modificar el método. En cromatografía líquida con elución isocrática son estos:</p>
+<ul>
+<li><b>Fase estacionaria.</b> Sin cambio de la identidad del sustituyente: una C8 no se sustituye por una C18.</li>
+<li><b>Composición.</b> ±30 % relativo en los componentes minoritarios, sin alterar ninguno más de un 10 % absoluto.</li>
+<li><b>pH acuoso.</b> ±0,2 unidades.</li>
+<li><b>Sales del tampón.</b> ±10 %.</li>
+<li><b>Dimensiones de columna.</b> Longitud y tamaño de partícula modificables manteniendo su cociente entre −25 % y +50 % del prescrito; diámetro interno ajustable si no cambian ni la longitud ni el tamaño de partícula.</li>
+<li><b>Caudal.</b> ±50 % si no cambian las dimensiones de la columna.</li>
+<li><b>Temperatura de columna.</b> ±10 °C cuando está especificada; en elución en gradiente, ±5 °C.</li>
+<li><b>Longitud de onda.</b> Sin ajuste posible.</li>
+</ul>
+<p>El laboratorio oficial carece así de referencia para ejecutar y ajustar el ensayo, y procede requerir al titular la descripción completa del método. Ningún análisis de muestras es aceptable sin demostrar antes la idoneidad del sistema.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 2.2.46, técnicas de separación cromatográfica (idoneidad del sistema; ajustes permitidos en cromatografía líquida isocrática y en gradiente).</div></div>
+<div class="case-head">
+<h3>Caso 2022 — Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada (EFG)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Solicitud de autorización de <b>Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada</b> (EFG); sustancia activa por síntesis química, avalada por CEP. <b>P1</b> (1.ª parte): en el expediente de un <b>ensayo clínico fase III</b> no se presenta la validación de los métodos analíticos usados en el control del producto terminado → ¿procede alguna consideración? <b>P10</b>: el LOC recibe un complemento alimenticio del que se sospecha que contiene Aempsina; describir las técnicas para identificarla y el <b>grado de validación requerido</b>.</div>
+<div class="ans"><h4>P1 · Validación de los métodos y periodo de validez del medicamento en investigación</h4>
+<p><b>Validación.</b> El expediente del medicamento en investigación debe incluirla. Para los ensayos de fase II y III, la guía de calidad de los medicamentos en investigación pide demostrar la idoneidad de los métodos analíticos y aportar un <b>resumen tabulado de los resultados de la validación</b>, con la especificidad, la linealidad, el intervalo, la exactitud, la precisión y los límites de detección y cuantificación que procedan, sin necesidad del informe completo. La guía ICH Q2(R2) admite aplicar sus principios de forma adecuada a la fase durante el desarrollo clínico. La ausencia de esos datos es una deficiencia que el promotor debe subsanar.</p>
+<p><b>Periodo de validez.</b> Los doce meses <b>pueden aceptarse</b>. Para los medicamentos en investigación, la misma guía admite extrapolar el periodo de validez si se cumplen estas condiciones:</p>
+<ul>
+<li><b>Datos disponibles.</b> Hay resultados a largo plazo y en condiciones aceleradas, como en el lote 2023J.</li>
+<li><b>Comportamiento estable.</b> No se observan cambios significativos, como indica el enunciado.</li>
+<li><b>Protocolo y criterios.</b> Se aporta un protocolo de estabilidad que cubre el periodo extrapolado y se definen los criterios de extrapolación.</li>
+</ul>
+<p>Con esos requisitos, una extrapolación cuádruple de los datos acelerados puede aceptarse hasta un periodo de validez de doce meses: tres meses a 40 °C/75 % HR por cuatro dan los doce meses solicitados. Los estudios continúan en paralelo al ensayo clínico, y el promotor declara que informará a la autoridad ante cualquier tendencia negativa significativa. La regla de la guía ICH Q1E, que limita la extrapolación al doble del periodo cubierto por los datos a largo plazo, se refiere a las solicitudes de registro.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/QWP/545525/2017 Rev. 2 de la Agencia Europea de Medicamentos sobre la documentación de calidad química y farmacéutica de los medicamentos en investigación (validación de los métodos y estabilidad del producto) · Guía ICH Q2(R2) sobre validación de procedimientos analíticos (aplicación adecuada a la fase) · Guía ICH Q1E sobre la evaluación de los datos de estabilidad (ámbito y límites de la extrapolación en el registro).</div></div>
+<div class="ans"><h4>P10 · Identificación de Aempsina en un complemento alimenticio y grado de validación</h4>
+<p>Un complemento alimenticio adulterado con una sustancia activa es un producto ilegal, y su análisis entra en la actividad de la red de Laboratorios Oficiales de Control frente a los medicamentos falsificados e ilegales, que realiza ensayos de autenticidad y cribados de productos desconocidos con una amplia variedad de técnicas. Para identificar Aempsina en esa matriz:</p>
+<ul>
+<li><b>Cromatografía líquida con detector de diodos.</b> Compara el tiempo de retención y el espectro ultravioleta del pico con los de una sustancia de referencia.</li>
+<li><b>Espectrometría de masas.</b> La cromatografía líquida acoplada a espectrometría de masas de alta resolución, una de las metodologías empleadas en la red, confirma la identidad en una matriz compleja.</li>
+<li><b>Técnicas complementarias.</b> La resonancia magnética nuclear para la elucidación estructural y la difracción de rayos X en polvo para el estado sólido.</li>
+</ul>
+<p>El grado de validación depende del uso del resultado:</p>
+<ul>
+<li><b>Identificación.</b> Es un ensayo cualitativo, y la guía ICH Q2(R2) solo exige demostrar la especificidad: resultados positivos comparables a los de un material de referencia en muestras que contienen el analito y negativos en las que no lo contienen, aquí en la matriz del complemento.</li>
+<li><b>Cuantificación.</b> Si hay que determinar el contenido, se añaden los parámetros de un ensayo cuantitativo, como la exactitud, la precisión y el intervalo.</li>
+<li><b>Método propio.</b> Un método desarrollado por el laboratorio exige validación formal, mientras que los de la Farmacopea usados dentro de su alcance solo requieren verificación. La norma de acreditación pide una validación tan amplia como lo exija la aplicación y que se conserven sus registros.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q2(R2) sobre validación de procedimientos analíticos (características del ensayo de identidad) · Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria, ensayo de medicamentos falsificados e ilegales en la red de Laboratorios Oficiales de Control · Documento de la red sobre validación y verificación de procedimientos analíticos · Norma UNE-EN ISO/IEC 17025:2017 (validación de los métodos).</div></div>
+<div class="note"><b>Nota de calibración EJ4.</b> El área de Química es intensiva en <b>calidad de la sustancia activa y validación analítica</b>; el Tema 48 aparece de forma <b>recurrente y a menudo dedicada</b> (una sub-pregunta entera sobre «qué validar y cómo»), no marginal. Dominar la <b>tabla de parámetros por tipo de ensayo</b> y saber <b>describir un método</b> (condiciones cromatográficas, SST) es lo que permite resolver estas sub-preguntas con solvencia.</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>PANAMED, medicamento de tres componentes frente al virus XM-37</i> (Medicamentos biológicos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>PANAMED</b> desarrolla un medicamento frente a un virus emergente, <b>XM-37</b>, con tropismo hepático y capaz de causar carcinoma hepatocelular. Tiene tres componentes: un <b>adenovirus tipo 5 recombinante no replicativo</b> que expresa antígenos del virus, una <b>inmunoglobulina</b> neutralizante y un <b>antiviral de síntesis química</b>. <b>P14:</b> elementos a considerar al validar cualquier método analítico según la guía ICH Q2(R1).
+</div>
+<div class="ans">
+<h4>P14 · Características de validación según la guía ICH Q2(R1)</h4>
+<p>El objetivo del procedimiento analítico determina qué características se evalúan. La guía ICH Q2(R1) considera típicas las siguientes:</p>
+<ul>
+<li>exactitud;</li>
+<li>precisión, con repetibilidad y precisión intermedia;</li>
+<li>especificidad;</li>
+<li>límite de detección;</li>
+<li>límite de cuantificación;</li>
+<li>linealidad;</li>
+<li>intervalo.</li>
+</ul>
+<p>La robustez no figura en la tabla, pero debe considerarse en una fase adecuada del desarrollo. La precisión se considera en tres niveles: repetibilidad, precisión intermedia y reproducibilidad. Según el tipo de procedimiento:</p>
+<ul>
+<li><b>Identificación.</b> Especificidad.</li>
+<li><b>Impurezas, ensayo cuantitativo.</b> Especificidad, linealidad, límite de cuantificación, exactitud, repetibilidad y precisión intermedia.</li>
+<li><b>Impurezas, ensayo límite.</b> Especificidad y límite de detección.</li>
+<li><b>Valoración de contenido o potencia.</b> Especificidad, linealidad, exactitud, repetibilidad y precisión intermedia.</li>
+</ul>
+<p>Puede ser necesaria una revalidación si cambian la síntesis de la sustancia activa, la composición del producto terminado o el procedimiento analítico. Hoy la guía vigente es la ICH Q2(R2), que integra la linealidad y los límites en el intervalo y sitúa la robustez en el desarrollo previo del procedimiento, descrito en la guía ICH Q14.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q2(R1) sobre validación de procedimientos analíticos (características típicas, robustez, niveles de precisión, revalidación) · Guía ICH Q2(R2) (tabla de características por tipo de procedimiento, intervalo y límites inferiores, robustez en el desarrollo).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2023 · Med. Biológicos — VACUNATE, ensayo de endotoxinas de la vacuna de adenovirus</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>VACUNATE</b> presenta la validación del <b>ensayo de endotoxinas</b>, que forma parte del proceso de fabricación y tiene monografía de la Farmacopea Europea. <b>P4:</b> qué documentación debe presentar sobre ese ensayo en la solicitud de autorización de comercialización, y qué parámetros de validación exige la guía ICH Q2 para un ensayo cuantitativo que no tenga monografía.
+</div>
+<div class="ans"><h4>P4 · Documentación del ensayo de endotoxinas con monografía y parámetros de validación sin monografía</h4>
+<p><b>Un método de la Farmacopea llega ya validado.</b> Los procedimientos analíticos recogidos en una monografía se han validado conforme a la práctica científica aceptada y a las recomendaciones sobre validación analítica, de modo que, salvo que la propia monografía o el capítulo general correspondiente digan otra cosa, el usuario no tiene que validarlos. Lo que sí le corresponde es evaluar, al implementar el procedimiento, si ha de demostrar su aptitud en las condiciones reales de uso y en qué medida.</p>
+<p>La documentación que acompaña a este ensayo es por tanto una <b>verificación de aptitud</b> y no un estudio completo de validación: referencia al capítulo general y a la monografía aplicados, con el límite adoptado y su justificación, y los datos que acreditan que el método se comporta sobre esta muestra en el laboratorio del solicitante.</p>
+<p><b>Dónde va en el expediente.</b> El ensayo es un control del proceso, así que sus ensayos y criterios de aceptación se presentan con las etapas críticas, en el apartado 3.2.P.3.4 del módulo 3, con la justificación y los datos experimentales que los sostienen. Cuando el ensayo forma parte de la especificación, el procedimiento va en el apartado 3.2.P.5.2 y su validación en el 3.2.P.5.3; los apartados equivalentes de la sustancia activa son el 3.2.S.4.2 y el 3.2.S.4.3.</p>
+<p><b>Parámetros exigibles a un ensayo cuantitativo sin monografía.</b> La guía ICH Q2(R2) llama a estos parámetros características de desempeño y los reparte según lo que mide el procedimiento. Para una valoración de contenido o potencia:</p>
+<ul>
+<li><b>Especificidad o selectividad.</b> Exigible a cualquier procedimiento, y demostrada por ausencia de interferencia o por comparación con un procedimiento ortogonal.</li>
+<li><b>Rango.</b> Intervalo entre el resultado más bajo y el más alto en que el procedimiento mantiene respuesta, exactitud y precisión adecuadas, validado con un modelo de calibrado lineal, no lineal o multivariante.</li>
+<li><b>Exactitud.</b> Proximidad entre el valor hallado y el de referencia.</li>
+<li><b>Precisión.</b> Repetibilidad y precisión intermedia.</li>
+</ul>
+<p>Si el ensayo cuantifica impurezas en lugar de valorar contenido, se añade el <b>límite de cuantificación</b> como límite inferior del rango; en el ensayo límite de impurezas bastan la especificidad y el límite de detección. La <b>robustez</b> y la aptitud del sistema no figuran en esa tabla porque se establecen antes, en el desarrollo del procedimiento descrito en la guía ICH Q14.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, Notas generales, apartado 1.1.2.4 sobre la validación y la implementación de los procedimientos analíticos de la Farmacopea · Guía ICH M4Q(R1) sobre el documento técnico común, módulo de calidad (controles de las etapas críticas e intermedios, procedimientos analíticos y su validación) · Guía ICH Q2(R2) sobre la validación de procedimientos analíticos (características de desempeño por tipo de ensayo, rango y modelo de calibrado, robustez en el desarrollo) · Guía ICH Q14 sobre el desarrollo de procedimientos analíticos.</div>
+</div>
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas? (control de cobertura, §5.10)</h2>
+<p>Se contrasta cada eje con el <b>modelo de examen vigente</b> (<code></code>). <b>Veredicto global: el modelo cubre correctamente el núcleo del tema.</b> Todas las PRIORITARIAS del eje ① (definiciones de parámetros, parámetros por tipo de ensayo, matiz humano/veterinario linealidad↔rango) y del eje ③ (especificación ICH Q6A/Q6B) son <b>respondibles con el texto del modelo</b>. Las lagunas son <b>periféricas y transversales</b> (patrones EDQM, ISO 17025, enumeración de enfoques del QL, contenido de una «especificación» de la RFE); en un ejercicio de 60 minutos son razonablemente descartables, aunque dos de ellas convendría añadirlas.</p>
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>¿Cubierto por el modelo?</th></tr></thead>
+<tbody>
+<tr><td>Definición de cada parámetro (exactitud, precisión, especificidad, robustez, DL, QL, rango)</td><td>2025·Gar·74 · 2023·Quim·97 · 2024·MedVet·86 · 2024·Quim·79</td><td><span class="tag core">CUBIERTA</span> §1.2 del modelo define los siete parámetros.</td></tr>
+<tr><td>Parámetros exigibles por tipo de ensayo (identificación / valoración / impurezas / límite)</td><td>2023·Quim·79 · 2024·Quim·79 · 2022A·MedBio·92</td><td><span class="tag core">CUBIERTA</span> §1.3 (tabla de tipos de ensayo).</td></tr>
+<tr><td>Matiz humano/veterinario: VICH GL1/GL2 conservan la <b>linealidad</b>; ICH Q2(R2) la integra en el rango</td><td>2022·MedVet·87 · 2024·MedVet·86 · 2025·Gar·74</td><td><span class="tag core">CUBIERTA</span> §1.5 lo explica expresamente.</td></tr>
+<tr><td>Verificación (Ph. Eur.) vs. validación; ajustes 2.2.46 sin revalidar</td><td>2023·Quim·114</td><td><span class="tag core">CUBIERTA</span> §1.4 (verificación de métodos oficiales).</td></tr>
+<tr><td>Definición de <b>especificación</b> (ICH Q6A) y Q6B (biológicos)</td><td>2023·Quim·78 · 2022·Quim·77 · 2023·MedBio·88</td><td><span class="tag core">CUBIERTA</span> Introducción + §1.1.</td></tr>
+<tr><td>Método propio → validado <b>o justificado</b> (intermedios 3.2.S.2.4)</td><td>2022·Quim·61</td><td><span class="tag core">CUBIERTA</span> (deducible; el apartado exacto es engarce CTD).</td></tr>
+<tr><td>Enfoques para <b>determinar el QL/DL</b> (visual, señal/ruido, σ/pendiente)</td><td>2022A·Insp·86</td><td><span class="tag core">AÑADIDA</span> Nueva frase en §1.2: DL/QL por evaluación visual, señal/ruido (3:1 y 10:1) o σ/pendiente (DL=3,3σ/S; QL=10σ/S), verificada contra ICH Q2(R2) §3.2.3.</td></tr>
+<tr><td>Contenido de una «especificación» de la <b>RFE</b> (RD 294/1995)</td><td>2024·Insp·88</td><td><span class="tag gap">PARCIAL</span> El modelo cita la RFE pero no enumera qué integra su especificación (métodos, identificación, etiquetado). Descartable / ampliable.</td></tr>
+<tr><td><b>Patrones de referencia</b> EDQM (fecha de reanálisis en base de datos; CRS)</td><td>2023·Quim·96</td><td><span class="tag desc">DESCARTABLE</span> Detalle hiper-técnico de gestión de patrones EDQM; ajeno al desarrollo del tema en 60 min.</td></tr>
+<tr><td><b>Competencia del laboratorio</b>: ISO/IEC 17025, ENAC, intercomparaciones (G-ENAC-14)</td><td>2023·Quim·99</td><td><span class="tag desc">TRANSVERSAL</span> Pertenece al eje de acreditación de laboratorios (otro tema); se cita como transversal, no se desarrolla.</td></tr>
+</tbody>
+</table>
+<div class="ans"><h4>✓ Actualización aplicada (principio de sustitución §2.5)</h4>
+<p>Se ha añadido al <b>§1.2 del modelo</b> una frase sobre <b>cómo se determinan el DL y el QL</b> —«por evaluación visual, por relación señal/ruido (habitualmente 3:1 para el DL y al menos 10:1 para el QL) o a partir de la desviación estándar de la respuesta y la pendiente de la recta (DL=3,3σ/S; QL=10σ/S)»—, verificada contra la copia local de <b>ICH Q2(R2) §3.2.3</b>. Cubre 2022A·Insp·86 y refuerza las respuestas EJ4 de 2023 y 2024. El modelo queda en <b>2.555 palabras</b> (techo 3.000) y su trazabilidad se regeneró con la nueva tarjeta de fuente.</p>
+<p>El resto de lagunas (patrones EDQM, ISO/IEC 17025, contenido de la especificación de la RFE) son transversales o hiper-específicas y no compensan el coste en palabras: se mantienen como descartables.</p>
+<div class="fund"><b>Fundamento:</b> ICH Q2(R2) §3.2.3 «Detection Limit and Quantitation Limit» (evaluación visual; señal/ruido 3:1 y 10:1; DL=3,3σ/S, QL=10σ/S).</div></div>
+
+<h2 class="sec">6 · Síntesis operativa</h2>
+<div class="two">
+<div class="card b"><h4>Qué domina el EJ1</h4><ul>
+<li><b>Definir</b> cada parámetro sin confundirlos (exactitud vs. precisión vs. especificidad vs. robustez).</li>
+<li><b>Parámetros por tipo de ensayo</b>: identificación→especificidad; valoración→+rango+exactitud+precisión; impureza cuantitativa→+QL; ensayo límite→especificidad+DL.</li>
+<li><b>Humano vs. veterinario</b>: VICH GL1/GL2 conservan la <b>linealidad</b>; ICH Q2(R2) la funde en el rango.</li>
+<li><b>Especificación</b> = ensayos + procedimientos analíticos + criterios de aceptación (ICH Q6A).</li>
+</ul></div>
+<div class="card a"><h4>Qué domina el EJ4 (área Química)</h4><ul>
+<li>Sub-pregunta casi fija: <b>qué validar de un método y cómo describirlo</b> (2023 P4, 2024 P6/P7).</li>
+<li>Clasificar el ensayo (límite / cuantitativo / identificación) para <b>saber qué parámetros exige</b>.</li>
+<li><b>Describir un método cromatográfico</b> completo (fase móvil, flujo, λ, SST…).</li>
+<li>Validación <b>adecuada a la fase</b> del EC; identificación → solo especificidad.</li>
+</ul></div>
+</div>
+<div class="src">2.2.46 (técnicas cromatográficas) y sistema de patrones/CRS · <b>RD 294/1995</b> (Real Farmacopea Española) y <b>RDL 1/2015 (TRLGURMPS)</b> · <b>Reglamento (UE) 2019/6</b> (medicamentos veterinarios) · <b>UNE-EN ISO/IEC 17025:2017</b> (competencia de laboratorios).</div>
+<footer>Tema 48 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

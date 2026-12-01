@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 28</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .access-wrap { text-align: center; margin: -10px 0 24px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; background: #fff; color: #c2185b; border: 1.5px solid #c2185b; border-radius: 20px; font-size: 0.8rem; font-weight: 700; padding: 7px 16px; }
+  .access-btn:hover { background: #c2185b; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .card-body p { margin-bottom: 6px; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+</style></head>
+<body>
+<h1>👶 Tema 28 · Medicamentos pediátricos, huérfanos y disponibilidad en situaciones especiales</h1>
+<div class="subtitle">Regulación de medicamentos pediátricos · Plan de investigación pediátrico · Medicamentos para enfermedades raras · Regulación de medicamentos huérfanos · Regulación de disponibilidad de medicamentos en situaciones especiales</div>
+<div class="flow-bar">
+<div class="flow-step">1 · Medicamentos pediátricos (15')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Plan de investigación pediátrico (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Huérfanos (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Situaciones especiales (13')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (4')</div>
+</div>
+<div class="access-wrap">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_28.html" rel="noopener" target="_blank">🔍 Informe EJ1/EJ4 del tema — preguntas del primer y del cuarto ejercicio</a>
+</div>
+<div class="grid">
+<div class="section-divider">1 · Regulación de medicamentos pediátricos</div>
+<div class="card c-blue">
+<div class="card-header">🎯 Por qué existe el régimen</div>
+<div class="card-body">
+<p>El mercado por sí solo deja fuera a las poblaciones pequeñas, vulnerables o difíciles de tratar dentro del marco general de la autorización de comercialización (AC). El <b>Reglamento (CE) 1901/2006</b>, sobre medicamentos para uso pediátrico, corrige ese fallo en la infancia.</p>
+<ul>
+<li><b>Punto de partida:</b> niños tratados por <span class="hl2">extrapolación de la dosis del adulto</span> y por usos empíricos no contrastados.</li>
+<li><b>Doble finalidad:</b> facilitar el desarrollo de medicamentos adaptados y asegurar una <span class="hl">investigación de calidad específicamente autorizada</span> para esa población.</li>
+<li><b>Fórmula del Reglamento:</b> obligación de investigar más incentivos económicos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📍 Ámbito de aplicación</div>
+<div class="card-body">
+<p>Alcanza a:</p>
+<ul>
+<li><b>Medicamentos nuevos:</b> solicitudes de AC de medicamentos de uso humano no autorizados en la Comunidad a la entrada en vigor del Reglamento.</li>
+<li><b>Ampliaciones protegidas:</b> nuevas indicaciones, formas farmacéuticas o vías de administración de medicamentos amparados por <span class="hl">patente o certificado complementario de protección (CCP)</span>.</li>
+</ul>
+<p>Queda al margen:</p>
+<ul>
+<li><b>Vía abreviada:</b> genéricos, híbridos y biosimilares.</li>
+<li><b>Otros cauces propios:</b> uso bien establecido, asociaciones y tradicionales a base de plantas.</li>
+</ul>
+<p>Todos ellos tienen su cauce de autorización abreviada en la <b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos de uso humano.</p>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">👥 Comité Pediátrico (PDCO) — Agencia Europea de Medicamentos (EMA)</div>
+<div class="card-body">
+<p>Composición, el dato más preguntado del apartado:</p>
+<ul>
+<li><b>Cinco del CHMP:</b> <span class="hl">5</span> miembros del Comité de Medicamentos de Uso Humano (CHMP), designados por este.</li>
+<li><b>Uno por Estado:</b> <span class="hl">1</span> por cada Estado miembro cuya autoridad nacional no esté ya representada entre los cinco anteriores.</li>
+<li><b>Tres profesionales:</b> <span class="hl">3</span> nombrados por la Comisión en representación de los profesionales sanitarios.</li>
+<li><b>Tres pacientes:</b> <span class="hl">3</span> nombrados por la Comisión en representación de las asociaciones de pacientes.</li>
+</ul>
+<div class="kv"><div class="k">Suplencia</div><div class="v">Cada miembro tiene un suplente</div></div>
+<div class="kv"><div class="k">Mandato</div><div class="v"><span class="hl3">3 años renovable</span>; presidente elegido entre los miembros, 3 años renovable una sola vez</div></div>
+<div class="pill-row">
+<span class="tag">Desarrollo galénico</span><span class="tag">Pediatría</span><span class="tag">Farmacia pediátrica</span><span class="tag">Farmacología pediátrica</span><span class="tag">Investigación pediátrica</span><span class="tag">Farmacovigilancia</span><span class="tag">Ética</span><span class="tag">Salud pública</span>
+</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">⚙️ Funciones del Comité Pediátrico</div>
+<div class="card-body">
+<ul>
+<li><b>Evaluar y dictaminar:</b> planes de investigación pediátrica, dispensas y aplazamientos.</li>
+<li><b>Verificar la conformidad:</b> ajuste de la solicitud de AC al plan aprobado.</li>
+<li><b>Dictaminar el medicamento:</b> calidad, seguridad y eficacia en la población pediátrica.</li>
+<li><b>Asesorar:</b> a la Comisión y al Director Ejecutivo de la Agencia.</li>
+<li><b>Inventario de necesidades:</b> mantener el <span class="hl">inventario de necesidades terapéuticas pediátricas</span> e identificar prioridades de investigación.</li>
+<li><b>Red europea:</b> apoyar la creación de la red europea de investigación pediátrica.</li>
+<li><b>Símbolo pediátrico:</b> recomendar a la Comisión el <span class="hl2">símbolo de identificación</span> de los medicamentos pediátricos, que figura en el etiquetado y se explica en el prospecto.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">💊 PUMA — autorización de comercialización para uso pediátrico</div>
+<div class="card-body">
+<p>Vía específica para revitalizar <span class="hl">moléculas ya conocidas y no protegidas por patente ni CCP</span>.</p>
+<ul>
+<li><b>Alcance de la autorización:</b> indicaciones, concentraciones, formas farmacéuticas o vías <span class="hl3">pertinentes para la población pediátrica</span> o alguno de sus subgrupos.</li>
+<li><b>Requisito de partida:</b> se sustenta en un plan de investigación pediátrico (PIP) aprobado.</li>
+<li><b>Ventajas de tramitación:</b> puede llevar el <span class="hl">mismo nombre comercial</span> que el medicamento del adulto y acceder al procedimiento centralizado.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏆 Sistema de recompensas (no acumulativas)</div>
+<div class="card-body">
+<p>El cumplimiento del PIP da derecho a un único incentivo, según el tipo de medicamento:</p>
+<ul>
+<li><b>Patente o CCP:</b> <span class="hl">prórroga de 6 meses</span> del CCP, excluidos los medicamentos huérfanos.</li>
+<li><b>Huérfanos:</b> ampliación de la exclusividad comercial de <span class="hl">10 a 12 años</span>.</li>
+<li><b>PUMA:</b> periodo nuevo de <span class="hl3">protección de datos y de comercialización</span> del régimen general, limitado a lo pediátrico y sin conferir patente ni exclusividad sobre la molécula.</li>
+</ul>
+<p>Se añaden, además, incentivos europeos y nacionales a la investigación pediátrica, el asesoramiento científico gratuito de la EMA y la posible cofinanciación europea a través de los programas marco.</p>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📅 Obligaciones posteriores del titular</div>
+<div class="card-body">
+<ul>
+<li><b>Comercialización efectiva:</b> poner en el mercado la indicación pediátrica en <span class="hl">2 años</span> desde su autorización.</li>
+<li><b>Farmacovigilancia específica:</b> sistema propio y planes de gestión de riesgos cuando proceda.</li>
+<li><b>Aplazamiento concedido:</b> remitir a la Agencia un <span class="hl3">informe anual</span> de avance del PIP.</li>
+<li><b>Abandono de la comercialización:</b> tras agotar las recompensas, transferir la autorización o permitir su uso por terceros interesados, previa comunicación a la Agencia.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Plan de investigación pediátrico</div>
+<div class="card c-indigo">
+<div class="card-header">📝 Qué es y cuándo resulta obligatorio</div>
+<div class="card-body">
+<p>El <b>plan de investigación pediátrico (PIP)</b> es la herramienta operativa del Reglamento. Su presentación es obligatoria en dos supuestos:</p>
+<ul>
+<li><b>Medicamento nuevo:</b> toda solicitud de AC de un medicamento nuevo.</li>
+<li><b>Ampliación protegida:</b> nueva indicación, forma farmacéutica o vía de administración de medicamentos amparados por patente o CCP.</li>
+</ul>
+<p>La solicitud de AC <b>solo es válida</b> si incorpora uno de estos tres elementos:</p>
+<ul>
+<li><b>Resultados:</b> los de un <span class="hl">PIP aprobado</span>.</li>
+<li><b>Dispensa:</b> exención total o parcial de las medidas del plan.</li>
+<li><b>Aplazamiento:</b> retraso del comienzo o de la finalización de esas medidas.</li>
+</ul>
+<p>Sin ninguno de ellos la solicitud se <span class="hl2">inadmite</span>. El PIP es asimismo requisito de la PUMA, cuya solicitud se acompaña de la decisión que lo aprueba.</p>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📋 Contenido del plan</div>
+<div class="card-body">
+<ul>
+<li><b>Calendario y medidas:</b> las propuestas para evaluar <span class="hl">calidad, seguridad y eficacia</span> en todos los subgrupos de la población pediátrica destinataria.</li>
+<li><b>Adaptación de la composición:</b> excipientes, concentración, forma farmacéutica y vía, de modo que la administración resulte más aceptable, fácil, segura o eficaz para esos subgrupos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">⏱️ Momento de presentación y plazos</div>
+<div class="card-body">
+<div class="kv"><div class="k">Momento</div><div class="v">Salvo justificación, a más tardar al <span class="hl">finalizar los estudios de farmacocinética humana con adultos</span>, para que el dictamen llegue a tiempo a la evaluación de la AC</div></div>
+<ul>
+<li><b>Validación:</b> la Agencia valida la solicitud en <span class="hl">30 días</span>.</li>
+<li><b>Dictamen:</b> el Comité Pediátrico se pronuncia en <span class="hl">60 días</span>, prorrogables otros <span class="hl">60 días</span> si propone modificaciones.</li>
+<li><b>Revisión:</b> a petición del solicitante, dentro de los <span class="hl">30 días</span> siguientes.</li>
+<li><b>Decisión:</b> la Agencia resuelve en los <span class="hl">10 días</span> siguientes al dictamen definitivo.</li>
+<li><b>Modificación sobrevenida:</b> si el plan deja de ser viable, el promotor propone cambios, dispensas o aplazamientos y el Comité se pronuncia en <span class="hl">60 días</span>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🚫 Dispensas (<i>waivers</i>)</div>
+<div class="card-body">
+<p>El plan puede dispensarse en todo o en parte por tres causas tasadas:</p>
+<ul>
+<li><b>Riesgo o inutilidad:</b> el medicamento o la clase puede ser <span class="hl2">ineficaz o nocivo</span> en la población pediátrica o en un subgrupo.</li>
+<li><b>Enfermedad del adulto:</b> la enfermedad <span class="hl2">solo se da en adultos</span>.</li>
+<li><b>Ausencia de ventaja:</b> el medicamento <span class="hl2">no aporta ventaja terapéutica significativa</span> respecto de los tratamientos pediátricos existentes.</li>
+</ul>
+<div class="kv"><div class="k">Tipos</div><div class="v">Específica de un medicamento o <b>de clase</b></div></div>
+<div class="kv"><div class="k">Publicidad</div><div class="v">Lista pública de dispensas concedidas, actualizada al menos una vez al año</div></div>
+<div class="kv"><div class="k">Revocación</div><div class="v">Las obligaciones del plan no se aplican hasta <span class="hl">36 meses</span> después</div></div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">⏳ Aplazamientos (<i>deferrals</i>) y conformidad</div>
+<div class="card-body">
+<ul>
+<li><b>Causas del aplazamiento:</b> procede realizar antes los estudios con adultos, o los estudios pediátricos van a durar más que los del adulto.</li>
+<li><b>Efecto del dictamen:</b> fija los plazos correspondientes y obliga al titular a remitir un <span class="hl3">informe anual</span> de progreso.</li>
+<li><b>Verificación de conformidad:</b> en el momento de la AC la autoridad competente comprueba el ajuste del expediente al plan aprobado.</li>
+<li><b>Reflejo documental:</b> el cumplimiento se hace constar en la AC y se refleja en la ficha técnica y, en su caso, en el prospecto.</li>
+</ul>
+<div class="mnem"><b>Dos planos que conviene separar:</b> el <b>aplazamiento</b> permite obtener la AC antes de haber completado los estudios pediátricos; el <b>incumplimiento</b> del plan aprobado permite igualmente autorizar, pero <span class="hl2">priva al titular de las recompensas</span>.</div>
+</div>
+</div>
+<div class="section-divider">3 · Enfermedades raras y medicamentos huérfanos</div>
+<div class="card c-purple">
+<div class="card-header">🔍 Concepto y criterios de declaración</div>
+<div class="card-body">
+<div class="kv"><div class="k">Enfermedad rara</div><div class="v">Prevalencia que no supera <span class="hl">5 casos por cada 10.000 habitantes</span> en la Unión Europea</div></div>
+<p>El <b>Reglamento (CE) 141/2000</b>, sobre medicamentos huérfanos, crea un procedimiento comunitario de declaración y un paquete de incentivos. Un medicamento se declara huérfano cuando el promotor demuestra:</p>
+<ul>
+<li><b>Gravedad de la afección:</b> destinado al diagnóstico, prevención o tratamiento de una afección que <span class="hl2">pone en peligro la vida o conlleva incapacidad crónica</span>.</li>
+<li><b>Prevalencia o rentabilidad:</b> la afección <span class="hl">no afecta a más de 5 personas por cada 10.000</span> en la Comunidad, <b>o bien</b> resulta improbable que sin incentivos la comercialización genere beneficios suficientes para justificar la inversión.</li>
+<li><b>Ausencia de alternativa:</b> <span class="hl3">no existe método satisfactorio autorizado</span> de diagnóstico, prevención o tratamiento o, de existir, el medicamento aporta un <span class="hl3">beneficio considerable</span>.</li>
+</ul>
+<p>El <b>Reglamento (CE) 847/2000</b>, de aplicación del anterior, precisa la prevalencia, las perspectivas de inversión y el beneficio considerable, y define <b>medicamento similar</b> y <b>superioridad clínica</b>.</p>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">👥 Comité de Medicamentos Huérfanos (COMP) y procedimiento</div>
+<div class="card-body">
+<p>Reside en la EMA y se integra por:</p>
+<ul>
+<li><b>Uno por Estado:</b> <span class="hl">1</span> miembro por Estado miembro.</li>
+<li><b>Tres pacientes:</b> <span class="hl">3</span> designados por la Comisión en representación de las asociaciones de pacientes.</li>
+<li><b>Tres de la Agencia:</b> <span class="hl">3</span> designados por la Comisión previa recomendación de la Agencia.</li>
+</ul>
+<div class="kv"><div class="k">Mandato</div><div class="v">3 años renovable</div></div>
+<p>Funciones: examinar las solicitudes de declaración, asesorar a la Comisión sobre la política comunitaria de medicamentos huérfanos, mantener contactos con las asociaciones de pacientes y participar en la elaboración de directrices.</p>
+<div class="kv"><div class="k">Momento</div><div class="v">La solicitud se presenta en <span class="hl3">cualquier fase del desarrollo, antes de la AC</span></div></div>
+<div class="kv"><div class="k">Dictamen COMP</div><div class="v"><span class="hl">90 días</span> desde la recepción de la solicitud válida</div></div>
+<div class="kv"><div class="k">Decisión Comisión</div><div class="v"><span class="hl">30 días</span></div></div>
+<div class="kv"><div class="k">Efectos</div><div class="v">Inscripción en el <b>Registro comunitario</b> y presentación por el promotor de un <span class="hl3">informe anual</span> del estado de desarrollo</div></div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🎁 Incentivos del régimen huérfano</div>
+<div class="card-body">
+<ul>
+<li><b>Exclusividad comercial:</b> <span class="hl">10 años</span> en que la Comunidad y los Estados miembros se abstienen de aceptar o conceder otra AC para un medicamento similar y la misma indicación; ampliable a <span class="hl">12 años</span> al completar un PIP aprobado.</li>
+<li><b>Asistencia en protocolos:</b> elaboración asistida gratuitamente por la EMA.</li>
+<li><b>Procedimiento centralizado:</b> acceso directo, sin demostrar que el medicamento reúne las condiciones de la lista del anexo del reglamento del procedimiento centralizado.</li>
+<li><b>Tasas:</b> exenciones y reducciones de las tasas de la EMA, financiadas por una contribución específica de la Unión.</li>
+<li><b>Plano nacional:</b> incentivos adicionales a la investigación y a la disponibilidad.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">⚖️ Pérdida y excepciones a la exclusividad</div>
+<div class="card-body">
+<div class="kv"><div class="k">Reducción a 6 años</div><div class="v">Si al término del quinto año se constata que el medicamento ha dejado de cumplir los criterios de declaración, por ejemplo porque su rentabilidad ya no justifica el mantenimiento del régimen</div></div>
+<p>Durante el periodo de exclusividad cabe autorizar un medicamento similar para la misma indicación en tres casos tasados:</p>
+<ul>
+<li><b>Consentimiento del titular:</b> el titular del huérfano consiente.</li>
+<li><b>Suministro insuficiente:</b> el titular no puede suministrar cantidad suficiente.</li>
+<li><b>Superioridad del segundo:</b> el segundo medicamento es <span class="hl">más seguro, más eficaz o clínicamente superior</span>.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">4 · Disponibilidad de medicamentos en situaciones especiales</div>
+<div class="card c-slate full">
+<div class="card-header">🗂️ Marco y tres supuestos excepcionales</div>
+<div class="card-body">
+<p>El <b>Real Decreto 1015/2009</b>, sobre disponibilidad de medicamentos en situaciones especiales, desarrolla el <b>texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (Real Decreto Legislativo 1/2015)</b> en lo relativo a las <span class="hl">garantías de disponibilidad de medicamentos en situaciones específicas y autorizaciones especiales</span>. Regula tres supuestos:</p>
+<div class="trio">
+<div class="trio-box"><h4>Uso compasivo</h4>Medicamentos <b>en investigación</b>, antes de su autorización</div>
+<div class="trio-box"><h4>Condiciones distintas</h4>Uso en condiciones diferentes a las autorizadas (<i>off-label</i>)</div>
+<div class="trio-box"><h4>No autorizados en España</h4>Acceso a medicamentos no autorizados en España</div>
+</div>
+<p>Los tres convergen en la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), que autoriza, fija condiciones y vigila.</p>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🆘 Uso compasivo — dos cauces</div>
+<div class="card-body">
+<div class="kv"><div class="k">Supuesto</div><div class="v">Paciente con enfermedad crónica o gravemente debilitante, o que pone en peligro su vida, que no puede ser tratado satisfactoriamente con un medicamento autorizado, siendo el medicamento objeto de ensayo o de solicitud de AC</div></div>
+<ul>
+<li><b>Acceso individualizado:</b> lo solicita el centro hospitalario con el visto bueno de su dirección, acompañado del informe clínico del médico responsable, la conformidad del promotor cuando proceda y el número de envases.</li>
+<li><b>Autorización temporal de utilización (ATU):</b> la dicta la AEMPS para medicamentos en fase avanzada de investigación o con AC ya solicitada cuando se prevea su utilización por un <span class="hl">grupo significativo de pacientes</span>; fija las condiciones aplicables sin necesidad de autorización individual posterior.</li>
+</ul>
+<div class="mnem"><b>Trampa recurrente del apartado:</b> el consentimiento informado del paciente es imprescindible antes de administrar el medicamento y, aun así, <span class="hl2">queda fuera de la solicitud</span> que se dirige a la AEMPS.</div>
+<div class="kv"><div class="k">Notificaciones</div><div class="v">La AEMPS notifica las ATU a la Agencia Europea de Medicamentos y comunica al promotor las sospechas de reacciones adversas graves en <span class="hl">15 días</span> desde su recepción</div></div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔄 Uso en condiciones distintas a las autorizadas</div>
+<div class="card-body">
+<ul>
+<li><b>Carácter excepcional:</b> limitado a pacientes <span class="hl2">sin alternativa terapéutica autorizada</span>, respetando las restricciones de prescripción y dispensación y los protocolos del centro.</li>
+<li><b>Deberes del médico:</b> justificar la decisión en la historia clínica, informar al paciente y obtener su consentimiento conforme a la legislación de autonomía del paciente.</li>
+<li><b>Papel de la AEMPS:</b> emitir <span class="hl">recomendaciones de uso</span> cuando se prevea un riesgo relevante, ante medicamentos de prescripción restringida o cuando el impacto asistencial lo aconseje; tales recomendaciones se incorporan a los protocolos asistenciales.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🌍 Acceso a no autorizados en España y garantías comunes</div>
+<div class="card-body">
+<p>La AEMPS puede autorizar el acceso cuando el medicamento no esté autorizado en España con igual composición o forma que permita tratar al paciente y falte alternativa autorizada adecuada, y también en supuestos de <span class="hl">desabastecimiento</span>. Dos vías:</p>
+<ul>
+<li><b>Acceso individualizado:</b> se tramita a través de las Consejerías de Sanidad o de la dirección del centro hospitalario.</li>
+<li><b>Protocolo de utilización:</b> lo dicta la AEMPS para subpoblaciones significativas.</li>
+</ul>
+<p>Garantías comunes a los tres supuestos:</p>
+<ul>
+<li><b>Consentimiento escrito:</b> consentimiento informado por escrito del paciente.</li>
+<li><b>Farmacovigilancia:</b> notificación inmediata de las sospechas de reacciones adversas al sistema español de farmacovigilancia.</li>
+<li><b>Prohibición de promoción:</b> el titular no promociona el uso excepcional, y toda la actuación queda documentada y trazable.</li>
+<li><b>Tramitación telemática:</b> presentación por vía telemática, con <span class="hl">10 días</span> para requerir subsanación y otros <span class="hl">10 días</span> de alegaciones ante una denegación.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexo · Qué protege la patente y en qué se diferencia de las exclusividades de datos y de mercado</div>
+<div class="card c-indigo full">
+<div class="card-header">🧱 Tres protecciones sobre objetos distintos</div>
+<div class="card-body">
+<p>Un mismo medicamento puede estar amparado a la vez por una patente y por las exclusividades regulatorias, con orígenes y objetos distintos. Confundirlas es el error típico del tema.</p>
+<div class="trio">
+<div class="trio-box"><h4>🔬 Patente — la invención</h4>
+<ul>
+<li><b>Objeto protegido:</b> la molécula, el procedimiento de fabricación o una nueva aplicación terapéutica.</li>
+<li><b>Naturaleza:</b> derecho de <span class="hl">propiedad industrial</span>, solicitado ante la Oficina Española de Patentes y Marcas o la Oficina Europea de Patentes.</li>
+<li><b>Requisitos:</b> novedad y actividad inventiva.</li>
+<li><b>Alcance:</b> excluir a cualquiera de fabricar, usar o vender la invención.</li>
+<li><b>Duración:</b> <span class="hl">20 años improrrogables desde la fecha de solicitud</span>, más el certificado complementario de protección (CCP), hasta <span class="hl">5 años</span>, y la prórroga pediátrica de <span class="hl">6 meses</span>.</li>
+<li><b>Quién la hace valer:</b> el titular ante los tribunales, y no la agencia del medicamento.</li>
+</ul>
+</div>
+<div class="trio-box"><h4>📁 Exclusividad de datos — el expediente</h4>
+<ul>
+<li><b>Objeto protegido:</b> los resultados preclínicos y clínicos que costaron el desarrollo.</li>
+<li><b>Alcance:</b> impide que un competidor <span class="hl3">se apoye en esos datos</span> para registrar un genérico durante <span class="hl3">8 años</span>, dejando libre la fabricación de la molécula.</li>
+<li><b>Naturaleza:</b> derecho regulatorio y automático, que nace con la primera AC y aplica la propia agencia, sin exigir novedad.</li>
+<li><b>Consecuencia:</b> ampara incluso moléculas ya fuera de patente, y por eso es la base de la PUMA.</li>
+</ul>
+</div>
+<div class="trio-box"><h4>🛒 Exclusividad de comercialización — la venta</h4>
+<ul>
+<li><b>Objeto protegido:</b> la venta del medicamento de referencia.</li>
+<li><b>Alcance:</b> el genérico ya autorizado al terminar los 8 años espera hasta el <span class="hl3">año 10</span>.</li>
+<li><b>Ampliación:</b> hasta el <span class="hl3">año 11</span>, regla <b>«8+2+1»</b>, si en los primeros 8 años se autoriza una nueva indicación con beneficio clínico significativo.</li>
+</ul>
+</div>
+</div>
+<p><b>Consecuencia práctica.</b> Patente y exclusividades son <span class="hl">independientes y acumulables</span>: corren en paralelo, protegen cosas distintas y pueden caducar en momentos distintos. Un medicamento puede tener la patente caducada y seguir protegido por la exclusividad de datos, o al revés. El genérico entra en el mercado cuando <span class="hl2">han expirado todas</span> las barreras que le apliquen. La patente da un monopolio sobre la invención; las exclusividades blindan el expediente y la venta frente a los genéricos.</p>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">⚔️ Exclusividad general frente a exclusividad del huérfano</div>
+<div class="card-body">
+<p>La exclusividad del medicamento huérfano protege la <b>indicación</b>, mientras que la general protege el <b>expediente del producto de referencia</b>.</p>
+<div class="duo">
+<div class="duo-box"><h4>Exclusividad general «8+2»</h4>
+<ul>
+<li><b>Vínculo:</b> el producto de referencia y su expediente.</li>
+<li><b>Qué frena:</b> la <span class="hl">copia genérica</span>, mismo principio activo por la vía abreviada apoyada en los datos del original, con independencia de la indicación.</li>
+<li><b>Límite:</b> un tercero puede desarrollar la misma molécula con su <i>propio</i> expediente completo; eso solo lo impide la patente.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>Exclusividad del huérfano</h4>
+<ul>
+<li><b>Vínculo:</b> la indicación terapéutica.</li>
+<li><b>Qué frena:</b> durante 10 años impide <span class="hl2">conceder la autorización</span>, y no solo comercializar, de un medicamento <b>similar</b> —principio activo idéntico o de estructura molecular esencialmente igual— para la misma indicación, <i>aunque el competidor aporte datos propios</i>.</li>
+<li><b>Límite:</b> el mismo principio activo puede autorizarse para <b>otra</b> indicación, y un producto <b>no similar</b> puede entrar en la <b>misma</b> indicación.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>En una frase:</b> la exclusividad general frena <b>copias</b> (mismo producto, cualquier uso); la del huérfano frena <b>competidores similares en esa indicación</b> (aunque tengan datos propios). Por eso esta última cede en tres casos tasados: consentimiento del titular, incapacidad de suministro o segundo medicamento más seguro, más eficaz o clínicamente superior.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">📊 Cuadro comparativo de regímenes de protección</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Régimen</th><th>Qué impide y a quién frena</th><th>Duración</th><th>Aplica a</th><th>Ejemplo del tema</th></tr>
+<tr><td><b>Protección de datos</b></td><td>Referenciar el expediente preclínico y clínico del medicamento de referencia para un genérico</td><td><span class="hl">8 años</span></td><td>Todo medicamento de referencia del régimen general</td><td>Capa base de toda PUMA</td></tr>
+<tr><td><b>Protección de comercialización</b></td><td>Vender el genérico aunque ya esté autorizado</td><td><span class="hl">+2 años</span> (total 10); <span class="hl">+1</span> hasta 11 por nueva indicación con beneficio clínico significativo</td><td>Ídem</td><td>Ídem</td></tr>
+<tr><td><b>PUMA</b></td><td>Concede a una molécula antigua el régimen general de datos y comercialización, sin ser una patente</td><td><span class="hl3">8+2(+1)</span></td><td>Moléculas sin patente ni CCP, desarrolladas solo para pediatría con un PIP aprobado</td><td>Buccolam (midazolam); Hemangiol (propranolol)</td></tr>
+<tr><td><b>Prórroga del CCP</b></td><td>Adelantar la competencia mientras dura la patente o el CCP ya existente</td><td><span class="hl">+6 meses</span> del CCP</td><td>Medicamentos aún protegidos por patente o CCP, huérfanos excluidos</td><td>Recompensa por completar el PIP</td></tr>
+<tr><td><b>Exclusividad del huérfano</b></td><td>Autorizar un medicamento <i>similar</i> para la misma indicación</td><td><span class="hl2">10 años → 12</span> con PIP; reducible a 6</td><td>Medicamentos huérfanos</td><td>Reglamento (CE) 141/2000</td></tr>
+</table>
+<div class="mnem"><b>PUMA en la práctica, poco usada:</b> cuando la molécula ya es genérica y barata —ibuprofeno, paracetamol, midazolam—, ocho más dos años de protección de datos rara vez compensan un desarrollo pediátrico completo. Ejemplos reales: <b>Buccolam</b> (midazolam bucal, el primero) y <b>Hemangiol</b> (propranolol para el hemangioma infantil). <b>Dalsy</b> (ibuprofeno) y <b>Apiretal</b> (paracetamol) son medicamentos pediátricos de registro nacional ordinario, autorizados mucho antes del Reglamento pediátrico.</div>
+</div>
+</div>
+<div class="card c-cyan full">
+<div class="card-header">🕒 Línea del tiempo: qué protege a un medicamento y durante cuánto</div>
+<div class="card-body">
+<p>Conviven dos sistemas independientes con orígenes distintos: la <span class="hl">propiedad industrial</span> (patente y CCP, que nace con la <i>solicitud de la patente</i>) y la <span class="hl3">exclusividad regulatoria</span> (datos y comercialización, que nace con la <i>primera AC</i>). El eje mide años desde la primera AC.</p>
+<svg aria-label="Línea del tiempo comparativa de protección y exclusividad de medicamentos" role="img" style="width:100%;height:auto;font-family:inherit" viewbox="0 0 1000 372">
+<defs>
+<pattern height="7" id="hatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="7">
+<rect fill="#475569" height="7" width="7"></rect><line opacity=".5" stroke="#ffffff" stroke-width="2.5" x1="0" x2="0" y1="0" y2="7"></line>
+</pattern>
+</defs>
+<g stroke="#cbd5e1" stroke-width="1">
+<line x1="200" x2="200" y1="44" y2="292"></line><line x1="300" x2="300" y1="44" y2="292"></line>
+<line x1="400" x2="400" y1="44" y2="292"></line><line x1="500" x2="500" y1="44" y2="292"></line>
+<line x1="600" x2="600" y1="44" y2="292"></line><line x1="700" x2="700" y1="44" y2="292"></line>
+<line x1="800" x2="800" y1="44" y2="292"></line><line x1="900" x2="900" y1="44" y2="292"></line>
+<line x1="950" x2="950" y1="44" y2="292"></line>
+</g>
+<text fill="#1e3a8a" font-size="12" font-weight="700" x="10" y="42">PROPIEDAD INDUSTRIAL (patente y CCP)</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="66">Patente</text>
+<rect fill="#475569" height="22" rx="4" width="500" x="200" y="50"></rect>
+<rect fill="url(#hatch)" height="22" rx="4" width="150" x="200" y="50"></rect>
+<text fill="#fff" font-size="10.5" x="360" y="65">20 años desde la solicitud, con el tramo útil tras la AC</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="94">CCP</text>
+<rect fill="#4f46e5" height="22" rx="4" width="250" x="700" y="78"></rect>
+<text fill="#fff" font-size="10.5" x="712" y="93">CCP: hasta 5 años</text>
+<rect fill="#ea580c" height="22" rx="4" width="25" x="950" y="78"></rect>
+<text fill="#ea580c" font-size="10" font-weight="700" x="790" y="118">▲ prórroga pediátrica del CCP al completar el PIP</text>
+<text fill="#1e3a8a" font-size="12" font-weight="700" x="10" y="150">EXCLUSIVIDAD REGULATORIA — régimen general</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="174">Datos</text>
+<rect fill="#2563eb" height="22" rx="4" width="400" x="200" y="158"></rect>
+<text fill="#fff" font-size="10.5" x="212" y="173">Protección de datos: 8 años</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="202">Mercado</text>
+<rect fill="#0d9488" height="22" rx="4" width="500" x="200" y="186"></rect>
+<text fill="#fff" font-size="10.5" x="212" y="201">Protección de comercialización: 10 años</text>
+<rect fill="#0d9488" height="22" opacity=".45" rx="4" width="50" x="700" y="186"></rect>
+<text fill="#0f766e" font-size="10" font-weight="700" x="756" y="201">hasta 11 por nueva indicación con beneficio clínico significativo</text>
+<text fill="#1e3a8a" font-size="12" font-weight="700" x="10" y="234">MEDICAMENTO HUÉRFANO</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="258">Excl. comercial</text>
+<rect fill="#7c3aed" height="22" rx="4" width="500" x="200" y="242"></rect>
+<text fill="#fff" font-size="10.5" x="212" y="257">Exclusividad comercial: 10 años</text>
+<rect fill="#7c3aed" height="22" opacity=".45" rx="4" width="100" x="700" y="242"></rect>
+<text fill="#5b21b6" font-size="10" font-weight="700" x="806" y="257">12 al completar el PIP</text>
+<line stroke="#e11d48" stroke-dasharray="3 2" stroke-width="2" x1="500" x2="500" y1="240" y2="266"></line>
+<text fill="#e11d48" font-size="9.5" font-weight="700" x="505" y="279">reducible a 6 si al quinto año deja de cumplir los criterios</text>
+<line stroke="#475569" stroke-width="1.5" x1="200" x2="960" y1="292" y2="292"></line>
+<g fill="#64748b" font-size="10" text-anchor="middle">
+<text x="200" y="306">0</text><text x="300" y="306">2</text><text x="400" y="306">4</text>
+<text x="500" y="306">6</text><text x="600" y="306">8</text><text x="700" y="306">10</text>
+<text x="800" y="306">12</text><text x="900" y="306">14</text><text x="950" y="306">15</text>
+</g>
+<text fill="#1e3a8a" font-size="10" font-weight="700" text-anchor="middle" x="200" y="322">▲ primera AC</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="580" y="322">años desde la primera autorización de comercialización</text>
+<text fill="#1a1a2e" font-size="11" x="10" y="352"><tspan fill="#16a34a" font-weight="700">PUMA</tspan> (molécula antigua sin patente ni CCP): recibe el régimen general de datos y comercialización, en lugar de la prórroga del CCP.</text>
+</svg>
+<div class="mnem"><b>Cómo compararlo en el examen.</b> El <b>CCP</b> restaura vida efectiva de patente y solo lo tienen productos con patente vigente; la <b>exclusividad de datos y de mercado</b> es automática y frena al genérico aunque no haya patente. La <b>recompensa pediátrica</b> premia según el caso: producto con patente o CCP, prórroga del CCP; huérfano, dos años más de exclusividad; PUMA, protección de datos y comercialización del régimen general. Ninguna recompensa pediátrica es acumulable con otra.</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">🧠 Mnemotécnico de comités, cifras y plazos</div>
+<div class="card-body">
+<div class="mnem"><b>Comités:</b> «<b>PDCO 5-1-3-3</b>» (5 del CHMP · 1 por Estado miembro · 3 profesionales sanitarios · 3 asociaciones de pacientes) frente a «<b>COMP 1-3-3</b>» (1 por Estado miembro · 3 pacientes · 3 previa recomendación de la Agencia). Ambos con mandato de 3 años renovable.</div>
+<div class="mnem"><b>Plazos:</b> pediátrico, «<b>30 validación + 60 dictamen (+60)</b>», revisión en <b>30 días</b> y decisión en <b>10 días</b>; huérfanos, «<b>90 + 30</b>» (dictamen del COMP más decisión de la Comisión); situaciones especiales, «<b>10 + 10</b>» (subsanación y alegaciones) y <b>15 días</b> para comunicar al promotor las sospechas de reacciones adversas graves.</div>
+<div class="mnem"><b>Cifras vertebradoras:</b> prevalencia de enfermedad rara, <b>5 por cada 10.000</b> habitantes; exclusividad huérfana, <b>10 → 12</b> años y reducible a <b>6</b>; recompensas pediátricas, <b>CCP más 6 meses</b> · <b>huérfano más 2 años</b> · <b>PUMA con datos nuevos</b>; comercializar la indicación pediátrica en <b>2 años</b>; dispensa revocada, <b>36 meses</b> de margen.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🎯 Qué se pregunta con más frecuencia</div>
+<div class="card-body">
+<ul>
+<li><b>Composición de los comités:</b> el reparto de miembros del PDCO y del COMP, y su confusión recíproca.</li>
+<li><b>Los tres elementos del expediente:</b> plan aprobado, dispensa o aplazamiento, y la inadmisión de la solicitud que carece de los tres.</li>
+<li><b>Causas tasadas:</b> las tres de la dispensa y las tres excepciones a la exclusividad del huérfano.</li>
+<li><b>Naturaleza de la PUMA:</b> régimen general de datos y comercialización sobre una molécula antigua, sin patente nueva.</li>
+<li><b>Consentimiento informado:</b> firmado antes de administrar el medicamento y ajeno a la solicitud dirigida a la AEMPS.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>Tres regímenes corrigen el <b>fallo de mercado</b> allí donde la autorización general no llega: pediatría, enfermedades raras y excepcionalidad clínica.</li>
+<li>Pediátricos: obligación de investigar mediante el PIP más incentivos, con el Comité Pediátrico como eje y la PUMA para moléculas antiguas.</li>
+<li>Huérfanos: prevalencia de 5 por cada 10.000, dictamen del COMP y exclusividad comercial de 10 años, ampliable a 12 y reducible a 6.</li>
+<li>Situaciones especiales: uso compasivo, condiciones distintas a las autorizadas y acceso a no autorizados, con la AEMPS como autoridad y garantías comunes de consentimiento, farmacovigilancia y trazabilidad.</li>
+<li>Anexo: la patente protege la invención; las exclusividades de datos y de mercado protegen el expediente y la venta; la del huérfano, la indicación.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 28 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (CE) 1901/2006 · Reglamento (CE) 141/2000 · Reglamento (CE) 847/2000 · Directiva 2001/83/CE · Real Decreto Legislativo 1/2015 · Real Decreto 1015/2009. Verificación literal por afirmación: Trazabilidad_Tema_28.html.</p>
+</body></html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 97 — Esquema Visual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 780px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+</style>
+</head>
+<body>
+<h1>🧪 TEMA 97 — Sustancias y Mezclas Químicas Peligrosas: CLP</h1>
+<p class="subtitle">Legislación europea sobre sustancias y mezclas químicas peligrosas · Criterios para la clasificación, etiquetado y envasado de las sustancias y mezclas peligrosas</p>
+<div class="flow-bar">
+<span class="flow-step">1. REACH (~6')</span><span class="flow-arrow">→</span>
+<span class="flow-step">2. Registro + FDS (~8')</span><span class="flow-arrow">→</span>
+<span class="flow-step">3. Autorización + Restricción (~7')</span><span class="flow-arrow">→</span>
+<span class="flow-step">4. Ámbito CLP (~6')</span><span class="flow-arrow">→</span>
+<span class="flow-step">5. Clasif. + Etiqueta + Envase (~20')</span><span class="flow-arrow">→</span>
+<span class="flow-step">6. Armonización + ES (~10')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión (~3')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_97.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+
+<span class="ab-ico">🎓</span>
+<span>Presentación 4.º ejercicio
+      <span class="ab-sub"> · qué aprender y supuestos cruzados resueltos</span>
+</span>
+
+</div>
+<div class="grid">
+
+<div class="card c-slate">
+<div class="card-header">📚 Marco normativo — pilares del control químico UE</div>
+<div class="card-body">
+<ul>
+<li><span class="tag">Reg (CE) 1907/2006, 18 dic 2006</span> — <b>REACH</b>; norma matriz; crea ECHA</li>
+<li><span class="tag">Reg (CE) 1272/2008, 16 dic 2008</span> — <b>CLP</b>; GHS-UE; clasificación, etiquetado, envasado</li>
+<li><span class="tag">Reg (UE) 528/2012</span> — Biocidas (Tema 98)</li>
+<li><span class="tag">Reg (CE) 1107/2009</span> — Plaguicidas</li>
+<li><span class="tag">Reg (UE) 649/2012</span> — PIC (export/import)</li>
+<li><span class="tag purple">Ley 8/2010, 31 mar</span> — régimen sancionador REACH+CLP</li>
+<li><span class="tag purple">RD 1131/2007, 31 ago</span> — INTCF (organismo art. 45 CLP)</li>
+</ul>
+<div class="mnem"><b>Mnemotécnico «REACH+CLP = R-C»:</b> <b>R</b>EACH ordena el ciclo (no data, no market) · <b>C</b>LP comunica el peligro (clasifica, etiqueta, envasa)</div>
+</div>
+</div>
+
+<div class="card c-indigo">
+<div class="card-header">🏛️ ECHA — órganos relevantes</div>
+<div class="card-body">
+<div class="kv"><span class="k">RAC</span><span class="v">Comité de Evaluación del Riesgo — dictámenes sobre clasificación armonizada (Título V CLP)</span></div>
+<div class="kv"><span class="k">SEAC</span><span class="v">Comité de Análisis Socioeconómico</span></div>
+<div class="kv"><span class="k">MSC</span><span class="v">Comité de Estados Miembros — divergencias y SVHC</span></div>
+<div class="kv"><span class="k">Foro</span><span class="v">Red de autoridades de cumplimiento (REACH + CLP + PIC + biocidas + POP)</span></div>
+<div class="kv"><span class="k">Sala Recurso</span><span class="v">Recursos contra decisiones de la Agencia</span></div>
+<div class="mnem"><b>Truco:</b> el <b>Foro</b> NO es comité científico; es la <b>red de inspectores</b>. Coordina los proyectos REF.</div>
+</div>
+</div>
+<div class="section-divider">1. REACH — REGISTRO, EVALUACIÓN, AUTORIZACIÓN Y RESTRICCIÓN</div>
+<div class="card c-blue full">
+<div class="card-header">📦 REACH — Registro y FDS (Títulos II y IV)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>📝 Registro general (art. 6)</h4>
+<ul>
+<li>Umbral: <span class="hl"><b>1 t/año</b></span> por fabricante o importador</li>
+<li>Cubre sustancia <b>como tal o en mezcla</b></li>
+<li>Polímeros: registro del monómero si ≥ <span class="hl4">2 % p/p</span> y ≥ 1 t/año</li>
+<li>Sustancias en artículos (art. 7.1): registro si liberación intencional y &gt; 1 t/año</li>
+<li>SVHC en artículos (art. 7.2): notificación si &gt; 1 t/año y &gt; <span class="hl2">0,1 % p/p</span></li>
+<li>Expediente: Anexos VI a XI (información escalable por tramos 1-10, 10-100, 100-1000, &gt;1000 t/año)</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>📄 Informe de seguridad química (CSR) y FDS</h4>
+<ul>
+<li><b>CSR obligatorio</b> a partir de <span class="hl">10 t/año</span> por solicitante (art. 14)</li>
+<li>Documenta peligros salud, fisicoquímicos, ambiente y PBT/vPvB</li>
+<li><b>FDS</b> (art. 31, Anexo II) si: sustancia/mezcla peligrosa; PBT/vPvB; SVHC en lista candidatas</li>
+<li><b>Información en la cadena</b>: usuarios intermedios → CSR propio si su uso no está cubierto</li>
+<li><b>SVHC en artículos al consumidor</b>: información en 45 días si la pide (art. 33), umbral 0,1 % p/p</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Mnemotécnico «1-10-100-1000 + 0,1»:</b> 1 t/año = registro · 10 t/año = CSR · 100/1000 t/año = más datos tox. · 0,1 % p/p = umbral SVHC en artículos.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">⚖️ REACH — Autorización (Título VII) y Restricciones (Título VIII)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>🔒 Autorización — SVHC (Anexo XIV)</h4>
+<ul>
+<li>SVHC = art. 57: <b>CMR 1A/1B</b>; <b>PBT</b>; <b>vPvB</b>; <b>nivel de preocupación equivalente</b> (alteradores endocrinos, etc.)</li>
+<li>Paso 1: expediente Anexo XV → <b>lista candidatas</b> (art. 59)</li>
+<li>Paso 2: recomendaciones de la ECHA (≈ cada <span class="hl4">2 años</span>) → inclusión en <span class="hl"><b>Anexo XIV</b></span></li>
+<li>Cada entrada del Anexo XIV: <b>fecha de expiración</b> (<i>sunset date</i>) y <b>fecha límite de solicitud</b> <span class="hl2">≥ 18 meses</span> antes</li>
+<li>Concesión por <b>usos</b> + análisis socioeconómico + planes de sustitución</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>🚫 Restricciones (Anexo XVII)</h4>
+<ul>
+<li>Prohibición o condicionamiento de fabricación, comercialización o uso</li>
+<li>Expediente Anexo XV: EM o Comisión</li>
+<li>Dictamen <b>RAC</b> + <b>SEAC</b></li>
+<li>Acto de la Comisión → entrada en el <b>Anexo XVII</b></li>
+<li>Se aplican <b>con independencia del tonelaje</b></li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Truco:</b> autorización es <b>positiva</b> (necesitas permiso para usar la sustancia); restricción es <b>negativa</b> (la norma te dice cuándo no puedes usarla).</div>
+</div>
+</div>
+<div class="section-divider">2. ÁMBITO DEL CLP</div>
+<div class="card c-blue full">
+<div class="card-header">🎯 Objetivos y exclusiones del CLP (Título I)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>✅ Objetivos (art. 1)</h4>
+<ul>
+<li>Armonizar <b>criterios de clasificación</b> y reglas de <b>etiquetado y envasado</b></li>
+<li><b>Lista armonizada</b> en Anexo VI parte 3</li>
+<li><b>Catálogo</b> de clasificación y etiquetado en ECHA</li>
+<li>Notificación obligatoria a la ECHA</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>❌ NO se aplica a</h4>
+<ul>
+<li>Sustancias <span class="hl4">radiactivas</span> (Euratom)</li>
+<li>Sometidas a <span class="hl4">supervisión aduanera</span> sin transformación</li>
+<li>Sustancias intermedias <b>no aisladas</b></li>
+<li>I+D científico <b>no comercializado</b></li>
+<li>Residuos (Dir. 2006/12/CE)</li>
+<li>En producto terminado al usuario final: <b>medicamentos H/V</b>, <b>cosméticos</b>, <b>PS</b> invasivos / contacto, alimentos y piensos</li>
+<li>Transporte (salvo regla específica sobre envases exteriores)</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Sujetos obligados:</b> <b>fabricantes</b>, <b>importadores</b>, <b>usuarios intermedios</b> (clasifican); <b>proveedores</b> (envasan y etiquetan).</div>
+</div>
+</div>
+<div class="section-divider">3. CRITERIOS DE CLASIFICACIÓN — ANEXO I CLP</div>
+
+<div class="card c-cyan">
+<div class="card-header">🔍 Identificación y examen de la información (Cap. 1 Tít. II)</div>
+<div class="card-body">
+<ul>
+<li>Datos de los métodos de ensayo de REACH</li>
+<li><b>Datos epidemiológicos</b> y laborales (bases de accidentes)</li>
+<li>Anexo XI REACH (información alternativa)</li>
+<li>Nueva información científica</li>
+<li>Programas químicos internacionales</li>
+</ul>
+<p style="margin-top:6px"><b>Generación de NUEVOS ensayos solo si:</b> agotadas las otras vías. Toxicológicos y ecotox. bajo <span class="hl">BPL (Dir. 2004/10/CE)</span>.</p>
+<div class="mnem"><b>Prohibiciones absolutas:</b> ❌ ensayos con <b>seres humanos</b>; ❌ ensayos con <b>primates no humanos</b>. Sí pueden usarse datos clínicos preexistentes.</div>
+</div>
+</div>
+
+<div class="card c-purple">
+<div class="card-header">📖 Anexo I — estructura en 5 partes</div>
+<div class="card-body">
+<div class="kv"><span class="k">Parte 1</span><span class="v">Principios generales: peso de pruebas, valores de corte, límites de concentración, factores M</span></div>
+<div class="kv"><span class="k">Parte 2</span><span class="v"><b>17 clases de peligros físicos</b></span></div>
+<div class="kv"><span class="k">Parte 3</span><span class="v">Peligros para la salud humana</span></div>
+<div class="kv"><span class="k">Parte 4</span><span class="v">Peligros para el medio ambiente</span></div>
+<div class="kv"><span class="k">Parte 5</span><span class="v">Peligros suplementarios (capa de ozono)</span></div>
+<div class="mnem"><b>Truco art. 9:</b> los criterios se aplican <b>partes 2 a 5</b> (NO la parte 1, que es principios).</div>
+</div>
+</div>
+
+<div class="card c-amber full">
+<div class="card-header">⚠️ Las 17 clases de peligro físico (Anexo I parte 2)</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>💥 Explosivos y reactivos</h4>
+<ul>
+<li>Explosivos</li>
+<li><span class="hl2"><b>Peróxidos orgánicos</b></span></li>
+<li>Sustancias que reaccionan espontáneamente</li>
+<li>Explosivos insensibilizados</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>🔥 Inflamables / pirofóricos</h4>
+<ul>
+<li>Gases inflamables · Aerosoles</li>
+<li>Líquidos inflamables · Sólidos inflamables</li>
+<li>Líquidos pirofóricos · Sólidos pirofóricos</li>
+<li>Calentamiento espontáneo</li>
+<li>Con agua → gases inflamables</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>🟦 Comburentes / otros</h4>
+<ul>
+<li>Gases comburentes</li>
+<li>Líquidos comburentes</li>
+<li>Sólidos comburentes</li>
+<li>Gases a presión</li>
+<li>Corrosivos para los metales</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Pregunta típica (2022·EvalSust·75):</b> ¿Qué estructura química está definida como <b>clase de peligro físico</b>? Respuesta: <b>peróxidos orgánicos</b> (no aminas ni azidas).</div>
+</div>
+</div>
+
+<div class="card c-rose">
+<div class="card-header">☣️ Peligros para la salud (Parte 3)</div>
+<div class="card-body">
+<ul>
+<li>Toxicidad aguda</li>
+<li>Corrosión / irritación cutánea</li>
+<li>Lesiones oculares graves / irritación ocular</li>
+<li>Sensibilización respiratoria o cutánea</li>
+<li><span class="hl"><b>CMR</b></span>: mutagenicidad germinal · carcinogenicidad · toxicidad reproductiva</li>
+<li>STOT-SE (exposición única) · STOT-RE (exposición repetida)</li>
+<li>Peligro por aspiración</li>
+<li><span class="hl3"><b>Alteración endocrina</b></span> para la salud humana (M37)</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🌿 Peligros para el medio ambiente (Parte 4) + suplementarios (Parte 5)</div>
+<div class="card-body">
+<ul>
+<li>Peligros para el medio acuático: <b>aguda</b> 1 y <b>crónica</b> 1-4 → <b>factor M</b></li>
+<li><span class="hl3"><b>Alteración endocrina</b></span> para el medio ambiente (M37)</li>
+<li><b>PBT</b> (persistente, bioacumulable, tóxica) · <b>vPvB</b> (muy persistente, muy bioacumulable)</li>
+<li><b>PMT</b> (persistente, móvil, tóxica) · <b>vPvM</b> (muy persistente, muy móvil)</li>
+<li><b>Parte 5:</b> peligros para la capa de ozono</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">4. ETIQUETADO Y ENVASADO (TÍTULOS III-IV)</div>
+
+<div class="card c-pink full">
+<div class="card-header">🏷️ Contenido de la etiqueta — 6 elementos obligatorios</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Elemento</th><th>Detalle</th></tr>
+<tr><td><b>1. Proveedor</b></td><td>Nombre, dirección y teléfono</td></tr>
+<tr><td><b>2. Cantidad nominal</b></td><td>Solo si se suministra al público en general</td></tr>
+<tr><td><b>3. Identificador del producto</b></td><td>Mismo que en la <b>FDS</b> (REACH art. 31)</td></tr>
+<tr><td><b>4. Pictograma(s)</b></td><td>GHS01–GHS09; principios de prioridad</td></tr>
+<tr><td><b>5. Palabra de advertencia</b></td><td><span class="hl2">«Peligro»</span> o <span class="hl3">«Atención»</span>. <b>Nunca las dos a la vez</b></td></tr>
+<tr><td><b>6. Indicaciones H + Consejos P</b></td><td>Frases H (Anexo III) y P (Anexo IV); ≤ 6 frases P salvo necesidad</td></tr>
+</table>
+<p style="margin-top:8px"><b>Información suplementaria:</b> frases EUH, identificador único de la fórmula (<span class="hl4">UFI</span>) si procede, claims sectoriales. Prohibidas las expresiones «no tóxico», «no nocivo», «ecológico».</p>
+<p><b>Lengua:</b> oficial del Estado miembro de comercialización. En España, al menos en castellano.</p>
+<div class="mnem"><b>Mnemotécnico «PALABRA-PICTOGRAMA»:</b> si aparece <b>Peligro</b> → no aparece <b>Atención</b> · si aparece <b>GHS01</b> → GHS02/03 optativos · <b>GHS06</b> desplaza a GHS07 · <b>GHS05</b> desplaza a GHS07 (irritación) · <b>GHS08</b> sensib. respiratoria desplaza al GHS07 cutánea.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📦 Envasado (Título IV)</div>
+<div class="card-body">
+<ul>
+<li>Evitar pérdida de contenido</li>
+<li>Material compatible con el producto</li>
+<li>Sólido y robusto; reutilizable sin pérdida</li>
+<li>No imitar alimentos, piensos, medicamentos o cosméticos al público general</li>
+<li><span class="hl"><b>Cierre de seguridad para niños</b></span> y <span class="hl"><b>advertencia de peligro táctil</b></span> en los supuestos del Anexo II</li>
+<li>Equivalencia con normas internacionales de transporte (ADR/RID/IMDG/OACI)</li>
+</ul>
+</div>
+</div>
+
+<div class="card c-teal">
+<div class="card-header">🔄 Actualización y denominación alternativa</div>
+<div class="card-body">
+<ul>
+<li><b>Actualización etiqueta:</b> <span class="hl">sin demora</span> si aumenta el peligro o se requieren nuevos elementos · <span class="hl2"><b>18 meses</b></span> en los demás casos</li>
+<li><b>Denominación química alternativa</b> (art. 24): la concede la <b>ECHA</b>; silencio positivo a las <span class="hl3"><b>6 semanas</b></span> desde el requerimiento</li>
+<li><b>Conservación información (art. 49):</b> mínimo <span class="hl2"><b>10 años</b></span> desde el último suministro</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">5. ARMONIZACIÓN, CATÁLOGO Y ART. 45</div>
+<div class="card c-blue full">
+<div class="card-header">⚖️ Clasificación y etiquetado armonizados (Título V)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Peligros sometidos por regla general (art. 36)</h4>
+<ul>
+<li>Sensibilización respiratoria 1/1A/1B</li>
+<li>Mutagenicidad germinal 1A/1B/2</li>
+<li>Carcinogenicidad 1A/1B/2</li>
+<li>Toxicidad reproductiva 1A/1B/2</li>
+<li><b>Tras M37:</b> alteración endocrina 1/2 (salud y MA), PBT, vPvB, PMT, vPvM</li>
+<li>Sustancias activas <b>plaguicidas (1107/2009)</b> y <b>biocidas (528/2012)</b></li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Procedimiento (art. 37)</h4>
+<ul>
+<li>Proponen: <b>autoridades competentes</b>; <b>Comisión</b>; <b>fabricantes / importadores / usuarios intermedios</b> de la <b>sustancia</b> (NO de la mezcla)</li>
+<li>Dictamen del <b>RAC</b> en <span class="hl2"><b>18 meses</b></span></li>
+<li>Acto delegado de la Comisión → inscripción en <span class="hl"><b>Anexo VI parte 3, tabla 3</b></span></li>
+<li>Prevalece sobre la autoclasificación</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Catálogo de C&amp;E:</b> base de datos pública gestionada por la ECHA. Notificación obligatoria <span class="hl3"><b>en 1 mes</b></span> desde la comercialización (art. 40).</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🚑 Art. 45 — respuesta sanitaria en caso de urgencia</div>
+<div class="card-body">
+<ul>
+<li>Cada Estado miembro designa <b>uno o varios organismos</b> que reciben la información armonizada (Anexo VIII CLP + Reg. de Ejecución (UE) 2020/1435)</li>
+<li>Notifican <b>importadores y usuarios intermedios</b> antes de comercializar mezclas peligrosas para la salud o por efectos físicos</li>
+<li><b>UFI:</b> identificador único de la fórmula, alfanumérico de 16 caracteres, impreso en el envase</li>
+<li>Uso: respuesta médica + análisis estadístico (Comisión, ECHA, EM)</li>
+<li><span class="hl"><b>España: Instituto Nacional de Toxicología y Ciencias Forenses (INTCF)</b></span> · RD 1131/2007</li>
+</ul>
+<div class="mnem"><b>Trampa frecuente:</b> el organismo en España <b>no es</b> el INSST (riesgos laborales) ni el INGESA. Es el <b>INTCF</b>.</div>
+</div>
+</div>
+<div class="section-divider">6. RÉGIMEN ESPAÑOL — LEY 8/2010</div>
+<div class="card c-purple full">
+<div class="card-header">⚖️ Ley 8/2010 — régimen sancionador REACH+CLP</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Faltas muy graves CLP (art. 6.2)</h4>
+<ul>
+<li>Ensayos en <b>seres humanos o primates no humanos</b></li>
+<li>Falta de notificación al <b>Catálogo</b> (art. 40 CLP)</li>
+<li><b>Incumplimiento deliberado y consciente</b> de clasificación, envasado y etiquetado con grave riesgo para salud o medio ambiente</li>
+<li>Mismo dolo en artículos <b>explosivos y pirotécnicos</b></li>
+<li>Reincidencia: 3 graves en 5 años</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Faltas muy graves REACH (art. 5.2)</h4>
+<ul>
+<li>Fabricar, importar o comercializar <b>sin registro</b></li>
+<li>Comercialización <b>sin FDS</b> de sustancias o mezclas peligrosas</li>
+<li>Uso de sustancia del <b>Anexo XIV</b> sin cumplir las condiciones de autorización</li>
+<li>Incumplir restricciones del <b>Anexo XVII</b></li>
+<li><b>Falseamiento</b> u ocultación de información</li>
+</ul>
+</div>
+</div>
+<hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<table class="via-table">
+<tr><th>Categoría</th><th>Multa</th><th>Prescripción</th></tr>
+<tr><td>Muy grave</td><td><span class="hl2"><b>85.001 € a 1.200.000 €</b></span> + clausura ≤ 5 años</td><td>5 años</td></tr>
+<tr><td>Grave</td><td>6.001 € a 85.000 €</td><td>3 años</td></tr>
+<tr><td>Leve</td><td>Hasta 6.000 €</td><td>1 año</td></tr>
+</table>
+<div class="mnem"><b>Competencia sancionadora:</b> <b>comunidad autónoma</b> en cuyo ámbito se cometa la infracción (art. 9). Las CCAA pueden desarrollar adicionalmente el régimen.</div>
+</div>
+</div>
+
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>REACH</b> ordena el ciclo de vida (no data, no market); <b>CLP</b> traduce los peligros al GHS-UE</li>
+<li>Anexo I CLP: <b>5 partes</b>; <b>17 clases físicas</b>; CMR + alteración endocrina + PBT/vPvB/PMT/vPvM</li>
+<li>Etiqueta: <b>6 elementos</b> + prioridad de pictogramas; <b>Peligro ≠ Atención</b></li>
+<li>Armonización en <b>Anexo VI parte 3</b>; <b>Catálogo</b> público gestionado por la ECHA</li>
+<li>España: <b>INTCF</b> (art. 45) + <b>Ley 8/2010</b> (sanción por CCAA, hasta 1.200.000 €)</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="footer">Tema 97 ETGOA · Tercer Ejercicio · Esquema de repaso visual</p>
+<script>
+/* RESCATE-JS */
+function qz(b){var o=b.parentNode;if(o.getAttribute('data-done'))return;o.setAttribute('data-done','1');
+var c=o.querySelector('[data-correct]');if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(c)c.classList.add('revealed');}o.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var o=b.parentNode.querySelector('.quiz-opts');o.removeAttribute('data-done');
+o.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body>
+</html>

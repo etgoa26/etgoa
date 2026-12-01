@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 20 ETGOA — Qué se pregunta en el 1.er y 4.º ejercicio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:860px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:22px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05);font-size:.87rem}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.core{background:var(--green)} .tag.otro{background:#9099a3} .tag.crit{background:#c62828}
+.tag.may{background:var(--amber)} .tag.men{background:var(--teal)}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3} .tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans .qh{font-size:.9rem;font-weight:700;color:var(--blue-d);margin:0 0 6px}
+.fund{margin:10px 0 0;padding:7px 11px;background:#eef4ee;border-left:3px solid var(--green);
+  border-radius:5px;font-size:.78rem;color:#33503a}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+.src a{color:var(--blue);text-decoration:none}
+.src a:hover{text-decoration:underline}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 20 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Inspecciones de ensayos clínicos con medicamentos de uso humano: objetivos y procedimientos de inspección; directriz de buenas prácticas clínicas (ICH E6); inspecciones de sistemas electrónicos utilizados en ensayos clínicos; inspección de los aspectos clínicos y analíticos de los ensayos de Fase I de bioequivalencia.»</div>
+<div class="meta">Análisis EJ1 (quiz respondible) + EJ4 con modelo de respuesta + control de cobertura del modelo · Área: Evaluación Clínica y Preclínica / Inspección</div>
+</header>
+<p class="lead">La calibración separa el núcleo del ruido léxico: el verbo del título es <b>inspeccionar</b>, y una parte grande de lo que el buscador arrastra por las palabras «ensayo clínico», «buena práctica clínica» o «bioequivalencia» pertenece a los temas vecinos.</p>
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados; toda pregunta del tema cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Objetivos y procedimientos de inspección</h4>Doble objetivo: <span class="hl">protección de los sujetos</span> y <span class="hl">fiabilidad e integridad de los datos</span>. Cuándo se inspecciona (<b>antes, durante o después</b> del ensayo), tipología (rutinaria, motivada, no anunciada), cualificación e independencia del inspector, lugares inspeccionables, desarrollo (reunión inicial, verificación, reunión final, <b>acta</b>, informe europeo, plan de acciones correctoras), <span class="hl2">graduación crítico / mayor / menor</span>, incumplimiento grave y reconocimiento mutuo. Reparto <b>Agencia Española de Medicamentos y Productos Sanitarios – comunidades autónomas</b> y actuación por cuenta de la Agencia Europea de Medicamentos.</div>
+<div class="card t"><h4>② Directriz de buenas prácticas clínicas (ICH E6)</h4>Naturaleza y arquitectura de la directriz (<b>principios + anexo + apéndices</b>, revisión vigente <span class="hl">E6(R3)</span>), los <b>once principios</b>, primacía de los derechos del participante, consentimiento informado, revisión independiente por el <b>comité de ética</b> y su composición recomendada, responsabilidades de <b>promotor</b> e <b>investigador</b>, gestión de calidad proporcionada al riesgo (auditoría frente a monitorización), <span class="hl3">documentos esenciales</span> y su custodia.</div>
+<div class="card p"><h4>③ Sistemas electrónicos en ensayos clínicos</h4>Integridad del dato (<span class="hl">ALCOA++</span>), dato fuente y copias certificadas, <b>validación basada en riesgo</b> (requisito → prueba → evidencia → control de cambios), inventario de sistemas y su estado de validación, gestión de <b>usuarios y privilegios</b>, seguridad y copias de respaldo, <span class="hl2">registro de auditoría</span> no desactivable y su revisión, contingencia ante fallo y soporte técnico.</div>
+<div class="card a"><h4>④ Fase I de bioequivalencia: aspectos clínicos y analíticos</h4><b>Fase clínica</b>: idoneidad del centro, criterios de inclusión, período de lavado, adherencia a la pauta, trazabilidad del medicamento y de las muestras, reclutamiento de voluntarios. <b>Fase bioanalítica</b>: cadena de custodia, validación del método, <span class="hl">límite inferior de cuantificación</span>, criterios de aceptación de la secuencia, arrastre, reintegración de cromatogramas, política de reanálisis, conservación de cromatogramas. El <b>diseño</b> del estudio de bioequivalencia se pregunta aparte, y pertenece al tema de genéricos.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Marco: <b>Reglamento sobre los ensayos clínicos de medicamentos de uso humano</b> y su sistema de información europeo, <b>Reglamento de Ejecución sobre las modalidades de los procedimientos de inspección</b>, <b>Real Decreto 1090/2015</b>. Línea que separa la inspección de buena práctica clínica de la de <span class="hl2">normas de correcta fabricación</span>, de la de <span class="hl2">buenas prácticas de laboratorio</span> y de la de <span class="hl2">farmacovigilancia</span>. Efecto de un hallazgo crítico sobre las autorizaciones que se apoyan en el estudio.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (test): resuélvelo tú mismo</h2>
+<p>Preguntas reales del 1.<sup>er</sup> ejercicio que miden el tema, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo y se revela la correcta; botón <b>↻ Reintentar</b> para repetir. La clave sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible, para detectar normativa modificada después.</p>
+<p class="legend"><b>Barrido de ámbito declarado.</b> Se recorrieron los dos corpus completos con <b>39 términos</b> del título y sus sinónimos regulatorios —inspección de ensayos clínicos, buena práctica clínica, ICH E6, sistemas electrónicos, registro de auditoría, documento fuente, monitorización, consentimiento informado, archivo maestro del ensayo, bioequivalencia, Fase I, período de lavado, medicamento en investigación, entre otros—, con <b>139 aciertos</b>, a los que se sumaron las <b>40 candidatas</b> del extractor automático. De ese total quedan dentro del ámbito <b>18 preguntas</b>; el reparto de las descartadas está en la tabla siguiente.</p>
+<h3>Eje ① · Objetivos y procedimientos de inspección</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y control · Q114 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a las inspecciones de ensayos clínicos, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Pueden realizarse únicamente después del desarrollo del ensayo clínico</button>
+<button onclick="qz(this)">B) Las competencias en materia de inspección se distribuyen entre la AEMPS y las CCAA</button>
+<button onclick="qz(this)">C) Se desarrollan según procedimientos internos aprobados por el Comité Técnico de Inspección además de los procedimientos internos establecidos por parte de cada Autoridad Competente</button>
+<button onclick="qz(this)">D) Las realizadas en nombre de la EMA, se realizan de acuerdo a los procedimientos europeos adoptados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Momento de la inspección y reparto competencial: los dos datos que el modelo desarrolla en el bloque de objetivos y procedimientos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y control · Q110 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué tipo de actividad o establecimiento NO está incluida dentro de las inspecciones de ensayos clínicos, acorde al procedimiento para la realización de inspecciones de buena práctica clínica (BPC) solicitadas por la EMA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Laboratorios clínicos</button>
+<button onclick="qz(this)">B) Sistemas informáticos</button>
+<button onclick="qz(this)">C) Sponsor y/o contract research organisations</button>
+<button data-correct="1" onclick="qz(this)">D) Acondicionamiento de medicamento en investigación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Delimita el <b>ámbito</b> de la inspección de buena práctica clínica frente al de las normas de correcta fabricación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y control · Q114 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las inspecciones de Buena Práctica Clínica (BPC) solicitadas por el Comité de Medicamentos de Uso Humano de la EMA, de acuerdo al documento “Procedure for reporting of GCP inspections requested by the Committee for Medicinal Products for Human Use (CHMP)”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Si se inspeccionan múltiples centros incluidos dentro de una misma solicitud, se elaborará un informe de inspección integrado que incluirá un resumen de los hallazgos críticos y mayores de cada uno de los informes de inspección individuales</button>
+<button data-correct="1" onclick="qz(this)">B) En caso de incumplimientos graves de las BPC, se enviará un informe preliminar al inspector coordinador (Reporting inspector) en el plazo de 3 días laborables desde la finalización de la misma</button>
+<button onclick="qz(this)">C) En algunos casos puede ser conveniente generar un informe de inspección para dos o más centros, aunque se trate de inspecciones distintas</button>
+<button onclick="qz(this)">D) Los informes integrados de inspección deben ser remitidos a la EMA para revisión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cadena de informes de las inspecciones solicitadas por el Comité de Medicamentos de Uso Humano.</div>
+</div>
+
+<h3>Eje ② · Directriz de buenas prácticas clínicas (ICH E6)</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (ETGOA) · Q48 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la Directriz de Buenas Práctica Clínicas ICH E6:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El cumplimiento de esta norma proporciona una garantía pública de la protección de los derechos, la seguridad y el bienestar de los sujetos del ensayo de acuerdo con los principios de la Declaración de Helsinki</button>
+<button onclick="qz(this)">B) Es una norma internacional de calidad ética y científica aplicable al diseño, realización, registro y comunicación de los ensayos clínicos en los que participen seres humanos</button>
+<button data-correct="1" onclick="qz(this)">C) El cumplimiento de esta norma no garantiza la credibilidad de los datos del ensayo clínico</button>
+<button onclick="qz(this)">D) Proporciona una norma única para la Unión Europea, Japón y Estados Unidos, facilitando la aceptación mutua de datos clínicos por parte de las autoridades reguladoras</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta de la convocatoria de 2025, ya con la especialidad fusionada: pesa más en la calibración.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y control · Q113 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a las Normas de Buena Práctica Clínica E6(R2), señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El cumplimiento de esta norma proporciona una garantía pública de la protección de los derechos, la seguridad y el bienestar de los sujetos del ensayo de acuerdo con los principios de la Declaración de Helsinki</button>
+<button onclick="qz(this)">B) Es una norma internacional de calidad ética y científica aplicable al diseño, realización, registro y comunicación de los ensayos clínicos en los que participen seres humanos</button>
+<button data-correct="1" onclick="qz(this)">C) El cumplimiento de esta norma no garantiza la credibilidad de los datos del ensayo clínico</button>
+<button onclick="qz(this)">D) Proporciona una norma única para la Unión Europea, Japón y Estados Unidos, facilitando la aceptación mutua de datos clínicos por parte de las autoridades reguladoras</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Repetición literal de la anterior con el rótulo E6(R2): el enunciado de los principios se ha preguntado dos veces con las mismas cuatro opciones.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y control · Q113 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la ICH “Guideline for good clinical practice E6(R2)”</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los ensayos clínicos deben realizarse de acuerdo con los principios éticos de la Declaración de Helsinki</button>
+<button onclick="qz(this)">B) Se recomienda que la Junta de Revisión Institucional/Comité de Ética independiente (IRB/IEC) incluya al menos cinco miembros</button>
+<button data-correct="1" onclick="qz(this)">C) Los intereses de la ciencia y la sociedad prevalecerán sobre los derechos, la seguridad y el bienestar de los sujetos de ensayo si se ha demostrado un beneficio riesgo favorable</button>
+<button onclick="qz(this)">D) Antes de participar en el ensayo cada sujeto debe dar libremente su consentimiento informado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Principios de la directriz y composición recomendada del comité de ética.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q100 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a los principios de Buena Práctica Clínica, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los derechos, la seguridad y el bienestar de los sujetos de un ensayo son las consideraciones más importantes y deberán prevalecer sobre los intereses de la ciencia y de la sociedad</button>
+<button data-correct="1" onclick="qz(this)">B) El cuidado médico que reciben los sujetos y las decisiones médicas tomadas en su nombre serán siempre responsabilidad del promotor</button>
+<button onclick="qz(this)">C) Los ensayos clínicos deberán estar científicamente justificados y estar descritos en un protocolo claro y detallado</button>
+<button onclick="qz(this)">D) La información clínica y no clínica disponible sobre un medicamento en investigación deberá ser suficiente para avalar el ensayo clínico propuesto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Responsabilidad del cuidado médico del sujeto: distingue promotor de investigador.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y control · Q109 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA. Según las normas de buena práctica clínica, se recomienda que el Comité Ético de Investigación Clínica (CEIC) esté integrado por:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Al menos cinco miembros</button>
+<button onclick="qz(this)">B) Al menos un miembro cuya área principal de interés no sea científica</button>
+<button data-correct="1" onclick="qz(this)">C) Al menos un miembro debe ser experto en estadística</button>
+<button onclick="qz(this)">D) Al menos un miembro que sea independiente del centro del ensayo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Composición del comité de ética <b>según la directriz</b>, no según el Real Decreto 1090/2015 (esa vía corresponde al tema de bases legales de la investigación).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q54 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Uno de los siguientes documentos NO es esencial antes de comenzar un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Hoja del consentimiento informado</button>
+<button onclick="qz(this)">B) Manual del investigador</button>
+<button data-correct="1" onclick="qz(this)">C) Certificado de auditoría</button>
+<button onclick="qz(this)">D) Protocolo firmado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Documentos esenciales del ensayo: catálogo del apéndice correspondiente de la directriz.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y control · Q109 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Las Normas de Buena Práctica Clínica indican que los consentimientos informados firmados por los sujetos participantes en el ensayo deben guardarse:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En el archivo del promotor</button>
+<button data-correct="1" onclick="qz(this)">B) En el archivo del investigador</button>
+<button onclick="qz(this)">C) En Eudravigilance</button>
+<button onclick="qz(this)">D) En FEDRA</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Custodia de los documentos esenciales: archivo del investigador frente a archivo del promotor.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y control · Q112 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los ensayos clínicos descentralizados y de acuerdo con la Guía para la Realización de Elementos Descentralizados en Ensayos Clínicos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La responsabilidad de la interpretación y la toma de decisiones médicas relacionadas con el ensayo pasará a ser del promotor</button>
+<button onclick="qz(this)">B) Los promotores incluirán en la carta de presentación los elementos descentralizados que se describen en el protocolo o documento anexo de dicho ensayo</button>
+<button onclick="qz(this)">C) El investigador debe seguir las instrucciones de notificación del evento adverso serio al promotor en veinticuatro horas</button>
+<button onclick="qz(this)">D) El personal sanitario delegado por el investigador principal debe estar siempre cualificado y formado para llevar a cabo las tareas correspondientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera: la guía de elementos descentralizados no aparece en el título, pero lo que mide son responsabilidades del investigador y notificación de acontecimientos adversos, materia de la directriz.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q108 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto a las obligaciones del investigador acorde a la Buena Práctica Clínica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Conocer a fondo las propiedades de los medicamentos en investigación, tal como figuren en el protocolo y en el Manual del Investigador actualizado</button>
+<button onclick="qz(this)">B) Enviar al Comité Ético de Investigación Clínica un resumen de los resultados del ensayo y a la autoridad reguladora los informes en caso de ser solicitado</button>
+<button data-correct="1" onclick="qz(this)">C) Verificar que cada sujeto ha dado su consentimiento por escrito para permitir el acceso a los datos de su historia clínica para la monitorización del ensayo, auditorías, revisiones del Comité Ético de Investigación Clínica e inspecciones sanitarias</button>
+<button onclick="qz(this)">D) Deberá informar al sujeto participante en el ensayo clínico cuando éste necesite asistencia médica para las enfermedades intercurrentes de las que el investigador tenga conocimiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q107 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con la Conferencia Internacional de Armonización, el documento donde se describen los objetivos, el diseño, la metodología, las consideraciones estadísticas y la organización de un ensayo clínico se conoce como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Informe del estudio</button>
+<button data-correct="1" onclick="qz(this)">B) Protocolo</button>
+<button onclick="qz(this)">C) Cuaderno de Recogida de Datos</button>
+<button onclick="qz(this)">D) Depósito documental central</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q58 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una de las siguientes opciones NO es un principio de la Buena Práctica Clínica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El ensayo ha de realizarse de acuerdo a un protocolo con un dictamen previo favorable de un Comité Ético de Investigación Clínica</button>
+<button data-correct="1" onclick="qz(this)">B) Los intereses de la ciencia y la sociedad prevalecen sobre los derechos, la seguridad y el bienestar de los sujetos de un ensayo</button>
+<button onclick="qz(this)">C) Los ensayos deben realizarse de acuerdo a los principios éticos que tienen su origen en la Declaración de Helsinki</button>
+<button onclick="qz(this)">D) Se deberá obtener el consentimiento informado, otorgado de forma libre, de cada sujeto antes de su participación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Sistemas electrónicos utilizados en ensayos clínicos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y control · Q116 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los sistemas electrónicos empleados en los ensayos clínicos, de acuerdo con la “Guideline on computerised systems and electronic data in clinical trials”</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe impartirse formación sobre la importancia de la seguridad de estos sistemas</button>
+<button onclick="qz(this)">B) La información relativa a los usuarios reales y sus privilegios en los sistemas debe verificarse periódicamente</button>
+<button data-correct="1" onclick="qz(this)">C) El uso de dispositivos bidireccionales (por ejemplo, dispositivos USB) no está permitido ya que pueden afectar a la integridad de los datos</button>
+<button onclick="qz(this)">D) Los registros de auditoria (audit trail) deben mostrar la entrada inicial y los cambios, especificando qué se cambió, por quién, cuándo y, en su caso, por qué</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Guía de la Agencia Europea de Medicamentos sobre sistemas informatizados y datos electrónicos, fuente específica de este eje.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y control · Q116 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a los sistemas electrónicos utilizados en ensayos clínicos, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El protocolo del ensayo clínico debe especificar los datos que se recopilarán y los procesos para recogida, incluido quién, cuándo y con qué herramientas</button>
+<button onclick="qz(this)">B) Se deben mantener registros de autorización de acceso a los sistemas, con los respectivos niveles de acceso claramente documentados</button>
+<button onclick="qz(this)">C) Se deben implementar métodos basados en el riesgo para garantizar la calidad de los datos transcritos</button>
+<button data-correct="1" onclick="qz(this)">D) El acceso al audit trail es exclusivo de las autoridades supervisoras</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Acceso al registro de auditoría y captura de datos según protocolo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y control · Q127 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a la validación de sistemas electrónicos utilizados en ensayos clínicos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se debe garantizar que el diseño de los sistemas electrónicos no permita la modificación de datos originales</button>
+<button onclick="qz(this)">B) El promotor deberá utilizar un código de identificación de los sujetos que no sea ambiguo y que permita la identificación de todos los datos registrados para cada sujeto</button>
+<button onclick="qz(this)">C) Los sistemas electrónicos deben mantener un sistema de seguridad que impida el acceso no autorizado a los datos</button>
+<button onclick="qz(this)">D) El promotor debe basar su enfoque en la validación de los sistemas electrónicos sobre una evaluación de riesgos teniendo en cuenta el uso previsto del sistema</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Validación basada en riesgo y trazabilidad de las modificaciones del dato original.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y control · Q112 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto a los sistemas electrónicos usados en ensayos clínicos y su validación:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La validación debe contener los manuales de usuario y procedimientos normalizados de trabajo de todos los sistemas</button>
+<button data-correct="1" onclick="qz(this)">B) La validación retrospectiva es una opción válida para nuevos sistemas informáticos</button>
+<button onclick="qz(this)">C) El usuario debe disponer de un listado de sistemas electrónicos usados y su estatus de validación</button>
+<button onclick="qz(this)">D) El usuario debe realizar un análisis de riesgo para determinar la criticidad del sistema electrónico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Validación retrospectiva, inventario de sistemas y análisis de criticidad.</div>
+</div>
+<h3>Eje ④ · Aspectos clínicos y analíticos de los ensayos de Fase I de bioequivalencia</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y control · Q111 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué aspecto NO se considera dentro del alcance de una inspección de BPC de ensayos de Fase I:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Verificación de la independencia del Comité Ético</button>
+<button onclick="qz(this)">B) Verificación de las auditorías a proveedores de materiales y servicios</button>
+<button onclick="qz(this)">C) Verificación de la disponibilidad y mantenimiento de medicinas y equipos de emergencia</button>
+<button data-correct="1" onclick="qz(this)">D) Verificación de la certificación del laboratorio en buenas prácticas de laboratorio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Única pregunta del corpus sobre el <b>alcance</b> de la inspección de un centro de Fase I; el resto de preguntas con la palabra bioequivalencia miden el <b>diseño</b> del estudio, no su inspección.</div>
+</div>
+<h3>Tabla de reparto: qué se descartó y a qué tema pertenece</h3>
+<p>Cada pregunta que el barrido devolvió y no entra aquí se anota con <b>el tema al que pertenece</b> y con el veredicto de si <b>aquel modelo la cubre</b>.</p>
+<table>
+<thead><tr><th>Materia descartada</th><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th></tr></thead>
+<tbody>
+<tr><td><b>Diseño y criterios del estudio de bioequivalencia</b>: intervalo de confianza del 90 % y rango de aceptación, liberación inmediata / prolongada / retardada, comprimido gastrorresistente, bioexenciones y sistema de clasificación biofarmacéutica, características a investigar</td><td>2022·EvalCli·86 · 2022A·EvalCli·76, 81, 82 · 2023·EvalCli·86, 87 · 2024·EvalCli·86, 87 · 2023·Insp·115 · 2022·MedVet·92</td><td><b>Tema 31</b> (genéricos y bioequivalencia)</td><td><span class="tag core">SÍ</span> El modelo del tema 31 desarrolla rango de aceptación, margen terapéutico estrecho, liberación modificada y bioexenciones. <span class="tag gap">SALVO</span> las <b>características a investigar</b> (impurezas, enantiómeros, sustancias endógenas) de 2023·Insp·115 → laguna reportada.</td></tr>
+<tr><td><b>Comités de Ética de la Investigación con medicamentos según el Real Decreto 1090/2015</b>: funciones, composición numérica, acreditación, secretaría técnica, remuneración; y definición legal de ensayo clínico</td><td>2022·EvalCli·57 · 2022A·EvalCli·101 · 2023·EvalCli·55 · 2024·EvalCli·55 · 2023·Insp·128 · 2024·Insp·111</td><td><b>Tema 13</b> (bases legales de la investigación con seres humanos)</td><td><span class="tag gap">NO HAY MODELO</span> El tema 13 no está elaborado → laguna reportada. La composición del comité <b>según la directriz ICH E6</b> sí queda aquí (2022A·Insp·109).</td></tr>
+<tr><td><b>Fases de la investigación clínica y competencia para autorizar</b>: objetivos de Fase I, II, III y IV, número de participantes, voluntarios sanos, autorización por la Agencia frente a dictamen del comité</td><td>2022·Insp·108 · 2022·FV·83 · 2022A·EvalCli·99 · 2023·EvalCli·54 · 2023·FV·95 · 2023·Insp·111 · 2024·EvalCli·54 · 2024·Insp·130 · 2025·Garantias·43</td><td><b>Tema 15</b> (fases de la investigación clínica)</td><td><span class="tag core">SÍ</span> Su modelo tiene sección propia de fases de la investigación clínica.</td></tr>
+<tr><td><b>Buenas prácticas de laboratorio y estudios no clínicos</b>: desviación del protocolo, director del estudio, estudios multicéntricos, datos primarios, aceptación mutua de datos</td><td>2022·Insp·104 · 2022A·EvalSust·73 · 2023·Insp·108 · 2024·Insp·108</td><td><b>Tema 34</b> (buenas prácticas de laboratorio)</td><td><span class="tag core">SÍ</span> con matices: cubre director del estudio, datos primarios y el real decreto español. <span class="tag gap">SALVO</span> la <b>definición de desviación del protocolo</b> y la aprobación de enmiendas en <b>estudios multicéntricos</b> → laguna reportada.</td></tr>
+<tr><td><b>Inspecciones de farmacovigilancia y buenas prácticas de farmacovigilancia</b>: módulos, periodicidad, archivo maestro, obligaciones del titular</td><td>2022·FV·56 · 2022·Insp·114 · 2022A·Insp·112, 118 · 2023·FV·58, 86 · 2024·FV·78 · 2024·Insp·118 · 2025·Garantias·88</td><td><b>Tema 62</b> (inspecciones de farmacovigilancia)</td><td><span class="tag core">SÍ</span> Su modelo desarrolla objetivos, priorización por riesgo, módulo de inspecciones y archivo maestro.</td></tr>
+<tr><td><b>Procedimientos comunitarios de inspección e intercambio de información</b>: a qué inspecciones aplican y quién los publica</td><td>2022A·Insp·72 · 2022·Insp·128 · 2023·Insp·74</td><td><b>Tema 68</b> (autorización e inspección de laboratorios; procedimientos y formatos de la Unión)</td><td><span class="tag core">SÍ</span> Su modelo trata la recopilación de procedimientos de la Unión. <b>Nota de frontera:</b> la clave de estas preguntas es justamente que la buena práctica clínica <b>queda fuera</b> de esa recopilación.</td></tr>
+<tr><td><b>Buenas prácticas clínicas veterinarias</b>: guía VICH GL9, papel de investigador y monitor, consentimiento del propietario, ensayos de campo</td><td>2022·MedVet·105 · 2022A·MedVet·110 · 2023·MedVet·97 · 2024·MedVet·104 · 2025·Garantias·42</td><td><b>Tema 14</b> (investigación con medicamentos veterinarios)</td><td><span class="tag gap">NO HAY MODELO</span> El título del tema 20 dice <b>de uso humano</b>, de modo que la vía veterinaria no se trae aquí → laguna reportada.</td></tr>
+<tr><td><b>Consentimiento para muestras biológicas, Ley de Investigación Biomédica y presentación de solicitudes por el sistema europeo</b></td><td>2022·Insp·107 · 2023·Insp·112 · 2024·Insp·110</td><td><b>Tema 13</b></td><td><span class="tag gap">NO HAY MODELO</span> → laguna reportada.</td></tr>
+<tr><td><b>Calidad, etiquetado y expediente del medicamento en investigación</b></td><td>2022·Quim·92 · 2022A·Quim·90 · 2023·Insp·63 · 2023·Quim·91 · 2024·Insp·63 · 2024·Quim·93</td><td><b>Tema 69</b> (normas de correcta fabricación; medicamentos en investigación)</td><td><span class="tag core">SÍ</span> Su modelo desarrolla el etiquetado y el anexo aplicable a los medicamentos en investigación.</td></tr>
+<tr><td><b>Metodología y evaluación del ensayo</b>: no-inferioridad y margen, análisis intermedios, análisis por protocolo, datos faltantes, variables, guías clínicas por área terapéutica</td><td>2022A·EvalCli·108, 115 · 2023·EvalCli·61, 128 · 2024·EvalCli·59, 110 · 2025·Garantias·45, 46</td><td><b>Temas 15 a 19</b> (metodología y evaluación de ensayos)</td><td><span class="tag core">PARCIAL</span> Los temas 15 y 17 están elaborados; <b>16, 18 y 19</b> no → laguna reportada para no-inferioridad (2023·EvalCli·61) y datos faltantes.</td></tr>
+<tr><td><b>Otras materias</b>: biosimilares, terapias avanzadas y organismos modificados genéticamente en ensayo, estudios observacionales, la organización internacional de armonización como tal, disponibilidad en situaciones especiales</td><td>2022·MedBio·82 · 2023·MedBio·86, 89 · 2024·MedBio·78 · 2023·FV·90 · 2024·FV·79 · 2024·Insp·91 · 2025·Garantias·56</td><td><b>Temas 32, 66, 62, 28</b></td><td><span class="tag core">SÍ</span> Todos esos modelos están elaborados.</td></tr>
+<tr><td><b>Ruido léxico puro</b>: reacciones metabólicas «de fase I», emulsiones, conservantes, esterilidad y liberación paramétrica («monitorización» de sala), medicamentos a base de plantas, registro electrónico de la ley de procedimiento administrativo, base de datos europea de productos sanitarios</td><td>Resto de aciertos del barrido, todos los a≈ 45 aciertos del barrido, todos los añosntilde;os y ≈ 45 aciertos del barrido, todos los añosaacute;reas</td><td>—</td><td><span class="tag otro">SIN RELACIÓN</span> Coincidencia de palabra, no de materia.</td></tr>
+</tbody>
+</table>
+<p class="legend"><b>Calibración.</b> Las preguntas de <b>2025</b> pesan más: son la única muestra del examen con la especialidad ya fusionada. El corpus 2022–2024 concentra el tema en el área de <i>Inspección y control de medicamentos</i> —trece de las dieciocho preguntas dentro del doce de las dieciocho preguntas dentro del ámbitoaacute;mbito—, mientras el extractor automático asigna el tema al área de <i>Evaluación Clínica y Preclínica</i>: partir solo de esa asignación dejaba fuera el núcleo del tema.</p>
+
+<h2 class="sec">3 · Cuarto ejercicio (caso práctico): qué casos tocan el Tema 20 y cuáles no</h2>
+<p>Los EJ4 son <b>casos integrados</b>: un mismo supuesto reparte sus 10 preguntas entre varios temas. Revisados los seis casos EJ4 potencialmente relacionados (áreas <i>Eval. Clínica y Preclínica</i> e <i>Inspección</i>, 2022–2024), el reparto respecto al Tema 20 es:</p>
+<table>
+<thead><tr><th>Caso EJ4</th><th>De qué trata</th><th>¿Ámbito del Tema 20?</th></tr></thead>
+<tbody>
+<tr><td><b>2023 · Inspección</b> (P1–P5)</td><td>Inspección de <b>BPC</b> a un CRO que presta servicios de bioequivalencia: gestión de datos clínicos, documentación, laboratorio bioanalítico (sistemas electrónicos, <i>audit trail</i>, validación de software) y perfiles farmacocinéticos duplicados.</td><td><span class="tag core">SÍ · NÚCLEO</span> Cubre los cuatro apartados del título: procedimiento de inspección, BPC ICH E6, sistemas electrónicos y Fase I de bioequivalencia.</td></tr>
+<tr><td><b>2023 · Inspección</b> (P6–P10)</td><td>Inspección de <b>NCF</b> a la planta de sólidos orales del mismo CRO; muestras reglamentarias de amoxicilina fuera de especificación; actuaciones de mercado.</td><td><span class="tag otro">NO</span> Normas de Correcta Fabricación y control de mercado (temas de inspección de fabricación, 68–78).</td></tr>
+<tr><td><b>2022 · Inspección</b></td><td>Alerta de calidad (RAS) por partículas en un inyectable estupefaciente; inspección de <b>NCF</b>; estupefacientes; farmacovigilancia.</td><td><span class="tag otro">NO</span> NCF de estériles, estupefacientes y RAS: otros temas.</td></tr>
+<tr><td><b>2024 · Inspección</b></td><td>Fallo de simulación aséptica (APS) en un inyectable; <b>desabastecimiento</b>; psicótropos; inspección de un nuevo fabricante.</td><td><span class="tag otro">NO</span> NCF, suministro y sustancias psicótropas: otros temas.</td></tr>
+<tr><td><b>2022 / 2023 / 2024 · Eval. Clínica</b></td><td>Casos de <b>evaluación</b> (autorización, toxicología preclínica, diseño de ensayo confirmatorio, plan pediátrico, biosimilares, genéricos).</td><td><span class="tag otro">NO</span> Evaluación clínica y preclínica —no inspección—: son de los temas 13–19, 22–37. Tocan «bioequivalencia» solo como diseño de estudio de un genérico, no como su inspección.</td></tr>
+</tbody>
+</table>
+<p class="legend">Clínica por solape de palabras («ensayo clínico», «bioequivalencia», «Fase I»), y por eso el extractor solo ofrece los EJ4 de esa área. Pero el <b>verbo</b> del tema es <i>inspeccionar</i>, y ese supuesto vive en el área <i>Inspección</i> de 2023.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del caso 2023 (Preguntas 1 a 5)</h2>
+<div class="case-head">
+<h3>2023 · Inspección y control de medicamentos · Ejercicio 4 (caso práctico)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+La AEMPS gira <b>visita de inspección de verificación del cumplimiento de BPC</b> a <b>FarmaETGOA S.A.</b>, un <b>CRO</b> situado en España que presta servicios de <b>biodisponibilidad/bioequivalencia</b> y realiza actividades <b>clínicas y bioanalíticas</b>, además de disponer de una planta de fabricación de sólidos orales, todo bajo un <b>único sistema de gestión de calidad</b>. La inspección se solicita porque, al evaluar los datos analíticos, la AEMPS detecta <b>inconsistencias relevantes y frecuentes en los perfiles farmacocinéticos</b>. Unos <b>300 medicamentos</b> se han autorizado en la UE con estudios de bioequivalencia de esta compañía; <b>tres</b> figuran en la lista de medicamentos estratégicos de la AEMPS y sus principios activos en la lista de medicamentos críticos de la UE. Deficiencias BPC detectadas: <b>(1)</b> gestión de datos clínicos en hojas Excel sin medidas de integridad ni control de modificación, con procedimiento de muy reciente elaboración; <b>(2)</b> manejo deficiente de la documentación de los estudios; <b>(3)</b> en el laboratorio bioanalítico: ordenadores fuera del sistema informático controlado, roles y privilegios inadecuados, cualificación/validación de software inadecuada, mala gestión de desviaciones, ausencia de procedimientos de integridad de datos y sin definición de la revisión del <i>audit trail</i>; <b>(4)</b> <b>perfiles analíticos duplicados</b> en un alto número de estudios durante al menos 10 años, sin justificación ni investigación aceptables.
+</div>
+<div class="ans">
+<h4>P1 · Clasificación de las deficiencias de buena práctica clínica de FarmaETGOA</h4>
+<p>La guía de la Agencia Europea de Medicamentos para preparar los informes de inspección de buena práctica clínica gradúa los hallazgos por su efecto sobre los derechos, la seguridad o el bienestar de los sujetos y sobre la <b>calidad e integridad de los datos</b>:</p>
+<ul>
+<li><b>Crítico o muy grave.</b> Condiciones, prácticas o procesos que afectan negativamente a los derechos, la seguridad o el bienestar de los sujetos, o a la calidad e integridad de los datos; se considera totalmente inaceptable. Puede consistir en un patrón de desviaciones mayores, en la mala calidad de los datos o en la ausencia de documentos fuente, y la manipulación y la tergiversación intencionada de datos pertenecen a este grupo.</li>
+<li><b>Mayor o grave.</b> Los que podrían afectar a los sujetos o a los datos; son deficiencias serias y violaciones directas de los principios de buena práctica clínica.</li>
+<li><b>Menor o leve.</b> Los que no se espera que afecten a los sujetos ni a los datos; indican necesidad de mejora, y muchos juntos pueden equivaler a un hallazgo mayor.</li>
+</ul>
+<p>Aplicada al caso, la clasificación queda así:</p>
+<ul>
+<li><b>Perfiles farmacocinéticos duplicados: crítica.</b> La similitud de perfiles en numerosos estudios durante al menos diez años, sin justificación ni investigación aceptable, apunta a manipulación de datos y priva de fiabilidad a las conclusiones de bioequivalencia de los estudios afectados.</li>
+<li><b>Laboratorio de bioanálisis: crítica.</b> Ordenadores fuera del sistema de gestión, roles y privilegios inadecuados, programas sin cualificar ni validar, desviaciones mal gestionadas, ningún procedimiento de integridad y ninguna revisión definida del registro de auditoría. Cada hallazgo sería mayor, porque incumple la validación basada en riesgo, la asignación de permisos según las funciones y la revisión del registro de auditoría que exige la directriz ICH E6(R3). Juntos forman un patrón sobre los datos analíticos que sustentan la decisión regulatoria y hacen posible la manipulación sin dejar rastro.</li>
+<li><b>Datos clínicos en hojas de cálculo: crítica.</b> Sin procedimientos ni medidas que impidan su modificación, el dato deja de ser atribuible y trazable, atributos que la guía de sistemas informatizados en ensayos clínicos considera de importancia universal. Forma parte del mismo patrón que el laboratorio.</li>
+<li><b>Procedimiento de gestión de datos reciente: mayor.</b> Su aprobación tardía revela que los estudios de años anteriores se gestionaron sin él, lo que podría afectar a la integridad de sus datos.</li>
+<li><b>Documentación de los estudios: mayor.</b> La emisión, el control y la conservación deficientes de los documentos podrían afectar a la fiabilidad de los datos y a la reconstrucción de los estudios.</li>
+</ul>
+<p>El conjunto constituye un <b>incumplimiento grave</b> en el sentido del Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano, porque puede comprometer significativamente la fiabilidad y solidez de los datos obtenidos.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/53577/2022 de la Agencia Europea de Medicamentos para la preparación de los informes de inspección de buena práctica clínica y la comunicación de hallazgos, apéndice 1 (graduación crítico, mayor y menor) · Directriz ICH E6(R3) sobre buena práctica clínica, anexo 1 (registro de auditoría, validación y gestión de usuarios de los sistemas informatizados) · Guía EMA/INS/GCP/112288/2023 de la Agencia Europea de Medicamentos sobre sistemas informatizados y datos electrónicos en ensayos clínicos (principios ALCOA++) · Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano (definición de incumplimiento grave).</div>
+</div>
+<div class="ans">
+<h4>P2 · Repercusiones de la clasificación de las deficiencias de buena práctica clínica</h4>
+<p>La guía de graduación asocia a cada nivel sus posibles consecuencias: el hallazgo <b>crítico</b> puede llevar al rechazo de los datos o a acciones legales, y el mayor, a que los datos puedan rechazarse. El informe de una inspección vinculada a autorizaciones de comercialización recomienda además si la calidad de los datos permite usarlos en una solicitud. De ahí se derivan tres planos de repercusión:</p>
+<ul>
+<li><b>Datos y autorizaciones.</b> Los estudios de bioequivalencia afectados pierden validez, y con ellos el fundamento de las autorizaciones que se apoyan en ellos. La Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, permite suspender, revocar o modificar una autorización cuando los datos presentados en la solicitud son incorrectos. Por la duración del patrón, la revisión alcanza a todos los expedientes con estudios del centro.</li>
+<li><b>Centro inspeccionado.</b> Plan de acciones correctoras y preventivas con plazos, seguimiento de su implantación y posible reinspección. El texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios tipifica como infracción grave el incumplimiento de sus obligaciones por el promotor o el investigador de un ensayo clínico, y la entrega a las autoridades de información no veraz sobre un ensayo.</li>
+<li><b>Suministro.</b> Tres de los medicamentos están en la lista de medicamentos estratégicos de la AEMPS y sus principios activos en la Lista Europea de Medicamentos Críticos. La decisión regulatoria debe ponderar el riesgo de abrir una <b>laguna terapéutica</b>, un problema de suministro sin alternativas en el mercado.</li>
+</ul>
+<p>Como el sistema de gestión de calidad es único, las deficiencias trascienden la buena práctica clínica y justifican la inspección de normas de correcta fabricación de la planta de sólidos orales.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/53577/2022 de la Agencia Europea de Medicamentos para la preparación de los informes de inspección de buena práctica clínica (contenido del informe y consecuencias de cada nivel) · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (suspensión, revocación o modificación de la autorización) · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (infracciones graves en materia de ensayos clínicos) · Agencia Española de Medicamentos y Productos Sanitarios, problemas de suministro de medicamentos (laguna terapéutica y medicamentos críticos).</div>
+</div>
+<div class="ans">
+<h4>P3 · Acciones correctoras del centro de investigación por contrato</h4>
+<p>El centro presenta a la autoridad un plan de medidas preventivas y correctoras con plazos. Sus líneas son:</p>
+<ul>
+<li><b>Investigación de la duplicación.</b> Análisis de la causa raíz de los perfiles duplicados y evaluación del impacto sobre cada estudio afectado, con reanálisis cuando se conserven muestras o datos brutos.</li>
+<li><b>Gobernanza del dato.</b> Procedimientos documentados para el uso de los sistemas informatizados en la recogida, el manejo y la gestión de los datos, con los requisitos de integridad del ciclo de vida del dato y formación de los usuarios.</li>
+<li><b>Sustitución de la hoja de cálculo.</b> Migrar los datos clínicos a un sistema validado. Mientras dure la transición, el conjunto se trata como sistema híbrido con controles adicionales, porque la guía de integridad de datos del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S) desaconseja los híbridos y pide sustituirlos.</li>
+<li><b>Control de los equipos.</b> Incorporar los ordenadores no controlados al sistema gestionado, con inventario y descripción de los sistemas críticos.</li>
+<li><b>Validación basada en riesgo.</b> Requisitos de usuario aprobados y trazables a las pruebas, validación proporcionada al uso previsto y a la importancia de los datos, y control de cambios.</li>
+<li><b>Gestión de usuarios.</b> Permisos asignados según las funciones, revocados cuando dejan de necesitarse y revisados periódicamente.</li>
+<li><b>Registro de auditoría.</b> Activo y no desactivable, con un procedimiento de revisión basada en riesgo, específica de cada estudio, documentada, proactiva y continua, centrada en los datos críticos.</li>
+<li><b>Desviaciones y documentación.</b> Procedimientos de gestión de desviaciones y de emisión, control y conservación de los documentos de los estudios.</li>
+<li><b>Sistema de calidad.</b> Revisar el sistema único para que controle de forma efectiva las actividades clínicas, bioanalíticas y de fabricación, con auditoría independiente.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Directriz ICH E6(R3) sobre buena práctica clínica, anexo 1 (procedimientos, formación, registro de auditoría, validación y gestión de usuarios) · Guía EMA/INS/GCP/112288/2023 de la Agencia Europea de Medicamentos sobre sistemas informatizados y datos electrónicos en ensayos clínicos (requisitos de usuario, revisión del registro de auditoría) · Guía PI 041-1 del PIC/S sobre buenas prácticas de gestión e integridad de datos (sistemas híbridos) · Guía de normas de correcta fabricación de la Unión Europea, anexo 11, sistemas informatizados (inventario y descripción de los sistemas críticos) · Agencia Española de Medicamentos y Productos Sanitarios, inspecciones de buena práctica clínica (plan de medidas con plazos).</div>
+</div>
+<div class="ans">
+<h4>P4 · Actuaciones de la AEMPS tras la inspección de buena práctica clínica</h4>
+<ul>
+<li><b>Acta e informe.</b> Al término de la inspección se levanta acta firmada por inspectores e inspeccionados. Después se redacta el informe en formato europeo, dando antes a la entidad la oportunidad de presentar comentarios, y se pone a disposición de los inspeccionados, de las autoridades competentes en España y del promotor. Si el ensayo se rige por el Reglamento (UE) 536/2014, el informe se envía a través del portal de la Unión.</li>
+<li><b>Valoración de la respuesta.</b> Los inspectores evalúan los comentarios y el plan de medidas correctoras, indican por escrito si los aceptan y siguen su implantación, con reinspección si procede.</li>
+<li><b>Conclusión sobre los datos.</b> El informe recomienda si la calidad de los datos permite usarlos en las solicitudes de autorización de comercialización. La conclusión vuelve a la unidad de evaluación clínica que pidió la inspección, para revisar los expedientes apoyados en estudios del centro.</li>
+<li><b>Medidas y sanciones.</b> Si hay incumplimientos graves o medidas cautelares, la autoridad que adopta la medida informa de inmediato al promotor, al comité de ética de la investigación con medicamentos y a las demás autoridades. Puede suspender o revocar la autorización de ensayos e iniciar el procedimiento sancionador.</li>
+<li><b>Comunicación europea.</b> La AEMPS informa a la Agencia Europea de Medicamentos de las inspecciones y sus resultados, y los hallazgos con efecto en otros Estados miembros se les comunican, por ejemplo en el grupo de trabajo de inspectores de buena práctica clínica.</li>
+<li><b>Conservación.</b> Los registros de la inspección se conservan al menos veinticinco años.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1090/2015, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos (acta, informe, incumplimientos graves, comunicación a la Agencia Europea de Medicamentos) · Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano (informe a través del portal de la Unión) · Reglamento de Ejecución (UE) 2017/556, sobre las disposiciones detalladas relativas a los procedimientos de inspección de la buena práctica clínica (conservación de registros) · Guía EMA/53577/2022 de la Agencia Europea de Medicamentos para la preparación de los informes de inspección de buena práctica clínica (respuesta del inspeccionado, recomendación sobre los datos, comunicación entre Estados miembros) · Agencia Española de Medicamentos y Productos Sanitarios, inspecciones de buena práctica clínica (seguimiento y actuaciones adicionales).</div>
+</div>
+<div class="ans">
+<h4>P5 · Actuaciones de los Estados miembros donde se comercializan los medicamentos afectados</h4>
+<p>Las inspecciones de buena práctica clínica se realizan en nombre de la Unión, y sus resultados son <b>reconocidos por todos los Estados miembros</b>, que no repiten la inspección. Sus actuaciones son:</p>
+<ul>
+<li><b>Revisión de las autorizaciones.</b> Suspender, revocar o modificar las autorizaciones cuyos datos de bioequivalencia resulten incorrectos, con medidas provisionales si la situación lo exige.</li>
+<li><b>Arbitraje europeo.</b> Como están en juego los intereses de la Unión, los Estados miembros o la Comisión someten el asunto al Comité de Medicamentos de Uso Humano antes de decidir la suspensión o revocación. Su dictamen da lugar a una decisión de la Comisión jurídicamente vinculante para todos los Estados miembros.</li>
+<li><b>Medicamentos críticos.</b> El Comité recomienda la suspensión salvo que el medicamento sea de importancia crítica para los pacientes por falta de alternativas. Cada Estado miembro decide qué es crítico en su situación, y para esos medicamentos el titular dispone de un plazo para aportar nuevos datos.</li>
+</ul>
+<p>El precedente es GVK Biosciences, de 2015: la inspección de la agencia francesa reveló manipulaciones sistemáticas de electrocardiogramas durante al menos cinco años. Tras el arbitraje promovido por la Comisión, el Comité revisó más de mil formas farmacéuticas y dosis. Se mantuvieron las que tenían datos de otras fuentes y se suspendieron las demás, salvo las críticas, que recibieron doce meses para aportar datos.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento de Ejecución (UE) 2017/556, sobre las disposiciones detalladas relativas a los procedimientos de inspección de la buena práctica clínica (reconocimiento de las conclusiones) · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (arbitraje en interés de la Unión y suspensión, revocación o modificación de la autorización) · Nota de prensa EMA/37763/2015 de la Agencia Europea de Medicamentos sobre GVK Biosciences (precedente y trato de los medicamentos críticos).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P3:</b> inspección de buena práctica clínica de un centro: consentimiento registrado de forma incompleta y no contemporánea; documentación fuente incompleta o ausente por deficiencias de la historia clínica electrónica; supervisión deficiente de la CRO por el promotor; dos sujetos con versiones obsoletas del consentimiento; errores de cumplimentación no corregidos según BPC.
+</div>
+<div class="ans">
+<h4>P3 · Clasificación de las deficiencias de buena práctica clínica, repercusión y acciones correctoras</h4>
+<p>La guía de la Agencia Europea de Medicamentos (EMA) para los informes de inspección de buena práctica clínica (BPC) gradúa los hallazgos por su efecto sobre los derechos, la seguridad y el bienestar de los sujetos y sobre la calidad e integridad de los datos:</p>
+<ul>
+<li><b>Crítico o muy grave.</b> Afecta negativamente a los derechos, la seguridad o el bienestar de los sujetos, o a la calidad e integridad de los datos, y es totalmente inaceptable. Incluye la ausencia de documentos fuente.</li>
+<li><b>Mayor o grave.</b> Podría afectar a los sujetos o a los datos y viola directamente los principios de BPC.</li>
+<li><b>Menor o leve.</b> No se espera que afecte a los sujetos ni a los datos.</li>
+</ul>
+<p>Aplicada al caso:</p>
+<ol>
+<li><b>Consentimiento registrado de forma incompleta y no contemporánea: mayor.</b> El consentimiento se firma y fecha antes de participar, y el registro debe ser atribuible, contemporáneo y completo.</li>
+<li><b>Documentación fuente incompleta o ausente por la historia clínica electrónica: crítica.</b> La guía incluye la ausencia de documentos fuente entre los hallazgos críticos. Aquí no es un olvido puntual: nace de una deficiencia intrínseca del sistema del centro, alcanza a todos sus sujetos y deja sus datos sin verificar. Sería mayor si solo faltara documentación aislada de datos no críticos. El promotor debía comprobar en la selección del centro que el sistema era adecuado.</li>
+<li><b>Supervisión deficiente de la organización de investigación por contrato (CRO): mayor.</b> El promotor puede transferir actividades, pero conserva la responsabilidad última y debe escalar y seguir los problemas a tiempo.</li>
+<li><b>Dos sujetos con versiones obsoletas del consentimiento: mayor.</b> No recibieron la información aprobada vigente, lo que afecta a sus derechos.</li>
+<li><b>Errores de cumplimentación corregidos fuera de las normas de BPC: menor</b>, salvo que comprometan la validez del consentimiento. Los cambios deben ser trazables y no ocultar la anotación original.</li>
+</ol>
+<p><b>Repercusión.</b> Un hallazgo crítico puede llevar al rechazo de los datos del centro y a acciones legales; uno mayor, al rechazo de datos. Si el conjunto compromete significativamente los derechos de los sujetos o la fiabilidad de los datos, es un incumplimiento grave que el promotor notifica por el portal de la UE en 7 días. El informe de inspección se pone a disposición del centro y del promotor, que responden con un plan de medidas.</p>
+<p><b>Acciones correctoras del centro.</b></p>
+<ul>
+<li><b>Reconsentimiento.</b> Obtener de nuevo el consentimiento de los dos sujetos con la versión vigente aprobada por el comité de ética y revisar todos los consentimientos del centro.</li>
+<li><b>Proceso de consentimiento.</b> Procedimiento con control de versiones, registro contemporáneo en la historia clínica y corrección trazable de errores, con formación del equipo.</li>
+<li><b>Documentos fuente.</b> Definir antes de seguir qué es documento fuente y dónde se registra. Corregir o sustituir el sistema de historia clínica electrónica, con registro de auditoría, o usar copias certificadas.</li>
+<li><b>Coordinación con el promotor.</b> Canal formal para recibir los hallazgos de monitorización y aplicar las acciones correctoras y preventivas. Por su parte, el promotor refuerza su plan de supervisión de la CRO.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía EMA/53577/2022 para la preparación de los informes de inspección de BPC (graduación crítico, mayor y menor, y consecuencias) · Directriz ICH E6(R3) sobre buena práctica clínica (consentimiento informado, registros fuente, supervisión del promotor y proveedores de servicios) · Guía EMA/INS/GCP/112288/2023 sobre sistemas informatizados y datos electrónicos en ensayos clínicos (historias clínicas electrónicas del centro) · Reglamento (UE) 536/2014 (incumplimiento grave y su notificación; informe de inspección).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 1: en una inspección de buena práctica clínica del ensayo de fase III se hallan discrepancias relevantes entre las historias clínicas y el cuaderno de recogida de datos, y deficiencias en la documentación del consentimiento informado.</div>
+<div class="ans"><h4>P1.b · Principios de buena práctica clínica comprometidos y validez de los datos</h4>
+<p>La buena práctica clínica (BPC) persigue dos fines: una realización ética del ensayo y unos resultados fiables. Cada hallazgo compromete uno de ellos, y los dos revelan además un fallo de supervisión.</p>
+<ul>
+<li><b>Integridad y fiabilidad de los datos.</b> La comprometen las discrepancias entre la historia clínica y el cuaderno de recogida de datos (CRD), porque los registros fuente deben ser atribuibles, legibles, contemporáneos, originales, exactos y completos, y sus cambios, trazables. Un dato del CRD que no puede verificarse contra la historia clínica deja de ser fiable.</li>
+<li><b>Derechos de los participantes.</b> Los compromete el consentimiento mal documentado, porque el consentimiento consta por escrito, fechado y firmado por quien realiza la entrevista y por el sujeto o su representante legalmente designado, antes de la participación en el ensayo.</li>
+<li><b>Responsabilidades del investigador y del promotor.</b> El promotor y el investigador garantizan que el ensayo se lleva a cabo conforme al protocolo y a los principios de la buena práctica clínica. Los dos hallazgos apuntan a fallos de registro en el centro y de monitorización por parte del promotor.</li>
+</ul>
+<p><b>Repercusión sobre la validez de los datos.</b> Depende de la gravedad del hallazgo y de su extensión:</p>
+<ul>
+<li><b>Gravedad del hallazgo.</b> Lo que afecta a los derechos, la seguridad o el bienestar de los sujetos o a la calidad e integridad de los datos se clasifica como hallazgo crítico, con posibles consecuencias de rechazo de los datos o acciones legales. Si las deficiencias fueran aisladas, podrían clasificarse como mayores, y los hallazgos mayores son violaciones directas de la buena práctica clínica, y también pueden llevar al rechazo de los datos.</li>
+<li><b>Datos con discrepancias.</b> Si los datos registrados no son los reales, la estimación del efecto se desvía de su valor verdadero: el sesgo introducido por desviaciones en la realización del ensayo se denomina operacional. Cuando las discrepancias afectan a la variable principal o a los datos de seguridad, los datos del centro dejan de ser fiables: se verifican de nuevo contra la historia clínica y se repite el análisis con y sin el centro.</li>
+<li><b>Sujetos sin consentimiento válido.</b> Un ensayo solo puede llevarse a cabo con sujetos que hayan dado su consentimiento informado. Si el consentimiento existió pero está mal registrado, se intenta subsanar la documentación; si no consta que se obtuviera antes de la participación, sus datos no deberían usarse. Excluirlos tiene un coste, porque el conjunto de análisis completo debe acercarse lo más posible al ideal de la intención de tratar, y solo admite eliminar sujetos de forma mínima y justificada.</li>
+<li><b>Ensayo y autorización.</b> El informe de inspección evalúa el impacto de las desviaciones y, si el ensayo sostiene una solicitud de autorización, recomienda si la calidad de los datos permite usarlos en ella. Si HEMO-X se apoya en este ensayo pivotal y los datos se rechazan, la solicitud se queda sin su prueba principal de eficacia. Si el ensayo sigue en curso, el Estado miembro puede revocar su autorización, suspenderlo o exigir al promotor que lo modifique.</li>
+<li><b>Medidas del promotor.</b> Ante un incumplimiento que afecte significativamente a los derechos de los participantes o a la fiabilidad de los resultados, el promotor analiza la causa raíz y aplica acciones correctoras y preventivas. Si el incumplimiento del centro persiste pese a las medidas, el promotor valora terminar su participación en el ensayo.</li>
+<li><b>Notificación.</b> El hallazgo puede ser un incumplimiento grave, porque compromete la seguridad y los derechos de los sujetos o la fiabilidad y solidez de los datos, y el promotor lo notifica a los Estados miembros a través del portal de la UE en 7 días como máximo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano · Directriz ICH E6(R3), de buena práctica clínica · Guía EMA/53577/2022, sobre los informes de inspección de buena práctica clínica y la clasificación de los hallazgos.</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas?</h2>
+<p>Se contrasta cada aspecto preguntado con el <b>modelo de examen vigente</b> (<code></code>, cuerpo más anexo). Veredicto global: el modelo <b>cubre el tema</b> en sus cuatro ejes. Los <b>cinco puntos</b> que quedaban con cobertura parcial o nula <b>ya se han incorporado</b> al modelo, verificados contra fuente local y por sustitución (cuerpo actual: <b>2.994 palabras</b>, dentro del techo de 3.000).</p>
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>Momento de la inspección (antes, durante o después), tipología, reparto de competencias, acta e informe, graduación de hallazgos, reconocimiento mutuo</td><td>2023·Insp·114</td><td><span class="tag core">CUBIERTA</span> Bloque de objetivos y procedimientos, más los apartados A, B y D del anexo.</td></tr>
+<tr><td><b>Ámbito</b>: qué establecimientos entran en una inspección de buena práctica clínica y cuáles no</td><td>2022·Insp·110</td><td><span class="tag core">CORREGIDA</span> La enumeración anterior de lugares <b>no tenía respaldo</b> y contradecía la clave. Ahora el modelo da el acceso del inspector tal como lo redacta el reglamento de ejecución, lista los <b>seis tipos de establecimiento</b> que el procedimiento de la EMA recoge en sus anexos y deslinda que la fabricación y el <b>acondicionamiento</b> se verifican bajo normas de correcta fabricación.</td></tr>
+<tr><td>Procedimiento de <b>comunicación de las inspecciones solicitadas</b> por el comité europeo: informe integrado de varios centros, plazos e interlocutores</td><td>2024·Insp·114</td><td><span class="tag core">AÑADIDA</span> Nuevo apartado G del anexo: informe por centro, informe integrado de los hallazgos críticos y mayores, firmas y caso de un solo centro.</td></tr>
+<tr><td>Principios de la directriz de buenas prácticas clínicas, primacía de los derechos del sujeto, responsabilidad del cuidado médico</td><td>2025·Garantias·48 · 2023·Insp·113 · 2024·Insp·113 · 2022A·EvalCli·100</td><td><span class="tag core">CUBIERTA</span> Los once principios y el reparto de responsabilidades permiten descartar la opción falsa en las cuatro.</td></tr>
+<tr><td><b>Composición recomendada del comité de ética</b> según la directriz: número mínimo de miembros, miembro no científico, miembro independiente del centro</td><td>2022A·Insp·109 · 2024·Insp·113</td><td><span class="tag core">AÑADIDA</span> Nuevo párrafo «Comité de ética» en el eje ②: al menos cinco miembros, al menos uno cuyo interés principal no esté en las ciencias médicas y al menos uno independiente del centro.</td></tr>
+<tr><td><b>Documentos esenciales</b>: cuáles lo son antes de comenzar el ensayo y dónde se archivan; responsabilidades del promotor sobre el manual del investigador</td><td>2022·EvalCli·54 · 2022·Insp·109</td><td><span class="tag core">AÑADIDA</span> Nuevo párrafo «Registros esenciales»: lista de los que deben estar antes del inicio, el certificado de auditoría como registro sin esa marca y la custodia por el investigador de los que llevan información confidencial del participante.</td></tr>
+<tr><td>Integridad del dato, validación basada en riesgo, registro de auditoría, gestión de usuarios y privilegios</td><td>2024·Insp·116 · 2023·Insp·116 · 2023·Insp·127</td><td><span class="tag core">CUBIERTA</span> El bloque de sistemas electrónicos desarrolla los cuatro puntos.</td></tr>
+<tr><td><b>Validación retrospectiva</b> como opción para sistemas nuevos, <b>inventario de sistemas</b> con su estado de validación y control de los <b>soportes extraíbles</b></td><td>2022·Insp·112 · 2024·Insp·116 (opción C)</td><td><span class="tag core">AÑADIDA</span> Definición de validación de ciclo completo, inventario de sistemas con su estado de validación y control estricto de los dispositivos bidireccionales.</td></tr>
+<tr><td>Alcance de la inspección de un centro de Fase I de bioequivalencia</td><td>2022·Insp·111</td><td><span class="tag core">CUBIERTA</span> por deducción: el bloque de Fase I detalla lo que sí se verifica y en ningún punto liga el centro de bioequivalencia a la certificación en buenas prácticas de laboratorio, que es la opción falsa.</td></tr>
+<tr><td>Elementos descentralizados del ensayo</td><td>2024·Insp·112</td><td><span class="tag desc">SE DESCARTA</span> Secundaria: la guía no figura en el título y lo que mide —responsabilidad del investigador sobre las decisiones médicas y notificación de acontecimientos adversos— ya se deduce del bloque de la directriz. No se añade material.</td></tr>
+</tbody>
+</table>
+<div class="ans">
+<p class="qh">✓ Las cinco adiciones, ya aplicadas al modelo</p>
+<ol>
+<li><b>Ámbito frente a normas de correcta fabricación</b> — el bloque de objetivos da ahora el acceso del inspector con el texto del reglamento de ejecución, lista en viñetas los seis tipos de establecimiento de los anexos del procedimiento de la EMA —centro del investigador, laboratorios clínicos, sistemas informatizados, promotor y organización de investigación por contrato, unidades de Fase I y parte bioanalítica— y precisa que la fabricación y el acondicionamiento del medicamento en investigación se verifican bajo normas de correcta fabricación, mientras al promotor se le revisa su gestión documentada de ese medicamento.</li>
+<li><b>Cadena de informes de la inspección solicitada por el comité europeo</b> — nuevo apartado G del anexo, en viñetas: informe por cada centro inspeccionado, informe integrado por solicitud con los hallazgos críticos y mayores de todos los centros, firmas del inspector informante y de los inspectores jefes, y documento único cuando solo se inspecciona un centro.</li>
+<li><b>Composición del comité de ética según la directriz</b> — al menos cinco miembros, al menos uno cuyo interés principal no esté en las ciencias médicas y al menos uno independiente del centro del investigador; solo votan quienes son independientes del investigador y del promotor.</li>
+<li><b>Registros esenciales y su custodia</b> — lista de los que deben estar en su sitio antes del inicio (manual del investigador o información básica del producto, protocolo firmado, dictamen y composición del comité de ética, autorización de la autoridad competente y muestra de la información que se entrega a los participantes); el certificado de auditoría queda como registro esencial sin esa marca, y los registros con información confidencial del participante los conserva el investigador.</li>
+<li><b>Tres precisiones de sistemas electrónicos</b> — la validación establece y documenta que los requisitos se cumplen desde el diseño hasta la retirada, de modo que un sistema nuevo se valida antes de emplearlo; se mantiene el inventario de sistemas y bases de datos con su aptitud para el uso previsto y el estado de validación de las interfaces; y los dispositivos bidireccionales —memorias USB— venidos de fuera se controlan estrictamente.</li>
+</ol>
+<p class="legend">Aplicadas el 21 de agosto de 2026. Para hacerles sitio se comprimieron la introducción, los objetivos, el marco competencial, la gestión de calidad, la apertura del eje ③, la fase bioanalítica y las consecuencias del eje ④, y varias enumeraciones en prosa pasaron a lista. El cuerpo quedó en 2.994 palabras frente a las 2.916 de partida.</p>
+</div>
+
+<h2 class="sec">6 · Lagunas detectadas en otros temas (se reportan, no se corrigen)</h2>
+<p>Resultado de aplicar la regla del dueño a las preguntas descartadas: se comprobó si el modelo del tema propietario las cubre.</p>
+<table>
+<thead><tr><th>Tema</th><th>Qué falta</th><th>Preguntas afectadas</th></tr></thead>
+<tbody>
+<tr><td><b>Tema 31</b> — genéricos y bioequivalencia</td><td>Las <b>características a investigar</b> en un estudio de bioequivalencia: parámetros farmacocinéticos, enantiómeros y sustancias endógenas sí; impurezas no. El modelo no las trata.</td><td>2023·Insp·115</td></tr>
+<tr><td><b>Tema 34</b> — buenas prácticas de laboratorio</td><td>Definición de <b>desviación del protocolo</b> (cambio no intencionado posterior a la fecha de inicio) frente a enmienda, y aprobación de modificaciones en <b>estudios multicéntricos</b> cuando promotor y director del estudio pertenecen a organizaciones distintas.</td><td>2022·Insp·104 · 2022A·EvalSust·73 · 2023·Insp·108</td></tr>
+<tr><td><b>Tema 13</b> — bases legales de la investigación con seres humanos</td><td><b>Sin modelo elaborado.</b> Acumula ocho preguntas de comités de ética según el Real Decreto 1090/2015 (funciones, composición, acreditación, secretaría técnica), la definición legal de ensayo clínico, el consentimiento para muestras biológicas, la Ley de Investigación Biomédica y el calendario del sistema de información europeo. Es la mayor concentración de preguntas sin dueño elaborado del entorno del tema 20.</td><td>2022·EvalCli·57 · 2022A·EvalCli·101 · 2023·EvalCli·55 · 2024·EvalCli·55 · 2023·Insp·112, 128 · 2024·Insp·110, 111 · 2022·Insp·107</td></tr>
+<tr><td><b>Tema 14</b> — investigación con medicamentos veterinarios</td><td><b>Sin modelo elaborado.</b> Buenas prácticas clínicas veterinarias: papeles de investigador, monitor y promotor, consentimiento del propietario, ensayo de campo. Una de las preguntas es de 2025.</td><td>2022·MedVet·105 · 2022A·MedVet·110 · 2023·MedVet·97 · 2024·MedVet·104 · 2025·Garantias·42</td></tr>
+<tr><td><b>Temas 16, 18 y 19</b> — metodología y evaluación del ensayo</td><td><b>Sin modelo elaborado.</b> Margen de no-inferioridad, datos faltantes, análisis por protocolo y tipos de diseño.</td><td>2023·EvalCli·61 · 2024·EvalCli·54, 59 · 2025·Garantias·45, 46</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">7 · Nota de revisión</h2>
+<div class="note">
+<b>Qué cambia respecto a la versión anterior del informe.</b>
+<ul>
+<li>Se añade el <b>mapa de ejes</b> y todo el <b>bloque del 1.<sup>er</sup> ejercicio</b>, que faltaba: 18 preguntas respondibles con la clave de la plantilla oficial y el año visible, agrupadas por eje.</li>
+<li>Se añade la <b>tabla de reparto por tema</b> de las preguntas descartadas y el bloque de <b>lagunas en temas vecinos</b>.</li>
+<li>Se rectifica el triaje del archivo antiguo <code>Preguntas_examenes_Tema_20.md</code> (obsoleto), que marcaba como prioritarias del tema 20 cuatro preguntas de <b>diseño de estudios de bioequivalencia</b> y tres de <b>comités de ética según el Real Decreto 1090/2015</b>. Unas y otras pertenecen a los temas 31 y 13: el título de este tema pregunta por la <b>inspección</b> de los ensayos de Fase I de bioequivalencia, no por su diseño.</li>
+<li>El informe pasa a llamarse <code>Informe_EJ1_EJ4_Tema_20.html</code>. El anterior, <code>Informe_EJ4_Tema_20.html</code>, queda en la carpeta <code>_to_delete/</code> del tema.</li>
+<li><b>Cuarta pasada (21 de agosto de 2026).</b> Se reescribieron en lenguaje llano las dos viñetas de la fase bioanalítica que resultaban ilegibles —la tanda analítica y la honradez del resultado—, con un apartado del anexo que explica qué delata cada comprobación (arrastre, huecos en la secuencia, reintegración, ciego y reanálisis). Y se ajustó el <b>eje ④</b> a su título: salen del cuerpo los <b>criterios de aceptación estadísticos</b> (intervalo del 90 %, rango 80,00–125,00 %, margen estrecho, escalado, doce sujetos), que son de evaluación y pertenecen al tema 31, y las <b>consecuencias sobre la autorización</b>, ya desarrolladas en el anexo; y entra la parte clínica que faltaba —cualificación del investigador y soporte vital, equipo de emergencia y acuerdo con el hospital, cribado de drogas de abuso, comidas documentadas, historia médica del voluntario—, además de volver el reclutamiento contra el <i>over-volunteering</i>.</li>
+<li><b>Tercera pasada (21 de agosto de 2026).</b> Se cerraron las lagunas de trazabilidad del cuerpo —densidad del <b>77 % al 87 %</b> de párrafos con marcador, de 167 a 224 tarjetas—, se reescribió el eje ③ en clave de <b>inspección</b> (qué evidencia reclama el inspector, no cómo es el sistema) y se aligeró el cuerpo de <b>2.998 a 2.655 palabras</b> llevando al anexo la cualificación del inspector, los once principios íntegros, la estructura del anexo y los apéndices de la directriz, el detalle de seguridad informática, la liberación y el soporte, los procedimientos y la formación, y el reclutamiento y las exclusiones a posteriori de Fase I. Todo lo trasladado sigue contando para la cobertura, porque el anexo forma parte del PDF.</li>
+<li><b>Segunda pasada (21 de agosto de 2026).</b> Se verificó la frase del modelo sobre los lugares inspeccionables: enumeraba el lugar de fabricación del medicamento en investigación, el laboratorio analítico, el comité de ética, el promotor y la organización de investigación por contrato <b>sin tarjeta de fuente</b>, y el reglamento de ejecución al que se atribuía no enumera esos lugares. Se ha reescrito y se han aplicado las cinco adiciones de la sección 5. El anexo del tema pasó de <code>%%NOTRACE</code> a <code>%%ANEXO</code> y recibió trazabilidad.</li>
+</ul>
+</div>
+<div class="src">
+<b>Fuentes</b> (contenido fundamentado en el modelo verificado del Tema 20 y en las fuentes locales; cita por nombre de norma, sin artículo ni fecha de promulgación, conforme al estilo del proyecto). Las preguntas y sus claves proceden de los cuestionarios y plantillas definitivas oficiales.
+<ul>
+<li><b>Reglamento (UE) 536/2014</b>, sobre los ensayos clínicos de medicamentos de uso humano — <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0536" rel="noopener" target="_blank">EUR-Lex</a></li>
+<li><b>Reglamento de Ejecución (UE) 2017/556</b>, sobre las modalidades de los procedimientos de inspección de la buena práctica clínica — <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32017R0556" rel="noopener" target="_blank">EUR-Lex</a></li>
+<li><b>Real Decreto 1090/2015</b>, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos — <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-14082" rel="noopener" target="_blank">BOE</a></li>
+<li><b>ICH E6(R3)</b> — <i>Guideline for Good Clinical Practice</i> — <a href="https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Step4_FinalGuideline_2025_0106.pdf" rel="noopener" target="_blank">ICH</a></li>
+<li><b>Guideline on computerised systems and electronic data in clinical trials</b>, Agencia Europea de Medicamentos — <a href="https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-electronic-data-clinical-trials_en.pdf" rel="noopener" target="_blank">EMA</a></li>
+<li><b>Guideline on the Investigation of Bioequivalence</b>, Agencia Europea de Medicamentos — <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-investigation-bioequivalence-rev1_en.pdf" rel="noopener" target="_blank">EMA</a></li>
+<li><b>Inspecciones de buena práctica clínica</b>, Agencia Española de Medicamentos y Productos Sanitarios — <a href="https://www.aemps.gob.es/investigacionClinica/medicamentos/inspecciones-BPC/" rel="noopener" target="_blank">aemps.gob.es</a></li>
+
+</ul>
+</div>
+<footer>
+Tema 20 ETGOA · Informe de examen 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio · 18 preguntas EJ1 en ámbito + caso práctico 2023 · Uso interno de preparación.
+</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span> 2023 · Inspección y Control de Medicamentos · Q74</div>
+<div class="quiz-q">Señale la opción FALSA en relación a los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Es una herramienta para facilitar la cooperación entre los sistemas de inspección y un medio para lograr la armonización</button>
+<button onclick="qz(this)"><b>B)</b> En julio de 2010 comenzaron a agregarse a los procedimientos comunitarios documentos relacionados con las inspecciones de Buenas Prácticas de Distribución</button>
+<button data-correct="1" onclick="qz(this)"><b>C)</b> Aplican a las inspecciones de Buenas Práctica Clínica de medicamentos en investigación</button>
+<button onclick="qz(this)"><b>D)</b> Son publicados por la Agencia Europea de Medicamentos en nombre de la Comisión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span> 2022 · Inspección y Control de Medicamentos · Q128</div>
+<div class="quiz-q">Los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información NO son aplicables a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Inspecciones de NCF de medicamentos en investigación</button>
+<button data-correct="1" onclick="qz(this)"><b>B)</b> Inspecciones de Normas de Buena Práctica de Farmacovigilancia</button>
+<button onclick="qz(this)"><b>C)</b> Inspecciones de Buenas Prácticas de Distribución de medicamentos de uso humano</button>
+<button onclick="qz(this)"><b>D)</b> Inspecciones de NCF de medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 51</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🧪 Tema 51 · Impurezas en sustancias activas y medicamentos</h1>
+<div class="subtitle">Impurezas en las sustancias activas de uso farmacéutico y medicamentos de uso humano y veterinarios · Clasificación de impurezas · Exigencias regulatorias</div>
+<div class="flow-bar">
+<div class="flow-step">1 · Concepto y ámbito (17')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Clasificación (19')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Exigencias regulatorias (20')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (4')</div>
+</div>
+<div style="text-align:center;margin:-10px 0 24px">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_51.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;color:#c2185b;border:1.5px solid #c2185b;border-radius:20px;font-size:0.8rem;font-weight:700;padding:7px 16px;" target="_blank">🔍 Informe EJ1/EJ4 del tema — preguntas del primer y del cuarto ejercicio</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · marco normativo</div>
+<div class="card c-green">
+<div class="card-header">📜 Marco legal y expediente</div>
+<div class="card-body">
+<div class="kv"><div class="k">Humano</div><div class="v">Anexo I de la <b>Directiva 2001/83/CE</b>, transpuesto por el <b>Real Decreto 1345/2007</b>: evaluación de impurezas y productos de degradación y de sus potenciales efectos farmacológicos y toxicológicos</div></div>
+<div class="kv"><div class="k">Veterinario</div><div class="v">Anexo II del <b>Reglamento (UE) 2019/6</b>: obligación equivalente</div></div>
+<div class="kv"><div class="k">Qué se declara</div><div class="v">Impurezas <b>previsibles</b> y composición cuantitativa y cualitativa de las <b>observadas</b>, con su inocuidad</div></div>
+<div class="kv"><div class="k">Farmacopea Europea</div><div class="v">Monografías de obligado cumplimiento con límites de sustancias concretas; la monografía general de sustancias para uso farmacéutico cubre las que carecen de monografía individual</div></div>
+<p>Si una monografía resulta insuficiente para garantizar la calidad, las autoridades pueden <span class="hl">exigir especificaciones más adecuadas</span>. Las guías aportan método y umbrales para las sustancias nuevas; la Farmacopea, límites obligatorios.</p>
+<div class="mnem"><b>Dónde vive en el expediente:</b> <b>Módulo 3</b> del Documento Técnico Común (CTD) — sustancia activa en <b>3.2.S.3.2</b>, producto terminado en <b>3.2.P.5.5</b>; en veterinario, documentación de calidad del Anexo II. Tres vías documentales: expediente propio, <b>ASMF</b> (Archivo Maestro de la Sustancia Activa) y <b>CEP</b> (Certificado de Conformidad con la Farmacopea Europea), que sustituye las secciones correspondientes cuando la sustancia tiene monografía.</div>
+</div>
+</div>
+<div class="section-divider">1 · Impurezas en sustancias activas y medicamentos</div>
+<div class="card c-blue">
+<div class="card-header">📌 Concepto</div>
+<div class="card-body">
+<p>Definición en dos planos, según se mire la sustancia o el medicamento terminado:</p>
+<div class="kv"><div class="k">Sustancia activa</div><div class="v">Todo componente <span class="hl">que no sea la propia entidad química</span> definida como tal (ICH Q3A)</div></div>
+<div class="kv"><div class="k">Producto terminado</div><div class="v">Todo componente <span class="hl">que no sea la sustancia activa ni un excipiente</span> (ICH Q3B)</div></div>
+<ul>
+<li>Sin efecto terapéutico y con posible riesgo de seguridad: tóxicas, mutágenas, carcinógenas.</li>
+<li>Objetivo regulatorio: <b>caracterizar, justificar y limitar</b>; ninguna síntesis química las elimina por completo.</li>
+<li>Doble vertiente: <span class="hl3">calidad</span> (pureza y constancia lote a lote) y <span class="hl3">seguridad</span> (cualificación toxicológica).</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔬 Origen y dónde se controla</div>
+<div class="card-body">
+<div class="kv"><div class="k">Relacionadas con el proceso</div><div class="v">Fabricación de la sustancia activa</div></div>
+<div class="kv"><div class="k">Relacionadas con el fármaco</div><div class="v">Almacenamiento: <span class="hl2">productos de degradación</span>, en la sustancia activa y en el producto a lo largo de su período de validez</div></div>
+<div class="duo">
+<div class="duo-box"><h4>Sustancia activa</h4>Impurezas de síntesis, disolventes residuales y <span class="hl2">su propia degradación en almacenamiento</span>, controlados en origen</div>
+<div class="duo-box"><h4>Producto terminado</h4>Degradación de la sustancia activa y <span class="hl2">reacción con excipientes o con el envase primario</span>. <span class="hl">Lo ya controlado en la sustancia y que no degrada no se reensaya en el producto</span></div>
+</div>
+<div class="mnem"><b>El perfil se cierra con la estabilidad:</b> todo producto de degradación observado en las condiciones de conservación recomendadas por encima del <b>umbral de identificación</b> debe identificarse, <b>en los dos niveles</b>: la sustancia activa por la Q3A y el producto terminado por la Q3B.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">⚖️ Uso humano y uso veterinario</div>
+<div class="card-body">
+<div class="kv"><div class="k">Humano</div><div class="v">Guías <b>ICH</b> Q3A · Q3B · Q3C · Q3D · M7 · Anexo I de la <b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos de uso humano, transpuesta por el <b>Real Decreto 1345/2007</b></div></div>
+<div class="kv"><div class="k">Veterinario</div><div class="v">Directrices <b>VICH</b> GL10 · GL11 · GL18 · Anexo II del <b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios</div></div>
+<p>Consejo Internacional para la Armonización (ICH) y Cooperación Internacional de Armonización para Medicamentos Veterinarios (VICH). El esquema conceptual es común y difiere el soporte técnico.</p>
+<div class="mnem"><b>VICH, espejo veterinario del ICH:</b> GL<b>10</b> sustancia activa · GL<b>11</b> producto terminado (degradación) · GL<b>18</b> disolventes residuales.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🚧 Ámbito de la Q3A y la M7: qué queda fuera</div>
+<div class="card-body">
+<p>La Q3A rige para sustancias activas nuevas obtenidas por <span class="hl">síntesis química</span>. Quedan fuera de ella y de la M7:</p>
+<ul>
+<li>sustancias biológicas y biotecnológicas;</li>
+<li><b>péptidos</b> y oligonucleótidos;</li>
+<li>radiofármacos;</li>
+<li>productos de fermentación y semisintéticos derivados;</li>
+<li>productos a base de plantas y de origen animal o vegetal.</li>
+</ul>
+<p>La Q3A deja fuera además las <span class="hl2">formas polimórficas</span> y las <span class="hl2">impurezas enantioméricas</span>.</p>
+<div class="mnem"><b>Péptidos de síntesis:</b> sin guía ICH propia, la referencia es la monografía general de sustancias para uso farmacéutico de la <b>Farmacopea Europea</b>.</div>
+</div>
+</div>
+<div class="section-divider">2 · Clasificación de impurezas</div>
+<div class="card c-green">
+<div class="card-header">🧬 Orgánicas</div>
+<div class="card-body">
+<ul>
+<li>materiales de partida;</li>
+<li>subproductos;</li>
+<li>intermedios;</li>
+<li>productos de degradación;</li>
+<li>reactivos, ligandos y catalizadores.</li>
+</ul>
+<p>Identificadas o no identificadas, volátiles o no volátiles. Su control parte del <b>perfil de impurezas</b> deducido de las reacciones de síntesis y de los estudios de estabilidad.</p>
+<div class="mnem"><b>La clasificación en tres categorías es de la Q3A y está trazada para la sustancia activa.</b> En el producto terminado cada una llega por su vía: las <b>orgánicas</b>, solo como productos de degradación (Q3B); los <b>disolventes residuales</b>, por la Q3C, cuyo ámbito abarca sustancias activas, excipientes y productos terminados; las <b>inorgánicas</b>, por la evaluación del riesgo de impurezas elementales de la Q3D, dirigida al producto terminado.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">⚙️ Inorgánicas</div>
+<div class="card-body">
+<ul>
+<li>reactivos, ligandos y catalizadores;</li>
+<li>metales pesados u otros metales residuales;</li>
+<li>sales inorgánicas;</li>
+<li>otros materiales: coadyuvantes de filtración, carbón activo.</li>
+</ul>
+<p>Proceden habitualmente del proceso, son conocidas e identificadas y se determinan con procedimientos farmacopeicos.</p>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">💧 Disolventes residuales · ICH Q3C · sustancias activas, excipientes y productos terminados</div>
+<div class="card-body">
+<p>Clasificación por toxicidad en <b>tres clases</b>, más un grupo aparte:</p>
+<div class="kv"><div class="k">Clase 1</div><div class="v"><span class="hl2">Evitar</span> — carcinógenos humanos conocidos o sospechosos y peligros medioambientales. Benceno, <b>2 ppm</b></div></div>
+<div class="kv"><div class="k">Clase 2</div><div class="v"><span class="hl">Limitar</span> por exposición diaria permitida (PDE). Metanol, <b>3.000 ppm</b>; tolueno, <b>890 ppm</b></div></div>
+<div class="kv"><div class="k">Clase 3</div><div class="v">Baja toxicidad potencial — <span class="hl3">PDE ≥ 50 mg/día</span>. Acetona, etanol</div></div>
+<div class="kv"><div class="k">Grupo aparte</div><div class="v">Sin datos toxicológicos adecuados: el fabricante justifica los niveles residuales</div></div>
+<div class="mnem"><b>Probablemente presente</b> —y por tanto con control exigible— el disolvente empleado en la <b>etapa final</b>, o en etapas anteriores de las que no se elimine de forma consistente mediante proceso validado. Ese criterio justifica la ausencia de un ensayo en la especificación.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧪 Elementales · ICH Q3D · productos terminados</div>
+<div class="card-body">
+<p>Sustituye al ensayo clásico de metales pesados. Agrupa por toxicidad y probabilidad de aparición y fija límites de exposición (PDE) por vía: <b>oral, parenteral e inhalatoria</b>.</p>
+<div class="kv"><div class="k">Clase 1</div><div class="v"><span class="hl2">As, Cd, Hg, Pb</span> — evaluación obligatoria</div></div>
+<div class="kv"><div class="k">Clase 2A</div><div class="v">Co, Ni, V — alta probabilidad de aparición</div></div>
+<div class="kv"><div class="k">Clase 2B</div><div class="v">Ag, Au, Ir, Os, Pd, Pt, Rh, Ru, Se, Tl</div></div>
+<div class="kv"><div class="k">Clase 3</div><div class="v">Toxicidad relativamente baja por vía oral</div></div>
+<p>La clase decide qué elementos entran en el <b>análisis de riesgo</b> del producto:</p>
+<ul>
+<li>clases 1 y 2A, siempre;</li>
+<li>clase 2B, solo si se añade intencionadamente, como el paladio de un catalizador;</li>
+<li>clase 3, por vía parenteral o inhalatoria, y por vía oral solo si hay adición intencionada.</li>
+</ul>
+<div class="mnem"><b>Clase 1, «cadáver de plomo»:</b> <b>Cd</b>, <b>As</b>, <b>Hg</b> y <b>Pb</b>. Se ensaya lo que el análisis de riesgo señale, no los veinticuatro elementos de forma sistemática.</div>
+</div>
+</div>
+<div class="card full c-rose">
+<div class="card-header">☢️ Mutágenas o genotóxicas · ICH M7 · sustancias activas y productos terminados</div>
+<div class="card-body">
+<p>Impurezas con potencial de dañar el ADN. Umbral de preocupación toxicológica (TTC, <i>Threshold of Toxicological Concern</i>) de <span class="hl2">1,5 µg/día</span>: por debajo de ese valor, mantenido durante toda la vida, el riesgo adicional de cáncer estimado es de <b>1 caso por cada 100.000</b> personas expuestas (10⁻⁵), nivel considerado despreciable.</p>
+<table class="via-table">
+<tr><th>Clase</th><th>Definición</th><th>Actuación</th></tr>
+<tr><td><b>1</b></td><td>Carcinógenos mutágenos conocidos</td><td>Control en el límite aceptable <b>específico de la sustancia</b> o por debajo</td></tr>
+<tr><td><b>2</b></td><td>Mutágenos conocidos, potencial cancerígeno desconocido</td><td>Control con límite <b>basado en el TTC</b></td></tr>
+<tr><td><b>3</b></td><td>Alerta estructural <i>no</i> compartida con la sustancia activa y sin datos de mutagenicidad</td><td>Control basado en el TTC; <span class="hl">única clase reversible</span></td></tr>
+<tr><td><b>4</b></td><td>Alerta <i>compartida</i> con la sustancia activa o con compuestos relacionados ya ensayados y no mutágenos</td><td>Se tratan como <b>no mutágenas</b>: umbrales ordinarios de Q3A y Q3B</td></tr>
+<tr><td><b>5</b></td><td>Sin alerta estructural, o con alerta y datos que descartan mutagenicidad o carcinogenicidad</td><td>Igual que la clase 4</td></tr>
+</table>
+<div class="mnem"><b>Reversibilidad de la clase 3</b> por el ensayo de mutagenicidad bacteriana: negativo → pasa a <b>clase 5</b>; positivo → pasa a <b>clase 2</b>.</div>
+<div class="mnem"><b>Cohorte de preocupación</b> (carcinógenos de alta potencia, excluidos del TTC genérico y con límites específicos más estrictos): <span class="hl">aflatoxina, N-nitroso y alquil-azoxi</span>. Ahí se sitúan las <b>nitrosaminas</b>.</div>
+<div class="kv"><div class="k">Nitrosaminas</div><div class="v">Régimen propio: procedimiento de la <b>Agencia Europea de Medicamentos</b> derivado de la consulta a su comité científico al amparo del <b>Reglamento (CE) 726/2004</b>, con ingestas aceptables (AI, <i>Acceptable Intake</i>) por sustancia y estrategia de control a cargo del titular</div></div>
+<div class="kv"><div class="k">Cuándo rige el TTC</div><div class="v">Clases <b>2 y 3</b>, sin datos de carcinogenicidad, en tratamiento de más de diez años</div></div>
+<div class="kv"><div class="k">Cuándo no</div><div class="v">Clase <b>1</b>, con ingesta aceptable calculada desde su potencia carcinogénica · <b>umbral práctico</b> demostrado, con exposición diaria permitida a partir del nivel sin efecto observado · <b>cohorte de preocupación</b></div></div>
+<div class="mnem"><b>El TTC sube al acortarse el tratamiento:</b> <b>120</b> µg/día por debajo de un mes · <b>20</b> µg/día de uno a doce meses · <b>10</b> µg/día de uno a diez años · <b>1,5</b> µg/día por encima de diez años y de por vida.</div>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">🗺️ Mapa de guías de impurezas</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Guía</th><th>Objeto</th><th>Clave</th></tr>
+<tr><td><b>ICH Q3A</b></td><td>Impurezas en sustancias activas nuevas</td><td>Clasificación en tres categorías y umbrales</td></tr>
+<tr><td><b>ICH Q3B</b></td><td>Impurezas en productos terminados</td><td>Productos de degradación; umbrales por dosis</td></tr>
+<tr><td><b>ICH Q3C</b></td><td>Disolventes residuales en sustancias activas, excipientes y productos terminados</td><td>Tres clases y PDE</td></tr>
+<tr><td><b>ICH Q3D</b></td><td>Impurezas elementales en los productos terminados</td><td>Clases 1, 2A, 2B y 3; PDE por vía</td></tr>
+<tr><td><b>ICH M7</b></td><td>Impurezas mutágenas en sustancias activas y productos terminados</td><td>TTC y cinco clases</td></tr>
+<tr><td><b>ICH Q6A</b></td><td>Especificaciones</td><td>Impurezas entre los ensayos generales de toda sustancia activa nueva</td></tr>
+<tr><td><b>VICH GL10 · GL11 · GL18</b></td><td>Equivalentes veterinarios</td><td>Sustancia activa · producto terminado · disolventes en medicamentos, sustancias activas y excipientes</td></tr>
+</table>
+<p><b>Clasificación de referencia (Q3A):</b> orgánicas —de proceso y de fármaco—, inorgánicas y disolventes residuales; se añaden, por su tratamiento propio, las elementales y las mutágenas.</p>
+</div>
+</div>
+<div class="section-divider">3 · Exigencias regulatorias</div>
+<div class="card full c-cyan">
+<div class="card-header">📊 Umbrales escalonados por dosis máxima diaria</div>
+<div class="card-body">
+<p>Tres umbrales, cada uno con su actuación: <b>notificación</b>, declarar la impureza en el análisis del lote; <b>identificación</b>, elucidar su estructura; <b>cualificación</b>, demostrar su seguridad biológica.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>Q3A — sustancia activa (dos tramos)</h4>
+<table class="via-table">
+<tr><th>Dosis máx./día</th><th>Notif.</th><th>Identif.</th><th>Cualif.</th></tr>
+<tr><td>hasta 2 g</td><td><span class="hl">0,05 %</span></td><td><span class="hl">0,10 %</span> o 1,0 mg/día</td><td><span class="hl">0,15 %</span> o 1,0 mg/día</td></tr>
+<tr><td>más de 2 g</td><td>0,03 %</td><td>0,05 %</td><td>0,05 %</td></tr>
+</table>
+</div>
+<div class="duo-box">
+<h4>Q3B — producto terminado (cuatro tramos)</h4>
+<table class="via-table">
+<tr><th>Umbral y dosis máx./día</th><th>Valor</th></tr>
+<tr><td><i>Notificación</i> — hasta 1 g</td><td>0,1 %</td></tr>
+<tr><td><i>Notificación</i> — más de 1 g</td><td>0,05 %</td></tr>
+<tr><td><i>Identificación</i> — menos de 1 mg</td><td>1,0 % o 5 µg</td></tr>
+<tr><td><i>Identificación</i> — de 1 a 10 mg</td><td>0,5 % o 20 µg</td></tr>
+<tr><td><i>Identificación</i> — más de 10 mg hasta 2 g</td><td>0,2 % o 2 mg</td></tr>
+<tr><td><i>Identificación</i> — más de 2 g</td><td>0,10 %</td></tr>
+<tr><td><i>Cualificación</i> — menos de 10 mg</td><td>1,0 % o 50 µg</td></tr>
+<tr><td><i>Cualificación</i> — de 10 a 100 mg</td><td>0,5 % o 200 µg</td></tr>
+<tr><td><i>Cualificación</i> — más de 100 mg hasta 2 g</td><td>0,2 % o 3 mg</td></tr>
+<tr><td><i>Cualificación</i> — más de 2 g</td><td>0,15 %</td></tr>
+</table>
+</div>
+</div>
+<div class="mnem"><b>Q3A, «5-10-15»:</b> notificación 0,0<b>5</b> % · identificación 0,<b>10</b> % · cualificación 0,<b>15</b> % hasta 2 g/día. <b>En los tramos con dos valores rige el menor</b>. La cifra en masa expresa la ingesta diaria de la <b>impureza</b> en la sustancia activa y del <b>producto de degradación</b> en el producto terminado.</div>
+<div class="mnem"><b>Por qué el producto tiene cuatro tramos y la sustancia dos:</b> la dosis unitaria puede ser muy pequeña y un porcentaje único dejaría sin control cantidades absolutas relevantes.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🎯 Estrategia de control y cualificación</div>
+<div class="card-body">
+<p>La especificación recoge tres elementos:</p>
+<ul>
+<li>las impurezas <b>especificadas</b>, identificadas o no;</li>
+<li>un <b>criterio general</b> para cualquier impureza no especificada: un único límite, <span class="hl">no más del umbral de identificación</span>, que cubre a todas las que carecen de entrada propia;</li>
+<li>un límite de <b>impurezas totales</b>.</li>
+</ul>
+<div class="mnem"><b>Criterio general frente a umbral de notificación:</b> el umbral de <b>notificación</b> (0,05 % hasta 2 g/día) ordena <span class="hl2">declarar</span> el resultado en el análisis del lote; el <b>criterio general</b> (0,10 %) es <span class="hl">límite de conformidad</span> de la especificación. Una impureza del 0,08 % se declara y cumple; una del 0,12 % incumple mientras no se identifique y reciba entrada propia.</div>
+<p>La <b>ICH Q6A</b> sitúa los ensayos de impurezas entre los aplicables con carácter general a toda sustancia activa nueva, junto con descripción, identificación y valoración.</p>
+<div class="mnem"><b>Cualificación:</b> proceso de obtener y evaluar los datos que establecen la <span class="hl">seguridad biológica</span> de una impureza concreta, o de un perfil de impurezas dado, al nivel especificado.</div>
+<div class="mnem"><b>Los dos apellidos corren por ejes independientes.</b> <b>Identificada / no identificada</b> mira a la estructura: la no identificada se designa por su tiempo de retención. <b>Especificada / no especificada</b> mira a la especificación: la especificada tiene entrada y límite propios, identificada o no; la no especificada vive bajo el límite general. Aparte queda la <b>impureza potencial</b>, la que teóricamente puede surgir, aparezca o no.</div>
+<div class="mnem"><b>Ejemplo de la Q3A, dosis diaria máxima 0,5 g</b> (umbrales 0,05 · 0,10 · 0,15 %): 0,044 % no se declara · 0,0963 %, declarada como 0,10 %, se notifica y no se identifica · 0,12 % se identifica · 0,1649 % se identifica y se cualifica.</div>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>El control de impurezas une <b>calidad</b> y <b>seguridad</b>: caracterizar, clasificar y limitar.</li>
+<li>Clasificación armonizada: orgánicas · inorgánicas · disolventes (Q3C) · elementales (Q3D) · mutágenas (M7).</li>
+<li>Umbrales escalonados por dosis, con dos tramos en la sustancia y cuatro en el producto.</li>
+<li>Exigencia legal en el expediente, en uso humano y en uso veterinario, verificada durante toda la vida del producto.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 51 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: ICH Q3A, Q3B, Q3C, Q3D, M7 y Q6A · VICH GL10, GL11 y GL18 · Directiva 2001/83/CE · Real Decreto 1345/2007 · Reglamento (UE) 2019/6 · Reglamento (CE) 726/2004 · Farmacopea Europea.</p>
+</body></html>

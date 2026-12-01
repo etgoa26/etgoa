@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 59 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 59 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Informes periódicos de seguridad de medicamentos de uso humano. Planes de gestión de riesgos: concepto, contenido y procedimiento de evaluación.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Farmacovigilancia</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje. Segundo, analiza el <b>EJ4</b> y resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 59. Tercero, <b>comprueba si el modelo de examen permite responder</b> a esas preguntas. Solo entran preguntas del <b>ámbito del título</b>: las de temas vecinos quedan en la tabla de reparto con su número de tema y el veredicto de si aquel modelo las cubre.</p>
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene dos apartados; toda pregunta cae en uno de estos ejes, más los órganos que los evalúan.</p>
+<div class="grid">
+<div class="card b"><h4>① Informe periódico de seguridad</h4>Qué es y qué <b>no</b> es (evaluación científica del balance, <span class="hl">no</span> un listado de casos ni la descripción del sistema de gestión de riesgos); quién lo elabora; formato y contenido; frecuencia <span class="hl">semestral–semestral–anual–trienal</span> calculada desde la autorización; <span class="hl">lista de fechas de referencia de la Unión</span>; envío al repositorio único <b>sea cual sea el procedimiento</b>; plazos <span class="hl3">70/90 días</span> desde el cierre de datos; exenciones por base jurídica; evaluación única con sus plazos <span class="hl2">60 / 30 / 15 días</span>.</div>
+<div class="card a"><h4>② Plan de gestión de riesgos</h4>Concepto y diferencia con el <b>sistema</b> de gestión de riesgos; para quién es obligatorio; <span class="hl">siete partes</span>; preocupaciones de seguridad = <span class="hl3">riesgos importantes identificados + potenciales + información faltante</span> (los <b>no importantes</b> quedan fuera); plan de farmacovigilancia rutinario o adicional; medidas de minimización <span class="hl2">rutinarias frente a adicionales</span>; quién las acuerda según el procedimiento.</div>
+<div class="card p"><h4>③ Órganos y acto que obliga</h4>Composición y papel del <b>PRAC</b> (evalúa y recomienda, no dictamina ni redacta el plan); reparto <b>CHMP</b> frente a <b>Grupo de Coordinación</b>; qué vincula de verdad (<span class="hl">decisión de la Comisión</span>, o acuerdo por consenso ejecutado por los Estados); papel de la <b>AEMPS</b> y de su comité asesor.</div>
+<div class="card g"><h4>Conceptos transversales</h4>La pareja <b>retrospectivo / prospectivo</b>: el informe reevalúa el balance ya conocido, el plan anticipa la incertidumbre. Y la línea que separa <b>lo puramente nacional</b> de lo europeo, que se traza por la fecha de referencia de la Unión, no por el procedimiento de autorización.</div>
+</div>
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p><b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo y se revela la correcta. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible.</p>
+<p class="legend"><b>Barrido de ámbito declarado.</b> Términos usados: informe(s) periódico(s) de seguridad, IPS, PSUR, PSUSA, plan(es) y sistema de gestión de riesgos, PGR, RMP, EURD, fecha de referencia, minimización de riesgos, especificación de seguridad, <i>safety concern</i>, riesgo importante identificado, información faltante, módulo V, módulo VII, repositorio único, beneficio-riesgo, evaluación única, estudio de seguridad posautorización, PASS — más un segundo pase con «comité para la evaluación de riesgos» y «farmacovigilancia europeo». <b>222 aciertos</b> sobre los dos corpus; 123 eran ruido de la sigla PRAC dentro de la palabra «prácticas». Clasificadas <b>29 dentro</b> y el resto fuera, con su tema debajo.</p>
+<p class="legend">Merece la pena revisarlo cuando se cargue 2022 completo.</p>
+<p class="legend"><b>Ninguna pregunta de 2025.</b> La convocatoria de 2025, que pesa más por ser el formato actual, no tocó este título: sus tres aciertos del barrido son farmacovigilancia veterinaria, sistemas informatizados y gestión del riesgo de producto sanitario. El peso del tema se concentra en 2022, 2022A, 2023 y 2024, con el área de farmacovigilancia como fuente principal.</p>
+<h3>Eje ① · Informe periódico de seguridad</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q66 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA con respecto al informe periódico de seguridad (IPS):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Es una descripción detallada del sistema de gestión de riesgos</button>
+<button onclick="qz(this)">B) Es elaborado por el titular de autorización de comercialización</button>
+<button onclick="qz(this)">C) La lista de referencia europea (EURD list) proporciona información sobre la fecha de cierre de datos y la frecuencia de presentación de los IPS de medicamentos que contengan los principios activos mencionados</button>
+<button onclick="qz(this)">D) Incluye una estimación de exposición al medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q67 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA con respecto a los Informes periódicos de seguridad (IPS):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son elaborados por el titular de la autorización de comercialización</button>
+<button data-correct="1" onclick="qz(this)">B) Se presentan junto con la solicitud de autorización de comercialización</button>
+<button onclick="qz(this)">C) Su finalidad es actualizar la nueva información que se conoce sobre el medicamento en el periodo de referencia, incluyendo una evaluación científica del balance beneficio-riesgo del medicamento</button>
+<button onclick="qz(this)">D) La fecha de presentación de los informes periódicos de seguridad se calcula a partir de la fecha de autorización del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q66 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la Directiva 2010/84/UE que modifica, en lo que respecta a la farmacovigilancia, la Directiva 2001/83/CE por la que se establece un código comunitario sobre medicamentos para uso humano, respecto a los Informes Periódicos de Seguridad (IPS):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La frecuencia de presentación de los IPS estará especificada en la autorización de comercialización del medicamento en cuestión</button>
+<button onclick="qz(this)">B) El IPS se presentará semestralmente durante los tres primeros años desde la solicitud de autorización</button>
+<button onclick="qz(this)">C) El IPS se presentará anualmente durante los dos primeros años desde la solicitud de autorización</button>
+<button onclick="qz(this)">D) Cualquier modificación de las fechas o de la frecuencia de presentación de los IPS, entrará en vigor un año después de la fecha de publicación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q68 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Quién es el responsable de la elaboración de los informes periódicos de seguridad?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El titular de autorización de comercialización</button>
+<button onclick="qz(this)">B) La autoridad competente del Estado miembro designado por el Grupo de Coordinación</button>
+<button onclick="qz(this)">C) La autoridad competente del Estado miembro designado por el Comité Europeo para la Evaluación de Riesgos en Farmacovigilancia</button>
+<button onclick="qz(this)">D) Si se trata de un medicamento autorizado únicamente en España, la elaboración se lleva a cabo por la Agencia Española de Medicamentos y Productos Sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q57 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Sistema Español de Farmacovigilancia de medicamentos de uso humano es una estructura centralizada y coordinada por la AEMPS</button>
+<button onclick="qz(this)">B) La detección de señales debe seguir siempre la misma metodología reconocida, independientemente del tipo de medicamento al que está destinada</button>
+<button data-correct="1" onclick="qz(this)">C) El informe periódico de seguridad es importante para seguir la evolución del perfil de seguridad de un medicamento, después de su comercialización</button>
+<button onclick="qz(this)">D) Los profesionales sanitarios no tienen la obligación de conservar la documentación clínica tras notificar la sospecha de reacción adversa a medicamentos</button>
+</div>
+<div class="qcov"><b>Frontera.</b> El enunciado recorre todo el Real Decreto de farmacovigilancia; los distractores son del sistema español y de la notificación (temas 57 y 58). La opción que resuelve es la del IPS.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q82 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De forma general, cuál de los siguientes tipos de medicamentos NO estaría exento de presentar Informes Periódicos de Seguridad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamento genérico</button>
+<button onclick="qz(this)">B) Medicamento tradicional a base de plantas</button>
+<button data-correct="1" onclick="qz(this)">C) Medicamento híbrido</button>
+<button onclick="qz(this)">D) Medicamento homeopático autorizado a través de un registro simplificado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q69 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA en relación al repositorio único europeo, PSUR Repository:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Todos los informes periódicos de seguridad (IPS) deben enviarse electrónicamente a través de PSUR Repository independientemente del procedimiento de autorización del medicamento</button>
+<button onclick="qz(this)">B) Solo contiene los IPS de medicamentos autorizados por procedimientos puramente nacionales</button>
+<button onclick="qz(this)">C) Solo contiene los IPS de medicamentos autorizados por procedimiento centralizado</button>
+<button onclick="qz(this)">D) No es obligatorio presentar los IPS a través de PSUR Repository</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q68 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el proceso de evaluación de un Informe Periódico de Seguridad (IPS), ¿Cuánto tiempo dispone el titular de la autorización de comercialización para responder a los requerimientos de información adicional tras la recepción del informe de evaluación preliminar?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 15 días</button>
+<button data-correct="1" onclick="qz(this)">B) 30 días</button>
+<button onclick="qz(this)">C) 7 días</button>
+<button onclick="qz(this)">D) 60 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q76 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el proceso de evaluación de un Informe Periódico de Seguridad, de cuánto tiempo dispone el ponente para elaborar el informe final tras la recepción de los comentarios al informe preliminar:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 15 días</button>
+<button onclick="qz(this)">B) 45 días</button>
+<button onclick="qz(this)">C) 30 días</button>
+<button onclick="qz(this)">D) 90 días</button>
+</div>
+<div class="qcov"><b>Plazo intermedio.</b> Es el tramo que va entre las observaciones del titular y la reunión del comité: la actualización del informe por el ponente.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q58 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el módulo VII de las Buenas prácticas de farmacovigilancia europeas (GVP) se abordan los aspectos relacionados con:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Inspecciones en farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">B) Informes periódicos de seguridad (IPS)</button>
+<button onclick="qz(this)">C) Estudios posautorización de seguridad</button>
+<button onclick="qz(this)">D) Comunicaciones de seguridad</button>
+</div>
+<div class="qcov"><b>Frontera con el tema 62.</b> La numeración de los módulos de las buenas prácticas es materia de aquel tema; entra aquí porque lo que se pregunta es qué documento regula el módulo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q97 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes NO forma parte del informe periódico de seguridad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estimación de exposición al medicamento</button>
+<button onclick="qz(this)">B) Evaluación de señales</button>
+<button onclick="qz(this)">C) Evaluación de riesgos y nueva información</button>
+<button data-correct="1" onclick="qz(this)">D) Narrativas de todas las sospechas de reacciones adversas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q94 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale el enunciado FALSO con respecto a la evaluación de la relación beneficio- riesgo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los informes periódicos de seguridad deben incluir una evaluación científica de la relación beneficio-riesgo del medicamento</button>
+<button onclick="qz(this)">B) La Agencia Europea de Medicamentos (EMA), las autoridades nacionales competentes y el titular de autorización de comercialización de medicamentos se informarán mutuamente en el caso de modificaciones en la relación beneficio-riesgo del medicamento</button>
+<button onclick="qz(this)">C) Las autoridades competentes suspenderán, revocarán o modificarán una autorización de comercialización cuando se considere que la relación beneficio-riesgo no es favorable</button>
+<button data-correct="1" onclick="qz(this)">D) La evaluación de la relación beneficio-riesgo en posautorización es realizada exclusivamente por las autoridades competentes, por tanto, no es necesario que la realice el titular de la autorización de comercialización de un medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q88 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál es el enunciado FALSO en relación con los informes periódicos de seguridad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El objetivo principal del informe periódico de seguridad es presentar un análisis de balance beneficio-riesgo</button>
+<button onclick="qz(this)">B) El formato de los informes periódicos de seguridad está definido en la legislación</button>
+<button onclick="qz(this)">C) Los informes periódicos de seguridad deben incluir una sección con estimación de la exposición</button>
+<button data-correct="1" onclick="qz(this)">D) Los informes periódicos de seguridad se envían siempre cada seis meses</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Plan de gestión de riesgos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q70 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA con respecto al Plan de Gestión de Riesgos (PGR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un documento que incluye la descripción detallada del sistema de gestión de riesgos de un medicamento</button>
+<button onclick="qz(this)">B) Contiene la especificación de seguridad, el plan de farmacovigilancia y las medidas de minimización de riesgos</button>
+<button data-correct="1" onclick="qz(this)">C) La lista de preocupaciones de seguridad incluye los riesgos importantes identificados y los riesgos no importantes identificados</button>
+<button onclick="qz(this)">D) Se debe presentar para todos los medicamentos para los que se solicite autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q67 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación con el Plan de Gestión de Riesgos (PGR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Puede incluir medidas adicionales de minimización de riesgos</button>
+<button onclick="qz(this)">B) Incluye la epidemiología de la indicación</button>
+<button onclick="qz(this)">C) Puede incluir actividades adicionales de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) Incluye riesgos no importantes potenciales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q69 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto al Plan de Gestión de Riesgos (PGR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Parte I del PGR describe el Plan de Farmacovigilancia</button>
+<button onclick="qz(this)">B) La Parte II del PGR describe las Medidas de minimización de riesgos</button>
+<button onclick="qz(this)">C) Incluye un listado de sospechas de reacciones adversas</button>
+<button data-correct="1" onclick="qz(this)">D) Incluye riesgos importantes identificados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q72 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a los planes de gestión de riesgos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No son obligatorios para las solicitudes de autorización de determinados medicamentos</button>
+<button onclick="qz(this)">B) Incluyen un plan de farmacovigilancia para identificar nuevos problemas de seguridad, caracterizar mejor los que ya se conocen, confirmar o descartar riesgos potenciales, obtener datos en poblaciones con información limitada</button>
+<button onclick="qz(this)">C) El plan de farmacovigilancia debe ser proporcional a los riesgos del medicamento</button>
+<button onclick="qz(this)">D) Deben incluir un resumen que se hará público</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica · Q71 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Plan de Gestión de Riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No es necesario presentarlo para los medicamentos genéricos</button>
+<button onclick="qz(this)">B) Se actualiza cada 5 años</button>
+<button data-correct="1" onclick="qz(this)">C) Incluye información relevante sobre riesgos identificados y potenciales</button>
+<button onclick="qz(this)">D) Contiene 8 partes</button>
+</div>
+<div class="qcov"><b>Repetida.</b> Vuelve casi literal en 2023 · FV · Q126.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q126 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Plan de gestión de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No es necesario presentarlo para los medicamentos genéricos</button>
+<button data-correct="1" onclick="qz(this)">B) Incluye información relevante sobre los riesgos identificados y potenciales</button>
+<button onclick="qz(this)">C) Se actualiza cada 5 años</button>
+<button onclick="qz(this)">D) Incluye un apartado sobre las señales que se encuentran en evaluación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q67 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes NO es una sección del plan de gestión de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Poblaciones no estudiadas en ensayos clínicos</button>
+<button data-correct="1" onclick="qz(this)">B) Estado de autorización de comercialización</button>
+<button onclick="qz(this)">C) Epidemiología de la indicación</button>
+<button onclick="qz(this)">D) Experiencia posautorización</button>
+</div>
+<div class="qcov"><b>Cubierta.</b> El modelo enumera ya los ocho módulos de la especificación de seguridad, de los que salen los tres distractores.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q115 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA sobe los planes de gestión de riesgos de medicamentos descritos en el Reglamento de Ejecución (UE) Nº 520/2012 DE LA COMISIÓN de 19 de junio de 2012 sobre la realización de las actividades de farmacovigilancia previstas en el Reglamento (CE) Nº 726/2004 del Parlamento Europeo y del Consejo y en la Directiva 2001/83/CE del Parlamento Europeo y del Consejo:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La parte III del plan incluye distintos módulos relativos al perfil de seguridad del medicamento</button>
+<button onclick="qz(this)">B) Cuando un plan se refiere a más de un medicamento, se presentará un resumen del plan para cada uno de ellos</button>
+<button onclick="qz(this)">C) Para que varios medicamentos puedan englobarse en un único plan, deben pertenecer al mismo TAC y contener el mismo principio activo</button>
+<button onclick="qz(this)">D) En el caso de medicamentos autorizados por procedimiento centralizado la evaluación del plan corresponde el Comité Europeo de Farmacovigilancia (PRAC)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica · Q83 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">NO forma parte del plan de gestión de riesgos de un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Plan de farmacovigilancia</button>
+<button onclick="qz(this)">B) Estudios de seguridad posautorización</button>
+<button data-correct="1" onclick="qz(this)">C) Plan de investigación pediátrica</button>
+<button onclick="qz(this)">D) Medidas de minimización del riesgo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q117 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La presentación de un Plan de Gestión de Riesgos en la solicitud de autorización de comercialización NO es de aplicación para:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamentos genéricos</button>
+<button data-correct="1" onclick="qz(this)">B) Medicamentos a base de plantas medicinales tradicionales</button>
+<button onclick="qz(this)">C) Medicamentos homeopáticos no autorizados por procedimiento simplificado</button>
+<button onclick="qz(this)">D) Medicamentos de uso bien establecido</button>
+</div>
+<div class="qcov"><b>Cubierta.</b> El modelo recoge ya que la solicitud del registro para uso tradicional no lleva plan de gestión de riesgos.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q76 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a los planes de gestión de riesgos de los medicamentos biológicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las especificaciones de seguridad deben incluir información sobre la inmunogenicidad y sus consecuencias clínicas</button>
+<button onclick="qz(this)">B) El plan de farmacovigilancia debe incluir medidas rutinarias para detectar señales específicas de lote</button>
+<button onclick="qz(this)">C) El plan de farmacovigilancia debe incluir medidas adicionales para asegurar la trazabilidad del medicamento</button>
+<button data-correct="1" onclick="qz(this)">D) Las medidas adicionales de minimización de riesgos son acordadas en el Grupo de Coordinación en el caso de medicamentos autorizados por procedimiento centralizado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q70 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Son medidas adicionales del plan de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los estudios posautorización de seguridad</button>
+<button onclick="qz(this)">B) Los informes periódicos de seguridad</button>
+<button onclick="qz(this)">C) Los análisis de señales</button>
+<button onclick="qz(this)">D) La ficha técnica y el prospecto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q71 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes opciones NO se corresponde con una medida rutinaria de minimización de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El prospecto</button>
+<button onclick="qz(this)">B) La ficha técnica y el etiquetado</button>
+<button onclick="qz(this)">C) El estado legal del medicamento</button>
+<button data-correct="1" onclick="qz(this)">D) Materiales informativos de prevención de riesgos dirigidos a los profesionales sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q74 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a las medidas de minimización de riesgos (MMR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son intervenciones destinadas a prevenir o reducir la ocurrencia de reacciones adversas a medicamentos</button>
+<button onclick="qz(this)">B) Se dividen en MMR rutinarias y adicionales</button>
+<button data-correct="1" onclick="qz(this)">C) Los programas de prevención de embarazo son una MMR rutinaria</button>
+<button onclick="qz(this)">D) Las MMR rutinarias son aplicables a todos los medicamentos autorizados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica · Q79 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">NO son medidas adicionales de minimización de riesgos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La ficha técnica y el prospecto</button>
+<button onclick="qz(this)">B) Programas de prevención de embarazo</button>
+<button onclick="qz(this)">C) Guías de prescripción para profesionales sanitarios</button>
+<button onclick="qz(this)">D) Cartas de seguridad dirigidas a los profesionales sanitarios</button>
+</div>
+<div class="qcov"><b>Repetida literal</b> en 2022A · FV · Q127.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q83 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes se considera una medida de minimización de riesgos adicional:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ficha técnica</button>
+<button onclick="qz(this)">B) Tamaño de envase</button>
+<button onclick="qz(this)">C) Etiquetado</button>
+<button data-correct="1" onclick="qz(this)">D) Material educativo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q72 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale cuál es una medida adicional de minimización de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Prospecto</button>
+<button data-correct="1" onclick="qz(this)">B) Programa de acceso controlado</button>
+<button onclick="qz(this)">C) Ficha técnica</button>
+<button onclick="qz(this)">D) Etiquetado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q116 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se entiende por Plan de gestión de riesgos de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Valoración de los efectos terapéuticos favorables del medicamento en relación con los riesgos asociados a su utilización</button>
+<button onclick="qz(this)">B) Conjunto de actividades e intervenciones de farmacovigilancia dirigidas a determinar, caracterizar, prevenir o minimizar los riesgos relativos a un medicamento, incluida la evaluación de la efectividad de dichas actividades e intervenciones</button>
+<button data-correct="1" onclick="qz(this)">C) Descripción detallada del sistema de gestión de riesgos</button>
+<button onclick="qz(this)">D) Documento con información actualizada sobre el medicamento incluyendo una evaluación científica del balance beneficio-riesgo del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q128 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes NO forma parte del plan de gestión de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificaciones de seguridad</button>
+<button onclick="qz(this)">B) Plan de Farmacovigilancia</button>
+<button onclick="qz(this)">C) Plan de minimización de riesgos</button>
+<button data-correct="1" onclick="qz(this)">D) Evaluación de señales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q101 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes enunciados es FALSO en relación con las medidas de minimización de riesgo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las medidas de minimización de riesgos son intervenciones para prevenir o reducir la ocurrencia de reacciones adversas con medicamentos</button>
+<button onclick="qz(this)">B) El plan de gestión de riesgos incluye una evaluación de las medidas de minimización de riesgos</button>
+<button onclick="qz(this)">C) Entre las medidas de minimización de riesgo adicionales están los programas de acceso controlado</button>
+<button data-correct="1" onclick="qz(this)">D) La evaluación de la efectividad de las medidas de minimización de riesgos nunca es necesaria</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q100 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Una compañía titular de la autorización de la comercialización de un medicamento en España quiere comunicar una información de seguridad a través de una carta de seguridad dirigida a los profesionales sanitarios (Direct healthcare professional communication - DHPC). Señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Este tipo de comunicaciones debe ser acordada por el titular con la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) Este tipo de comunicaciones solo se puede enviar por correo postal nunca por correo electrónico</button>
+<button onclick="qz(this)">C) Este tipo de comunicaciones no se puede utilizar para anunciar una retirada de un medicamento por razones de seguridad ni para informar de restricciones en la indicación</button>
+<button onclick="qz(this)">D) La compañía solo tiene que preparar la carta con su departamento médico y enviarla a los profesionales más relevantes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q98 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes afirmaciones es FALSA con respecto al plan de gestión de riesgos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Incluye la epidemiología de la indicación</button>
+<button onclick="qz(this)">B) Incluye los riesgos importantes identificados</button>
+<button onclick="qz(this)">C) Puede incluir actividades adicionales de farmacovigilancia como pueden ser estudios clínicos</button>
+<button data-correct="1" onclick="qz(this)">D) Incluye un listado de sospechas de reacciones adversas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q83 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a los planes de gestión de riesgos de los medicamentos, indique la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No se requieren para los medicamentos genéricos</button>
+<button onclick="qz(this)">B) No contienen medidas para prevenir o reducir los riesgos asociados a los medicamentos</button>
+<button data-correct="1" onclick="qz(this)">C) Contienen información sobre los riesgos importantes identificados y potenciales</button>
+<button onclick="qz(this)">D) Se elaboran por las agencias reguladoras previamente a la resolución de autorización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q120 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En la elaboración del plan de gestión de riesgos de un nuevo medicamento se ha visto que en modelos de ratones puede causar teratogenia. ¿Cómo reflejaría este riesgo en la sección de especificaciones de seguridad?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Riesgo identificado</button>
+<button data-correct="1" onclick="qz(this)">B) Riesgo potencial</button>
+<button onclick="qz(this)">C) Información relevante no conocida “missing information”</button>
+<button onclick="qz(this)">D) No hace falta reflejarlo puesto que no se ha visto en los ensayos clínicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Órganos de evaluación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q74 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación con las funciones del Comité para la Evaluación de Riesgos en Farmacovigilancia Europeo (PRAC):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Aprobación de los planes de gestión de riesgos</button>
+<button onclick="qz(this)">B) Evaluación de los informes periódicos de seguridad</button>
+<button data-correct="1" onclick="qz(this)">C) Elaboración del plan de gestión de riesgos</button>
+<button onclick="qz(this)">D) Evaluación de los protocolos y resultados de estudios de seguridad requeridos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q72 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA sobre el Comité Europeo para la Evaluación de riesgos en Farmacovigilancia (PRAC):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un comité de la Agencia Europea de medicamentos (EMA)</button>
+<button onclick="qz(this)">B) Es responsable de emitir recomendaciones al CHMP y al CMDh en temas relacionados con las actividades de farmacovigilancia referentes a medicamentos de uso humano y en sistemas de gestión de riesgos</button>
+<button data-correct="1" onclick="qz(this)">C) Se reúne normalmente con carácter trimestral</button>
+<button onclick="qz(this)">D) Participan representantes proporcionados por los estados miembros de la Unión Europea</button>
+</div>
+<div class="qcov"><b>Por eliminación.</b> La periodicidad de las reuniones del comité no está en el modelo; las otras tres opciones sí se sostienen con él.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h2 class="sec">3 · Reparto por tema de lo descartado (regla del dueño)</h2>
+<p>Cada pregunta que el barrido trajo y no mide este título se anota con <b>el tema al que pertenece</b> y con el veredicto de si el modelo de aquel tema la cubre. Las lagunas ajenas se reportan y no se corrigen aquí.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Materia</th><th>Tema dueño</th><th>¿Cubierta allí?</th><th>Observación</th></tr></thead>
+<tbody>
+<tr><td><code>2022·FV·54 · 2022·Insp·119 · 2022A·FV·64</code></td><td>Obligaciones del titular, archivo maestro del sistema de farmacovigilancia y medidas de la AEMPS</td><td><b>57</b></td><td>Sí</td><td>El modelo del tema 57 desarrolla las obligaciones del titular y el archivo maestro.</td></tr>
+<tr><td><code>2022A·EvalCli·39 y sus gemelas de otras áreas · 2023·FV·70</code></td><td>Funciones del Comité de Seguridad de Medicamentos de Uso Humano</td><td><b>57</b></td><td>Sí</td><td>El tema 59 lo menciona por su papel sobre informes y planes; su regulación orgánica vive en el 57.</td></tr>
+<tr><td><code>2022A·FV·63 · 2024·FV·64</code></td><td>Gestión y priorización de señales</td><td><b>57 / 58</b></td><td>Sí</td><td>Ambos modelos tratan la señal y su circuito.</td></tr>
+<tr><td><code>2022A·FV·67</code></td><td>Arbitrajes derivados de datos de farmacovigilancia</td><td><b>57</b></td><td>Sí</td><td>El modelo del 57 recoge el arbitraje.</td></tr>
+<tr><td><code>2022A·FV·69</code></td><td>Metodología de la evaluación beneficio-riesgo</td><td><b>57</b></td><td>Sí</td><td>Se apoya en el concepto y objetivos de la farmacovigilancia.</td></tr>
+<tr><td><code>2024·FV·76</code></td><td>Errores de medicación y obligaciones de los profesionales sanitarios</td><td><b>58</b></td><td>Sí</td><td>El modelo del 58 los trata.</td></tr>
+<tr><td><code>2022·FV·56 · 2022·FV·61 · 2022·EvalCli·78 · 2022·Insp·114 · 2022A·EvalCli·126 · 2023·FV·130 · 2024·FV·70</code></td><td>En qué módulo de las buenas prácticas está cada materia</td><td><b>62</b></td><td>Sí</td><td>El modelo del 62 recorre los módulos.</td></tr>
+<tr><td><code>2022·FV·79 · 2024·FV·100 · 2024·FV·68</code></td><td>Protocolo y régimen de los estudios posautorización de seguridad</td><td><b>62</b></td><td>Sí</td><td>El modelo del 62 los desarrolla.</td></tr>
+<tr><td><code>2023·FV·78</code></td><td>Indicadores para medir la efectividad de las medidas adicionales</td><td><b>62</b></td><td><b>No</b></td><td>Laguna del tema 62: habla de efectividad, no de indicadores de proceso y de resultado.</td></tr>
+<tr><td><code>2023·FV·81 · 2022A·FV·73 · 2022A·FV·82</code></td><td>Selección de la herramienta de minimización y detalle del programa de prevención de embarazos</td><td><b>62</b></td><td><b>No</b></td><td>Laguna del tema 62: no recoge el programa de prevención de embarazos.</td></tr>
+<tr><td><code>2024·FV·63</code></td><td>Análisis de observados frente a esperados</td><td><b>63</b></td><td>—</td><td>El tema 63 aún no tiene modelo redactado.</td></tr>
+<tr><td><code>2024·FV·69</code></td><td>Comunicaciones de seguridad y carta a profesionales sanitarios</td><td><b>62</b></td><td>Sí</td><td>Materia del módulo de comunicación, cubierta en el 62.</td></tr>
+<tr><td><code>2022·MedVet·78/80/83 · 2022A·MedVet·69/72 · 2023·MedVet·52/58/79 · 2025·Garantias·86</code></td><td>Farmacovigilancia veterinaria</td><td><b>60 / 61</b></td><td>—</td><td>Ninguno de los dos tiene modelo redactado todavía.</td></tr>
+<tr><td><code>2022·ProdSan·130 · 2023·ProdSan·128 · 2024·ProdSan·52/54 · 2025·Garantias·130</code></td><td>Informe periódico de seguridad y gestión de riesgos de <b>productos sanitarios</b></td><td><b>Productos sanitarios</b></td><td>—</td><td>Figura documental homónima, marco distinto: no es medicamento.</td></tr>
+<tr><td><code>2023·FV·83/84/85 · 2023·EvalCli·113 · 2022A·EvalCli·52 · 2022A·FV·84/91/113/99 · 2024·MedBio·51 · 2023·MedVet·99</code></td><td>Ruido del buscador: vacunas, biológicos, farmacoeconomía, casos clínicos y coincidencias léxicas</td><td><b>varios</b></td><td>—</td><td>Sin relación con el título.</td></tr>
+</tbody>
+</table>
+<h2 class="sec">4 · Cuarto ejercicio (EJ4): cómo aparece el tema</h2>
+<p>El caso práctico del área de farmacovigilancia es un <b>caso integrado</b> que arranca siempre de una señal o de un estudio y recorre después todo el ciclo de gestión del riesgo. El Tema 59 no ocupa el caso entero: aparece en el <b>tramo final</b>, cuando el tribunal pregunta qué medidas se imponen y qué documentos hay que actualizar.</p>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 59</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · Farmacitinib (señal de tromboembolismo pulmonar)</td><td><b>Ninguna dedicada.</b> Las diez sub-preguntas se reparten entre interpretación de medidas de asociación y causalidad (temas 57, 58 y 63), procedimiento de la Unión (tema 57), no-inferioridad (63) y carta a profesionales sanitarios con su estudio de impacto (62). Se listan y no se resuelven.</td><td>—</td></tr>
+<tr><td><b>2022</b> · Lipipex<sup>®</sup> (Eval. Clínica) — inhibidor de la ACL, hipercolesterolemia</td><td><b>P7</b> variables específicas de seguridad según el perfil de reacciones adversas esperable. Como la P4 de 2019, entra por el caso de evaluación clínica y se resuelve con la guía de la enfermedad y la ficha técnica del inhibidor de la clase autorizado.</td><td>—</td></tr>
+<tr><td><b>2023</b> · Epileptol (anticonvulsivante, riesgo teratogénico)</td><td><b>P4</b> medidas rutinarias de minimización para mujeres en edad fértil · <b>P5</b> medidas adicionales · <b>P7</b> secciones del plan de gestión de riesgos que el titular debe actualizar. Es donde el tema se resuelve de verdad.</td><td>②</td></tr>
+<tr><td><b>2024</b> · Cognebi<sup>®</sup> (Eval. Clínica) — anticuerpo monoclonal anti-beta-amiloide, anomalías de imagen relacionadas con amiloide</td><td><b>P8a</b> cómo abordar el hallazgo en el plan de gestión de riesgos y qué medidas de minimización caben · <b>P8b</b> otros acontecimientos adversos que vigilar según la guía de la enfermedad. El tema entra por el caso de un área distinta de farmacovigilancia, lo que confirma que la minimización de riesgos se pregunta transversalmente.</td><td>②</td></tr>
+</tbody>
+</table>
+<p class="legend">Lectura de la serie: <b>el eje ① no se ha preguntado nunca en el cuarto ejercicio</b> y el eje ② entra siempre por su parte final, la minimización de riesgos. Quien prepare el caso práctico debe dominar la distinción rutinaria/adicional y la estructura en siete partes, que es lo que permite contestar sin divagar.</p>
+<h2 class="sec">5 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="case-head">
+<h3>Caso 2023 — Epileptol (anticonvulsivante centralizado)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Epileptol</b> (nombre ficticio) es un anticonvulsivante autorizado en la Unión por <b>procedimiento centralizado</b> en 2010, indicado en epilepsia y, como segunda opción, en episodios maníacos del trastorno bipolar. Existen alternativas para la epilepsia, pero ninguna con mejor control de la enfermedad, de modo que epileptol se sitúa en primera línea. El <b>riesgo potencial de teratogenia en animales</b> constaba en la ficha técnica desde el inicio de la comercialización, en el apartado de datos preclínicos sobre seguridad. En 2018 el PRAC conoce un <b>metaanálisis</b> de 59 estudios que evalúa el riesgo de malformaciones congénitas en hijos de mujeres expuestas durante el embarazo, y del que se derivan conclusiones sobre anomalías congénitas concretas.</div>
+<div class="ans"><h4>P4 · Medidas <b>rutinarias</b> de minimización orientadas a mujeres en edad fértil</h4>
+<p>Las rutinarias son las que acompañan a todo medicamento y se aplican <b>a través de la información del producto y del envase</b>. Con un riesgo teratogénico ya confirmado en humanos, se revisan las cinco herramientas rutinarias:</p>
+<ul>
+<li><b>Ficha técnica.</b> Es la herramienta rutinaria fundamental y la base de todas las demás. Procede <b>contraindicar</b> el uso en el embarazo y en mujeres en edad fértil que no utilicen medidas anticonceptivas eficaces, salvo que no exista alternativa adecuada (apartado 4.3); recoger las <b>advertencias y precauciones</b> con la conducta esperada del prescriptor (4.4); y actualizar <b>fertilidad, embarazo y lactancia</b> (4.6) con el riesgo cuantificado que arroja el metaanálisis, que deja de ser un dato preclínico del apartado 5.3, y con las recomendaciones para la mujer en edad fértil: <b>prueba de embarazo</b> antes de iniciar el tratamiento y, cuando proceda, durante él, y anticoncepción eficaz durante el tratamiento y el periodo posterior que fije su farmacocinética.</li>
+<li><b>Prospecto.</b> Traslada esas mismas acciones al paciente, en su apartado de advertencias previas al uso, con remisión al material informativo cuando exista.</li>
+<li><b>Etiquetado del envase.</b> El embalaje exterior puede llevar una <b>mención recordatoria</b> del daño al feto y de la necesidad de evitar el embarazo, con realce visual; el detalle del realce se acuerda en cada Estado miembro y conviene probarlo con usuarios.</li>
+<li><b>Tamaño de envase y estatus legal.</b> Cabe ajustar el tamaño del envase al esquema de revisiones y <b>restringir la dispensación</b> mediante la clasificación del medicamento, de modo que la prescripción quede en manos con experiencia en la indicación.</li>
+<li><b>Muestras gratuitas.</b> Los Estados miembros pueden prohibirlas para un medicamento con riesgo embriofetal.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, módulo sobre medidas de minimización de riesgos y su adenda sobre riesgos embriofetales (herramientas rutinarias: ficha técnica, prospecto, etiquetado del acondicionamiento, tamaño de envase y estatus legal; mención recordatoria en el embalaje exterior; posibilidad de prohibir muestras gratuitas). Directriz sobre la ficha técnica.</div></div>
+<div class="ans"><h4>P5 · Medidas <b>adicionales</b> que procede proponer</h4>
+<p>Las rutinarias de la pregunta anterior se quedan cortas cuando el riesgo embriofetal es grave y la exposición probable. Para esas situaciones excepcionales la medida adicional reglada es un <b>programa de prevención de embarazos</b>, y los tres criterios que fija la guía para exigirlo concurren en epileptol:</p>
+<ul>
+<li><b>Características del riesgo.</b> Teratogenia ya establecida en humanos, con riesgos relativos de hasta siete veces, máxima en el primer trimestre y presente durante toda la gestación.</li>
+<li><b>Indicación y uso.</b> La epilepsia afecta a mujeres en edad fértil que necesitan tratamiento prolongado, y epileptol está en primera línea sin alternativa más eficaz.</li>
+<li><b>Conocimiento del riesgo.</b> Hasta ahora la ficha técnica solo recogía la teratogenia animal entre los datos preclínicos, de modo que la práctica clínica no tiene incorporadas las precauciones.</li>
+</ul>
+<p>La contraindicación y la mención recordatoria en el embalaje exterior, ya tratadas en la pregunta anterior, forman parte del programa. La anticoncepción y la prueba de embarazo, que en la ficha técnica eran recomendaciones, pasan a ser requisitos. El contenido mínimo exigible es:</p>
+<ul>
+<li><b>Prevención del embarazo.</b> El profesional evalúa el potencial reproductivo de la paciente y le prescribe una anticoncepción eficaz, que se mantiene durante el tratamiento y después mientras pueda haber exposición del embrión, según la farmacocinética del medicamento.</li>
+<li><b>Prueba de embarazo.</b> Descarta el embarazo antes de iniciar el tratamiento y, cuando proceda, durante él, por ejemplo en cada nueva prescripción, y tras finalizarlo.</li>
+<li><b>Asesoramiento sobre el riesgo.</b> Diálogo personal con la paciente en la primera prescripción, integrado en la decisión terapéutica, y repetido durante y después del tratamiento como recordatorio.</li>
+<li><b>Supervisión por especialista.</b> Inicio y seguimiento a cargo de un médico con experiencia en la enfermedad, con revisiones periódicas de la medicación que valoren alternativas si surge la posibilidad de embarazo.</li>
+<li><b>Materiales para profesionales.</b> Material educativo dirigido a los profesionales sanitarios, con secciones propias para cada uno de los que intervienen.</li>
+<li><b>Materiales para pacientes.</b> Material educativo para la paciente, con la información del riesgo embriofetal muy visible.</li>
+</ul>
+<p>Sobre esa base cabe añadir <b>instrumentos de consejo de seguridad</b> —formulario de diálogo sobre el riesgo o tarjeta de paciente— y, en situaciones excepcionales como esta, un <b>programa de control</b> apoyado en la cualificación del profesional que prescribe o dispensa, y una <b>comunicación directa a profesionales sanitarios</b> que anuncie el programa, cuyo plan desarrolla la pregunta siguiente. Todas ellas se incorporan al plan de gestión de riesgos y quedan como condiciones de la autorización; al ser epileptol un medicamento centralizado, las recomienda el PRAC y las acuerda el CHMP.</p>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, adenda sobre riesgos embriofetales (criterios para exigir el programa de prevención de embarazos, contenido mínimo, asesoramiento, supervisión y materiales educativos) y módulo sobre planes de gestión de riesgos (las medidas adicionales recomendadas por el PRAC y acordadas por el CHMP son condiciones de la autorización).</div></div>
+<div class="ans"><h4>P7 · Secciones del plan de gestión de riesgos que el titular debe actualizar</h4>
+<ul>
+<li><b>Parte II, especificación de seguridad.</b> El módulo de riesgos identificados y potenciales, porque la teratogenia deja de ser un riesgo potencial y pasa a <b>riesgo importante identificado</b>; el módulo de poblaciones no estudiadas en ensayos clínicos y el de experiencia posautorización, que incorporan los datos del metaanálisis; y el <b>resumen de las preocupaciones de seguridad</b>, que debe reflejar el cambio de categoría.</li>
+<li><b>Parte III, plan de farmacovigilancia.</b> Añadir actividades adicionales: un <b>estudio posautorización de seguridad</b> que caracterice el riesgo y siga la exposición en mujeres en edad fértil, y el estudio que mida la <b>efectividad de la minimización</b>, como el de utilización en bases de datos que el titular realiza en 2021.</li>
+<li><b>Parte V, medidas de minimización de riesgos.</b> Recoger las rutinarias revisadas de la pregunta 4 y el programa de la pregunta 5, con la descripción de cómo se evaluará su efectividad.</li>
+<li><b>Parte VI, resumen del plan.</b> Actualizar el resumen, que se hace público.</li>
+<li><b>Parte VII, anexos.</b> Incorporar los materiales educativos y los protocolos de los estudios comprometidos.</li>
+</ul>
+<p>La Parte I se limita a la presentación general del producto y la Parte IV a los estudios de eficacia posautorización, de modo que ninguna de las dos se ve afectada por este cambio.</p>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, módulo sobre planes de gestión de riesgos (estructura en siete partes y módulos de la especificación de seguridad) y Reglamento de Ejecución (UE) 520/2012, que fija el formato del plan.</div></div>
+<div class="note"><b>Nota de calibración EJ4.</b> El área de farmacovigilancia dedica la mayor parte del caso a <b>metodología</b>: interpretar intervalos de confianza, causalidad, desproporcionalidad, heterogeneidad. El Tema 59 aporta el <b>cierre regulatorio</b> del caso. Contestarlo bien consiste en no mezclar los dos planos: primero qué medida se impone y con qué herramienta, después en qué documento queda escrita.</div>
+<div class="case-head">
+<h3>Caso 2024 — Cognebi<sup>®</sup> (Eval. Clínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Cognebi<sup>®</sup></b> (nombre ficticio), anticuerpo monoclonal humanizado recombinante dirigido a la <b>beta-amiloide</b>, en perfusión intravenosa para adultos con deterioro cognitivo leve debido a la enfermedad de Alzheimer y con Alzheimer en etapa temprana. Durante el desarrollo clínico se notificaron casos de <b>anomalías de imagen relacionadas con amiloide</b>, reacción adversa grave conocida que se manifiesta como <b>edema</b> y como <b>hemorragias cerebrales pequeñas</b>. Puede aparecer de forma natural en pacientes con Alzheimer y se exacerba con los anticuerpos dirigidos a la beta-amiloide.</div>
+<div class="ans"><h4>P8 · Hallazgo de seguridad: plan de gestión de riesgos y acontecimientos que vigilar</h4>
+<p><b>a) Plan de gestión de riesgos y medidas de minimización.</b></p>
+<p><b>El hallazgo entra como riesgo importante identificado</b> y desde ahí recorre el plan entero. Lo notificado durante el desarrollo clínico es una reacción adversa grave conocida, con relación causal establecida y con impacto en la relación beneficio-riesgo, de modo que no es un riesgo potencial ni información faltante. Su recorrido por las partes del plan:</p>
+<ul>
+<li><b>Especificación de seguridad.</b> Se describe en el módulo de riesgos identificados y potenciales con su frecuencia, gravedad, reversibilidad, factores de riesgo y poblaciones susceptibles, y pasa al módulo de resumen de las preocupaciones de seguridad. Lo que se sabe del subgrupo con el genotipo de la apolipoproteina E y lo que falta por saber en pacientes no estudiados se reparte entre ese módulo y el de poblaciones no estudiadas.</li>
+<li><b>Plan de farmacovigilancia.</b> La vigilancia rutinaria se refuerza con <b>cuestionarios dirigidos</b> para los casos notificados. Por tratarse de un riesgo cuya magnitud a largo plazo sigue abierta, procede una <b>actividad adicional</b>: un estudio posautorización de seguridad, normalmente un registro de pacientes que mida incidencia, gravedad y desenlace por estadio, dosis y genotipo.</li>
+<li><b>Medidas de minimización y evaluación de su efectividad.</b> Es la parte donde se decide qué se impone, y la efectividad se mide después siguiendo la cadena de implantación: difusión, conocimiento y conducta, y resultados en salud.</li>
+</ul>
+<p><b>Medidas rutinarias</b>, que son las cinco herramientas de la información del producto y del envase:</p>
+<ul>
+<li><b>Ficha técnica.</b> Posología con el <b>calendario de resonancia magnética</b> antes de iniciar y durante el tratamiento y con los <b>criterios de interrupción</b> según el grado radiológico y la clínica; contraindicaciones; advertencias y precauciones con la conducta esperada del prescriptor ante un hallazgo; y descripción de la reacción adversa con su frecuencia.</li>
+<li><b>Prospecto.</b> Traslada al paciente y al cuidador los síntomas de alarma y la obligación de acudir sin demora.</li>
+<li><b>Etiquetado del acondicionamiento.</b> Admite una mención de advertencia cuando se acuerde.</li>
+<li><b>Tamaño de envase.</b> Se ajusta al esquema de perfusiones y de controles de imagen.</li>
+<li><b>Estatus legal.</b> Clasificación como medicamento de <b>prescripción restringida y uso hospitalario</b>, de modo que la indicación y el seguimiento queden en manos con experiencia y con acceso a la imagen.</li>
+</ul>
+<p><b>Medidas adicionales</b>, que se proponen cuando las rutinarias no bastan y se agrupan en dos familias:</p>
+<ul>
+<li><b>Instrumentos educativos.</b> Bajo la denominación de instrumentos educativos y de consejo de seguridad: guía para el profesional sanitario sobre reconocimiento, graduación y manejo del hallazgo; <b>lista de verificación del prescriptor</b> antes de cada ciclo; guía para el paciente y el cuidador; y <b>tarjeta de paciente</b> que identifique el tratamiento ante cualquier profesional que lo atienda, en especial si se plantea anticoagulación o trombolisis.</li>
+<li><b>Instrumentos de control.</b> Se exige <b>cualificación del profesional</b> que prescribe y supervisa la perfusión; <b>acreditación del centro</b>, que debe disponer de resonancia magnética y de capacidad de manejo urgente; y <b>sistema de intercambio documentado de información del paciente</b>, para que el resultado de la imagen llegue de un profesional a otro antes de continuar.</li>
+</ul>
+<p>La difusión de los materiales se planifica y, ante un riesgo de esta entidad, se acompaña de una <b>comunicación directa a los profesionales sanitarios</b>. Las medidas adicionales que el comité de evaluación de riesgos recomienda y el comité de medicamentos de uso humano hace suyas se convierten en <b>condiciones de la autorización</b>.</p>
+<p><b>b) Otros acontecimientos adversos que vigilar.</b></p>
+<p><b>La guía de la Agencia Europea de Medicamentos sobre medicamentos para el tratamiento de la enfermedad de Alzheimer dedica un apartado propio a la evaluación de la seguridad</b> y agrupa lo que debe vigilarse en cuatro bloques, más la seguridad a largo plazo:</p>
+<ul>
+<li><b>Acontecimientos neurológicos.</b> Aparición o agravamiento de <b>episodios cerebrovasculares</b>, síntomas extrapiramidales, desorientación, deterioro adicional de la marcha, convulsiones y encefalopatía. Aquí se sitúan también las propias anomalías de imagen relacionadas con amiloide, cuya vigilancia por resonancia magnética es obligatoria en los ensayos exploratorios.</li>
+<li><b>Acontecimientos psiquiátricos.</b> Alucinaciones y otros signos y síntomas de trastornos afectivos o psicóticos, y anomalías neuroconductuales, en particular desorientación, agitación y conducta agresiva.</li>
+<li><b>Sobredosis y conducta suicida.</b> Riesgos y efectos de la sobredosis según el mecanismo y la pauta, y medición sistemática de la ideación y la conducta suicidas con <b>escalas validadas</b>, presentando las tasas desde la ideación hasta el suicidio consumado y su relación con dosis y duración.</li>
+<li><b>Acontecimientos cardiovasculares.</b> Hipotensión ortostática, potencial arritmogénico y aumento del riesgo de infarto de miocardio, según el perfil farmacodinámico.</li>
+<li><b>Seguridad a largo plazo y mortalidad.</b> Experiencia en un grupo amplio y representativo, con atención a los estadios iniciales, que pueden tratarse durante años en fase asintomática, y seguimiento de la mortalidad.</li>
+</ul>
+<p>La guía añade tres exigencias de método: caracterizar cada acontecimiento por duración del tratamiento, dosis, tiempo de recuperación y grupo de edad, con pruebas de laboratorio y registro electrocardiográfico; documentar <b>todos</b> los acontecimientos con análisis separado de los graves, de los que llevan al abandono y de los de desenlace mortal; y buscar de forma activa los efectos <b>propios de la clase</b> según la diana. Tras los ensayos de corta duración se recomienda un seguimiento en tratamiento de al menos seis meses, y se vigila de forma sistemática el efecto de la retirada del producto.</p>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, módulo sobre planes de gestión de riesgos (estructura en siete partes, módulos de la especificación de seguridad, actividades rutinarias y adicionales de farmacovigilancia) y módulo sobre medidas de minimización de riesgos (herramientas rutinarias: ficha técnica, prospecto, etiquetado, tamaño de envase y estatus legal; herramientas adicionales educativas y de control: guías, lista de verificación, tarjeta de paciente, cualificación del profesional, acreditación del centro e intercambio documentado de información; comunicación directa a profesionales sanitarios y evaluación de la efectividad). Reglamento de Ejecución (UE) 520/2012, que fija el formato del plan · Guía de la Agencia Europea de Medicamentos sobre la investigación clínica de medicamentos para el tratamiento de la enfermedad de Alzheimer, apartado de evaluaciones de seguridad (acontecimientos neurológicos, psiquiátricos, sobredosis y suicidio, cardiovasculares y seguridad a largo plazo). Directriz de la Conferencia Internacional de Armonización sobre la extensión de la exposición para evaluar la seguridad clínica.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P4:</b> variables de seguridad del ensayo de fase III según el perfil de la clase.
+</div>
+<div class="ans">
+<h4>P4 · Variables de seguridad de un inhibidor de JAK en el ensayo de fase III</h4>
+<p>La guía de artritis reumatoide pide evaluar el efecto inmunomodulador completo, su duración y su reversibilidad. A ello se suman los riesgos que el Comité para la Evaluación de Riesgos en Farmacovigilancia (PRAC) consideró efecto de clase de los inhibidores de JAK en 2022. Las variables de seguridad son estas:</p>
+<ul>
+<li><b>Infecciones.</b> Graves, como la neumonía o la celulitis, y oportunistas, como la candidiasis o el herpes zóster, con cribado previo de tuberculosis latente y hepatitis y comprobación del estado vacunal.</li>
+<li><b>Parámetros hematológicos e inmunitarios.</b> Linfocitos, neutrófilos y hemoglobina, y su relación con las infecciones. Con baricitinib el tratamiento no se inicia o se interrumpe con linfocitos por debajo de 0,5 × 10<sup>9</sup>/l, neutrófilos por debajo de 1 × 10<sup>9</sup>/l o hemoglobina por debajo de 8 g/dl.</li>
+<li><b>Acontecimientos cardiovasculares adversos mayores (MACE).</b> Muerte cardiovascular, infarto de miocardio e ictus no mortal, con seguimiento de los lípidos y del potencial aterogénico.</li>
+<li><b>Tromboembolismo venoso.</b> Trombosis venosa profunda y embolia pulmonar.</li>
+<li><b>Neoplasias malignas.</b> En particular cáncer de pulmón, linfoma y cáncer de piel no melanoma.</li>
+<li><b>Hígado, riñón y constantes.</b> Transaminasas y demás pruebas hepáticas, función renal y presión arterial.</li>
+<li><b>Perforación gastrointestinal y diverticulitis.</b></li>
+<li><b>Mortalidad por todas las causas.</b> Con análisis por subgrupos de riesgo: 65 años o más, fumadores o exfumadores de larga duración y pacientes con factores de riesgo cardiovascular o de neoplasia.</li>
+</ul>
+<p>Los acontecimientos raros, como neoplasias y MACE, son difíciles de valorar en ensayos de tamaño limitado y con un periodo corto de placebo. Por eso la guía exige datos de seguridad a 12 meses, recomienda un control activo durante ese periodo y aconseja el seguimiento a largo plazo y los registros tras la autorización, que entran en el plan de gestión de riesgos.</p>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de la artritis reumatoide, CPMP/EWP/556/95 Rev. 2 (evaluación de la seguridad: efectos específicos y a largo plazo) · AEMPS, nota informativa MUH (FV) 08/2022 sobre los inhibidores de la quinasa Janus en enfermedades inflamatorias crónicas · Ficha técnica de Olumiant (baricitinib), advertencias y precauciones.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 · <i>Lipipex</i><sup>®</sup> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Lipipex</b><sup>®</sup> (ficticio): nuevo principio activo de síntesis química, inhibidor de la adenosina trifosfato-citrato liasa (ACL) que reduce el colesterol de lipoproteínas de baja densidad (C-LDL) inhibiendo su síntesis en el hígado, en cápsulas una vez al día, para la <b>monoterapia de la hipercolesterolemia primaria</b>. <b>P7:</b> variables específicas de seguridad según el perfil de reacciones adversas esperable.
+</div>
+<div class="ans">
+<h4>P7 · Variables específicas de seguridad de un inhibidor de la ACL</h4>
+<p>La guía de trastornos lipídicos pide evaluar a fondo las reacciones adversas características de la clase y elegir los órganos que se vigilan según el mecanismo de acción, los hallazgos preclínicos y clínicos y las señales de compuestos parecidos. El mecanismo que describe el enunciado es el del ácido bempedoico, inhibidor de la ACL autorizado como Nilemdo, cuya ficha técnica orienta el perfil esperable. Las variables son estas:</p>
+<ul>
+<li><b>Hígado.</b> Transaminasas y demás pruebas de función hepática de forma rutinaria, con datos en pacientes con distintos grados de insuficiencia hepática. Con el ácido bempedoico se han descrito elevaciones de las transaminasas por encima de tres veces el límite superior de la normalidad.</li>
+<li><b>Músculo.</b> Síntomas musculares buscados activamente y creatina-fosfocinasa medida con regularidad, con la miopatía definida mediante consultas normalizadas de MedDRA. La guía lo exige porque varios hipolipemiantes de distintas clases elevan esta enzima, aunque el ácido bempedoico se activa sobre todo en el hígado y no en el músculo esquelético.</li>
+<li><b>Ácido úrico y gota.</b> Uricemia y episodios de gota: el ácido bempedoico inhibe un transportador tubular renal y puede provocar o agravar la hiperuricemia.</li>
+<li><b>Riñón.</b> Creatinina sérica, urea y filtración glomerular estimada. La guía pide estudiar la toxicidad renal y el peor perfil muscular en la insuficiencia renal. Con el ácido bempedoico la creatinina sube por inhibición de su secreción tubular y no parece indicar un empeoramiento de la función renal, lo que hay que tener en cuenta al interpretarla.</li>
+<li><b>Hemoglobina.</b> Descensos de la hemoglobina y anemia, observados con el ácido bempedoico sobre todo en las primeras 4 semanas de tratamiento.</li>
+<li><b>Seguridad cardiovascular.</b> Caracterización del riesgo cardiovascular, que la guía exige en particular a los productos con un mecanismo de acción nuevo.</li>
+</ul>
+<p>Todos los acontecimientos adversos se documentan, con análisis separados de reacciones adversas, abandonos, muertes en tratamiento y pruebas de laboratorio, dentro de un plan de seguridad diseñado desde la fase II que justifique el tamaño y la duración de los estudios. Un riesgo aumentado puede llevar a pedir un estudio de seguridad a largo plazo antes o después de la autorización.</p>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de los trastornos lipídicos, EMA/CHMP/748108/2013 Rev. 3 (aspectos de seguridad: órganos de interés y seguridad cardiovascular) · Ficha técnica de Nilemdo (ácido bempedoico), advertencias y precauciones, reacciones adversas y mecanismo de acción.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Carpitinimumab</i> (Farmacovigilancia)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El titular de <b>carpitinimumab</b> solicita su autorización para el <b>cáncer de ovario</b>, a dosis de 250 a 750 mg/día. Datos de seguridad: leucopenia y cataratas en roedores; en los ensayos, descenso de plaquetas por debajo del valor basal a las 4 semanas, 3 % de fracturas vertebrales frente al 0 % con placebo y 4 casos de fototoxicidad entre 1.500 pacientes del único ensayo sin protección frente a la luz solar y ultravioleta (uno tras una cabina solar). <b>P1:</b> riesgos importantes identificados y potenciales e información ausente del plan de gestión de riesgos. <b>P5:</b> medidas de minimización para la agranulocitosis.
+</div>
+<div class="ans">
+<h4>P1 · Riesgos importantes identificados y potenciales, e información ausente</h4>
+<p>El plan de gestión de riesgos recoge como <b>riesgo identificado</b> el resultado clínico indeseable con evidencia suficiente de que lo causa el medicamento, y como <b>riesgo potencial</b> aquel en que hay base científica para sospechar la relación causal sin pruebas suficientes para concluirla. Es <b>importante</b> el que puede influir en el balance beneficio-riesgo. Con los datos aportados:</p>
+<ul>
+<li><b>Riesgos importantes identificados.</b>
+<ul>
+<li><b>Trombocitopenia</b>, observada en los ensayos clínicos tras 4 semanas de tratamiento. La leucopenia de los roedores refuerza su plausibilidad como toxicidad hematológica.</li>
+<li><b>Fracturas vertebrales</b>, con un 3 % frente al 0 % del placebo en una comparación controlada.</li>
+<li><b>Fototoxicidad</b>, aparecida en el único ensayo sin fotoprotección (4 de 1.500 pacientes). Exige medidas concretas al paciente, como evitar el sol y las cabinas de bronceado.</li>
+</ul></li>
+<li><b>Riesgos importantes potenciales.</b>
+<ul>
+<li><b>Leucopenia o neutropenia</b>, vista solo en roedores, sin confirmar en humanos.</li>
+<li><b>Cataratas</b>, hallazgo exclusivamente preclínico.</li>
+</ul>
+  Ambos requieren más evaluación en el plan de farmacovigilancia, por ejemplo con controles hematológicos y oftalmológicos en los estudios en curso.</li>
+<li><b>Información ausente.</b> Embarazo y lactancia, insuficiencia hepática o renal y uso a largo plazo, entre otros, si fueron excluidos o poco estudiados en los ensayos.</li>
+</ul>
+<p><b>Cómo justificar la información ausente.</b> La ausencia de datos no constituye por sí sola un problema de seguridad. Una población no estudiada solo entra como información ausente si es relevante para la indicación propuesta y hay una razón científica para esperar un perfil de seguridad distinto. Para justificarla se necesita lo siguiente:</p>
+<ul>
+<li><b>Exposición.</b> La exposición de cada subgrupo en el programa clínico y los criterios de exclusión de los ensayos.</li>
+<li><b>Razón para esperar un perfil distinto.</b> Por ejemplo, la eliminación hepática o renal, o la toxicidad para la reproducción de los estudios preclínicos.</li>
+<li><b>Población que caracterizar.</b> La descripción de la población que debe estudiarse o del riesgo previsible en ella.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, Módulo V, sistemas de gestión de riesgos, EMA/838713/2011 Rev. 2 (riesgos identificados y potenciales que aborda el plan, riesgos importantes, información ausente, poblaciones no estudiadas en los ensayos clínicos y presentación de la información ausente).</div>
+</div>
+<div class="ans">
+<h4>P5 · Medidas de minimización del riesgo de agranulocitosis</h4>
+<p>La agranulocitosis pasa a ser un riesgo importante identificado: es grave, puede ser mortal y su riesgo crece con la dosis acumulada (pregunta 4). Se proponen medidas rutinarias, que bastan para la mayoría de los riesgos, y medidas adicionales justificadas por la gravedad:</p>
+<ul>
+<li><b>Ficha técnica.</b>
+<ul>
+<li>Sección 4.2: hemograma con fórmula leucocitaria antes de empezar y de forma periódica, más frecuente al aumentar la dosis acumulada, con criterios de interrupción por recuento de neutrófilos.</li>
+<li>Sección 4.3: contraindicación tras una agranulocitosis previa con el medicamento.</li>
+<li>Sección 4.4: advertencia de suspender ante fiebre, dolor de garganta o úlceras bucales y de no volver a administrarlo, porque la reexposición reproduce la reacción.</li>
+<li>Sección 4.5: precaución con otros fármacos mielotóxicos.</li>
+<li>Sección 4.8: inclusión de la agranulocitosis y la neutropenia.</li>
+</ul></li>
+<li><b>Prospecto y etiquetado.</b> Instrucción al paciente de interrumpir el tratamiento y acudir de inmediato al médico si aparecen esos síntomas.</li>
+<li><b>Condiciones de prescripción.</b> Prescripción médica restringida, de uso hospitalario o de diagnóstico hospitalario, que asegura la supervisión especializada, y uso de la dosis eficaz más baja por la relación dosis-respuesta.</li>
+<li><b>Medidas adicionales.</b> Una <b>tarjeta para el paciente</b> que le recuerde los síntomas de alarma, y una <b>guía o lista de comprobación para el profesional</b> sobre los controles hematológicos. Se justifican porque la reacción es grave, de inicio impredecible y evitable si se detecta pronto.</li>
+<li><b>Comunicación.</b> Una comunicación directa a los profesionales sanitarios que dé a conocer el nuevo riesgo.</li>
+<li><b>Evaluación de la eficacia.</b> Indicadores de proceso, como el conocimiento de los mensajes y la realización de los hemogramas, y de resultado, como la evolución de la incidencia de agranulocitosis, recogidos en el plan de gestión de riesgos.</li>
+</ul>
+<p>La AEMPS aplicó un esquema análogo a metamizol: controles hematológicos periódicos en tratamientos prolongados, información al paciente para suspender ante síntomas y abstenerse de usarlo cuando no pueden hacerse controles.</p>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, Módulo XVI, medidas de minimización de riesgos, EMA/204715/2012 Rev. 3 (herramientas rutinarias y adicionales, criterios para exigir las adicionales y evaluación de su eficacia) · Buenas Prácticas de Farmacovigilancia europeas, Módulo XV, comunicación de seguridad (comunicación directa a los profesionales ante un riesgo antes desconocido) · Real Decreto 1345/2007 (prescripción médica restringida: uso hospitalario y diagnóstico hospitalario) · AEMPS, nota informativa MUH (FV) 15/2018, metamizol y riesgo de agranulocitosis.</div>
+</div>
+<h2 class="sec">6 · ¿Permite el modelo responder a estas preguntas? (control de cobertura)</h2>
+<p>Se contrasta cada pregunta clasificada dentro del ámbito con el <b>modelo vigente</b> (<code></code>). Veredicto: el modelo <b>cubre los tres ejes y las 29 preguntas</b>. Las tres lagunas detectadas <b>ya se han incorporado</b>, verificadas contra fuente local y con su tarjeta de trazabilidad; el hueco se ganó podando repeticiones y materia de temas vecinos, de modo que el cuerpo bajó de 2.962 a 2.794 palabras.</p>
+<div class="gapbox"><h4>Corregida · el plazo de quince días del ponente</h4>
+El modelo saltaba de las observaciones del titular a la recomendación del comité, y 2023 · FV · Q76 pregunta justo el tramo intermedio. <b>Ya incorporado</b> al apartado de evaluación, verificado contra el código comunitario de medicamentos de uso humano y con su tarjeta de trazabilidad.</div>
+<div class="gapbox"><h4>Corregida · los ocho módulos de la especificación de seguridad</h4>
+El modelo enumeraba las siete partes del plan y se detenia ahí. Ahora la Parte II se abre en sus <b>ocho módulos</b> —epidemiología de la indicación, parte no clínica, exposición en ensayos clínicos, poblaciones no estudiadas, experiencia posautorización, requisitos adicionales de la Unión, riesgos identificados y potenciales y resumen de las preocupaciones de seguridad—, que son los distractores de 2024 · FV · Q67 y lo que la sub-pregunta P7 del caso de 2023 pide por su nombre.</div>
+<div class="gapbox"><h4>Corregida · a qué medicamentos no se exige plan</h4>
+El modelo decía para quién se exige habitualmente plan de gestión de riesgos y callaba el revés, que es lo que pregunta 2022 · Inspección · Q117. Incorporado: la solicitud del <b>registro para uso tradicional</b> se acompaña de los datos generales del expediente, del resumen de las características del producto y de un estudio bibliográfico de seguridad, lista en la que el plan no figura porque pertenece al expediente de la solicitud de autorización.</div>
+<div class="note"><b>De dónde salió el hueco.</b> Salió del propio tema: la composición del PRAC y el detalle de las funciones del comité asesor español, que pertenecen al tema 57; la ubicación del archivo maestro en el expediente, también del 57; y tres cierres conceptuales que repetían lo ya dicho. El esquema se ha realineado en los mismos tres puntos.</div>
+<div class="note"><b>Caso de 2024 (Cognebi<sup>®</sup>).</b> La <b>P8a</b> se responde íntegra con el modelo vigente: la distinción rutinaria/adicional, las cinco herramientas rutinarias y las siete partes del plan están en el cuerpo, y el caso solo las aplica a un riesgo concreto. La <b>P8b</b> se apoya en la <b>guía de la enfermedad</b>, material propio del caso y no del tema, igual que ocurre con las sub-preguntas de eficacia que resuelven los temas 15 a 19: no procede anexo en el modelo.</div>
+<div class="note"><b>Caso de 2022 (Lipipex<sup>®</sup>).</b> La <b>P7</b> se apoya en la <b>guía de trastornos lipídicos</b> y en la ficha técnica del ácido bempedoico, material propio del caso, como la P4 de 2019 y la P8b de 2024: no procede anexo en el modelo.</div>
+<h2 class="sec">7 · Lagunas detectadas en otros temas</h2>
+<p>Se reportan y no se corrigen aquí, conforme a la regla del dueño.</p>
+<ul>
+<li><b>Tema 62</b> — su modelo habla de la efectividad de las medidas adicionales pero no de las <b>categorías de indicadores</b> (de proceso y de resultado), preguntadas en 2023 · FV · Q78.</li>
+<li><b>Tema 62</b> — su modelo no recoge el <b>programa de prevención de embarazos</b> como herramienta, preguntado en 2023 · FV · Q81 y en dos supuestos de 2022A.</li>
+<li><b>Tema 63</b> — sin modelo redactado; queda sin dueño efectivo el análisis de <b>observados frente a esperados</b> (2024 · FV · Q63).</li>
+<li><b>Temas 60 y 61</b> — sin modelo redactado; las nueve preguntas de farmacovigilancia veterinaria del barrido les corresponden.</li>
+</ul>
+<footer>Tema 59 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Área de Farmacovigilancia</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

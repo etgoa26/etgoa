@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 58 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 58 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Programa de notificación espontánea de sospechas de reacciones adversas de medicamentos de uso humano. Organización en España y en la Unión Europea. Bases de datos de sospechas de reacciones adversas. Requisitos para la notificación y transmisión de sospechas de reacciones adversas.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Farmacovigilancia</div>
+</header>
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<div class="grid">
+<div class="card a"><h3>① El programa de notificación espontánea</h3><p>Qué es, para qué sirve y qué <span class="hl">limitaciones</span> tiene: infranotificación, sesgos del notificador, imposibilidad de calcular incidencias. Quién puede notificar —profesional sanitario y también ciudadano— y qué otras fuentes complementan el programa.</p></div>
+<div class="card b"><h3>② Organización en España y en la Unión</h3><p>Agentes del Sistema Español de Farmacovigilancia de medicamentos de uso humano: <span class="hl">centros autonómicos</span>, comunidades autónomas, la Agencia española y su División de Farmacoepidemiología y Farmacovigilancia, los comités, los titulares y los profesionales. En el plano europeo, la Agencia Europea de Medicamentos y el comité de evaluación de riesgos.</p></div>
+<div class="card g"><h3>③ Bases de datos</h3><p><span class="hl">FEDRA</span> en España y <span class="hl">Eudravigilance</span> en la Unión: qué contienen, quién accede, qué se publica. El diccionario de terminología médica para codificar los casos y el informe individual de seguridad.</p></div>
+<div class="card p"><h3>④ Requisitos de notificación y transmisión</h3><p>Los <span class="hl">cuatro elementos mínimos</span> que hacen válida una notificación, los plazos de registro en FEDRA y de transmisión a Eudravigilance según la sospecha sea grave o no, y las obligaciones del titular de la autorización.</p></div>
+<div class="card a"><h3>⑤ Conceptos transversales</h3><p>Reacción adversa grave e inesperada, seguimiento del caso, falta de eficacia, errores de medicación, medicamentos sujetos a seguimiento adicional y el triángulo negro.</p></div>
+</div>
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p class="lead">Tarjetas interactivas: se responde haciendo clic. La clave sale de la plantilla oficial y el año va siempre visible.</p>
+<p class="note"><b>Barrido de ámbito declarado (fase 0.5).</b> <code> --corpus ambos</code> con <b>15 términos</b> —notificación espontánea, FEDRA, Eudravigilance, tarjeta amarilla, ICSR, sospecha de reacción adversa, sospechas de reacciones adversas, centro autonómico de farmacovigilancia, SEFV-H, Sistema Español de Farmacovigilancia, notificador, literatura científica, quince días, noventa días, profesional sanitario— dio <b>109 aciertos</b>. Dentro del ámbito quedan <b>28 preguntas</b>. El ruido dominante procede del área de Farmacovigilancia de los años 2022 a 2024, cuyo cuestionario recorre también señales, informes periódicos, planes de gestión de riesgos e inspecciones: materia de los temas 57, 59 y 62.</p>
+<h3>Eje ① · El programa de notificación espontánea</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q53 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique una limitación de la notificación espontánea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un método sencillo</button>
+<button onclick="qz(this)">B) Permite detectar reacciones adversas poco frecuentes</button>
+<button onclick="qz(this)">C) Abarca a todos los grupos de población y a todos los medicamentos desde el inicio de su comercialización</button>
+<button data-correct="1" onclick="qz(this)">D) La tasa de notificación no es constante</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Limitaciones del método: la pregunta clásica del eje.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q58 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La notificación espontánea de sospechas de reacciones adversas a medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No se considera una fuente de utilidad en farmacovigilancia</button>
+<button onclick="qz(this)">B) Permite la cuantificación de medidas de asociación</button>
+<button onclick="qz(this)">C) Conlleva altos costes económicos</button>
+<button data-correct="1" onclick="qz(this)">D) Es eficiente en la identificación de nuevos riesgos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q53 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las fuentes de información en farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los casos individuales de sospechas de reacciones adversas recogidos en Programas de Notificación Espontánea no se considera una fuente de información</button>
+<button data-correct="1" onclick="qz(this)">B) Los registros de pacientes seleccionados en función de patologías o de tratamientos farmacológicos y cualquier otro tipo de recogida sistemática de información sobre aspectos de seguridad de los medicamentos se consideran una fuente de información</button>
+<button onclick="qz(this)">C) La AEMPS no podrá establecer convenios con los organismos competentes de la Administración General del Estado y de las comunidades autónomas para facilitar el uso compartido de las bases de datos sanitarias informatizadas que de ellos dependan</button>
+<button onclick="qz(this)">D) Los resultados de estudios de calidad aportados por titulares de autorizaciones de comercialización de medicamentos no se considera una fuente de información</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Fuentes de información en farmacovigilancia.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q54 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA respecto a la notificación de sospechas de reacciones adversas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los profesionales sanitarios y los ciudadanos tienen la obligación de notificar mediante la tarjeta amarilla</button>
+<button onclick="qz(this)">B) El titular de autorización de comercialización tiene la obligación de enviar sólo las sospechas de reacciones adversas graves de la Unión Europea a EudraVigilance</button>
+<button data-correct="1" onclick="qz(this)">C) El titular de autorización de comercialización tiene la obligación de enviar las sospechas de reacciones adversas de la Unión Europea a EudraVigilance</button>
+<button onclick="qz(this)">D) El titular de autorización de comercialización tiene la obligación de enviar las sospechas de reacciones adversas graves e inesperadas de fuera de la Unión Europea a EudraVigilance</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q113 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA respecto al programa de notificación espontánea de sospechas de reacciones adversas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El programa es un método de farmacovigilancia basado en la comunicación, recogida, registro y evaluación de notificaciones de sospechas de reacciones adversas</button>
+<button onclick="qz(this)">B) Las sospechas pueden ser notificadas tanto por profesionales sanitarios como por ciudadanos</button>
+<button onclick="qz(this)">C) Las sospechas son evaluadas por los técnicos del Sistema Español de Farmacovigilancia Humana y registrados en la base de datos, FEDRA</button>
+<button data-correct="1" onclick="qz(this)">D) Las sospechas sólo pueden ser notificadas por titulares de la autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q54 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA respecto a la notificación de sospechas de reacciones adversas por pacientes:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los pacientes puede notificar electrónicamente a través de un formulario en https://www.notificaRAM.es</button>
+<button onclick="qz(this)">B) Los pacientes sólo pueden notificar sospechas de reacciones una vez que hayan sido hospitalizados por las mismas</button>
+<button onclick="qz(this)">C) Es obligatorio que los pacientes contacten con su centro de salud previo a la notificación de sospechas de reacciones adversas</button>
+<button onclick="qz(this)">D) Los pacientes no pueden notificar las reacciones adversas, tienen que contactar obligatoriamente con su médico para que lo haga en su nombre</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Organización en España y en la Unión Europea</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q52 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA con respecto al Sistema Español de Farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estructura descentralizada, coordinada por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</button>
+<button onclick="qz(this)">B) Está integrado por los órganos competentes en materia de farmacovigilancia de las comunidades autónomas y las unidades o centros autonómicos de farmacovigilancia a ellas adscritos, la AEMPS, los profesionales sanitarios y los ciudadanos</button>
+<button data-correct="1" onclick="qz(this)">C) Órgano colegiado para el asesoramiento técnico y científico en materia de seguridad de los medicamentos de uso humano</button>
+<button onclick="qz(this)">D) Estructura que integra las actividades que las administraciones sanitarias realizan de manera permanente y continuada para recoger, elaborar y, en su caso, procesar la información sobre sospechas de reacciones adversas a los medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica · Q82 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA respecto al Sistema Español de Farmacovigilancia de Medicamentos de Uso Humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está integrado por 17 centros autonómicos de farmacovigilancia y la AEMPS</button>
+<button onclick="qz(this)">B) Su objetivo principal es reunir los casos de sospechas de reacciones adversas a medicamentos que identifican los profesionales sanitarios o los ciudadanos</button>
+<button data-correct="1" onclick="qz(this)">C) El comité técnico podrá modificar las condiciones de autorización de un medicamento en base a la información recogida por este sistema</button>
+<button onclick="qz(this)">D) La base de datos donde se recogen los efectos adversos que se sospecha que pueden ser debidos a los medicamentos se denomina FEDRA</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q59 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes NO forma parte del Sistema Español de Farmacovigilancia de medicamentos de uso humano (SEFV-H)?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</button>
+<button onclick="qz(this)">B) Los órganos competentes en materia de farmacovigilancia de las comunidades autónomas</button>
+<button data-correct="1" onclick="qz(this)">C) Los titulares de la autorización de comercialización (TAC)</button>
+<button onclick="qz(this)">D) Los ciudadanos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Quién NO forma parte del sistema español.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q117 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el Sistema Español de Farmacovigilancia descrito en el Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está integrado únicamente por los órganos competentes en materia de farmacovigilancia de las comunidades autónomas y por la AEMPS</button>
+<button onclick="qz(this)">B) La AEMPS presentará un informe semestral de actividades del Sistema Español de Farmacovigilancia al Comité de Seguridad de Medicamentos de uso humano</button>
+<button data-correct="1" onclick="qz(this)">C) Las actividades de Farmacovigilancia de los países de la Unión Europea serán revisadas por la Comisión Europea de forma bienal</button>
+<button onclick="qz(this)">D) Las comunidades autónomas llevarán a cabo auditorías internas anuales de su Centro Autonómico de Farmacovigilancia, emitiendo informe a la AEMPS</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q55 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes opciones NO es una función de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) en materia de farmacovigilancia de medicamentos de uso humano?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Coordinar el funcionamiento del Sistema Español de Farmacovigilancia de medicamentos de uso humano (SEFV-H)</button>
+<button onclick="qz(this)">B) Llevar a cabo las tareas de secretaria del Comité de Seguridad de Medicamentos de Uso Humano</button>
+<button onclick="qz(this)">C) Administrar la base de datos Farmacovigilancia Española Datos de Reacciones Adversas (FEDRA)</button>
+<button data-correct="1" onclick="qz(this)">D) Establecer de forma permanente y continuada un programa de notificación espontánea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Funciones de la Agencia española en farmacovigilancia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q62 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">NO es una función de la Agencia Española de Medicamentos y Productos Sanitarios en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Coordinar y evaluar el funcionamiento del Sistema Español de Farmacovigilancia de medicamentos de uso humano</button>
+<button onclick="qz(this)">B) Llevar a cabo las tareas de secretaría del Comité Técnico del Sistema Español de Farmacovigilancia</button>
+<button onclick="qz(this)">C) Administrar la base de datos FEDRA</button>
+<button data-correct="1" onclick="qz(this)">D) Registrar en la base de datos FEDRA las sospechas de reacciones adversas notificadas por profesionales sanitarios y ciudadanos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q56 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale las funciones de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) en materia de farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Transmitir a la base de datos de la Agencia Europea de Medicamentos, en adelante Eudravigilance, las notificaciones sobre sospechas de reacciones adversas graves que hayan notificado los profesionales sanitarios o los ciudadanos al Sistema Español de Farmacovigilancia, dentro de los noventa días naturales siguientes a su recepción</button>
+<button onclick="qz(this)">B) Transmitir a Eudravigilance las notificaciones sobre sospechas de reacciones adversas no graves que hayan notificado los profesionales sanitarios o los ciudadanos al Sistema Español de Farmacovigilancia, dentro de los quince días naturales siguientes a su recepción</button>
+<button onclick="qz(this)">C) Facilitar a la Comisión Europea información trienal sobre las actividades de farmacovigilancia, incluyendo aquellas que competen al Sistema Español de Farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) Establecer y mantener, en coordinación con las comunidades autónomas, una red de proceso de datos que permita a las administraciones sanitarias competentes en materia de farmacovigilancia disponer de forma telemática de toda la información sobre sospechas de reacciones adversas ocurridas en España de las que se haya tenido conocimiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q81 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA. Las Buenas Prácticas del Sistema Español de Farmacovigilancia están destinadas a garantizar:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El buen funcionamiento de la Base de Datos de notificaciones de sospechas de reacciones adversas</button>
+<button onclick="qz(this)">B) La autenticidad y la calidad de los datos de sospechas de reacciones adversas recogidos por el Sistema Español de Farmacovigilancia</button>
+<button onclick="qz(this)">C) La confidencialidad de las informaciones relativas a la identidad de los pacientes y profesionales sanitarios</button>
+<button onclick="qz(this)">D) El uso de criterios homogéneos en la gestión de la información recogida a través del programa de notificación espontánea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Buenas prácticas del sistema español.</div>
+</div>
+
+<h3>Eje ③ · Bases de datos de sospechas de reacciones adversas</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q114 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag sec">ANULADA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a la base de datos FEDRA (Farmacovigilancia Española, Datos de Reacciones Adversas):</div>
+<div class="quiz-opts">
+<button disabled="" onclick="qz(this)">A) Contiene notificaciones de sospechas de reacciones adversas a medicamentos (RAM) de uso humano, a excepción de los acontecimientos adversos ocurridos después de la vacunación</button>
+<button disabled="" onclick="qz(this)">B) Recibe notificaciones de profesionales sanitarios y ciudadanos a los Centros Autonómicos de Farmacovigilancia, así como a través de los laboratorios titulares de autorización de comercialización (TAC)</button>
+<button disabled="" onclick="qz(this)">C) Recoge casos ocurridos en España procedentes de la revisión de la bibliografía científica que realiza la Agencia Europea de Medicamentos (EMA)</button>
+<button disabled="" onclick="qz(this)">D) En cada Comunidad Autónoma existe un centro de farmacovigilancia, encargado de registrar en FEDRA las notificaciones de sospecha de efectos adversos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">FEDRA: la pregunta más repetida del eje.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q54 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cómo se denomina la base de datos que permite a las administraciones sanitarias españolas competentes en materia de farmacovigilancia disponer de forma telemática de toda la información sobre sospechas de reacciones adversas ocurridas en España?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) REEC</button>
+<button data-correct="1" onclick="qz(this)">B) FEDRA</button>
+<button onclick="qz(this)">C) BIFAP</button>
+<button onclick="qz(this)">D) EUDRAVIGILANCE</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q59 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes NO es una base de datos de sospechas de reacciones adversas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) FEDRA</button>
+<button data-correct="1" onclick="qz(this)">B) BIFAP</button>
+<button onclick="qz(this)">C) EUDRAVIGILANCE</button>
+<button onclick="qz(this)">D) VIGIBASE</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q59 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes opciones se considera una base de datos de sospechas de reacciones adversas de medicamentos</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) EudraCT</button>
+<button onclick="qz(this)">B) WHODrug</button>
+<button onclick="qz(this)">C) SNOMED</button>
+<button data-correct="1" onclick="qz(this)">D) VigiBase</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q63 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál es el estándar de terminología utilizado para la codificación de la información clínica de los casos de sospecha de reacción adversa en la base de datos de farmacovigilancia española FEDRA?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) MedDRA</button>
+<button onclick="qz(this)">B) ICHE2C (R2)</button>
+<button onclick="qz(this)">C) CIE-10</button>
+<button onclick="qz(this)">D) SNOMED</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Estándar de terminología para codificar los casos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q65 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Qué diccionario médico se utiliza en la base de datos de sospechas de reacciones adversas europea EudraVigilance?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) CIAP</button>
+<button onclick="qz(this)">B) CIE</button>
+<button data-correct="1" onclick="qz(this)">C) MedDRA</button>
+<button onclick="qz(this)">D) SNOMED</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q61 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes es el estándar de terminología que se utiliza para registrar las reacciones adversas en las bases de datos y facilitar el intercambio electrónico entre los Estados miembros, los titulares de autorizaciones de comercialización y la Agencia Europea de Medicamentos (EMA):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) MedDRA - Diccionario Médico para Actividades Reguladoras</button>
+<button onclick="qz(this)">B) ICD-10 (CIE-10) – Clasificación Internacional de Enfermedades</button>
+<button onclick="qz(this)">C) SNOMED CT - Nomenclatura Sistematizada de Medicina – Términos Clínicos</button>
+<button onclick="qz(this)">D) LOINC - Identificadores Nombres y Códigos Lógicos de Observación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q57 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En cuanto a los métodos de identificación de riesgos, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los métodos cuantitativos son los de elección en pequeñas bases de datos</button>
+<button onclick="qz(this)">B) Siempre es necesario realizar un análisis cuantitativo después de un análisis cualitativo</button>
+<button onclick="qz(this)">C) Una señal es cuando el método cuantitativo indica una desproporción respecto al resto de la base de datos</button>
+<button data-correct="1" onclick="qz(this)">D) Un análisis cualitativo puede ser suficiente para identificar un riesgo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q56 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué factores hay que tener en cuenta en la evaluación cualitativa de casos individuales de sospechas de reacciones adversas?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La secuencia temporal, la plausibilidad del efecto, las causas alternativas, efecto de retirada y el efecto de reexposición</button>
+<button onclick="qz(this)">B) El Reporting Odds Ratio (ROR) del par reacción/fármaco</button>
+<button onclick="qz(this)">C) La desproporción respecto al resto de la base de datos</button>
+<button onclick="qz(this)">D) La presencia de estudios epidemiológicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q55 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En cuanto a la notificación expeditiva de casos de reacciones adversas procedentes de la literatura, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se notificarán si se refieren a datos procedentes bases de datos públicas</button>
+<button onclick="qz(this)">B) Se notificarán si presentan resultados de estudios posautorización, meta-análisis y revisiones sistemáticas</button>
+<button data-correct="1" onclick="qz(this)">C) Quedará excluida si describen sospechas de reacciones adversas en un grupo de pacientes con un medicamento y los pacientes no pueden identificarse individualmente para crear casos válidos</button>
+<button onclick="qz(this)">D) Se notificará si se presentan en datos agregados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q80 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La base de datos española de sospechas de reacciones adversas a medicamentos se denomina:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) BIFAP</button>
+<button onclick="qz(this)">B) EudraVigilance</button>
+<button data-correct="1" onclick="qz(this)">C) FEDRA</button>
+<button onclick="qz(this)">D) VigiBase</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q66 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA respecto al término que tiene mayor nivel de jerarquía en el diccionario médico para actividades regulatorias (MedDRA):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) SOC (clasificación por órganos y sistemas)</button>
+<button onclick="qz(this)">B) PT (términos preferentes)</button>
+<button onclick="qz(this)">C) HLGT (términos agrupados del nivel más alto)</button>
+<button onclick="qz(this)">D) HLT (términos del nivel alto)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q60 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el diccionario médico MedDRA señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los términos médicos son multiaxiales</button>
+<button onclick="qz(this)">B) Las “Standardised MedDRA Queries” (SMQ) se utilizan para codificar los casos de reacciones adversas</button>
+<button data-correct="1" onclick="qz(this)">C) Las “Standardised MedDRA Queries” SMQ son agrupaciones de términos de diccionario MedDRA para definir una condición médica o área de interés</button>
+<button onclick="qz(this)">D) Es el diccionario médico europeo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q59 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Qué legislación contempla que la Agencia Europea de Medicamentos (EMA) hará un seguimiento de la bibliografía médica seleccionada en busca de notificaciones de sospechas de reacciones adversas a medicamentos que contengan determinados principios activos?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El Reglamento (UE) 1235/2010, del Parlamento Europeo y del Consejo, de 15 de diciembre de 2010</button>
+<button onclick="qz(this)">B) Reglamento (UE) 1027/2012 del Parlamento Europeo y del Consejo, de 25 de octubre de 2012</button>
+<button onclick="qz(this)">C) Reglamento de ejecución 520/2012 de la Comisión de 19 de junio de 2012</button>
+<button onclick="qz(this)">D) Directiva 2012/26/UE del Parlamento Europeo y del Consejo del 25 de octubre de 2012</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q55 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cómo se denomina la base de datos de reacciones adversas a medicamentos administrada por el Centro Colaborador de Uppsala?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) FEDRA</button>
+<button onclick="qz(this)">B) EudraVigilance</button>
+<button data-correct="1" onclick="qz(this)">C) VigiBase</button>
+<button onclick="qz(this)">D) MedWatch</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Requisitos para la notificación y la transmisión</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q116 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La AEMPS deberá transmitir, a la base de datos de Eudravigilance, las notificaciones sobre sospechas de reacciones adversas graves que hayan notificado los profesionales sanitarios o los ciudadanos al Sistema Español de Farmacovigilancia:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Dentro de los quince días naturales siguientes a su recepción</button>
+<button onclick="qz(this)">B) Dentro de los veinte días naturales siguientes a su recepción</button>
+<button onclick="qz(this)">C) Dentro de los treinta días naturales siguientes a su recepción</button>
+<button onclick="qz(this)">D) Dentro de los noventa días naturales siguientes a su recepción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q84 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Cuál de los siguientes requisitos NO es necesario para que una notificación de farmacovigilancia sea válida:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Notificador identificable</button>
+<button onclick="qz(this)">B) Paciente identificable</button>
+<button onclick="qz(this)">C) Medicamento sospechoso</button>
+<button data-correct="1" onclick="qz(this)">D) Relación de causalidad confirmada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Requisitos de validez de la notificación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q82 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De acuerdo con el Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano, la farmacovigilancia se define como:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La actividad de salud pública que tiene por objetivo la identificación, cuantificación, evaluación y prevención de los riesgos asociados al uso de los medicamentos una vez autorizados</button>
+<button onclick="qz(this)">B) Las actividades que las administraciones sanitarias realizan de manera permanente y continuada para recoger, elaborar y, en su caso, procesar la información sobre sospechas de reacciones adversas a los medicamentos con la finalidad de identificar riesgos previamente no conocidos o cambios de riesgos ya conocido</button>
+<button onclick="qz(this)">C) Las situaciones de riesgo conocido o no, de tal gravedad que motiva la puesta en marcha de medidas reguladoras (cautelares o definitivas), tales como: suspensiones temporales o definitivas de las autorizaciones de comercialización, retirada de medicamentos del mercado, etc</button>
+<button onclick="qz(this)">D) Las actividades y recomendaciones elaboradas por el Comité Técnico del Sistema Español de Farmacovigilancia destinadas a garantizar la autenticidad de los datos de sospechas de reacciones adversas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q83 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De acuerdo con el Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano, entre las obligaciones del Titular de Autorización de comercialización de un medicamento de uso humano se encuentra:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Registrar la información de los pacientes en tratamiento con un medicamento en BIFAP (Base de datos para la Investigación Farmacoepidemiológica en Atención Primeria)</button>
+<button data-correct="1" onclick="qz(this)">B) Enviar por medios electrónicos a la base de datos Eudravigilance todas las sospechas de reacciones adversas graves ocurridas en la Unión Europea y en terceros países, en los quince días naturales siguientes al día en el que haya tenido conocimiento de éstas</button>
+<button onclick="qz(this)">C) Notificar a la Comisión Europea las sospechas de reacciones adversas a medicamentos en investigación obtenidos a través de uso compasivo de las que tenga conocimiento</button>
+<button onclick="qz(this)">D) Promover y realizar las acciones, estudios o programas de farmacovigilancia que se acuerden en el seno del Comité Técnico del Sistema Español de Farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q60 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes opciones NO se considera un elemento mínimo para la validación y transmisión de un informe individual de sospecha de reacción adversa?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un paciente identificable</button>
+<button onclick="qz(this)">B) Un fármaco sospechoso</button>
+<button data-correct="1" onclick="qz(this)">C) Una indicación médica</button>
+<button onclick="qz(this)">D) Una sospecha de reacción adversa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Elementos mínimos para validar y transmitir un informe individual.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q60 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuáles son los elementos mínimos para la validación y transmisión de un informe individual de sospecha de reacción adversa:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamento sospechoso, reacción adversa e indicación terapéutica</button>
+<button onclick="qz(this)">B) Medicamento sospechoso, ficha técnica, reacción adversa y detalles del notificador</button>
+<button onclick="qz(this)">C) Medicamento sospechoso, prospecto y detalles del notificador</button>
+<button data-correct="1" onclick="qz(this)">D) Medicamento sospechoso, reacción adversa, detalles del paciente y detalles del notificador</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q57 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA en relación con la notificación de sospechas de reacciones adversas a medicamentos de uso humano (sRAM) autorizados:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los profesionales sanitarios tienen la obligación de notificar las sRAM</button>
+<button onclick="qz(this)">B) La notificación por parte de los profesionales sanitarios será siempre de carácter voluntario</button>
+<button onclick="qz(this)">C) Los ciudadanos no pueden notificar sRAM directamente al Sistema Español de Farmacovigilancia de medicamentos de uso humano (SEFV-H)</button>
+<button onclick="qz(this)">D) La tarjeta verde es el formulario para la notificación de sRAM al SEFV-H</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q58 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Los titulares de autorización de comercialización (TAC) deberán enviar por medios electrónicos a la base de datos Eudravigilance todas las sospechas de reacciones adversas a medicamentos de uso humano (sRAM) ocurridas en la Unión Europea y en terceros países conforme a los siguientes plazos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 10 días naturales para las sRAM graves y 80 días para las no graves</button>
+<button data-correct="1" onclick="qz(this)">B) 15 días naturales para las sRAM graves y 90 días para las no graves</button>
+<button onclick="qz(this)">C) 5 días naturales para las sRAM graves y 70 días para las no graves</button>
+<button onclick="qz(this)">D) 15 días naturales para las sRAM graves. No existe plazo para la notificación de las sRAM no graves</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Envío del titular a la base europea.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q120 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la gestión de sospechas de reacciones adversas de medicamentos de uso humano descrita en el Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los profesionales sanitarios y los ciudadanos tienen la obligación de notificar las sospechas de reacciones adversas de los medicamentos, se hayan o no utilizado en las condiciones de uso autorizadas</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización solo debe enviar a la base de datos europea Eudravigilance las sospechas de reacciones adversas graves ocurridas en la UE</button>
+<button data-correct="1" onclick="qz(this)">C) La AEMPS debe transmitir a la base de datos europea Eudravigilance las notificaciones de sospechas de reacciones adversas que hayan notificado los profesionales sanitarios o los ciudadanos al sistema español de farmacovigilancia</button>
+<button onclick="qz(this)">D) Es responsabilidad de los centros autonómicos del Servicio Español de Farmacovigilancia, registrar en la base de datos FEDRA cualquier sospecha de reacción adversa recibida, en el plazo máximo de 10 días naturales desde la recepción de la información</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q110 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿En qué situación consideraríamos una re-exposición positiva?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Cuando un paciente vuelve a tomar un medicamento que le causó una reacción adversa, y reaparece la misma reacción</button>
+<button onclick="qz(this)">B) Cuando el paciente no se recupera tras retirar el fármaco que le causó la reacción</button>
+<button onclick="qz(this)">C) Cuando el paciente sí se recupera tras retirar el fármaco que le causó la reacción</button>
+<button onclick="qz(this)">D) Cuando el paciente toma el doble de dosis recomendada y sufre una reacción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q105 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un médico tiene un paciente que toma el doble de la dosis prescrita de un medicamento por error y presenta náuseas, vómitos y arritmia cardíaca. ¿Debería notificar el caso al Sistema Español de Farmacovigilancia? Señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Sí, debe notificar la sospecha de reacción adversa al medicamento</button>
+<button onclick="qz(this)">B) No, no es preciso notificar porque es una sobredosis accidental</button>
+<button onclick="qz(this)">C) No, no es preciso notificar porque no es una reacción adversa si no un error de medicación</button>
+<button onclick="qz(this)">D) Sí, puede notificar, pero no es obligatorio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q51 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la transmisión electrónica de sospechas de reacciones adversas graves ocurridas fuera de la Unión Europea, los titulares de la autorización de comercialización:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Deben enviarlas a EudraVigilance en el plazo máximo de 15 días naturales</button>
+<button onclick="qz(this)">B) Deben enviarlas a EudraVigilance en el plazo máximo de 90 días naturales</button>
+<button onclick="qz(this)">C) Deben enviarlas a FEDRA en el plazo máximo de 15 días naturales</button>
+<button onclick="qz(this)">D) No están obligados a enviarlas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Conceptos transversales</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q54 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación con las obligaciones de los titulares de la autorización de comercialización (TAC) de los medicamentos en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Deben disponer de un archivo maestro de su sistema de farmacovigilancia</button>
+<button onclick="qz(this)">B) Deben disponer de forma permanente y continuada de un responsable de farmacovigilancia en la Unión Europea</button>
+<button onclick="qz(this)">C) Deben presentar los informes periódicos de seguridad al repositorio único europeo PSUR Repository</button>
+<button data-correct="1" onclick="qz(this)">D) Deben enviar por medios electrónicos a la base de datos Farmacovigilancia Española Datos de Reacciones Adversas (FEDRA) todas las sospechas de reacciones adversas de las que tenga conocimiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Obligaciones del titular de la autorización.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q57 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">NO es una obligación de los titulares de la autorización de comercialización de medicamentos de uso humano en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Notificar a la Agencia Española de Medicamentos y Productos Sanitarios las sospechas de reacciones adversas a medicamentos en investigación obtenidos a través de uso compasivo de las que tenga conocimiento</button>
+<button onclick="qz(this)">B) Enviar por medios electrónicos a la base de datos Eudravigilance todas las sospechas de reacciones adversas graves ocurridas en la Unión Europea y en terceros países, en los quince días naturales siguientes al día en el que haya tenido conocimiento de éstas</button>
+<button data-correct="1" onclick="qz(this)">C) Evaluar la información contenida en la base de datos FEDRA y en otras bases de datos de sospechas de reacciones adversas accesibles para detectar señales</button>
+<button onclick="qz(this)">D) Enviar por medios electrónicos a la base de datos Eudravigilance todas las sospechas de reacciones adversas no graves ocurridas en la Unión Europea en los noventa días naturales siguientes al día en el que haya tenido conocimiento de éstas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q94 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las obligaciones de farmacovigilancia del titular de la autorización de comercialización recogidas en el Real Decreto 577/2013, de 26 de julio, por el que se regula la farmacovigilancia de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Deberá presentar una copia del archivo maestro del sistema de farmacovigilancia, a requerimiento de la AEMPS, en un plazo de tres días hábiles desde la recepción del requerimiento</button>
+<button onclick="qz(this)">B) Deberá enviar a la base de datos Eudravigilance todas las sospechas de reacciones adversas graves ocurridas en la Unión Europea en los noventa días naturales siguientes al día en que haya tenido conocimiento</button>
+<button data-correct="1" onclick="qz(this)">C) Informará previamente a la AEMPS de cualquier comunicación dirigida al público sobre cuestiones de farmacovigilancia relativa a su medicamento</button>
+<button onclick="qz(this)">D) Comunicará a los órganos competentes de las comunidades autónomas los datos de contacto de la persona de contacto en materia de farmacovigilancia en España</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q119 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">NO es obligación del titular de la autorización de comercialización de un medicamento en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Enviar por medios electrónicos a la base de datos Eudravigilance todas las sospechas de reacciones adversas graves ocurridas en la Unión Europea y en terceros países, en los quince días naturales siguientes al día en el que haya tenido conocimiento de éstas</button>
+<button data-correct="1" onclick="qz(this)">B) Promover la creación de registros independientes que aporten información sobre la seguridad de los medicamentos autorizados, en colaboración con las comunidades autónomas y los profesionales sanitarios</button>
+<button onclick="qz(this)">C) Disponer de un sistema de gestión de riesgos para cada medicamento para el que se solicite autorización de comercialización</button>
+<button onclick="qz(this)">D) Elaborar un archivo maestro del sistema de farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q60 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Un TAC recibe una notificación de una falta de eficacia de un anticonceptivo sin sospecha de reacción adversa asociada, el plazo para notificarla a EudraVigilance es de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 15 días</button>
+<button onclick="qz(this)">B) 30 días</button>
+<button onclick="qz(this)">C) 90 días</button>
+<button onclick="qz(this)">D) No requiere notificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Falta de eficacia sin sospecha de reacción adversa.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q115 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las sospechas de reacciones adversas, el titular de una autorización de comercialización deberá comunicar y/o registrar electrónicamente:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las que se produzcan en España, en la Unión Europea o en un tercer país de las que tenga conocimiento</button>
+<button onclick="qz(this)">B) Sólo las que afecten a más de diez individuos</button>
+<button onclick="qz(this)">C) Las sospechas de reacciones adversas graves en la UE deberán ser comunicadas como máximo al día siguiente del que haya tenido conocimiento de éstas</button>
+<button onclick="qz(this)">D) Las sospechas de reacciones adversas no graves en la UE deberán ser comunicadas en el plazo máximo de un año al día en el que haya tenido conocimiento de éstas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q56 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En cuanto a la evaluación de causalidad de casos individuales de reacciones adversas indique cuál de las siguientes situaciones apoya la causalidad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La reacción no mejora con la retirada del fármaco</button>
+<button data-correct="1" onclick="qz(this)">B) La reacción vuelve a aparecer cuando se le vuelve a administrar el fármaco</button>
+<button onclick="qz(this)">C) El desenlace de la reacción es mortal</button>
+<button onclick="qz(this)">D) La reacción mejora sin retirar el medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto: qué se ha descartado, de quién es y si aquel modelo lo cubre</h3>
+<p class="legend">El criterio de admisión es el título oficial. La palabra «farmacovigilancia» aparece en siete temas del temario, de modo que el reparto es aquí especialmente exigente. La columna de cobertura recoge lo que declaran los informes existentes; donde el tema dueño no tiene informe se marca como pendiente, y esta tarea no lo resuelve.</p>
+<table>
+<thead><tr><th>Materia descartada</th><th>Códigos</th><th>Tema dueño</th><th>¿Cubierto?</th></tr></thead>
+<tbody>
+<tr><td>Concepto y objetivos de la farmacovigilancia, comités del sistema español y del asesoramiento en seguridad</td><td>2022·FV·62 · 2022·Quim·129 · 2022A·EvalCli·39 y sus clones de área · 2023·FV·70 · 2024·EvalCli·42 y sus clones · 2024·MedVet·55</td><td>57</td><td>Cubierto según el informe del tema 57</td></tr>
+<tr><td>Gestión de señales, métodos de evaluación de casos y análisis de observados frente a esperados</td><td>2024·FV·62 · 2024·FV·63 · 2024·FV·64 · 2022·FV·72 · 2022·Insp·113</td><td>57 y 62</td><td>Por comprobar</td></tr>
+<tr><td>Informes periódicos de seguridad y planes de gestión de riesgos</td><td>2022·FV·69 · 2022·FV·127 · 2022A·FV·76 · 2023·FV·69 · 2024·Insp·115</td><td>59</td><td>Por comprobar</td></tr>
+<tr><td>Inspecciones y auditorías de farmacovigilancia, archivo maestro y responsable en España</td><td>2023·FV·86 · 2023·Insp·119 · 2022A·Insp·116 · 2023·Insp·81</td><td>62</td><td>Por comprobar</td></tr>
+<tr><td>Farmacovigilancia veterinaria: agentes, fuentes, señales y notificación</td><td>2022·MedVet·75 · 2022·MedVet·76 · 2022·MedVet·78 · 2022A·MedVet·68 · 2022A·MedVet·70 · 2023·MedVet·75 · 2023·MedVet·76 · 2023·MedVet·79 · 2024·MedVet·76 · 2024·MedVet·77 · 2024·MedVet·79 · 2025·Garantias·87</td><td>60 y 61</td><td>Por comprobar</td></tr>
+<tr><td>Errores de medicación y farmacovigilancia de vacunas y de población pediátrica</td><td>2023·FV·80 · 2024·FV·76 · 2022·FV·75 · 2022·FV·76 · 2023·FV·85</td><td>57 · 64</td><td>Por comprobar</td></tr>
+<tr><td>Disponibilidad de medicamentos en situaciones especiales y acceso en condiciones distintas de las autorizadas</td><td>2023·EvalCli·77 · 2024·Insp·84</td><td>28</td><td>Por comprobar</td></tr>
+<tr><td>Buenas prácticas clínicas y protocolo del ensayo</td><td>2022·Insp·109 · 2022A·Insp·107</td><td>20 · 13</td><td>Cubierto según el informe del tema 20</td></tr>
+<tr><td>Vigilancia de productos sanitarios y definiciones del reglamento de diagnóstico in vitro</td><td>2022·ProdSan·86 · 2022A·ProdSan·76</td><td>80 · 99</td><td>Cubierto según los informes de 80 y 99</td></tr>
+<tr><td>Parte común: elaboración de disposiciones y Constitución</td><td>2022A·EvalCli·8 y sus clones de área</td><td>Parte común, sin tema dueño</td><td>No procede</td></tr>
+</tbody>
+</table>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El tema entra en el caso de una forma muy reconocible: <b>alguien detecta una reacción adversa y hay que decir por dónde viaja esa información</b>. No se pregunta por la señal ni por el plan de gestión de riesgos —eso es de los temas 57 y 59—, sino por el <b>flujo de la notificación</b>, sus destinatarios y sus plazos.</p>
+<table>
+<thead><tr><th>Año · caso</th><th>Sub-preguntas que tocan el Tema 58</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022 · Inspección</b> — defecto de calidad en lotes de un inyectable, con el titular establecido en Bélgica</td><td><b>P9</b> — cómo debe el titular, y ante qué autoridad sanitaria competente, notificar los posibles casos de reacciones adversas, y explicación del <b>flujo de notificaciones</b>. <b>Es la sub-pregunta que resuelve el tema entero.</b></td><td>② ③ ④</td></tr>
+<tr><td><b>2022 A · Farmacovigilancia</b> — Neurodeprín</td><td>Toque <b>parcial</b>: la P2 parte de una reacción no descrita en la ficha técnica, pero lo que pide es el planteamiento de la señal y su evaluación (tema 57).</td><td>⑤</td></tr>
+<tr><td><b>2022 · Farmacovigilancia</b> — farmacitinib</td><td>Toque <b>parcial</b>: las P2 y P3 usan búsquedas en la base europea, aunque la materia evaluada es la gestión de señales (temas 57 y 62).</td><td>③</td></tr>
+<tr><td><b>2024 · Eval. Clínica</b></td><td>Toque <b>marginal</b>: la P8 parte de casos notificados durante el desarrollo clínico y pregunta por el manejo del riesgo.</td><td>⑤</td></tr>
+</tbody>
+</table>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales. Cada una cita al pie la norma o guía habilitante, por su nombre y sin artículo ni fecha de promulgación.</p>
+<div class="case-head">
+<h3>Caso 2022 — defecto de calidad con reacciones adversas asociadas (Inspección)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Inspección con hallazgos de calidad en la fabricación de un inyectable. El <b>titular de la autorización de comercialización está ubicado en Bélgica</b> y ha recibido varias comunicaciones de <b>reacciones adversas</b> en pacientes a los que se administraron unidades de los lotes afectados por el defecto de calidad, que pudieran estar relacionadas con él.</div>
+<div class="ans"><h4>P9 · Cómo y ante quién notifica el titular, y flujo de la notificación</h4>
+<p><b>Qué notifica y con qué forma.</b> El titular notifica las <b>sospechas de reacciones adversas</b> de las que tenga conocimiento, procedan de una notificación espontánea, de un estudio, de la literatura científica o de cualquier otra fuente. La notificación se hace por <b>medios electrónicos</b>, en forma de informe individual de seguridad codificado con el diccionario de terminología médica reglamentaria, y necesita los <b>cuatro elementos mínimos</b> que la hacen válida: un notificador identificable, un paciente identificable, un medicamento sospechoso y una reacción adversa.</p>
+<p><b>Ante quién.</b> El destino de la notificación del titular no es la autoridad nacional, sino la <b>base de datos Eudravigilance</b> de la Agencia Europea de Medicamentos, que centraliza las sospechas de todos los medicamentos autorizados en la Unión. Desde allí la información queda accesible a la Agencia española y a las demás autoridades competentes. Que el titular esté en Bélgica no cambia el circuito: la obligación se cumple ante el sistema europeo.</p>
+<p><b>Plazos.</b> Las sospechas <b>graves</b> se transmiten dentro de los <span class="hl">quince días naturales</span> siguientes a su recepción; las <b>no graves</b>, dentro de los <span class="hl">noventa días naturales</span>. El titular realiza además el <b>seguimiento</b> de los casos para completar la información que falte.</p>
+<p><b>El flujo completo, visto desde el otro extremo.</b> Cuando quien detecta la reacción es un profesional sanitario, la notificación no va directamente a la Agencia española:</p>
+<ul>
+<li>El profesional notifica al <b>Centro Autonómico de Farmacovigilancia</b> correspondiente a su ámbito asistencial, por las vías que este ponga a su disposición, habitualmente el formulario electrónico del sistema español. El ciudadano puede notificar también por esa misma vía.</li>
+<li>El centro autonómico evalúa, valida y <b>registra el caso en FEDRA</b>, la base de datos del sistema español, en un plazo máximo de <span class="hl">diez días naturales</span> para los casos graves y <span class="hl">ochenta</span> para los no graves.</li>
+<li>La <b>Agencia española</b> transmite desde FEDRA a <b>Eudravigilance</b>: quince días naturales para las graves, noventa para las no graves.</li>
+<li>En el plano europeo, la Agencia Europea de Medicamentos mantiene la base, y el comité de evaluación de riesgos en farmacovigilancia analiza la información y formula recomendaciones.</li>
+</ul>
+<p>El caso reúne además los dos circuitos: el defecto de calidad viaja por la alerta farmacéutica y las reacciones adversas por el circuito de farmacovigilancia; son paralelos y ninguno sustituye al otro.</p>
+<div class="fund">Fundamento: Real Decreto por el que se regula la farmacovigilancia de medicamentos de uso humano (agentes del sistema español, centros autonómicos, plazos de registro en FEDRA y de transmisión a la base europea, obligaciones del titular); Reglamento por el que se establecen procedimientos comunitarios para la autorización y el control de los medicamentos y por el que se crea la Agencia Europea de Medicamentos (base de datos Eudravigilance); módulo VI de las Buenas Prácticas de Farmacovigilancia de la Agencia Europea de Medicamentos (elementos mínimos de validez y seguimiento del caso).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 6: en FEDRA consta la notificación de un médico especialista: mujer de 27 años que, 6 días después de la primera infusión, ingresa con trombosis de la vena porta y de la vena mesentérica (síntomas desde 5 días antes) y mejora con tratamiento. La ficha técnica no menciona la trombosis.</div>
+<div class="ans"><h4>P6.a · Validez del caso y evaluación cualitativa</h4>
+<p><b>1. Validez: caso válido.</b> Reúne los cuatro criterios mínimos: notificador identificable, paciente identificable, medicamento sospechoso y reacción adversa sospechosa. Aquí son el médico especialista, la mujer de 27 años, HEMO-X y la trombosis de las venas porta y mesentérica.</p>
+<p>El número de lote no es criterio de validez, pero en un medicamento biológico como HEMO-X hay que conseguirlo: se adoptan todas las medidas para identificar el nombre del producto y su número de lote, y si falta se pide al notificador y se hace constar en el relato del caso. Los Estados deben garantizar la identificación de cualquier medicamento biológico objeto de una notificación, teniendo en cuenta su nombre y su número de lote, y en España la comunidad autónoma aplica las medidas acordadas para identificar el nombre y el número de lote en las notificaciones de medicamentos biológicos.</p>
+<p><b>2. Evaluación cualitativa.</b> El técnico del centro autonómico la hace caso a caso, como describe la Guía para la detección de señales del SEFV-H. Además de la gravedad, valora dos aspectos distintos: el grado de imputabilidad, es decir, si la información apoya la causalidad del medicamento, y el grado de cumplimentación, es decir, si la información está disponible, que sirve para clasificar el caso.</p>
+<p><b>a) Gravedad: grave.</b> Es grave la reacción que exige la hospitalización del paciente, y la paciente ingresó.</p>
+<p><b>b) Imputabilidad.</b> Se valoran uno a uno los criterios del algoritmo de causalidad:</p>
+<ul>
+<li><b>Conocimiento previo: reacción desconocida.</b> Es inesperada la reacción cuya naturaleza, gravedad o consecuencias no son coherentes con la ficha técnica, que no menciona la trombosis. Se revisa también la ficha técnica española de los demás medicamentos con el mismo principio activo: si la asociación figurara en alguna no sería señal, y si solo está publicada en la literatura sí lo es.</li>
+<li><b>Secuencia temporal: compatible.</b> Los síntomas empiezan hacia el día siguiente a la primera infusión, y un factor de coagulación es una causa biológicamente plausible de trombosis.</li>
+<li><b>Efecto de la retirada: sin información.</b> La paciente mejora con el tratamiento de la trombosis, pero la notificación no dice si se suspendió HEMO-X.</li>
+<li><b>Reexposición: sin información.</b> No consta que se volviera a administrar.</li>
+<li><b>Causas alternativas: no descartadas.</b> No constan otros medicamentos, antecedentes ni factores de riesgo (anticonceptivos hormonales, embarazo, trombofilia, enfermedad abdominal o hepática).</li>
+</ul>
+<p><b>Conclusión de la imputabilidad: causalidad posible.</b> Para considerar la reacción como sospechosa basta una posibilidad razonable de relación causal. Con el sistema de la Organización Mundial de la Salud y del Uppsala Monitoring Centre, la relación es posible cuando la secuencia temporal es razonable, la reacción podría explicarse también por la enfermedad o por otros medicamentos y falta o no está clara la información sobre la retirada, que es la situación del caso.</p>
+<p><b>c) Cumplimentación: caso factible.</b> La clasificación se hace en dos escalones:</p>
+<ul>
+<li><b>Datos para evaluar el caso: completos.</b> Identifica al notificador y a la paciente, nombra el medicamento, describe la reacción y sitúa en días el tratamiento y la reacción, así que el caso es evaluable.</li>
+<li><b>Datos complementarios: incompletos.</b> Constan la edad, el sexo y el desenlace, pero no los otros medicamentos ni, de forma expresa, el motivo de la prescripción, y basta con que falte uno de esos datos para que el caso sea factible.</li>
+</ul>
+<p><b>3. Conclusiones.</b> El caso es válido, grave, con una reacción desconocida, causalidad posible y clasificado como factible. De ahí se siguen cuatro consecuencias:</p>
+<ul>
+<li><b>Caso alertante.</b> El caso es grave, la reacción es desconocida y no hay una causa alternativa más probable que el medicamento, de modo que el centro lo revisa como posible origen de una señal. Lo sería también por la otra vía, porque HEMO-X, biológico autorizado después del 1 de enero de 2011, está sujeto a seguimiento adicional.</li>
+<li><b>Seguimiento del caso.</b> Se piden al notificador el número de lote, la evolución tras suspender HEMO-X, los otros medicamentos, los antecedentes y el motivo de la prescripción. Si el seguimiento los completa, el caso pasa a sustancial, y a índice si además se descartan las causas alternativas.</li>
+<li><b>Investigación de la señal.</b> Para investigar la señal se suelen reunir al menos 3 casos, 1 de ellos índice, umbral orientativo que no detiene la investigación de casos graves.</li>
+<li><b>Registro y transmisión.</b> La comunidad autónoma registra en FEDRA los casos graves en 10 días naturales y la AEMPS transmite a EudraVigilance las sospechas graves en 15 días naturales.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Buenas Prácticas de Farmacovigilancia europeas, módulo VI · Directiva 2001/83/CE (identificación de los biológicos notificados) · Real Decreto 577/2013, por el que se regula la farmacovigilancia de medicamentos de uso humano · Guía para la detección de señales del Sistema Español de Farmacovigilancia de medicamentos de uso humano (AEMPS, 2025) · sistema OMS-UMC de evaluación de la causalidad · Reglamento (CE) 726/2004 (seguimiento adicional).</div>
+</div>
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas?</h2>
+<p>El modelo del tema tiene cuatro secciones que reproducen el título: el programa de notificación espontánea, la organización en España y en la Unión, las bases de datos y los requisitos de notificación y transmisión. Sobre esa base:</p>
+<ul>
+<li><b>Cubiertas.</b> Las PRIORITARIAS de los cuatro ejes y las dos sub-preguntas EJ4: los agentes del sistema español, el papel del centro autonómico, FEDRA y Eudravigilance, los cuatro elementos mínimos de validez y los plazos de diez, ochenta, quince y noventa días están en el cuerpo.</li>
+
+
+</ul>
+<h2 class="sec">6 · Lagunas detectadas en otros temas (se reportan, no se corrigen)</h2>
+<ul>
+
+<li><b>Base de datos de exámenes</b> — <code></code> no trae la respuesta de las preguntas de reserva utilizadas de 2025 (de la 124 en adelante). Se han tomado de la plantilla definitiva oficial mediante una corrección en el generador del informe, sin tocar la base.</li>
+<li><b>Temas 59, 60, 61 y 62</b> — reciben la mayor parte de las descartadas; su cobertura queda por comprobar.</li>
+</ul>
+<h2 class="sec">7 · Nota de construcción</h2>
+<p>El tema ya tenía modelo, de modo que el informe se ha hecho de una vez y no en dos tiempos. La columna de cobertura de la tabla de reparto se deja marcada como pendiente donde el tema dueño carece de informe verificado en esta tarea.</p>
+<footer>Tema 58 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

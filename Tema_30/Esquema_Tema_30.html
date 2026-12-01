@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 30 ETGOA — Farmacocinética. Parámetros básicos. Factores que afectan la biodisponibilidad</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 104px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .access-bar { text-align: center; margin: 0 auto 24px; max-width: 1100px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+    background: linear-gradient(135deg,#1565c0,#0d47a1); color: #fff; font-weight: 700;
+    font-size: 0.82rem; padding: 11px 20px; border-radius: 24px; box-shadow: 0 3px 10px rgba(13,71,161,.28);
+    transition: transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size: 1.05rem; }
+  .access-btn .ab-sub { font-weight: 500; font-size: 0.72rem; opacity: .85; }
+</style></head><body>
+<h1>💊 Tema 30 — Farmacocinética: parámetros básicos y biodisponibilidad</h1>
+<p class="subtitle">Farmacocinética. Definición de los parámetros farmacocinéticos básicos. Factores intrínsecos y extrínsecos que afectan la biodisponibilidad de los medicamentos de uso humano y veterinarios.</p>
+<div class="flow-bar">
+<span class="flow-step">Introducción y marco · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Farmacocinética y LADME · 15'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Parámetros básicos · 18'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Factores de biodisponibilidad · 20'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_30.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 (1.<sup>er</sup> y 4.<sup>o</sup> ejercicio) — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · test resoluble, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · Concepto y marco</div>
+<div class="card c-blue"><div class="card-header">📐 Farmacocinética y farmacodinamia</div><div class="card-body">
+<div class="kv"><span class="k">Farmacocinética</span><span class="v">lo que el <b>organismo hace al fármaco</b>: curso temporal descrito por los procesos LADME</span></div>
+<div class="kv"><span class="k">Farmacodinamia</span><span class="v">lo que el <b>fármaco hace al organismo</b>: el efecto</span></div>
+    Su parámetro clínico central es la <span class="hl">biodisponibilidad</span>, magnitud y velocidad con que el principio activo alcanza la circulación sistémica y queda disponible en su lugar de acción.
+    <div class="mnem">De la biodisponibilidad depende que dos productos de la misma composición produzcan el mismo efecto: por eso es el fundamento de la <span class="hl2">bioequivalencia</span> exigida a los medicamentos genéricos.</div>
+</div></div>
+<div class="card c-slate"><div class="card-header">⚖️ Marco normativo y guías armonizadas</div><div class="card-body">
+    Los fundamentos son científicos y la exigencia nace de la legislación.
+    <ul>
+<li><b>Uso humano</b> — la <b>Directiva 2001/83/CE</b>, por la que se establece un código comunitario sobre medicamentos para uso humano, define el genérico como el de igual composición cualitativa y cuantitativa en sustancias activas y misma forma farmacéutica que el de referencia, con <span class="hl">bioequivalencia demostrada mediante estudios de biodisponibilidad</span>.</li>
+<li><b>Uso veterinario</b> — el <b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios, hace lo propio.</li>
+<li><b>Ejecución técnica</b> — la guía de bioequivalencia de la <b>Agencia Europea de Medicamentos (EMA)</b> y, en veterinaria, la de la Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de los Medicamentos Veterinarios, identificada como <span class="hl2">VICH GL52</span>.</li>
+</ul>
+</div></div>
+<div class="section-divider">1 · Farmacocinética y procesos LADME</div>
+<div class="card c-teal"><div class="card-header">🔄 Procesos LADME</div><div class="card-body">
+<div class="kv"><span class="k">L · Liberación</span><span class="v">disgregación de la forma farmacéutica y <b>disolución</b> en los fluidos; etapa limitante en los principios activos poco solubles, de modo que la formulación condiciona la biodisponibilidad</span></div>
+<div class="kv"><span class="k">A · Absorción</span><span class="v">paso desde el lugar de administración a la sangre; por vía oral media el <b>efecto de primer paso</b></span></div>
+<div class="kv"><span class="k">D · Distribución</span><span class="v">reparto entre sangre y tejidos según <b>flujo sanguíneo</b>, <b>unión a proteínas plasmáticas</b> y <b>liposolubilidad</b>; el paso de las barreras hematoencefálica y placentaria abre el acceso a determinadas dianas</span></div>
+<div class="kv"><span class="k">M · Metabolismo</span><span class="v">biotransformación, sobre todo hepática, en metabolitos más hidrosolubles y excretables: <b>fase I</b> (oxidación, reducción, hidrólisis, por el citocromo P450) y <b>fase II</b> (conjugación); las enzimas admiten <b>inducción</b> e <b>inhibición</b>, base de numerosas interacciones</span></div>
+<div class="kv"><span class="k">E · Excreción</span><span class="v">salida del fármaco y sus metabolitos, principalmente por vía <b>renal</b> y <b>biliar</b></span></div>
+<div class="mnem"><b>Regla de lectura:</b> M + E = <span class="hl3">eliminación</span>. La vía <b>intravenosa</b> evita absorción y primer paso y su biodisponibilidad es <span class="hl">completa por definición</span>, por lo que sirve de referencia.</div>
+</div></div>
+<div class="card c-amber"><div class="card-header">🧪 Efecto de primer paso</div><div class="card-body">
+    Metabolismo del principio activo en la pared intestinal y, sobre todo, en el hígado antes de alcanzar la circulación sistémica. Reduce notablemente la fracción que llega activa.
+    <div class="mnem">Por él la <b>biodisponibilidad oral</b> queda por debajo de la intravenosa, que es la referencia con biodisponibilidad completa.</div>
+</div></div>
+<div class="card c-cyan"><div class="card-header">🧬 Unión a proteínas plasmáticas</div><div class="card-body">
+<ul>
+<li><b>Fracción activa</b> — solo la fracción <span class="hl">libre</span> es activa y difunde a los tejidos.</li>
+<li><b>Unión a albúmina</b> — es <b>inespecífica</b> y <b>saturable</b>.</li>
+<li><b>Desplazamiento</b> — otro fármaco con afinidad por el mismo punto desplaza al primero y eleva bruscamente su fracción libre.</li>
+<li><b>Retención en plasma</b> — el fármaco muy unido queda retenido en la sangre, de modo que un alto grado de unión se asocia a un <span class="hl2">volumen de distribución bajo</span>.</li>
+</ul>
+</div></div>
+<div class="card c-green"><div class="card-header">🫘 Excreción renal: resultado neto</div><div class="card-body">
+    En el riñón concurren tres procesos de sentido contrario:
+    <ul>
+<li><b>Filtración glomerular</b> — lleva fármaco de la sangre a la luz del túbulo.</li>
+<li><b>Secreción tubular</b> — lo lleva también de la sangre a la luz tubular.</li>
+<li><b>Reabsorción tubular</b> — lo devuelve desde la luz a la sangre.</li>
+</ul>
+<div class="mnem"><span class="hl3">Excreción renal = filtración + secreción − reabsorción</span>. La función renal y hepática es, por tanto, un determinante directo del <b>aclaramiento</b>.</div>
+</div></div>
+<div class="card c-slate full"><div class="card-header">🧭 De cada proceso al parámetro que lo mide</div><div class="card-body">
+<table class="via-table">
+<tr><th>Proceso</th><th>Lo que lo gobierna</th><th>Parámetro que lo refleja</th></tr>
+<tr><td><b>Liberación</b></td><td>formulación y disolución</td><td>biodisponibilidad (F), AUC</td></tr>
+<tr><td><b>Absorción</b></td><td>primer paso y velocidad de entrada</td><td>F, Cmax y tmax</td></tr>
+<tr><td><b>Distribución</b></td><td>unión a proteínas, liposolubilidad, proporción de agua y grasa</td><td>volumen de distribución (Vd) → <span class="hl">dosis de carga</span></td></tr>
+<tr><td><b>Metabolismo</b></td><td>fase I y fase II; inducción e inhibición enzimáticas</td><td>aclaramiento (Cl)</td></tr>
+<tr><td><b>Excreción</b></td><td>filtración, secreción y reabsorción renales; excreción biliar</td><td>Cl → <span class="hl2">dosis de mantenimiento</span>; semivida</td></tr>
+</table>
+</div></div>
+<div class="section-divider">2 · Parámetros farmacocinéticos básicos</div>
+<div class="card c-purple"><div class="card-header">📊 Exposición y absorción</div><div class="card-body">
+    Los parámetros se obtienen de la curva de <b>concentración plasmática frente al tiempo</b> y permiten predecir concentraciones, ajustar dosis y comparar formulaciones.
+    <div class="kv"><span class="k">F</span><span class="v"><b>biodisponibilidad</b>: velocidad y magnitud con que el principio activo, o sus metabolitos activos, accede a la circulación sistémica</span></div>
+<div class="kv"><span class="k">AUC <small>(mg·h/L)</small></span><span class="v"><b>área bajo la curva</b> (<i>area under the curve</i>): <span class="hl">magnitud</span> o cantidad total de la exposición</span></div>
+<div class="kv"><span class="k">Cmax <small>(mg/L)</small></span><span class="v"><b>concentración plasmática máxima</b>: influida por la <span class="hl2">velocidad de absorción</span>, informa además del riesgo de toxicidad por pico</span></div>
+<div class="kv"><span class="k">tmax <small>(h)</small></span><span class="v"><b>tiempo en alcanzar la Cmax</b>: influido igualmente por la velocidad de absorción</span></div>
+<ul>
+<li><b>Absoluta</b> — compara la vía estudiada con la intravenosa: <span class="hl3">F = AUC<sub>extravascular</sub> / AUC<sub>intravenosa</sub></span>, ajustando por dosis.</li>
+<li><b>Relativa</b> — compara el producto con otra formulación del mismo fármaco administrada también por vía extravascular.</li>
+</ul>
+<div class="mnem"><b>Primarios y accesorio:</b> <span class="hl">AUC</span> y <span class="hl2">Cmax</span> son los parámetros primarios para comparar la biodisponibilidad de dos productos; el <b>tmax</b> es descriptor accesorio, su evaluación estadística no se exige y basta comprobar que no haya diferencia aparente en su mediana cuando la rapidez de liberación resulta clínicamente relevante.</div>
+</div></div>
+<div class="card c-indigo"><div class="card-header">⚙️ Parámetros de disposición</div><div class="card-body">
+<div class="mnem" style="margin-top:0"><b>Símbolos:</b> <b>D</b> dosis administrada · <b>C<sub>0</sub></b> concentración inicial extrapolada a tiempo cero · <b>C<sub>ss</sub></b> concentración en estado estacionario (<i>steady state</i>) · <b>τ</b> intervalo entre dosis · <b>F</b> biodisponibilidad.</div>
+<div class="kv"><span class="k">k<sub>a</sub> / k<sub>e</sub> <small>(h<sup>-1</sup>)</small></span><span class="v">constantes de <b>absorción</b> y de <b>eliminación</b> como cinética de primer orden</span></div>
+<div class="kv"><span class="k">V<sub>d</sub> <small>(L o L/kg)</small></span><span class="v">volumen <b>aparente</b>, teórico y no anatómico, que liga la cantidad de fármaco en el organismo con su concentración plasmática: <span class="hl">V<sub>d</sub> = D / C<sub>0</sub></span>. Un valor alto indica amplia distribución tisular y <b>gobierna la dosis de carga</b> = V<sub>d</sub>·C<sub>ss</sub>/F</span></div>
+<div class="kv"><span class="k">Cl <small>(L/h o mL/min)</small></span><span class="v"><b>aclaramiento</b>: volumen de plasma depurado por unidad de tiempo, <span class="hl2">Cl = F·D / AUC = k<sub>e</sub>·V<sub>d</sub></span>. Mide la capacidad de eliminación y <b>gobierna la dosis de mantenimiento</b> = Cl·C<sub>ss</sub>·τ/F, porque la dosificación repone lo que se elimina</span></div>
+<div class="kv"><span class="k">t<sub>1/2</sub> <small>(h)</small></span><span class="v"><b>semivida de eliminación</b>: tiempo en que la concentración se reduce a la mitad, <span class="hl3">t<sub>1/2</sub> = 0,693 / k<sub>e</sub> = 0,693·V<sub>d</sub> / Cl</span>. Determina la frecuencia de administración</span></div>
+<div class="mnem"><b>Estado estacionario:</b> se alcanza en torno a <span class="hl">4–5 semividas</span>.</div>
+</div></div>
+<div class="card c-cyan"><div class="card-header">📉 Condición de validez: cinética lineal</div><div class="card-body">
+    Los parámetros de disposición son constantes bajo un supuesto que conviene fijar primero.
+    <div class="duo">
+<div class="duo-box"><h4>Cinética lineal (primer orden)</h4>La velocidad de cada proceso es proporcional a la concentración presente, los parámetros no varían con la dosis y la exposición crece en proporción a ella: <span class="hl">AUC = F·D / Cl</span>. La sigue la mayoría de los fármacos.</div>
+<div class="duo-box"><h4>Cinética no lineal (saturable)</h4>Al saturarse las enzimas metabolizadoras o los transportadores, el aclaramiento y el volumen de distribución cambian con la dosis, la exposición crece de forma desproporcionada y el <span class="hl2">margen de seguridad se estrecha</span>.</div>
+</div>
+<div class="mnem"><b>Modelo monocompartimental:</b> las expresiones que ligan el V<sub>d</sub> con la C<sub>0</sub> y con la semivida tratan además el organismo como un único espacio de distribución instantánea.</div>
+</div></div>
+<div class="card c-pink"><div class="card-header">⛰️ Cmax y tmax tras vía extravascular</div><div class="card-body">
+    La forma de la curva tras una administración extravascular, en modelo monocompartimental, responde a estos parámetros.
+    <div class="duo">
+<div class="duo-box"><h4>Cmax</h4>Crece de forma <b>directa</b> con la dosis y con la fracción biodisponible, de forma <b>inversa</b> con el volumen de distribución, y queda condicionada por las constantes k<sub>a</sub> y k<sub>e</sub>.</div>
+<div class="duo-box"><h4>tmax</h4>Lo fijan <span class="hl2">únicamente k<sub>a</sub> y k<sub>e</sub></span>, porque marca el instante en que la velocidad de entrada iguala a la de salida.</div>
+</div>
+<div class="mnem"><b>Consecuencia práctica:</b> aumentar la dosis eleva el pico <span class="hl">sin adelantarlo</span>.</div>
+</div></div>
+<div class="section-divider">3 · Factores que afectan la biodisponibilidad (humano y veterinario)</div>
+<div class="card c-rose"><div class="card-header">🧍 Factores intrínsecos (del organismo)</div><div class="card-body">
+<ul>
+<li><b>Especie animal</b> — clave en veterinaria: la anatomía y la fisiología digestivas difieren radicalmente entre especies y un mismo producto rinde biodisponibilidades muy distintas, por lo que los estudios comparativos se realizan en la <span class="hl2">especie de destino</span>.</li>
+<li><b>Edad</b> — en el anciano descienden el agua corporal total, la masa muscular, el flujo y la masa hepáticos y la <b>filtración glomerular</b>, con caída del aclaramiento; en el neonato y el lactante, la inmadurez enzimática y renal altera metabolismo y excreción.</li>
+<li><b>Sexo y composición corporal</b> — la proporción de grasa y agua modifica el volumen de distribución de los fármacos lipófilos e hidrófilos.</li>
+<li><b>Farmacogenética</b> — los polimorfismos de las enzimas del citocromo P450 definen metabolizadores rápidos y lentos, con grandes diferencias de exposición.</li>
+<li><b>Estado fisiopatológico</b> — la insuficiencia renal o hepática reduce el aclaramiento, la patología digestiva altera el pH y el vaciamiento gástrico, y el embarazo modifica volúmenes y aclaramientos.</li>
+<li><b>Fisiología gastrointestinal</b> — el pH, la motilidad, el vaciamiento gástrico, el flujo esplácnico y la microbiota condicionan la disolución y la absorción oral.</li>
+</ul>
+<div class="mnem"><b>Caso rector, CYP2D6 y codeína:</b> el efecto analgésico de la codeína se debe a su transformación en morfina por la isoenzima <span class="hl">CYP2D6</span>. Quien tiene deficiencia de esa enzima obtiene <b>menor efecto analgésico</b>; el metabolizador <b>ultra-rápido</b>, portador de más de dos copias del gen que la codifica, la transforma más deprisa y tiene más posibilidades de sufrir <span class="hl2">intoxicación por morfina</span>.</div>
+</div></div>
+<div class="card c-green"><div class="card-header">🍽️ Factores extrínsecos (externos)</div><div class="card-body">
+<ul>
+<li><b>Formulación y forma farmacéutica</b> — gobiernan la disolución los excipientes, el tamaño de partícula, el polimorfismo del principio activo y el tipo de liberación. Dos propiedades del propio principio activo mandan sobre esa disolución y ordenan su comportamiento biofarmacéutico: la <span class="hl">solubilidad</span> y la <span class="hl2">permeabilidad</span>.</li>
+<li><b>Vía de administración</b> — determina si hay primer paso y, con ello, la fracción biodisponible, máxima por vía intravenosa. Los principios activos de naturaleza <b>peptídica</b> no admiten la vía oral, porque las peptidasas digestivas los hidrolizan antes de que lleguen a absorberse.</li>
+<li><b>Alimentos</b> — aumentan, reducen o retardan la absorción según modifiquen el vaciamiento gástrico, el pH, el flujo esplácnico o la solubilidad. Las formas gastrorresistentes y de liberación modificada son especialmente sensibles a la comida.</li>
+<li><b>Interacciones medicamentosas</b> — la inducción o la inhibición enzimática, la quelación y los cambios del pH gástrico o de la motilidad por otros fármacos alteran la biodisponibilidad.</li>
+</ul>
+<div class="mnem"><b>Condición de ensayo:</b> el <span class="hl3">ayuno</span> es la condición más sensible para revelar diferencias entre formulaciones, y por eso los estudios comparativos de biodisponibilidad se conducen en general en ayunas.</div>
+</div></div>
+<div class="card c-orange full"><div class="card-header">✅ Engarce — el control regulatorio de esta variabilidad</div><div class="card-body">
+    La variabilidad que estos factores producen tiene un control regulatorio propio, la <b>bioequivalencia</b>. Compara la biodisponibilidad del medicamento genérico con la del de referencia por medio del <b>AUC</b> y la <b>Cmax</b>, y exige que el <b>intervalo de confianza del 90 %</b> del cociente de medias de ambos productos quede contenido en un intervalo de aceptación predefinido. En el ámbito veterinario, la guía armonizada <b>VICH GL52</b> fija ese criterio de aceptación para el AUC y la Cmax.
+    <div class="mnem"><b>Deslinde del temario:</b> los criterios numéricos de ese intervalo se estudian donde el temario los sitúa, en el tema de medicamentos genéricos y bioequivalencia. Aquí basta con el control y con los dos parámetros que compara.</div>
+</div></div>
+<div class="section-divider">Conclusión</div>
+<div class="card c-blue full"><div class="card-header">🎯 Síntesis</div><div class="card-body">
+<ul>
+<li><b>Objeto</b> — la farmacocinética describe el curso temporal del fármaco por los procesos LADME; la farmacodinamia, el efecto que produce.</li>
+<li><b>Parámetros</b> — el <span class="hl">AUC</span> y la <span class="hl2">Cmax</span> miden la exposición, el volumen de distribución gobierna la dosis de carga, el aclaramiento la de mantenimiento y la semivida la frecuencia.</li>
+<li><b>Biodisponibilidad</b> — magnitud que vertebra la intercambiabilidad, sensible a factores intrínsecos (especie, edad, genética, función de los órganos) y extrínsecos (formulación, vía, alimentos, interacciones).</li>
+<li><b>Control regulatorio</b> — la bioequivalencia compara el AUC y la Cmax dentro de un intervalo de aceptación predefinido, y garantiza que dos productos con el mismo principio activo se comporten de igual modo.</li>
+</ul>
+</div></div>
+</div>
+<p class="footer">Tema 30 ETGOA · Tercer ejercicio · Farmacocinética, parámetros básicos y factores de biodisponibilidad</p>
+</body></html>

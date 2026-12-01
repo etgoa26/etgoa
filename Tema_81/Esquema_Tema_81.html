@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 81</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  .access-bar { text-align: center; margin: 0 auto 24px; max-width: 1100px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+    background: linear-gradient(135deg,#1565c0,#0d47a1); color: #fff; font-weight: 700;
+    font-size: 0.82rem; padding: 11px 20px; border-radius: 24px; box-shadow: 0 3px 10px rgba(13,71,161,.28);
+    transition: transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size: 1.05rem; }
+  .access-btn .ab-sub { font-weight: 500; font-size: 0.72rem; opacity: .85; }
+</style></head>
+<body>
+<h1>🛡️ Tema 81 · Requisitos generales de seguridad y funcionamiento (Anexo I)</h1>
+<div class="subtitle"><b>Requisitos de seguridad y funcionamiento</b> de los productos sanitarios y de los productos sanitarios para diagnóstico <i>in vitro</i> · Requisitos generales · Requisitos relativos al diseño y a la fabricación · Requisitos relativos a la información proporcionada con el producto</div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco y regla rectora (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Requisitos generales (12')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Diseño y fabricación (20')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Información del producto (15')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Anexo de repaso (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_81.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 30 preguntas reales del primer ejercicio + los casos prácticos de etiquetado y de combinación fármaco-producto</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">🎯 Idea-fuerza: los requisitos generales de seguridad y funcionamiento son la llave del marcado CE</div>
+<div class="card-body">
+<div class="kv"><span class="k">Qué son</span><span class="v">Los <b>requisitos generales de seguridad y funcionamiento</b> (RGSF) son las exigencias esenciales del <span class="hl">Anexo I</span> del <b>Reglamento (UE) 2017/745, sobre los productos sanitarios</b> (MDR) y del <b>Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico <i>in vitro</i></b> (IVDR). Su cumplimiento, demostrado en la <span class="hl2">documentación técnica</span>, es la condición material del marcado CE.</span></div>
+<div class="kv"><span class="k">Tres capítulos</span><span class="v"><span class="hl3">Cap. I</span> requisitos generales · <span class="hl3">Cap. II</span> diseño y fabricación · <span class="hl3">Cap. III</span> información proporcionada con el producto. El orden del Anexo I es el orden del tema.</span></div>
+<div class="kv"><span class="k">Regla rectora</span><span class="v">La aplicación es <b>selectiva y justificada</b>: el fabricante determina en la documentación técnica qué requisitos se aplican a su producto y explica por qué los demás no resultan aplicables, según la <span class="hl">finalidad prevista</span>.</span></div>
+<div class="kv"><span class="k">Desarrollo técnico</span><span class="v"><b>Normas armonizadas</b> y <b>especificaciones comunes</b> de la Comisión. La presunción de conformidad alcanza a las monografías de la <span class="hl2">Farmacopea Europea</span> sobre suturas quirúrgicas y sobre la interacción entre medicamentos y los materiales de los productos que los contienen, cuando sus referencias se han publicado en el <b>Diario Oficial de la Unión Europea</b>.</span></div>
+<div class="mnem"><b>Mnemotécnico G-D-I:</b> <b>G</b>enerales → <b>D</b>iseño y fabricación → <b>I</b>nformación. La equiparación de las monografías de la Farmacopea Europea a las normas armonizadas se preguntó en 2023.</div>
+</div>
+</div>
+<div class="section-divider">I · Requisitos generales (Anexo I, Capítulo I)</div>
+<div class="card c-blue">
+<div class="card-header">⚖️ Principio matriz: relación beneficio-riesgo aceptable</div>
+<div class="card-body">
+<ul>
+<li><b>Requisito matriz</b> — los productos alcanzan el funcionamiento previsto por el fabricante y son, en condiciones normales de uso, aptos para su finalidad prevista, seguros y eficaces, sin comprometer el estado clínico ni la seguridad de pacientes y usuarios.</li>
+<li><b>Criterio último</b> — la <span class="hl">relación beneficio-riesgo aceptable</span>, valorada según el <span class="hl2">estado de la técnica generalmente reconocido</span>.</li>
+<li><b>Permanencia</b> — las características y el funcionamiento se mantienen durante la <b>vida útil</b> y durante el transporte y el almacenamiento, y los riesgos conocidos y los efectos secundarios indeseables se reducen al mínimo.</li>
+<li><b>Productos sin finalidad médica</b> — los del <span class="hl3">Anexo XVI</span> del MDR, como las lentes de contacto cosméticas y los equipos de liposucción, cumplen los requisitos de seguridad igual que los productos sanitarios.</li>
+</ul>
+<div class="mnem"><b>Definición que se pregunta:</b> «reducir los riesgos en la medida de lo posible» significa reducirlos tanto como sea posible <b>sin que la relación beneficio-riesgo se vea negativamente afectada</b>. Un producto que eliminara todo riesgo dejando de ser eficaz incumpliría el requisito.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔄 Sistema de gestión de riesgos</div>
+<div class="card-body">
+<p>El fabricante <b>establece, aplica, documenta y mantiene</b> un sistema de gestión de riesgos, entendido como <span class="hl">proceso iterativo continuo durante todo el ciclo de vida</span> del producto, con actualizaciones sistemáticas periódicas. Encadena cuatro tareas:</p>
+<ul>
+<li><b>Plan documentado</b> — un plan de gestión de riesgos para cada producto.</li>
+<li><b>Detectar y analizar</b> — los peligros conocidos y previsibles.</li>
+<li><b>Estimar y evaluar</b> — los riesgos del uso previsto y del <span class="hl2">uso indebido razonablemente previsible</span>.</li>
+<li><b>Eliminar o controlar</b> — y reevaluar el conjunto con el seguimiento poscomercialización.</li>
+</ul>
+<div class="mnem"><b>Eje más preguntado del tema:</b> seis preguntas entre las convocatorias de 2022 a 2025, en ambos Reglamentos. La opción falsa habitual limita la estimación al uso previsto y deja fuera el mal uso previsible, que es donde se concentra el daño real.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚠️ Orden de prioridad del control de riesgos</div>
+<div class="card-body">
+<div class="kv"><span class="k">1.º Diseño</span><span class="v">eliminar o reducir los riesgos en la medida de lo posible mediante un <span class="hl3">diseño y una fabricación seguros</span></span></div>
+<div class="kv"><span class="k">2.º Protección</span><span class="v"><span class="hl">medidas de protección</span> adecuadas, incluidas alarmas, frente a los riesgos que no puedan eliminarse</span></div>
+<div class="kv"><span class="k">3.º Información</span><span class="v"><span class="hl2">información de seguridad</span> —advertencias, precauciones, contraindicaciones— y, en su caso, formación a los usuarios</span></div>
+<div class="kv"><span class="k">Cierre</span><span class="v">el fabricante informa de los <b>riesgos residuales</b></span></div>
+<div class="mnem"><b>Mnemotécnico D-P-I:</b> <b>D</b>iseño → <b>P</b>rotección → <b>I</b>nformación, y después los riesgos residuales comunicados. Rige la <b>seguridad inherente primero</b>: la información y la formación son el último recurso.</div>
+</div>
+</div>
+<div class="section-divider">II · Requisitos relativos al diseño y la fabricación (Anexo I, Capítulo II)</div>
+<div class="card c-indigo full">
+<div class="card-header">🧩 Catálogo de requisitos técnicos del MDR, agrupados por tipo de riesgo</div>
+<div class="card-body">
+<p>Cada bloque opera «cuando proceda», según la naturaleza del producto:</p>
+<table class="via-table">
+<tr><th>Bloque</th><th>Contenido nuclear</th></tr>
+<tr><td><b>Propiedades químicas, físicas y biológicas</b></td><td>materiales, biocompatibilidad, contaminantes y residuos, <span class="hl">sustancias peligrosas</span></td></tr>
+<tr><td><b>Infección y contaminación microbiana</b></td><td>productos estériles y su envase</td></tr>
+<tr><td><b>Sustancias medicinales o absorbibles</b> · <b>materiales de origen biológico</b></td><td>verificación por analogía con el código de medicamentos; origen humano, animal o microbiano</td></tr>
+<tr><td><b>Fabricación e interacción con el entorno</b></td><td>combinaciones, compatibilidad electromagnética, incendio y explosión, eliminación segura</td></tr>
+<tr><td><b>Función de diagnóstico o medición</b></td><td>exactitud y precisión de la medida</td></tr>
+<tr><td><b>Protección contra las radiaciones</b></td><td>exposición reducida y radiaciones intencionadas controlables</td></tr>
+<tr><td><b>Sistemas electrónicos programables y programas informáticos</b></td><td>repetibilidad, ciclo de vida del desarrollo, seguridad de la información</td></tr>
+<tr><td><b>Productos activos</b> · <b>implantables activos</b></td><td>fuentes de energía y <span class="hl2">requisitos particulares de los implantables activos</span></td></tr>
+<tr><td><b>Riesgos mecánicos y térmicos</b> · <b>suministro de energía o sustancias</b> · <b>profanos</b></td><td>protección física y uso seguro por usuarios legos</td></tr>
+</table>
+<div class="mnem"><b>Frontera preguntada en 2025:</b> las <b>características del funcionamiento clínico y analítico</b> quedan fuera de los requisitos de diseño y fabricación del MDR y pertenecen al <span class="hl">IVDR</span>. Sí lo son los implantables activos, la fabricación e interacción con el entorno y la protección contra las radiaciones.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">☠️ Sustancias peligrosas: umbral y justificación</div>
+<div class="card-body">
+<ul>
+<li><b>Productos afectados</b> — los invasivos y los que administran o almacenan medicamentos o líquidos corporales.</li>
+<li><b>Sustancias</b> — carcinógenas, mutágenas o tóxicas para la reproducción (CMR) de categoría 1A o 1B y alteradores endocrinos de categoría 1.</li>
+<li><b>Umbral</b> — concentración superior al <span class="hl2">0,1 % en peso/peso</span>, admisible solo <b>cuando esté justificado</b>.</li>
+<li><b>Contenido de la justificación</b> — exposición del paciente, alternativas disponibles e impacto sobre grupos vulnerables.</li>
+<li><b>Consecuencia</b> — la presencia sobre el umbral obliga además a <span class="hl">etiquetarla</span>.</li>
+</ul>
+<div class="mnem"><b>Regla de lectura:</b> umbral, justificación y etiquetado. El régimen es condicionado, y la opción que lo presenta como prohibición absoluta es la falsa (preguntado en 2023).</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🧪 Esterilidad: el envase forma parte del producto</div>
+<div class="card-body">
+<ul>
+<li><b>Exigencia</b> — diseño, fabricación y acondicionamiento por <span class="hl">métodos validados</span>, de modo que el producto sea estéril al introducirse en el mercado y permanezca así salvo deterioro del envase.</li>
+<li><b>Integridad visible</b> — la del envase debe ser claramente evidente para el usuario final.</li>
+<li><b>Validación frente a control</b> — la esterilización se valida y no se comprueba lote a lote sobre el producto final.</li>
+<li><b>Doble versión</b> — cuando el mismo producto se vende estéril y sin esterilizar, el etiquetado distingue ambas presentaciones, además del símbolo de estéril.</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">💻 Programas informáticos y sistemas electrónicos programables</div>
+<div class="card-body">
+<ul>
+<li><b>Exigencia central</b> — <span class="hl">repetibilidad, fiabilidad y funcionamiento</span> en consonancia con el uso previsto, tanto en los productos que incorporan esos sistemas como en el programa que es producto por sí mismo.</li>
+<li><b>Estado de la técnica</b> — principios de ciclo de vida del desarrollo, gestión de los riesgos <span class="hl2">incluida la seguridad de la información</span>, verificación y validación.</li>
+<li><b>Plataformas móviles</b> — el diseño tiene en cuenta sus características, como el tamaño y el contraste de pantalla, y los factores externos de uso.</li>
+<li><b>Requisitos mínimos</b> — el fabricante fija los de soporte físico, red y ciberseguridad.</li>
+</ul>
+<div class="mnem"><b>Preguntado en 2024:</b> la seguridad de la información se enuncia dentro de la gestión de riesgos del ciclo de vida del programa, no como un bloque separado.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">☢️ Protección contra las radiaciones</div>
+<div class="card-body">
+<ul>
+<li><b>Regla general</b> — la exposición se reduce en toda la medida de lo posible <span class="hl">sin restringir los niveles terapéuticos o diagnósticos</span>.</li>
+<li><b>Radiaciones intencionadas</b> — controlables por el usuario y señalizadas con indicadores visuales o alarmas sonoras.</li>
+<li><b>Exigencia informativa</b> — las instrucciones de uso de los productos que emitan radiaciones peligrosas o potencialmente peligrosas detallan la <span class="hl2">naturaleza de la radiación emitida</span>, los medios de protección del paciente y del usuario y las formas de evitar usos indebidos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🫀 Productos implantables activos: requisitos particulares</div>
+<div class="card-body">
+<p>Se diseñarán y fabricarán de forma que se eliminen o minimicen en la medida de lo posible:</p>
+<ul>
+<li><b>Fuentes de energía</b> — con especial atención, en el caso de la electricidad, al <span class="hl">aislamiento, las corrientes de fuga y el sobrecalentamiento</span>.</li>
+<li><b>Tratamiento médico</b> — riesgos derivados del uso de desfibriladores o de equipos quirúrgicos de alta frecuencia.</li>
+<li><b>Mantenimiento y calibración imposibles</b> — aumento excesivo de corrientes de fuga, envejecimiento de los materiales, calor excesivo y pérdida de exactitud de los mecanismos de medición o control.</li>
+<li><b>Compatibilidad y energía</b> — compatibilidad con las sustancias que administren y <b>fiabilidad de la fuente de energía</b>.</li>
+<li><b>Código de identificación</b> — identifica inequívocamente el producto —en particular el tipo y su año de fabricación— y al fabricante, y su <span class="hl2">lectura es posible sin recurrir a una intervención quirúrgica</span>.</li>
+</ul>
+<div class="mnem"><b>Cuatro convocatorias seguidas.</b> Las falsas se construyen trayendo requisitos de otras secciones: las <b>vibraciones</b> son riesgo mecánico y el <b>error del usuario</b> al interpretar resultados pertenece a los productos para profanos.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">💉 Combinación fármaco-producto</div>
+<div class="card-body">
+<ul>
+<li><b>Producto integrado</b> — cuando el producto que administra un medicamento y el medicamento forman un único producto integrado no reutilizable, el conjunto se regula como <span class="hl">medicamento</span>.</li>
+<li><b>Reserva del MDR</b> — se aplican los requisitos generales de seguridad y funcionamiento pertinentes del Anexo I en lo relativo a la <span class="hl2">seguridad y el funcionamiento de la parte que constituye el producto sanitario</span>.</li>
+<li><b>Acción accesoria</b> — cuando la sustancia incorporada actúa de forma accesoria, su calidad, seguridad y utilidad se verifican por analogía con el Anexo I de la <b>Directiva 2001/83/CE, código comunitario sobre medicamentos de uso humano</b>: los métodos que sostienen el <span class="hl3">Módulo 3 del Documento Técnico Común</span> (CTD).</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">🔬 <span>Especificidad del diagnóstico <i>in vitro</i>: el funcionamiento define el producto</span></div>
+<div class="card-body">
+<p>En el IVDR el Capítulo II se llama <b>requisitos relativos al funcionamiento, diseño y fabricación</b>, y se abre con las características del funcionamiento en dos planos:</p>
+<div class="duo">
+<div class="duo-box"><h4>Funcionamiento analítico</h4>sensibilidad y especificidad analíticas, veracidad, precisión, exactitud, límites de detección y de cuantificación, rango de medida, linealidad y <span class="hl">valor de corte</span></div>
+<div class="duo-box"><h4>Funcionamiento clínico</h4>sensibilidad y especificidad diagnósticas, <span class="hl2">valor predictivo positivo</span> (VPP) y <span class="hl2">valor predictivo negativo</span> (VPN) y cociente de verosimilitud</div>
+</div>
+<ul>
+<li><b>Evaluación del funcionamiento</b> — exigible en todos los casos: la conformidad se confirma con datos sobre validez científica y funcionamiento analítico y clínico que aporten pruebas clínicas suficientes.</li>
+<li><b>Trazabilidad metrológica</b> — cuando el resultado depende de calibradores o materiales de control, sus valores asignados se anclan en <span class="hl3">procedimientos de medición de referencia o materiales de referencia de orden metrológico superior</span>.</li>
+<li><b>Entornos reales</b> — se comprueba el funcionamiento obtenido por profanos en los productos para autodiagnóstico y el obtenido en el domicilio del paciente, los servicios de urgencias o las ambulancias.</li>
+<li><b>Autodiagnóstico y lugar de asistencia</b> — habilidades del usuario previsto, información de fácil comprensión, reducción del riesgo de error en la manipulación del producto y de la muestra y, cuando sea factible, procedimiento de verificación con advertencia si el resultado no es válido.</li>
+<li><b>Especificaciones comunes</b> — cuando la norma armonizada no basta, la Comisión las adopta por reglamento de ejecución, como el <b>Reglamento de Ejecución (UE) 2022/1107</b> para determinados productos de clase D.</li>
+</ul>
+<div class="mnem"><b>Matiz preguntado en 2024:</b> el <b>nivel de formación, cualificaciones o experiencia</b> exigido al usuario se precisa solo en las pruebas diagnósticas en el lugar de asistencia al paciente, donde quien maneja el producto es un profesional sanitario, y no en el autodiagnóstico.</div>
+</div>
+</div>
+<div class="section-divider">III · Información proporcionada con el producto (Anexo I, Capítulo III)</div>
+<div class="card c-slate full">
+<div class="card-header">📦 Tres soportes de la información</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>Etiqueta</h4>datos tasados de identificación, seguridad y trazabilidad</div>
+<div class="trio-box"><h4>Envase</h4>en especial el que mantiene el estado estéril, con datos propios</div>
+<div class="trio-box"><h4>Instrucciones de uso</h4>desarrollan lo que la etiqueta no puede contener</div>
+</div>
+<p>Medio, formato, contenido, legibilidad y ubicación son apropiados al producto, a su finalidad prevista y a los conocimientos del usuario previsto. La información puede figurar en el producto, en el embalaje o en las instrucciones, y se expresa preferentemente con <span class="hl">símbolos internacionalmente reconocidos</span> ajustados a normas armonizadas.</p>
+<div class="mnem"><b>Regla de alivio:</b> los productos de <span class="hl2">clase I y de clase IIa</span> pueden no requerir instrucciones de uso cuando puedan utilizarse con seguridad sin ellas.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🏷️ Contenido de la etiqueta</div>
+<div class="card-body">
+<ul>
+<li><b>Denominación</b> — o nombre comercial, información para identificar el producto y el contenido del embalaje y, si no es evidente, la finalidad prevista.</li>
+<li><b>Fabricante</b> — nombre y domicilio social y, si está fuera de la Unión, los del representante autorizado.</li>
+<li><b>Lote o serie</b> — precedido de la mención correspondiente o de un símbolo equivalente.</li>
+<li><b>Soporte de la identificación única</b> — el de la identificación única del producto (UDI).</li>
+<li><b>Fecha límite</b> — de utilización o implantación segura, al menos en <span class="hl">año y mes</span>; en su defecto, la fecha de fabricación, que puede ir en el número de lote o de serie si resulta claramente identificable.</li>
+<li><b>Almacenamiento</b> — condiciones específicas de almacenamiento o manipulación.</li>
+<li><b>Estado estéril</b> — indicación del estado y del método de esterilización.</li>
+<li><b>Advertencias</b> — las precauciones que deban conocerse de inmediato.</li>
+<li><b>Sustancias y tejidos</b> — sustancia medicinal incorporada, incluidos derivados de sangre o plasma humanos, células o tejidos de origen humano, o de origen animal cubiertos por el <b>Reglamento (UE) 722/2012</b>.</li>
+<li><b>Menciones</b> — «producto sanitario» y, en su caso, «producto a medida» o «exclusivamente para investigaciones clínicas».</li>
+<li><b>Implantables</b> — número de serie en los implantables activos; número de serie o de lote en los demás implantables.</li>
+</ul>
+<div class="mnem"><b>Trampa de tres convocatorias:</b> en un <b>producto de un solo uso reprocesado</b> la etiqueta indica esa condición, el <span class="hl3">número de ciclos de reprocesamiento ya efectuados</span> y las limitaciones sobre ese número. La fecha de fabricación se ofrece como falso dato propio de este supuesto.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🧊 Envase estéril: datos propios</div>
+<div class="card-body">
+<ul>
+<li><b>Reconocimiento</b> — indicación que permita reconocerlo como envase estéril y declaración de que el producto está en estado estéril.</li>
+<li><b>Método</b> — el de esterilización.</li>
+<li><b>Fabricante</b> — nombre y dirección.</li>
+<li><b>Descripción</b> — la del producto.</li>
+<li><b>Fechas</b> — <span class="hl">mes y año de fabricación</span> y fecha límite de utilización o implantación segura, al menos en año y mes.</li>
+<li><b>Aviso</b> — instrucción de consultar las instrucciones de uso si el envase estéril está dañado o se ha abierto involuntariamente.</li>
+<li><b>Menciones</b> — en su caso, «producto a medida» o «exclusivamente para investigaciones clínicas».</li>
+</ul>
+<div class="mnem"><b>Mnemotécnico RE-ME-FA-DE-FE-FE-AV:</b> <b>RE</b>conocimiento, <b>ME</b>todo, <b>FA</b>bricante, <b>DE</b>scripción, <b>FE</b>cha de fabricación, <b>FE</b>cha límite, <b>AV</b>iso de envase dañado. Los datos del envase estéril y los de la etiqueta exterior no coinciden.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📘 Instrucciones de uso</div>
+<div class="card-body">
+<ul>
+<li><b>Finalidad prevista</b> — con indicaciones y contraindicaciones y los pacientes y usuarios previstos.</li>
+<li><b>Beneficios clínicos</b> — cuando proceda, los esperados y el enlace al <span class="hl">resumen de seguridad y funcionamiento clínico</span>.</li>
+<li><b>Funcionamiento y riesgos</b> — características de funcionamiento, riesgos residuales y efectos secundarios indeseables.</li>
+<li><b>Manejo</b> — preparación —esterilización, montaje, calibración—, mantenimiento y eliminación segura.</li>
+<li><b>Relación con la etiqueta</b> — reproducen parte de sus datos, <span class="hl2">salvo el soporte de la identificación única</span>, y forman parte de la documentación técnica del Anexo II del MDR.</li>
+<li><b>Formato electrónico</b> — el <b>Reglamento de Ejecución (UE) 2021/2226</b> lo permite para los productos destinados a usuarios profesionales y obliga a entregar en papel las dirigidas a profanos cuando sea razonablemente previsible que estos también usen el producto.</li>
+</ul>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🧫 <span>Información en el diagnóstico <i>in vitro</i></span></div>
+<div class="card-body">
+<ul>
+<li><b>Elementos propios</b> — principio del ensayo, calibradores y materiales de control, interferencias, manipulación de muestras y datos del funcionamiento.</li>
+<li><b>Finalidad prevista</b> — comprende qué detecta o mide el producto, su función, si es automatizado, si es cualitativo o cuantitativo, el tipo de muestras y la población destinataria. El <span class="hl">principio del ensayo se declara aparte</span> y queda fuera de ella.</li>
+<li><b>Resumen sobre seguridad y funcionamiento</b> — lo elabora el fabricante para los productos de las <span class="hl2">clases C y D</span> no destinados a estudios del funcionamiento, con el resumen de la evaluación del funcionamiento y el seguimiento del funcionamiento poscomercialización.</li>
+<li><b>Circuito del resumen</b> — el <b>organismo notificado</b> lo valida y lo carga en <span class="hl3">Eudamed</span>, y el fabricante lo menciona en la etiqueta o en las instrucciones de uso.</li>
+</ul>
+<div class="mnem"><b>Preguntado en 2024:</b> la información que NO forma parte de la finalidad prevista es el principio del ensayo. El resumen sobre seguridad y funcionamiento se preguntó en 2022.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🇪🇸 Engarce nacional: régimen lingüístico</div>
+<div class="card-body">
+<ul>
+<li><b>Reparto</b> — el MDR fija el contenido de la información y remite a los Estados el régimen lingüístico.</li>
+<li><b>Productos sanitarios</b> — el <b>Real Decreto 192/2023, de productos sanitarios</b>, dispone que en el momento de la puesta en servicio los datos e informaciones del Anexo I del MDR figuren <span class="hl">al menos en castellano</span>.</li>
+<li><b>Diagnóstico <i>in vitro</i></b> — el <b>Real Decreto 942/2025, de productos sanitarios para diagnóstico <i>in vitro</i></b>, que sustituye al Real Decreto 1662/2000, contiene previsión equivalente.</li>
+<li><b>Implantes</b> — la información de los productos implantables y la tarjeta de implante se entregan al paciente también en castellano.</li>
+<li><b>Autoridad competente</b> — la <span class="hl2">Agencia Española de Medicamentos y Productos Sanitarios</span> (AEMPS).</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexo de repaso · material de apoyo</div>
+<div class="card c-slate full">
+<div class="card-header">✅ Listas de comprobación para los supuestos de etiquetado</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Etiqueta del producto sanitario</h4>Denominación; identificación del producto y contenido; fabricante y domicilio, con el representante autorizado si procede; sustancia medicinal, tejidos humanos o animales incorporados; etiquetado de sustancias CMR o alteradores endocrinos; lote o serie; soporte de la identificación única; fecha límite de uso o, en su defecto, fecha de fabricación; condiciones de almacenamiento; estado estéril y método de esterilización; advertencias; producto de un solo uso; producto reprocesado con el número de ciclos; producto a medida; mención de producto sanitario; composición cualitativa y cuantitativa en los productos de sustancias; número de serie en los implantables activos.</div>
+<div class="duo-box"><h4>Envase estéril</h4>Reconocimiento como envase estéril; declaración del estado estéril; método de esterilización; nombre y dirección del fabricante; descripción del producto; mes y año de fabricación; fecha límite de uso seguro; instrucción de consultar las instrucciones de uso si el envase está dañado o abierto.</div>
+</div>
+<ul>
+<li><b>Control del marcado CE</b> — en los productos cuya evaluación de la conformidad exige la intervención de un organismo notificado, el marcado CE va seguido del <span class="hl">número de identificación de ese organismo</span>.</li>
+<li><b>Ausencias típicas en la etiqueta</b> — número del organismo notificado, soporte de la identificación única, indicación del estado estéril en el estuche y mención de la sustancia medicinal incorporada.</li>
+<li><b>Ausencias típicas en el envase</b> — fabricante, descripción del producto y aviso de envase dañado.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan full">
+<div class="card-header">🧾 Especificaciones comunes de los productos de clase D</div>
+<div class="card-body">
+<p>El <b>Reglamento de Ejecución (UE) 2022/1107</b> fija requisitos generales de funcionamiento para los marcadores del virus de la inmunodeficiencia humana (VIH), del virus linfotrópico de células T humanas (HTLV), de las hepatitis, del citomegalovirus, de <i>Treponema pallidum</i> y de <i>Trypanosoma cruzi</i>, y para los grupos sanguíneos:</p>
+<ul>
+<li><b>Comparación directa</b> — las características de funcionamiento se determinan frente a un producto que responda al estado actual de la técnica, con marcado CE si está comercializado.</li>
+<li><b>Resultados discrepantes</b> — se resuelven evaluando la muestra en otros productos, usando métodos o marcadores alternativos, revisando el estado clínico y el diagnóstico del paciente o analizando <span class="hl">muestras de seguimiento</span>.</li>
+<li><b>Población de estudio</b> — equivalente a la población europea.</li>
+<li><b>Liberación de lotes</b> — los ensayos del fabricante para análisis de primera línea incluyen al menos <span class="hl2">100 muestras</span> negativas al analito.</li>
+<li><b>Autodiagnóstico</b> — cumple los mismos requisitos que los productos análogos para uso profesional.</li>
+<li><b>Sustancias interferentes</b> — las selecciona el fabricante según la composición de los reactivos y la configuración del producto.</li>
+</ul>
+<div class="mnem"><b>Dos falsas que se repiten:</b> analizar otro tipo de muestras queda fuera de los métodos previstos para las discrepancias, y el <b>virus del Ébola</b> carece de especificaciones comunes. Tres preguntas entre 2023 y 2024.</div>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">📊 Sensibilidad y especificidad: analítica frente a clínica</div>
+<div class="card-body">
+<p>El <b>funcionamiento analítico</b> mira a la molécula: la capacidad del producto para detectar o medir correctamente un analito concreto. El <b>funcionamiento clínico</b> mira al paciente: la capacidad de producir resultados correlacionados con un estado clínico o fisiológico en función de la población de referencia y del usuario previsto.</p>
+<ul>
+<li><b>Sensibilidad analítica</b> — cuán poco analito basta para que la prueba lo detecte; en la práctica se expresa como <span class="hl">límite de detección</span>. Una prueba que detecta a partir de 15 UI/ml es analíticamente más sensible que la que necesita 50 UI/ml.</li>
+<li><b>Especificidad analítica</b> — que la prueba mida solo el analito diana; se demuestra con estudios de <b>interferencias</b> —bilirrubina, hemoglobina, lípidos, fármacos— y de <b>reactividad cruzada</b>.</li>
+<li><b>Sensibilidad diagnóstica</b> — capacidad de detectar la presencia del marcador asociado a una enfermedad: verdaderos positivos entre el total de enfermos.</li>
+<li><b>Especificidad diagnóstica</b> — capacidad de reconocer su ausencia: verdaderos negativos entre el total de sanos.</li>
+<li><b>Validez científica</b> — la asociación del analito con un estado clínico o fisiológico, que el IVDR exige antes que nada.</li>
+</ul>
+<div class="mnem"><b>Ejemplo trabajado.</b> Cribado con sensibilidad diagnóstica del <span class="hl3">95 %</span> y especificidad diagnóstica del <span class="hl3">98 %</span> sobre 1.000 personas en una población con prevalencia del <span class="hl3">2 %</span>: valor predictivo positivo <b>49 %</b> y valor predictivo negativo <b>99,9 %</b>. Los valores predictivos <b>dependen de la prevalencia</b> y la sensibilidad y la especificidad no: con prevalencia del 20 % el valor predictivo positivo superaría el 90 %.</div>
+<div class="mnem"><b>Cociente de verosimilitud.</b> Probabilidad de un resultado en quien presenta el estado clínico frente a la probabilidad del mismo resultado en quien no lo presenta. Con esos datos: positivo 47,5 y negativo 0,05. No depende de la prevalencia y permite actualizar la probabilidad previa del paciente. Un cociente positivo por encima de 10 y uno negativo por debajo de 0,1 se consideran clínicamente decisivos.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🔗 Trazabilidad metrológica: la cadena de calibración</div>
+<div class="card-body">
+<p>«De orden metrológico superior» significa situado más arriba en la cadena, más cerca del patrón de referencia y con menor incertidumbre. La cadena desciende así:</p>
+<ul>
+<li><b>Patrón primario</b> — patrón o procedimiento de medición de referencia primario, referido en su caso a la unidad del Sistema Internacional o a un patrón internacional de la Organización Mundial de la Salud.</li>
+<li><b>Material certificado</b> — material de referencia certificado, con su incertidumbre declarada.</li>
+<li><b>Calibrador maestro</b> — el del fabricante, calibrado frente al anterior.</li>
+<li><b>Calibrador de trabajo</b> — el que se suministra con el producto y se usa en el laboratorio.</li>
+<li><b>Resultado del paciente</b> — último eslabón, con la incertidumbre acumulada.</li>
+</ul>
+<div class="mnem"><b>Consecuencia práctica:</b> la <span class="hl">conmutabilidad de los resultados</span>. Cuando dos fabricantes anclan sus calibradores en el mismo escalón superior, los valores de un paciente son comparables entre laboratorios y a lo largo del tiempo.</div>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">📚 Marco normativo del tema</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Norma</th><th>Contenido en el tema</th></tr>
+<tr><td><b>Reglamento (UE) 2017/745 (MDR)</b></td><td>Productos sanitarios. Requisitos generales de seguridad y funcionamiento en el <b>Anexo I</b>, capítulos I a III</td></tr>
+<tr><td><b>Reglamento (UE) 2017/746 (IVDR)</b></td><td>Productos sanitarios para diagnóstico <i>in vitro</i>. Anexo I con el funcionamiento analítico y clínico y la trazabilidad metrológica</td></tr>
+<tr><td><b>Reglamento de Ejecución (UE) 2022/1107</b></td><td>Especificaciones comunes de determinados productos de clase D</td></tr>
+<tr><td><b>Reglamento de Ejecución (UE) 2021/2226</b></td><td>Instrucciones de uso en formato electrónico</td></tr>
+<tr><td><b>Reglamento (UE) 722/2012</b></td><td>Productos en cuya elaboración se utilizan tejidos de origen animal, mencionados en la etiqueta</td></tr>
+<tr><td><b>Directiva 2001/83/CE</b></td><td>Código comunitario sobre medicamentos de uso humano: verificación de la sustancia de acción accesoria</td></tr>
+<tr><td><b>Real Decreto 192/2023</b></td><td>Productos sanitarios: AEMPS como autoridad competente y régimen lingüístico</td></tr>
+<tr><td><b>Real Decreto 942/2025</b></td><td>Productos sanitarios para diagnóstico <i>in vitro</i>: sustituye al Real Decreto 1662/2000</td></tr>
+<tr><td><b>Normas armonizadas y Farmacopea Europea</b></td><td>Presunción de conformidad; monografías de suturas quirúrgicas y de interacción entre medicamentos y materiales</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🧠 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>Los requisitos generales de seguridad y funcionamiento del Anexo I son exigencias esenciales, y su cumplimiento demostrado en la documentación técnica es la llave del <span class="hl">marcado CE</span>.</li>
+<li>El Capítulo I parte de la relación beneficio-riesgo aceptable y la concreta en la gestión de riesgos con el orden <span class="hl2">diseño → protección → información</span>.</li>
+<li>El Capítulo II proyecta esos principios sobre el diseño y la fabricación: catálogo por tipo de riesgo en el MDR y funcionamiento analítico y clínico en el IVDR.</li>
+<li>El Capítulo III cierra con la etiqueta, el envase estéril y las instrucciones de uso; en España, al menos en castellano.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 81 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (UE) 2017/745 (MDR) · Reglamento (UE) 2017/746 (IVDR) · Reglamento de Ejecución (UE) 2022/1107 · Reglamento de Ejecución (UE) 2021/2226 · Reglamento (UE) 722/2012 · Directiva 2001/83/CE · Real Decreto 192/2023 · Real Decreto 942/2025.</p>
+</body></html>

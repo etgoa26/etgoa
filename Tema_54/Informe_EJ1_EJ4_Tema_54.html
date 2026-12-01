@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 54 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05);font-size:.88rem}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.85rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.79rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0;font-size:.89rem}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 54 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Red Europea de Laboratorios Oficiales de Control de Medicamentos de uso humano. Principales actividades. Programas de control de medicamentos comercializados en Europa. Técnicas analíticas utilizadas para la identificación y cuantificación de componentes en medicamentos y en sustancias de uso farmacéutico.»</div>
+<div class="meta">Informe EJ1/EJ4 + modelo de respuesta + control de cobertura · Área de origen: Química y Tecnología Farmacéutica (recorte moderado)</div>
+</header>
+<p class="lead">Tres cosas. Segundo, analiza los <b>tres casos EJ4</b> del área y resuelve, con fundamento normativo citado, las <b>once sub-preguntas</b> que tocan el Tema 54. Tercero, comprueba <b>qué se puede responder con el modelo actual</b> y qué pertenece a otros temas del temario vigente.</p>
+<div class="note"><b>Hallazgo que conviene interiorizar antes de seguir.</b> En el EJ4 del área de Química, el <b>bloque final del caso —preguntas 7 a 10— es sistemáticamente Tema 54</b>: el caso lleva al opositor del expediente de registro al <b>Laboratorio Oficial de Control</b> (campaña de control de mercado, norma de acreditación de laboratorios, patrones de referencia, técnica analítica). Ocurrió en 2022 (P9–P10), en 2023 (P7, P8 y P10) y en 2024 (P7–P10). La P9 de 2023, sobre cómo declarar los resultados de impurezas, pertenece al tema 51 aunque el escenario sea el laboratorio oficial.</div>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① La Red Europea de OMCL: qué es y quién la gobierna</h4>Creada en <span class="hl">1994</span> por la <b>Comisión de la UE y el Consejo de Europa</b>; la <b>EDQM</b> la asume en <span class="hl">1995</span> y ejerce su <b>secretaría y coordinación</b>. Se denomina <b>GEON</b>. Financiación parcial de la Comisión Europea. La EDQM es órgano del <b>Consejo de Europa</b>, <span class="hl2">no de la UE</span> —no confundir con la EMA—. Ensayo <b>independiente del fabricante</b>, sin conflicto de interés. En España, el LOC es la <b>AEMPS</b>. Límite de competencias: <span class="hl2">dirigir el ICH NO es función de la red ni de la EDQM</span>.</div>
+<div class="card a"><h4>② Principales actividades y garantía de competencia técnica</h4><b>Estudios de vigilancia de mercado (MSS)</b> con enfoque basado en el riesgo; <b>programa de gestión de calidad (QM)</b> y <b>ensayos de aptitud (PTS)</b>; grupos de trabajo (principios activos, <b>falsificados e ilegales</b>, reservas estratégicas, terapia génica, <b>nitrosaminas</b>). Detrás de todo ello: <span class="hl">acreditación ISO/IEC 17025</span> e <b>intercomparaciones</b> como prueba de competencia técnica. <span class="hl2">Aquí está el grueso del EJ4.</span></div>
+<div class="card p"><h4>③ Programas de control del mercado europeo</h4><b>CAP Sampling &amp; Testing</b> (autorizados por procedimiento centralizado; la <span class="hl">EMA coordina</span> y decide los productos, la EDQM hace de secretaría y los OMCL ensayan); <b>MRP/DCP</b> post-comercialización; <b>OCABR</b>, control <span class="hl2">previo</span> a la comercialización de vacunas vivas, inmunológicos de programas de inmunización y hemoderivados, con examen a concluir en <span class="hl">60 días</span>. Reconocimiento mutuo del resultado en todo el EEE.</div>
+<div class="card t"><h4>④ Técnicas analíticas: identificar y cuantificar</h4><b>Identificación</b>: IR y NIR (también polimorfismo y control en proceso), UV-Vis, TLC, HPLC, GC, acoplamientos a masas (LC-MS, GC-MS, LC-HRMS), RMN, DRX. <b>Cuantificación</b>: <span class="hl">HPLC con detector UV-Vis</span> como respuesta típica, valoración volumétrica, espectrofotometría, y <b>ICP-MS</b> para impurezas elementales. Ojo a lo que <span class="hl2">NO</span> hace cada técnica: NIR no da temperatura de cristalización; TGA es termogravimetría (una <b>balanza</b>), no identifica principio activo.</div>
+<div class="card g"><h4>Conceptos transversales (la frontera con otros temas)</h4><b>Validación vs. verificación</b>: método nuevo del OMCL → <span class="hl">validación formal</span>; método de Farmacopea usado en su alcance → verificación. <b>Patrones</b>: primario (CRS, EDQM) vs. secundario. <b>Idoneidad del sistema</b> (SST). Los parámetros de validación en sí (exactitud, precisión, robustez) son <b>Tema 48</b>; los umbrales de impurezas, <b>Tema 51</b>; la Farmacopea como institución, <b>Tema 43</b>.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Preguntas reales agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se revela la correcta). Botón <b>↻ Reintentar</b> para repetir. La clave sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<p class="legend">Calibración: la única pregunta del examen ya fusionado (<b>2025 · Garantías</b>) mide el eje ③ (OCABR) —señal de dónde está el núcleo—.</p>
+<h3>Eje ① · La red, su origen y su gobierno</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q96 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La red Europea de Laboratorios Oficiales de Control de Medicamentos (OMCL) fue creada en 1994 por:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La Comisión de la Unión Europea y el Consejo de Europa</button>
+<button onclick="qz(this)">B) La Red de Jefes de Agencias y el Consejo de Europa</button>
+<button onclick="qz(this)">C) La Red de Jefes de Agencias y la Comisión de la Unión Europea</button>
+<button onclick="qz(this)">D) La Organización Mundial de la Salud y la Comisión de la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Dato de apertura del modelo: la decisión es de <b>26 de mayo de 1994</b> y la EDQM la asume en 1995.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q90 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes organizaciones hace las funciones de secretaría en la Red Europea de Laboratorios Oficiales de Control de Medicamentos (OMCL):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) EMA, Agencia Europea de Medicamentos</button>
+<button data-correct="1" onclick="qz(this)">B) EDQM, Dirección Europea para la Calidad de los Medicamentos y la Atención Sanitaria</button>
+<button onclick="qz(this)">C) Comisión de Farmacopea Europea</button>
+<button onclick="qz(this)">D) HMA, Red de Jefes de Agencias</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Distractor clásico: la <b>EMA coordina el programa CAP</b> (eje ③), pero la secretaría de la red es de la EDQM.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q94 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">No es competencia de la red Europea de Laboratorios Oficiales de Control de Medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Organizar estudios de vigilancia de mercado</button>
+<button onclick="qz(this)">B) Organizar estudios colaborativos de evaluación de la calidad</button>
+<button data-correct="1" onclick="qz(this)">C) Dirigir el Consejo Internacional para la Armonización de Requisitos Técnicos para Productos Farmacéuticos de Uso Humano (ICH)</button>
+<button onclick="qz(this)">D) Armonizar métodos analíticos dentro de la red</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta de <b>límite de competencias</b>: la red ejecuta control analítico y armoniza métodos <i>en su seno</i>; no elabora ni dirige las guías ICH.</div>
+</div>
+
+
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q28 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La Red Europea de Laboratorios Oficiales de Control de Medicamentos (OMCL), está encuadrada y depende de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Organización Mundial de la Salud (OMS)</button>
+<button onclick="qz(this)">B) La Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">C) El Consejo Europeo</button>
+<button data-correct="1" onclick="qz(this)">D) La Dirección Europea para la Calidad de Medicamentos y Servicios Sanitarios (EDQM)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Actividades y competencia técnica del laboratorio</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q103 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de EDQM, PA/PH/OMCL (13) 82 R5 “Validation/Verification of Analytical Procedures”, los nuevos métodos analíticos desarrollados en los laboratorios pertenecientes a la Red Europea de Laboratorios Oficiales de Control de Medicamentos (OMCL):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No requieren una validación formal</button>
+<button data-correct="1" onclick="qz(this)">B) Requieren una validación formal</button>
+<button onclick="qz(this)">C) Requieren una validación formal si los métodos están publicados en Farmacopea Europea</button>
+<button onclick="qz(this)">D) Es suficiente con llevar a cabo la verificación del método en las condiciones de uso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La regla en dos líneas: <b>método nuevo del OMCL → validación formal; método de Farmacopea en su alcance → verificación</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (adicional) · Química y Tecnología Farmacéutica · Q99 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Un laboratorio oficial de control de la Unión Europea, está obligado a validar un método que se encuentra descrito en farmacopea europea?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No, en ningún caso</button>
+<button data-correct="1" onclick="qz(this)">B) Sólo cuando se utilice fuera de su alcance previsto o sea modificado</button>
+<button onclick="qz(this)">C) Sí, siempre debe hacerse una validación completa de un método antes de uso</button>
+<button onclick="qz(this)">D) No es necesario validar ningún método</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Es la otra mitad de la regla anterior, y viene literalmente de la norma de acreditación: se validan los métodos <b>no normalizados</b>, los <b>desarrollados por el laboratorio</b> y los <b>normalizados usados fuera de su alcance previsto o modificados</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (adicional) · Medicamentos Biológicos · Q111 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un Laboratorio Oficial de Control que esté organizado con un sistema de garantía de calidad acorde a la Norma UNE EN ISO/IEC/17025:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No debe validar los métodos no normalizados</button>
+<button onclick="qz(this)">B) Debe validar los métodos no normalizados y los métodos normalizados utilizados fuera de su alcance previsto o modificados, pero no debe conservar registro del procedimiento de validación utilizado</button>
+<button onclick="qz(this)">C) Debe validar los métodos desarrollados por el laboratorio y los métodos normalizados utilizados fuera de su alcance previsto o modificados, pero no debe conservar los resultados obtenidos durante la validación</button>
+<button data-correct="1" onclick="qz(this)">D) Debe validar los métodos no normalizados, los métodos desarrollados por el laboratorio y los métodos normalizados utilizados fuera de su alcance previsto o modificados de otra forma, y además conservar los registros de los resultados obtenidos durante la validación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La norma exige conservar <b>cuatro</b> registros de validación: el procedimiento usado, la especificación de los requisitos, la determinación de las características de desempeño y los resultados obtenidos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q94 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La norma UNE-EN ISO/IEC 17025: 2017 “Requisitos generales para la competencia de los laboratorios de ensayo y calibración”, incluye una sección sobre el equipamiento de los laboratorios. Indique cuál de las siguientes afirmaciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El laboratorio debe contar con un procedimiento para manipulación, transporte, almacenamiento, uso y mantenimiento planificado del equipamiento</button>
+<button onclick="qz(this)">B) El laboratorio debe verificar que el equipamiento cumple los requisitos especificados, antes de ser instalado o reinstalado para su servicio</button>
+<button onclick="qz(this)">C) El equipo utilizado para la medición debe ser capaz de lograr la exactitud de la medición y/o la incertidumbre de medición requeridas para proporcionar un resultado válido</button>
+<button data-correct="1" onclick="qz(this)">D) El laboratorio debe establecer un programa de calibración no sujeto a revisiones o ajustes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q100 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según la norma UNE-EN ISO/IEC 17025:2017, se deben conservar registros de los equipos que pueden influir en las actividades del laboratorio. Los registros deben incluir:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La identificación del equipo, sin incluir la versión del software y del firmware</button>
+<button onclick="qz(this)">B) La ubicación actual</button>
+<button onclick="qz(this)">C) Las fechas de calibración y los resultados de las calibraciones</button>
+<button onclick="qz(this)">D) Los detalles de cualquier daño o mal funcionamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Patrón repetido: el examen fabrica la falsa <b>añadiendo una negación</b> a un requisito real («sin incluir…», «no sujeto a…»). Si una opción excluye algo que la norma exige, suele ser la falsa.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q99 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según indica la guía G-ENAC-14, Rev 1, “Guía sobre la participación en programas de intercomparaciones”, mediante la participación en ejercicios de intercomparación los laboratorios pueden demostrar que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los métodos analíticos están validados</button>
+<button onclick="qz(this)">B) Los equipos están calibrados</button>
+<button data-correct="1" onclick="qz(this)">C) Se mantiene la competencia técnica del laboratorio</button>
+<button onclick="qz(this)">D) Se mantiene la confidencialidad del laboratorio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Esto es exactamente el <b>programa de ensayos de aptitud (PTS)</b> de la red OMCL visto desde el lado del acreditador español.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q105 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Mediante la participación en programas de intercomparaciones los laboratorios de análisis acreditados bajo la norma UNE-EN ISO/IEC 17025: 2017 pueden cubrir los siguientes objetivos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La evaluación del desempeño de los laboratorios para los ensayos</button>
+<button onclick="qz(this)">B) La identificación de problemas en los laboratorios</button>
+<button data-correct="1" onclick="qz(this)">C) La obtención de recursos económicos</button>
+<button onclick="qz(this)">D) La identificación de diferencias entre laboratorios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q103 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto a lo establecido por la norma UNE EN ISO/ IEC/17025:2017 sobre lo que debe incluir el procedimiento para hacer el seguimiento de la validez de los resultados de ensayo, marque la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Uso de materiales de referencia</button>
+<button onclick="qz(this)">B) Comprobaciones funcionales del equipamiento de ensayo</button>
+<button data-correct="1" onclick="qz(this)">C) No ensayar muestras ciegas</button>
+<button onclick="qz(this)">D) Comprobaciones intermedias en los equipos de medición</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q102 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En la calibración de los equipos de un laboratorio, el periodo que transcurra entre una calibración y la siguiente, debe ser:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Como máximo de un año</button>
+<button data-correct="1" onclick="qz(this)">B) Programado por el responsable del equipo</button>
+<button onclick="qz(this)">C) Como máximo de un mes</button>
+<button onclick="qz(this)">D) Siempre se debe realizar una calibración del equipo antes de usarlo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q99 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes premisas es FALSA a la hora de evaluar el contenido mínimo de un certificado de calibración?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La identificación del equipo calibrado así como la fecha de calibración han de aparecer siempre</button>
+<button onclick="qz(this)">B) La identificación de los patrones utilizados es absolutamente necesaria y garantiza la trazabilidad</button>
+<button onclick="qz(this)">C) La referencia al procedimiento o instrucción de calibración utilizada ha de estar incluida en el certificado</button>
+<button data-correct="1" onclick="qz(this)">D) Las condiciones ambientales durante la calibración pueden no aparecer ya que se consideran parámetros que no afectan a los resultados de la calibración</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q98 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Para una buena gestión de equipos en el sistema de calidad de un laboratorio de ensayo, cuál de los siguientes supuestos NO se ha de tener en cuenta en los registros de los componentes de los equipos utilizados para los ensayos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La identificación del equipo y su software</button>
+<button onclick="qz(this)">B) El nombre del fabricante, la identificación del modelo, el número de serie y un código interno, como identificación única</button>
+<button onclick="qz(this)">C) El plan de mantenimiento</button>
+<button data-correct="1" onclick="qz(this)">D) Las instrucciones del fabricante solo serán necesarias en caso de que no esté identificado el equipo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q97 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA, según la Norma ISO/IEC 17025:2017, en relación con los elementos y métodos que debe incluir el proceso de tratamiento de quejas en los laboratorios de ensayo acreditados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una descripción del proceso de recepción, validación, investigación de la queja y decisión sobre las acciones a tomar para darles respuesta</button>
+<button onclick="qz(this)">B) El seguimiento y registro de las quejas, incluyendo las acciones tomadas para resolverlas</button>
+<button data-correct="1" onclick="qz(this)">C) Los resultados del tratamiento de la queja nunca pueden ser notificados a quien presenta la queja por personal externo</button>
+<button onclick="qz(this)">D) Asegurarse de que se toman las acciones apropiadas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q95 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la norma UNE-EN ISO/IEC 17025:2017, el laboratorio debe asegurarse de que los resultados de la medición sean trazables al Sistema Internacional de Unidades (SI) mediante:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La calibración proporcionada por el fabricante</button>
+<button onclick="qz(this)">B) Los valores certificados de materiales de referencia certificados proporcionados por los productores de la muestra a ensayar</button>
+<button data-correct="1" onclick="qz(this)">C) La realización directa de unidades del SI aseguradas por comparación, directa o indirecta, con patrones nacionales o internacionales</button>
+<button onclick="qz(this)">D) El cálculo del error de medición sistemático del equipo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q112 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indicar la opción FALSA. Según se establece en la Norma UNE-EN ISO/IEC 17025:2017 sobre la acreditación y competencia técnica de laboratorios de ensayo, el laboratorio debe establecer una política y un procedimiento para la implantación de acciones correctivas cuando:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se identifique un trabajo no conforme</button>
+<button onclick="qz(this)">B) Se identifique una desviación de la política del sistema de gestión</button>
+<button onclick="qz(this)">C) Se identifique una desviación de alguna de las operaciones técnicas</button>
+<button data-correct="1" onclick="qz(this)">D) Se identifique una nueva designación del responsable de calidad J - 19</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q95 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la Norma UNE-EN ISO/IEC 17025:2017 sobre acreditación y competencia técnica de laboratorios de ensayos, los patrones de referencia para la medición deben ser usados:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Únicamente para la calibración de equipos de medición</button>
+<button onclick="qz(this)">B) Sólo para verificaciones intermedias si la humedad relativa es mayor del 90%</button>
+<button onclick="qz(this)">C) Para los ensayos de intercomparación si solo incluyen 5 o más muestras</button>
+<button onclick="qz(this)">D) Para los ensayos de muestreo de medicamentos químicos, pero no biológicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Programas de control del mercado europeo</h3>
+<div class="quiz-card">
+<div class="quiz-meta"><span style="background:#00897b;color:#fff;border-radius:3px;padding:1px 5px;font-size:.7rem;margin-right:4px;">2025</span> Garantías (especialidad fusionada) · Q80 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">EXAMEN ACTUAL</span></div>
+<div class="quiz-q">Qué afirmación es correcta sobre el procedimiento OCABR (Official Control Authority Batch Release) para medicamentos de uso humano, coordinado por el EDQM del Consejo de Europa:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo se aplica a medicamentos de síntesis química</button>
+<button data-correct="1" onclick="qz(this)">B) Implica el control de calidad de cada lote de ciertos productos biológicos (vacunas y derivados de sangre) antes de su puesta en el mercado</button>
+<button onclick="qz(this)">C) Es un procedimiento obligatorio para todos los Estados miembros</button>
+<button onclick="qz(this)">D) No requiere ensayos de laboratorio, solo revisión de documentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>La única pregunta del examen ya fusionado.</b> Ojo a la opción C: el código comunitario dice que un Estado miembro <i>podrá</i> exigirlo cuando lo considere necesario para la salud pública —es una <b>facultad</b>, no una obligación universal—.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (adicional) · Química y Tecnología Farmacéutica · Q92 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La red europea de laboratorios oficiales de control de medicamentos participa en el programa anual de control de calidad de medicamentos autorizados por procedimiento centralizado. ¿Qué organismo decide los medicamentos a incluir en dicho programa?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) EDQM, Dirección Europea para la Calidad de Medicamentos y Cuidado de la Salud</button>
+<button data-correct="1" onclick="qz(this)">B) EMA, Agencia Europea de Medicamentos</button>
+<button onclick="qz(this)">C) OMS, Organización Mundial de la Salud</button>
+<button onclick="qz(this)">D) Un Estado miembro de la Unión Europea que cambia cada año</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El reverso exacto de la pregunta de 2023 sobre la secretaría: en el <b>programa CAP</b> la <b>EMA coordina y decide</b>, la EDQM ejecuta la secretaría y los OMCL analizan.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Biológicos · Q109 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál es el papel de los Laboratorios oficiales de control dentro del marco de la actividad de liberación europea de lotes de vacunas?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Emitir el Certificado Europeo de Liberación de cada lote de vacuna tras realizar los ensayos correspondientes, antes de su comercialización</button>
+<button onclick="qz(this)">B) Publicar las monografías de la Farmacopea Europea aplicables a cada vacuna</button>
+<button onclick="qz(this)">C) Ensayar todos los lotes de vacuna que se van a comercializar en el territorio nacional al cual pertenecen</button>
+<button onclick="qz(this)">D) Autorizar las Normas de Correcta Fabricación de los lotes de vacunas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La opción C es el distractor fino: precisamente lo que evita el <b>reconocimiento mutuo</b> es que cada Estado repita el ensayo de todos los lotes.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Biológicos · Q109 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué es un Certificado Oficial Europeo de Liberación de lote de un medicamento?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Es un documento emitido por un laboratorio oficial de control de medicamentos (OMCL) confirmando que un determinado lote de medicamento inmunológico o hemoderivado cumple las especificaciones de la autorización de comercialización de la UE</button>
+<button onclick="qz(this)">B) Es un documento que certifica la correcta fabricación del medicamento</button>
+<button onclick="qz(this)">C) Es un documento que certifica la ausencia de riesgo de contaminación por N-nitrosaminas</button>
+<button onclick="qz(this)">D) Es un documento que acredita que dicho lote puede ser usado como Estándar Biológico Internacional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Biológicos · Q110 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El procedimiento europeo de liberación oficial de lotes de medicamentos hemoderivados incluye:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una declaración del fabricante de los países donde el lote va a ser comercializado</button>
+<button onclick="qz(this)">B) Una declaración de cumplimiento de NCF</button>
+<button data-correct="1" onclick="qz(this)">C) Un análisis de marcadores virales de todas las mezclas de plasma utilizados en la producción de dicho medicamento derivado de sangre y plasma humano, según lo prescrito en las directrices específicas del producto</button>
+<button onclick="qz(this)">D) Un Certificado que incluya que los análisis cumplen requisitos de ensayo según la norma ISO 9001</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Detalle compartido con el <b>Tema 55</b> (hemoderivados). Secundaria aquí: el 54 debe saber <i>qué es</i> el OCABR, no el contenido análitico de cada guía de producto.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (adicional) · Medicamentos Biológicos · Q118 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Respecto a la liberación oficial de lotes de medicamentos hemoderivados indique qué afirmación es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El producto se ha analizado por un laboratorio oficial que verifica que el producto cumple con la monografía de la Farmacopea Europea</button>
+<button onclick="qz(this)">B) El producto se ha analizado por un laboratorio oficial y cumple con las especificaciones de su expediente de registro</button>
+<button data-correct="1" onclick="qz(this)">C) Un laboratorio oficial ha analizado todas las especificaciones de liberación de producto terminado aprobadas y son conformes</button>
+<button onclick="qz(this)">D) Un laboratorio oficial ha analizado los parámetros del producto de acuerdo con las guías oficiales de procedimiento de liberación de lotes y son conformes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Matiz muy repetible: el OMCL no reensaya <b>todas</b> las especificaciones, sino los parámetros que fija la <b>guía específica de producto</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q111 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar la opción FALSA. El procedimiento de liberación previa por lotes de los Laboratorios Oficiales de Control Europeos (OMCLs), para un medicamento hemoderivado, consiste en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una evaluación crítica del protocolo de producción y control del fabricante</button>
+<button onclick="qz(this)">B) Ensayos de las muestras presentadas por el fabricante según se especifica en las guías correspondientes</button>
+<button data-correct="1" onclick="qz(this)">C) Confirmar que hay un certificado emitido por la OMS que asegura que se han cumplido las normas NCF (Normas de Correcta Fabricación)</button>
+<button onclick="qz(this)">D) Ensayos de marcadores virales en las mezclas (pooles) de plasma utilizados en la producción de hemoderivados según lo prescrito en las guías correspondientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q110 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El programa de liberación previa de lotes de vacunas humanas que realiza la Red de Laboratorios Oficiales de Control Europeos (OMCLs) coordinada por el EDQM (Dirección europea de la calidad de los medicamentos) incluye:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Todas las vacunas</button>
+<button onclick="qz(this)">B) Sólo vacunas bacterianas</button>
+<button onclick="qz(this)">C) Sólo vacunas víricas</button>
+<button onclick="qz(this)">D) Sólo vacunas vivas, ya sean bacterianas o víricas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Técnicas analíticas de identificación y cuantificación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q106 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La técnica analítica utilizada para la cuantificación de sustancias activas en medicamentos es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Cromatografía líquida con detector ultravioleta-visible</button>
+<button onclick="qz(this)">B) Termogravimetria</button>
+<button onclick="qz(this)">C) Absorción atómica</button>
+<button onclick="qz(this)">D) Karl Fischer</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Deducible por descarte razonado: TGA mide <b>masa frente a temperatura</b>, absorción atómica mide <b>elementos</b>, Karl Fischer mide <b>agua</b>. Ninguna cuantifica una molécula orgánica en una matriz.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q114 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">NO se corresponde con la técnica de espectrofotometría de infrarrojo cercano (NIR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Identificación de sustancias activas</button>
+<button onclick="qz(this)">B) Cuantificación de sustancias activas</button>
+<button data-correct="1" onclick="qz(this)">C) Determinación de la temperatura de cristalización de sustancias activas</button>
+<button onclick="qz(this)">D) Controles en proceso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las temperaturas de transición (fusión, cristalización) son terreno del <b>análisis térmico</b> (DSC, TGA), no de la espectroscopia vibracional.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q120 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un componente de los equipos de análisis termogravimétrico (TGA) es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un atomizador</button>
+<button onclick="qz(this)">B) Un espectrofotómetro ultravioleta-visible</button>
+<button data-correct="1" onclick="qz(this)">C) Una balanza analítica</button>
+<button onclick="qz(this)">D) Un monocromador</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Se responde desde el <b>nombre</b>: <i>termo</i> (temperatura) + <i>gravimétrico</i> (masa) → horno + balanza.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q79 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span> <span class="tag desc">FRONTERA TEMA 48</span></div>
+<div class="quiz-q">De acuerdo a la guía “ICH Q2(R1) Guideline on Validation of Analytical Procedures” en el estudio de validación del método analítico utilizado en la valoración del principio activo, indique el listado completo de parámetros a considerar:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificidad, rango y precisión</button>
+<button data-correct="1" onclick="qz(this)">B) Especificidad, rango, exactitud y precisión</button>
+<button onclick="qz(this)">C) Rango, exactitud y precisión</button>
+<button onclick="qz(this)">D) Especificidad, rango, exactitud y límite de cuantificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Aviso de vigencia:</b> la pregunta cita Q2(R1). La revisión <b>Q2(R2)</b>, aplicable desde 2024, suprime la linealidad como parámetro independiente y la integra en el rango. Materia troncal del <b>Tema 48</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q97 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span> <span class="tag desc">FRONTERA TEMA 48</span></div>
+<div class="quiz-q">Según la guía ICHQ2 (R1), la robustez de un método analítico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Expresa el grado de concordancia o de dispersión, entre una serie de medidas obtenidas de preparaciones múltiples de una misma muestra homogénea bajo las condiciones prescritas</button>
+<button onclick="qz(this)">B) Es la habilidad de evaluar inequívocamente el analito en presencia de otros componentes potencialmente presentes</button>
+<button data-correct="1" onclick="qz(this)">C) Es la medida de su capacidad para permanecer inalterado ante pequeñas pero deliberadas modificaciones en los parámetros del método, proporcionando una idea de su confiabilidad en su empleo en rutina</button>
+<button onclick="qz(this)">D) Expresa el grado de concordancia entre el valor encontrado y el valor aceptado como verdadero o un valor de referencia aceptado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q90 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La precisión de un método analítico se define como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cercanía del valor analítico al valor verdadero del analito</button>
+<button data-correct="1" onclick="qz(this)">B) Grado de dispersión entre una serie de medidas obtenidas de varios muestreos de una misma muestra homogénea</button>
+<button onclick="qz(this)">C) Capacidad de distinguir inequívocamente el analito en presencia de otros componentes</button>
+<button onclick="qz(this)">D) Capacidad de un método analítico de obtener resultados directamente proporcionales a la concentración de analito presente en la muestra</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (adicional) · Inspección · Q86 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación al enfoque usado para la determinación del límite de cuantificación en la validación de un método analítico, NO se encuentra:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La evaluación visual</button>
+<button onclick="qz(this)">B) La curva de calibración</button>
+<button onclick="qz(this)">C) La desviación estándar de la respuesta y la pendiente</button>
+<button data-correct="1" onclick="qz(this)">D) La reproducibilidad entre laboratorios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Enfoques del LOQ: evaluación visual, relación señal/ruido (<b>10:1</b>), desviación estándar de la respuesta y pendiente. La reproducibilidad es un componente de la <b>precisión</b>, no un modo de fijar el LOQ.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q118 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En resonancia magnética nuclear (RMN), los protones que dan señal a desplazamientos químicos más altos se puede decir que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Están apantallados</button>
+<button onclick="qz(this)">B) Resuenan a campo alto</button>
+<button data-correct="1" onclick="qz(this)">C) Están desapantallados</button>
+<button onclick="qz(this)">D) Tienen un enlace fuerte</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q117 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La trampa de iones o trampa de cuadrupolo de iones es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un tipo de fuente de ionización en masas</button>
+<button onclick="qz(this)">B) Un componente de un culombímetro</button>
+<button onclick="qz(this)">C) Una parte de un cromatógrafo iónico</button>
+<button data-correct="1" onclick="qz(this)">D) Un analizador en espectrometría de masas I - 21</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q116 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La espectrofotometría en el infrarrojo cercano (NIR) es una técnica con aplicaciones amplias en el análisis farmacéutico; señalar cuál de las siguientes afirmaciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las medidas pueden realizarse in situ sobre la muestra</button>
+<button onclick="qz(this)">B) Los espectros NIR proporcionan información física tanto cualitativa como cuantitativa</button>
+<button onclick="qz(this)">C) Los espectros NIR proporcionan información química tanto cualitativa como cuantitativa</button>
+<button data-correct="1" onclick="qz(this)">D) La comparación directa entre el espectro obtenido con la sustancia a examinar y el espectro de referencia de una sustancia química de referencia se considera apropiada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q115 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes gases se emplea como fase móvil en cromatografía de gases?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Metano</button>
+<button onclick="qz(this)">B) Oxígeno</button>
+<button onclick="qz(this)">C) Monóxido de carbono</button>
+<button data-correct="1" onclick="qz(this)">D) Nitrógeno</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q114 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Una separación por cromatografía de líquidos de alta resolución (HPLC) con fase estacionaria no polar y fase móvil relativamente polar, se denomina:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cromatografía de reparto en fase normal</button>
+<button data-correct="1" onclick="qz(this)">B) Cromatografía de reparto en fase inversa</button>
+<button onclick="qz(this)">C) Cromatografía iónica</button>
+<button onclick="qz(this)">D) Cromatografía de adsorción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q113 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto a la espectometría de emisión de plasma, indique la afirmación VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un método de análisis exclusivamente cualitatitvo</button>
+<button onclick="qz(this)">B) Una de sus desventajas es que presenta muchas interferencias químicas</button>
+<button data-correct="1" onclick="qz(this)">C) En el Plasma ICP la ionización se realiza mediante una corriente inducida de alta frecuencia</button>
+<button onclick="qz(this)">D) Es de elección para el control de diasteroisómeros</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q112 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La espectometría de absorción atómica es una técnica analítica de elección para:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Valoración de cantidad disuelta</button>
+<button data-correct="1" onclick="qz(this)">B) Análisis de metales</button>
+<button onclick="qz(this)">C) Control de disolventes residuales</button>
+<button onclick="qz(this)">D) Control de forma polimórfica de sustancia activa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q111 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La espectroscopía de fluorescencia, también llamada espectrofotometría o fluometría, es un tipo de espectroscopía electromagnética la cual analiza la fluorescencia de una muestra. Teniendo en cuenta los factores que afectan a este tipo de espectroscopía, señalar cuál de las siguientes respuestas es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Factores que dependen del compuesto como la estructura molecular</button>
+<button onclick="qz(this)">B) Factores que dependen del entorno químico como la presencia de oxigeno</button>
+<button data-correct="1" onclick="qz(this)">C) La temperatura entendida como factor que depende del entorno químico no afecta a este tipo de técnica</button>
+<button onclick="qz(this)">D) Factores que dependen del compuesto como el rendimiento cuántico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q110 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La calorimetría diferencial de barrido es una técnica analítica de elección para:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Caracterización de polímeros</button>
+<button onclick="qz(this)">B) Valoración de sustancia activa</button>
+<button onclick="qz(this)">C) Control de impurezas</button>
+<button onclick="qz(this)">D) Valoración de cantidad de sustancia activa disuelta</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q109 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes técnicas analíticas cuál de ellas se basa en la separación de moléculas según la movilidad de estas en un campo eléctrico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Análisis termogravimétrico</button>
+<button onclick="qz(this)">B) Análisis térmico diferencial</button>
+<button onclick="qz(this)">C) Infrarojo</button>
+<button data-correct="1" onclick="qz(this)">D) Electroforesis</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Ruido descartado (lo que el buscador arrastra y NO es Tema 54)</h3>
+<p>24 miden el tema y 17 no. Estas se descartan por pertenecer a otros temas del temario vigente —conviene saber <b>a cuál</b>, porque es donde sí hay que estudiarlas—:</p>
+<table>
+<tr><th>Pregunta</th><th>Materia</th><th>Tema ETGOA al que pertenece</th></tr>
+<tr><td>2023·Insp·Q80 y 2025·Garantías·Q100</td><td>Dispositivos de seguridad e identificador único</td><td>Distribución / medicamentos falsificados (no 54)</td></tr>
+<tr><td>2025·Garantías·Q82; 2024·FV·Q58</td><td>Definición de farmacovigilancia; notificación espontánea</td><td>Temas 57–58</td></tr>
+<tr><td>2024·EvalCli·Q54</td><td>Diseños de ensayos clínicos</td><td>Temas 27–30</td></tr>
+<tr><td>2024·EvalSust·Q108</td><td>Sustancia básica, Reg. (CE) 1107/2009</td><td>Tema 97 (área con recorte MUY ALTO)</td></tr>
+<tr><td>2024·Insp·Q97; </td><td>Envases de vidrio, resistencia hidrolítica</td><td>Tema 49</td></tr>
+<tr><td>2023·Quim·Q63 y Q75</td><td>Impurezas en péptidos; antioxidante en especificaciones</td><td>Temas 51 y 52</td></tr>
+<tr><td>2022·MedVet·Q88; 2022A·MedVet·Q93</td><td>Especificaciones de formulación líquida; precisión</td><td>Temas 53 y 48</td></tr>
+<tr><td>2022·MedBio·Q77; 2022A·MedBio·Q82/Q92/Q100/Q101/Q119</td><td>Recombinantes, vacunas, PRP, anticuerpos monoclonales</td><td>Temas 32, 45, 55, 64–66</td></tr>
+<tr><td>2022A·Insp·Q51</td><td>Autorización del TAC como laboratorio</td><td>Temas 68–78 (inspección)</td></tr>
+<tr><td>; </td><td>Especificación de disolución en liberación prolongada</td><td>Tema 52</td></tr>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio: dónde entra el Tema 54 en el caso práctico</h2>
+<p>Los tres casos disponibles del área de Química (2022, 2023 y 2024) tienen la misma arquitectura: un medicamento ficticio recorre su expediente de registro (preguntas 1–6, materia de los Temas 21, 48, 49, 50, 51 y 52) y después <b>pasa por el Laboratorio Oficial de Control</b> (preguntas 7–10). Ese tramo final es el Tema 54.</p>
+<table>
+<tr><th>Caso</th><th>Sub-preguntas del Tema 54</th><th>Otras (se listan, no se resuelven aquí)</th></tr>
+<tr><td><b>2022 · Aempsina Dorvir</b></td><td><b>P3</b> ICP-MS · <b>P9</b> CRS caducada y estándar secundario · <b>P10</b> complemento alimenticio sospechoso</td><td>P1 (EC y estabilidad, T. 48/50), P2 (CEP y polimorfismo, T. 21), P4 (validación de proceso, T. 52), P5 (especificaciones, T. 52), P6 (disolución de monografía, T. 52), P7 (variaciones, T. 25), P8 (nitrosaminas, T. 51)</td></tr>
+<tr><td><b>2023 · Alzheimina HCl</b></td><td><b>P7</b> registros técnicos ISO 17025 · <b>P8</b> idoneidad del sistema · <b>P10</b> no conformidad de ENAC</td><td>P1 (CEP en EC, T. 21), P2–P3 (disolventes residuales y especificaciones, T. 21/51), P9 (declaración de resultados de impurezas, T. 51), P4 (validación de método CG, T. 48), P5–P6 (estabilidad y plazo de validez, T. 50)</td></tr>
+<tr><td><b>2024 · Luverter</b></td><td><b>P7</b> condiciones cromatográficas incompletas · <b>P8</b> termómetro defectuoso · <b>P9</b> uso de la CRS en disolución · <b>P10</b> evaluación del ensayo de disolución</td><td>P1–P2 (CEP, sitios de fabricación y especificaciones, T. 21), P3 (nitrosaminas, T. 51), P4 (tipo de solicitud, T. 25), P5 (envase plástico, T. 49), P6 (ICH Q2(R2), T. 48)</td></tr>
+</table>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del tema</h2>
+<p class="legend">Cada respuesta cierra con la <b>norma o guía habilitante</b>. Las cifras y afirmaciones proceden de las copias locales verificadas de la normativa.</p>
+<div class="case-head">
+<h3>Caso 2022 · <i>Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada EFG</i></h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span>📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Contexto del enunciado (resumen)</div>
+  El laboratorio DORVIR S.A. solicita a la AEMPS la autorización de comercialización de <b>Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada EFG</b> por procedimiento nacional. La sustancia activa, obtenida por síntesis química, se avala con un <b>CEP</b> que incluye un ensayo adicional de <b>paladio</b> (no más de 10 ppm) y un control de <b>metanol</b>. La sustancia está presente como <b>un único enantiómero</b>. Se aporta la tabla de especificaciones del producto terminado (apariencia, pérdida por desecación, identificación HPLC/UV, uniformidad de dosis, valoración, sustancias relacionadas, disolución y control microbiológico).
+</div>
+<div class="ans">
+<h4>P3 · ICP-MS para el paladio: en qué consiste y si permite cuantificar</h4>
+<p><b>Qué es.</b> La <b>espectrometría de masas con plasma acoplado inductivamente (ICP-MS)</b> es una técnica de análisis elemental. La muestra, previamente disuelta o digerida, se nebuliza y se introduce en un <b>plasma de argón</b> a varios miles de kelvin que la deseca, atomiza e <b>ioniza</b>; los iones generados se extraen al vacío, se separan en un analizador de masas según su relación <b>masa/carga</b> y se cuentan en el detector. Es <b>multielemental</b> y de sensibilidad muy alta, capaz de trabajar en el rango de trazas y ultratrazas.</p>
+<p><b>¿Sirve para cuantificar?</b> <span class="hl3">Sí.</span> La señal (cuentas por segundo) es proporcional a la concentración del isótopo medido, de modo que se cuantifica por <b>calibración externa</b> con disoluciones patrón del elemento, habitualmente con <b>patrón interno</b> para corregir la deriva y los efectos de matriz, o por <b>adición de patrón</b> cuando la matriz es compleja. Las interferencias poliatómicas se controlan con celda de colisión/reacción o midiendo un isótopo alternativo.</p>
+<p><b>Encaje regulatorio.</b> El paladio es un residuo de <b>catalizador</b> típico de las síntesis de acoplamiento. La guía de impurezas elementales lo clasifica en la <b>clase 2B</b> y le asigna una exposición diaria permitida por vía oral de <span class="hl">100 µg/día</span>. Esa guía no impone una técnica concreta: exige que la determinación se haga con procedimientos apropiados para su fin previsto, <b>específicos para cada impureza elemental</b> identificada en la evaluación de riesgos, y que se empleen procedimientos farmacopeicos o alternativas adecuadas. El ICP-MS es la alternativa adecuada por excelencia; el método interno del fabricante debe estar <b>validado</b> conforme a la guía de validación de procedimientos analíticos.</p>
+<div class="fund"><b>Fundamento:</b> guía <b>ICH Q3D — Impurezas elementales</b> (clasificación del paladio y PDE oral; exigencia de procedimientos específicos, farmacopeicos o alternativas adecuadas) y guía <b>ICH Q2 — Validación de procedimientos analíticos</b>.</div>
+</div>
+<div class="ans">
+<h4>P9 · Patrón de la Farmacopea «caducado» y uso de un estándar secundario</h4>
+<p>La premisa debe matizarse: los patrones de referencia de la Farmacopea Europea <b>no llevan fecha de caducidad</b>. Un envase sin abrir conservado en las condiciones recomendadas sirve mientras pertenezca al lote vigente, y el usuario debe comprobar su validez en el momento del uso en la declaración de validez del lote de la base de datos de patrones. Por regla general, el lote anterior sigue siendo válido seis meses desde que se implanta uno nuevo, salvo que la declaración fije un plazo menor o ninguno.</p>
+<p>Si el lote ha dejado de ser válido, el estándar secundario <b>puede utilizarse</b> con dos condiciones:</p>
+<ul>
+<li><b>Trazabilidad.</b> Debe haberse establecido por comparación con el patrón primario, con la trazabilidad demostrada y documentada mediante una cadena ininterrumpida de calibraciones.</li>
+<li><b>Cualificación.</b> Su cualificación y su certificación para el uso al que se destina deben estar declaradas y documentadas, y se emplea para el mismo fin que el primario.</li>
+</ul>
+<p>El establecimiento de los patrones secundarios queda fuera del alcance de la Farmacopea, de modo que la demostración corresponde al laboratorio. Las diferencias entre ambos son:</p>
+<ul>
+<li><b>Patrón primario.</b> Tiene las máximas cualidades metrológicas y su valor se acepta sin referencia a otro patrón de la misma propiedad. El de la Farmacopea Europea lo caracteriza la Dirección Europea de Calidad del Medicamento conforme al capítulo de patrones de referencia y a la norma ISO 17034, lo adopta la Comisión de la Farmacopea y es el único con autoridad en caso de duda o litigio.</li>
+<li><b>Patrón secundario.</b> Su valor se asigna por comparación con un primario de la misma propiedad. Se establece para reducir el uso del primario en el control rutinario y debe tener las mismas propiedades que el primario al que es trazable.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general de patrones de referencia · Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria, validez y establecimiento de los patrones de la Farmacopea Europea · Guía de normas de correcta fabricación, capítulo de control de calidad (patrones primarios y secundarios) · Norma UNE-EN ISO/IEC 17025:2017 sobre la competencia de los laboratorios de ensayo y calibración (trazabilidad metrológica).</div>
+</div>
+<div class="ans">
+<h4>P10 · Identificación de Aempsina en un complemento alimenticio y grado de validación</h4>
+<p>Un complemento alimenticio adulterado con una sustancia activa es un producto ilegal, y su análisis entra en la actividad de la red de Laboratorios Oficiales de Control frente a los medicamentos falsificados e ilegales, que realiza ensayos de autenticidad y cribados de productos desconocidos con una amplia variedad de técnicas. Para identificar Aempsina en esa matriz:</p>
+<ul>
+<li><b>Cromatografía líquida con detector de diodos.</b> Compara el tiempo de retención y el espectro ultravioleta del pico con los de una sustancia de referencia.</li>
+<li><b>Espectrometría de masas.</b> La cromatografía líquida acoplada a espectrometría de masas de alta resolución, una de las metodologías empleadas en la red, confirma la identidad en una matriz compleja.</li>
+<li><b>Técnicas complementarias.</b> La resonancia magnética nuclear para la elucidación estructural y la difracción de rayos X en polvo para el estado sólido.</li>
+</ul>
+<p>El grado de validación depende del uso del resultado:</p>
+<ul>
+<li><b>Identificación.</b> Es un ensayo cualitativo, y la guía ICH Q2(R2) solo exige demostrar la especificidad: resultados positivos comparables a los de un material de referencia en muestras que contienen el analito y negativos en las que no lo contienen, aquí en la matriz del complemento.</li>
+<li><b>Cuantificación.</b> Si hay que determinar el contenido, se añaden los parámetros de un ensayo cuantitativo, como la exactitud, la precisión y el intervalo.</li>
+<li><b>Método propio.</b> Un método desarrollado por el laboratorio exige validación formal, mientras que los de la Farmacopea usados dentro de su alcance solo requieren verificación. La norma de acreditación pide una validación tan amplia como lo exija la aplicación y que se conserven sus registros.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q2(R2) sobre validación de procedimientos analíticos (características del ensayo de identidad) · Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria, ensayo de medicamentos falsificados e ilegales en la red de Laboratorios Oficiales de Control · Documento de la red sobre validación y verificación de procedimientos analíticos · Norma UNE-EN ISO/IEC 17025:2017 (validación de los métodos).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2023 · <i>Alzheimina hidrocloruro OPOS 10 mg comprimidos EFG</i></h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span>📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Contexto del enunciado (resumen)</div>
+  El laboratorio OPOS S.A. desarrolla <b>Alzheimina hidrocloruro OPOS 10 mg comprimidos EFG</b>, con <b>dosis máxima diaria de 20 mg</b>. La sustancia activa tiene un <b>centro quiral</b> (la forma R es la activa) y presenta <b>polimorfismo</b>, aunque todos los polimorfos tienen la misma solubilidad, estabilidad y punto de fusión. Se aporta el esquema de síntesis con los disolventes de cada etapa. En el tramo final, una muestra recogida en el <b>mercado nacional</b> durante la <b>campaña de control de mercado anual de la AEMPS</b> se analiza en el <b>Laboratorio Oficial de Control</b>, acreditado en el ensayo de productos de degradación por HPLC-UV.
+</div>
+<div class="ans">
+<h4>P7 · Registros técnicos del análisis y su modificación</h4>
+<p><b>a) Información mínima.</b> Los registros técnicos de cada actividad deben contener <b>los resultados, el informe y la información suficiente</b> para facilitar la identificación de los factores que afectan al resultado de la medición y a su incertidumbre asociada, y para <b>posibilitar la repetición de la actividad en condiciones lo más cercanas posibles a las originales</b>. Deben incluir la <b>fecha</b> y la <b>identidad del personal</b> responsable de cada actividad y de la comprobación de datos y resultados; las observaciones, datos y cálculos <b>originales</b> se registran <b>en el momento en que se hacen</b> y se identifican con la tarea específica.</p>
+<p>Trasladado al ensayo concreto (productos de degradación por HPLC-UV): identificación de la muestra, lote y expediente; método aplicado y su versión; equipo, columna y número de serie; reactivos y disolventes con lote; <b>patrón de referencia y su lote</b>; pesadas y preparación de disoluciones; condiciones cromatográficas efectivas; <b>cromatogramas e integraciones</b>; resultados de la <b>idoneidad del sistema</b>; cálculos y resultado final con sus unidades; y analista, revisor y fechas.</p>
+<p><b>b) Modificaciones.</b> Las modificaciones deben ser <b>trazables a las versiones anteriores o a las observaciones originales</b>. Se conservan <b>tanto los datos y archivos originales como los modificados</b>, incluida la <b>fecha de la corrección</b>, una <b>indicación de los aspectos corregidos</b> y el <b>personal responsable</b> de las correcciones. Es decir: nunca se borra, tacha de forma ilegible ni sobrescribe el dato original; en soporte electrónico, la <i>audit trail</i> debe conservar la versión previa.</p>
+<div class="fund"><b>Fundamento:</b> <b>UNE-EN ISO/IEC 17025:2017</b>, <i>Requisitos generales para la competencia de los laboratorios de ensayo y calibración</i> (registros técnicos).</div>
+</div>
+<div class="ans">
+<h4>P8 · Idoneidad del sistema cromatográfico según las cuatro disoluciones preparadas</h4>
+<p>El ensayo es cuantitativo y está descrito en una monografía, de modo que la idoneidad del sistema se rige por el capítulo general 2.2.46 de la Farmacopea Europea, técnicas de separación cromatográfica, salvo que la monografía disponga otra cosa. Cada disolución sirve para un parámetro:</p>
+<ul>
+<li><b>Disolvente de muestra.</b> Ausencia de picos interferentes en las zonas de interés; los picos debidos a disolventes, reactivos, fase móvil o matriz no se tienen en cuenta. Aporta además el ruido de fondo para calcular la relación señal-ruido.</li>
+<li><b>Disolución al umbral de informe.</b> Sensibilidad del sistema: el límite de cuantificación, que corresponde a una relación señal-ruido de 10, debe ser igual o inferior al umbral de informe, en general del 0,05 %. Alternativamente se usa la disolución de referencia de las impurezas no especificadas y se extrapola el área del pico principal hasta el umbral.</li>
+<li><b>Disolución de cuantificación.</b> Repetibilidad del sistema, como desviación estándar relativa de no menos de tres inyecciones, con el criterio de la monografía, y factor de simetría del pico usado para cuantificar, entre 0,8 y 1,8 salvo indicación contraria.</li>
+<li><b>Disolución con impurezas.</b> Resolución entre los pares críticos del cromatograma, como las impurezas C y D y las próximas al pico principal; si no se alcanza la separación en línea base, se usa la relación pico-valle. Las retenciones relativas sirven para identificar los picos y no tienen criterio de aceptación.</li>
+</ul>
+<p>La tabla de desviación estándar relativa máxima del capítulo se refiere a la repetibilidad del sistema en la valoración de una sustancia activa o de un excipiente.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, 11.ª edición, capítulo 2.2.46, técnicas de separación cromatográfica (parámetros de idoneidad, sensibilidad del sistema, simetría, repetibilidad, relación pico-valle, picos interferentes, umbral de informe y retenciones relativas).</div>
+</div>
+<div class="ans">
+<h4>P10 · Tratamiento de la no conformidad menor detectada por ENAC</h4>
+<p><b>Aclaración previa.</b> La graduación «menor / mayor» es del <b>organismo de acreditación</b>, no de la norma: la norma no distingue categorías, y ante cualquier no conformidad exige la misma secuencia. Lo que cambia con la gravedad es el plazo de cierre que fija ENAC y el efecto sobre la acreditación.</p>
+<p><b>Secuencia que debe seguir el laboratorio.</b></p>
+<ul>
+<li><b>Reaccionar</b> ante la no conformidad: emprender acciones para <b>controlarla y corregirla</b> y hacer frente a sus <b>consecuencias</b>. Aquí: completar los registros técnicos incompletos con la información trazable disponible y evaluar si algún resultado ya emitido queda comprometido.</li>
+<li><b>Evaluar la necesidad de acciones para eliminar la causa</b> y que no vuelva a ocurrir, mediante la <b>revisión y análisis</b> de la no conformidad, la <b>determinación de sus causas</b> y la <b>comprobación de si existen no conformidades similares o potenciales</b> en otros ensayos o con otros analistas.</li>
+<li><b>Implementar</b> las acciones necesarias: revisión del procedimiento de registros, formación del personal, cambio de plantillas o de la configuración del sistema informático.</li>
+<li><b>Revisar la eficacia</b> de las acciones tomadas —paso que se olvida a menudo y que el auditor comprueba en la siguiente visita—.</li>
+<li>Si procede, <b>actualizar los riesgos y oportunidades</b> determinados en la planificación y <b>modificar el sistema de gestión</b>.</li>
+</ul>
+<p>Las acciones correctivas deben ser <b>apropiadas a los efectos</b> de la no conformidad, y el laboratorio debe <b>conservar registros</b> de su naturaleza, sus causas, las acciones tomadas y los <b>resultados</b> de esas acciones.</p>
+<p><b>Y un paso adicional que suma puntos.</b> Si al analizar el impacto resulta que los registros incompletos afectan a resultados ya informados, el hallazgo deja de ser solo una no conformidad del sistema y activa el procedimiento de <b>trabajo no conforme</b>: evaluar la importancia y el impacto sobre resultados previos, decidir sobre su aceptabilidad, detener o repetir el trabajo y retener los informes según el nivel de riesgo, y <b>notificar al cliente y anular el trabajo</b> cuando sea necesario.</p>
+<div class="fund"><b>Fundamento:</b> <b>UNE-EN ISO/IEC 17025:2017</b> (acciones correctivas y trabajo no conforme).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2024 · <i>Luverter 100 mg comprimidos recubiertos con película</i></h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span>📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Contexto del enunciado (resumen)</div>
+  El laboratorio Numardan S.A. solicita a la AEMPS la autorización de <b>Luverter 100 mg comprimidos recubiertos con película</b> por procedimiento nacional. La calidad de la sustancia activa se avala con un <b>CEP sin subtítulo</b> que incluye un fabricante de intermedio y uno de sustancia activa; se aportan las especificaciones del fabricante de sustancia activa y las del solicitante. En el tramo final, en la <b>campaña de control de mercado de 2025</b> el <b>laboratorio oficial de control de la AEMPS</b> recoge el medicamento y detecta que el método de disolución suministrado está <b>incompleto</b>; además el termómetro externo resulta defectuoso y se evalúan los resultados de disolución en el nivel S1 frente a una especificación de <b>Q = 75 % a 30 minutos</b>.
+</div>
+<div class="ans">
+<h4>P7 · Condiciones cromatográficas que faltan para ejecutar el método</h4>
+<p>El apartado da el equipo, la columna C8 de 5 µm y las temperaturas del horno y del inyector. Para ejecutar el ensayo faltan:</p>
+<ul>
+<li>dimensiones de la columna, longitud y diámetro interno;</li>
+<li>composición de la fase móvil, con el tampón, su concentración y su pH, el disolvente orgánico y la proporción;</li>
+<li>modo de elución, isocrática o en gradiente con su programa;</li>
+<li>caudal;</li>
+<li>volumen de inyección;</li>
+<li>longitud de onda de detección;</li>
+<li>tiempo de análisis y tiempo de retención esperado;</li>
+<li>diluyente y preparación de las disoluciones patrón y problema, con sus concentraciones;</li>
+<li>criterios de idoneidad del sistema y forma de cálculo del resultado.</li>
+</ul>
+<p>Estos valores nominales son la referencia de los <b>ajustes permitidos</b> por el capítulo general 2.2.46 de la Farmacopea Europea, de técnicas de separación cromatográfica, para alcanzar la idoneidad del sistema sin modificar el método. En cromatografía líquida con elución isocrática son estos:</p>
+<ul>
+<li><b>Fase estacionaria.</b> Sin cambio de la identidad del sustituyente: una C8 no se sustituye por una C18.</li>
+<li><b>Composición.</b> ±30 % relativo en los componentes minoritarios, sin alterar ninguno más de un 10 % absoluto.</li>
+<li><b>pH acuoso.</b> ±0,2 unidades.</li>
+<li><b>Sales del tampón.</b> ±10 %.</li>
+<li><b>Dimensiones de columna.</b> Longitud y tamaño de partícula modificables manteniendo su cociente entre −25 % y +50 % del prescrito; diámetro interno ajustable si no cambian ni la longitud ni el tamaño de partícula.</li>
+<li><b>Caudal.</b> ±50 % si no cambian las dimensiones de la columna.</li>
+<li><b>Temperatura de columna.</b> ±10 °C cuando está especificada; en elución en gradiente, ±5 °C.</li>
+<li><b>Longitud de onda.</b> Sin ajuste posible.</li>
+</ul>
+<p>El laboratorio oficial carece así de referencia para ejecutar y ajustar el ensayo, y procede requerir al titular la descripción completa del método. Ningún análisis de muestras es aceptable sin demostrar antes la idoneidad del sistema.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 2.2.46, técnicas de separación cromatográfica (idoneidad del sistema; ajustes permitidos en cromatografía líquida isocrática y en gradiente).</div>
+</div>
+<div class="ans">
+<h4>P8 · Termómetro defectuoso: las dos acciones principales</h4>
+<p><b>1. Poner el equipo fuera de servicio y aislarlo.</b> El equipo que haya sido sometido a sobrecarga o uso inadecuado, que <b>dé resultados cuestionables</b> o del que se haya demostrado que está <b>defectuoso o fuera de los requisitos especificados</b>, debe ser <b>puesto fuera de servicio</b>; debe aislarse para evitar su uso, o rotularse o marcarse claramente como fuera de servicio, <b>hasta que se haya verificado que funciona correctamente</b>.</p>
+<p><b>2. Examinar el efecto del defecto e iniciar la gestión del trabajo no conforme.</b> El laboratorio debe <b>examinar el efecto del defecto o de la desviación</b> respecto a los requisitos especificados e iniciar el procedimiento de trabajo no conforme. Ese procedimiento obliga a: evaluar la <b>importancia</b> del trabajo no conforme, incluyendo el <b>análisis de impacto sobre los resultados previos</b>; adoptar acciones —detención o repetición del trabajo, retención de informes— según los <b>niveles de riesgo</b> establecidos; <b>decidir sobre la aceptabilidad</b> del trabajo; notificar al cliente y anular el trabajo cuando sea necesario; y definir quién autoriza la reanudación. Si la evaluación indica que podría volver a ocurrir, se implementan <b>acciones correctivas</b>.</p>
+<p>Trasladado al caso: el ensayo de disolución en curso queda invalidado porque no se puede acreditar que los vasos estuvieran a 37 ± 0,5 °C; hay que <b>repetirlo</b> con un termómetro calibrado y conforme, y revisar si otros ensayos realizados con ese mismo termómetro desde su última calibración conforme están afectados.</p>
+<div class="fund"><b>Fundamento:</b> <b>UNE-EN ISO/IEC 17025:2017</b> (equipos y trabajo no conforme).</div>
+</div>
+<div class="ans">
+<h4>P9 · Patrón de la monografía para cuantificar en disolución</h4>
+<p>El patrón es adecuado solo si se demuestra su <b>idoneidad para ese uso</b>. Los patrones de la Farmacopea Europea se establecen para los ensayos y valoraciones de la monografía o del capítulo general en que figuran, y el valor asignado vale para ese uso. La comprobación sigue estos pasos:</p>
+<ol>
+<li><b>Contenido asignado.</b> Verificar en la ficha del patrón que tiene contenido asignado para la valoración de la sustancia. Un patrón sin valor asignado no sirve para cuantificar.</li>
+<li><b>Método de la monografía.</b> Un patrón con contenido asignado para valorar la sustancia puede servir para determinarla en una preparación farmacéutica si se emplea el método cromatográfico de valoración de la monografía de la sustancia activa, el usuario verifica que no hay interferencias en esa preparación y se valida cualquier tratamiento previo de la muestra, como la extracción o la filtración.</li>
+<li><b>Método propio.</b> Si el ensayo de disolución cuantifica con otro método, el patrón se usa para un fin distinto del establecido, y su idoneidad ha de demostrarse por completo y describirse en la solicitud de autorización.</li>
+<li><b>Validez del lote.</b> Los patrones de la Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria (EDQM) carecen de fecha de caducidad; el usuario comprueba en la declaración de validez del lote, en la base de datos de patrones, que el lote es válido en el momento de uso.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 5.12, patrones de referencia (propósito; uso para valorar la sustancia en una preparación farmacéutica) · EDQM, finalidad, establecimiento y validez de los patrones de la Farmacopea Europea.</div>
+</div>
+<div class="ans">
+<h4>P10 · Evaluación de los resultados de disolución en S1</h4>
+<p>En las formas de liberación inmediata, el primer nivel (S1) ensaya 6 unidades y exige que <b>cada una</b> sea igual o mayor que Q + 5 %. Con Q = 75 %, el umbral individual es 80 %, y la media no interviene.</p>
+<p>Dos unidades quedan por debajo de 80 %, la del vaso 2 (79,0 %) y la del vaso 6 (76,8 %), de modo que <b>S1 no se cumple</b>, aunque la media sea 81,4 %. La secuencia de actuación es esta:</p>
+<ol>
+<li><b>Nivel S2.</b> Se ensayan 6 unidades más. Se cumple si la media de las 12 es igual o mayor que Q (75 %) y ninguna es inferior a Q − 15 % (60 %). Las seis primeras superan ya el 60 %, y el resultado depende de las nuevas unidades y de la media conjunta.</li>
+<li><b>Nivel S3.</b> Si S2 no se cumple, se ensayan 12 unidades más. Se cumple si la media de las 24 es igual o mayor que Q, no más de 2 son inferiores a Q − 15 % (60 %) y ninguna es inferior a Q − 25 % (50 %).</li>
+<li><b>Resultado final.</b> El ensayo recorre los tres niveles salvo que los resultados cumplan en S1 o en S2; si tampoco cumplen en S3, el producto no satisface el ensayo.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 2.9.3, ensayo de disolución de las formas farmacéuticas sólidas (criterios de aceptación de las formas de liberación inmediata; interpretación).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ETGOsartan comprimidos recubiertos con película</i> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El titular de la autorización de comercialización de <b>ETGOsartan comprimidos recubiertos con película</b>, comercializado en España, detecta la impureza <b>N-nitrosodimetilamina (NDMA)</b> en un lote y lo comunica a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS). El tramo analítico del caso (P2 a P6) se desarrolla en un Laboratorio Oficial de Control de Medicamentos (OMCL) cuyo ensayo de NDMA está acreditado según la norma UNE-EN ISO/IEC 17025.
+</div>
+<div class="ans">
+<h4>P2 · HPLC-MS/MS para la NDMA: en qué consiste y si permite cuantificar</h4>
+<p>La técnica propuesta es la cromatografía de líquidos de alta resolución acoplada a espectrometría de masas en tándem (HPLC-MS/MS).</p>
+<p><b>a) Espectrometría de masas.</b> La técnica mide la <b>relación masa/carga (m/z)</b> de iones en fase gaseosa obtenidos de la sustancia. El equipo trabaja al vacío y encadena cuatro etapas:</p>
+<ol>
+<li><b>Introducción de la muestra.</b> Acoplada a la cromatografía de líquidos, la columna separa la NDMA del principio activo y de la matriz antes de que entren en el espectrómetro.</li>
+<li><b>Ionización.</b> En el acoplamiento con cromatografía de líquidos se ioniza a presión atmosférica, por electronebulización o por ionización química a presión atmosférica, que genera iones del tipo (M + H)<sup>+</sup> y admite los caudales de la cromatografía.</li>
+<li><b>Análisis.</b> En la espectrometría en tándem (MS/MS) con triple cuadrupolo, el primer cuadrupolo selecciona el ion precursor, el segundo actúa como celda de colisión con un gas inerte y lo fragmenta, y el tercero filtra el ion producto.</li>
+<li><b>Detección y tratamiento de datos.</b> Un multiplicador de electrones convierte los iones en señal eléctrica, que se digitaliza para calibrar, reconstruir espectros y cuantificar.</li>
+</ol>
+<p>El modo de <b>seguimiento de reacciones múltiples</b> sigue solo la transición del precursor a su fragmento característico, que en la Farmacopea Europea es 75 → 58 para la NDMA. Es el modo más selectivo y sensible.</p>
+<p><b>b) Análisis cuantitativo.</b> <span class="hl3">Sí.</span> La espectrometría de masas da información cualitativa y cuantitativa, y el seguimiento de reacciones múltiples es el modo más apropiado para cuantificar, con patrón interno, habitualmente deuterado. Hay tres condiciones:</p>
+<ul>
+<li><b>Sensibilidad suficiente.</b> Si el control cuantitativo es de rutina, el límite de cuantificación debe ser igual o inferior al límite que deriva de la ingesta aceptable de la NDMA (96 ng/día) y de la dosis máxima diaria.</li>
+<li><b>Selectividad por masa exacta.</b> Se exigen técnicas de masa exacta, en tándem o de alta resolución, porque la dimetilformamida puede coeluir con la NDMA y dar falsos positivos.</li>
+<li><b>Validación.</b> Los procedimientos A (LC-MS/MS) y B (GC-MS) de la Farmacopea Europea para N-nitrosaminas están validados como ensayos límite de 30 ppb en las sustancias activas de sartanes de su alcance. Emplearlos de forma cuantitativa o en un medicamento exige validarlos.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 2.2.43, espectrometría de masas (principio, modos de ionización, triple cuadrupolo, seguimiento de reacciones múltiples para cuantificar) · Farmacopea Europea, capítulo general 2.5.42, N-nitrosaminas en sustancias activas (procedimiento A por LC-MS/MS, alcance de la validación) · Agencia Europea de Medicamentos, preguntas y respuestas para titulares sobre impurezas de nitrosaminas, EMA/409815/2020 (requisitos de los métodos analíticos).</div>
+</div>
+<div class="ans">
+<h4>P3 · Requisitos de los equipos en un ensayo acreditado por la norma UNE-EN ISO/IEC 17025</h4>
+<p>La norma exige que el laboratorio tenga acceso a todo el equipamiento que influye en el resultado: instrumentos, software, patrones de medición, materiales de referencia, reactivos y consumibles. El cromatógrafo, el espectrómetro, las balanzas y el material volumétrico cumplen estos requisitos:</p>
+<ol>
+<li><b>Manejo y mantenimiento.</b> Un procedimiento para la manipulación, el transporte, el almacenamiento, el uso y el mantenimiento planificado, que asegure el funcionamiento y evite contaminación o deterioro.</li>
+<li><b>Verificación inicial.</b> Comprobar que el equipo cumple los requisitos especificados antes de instalarlo o reinstalarlo.</li>
+<li><b>Capacidad.</b> El equipo debe alcanzar la exactitud o la incertidumbre de medición necesarias para un resultado válido, aquí en el nivel de trazas de la NDMA.</li>
+<li><b>Calibración.</b> Se calibra cuando su exactitud o incertidumbre afecta al resultado o cuando hace falta para la trazabilidad metrológica, con un programa de calibración revisado y un etiquetado que muestre el estado de calibración.</li>
+<li><b>Fuera de servicio.</b> El equipo sobrecargado, mal usado, defectuoso o con resultados cuestionables se aísla o se rotula hasta verificar que funciona, y se examina su efecto sobre los resultados previos por el procedimiento de trabajo no conforme.</li>
+<li><b>Comprobaciones intermedias.</b> Se hacen según procedimiento cuando son necesarias para mantener la confianza en el desempeño, y se actualizan los factores de corrección y los valores de referencia.</li>
+<li><b>Registros.</b> Identificación con versión de software y firmware, fabricante y número de serie, evidencia de verificación, ubicación, calibraciones con su fecha y la siguiente, materiales de referencia, plan de mantenimiento y averías o reparaciones.</li>
+</ol>
+<p>Los resultados deben ser <b>trazables</b> mediante una cadena ininterrumpida y documentada de calibraciones al Sistema Internacional de Unidades o, si no es posible, a materiales de referencia certificados de un productor competente.</p>
+<div class="fund"><b>Fundamento:</b> UNE-EN ISO/IEC 17025:2017, requisitos generales para la competencia de los laboratorios de ensayo y calibración (equipamiento y trazabilidad metrológica).</div>
+</div>
+<div class="ans">
+<h4>P4 · Patrón de la Farmacopea o material del titular: elección y comprobaciones</h4>
+<p><b>Elección.</b> Es preferible el <b>patrón químico de referencia (CRS) de la Farmacopea Europea</b>. Existe el de N-nitrosodimetilamina, que la Farmacopea emplea en su método de N-nitrosaminas, y es el patrón oficial, el único que hace fe en caso de duda o litigio. Lo establece la Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria (EDQM) conforme a la Farmacopea y a la norma ISO 17034. El material del titular es aceptable si está bien caracterizado y es trazable.</p>
+<p><b>Comprobaciones con el patrón de la Farmacopea.</b></p>
+<ul>
+<li><b>Lote vigente.</b> El patrón no lleva fecha de caducidad: se comprueba en la declaración de validez del lote de la base de datos de patrones que el lote es válido en el momento de uso.</li>
+<li><b>Uso previsto.</b> El patrón sirve para el fin con que se estableció; si se emplea para otro, por ejemplo en otra matriz o con otro método, su idoneidad debe demostrarse.</li>
+<li><b>Contenido y conservación.</b> Un patrón de impureza con contenido igual o superior al 95 % se considera del 100 % y no lleva valor asignado. Se conserva en las condiciones indicadas, y no se recomienda guardar disoluciones ya preparadas sin haber demostrado que son estables.</li>
+</ul>
+<p><b>Comprobaciones con el material del titular.</b> El certificado debe acreditar la <b>identidad y la pureza o el contenido asignado con su incertidumbre</b>. Debe acreditar también la <b>trazabilidad</b> a un patrón primario, el lote, el periodo de validez o la fecha de reanálisis, las condiciones de conservación y, si es posible, la competencia del productor. El laboratorio registra esa documentación, los criterios de aceptación y el periodo de validez.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 5.12, patrones de referencia (patrón oficial, uso previsto, patrones de impurezas, conservación) · Farmacopea Europea, capítulo general 2.5.42 (patrón de N-nitrosodimetilamina) · EDQM, finalidad y validez de los patrones de la Farmacopea Europea · UNE-EN ISO/IEC 17025:2017 (materiales de referencia y trazabilidad metrológica).</div>
+</div>
+<div class="ans">
+<h4>P5 · ¿Debe el OMCL evaluar la incertidumbre de su medida?</h4>
+<p><span class="hl3">Sí.</span> Todo laboratorio que realiza ensayos debe evaluar la incertidumbre de medición, con independencia de que el certificado del medicamento o el del material de referencia la declaren. Debe identificar todas las contribuciones significativas, incluida la del muestreo. Si el método no permite una evaluación rigurosa, la estima a partir de los principios del método o de la experiencia. Para un método cuya incertidumbre ya se ha establecido y verificado no hace falta recalcularla en cada resultado, si se demuestra que los factores críticos están controlados.</p>
+<p>La incertidumbre pesa en la decisión. En el ensayo de conformidad con el método del titular, el límite se aplica tal cual, porque ya incorpora el error analítico normal. Con métodos propios del laboratorio, de cribado o en la confirmación de un resultado fuera de especificación, la regla de decisión se aplica y documenta teniendo en cuenta la incertidumbre.</p>
+<div class="fund"><b>Fundamento:</b> UNE-EN ISO/IEC 17025:2017 (evaluación de la incertidumbre de medición) · Red de OMCL, documento PA/PH/OMCL (13) 113, evaluación e informe de resultados (reglas de decisión).</div>
+</div>
+<div class="ans">
+<h4>P6 · Qué es un ensayo de aptitud</h4>
+<p>El <b>ensayo de aptitud</b> es la evaluación del desempeño de los participantes respecto a criterios previamente establecidos mediante <b>comparaciones interlaboratorios</b>. Una comparación interlaboratorios es la organización, realización y evaluación de mediciones o ensayos sobre el mismo ítem o ítems similares por dos o más laboratorios en condiciones predeterminadas.</p>
+<p>La norma obliga al laboratorio a seguir su desempeño comparándolo con otros laboratorios, mediante ensayos de aptitud u otras comparaciones. En la red de OMCL, la EDQM organiza los programas de ensayos de aptitud fisicoquímicos y biológicos, cuya participación la red considera parte esencial del aseguramiento de la validez de los resultados.</p>
+<div class="fund"><b>Fundamento:</b> UNE-EN ISO/IEC 17025:2017 (definiciones de ensayo de aptitud y de comparación interlaboratorios; aseguramiento de la validez de los resultados) · Red de OMCL, documento PA/PH/OMCL (13) 113, evaluación e informe de resultados (programas de ensayos de aptitud).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2022A · <i>Etgoamina solución inyectable 2 mg/ml</i> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>P6:</b> el Laboratorio Oficial de Control de la AEMPS analiza una muestra del primer lote comercializado de <b>Etgoamina solución inyectable 2 mg/ml</b> dentro de la campaña de control anual. Para valorar la sustancia activa utiliza el método <b>HPLC/UV autorizado</b> y descrito en el expediente. ¿Debe validar formalmente el método?
+</div>
+<div class="ans">
+<h4>P6 · ¿Debe el laboratorio oficial validar formalmente el método autorizado?</h4>
+<p><b>No: basta con verificarlo.</b> En el contexto de los laboratorios oficiales de control (OMCL), los métodos farmacopeicos y los métodos validados de una autorización de comercialización se consideran <b>métodos normalizados</b>. El método HPLC/UV de Etgoamina ya lo validó el titular y lo evaluó la AEMPS al autorizar el medicamento, así que el laboratorio oficial no repite esa validación.</p>
+<p><b>Qué se le exige.</b> La norma UNE-EN ISO/IEC 17025 obliga al laboratorio a verificar que puede llevar a cabo apropiadamente el método antes de utilizarlo, asegurando que se logra el desempeño requerido, y a conservar los registros de la verificación. La guía de la red OMCL precisa que la verificación muestra que el método validado es adecuado en las condiciones reales de uso del laboratorio, y se consigue, según el caso, con:</p>
+<ul>
+<li>los ensayos de idoneidad del sistema, como la resolución en cromatografía;</li>
+<li>la verificación de la precisión;</li>
+<li>la comprobación de la sensibilidad en el umbral de notificación, cuando se cuantifican impurezas;</li>
+<li>un ejercicio de transferencia del método, que compara los resultados del laboratorio que lo estableció con los del laboratorio oficial.</li>
+</ul>
+<p><b>Cuándo sí habría que validar.</b> La validación formal conforme a la guía ICH Q2 se exige para un método nuevo desarrollado por el laboratorio o cuando hay que completar los datos de validación de un método existente. La norma ISO 17025 la exige también para los métodos normalizados utilizados fuera de su alcance previsto o modificados. Si el laboratorio cambiara el método más allá de los ajustes que admite la Farmacopea para cumplir la idoneidad del sistema, tendría que revalidarlo.</p>
+<div class="fund"><b>Fundamento:</b> Guía PA/PH/OMCL (13) 82 R5 de la red de laboratorios oficiales de control (validación y verificación de procedimientos analíticos) · UNE-EN ISO/IEC 17025:2017 (verificación de los métodos y validación de los no normalizados o modificados) · Farmacopea Europea, capítulo 2.2.46 (alcance de los ajustes cromatográficos).</div>
+</div>
+<h2 class="sec">5 · ¿Se pueden responder con el modelo de examen? Control de cobertura</h2>
+<p>La pregunta operativa es doble: <b>(a)</b> ¿el modelo del Tema 54 permite responder lo que ha caído en otros años?, y <b>(b)</b> ¿debería permitirlo, teniendo en cuenta que aquellas preguntas se hicieron sobre el temario de la especialidad de origen y no sobre el temario vigente?</p>
+<h3>a) Efecto del cambio de temario: qué sigue siendo del Tema 54 y qué se mudó</h3>
+<p>Las preguntas de 2022–2024 proceden del examen de <b>Química y Tecnología Farmacéutica</b>, especialidad cuyo recorte en ETGOA es <b>moderado</b>: la materia sobrevive casi entera, repartida entre los temas <b>43</b> y <b>46–54</b>. Por eso <span class="hl2">casi ninguna pregunta ha dejado de ser temario —pero muchas han dejado de ser del Tema 54—</span>. Esta es la clave para no inflar el modelo:</p>
+<table>
+<tr><th>Materia preguntada</th><th>Tema vigente donde se estudia</th><th>Qué debe saber el Tema 54</th></tr>
+<tr><td>Parámetros de validación (exactitud, precisión, robustez, LOD/LOQ, ICH Q2)</td><td><b>Tema 48</b> — <i>Validación de métodos analíticos</i></td><td>Solo la <b>regla propia de la red</b>: método nuevo del OMCL → validación formal; método de Farmacopea en su alcance → verificación.</td></tr>
+<tr><td>Clasificación y umbrales de impurezas; nitrosaminas</td><td><b>Tema 51</b> — <i>Impurezas</i></td><td>Que el grupo de trabajo de <b>nitrosaminas</b> es una actividad de la red, y el papel de la guía de impurezas elementales en la elección de la técnica.</td></tr>
+<tr><td>Farmacopea como institución: naturaleza jurídica, Comisión, CEP</td><td><b>Tema 43</b> — <i>Farmacopea Europea</i></td><td>Que la red opera <b>en el marco del Convenio</b> de la Farmacopea y que su secretaría es la EDQM.</td></tr>
+<tr><td>Liberación de lotes de vacunas y hemoderivados: contenido de la guía de producto</td><td><b>Tema 55</b> — <i>Hemoderivados, inmunológicos y radiofármacos</i></td><td>El <b>OCABR</b> como programa: qué productos, carácter previo a la comercialización, plazo de 60 días y reconocimiento mutuo.</td></tr>
+<tr><td>Estabilidad, envases, formas farmacéuticas, microbiología</td><td><b>Temas 50, 49, 52–53, 46</b></td><td>Nada específico.</td></tr>
+<tr><td colspan="3" style="background:#eef7ee"><b>Exclusivo del Tema 54:</b> gobierno de la red (origen, EDQM, secretaría, GEON, límite de competencias), sus actividades (MSS, QM, PTS, grupos de trabajo, acreditación e intercomparaciones), sus programas (CAP, MRP/DCP, OCABR) y el <b>repertorio de técnicas analíticas</b> de identificación y cuantificación.</td></tr>
+</table>
+<div class="note"><b>Confirmación desde el examen actual.</b> La única pregunta del examen ya fusionado que cae en este tema (2025 · Garantías · Q80) mide el <b>OCABR</b>, es decir el eje ③ —núcleo exclusivo del 54—, y no la validación ni las impurezas. Es la señal más fiable de por dónde va el tema en la especialidad fusionada.</div>
+<h3>b) Cobertura efectiva del modelo, eje por eje</h3>
+<table>
+<tr><th>Eje</th><th>Preguntas EJ1 que lo miden</th><th>¿Respondibles con el modelo?</th><th>Decisión</th></tr>
+<tr><td><b>①</b> La red y su gobierno</td><td>7</td><td><b>Sí, todas.</b> El modelo da 1994, Comisión UE + Consejo de Europa, EDQM en 1995, GEON, secretaría, distinción frente a la EMA, independencia del fabricante, AEMPS y el límite del ICH.</td><td>Cubierto</td></tr>
+<tr><td><b>②</b> Actividades y competencia técnica</td><td>8</td><td><b>Parcialmente.</b> Están MSS, QM, PTS, grupos de trabajo, la acreditación y la regla validación/verificación. <span class="hl2">No está el contenido operativo de la norma de acreditación</span> (registros técnicos, equipos defectuosos, trabajo no conforme, acciones correctivas) ni el objeto de las intercomparaciones.</td><td><b>Laguna → se añade</b> (anexo)</td></tr>
+<tr><td><b>③</b> Programas de control</td><td>6</td><td><b>Sí, salvo un detalle.</b> El modelo cubre CAP (EMA coordina), MRP/DCP y OCABR con su plazo de 60 días. No cubre el contenido analítico del certificado de hemoderivados (marcadores virales de las mezclas de plasma), que es materia del Tema 55.</td><td>Cubierto; el detalle se descarta</td></tr>
+<tr><td><b>④</b> Técnicas analíticas</td><td>9</td><td><b>Parcialmente.</b> Están el repertorio de identificación y cuantificación, el NIR y su límite, la termogravimetría, el ICP-MS y una mención a primario/secundario. <span class="hl2">No están los parámetros de idoneidad del sistema</span> ni el criterio de validez de los patrones EDQM.</td><td><b>Laguna → se añade</b> (anexo)</td></tr>
+</table>
+<div class="gapbox">
+<h4>Lagunas detectadas y qué se hace con ellas</h4>
+<p>Ninguna de las lagunas puede resolverse ampliando el cuerpo del modelo: está dimensionado para escribirse a mano en 60 minutos y el techo de extensión es intocable. Se incorporan por tanto como <b>anexo de referencia</b> —material de repaso que no cuenta para el recuento del ejercicio ni entra en la trazabilidad, pero que deja el dato disponible cuando llegue el EJ4—:</p>
+<ul>
+<li><b>Norma de acreditación, puntos operativos.</b> Qué debe contener un registro técnico y cómo se corrige; qué métodos hay que validar y qué registros de validación se conservan; qué hacer con un equipo defectuoso; secuencia de trabajo no conforme y de acción correctiva. <span class="tag gap">Cubre 4 preguntas EJ1 y 4 sub-preguntas EJ4</span></li>
+<li><b>Idoneidad del sistema en cromatografía.</b> Simetría 0,8–1,5; resolución &gt; 1,5; S/N 3 (LOD) y 10 (LOQ); repetibilidad; relación pico-valle; límite de desprecio 0,05 %; márgenes de ajuste permitidos. <span class="tag gap">Cubre 3 sub-preguntas EJ4</span></li>
+<li><b>Patrones de referencia.</b> Primario vs. secundario; los patrones EDQM no caducan, la validez se comprueba en el BVS; regla de los 6 meses del lote anterior. <span class="tag gap">Cubre 2 sub-preguntas EJ4</span></li>
+<li><b>Informe de resultados de impurezas.</b> Se informa lo que supera el umbral, con los decimales del umbral; las no especificadas también se informan; suma de totales. <span class="tag gap">Cubre 1 sub-pregunta EJ4</span></li>
+</ul>
+<p><b>Se descartan</b>, en cambio: el contenido analítico del certificado de liberación de hemoderivados (Tema 55), los parámetros de validación de ICH Q2 uno a uno (Tema 48) y los umbrales de impurezas por dosis diaria (Tema 51). Estudiarlos aquí sería duplicar tres temas dentro de uno.</p>
+</div>
+<div class="two">
+<div class="card b"><h4>Qué domina el EJ1</h4><ul>
+<li><b>1994</b>, Comisión UE + Consejo de Europa; <b>EDQM</b> en 1995 y secretaría de la red.</li>
+<li><b>Dirigir el ICH NO</b> es competencia de la red.</li>
+<li><b>CAP</b>: la <b>EMA</b> coordina y decide los productos.</li>
+<li><b>OCABR</b>: previo a comercializar, vacunas y hemoderivados, facultad del Estado miembro.</li>
+<li>Método nuevo del OMCL → <b>validación formal</b>; de Farmacopea → verificación.</li>
+<li>Cuantificar orgánicos → <b>LC-UV</b>. NIR no da temperatura de cristalización; TGA = balanza.</li>
+</ul></div>
+<div class="card a"><h4>Qué domina el EJ4 (área Química)</h4><ul>
+<li>El tema es <b>siempre el bloque final</b> del caso (preguntas 7–10).</li>
+<li>Dominar la <b>norma de acreditación</b> en cuatro frentes: registros, equipos, trabajo no conforme, acciones correctivas.</li>
+<li><b>Patrones</b>: primario/secundario, BVS, uso previsto.</li>
+<li><b>Idoneidad del sistema</b>: qué parámetro sale de cada disolución.</li>
+<li>Saber leer una <b>tabla de disolución</b> S1/S2/S3 sin caer en la media.</li>
+</ul></div>
+</div>
+<div class="src"><i>Testing of falsified / illegal medicines</i> y su guía <i>aide-mémoire</i>; guía <i>Validation/Verification of Analytical Procedures</i> (serie PA/PH/OMCL); <i>CAP Sampling &amp; Testing Programme</i>; <i>Ph. Eur. Reference Standards: purpose, establishment and validity</i> (cap. 5.12 e ISO 17034;</div>
+<footer>Tema 54 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Quim · Q107   <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según la guía de EDQM, PA/PH/OMCL (06) 81 R10 “An “aide- mémoire” for the testing of suspected illegally traded and falsified medicines”, la técnica analítica adecuada para la identificación de sustancias activas de uso farmacéutico en medicamentos ilegales es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Cromatografía líquida acoplada a un detector de masas</button>
+<button onclick="qz(this)"><b>B)</b> Cromatografía de gases acoplada a un detector de masas</button>
+<button data-correct="1" onclick="qz(this)"><b>C)</b> Termogravimetría</button>
+<button onclick="qz(this)"><b>D)</b> Resonancia magnética nuclear</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+</body>
+</html>

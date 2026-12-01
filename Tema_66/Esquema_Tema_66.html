@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema — Tema 66 ETGOA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .tl { display: flex; align-items: flex-start; gap: 0; margin: 8px 0 4px; overflow-x: auto; }
+  .tl-item { flex: 1; min-width: 70px; text-align: center; border-top: 3px solid #2563eb; padding-top: 5px; position: relative; }
+  .tl-item::before { content: ''; position: absolute; top: -7px; left: 0; width: 8px; height: 8px; background: #2563eb; border-radius: 50%; border: 2px solid #fff; }
+  .tl-item .tl-dia { color: #e11d48; font-weight: 700; font-size: 0.72rem; }
+  .tl-item .tl-desc { font-size: 0.67rem; color: #334155; line-height: 1.3; }
+
+</style>
+</head>
+<body>
+<h1>🧬 Tema 66 — Medicamentos OMG y Terapias Avanzadas</h1>
+<div class="subtitle">Medicamentos de uso humano y veterinarios a base de organismos modificados genéticamente y nuevas terapias/terapias avanzadas: aspectos técnicos y regulatorios específicos. Directrices sobre normas de correcta fabricación de terapia avanzada de uso humano.</div>
+<div class="flow-bar">
+<span class="flow-step">I · Medicamentos OMG (~16')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II · ATMP: categorías y técnica (~14')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III · Autorización y EC (~14')</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV · NCF de terapia avanzada (~13')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión (~3')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_66.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 79 preguntas del ámbito, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">1 · Medicamentos a base de OMG</div>
+<div class="card c-green">
+<div class="card-header">🔎 Cuándo un medicamento queda sujeto al régimen de OMG</div>
+<div class="card-body">
+<div class="kv"><span class="k">Organismo</span><span class="v">Entidad biológica <span class="hl3">capaz de reproducirse</span> o de transferir material genético (también microbiológicas).</span></div>
+<div class="kv"><span class="k">OMG</span><span class="v">Organismo, <span class="hl2">con excepción de los seres humanos</span>, cuyo material genético se ha modificado de manera <span class="hl2">que no se produce de forma natural</span> en el apareamiento o la recombinación.</span></div>
+<div class="mnem"><b>Los tres límites:</b> ① humanos excluidos · ② modificación <b>artificial</b> por técnicas tasadas · ③ el sujeto ha de ser un <b>organismo</b>: capaz de reproducirse o de transferir material genético.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">↔️ Consistir / contener / derivar</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>Consiste en</h4>Virus atenuado por ingeniería genética, vector viral. <span class="tag rose">Régimen OMG</span></div>
+<div class="trio-box"><h4>Contiene</h4>Células modificadas genéticamente <i>ex vivo</i>. <span class="tag rose">Régimen OMG</span></div>
+<div class="trio-box"><h4>Deriva de</h4>Péptido o proteína purificados del sobrenadante. <span class="tag green">Sin régimen OMG</span></div>
+</div>
+<div class="mnem">Los <b>animales y plantas transgénicos</b> sí son OMG; producir medicamentos en ellos está <b>permitido</b> en la UE, con control a partir de un <b>banco transgénico maestro</b>.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🔄 El régimen de OMG a lo largo de la vida del medicamento</div>
+<div class="card-body">
+      Las tres actividades de la Ley 9/2003 se proyectan sobre las tres fases del medicamento, y <b>cada una recibe un trato distinto</b>. Es la clave del apartado: el tema no es la bioseguridad en general, sino cómo atraviesa el ciclo del medicamento.
+      <table class="via-table">
+<tr><th>Fase del medicamento</th><th>Actividad</th><th>Régimen</th></tr>
+<tr><td><b>Fabricación y laboratorio</b></td><td>Utilización confinada</td><td>Autorización si el riesgo es <span class="hl2">moderado o alto</span>; el de <b>bajo riesgo</b> basta comunicarlo, salvo que la Administración pida más información o modifique las condiciones.</td></tr>
+<tr><td><b>Ensayo clínico</b></td><td>Liberación voluntaria</td><td>La Ley excluye a los medicamentos <b>solo si</b> otra norma comunitaria autoriza la liberación con requisitos equivalentes. La normativa de ensayos clínicos <span class="hl4">no</span> incluye evaluación medioambiental → la exclusión <b>no opera</b> y sigue haciendo falta <span class="hl2">autorización de liberación voluntaria</span>.</td></tr>
+<tr><td><b>Comercialización</b></td><td>Comercialización</td><td>Aquí la exclusión <b>sí opera</b>: basta la <b>autorización del medicamento</b>, que ocupa el lugar del procedimiento de comercialización de la Dir. 2001/18, porque la norma farmacéutica ya exige una ERA equivalente. Su <b>contenido técnico</b> (anexos II a IV) sigue aplicándose. Quien autoriza <b>consulta antes</b> a la autoridad de OMG: <span class="hl2">informe previo del Consejo Interministerial</span> por vía nacional; consulta del <b>ponente</b> en la centralizada.</td></tr>
+</table>
+<div class="mnem"><b>Principios:</b> prevención/<b>cautela</b> · <b>caso por caso</b> · <b>paso a paso</b>.<br/><b>La pregunta trampa:</b> ¿por qué el ensayo clínico necesita <b>liberación voluntaria</b> y no uso confinado? Porque el paciente <b>abandona el entorno confinado</b>.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🏛️ Quién autoriza cuando el OMG se destina a un medicamento</div>
+<div class="card-body">
+<div class="kv"><span class="k">Regla general</span><span class="v">Autorizan las <span class="hl">CC.AA.</span></span></div>
+<div class="kv"><span class="k">AGE / Estado</span><span class="v">Cuando el objeto es la <span class="hl2">incorporación a medicamentos</span> de uso humano y veterinario y demás productos y artículos sanitarios.</span></div>
+<div class="kv"><span class="k">Resuelve</span><span class="v"><span class="hl">Consejo Interministerial de OMG</span> — adscrito a <b>Agricultura, Pesca y Alimentación</b>.</span></div>
+<div class="kv"><span class="k">Informe preceptivo</span><span class="v"><span class="hl">Comisión Nacional de Bioseguridad</span> — adscrita a <b>Transición Ecológica</b>.</span></div>
+<div class="mnem"><b>Trampa:</b> ninguno de los dos depende de la <b>AEMPS</b>.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🌍 Evaluación del riesgo para el medio ambiente (ERA)</div>
+<div class="card-body">
+      Valora los efectos adversos <span class="hl">directos e indirectos, inmediatos o diferidos</span> del OMG sobre la salud humana y el medio ambiente. Se hace <span class="hl2">caso por caso</span> y <b>antes de presentar la solicitud</b>: la información exigida varía según el tipo de organismo, el uso previsto y el medio que puede recibirlo.
+      <div class="kv"><span class="k">Anexo II · método</span><span class="v">Principios, <b>seis fases</b> por ámbito de riesgo y <b>conclusiones</b> sobre el impacto ambiental.</span></div>
+<div class="kv"><span class="k">Anexo III · datos</span><span class="v">Organismo, condiciones de liberación y medio receptor: la base de la evaluación. Al medicamento le toca el <span class="hl">anexo III A</span> (organismos distintos de las plantas superiores).</span></div>
+<div class="kv"><span class="k">Anexo IV · comercializar</span><span class="v">Lo que solo se pide para comercializar: nombre comercial, uso previsto, propuesta de etiquetado.</span></div>
+<div class="duo" style="grid-template-columns:1fr 1fr">
+<div class="duo-box">
+<h4>Las seis fases (anexo II C.3 Dir. 2001/18, redacción de la Dir. 2018/350)</h4>
+<ul>
+<li>① <b>Definición de problemas</b>, incluida la identificación de peligros.</li>
+<li>② Caracterización del <b>peligro</b>.</li>
+<li>③ Caracterización de la <b>exposición</b>.</li>
+<li>④ Caracterización del <b>riesgo</b>.</li>
+<li>⑤ <b>Estrategias de gestión</b> de riesgos.</li>
+<li>⑥ <b>Evaluación global</b> del riesgo y conclusiones.</li>
+</ul>
+<div class="mnem"><b>Ojo a la versión:</b> la enumeración de 2001 —características, consecuencias, probabilidad, riesgo, gestión, riesgo global— está <b>derogada</b>. Las fases vigentes rigen por ámbitos de riesgo: <b>D1</b> para los OMG distintos de las plantas superiores, que es el caso del medicamento.</div>
+<div class="mnem">El <b>confinamiento NO es una fase</b> de la ERA: es una medida de gestión de la utilización confinada.</div>
+</div>
+<div class="duo-box">
+<h4>Qué se presenta (anexo del <b>módulo 1</b>)</h4>
+<ul>
+<li>Introducción.</li>
+<li><b>Consentimientos escritos</b> a la liberación con fines de I+D (parte B Dir. 2001/18).</li>
+<li>Información de los <b>anexos II a IV</b>, con <span class="hl">métodos de detección e identificación</span> e <span class="hl">identificador único</span>.</li>
+<li><b>Informe de ERA</b> (anexos III y IV, conforme al anexo II).</li>
+<li>Conclusión: gestión del riesgo, <b>plan de seguimiento poscomercialización</b>, indicaciones para ficha técnica/etiquetado/prospecto, información al público.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>En el centralizado</b>, el ponente <b>consulta</b> a las autoridades de OMG y el dictamen del CHMP debe cumplir los requisitos medioambientales de la Dir. 2001/18: es <b>consulta integrada</b>, no una autorización aparte.</div>
+<div class="mnem"><b>No confundir:</b> la evaluación <b>general</b> del riesgo ambiental es exigible a toda solicitud, sea cual sea su base legal; la <b>ERA de OMG</b> es un régimen <b>añadido</b>. Y ojo a los <b>genes de resistencia a antibióticos</b>: deben tenerse en cuenta y <b>eliminarse progresivamente</b> como marcadores.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">📝 Cómo se tramita la autorización de liberación voluntaria de un ensayo clínico</div>
+<div class="card-body">
+      Procedimiento <span class="hl2">independiente del de la AEMPS</span>, que discurre en paralelo. El <b>promotor</b> del ensayo es el solicitante y será el titular de la resolución; se presenta <b>una única solicitud</b> por entidad y ensayo.
+      <div class="duo" style="grid-template-columns:1fr 1fr">
+<div class="duo-box">
+<h4>Pasos</h4>
+<ul>
+<li>Número de notificación <b>B/ES/año/n.º</b>.</li>
+<li>Presentación telemática por la <b>sede electrónica del MAPA</b> y pago de la tasa.</li>
+<li>Validación → plazo de <span class="hl">90 días</span>, con <span class="hl">30 días</span> de consulta pública (las peticiones de información paran el reloj).</li>
+<li>Evaluación e <b>informe de riesgo</b> de la <b>CNB</b>.</li>
+<li>Resolución del <b>CIOMG</b>: <span class="hl3">8 días</span> para votar, <span class="hl3">5</span> por urgencia.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Documentación</h4>
+<ul>
+<li>Formulario de solicitud.</li>
+<li><b>Estudio técnico</b> (anexo V.A del RD 178/2004).</li>
+<li>Resumen del expediente <b>SNIF</b>, en español e inglés.</li>
+<li><b>Evaluación del riesgo</b> con las conclusiones de la sección D del anexo IV del RD 178/2004.</li>
+<li>Información adicional (manual del producto, gestión del riesgo, información al paciente) e informe de resultados.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Vía simplificada:</b> para ensayos con <b>células humanas modificadas con gamma-retrovirus murinos o lentivirus derivados del VIH</b> hay un documento de buenas prácticas con <b>formulario común</b>: basta ese formulario y el SNIF.</div>
+<div class="mnem"><b>Reparto de papeles:</b> <b>CNB = evaluación</b> · <b>CIOMG = gestión</b> · <b>Comité de Participación = comunicación</b>.</div>
+</div>
+</div>
+<div class="section-divider">2 · Terapias avanzadas: categorías y aspectos técnicos</div>
+<div class="card c-purple">
+<div class="card-header">🔬 Las cuatro categorías ATMP</div>
+<div class="card-body">
+<span class="tag purple">Terapia génica</span>
+<span class="tag purple">Terapia celular somática</span>
+<span class="tag purple">Ingeniería tisular</span>
+<span class="tag purple">ATMP combinado</span>
+<div class="kv" style="margin-top:6px"><span class="k">Base legal</span><span class="v">Reg. (CE) 1394/2007 + Dir. 2009/120/CE (Anexo I parte IV de la Dir. 2001/83).</span></div>
+<div class="kv"><span class="k">Combinado</span><span class="v">Incorpora como <span class="hl">parte integrante</span> uno o más <b>productos sanitarios</b> y contiene células o tejidos <b>viables</b>.</span></div>
+<div class="mnem"><b>Regla de prevalencia:</b> si encaja en terapia celular somática o ingeniería tisular <b>y</b> en terapia génica → es <b>terapia génica</b>. Por eso unas <b>células humanas modificadas genéticamente</b> son terapia génica, no terapia celular.</div>
+<div class="mnem"><b>MNEM "GeCeTi-Co":</b> <b>Ge</b>nética · <b>Ce</b>lular somática · <b>Ti</b>sular · <b>Co</b>mbinado.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧬 Terapia génica (definición)</div>
+<div class="card-body">
+      Medicamento biológico cuyo principio activo contiene o es un <span class="hl2">ácido nucleico recombinante</span>, para <span class="hl">regular, reparar, sustituir, añadir o eliminar una secuencia génica</span>; su efecto terapéutico, profiláctico o diagnóstico <b>depende directamente</b> de esa secuencia o de su producto de expresión.
+      <ul>
+<li>Incluye vectores virales y no virales, plásmidos, microorganismos y virus modificados, y <b>células modificadas genéticamente</b>.</li>
+<li><b>NO</b> incluye las <span class="hl4">vacunas contra enfermedades infecciosas</span>.</li>
+</ul>
+<div class="mnem"><b>Tres matices de examen:</b> ① <b>no</b> se exige integración en el genoma (un vector episomal también lo es); ② un oligonucleótido <b>sintético</b> no es <i>recombinante</i>; ③ un <b>gen suicida</b> es mecanismo de seguridad, no el efecto terapéutico.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧫 Terapia celular e ingeniería tisular</div>
+<div class="card-body">
+<div class="kv"><span class="k">Terapia celular</span><span class="v">Células o tejidos con <span class="hl">manipulación sustancial</span> que alteran sus características biológicas, funciones fisiológicas o propiedades estructurales; actúa <b>para tratar, prevenir o diagnosticar</b> una enfermedad por acción farmacológica, inmunológica o metabólica.</span></div>
+<div class="kv"><span class="k">Ing. tisular</span><span class="v">Células o tejidos <span class="hl">manipulados por ingeniería</span>, para <b>regenerar, restaurar o reemplazar</b> un tejido humano.</span></div>
+<div class="kv"><span class="k">Las separa</span><span class="v">La <b>finalidad</b>: tratar una enfermedad frente a regenerar un tejido.</span></div>
+<div class="kv"><span class="k">Dos puertas</span><span class="v"><span class="hl2">Manipulación sustancial</span> <b>o</b> <span class="hl2">función esencial distinta</span> en receptor y donante. Si no se cumple ninguna → <b>trasplante</b>, no medicamento.</span></div>
+<div class="mnem"><b>Anexo I — manipulaciones que NO son sustanciales:</b> corte · trituración · moldeo · centrifugación · imbibición en disoluciones antibióticas o antimicrobianas · esterilización · irradiación · separación, concentración o purificación celular · filtrado · liofilización · congelación · criopreservación · vitrificación.<br/><b>El cultivo (expansión celular) NO está en la lista y SÍ es sustancial.</b></div>
+</div>
+</div>
+<div class="card c-cyan full">
+<div class="card-header">⚙️ Aspectos técnicos: vectores, controles y materiales</div>
+<div class="card-body">
+<div class="kv"><span class="k">Material de partida</span><span class="v">Los <span class="hl">vectores y plásmidos desnudos</span> usados para fabricar terapia génica son <b>materiales de partida</b>: las NCF se aplican <span class="hl2">desde el sistema de bancos</span> con que se fabrican. El vector lentiviral de un CAR-T tiene, por tanto, especificación propia.</span></div>
+<div class="kv"><span class="k">Control estrella</span><span class="v">Detección de <span class="hl2">partículas competentes en replicación</span>. Con vectores retrovirales, los métodos de ensayo de <b>retrovirus competente en replicación</b> deben validarse.</span></div>
+<div class="kv"><span class="k">Reparto de controles</span><span class="v">Hecho sobre el <b>vector</b>, no se repite en cada lote de células; en cada lote sí van <b>expresión del transgén</b>, <b>número de copias integradas</b> y <b>potencia</b>.</span></div>
+<div class="kv"><span class="k">Trazabilidad</span><span class="v">Exigible a todos los <b>materiales de origen biológico</b> de la producción.</span></div>
+<div class="mnem"><b>Perfil de integración:</b> <b>retrovirus y lentivirus</b> se integran en el genoma como parte de su ciclo vital; los <b>virus adenoasociados (AAV)</b> permanecen mayoritariamente <b>episomales</b> → distinto riesgo de <b>mutagénesis insercional</b>.</div>
+</div>
+</div>
+<div class="section-divider">3 · Autorización y ensayos clínicos</div>
+<div class="card c-blue">
+<div class="card-header">🇪🇺 Autorización (uso humano)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Procedimiento</span><span class="v"><span class="hl">Centralizado obligatorio</span> (anexo del Reg. 726/2004): entre otros, técnica del <b>ADN recombinante</b>.</span></div>
+<div class="kv"><span class="k">Evalúa</span><span class="v">EMA: el <span class="hl2">CAT</span> elabora el <b>proyecto de dictamen</b> → lo adopta el <span class="hl2">CHMP</span>.</span></div>
+<div class="kv"><span class="k">Concede</span><span class="v">La <span class="hl">Comisión Europea</span>; válida en toda la Unión.</span></div>
+<div class="mnem"><b>Dos errores clásicos:</b> que autorice la EMA, y que el CAT sustituya al CHMP.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">👥 Comité de Terapias Avanzadas (CAT)</div>
+<div class="card-body">
+<ul>
+<li>Creado en la EMA por el Reg. 1394/2007.</li>
+<li><b>5</b> titulares del CHMP + <b>1</b> por cada Estado miembro no representado.</li>
+<li><b>2 + 2</b> designados por la Comisión: <span class="hl">médicos y personal hospitalario</span>.</li>
+<li><b>2 + 2</b> designados por la Comisión: <span class="hl2">asociaciones de pacientes</span>.</li>
+</ul>
+<div class="mnem"><b>Examen:</b> el CAT <b>NO</b> incluye miembros del <b>Comité de Medicamentos Huérfanos</b>. Y no evalúa solo calidad: calidad, <b>seguridad y eficacia</b>.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🏥 Exención hospitalaria — RD 477/2014</div>
+<div class="card-body">
+      ATMP de <span class="hl2">fabricación NO industrial</span>, fuera del centralizado, autorizados por la <span class="hl">AEMPS</span>:
+      <ul>
+<li>Preparados <b>ocasionalmente</b>, en <b>España</b>, en institución hospitalaria.</li>
+<li>Bajo responsabilidad exclusiva de un <b>médico colegiado</b>, para <b>un solo paciente</b>.</li>
+<li>Solicita el <span class="hl2">director gerente</span> u homólogo, que es el <b>responsable del producto</b>; el <b>titular</b> es la institución hospitalaria.</li>
+<li><span class="hl4">Solo</span> puede usarse en el hospital que obtuvo la autorización; <b>no exportable</b>.</li>
+<li>Requieren datos de calidad, no clínicos y <b>clínicos</b>: no eximen de ensayos clínicos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🧪 Ensayos clínicos con ATMP y con OMG</div>
+<div class="card-body">
+<ul>
+<li>A la autorización del ensayo se suma, si el medicamento es o contiene un OMG, la de <span class="hl2">liberación voluntaria</span> del Consejo Interministerial, previo informe de la CNB.</li>
+<li>Esa autorización es <b>previa</b> al ensayo y se tramita al margen de la AEMPS.</li>
+<li>Su copia se incorpora después al <b>expediente de registro</b>.</li>
+<li><span class="hl4">NO</span> hay que comunicar el inicio del ensayo al <b>CAT</b>.</li>
+</ul>
+<div class="mnem"><b>Por qué liberación voluntaria y no uso confinado:</b> el producto se administra a un paciente que <b>abandona el entorno confinado</b>. Esa autorización se incorpora luego al expediente de registro.</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">🐄 Medicamentos veterinarios para nuevas terapias</div>
+<div class="card-body">
+<div class="kv"><span class="k">Reg. (UE) 2019/6</span><span class="v">Categoría <span class="hl">«medicamento veterinario para nuevas terapias»</span>.</span></div>
+<div class="kv"><span class="k">Incluye</span><span class="v">Terapia génica · medicina regenerativa · ingeniería tisular · <b>terapia de productos sanguíneos</b> · <b>terapia de fagos</b> · nanotecnología · cualquier otro campo emergente.</span></div>
+<div class="kv"><span class="k">NO incluye</span><span class="v"><span class="hl4">Hemoderivados</span> ni <span class="hl4">radiofármacos</span> ni un medicamento convencional (p. ej. un macrólido).</span></div>
+<div class="kv"><span class="k">Autorización</span><span class="v">Son <b>biológicos</b> y van por <b>centralizado obligatorio</b>.</span></div>
+<div class="mnem"><b>La excepción que hay que retener:</b> el centralizado obligatorio <b>no</b> se aplica a los medicamentos veterinarios que <b>consistan exclusivamente en componentes sanguíneos</b> (p. ej. concentrados de plaquetas). Si consisten en OMG o los contienen, arrastran además la bioseguridad.</div>
+</div>
+</div>
+<div class="section-divider">4 · Directrices NCF de terapia avanzada (uso humano)</div>
+<div class="card c-indigo full">
+<div class="card-header">🏭 Qué son las directrices de la Parte IV y a quién obligan</div>
+<div class="card-body">
+      El <b>Reglamento 1394/2007</b> encarga a la Comisión unas NCF <span class="hl2">específicas</span> para terapias avanzadas: son la <b>Parte IV del Volumen 4 de EudraLex</b>. Existen porque las NCF generales presuponen muchos lotes iguales, y un ATMP suele fabricarse lote a lote a partir de las células de un paciente.
+      <div class="kv" style="margin-top:6px"><span class="k">Alcance</span><span class="v">ATMP <b>autorizados</b> y ATMP <b>en investigación</b>. Los ATMP en investigación siguen la <span class="hl">Parte IV</span>, no las directrices generales de medicamentos en investigación (remisión del Reg. Delegado 2017/1569).</span></div>
+<div class="kv"><span class="k">Exención hospitalaria</span><span class="v">No obliga como tal, pero debe fabricarse con <span class="hl3">normas de calidad equivalentes</span>.</span></div>
+<div class="mnem">Punto de partida: las NCF son <b>obligatorias para todo medicamento autorizado</b>, y también para los <b>medicamentos en investigación</b>.</div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">⚖️ El enfoque basado en el riesgo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Por qué existe</span><span class="v">Los ATMP <b>autólogos</b> y los alogénicos de donante emparejado plantean retos propios: <span class="hl">lotes de tamaño reducido</span>, <span class="hl">variabilidad intrínseca del material de partida</span> y limitaciones del proceso. Muchos se desarrollan en hospitales o en el ámbito académico.</span></div>
+<div class="kv"><span class="k">Qué permite</span><span class="v">Diseñar las medidas organizativas, técnicas y estructurales según los riesgos concretos del producto y del proceso.</span></div>
+<div class="kv"><span class="k">Dónde se aplica</span><span class="v">A <b>todos</b> los tipos de ATMP y por igual en <span class="hl3">cualquier entorno: hospitalario, académico o industrial</span>. <b>Ojo:</b> no extiende la Parte IV a la exención hospitalaria; dice que el ATMP autorizado o en ensayo cumple lo mismo lo fabrique una empresa, una universidad o un hospital.</span></div>
+<div class="mnem"><b>Flexibilidad no es rebaja.</b> El fabricante sigue siendo responsable de las medidas de control, y toda adaptación debe ser compatible con la <b>calidad, seguridad, eficacia y trazabilidad</b> y respetar los términos de la autorización de comercialización o del ensayo clínico.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">👷 Personal, locales y producción (Parte IV, aps. 3-9)</div>
+<div class="card-body">
+<ul>
+<li>Formación específica en fabricación aséptica, incluidos los <span class="hl">aspectos básicos de microbiología</span>.</li>
+<li><b>Antes</b> de operaciones asépticas rutinarias: superar una <span class="hl2">prueba de simulación del proceso</span>.</li>
+<li>Competencia en <b>vestimenta</b> en áreas <b>A/B</b>: reevaluada <span class="hl2">al menos anualmente</span>.</li>
+<li>Sistema de <b>descalificación</b>: retirar al operario la habilitación para zonas asépticas cuando su monitorización microbiológica u otros parámetros muestran que ya no cumple. No es sanción: es la contrapartida de su cualificación individual.</li>
+<li>Quien maneja <b>OMG</b> necesita <span class="hl3">formación adicional</span> frente a la contaminación cruzada y el impacto ambiental.</li>
+<li><b>Locales (4):</b> instalación <b>multiproducto</b> con separación en el <b>espacio</b> o en el <b>tiempo</b>: conviven lotes de pacientes distintos.</li>
+<li><b>Documentación (6):</b> <span class="hl2">trazabilidad bidireccional</span> donante ↔ receptor, conservada <span class="hl">30 años</span> tras la caducidad.</li>
+<li><b>Materiales (7):</b> el control depende del tipo. <span class="hl">Material de partida</span> = pasa a formar parte del principio activo o este se obtiene de él (células del donante, <b>vectores y plásmidos</b>; NCF <b>desde el sistema de banco</b>). <span class="hl3">Materia prima</span> = sirve para fabricar sin formar parte de él (medios de cultivo, factores de crecimiento; <b>calidad adecuada al uso previsto</b>).</li>
+<li><b>Bancos (8)</b> y <b>producción (9):</b> contaminación cruzada y fabricación aséptica.</li>
+</ul>
+<div class="mnem"><b>Matiz de examen:</b> tras la descalificación hay que <b>recualificarse</b>; que la recualificación incluya una simulación satisfactoria la Parte IV lo <span class="hl4">aconseja</span>, no lo impone.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">✔️ Cualificación y validación (Parte IV, ap. 10)</div>
+<div class="card-body">
+<div class="mnem"><b>Cualificar</b> = objetos (locales, equipos, operarios): son aptos. <b>Validar</b> = procesos (limpiar, fabricar, analizar, transportar): dan siempre el mismo resultado. El esquema general (URS → IQ → OQ → PQ, salas limpias ISO 14644) es el de toda la industria; <b>lo propio del ATMP son las adaptaciones por escasez de material</b>.</div>
+<div class="kv"><span class="k">10.1 Locales y equipos</span><span class="v">En ATMP <b>en investigación</b> basta verificar el <span class="hl3">sistema de calidad del aire</span> y la idoneidad de los locales, y cualificar el <b>equipo crítico</b>.</span></div>
+<div class="kv"><span class="k">10.2 Limpieza</span><span class="v">Puede <b>no ser necesaria</b> si solo hay <b>desechables</b>. En investigación basta la <b>verificación</b> tras cada lote.</span></div>
+<div class="kv"><span class="k">10.3 Proceso — regla general</span><span class="v">Como mínimo <span class="hl">tres lotes consecutivos</span> en condiciones de rutina.</span></div>
+<div class="kv"><span class="k">Nº alternativo</span><span class="v">Justificable por métodos estándar, productos similares en el emplazamiento, variabilidad del material (autólogo vs. alogénico) e indicación clínica (enfermedad rara → pocos lotes).</span></div>
+<div class="kv"><span class="k">Materiales de sustitución</span><span class="v"><span class="hl3">Aceptables</span> cuando escasea el material de partida, evaluando su representatividad.</span></div>
+<div class="kv"><span class="k">Validación concurrente</span><span class="v">Cabe por disponibilidad limitada o fuerte relación beneficio-riesgo; decisión <b>justificada</b> y datos a disposición de la persona cualificada antes de certificar.</span></div>
+<div class="kv"><span class="k">Productos relacionados</span><span class="v">Mismo proceso → la validación <b>no se repite</b> para cada uno.</span></div>
+<div class="kv"><span class="k">10.4 Métodos analíticos</span><span class="v">Enfoque <b>gradual</b> en el desarrollo (esterilidad primero; potencia antes de los pivotales); todos validados en la <b>solicitud de autorización</b>.</span></div>
+<div class="kv"><span class="k">10.5 Transporte</span><span class="v">Condiciones por escrito, pero su <b>cumplimiento</b> durante el transporte queda <span class="hl4">fuera del ámbito NCF</span>.</span></div>
+<div class="mnem"><b>ATMP en investigación:</b> <span class="hl4">no se espera validar el proceso</span>, pero <b>sí</b> los procesos asépticos y de esterilización.</div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">📦 Liberación de lotes y cierre (Parte IV, aps. 11-17)</div>
+<div class="card-body">
+<ul>
+<li><b>11 QP y liberación:</b> liberación antes de tener todos los resultados (vida útil corta); <b>fabricación descentralizada</b> con emplazamiento central en la UE; producto <b>fuera de especificación</b> en riesgo vital, con acuerdo registrado del médico.</li>
+<li><b>12 Control de calidad:</b> muestras de referencia y de retención adaptadas a la escasez; estabilidad continua.</li>
+<li><b>13 Subcontratación · 14 Defectos y retiradas · 17 Producción automatizada.</b></li>
+<li><b>15 Control ambiental de ATMP con OMG:</b> riesgo <span class="hl3">insignificante / bajo / moderado / alto</span>, contención acorde y <b>planes de emergencia</b> ante liberación accidental. Es el engarce con el bloque 1.</li>
+<li><b>16 Reconstitución tras la liberación:</b> puede hacerse en el punto de administración (farmacia hospitalaria) <b>fuera de un entorno NCF</b>; descongelar, lavar o diluir sí, manipulación sustancial no.</li>
+</ul>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">📖 El otro manual: NCF de medicamentos en investigación (Vol. 10)</div>
+<div class="card-body">
+      Delimitar su ámbito es materia preguntada casi literalmente en <b>2022</b> y de nuevo en <b>2025</b>.
+      <table class="via-table">
+<tr><th>Supuesto</th><th>¿Aplica el Vol. 10?</th></tr>
+<tr><td>Fabricación de medicamentos en investigación</td><td><span class="hl3">Sí</span></td></tr>
+<tr><td><b>Importación</b> de medicamentos en investigación</td><td><span class="hl3">Sí</span> — la respuesta que se repite</td></tr>
+<tr><td>ATMP en investigación</td><td><span class="hl2">No</span> → Parte IV</td></tr>
+<tr><td><b>Reconstitución</b> (disolver, dispersar o diluir para administrar)</td><td><span class="hl2">No</span> — no es fabricación</td></tr>
+<tr><td>Radiofármacos en investigación preparados en el hospital para diagnóstico</td><td><span class="hl2">No</span> — queda a los Estados miembros</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider">Anexo · Árbol de decisión y síntesis</div>
+<div class="card c-slate full">
+<div class="card-header">🌳 Árbol de decisión — clasificar el producto</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Paso</th><th>Pregunta</th><th>Consecuencia</th></tr>
+<tr><td><b>1</b></td><td>¿Es un <b>OMG</b>? Organismo reproducible, no humano, con modificación no natural y estable, y el medicamento <i>consiste en</i> él o lo <i>contiene</i>.</td><td><b>Sí</b> → ERA del anexo II + anexos III y IV en el módulo 1 + consulta a las autoridades de OMG + liberación voluntaria para el ensayo clínico.<br/><b>No</b> → solo evaluación general del riesgo ambiental.</td></tr>
+<tr><td><b>2</b></td><td>¿Es <b>terapia avanzada</b>? Ácido nucleico recombinante con efecto dependiente de la secuencia; o células/tejidos con manipulación sustancial o función esencial distinta.</td><td>Terapia génica (salvo vacuna frente a enfermedad infecciosa) · terapia celular/ingeniería tisular · combinado · varias a la vez → prevalece <b>terapia génica</b>.</td></tr>
+<tr><td><b>3</b></td><td>¿<b>Industrial</b>?</td><td><b>Sí</b> → centralizado, CAT, Comisión Europea. <b>No</b> → RD 477/2014: AEMPS, director gerente, hospital único.</td></tr>
+<tr><td><b>4</b></td><td>¿<b>Qué NCF</b>?</td><td>ATMP (autorizado o en investigación) → <b>Parte IV</b>. Otro medicamento en investigación → <b>Vol. 10</b> (fabricación e importación; no reconstitución).</td></tr>
+</table>
+<div class="mnem"><b>Casos de contraste.</b> Vacuna de <b>adenovirus atenuado</b> por ingeniería genética: OMG <b>sí</b>, ATMP <b>no</b> · <b>CAR-T</b> autólogo con vector lentiviral: OMG <b>sí</b>, ATMP <b>sí</b> (terapia génica) · <b>Condrocitos autólogos</b> expandidos en cultivo: OMG <b>no</b>, ATMP <b>sí</b> (ingeniería tisular) · Vacuna de <b>ARN mensajero</b>: OMG <b>no</b>, ATMP <b>no</b> · <b>Anticuerpo monoclonal</b> producido en células modificadas: OMG <b>no</b> (deriva, no contiene), ATMP <b>no</b>.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">📊 Quién hace qué — síntesis</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Acto</th><th>Órgano</th><th>Norma</th></tr>
+<tr><td>Autorización de OMG destinados a medicamentos</td><td>Consejo Interministerial de OMG (informe preceptivo de la CNB)</td><td>Ley 9/2003 · RD 178/2004 · Dir. 2001/18/CE</td></tr>
+<tr><td>Evaluación científica de ATMP</td><td>CAT → CHMP (EMA)</td><td>Reg. 1394/2007 · Reg. 726/2004</td></tr>
+<tr><td>Concesión de la autorización (industrial)</td><td>Comisión Europea</td><td>Reg. 726/2004</td></tr>
+<tr><td>Consulta medioambiental en el centralizado</td><td>Ponente ↔ autoridades de OMG</td><td>Reg. 726/2004 · Dir. 2001/18/CE</td></tr>
+<tr><td>ATMP no industrial (exención hospitalaria)</td><td>AEMPS · director gerente del hospital</td><td>RD 477/2014</td></tr>
+<tr><td>Liberación voluntaria para el ensayo clínico</td><td>Consejo Interministerial (informe de la CNB)</td><td>Ley 9/2003 · RD 178/2004</td></tr>
+<tr><td>NCF de ATMP</td><td>Fabricante (enfoque de riesgo)</td><td>EudraLex Vol. 4 Parte IV</td></tr>
+<tr><td>NCF de medicamentos en investigación (no ATMP)</td><td>Fabricante / importador</td><td>EudraLex Vol. 10 · Reg. Delegado 2017/1569</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-orange full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>Doble régimen: <b>bioseguridad</b> (Dir. 2001/18, Ley 9/2003, Estado) + <b>medicamento</b> (UE / AEMPS).</li>
+<li><b>Clasificar decide todo</b>: OMG → ERA y anexos; ATMP → CAT y Parte IV; pueden darse por separado o a la vez.</li>
+<li>ATMP industriales → <b>centralizado</b>: el CAT proyecta, el CHMP adopta, la <b>Comisión</b> concede.</li>
+<li><b>RD 477/2014</b>: exención hospitalaria, AEMPS, hospital único, con ensayos clínicos.</li>
+<li><b>Parte IV</b>: enfoque de riesgo, tres lotes, materiales de sustitución, personal.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 66 · ETGOA · Tercer ejercicio — Esquema de repaso visual. Preguntas de examen en <a href="Informe_EJ1_EJ4_Tema_66.html">Informe_EJ1_EJ4_Tema_66.html</a>.</p>
+</body>
+</html>

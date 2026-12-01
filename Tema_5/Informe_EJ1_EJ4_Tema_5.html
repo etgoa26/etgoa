@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 5 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 5 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + control de cobertura del modelo · Área: parte común del cuestionario</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje. Después analiza el <b>cuarto ejercicio</b> y comprueba si el modelo de examen permite responder a las preguntas del ámbito. La clave de cada tarjeta es la de la <b>plantilla definitiva oficial</b>.</p>
+
+<div class="note"><b>Barrido por ámbito declarado.</b> <code> --corpus ambos</code> en dos pasadas sobre <code></code> y <code></code>. <b>Primera pasada, 64 términos</b> del título y de su materia (1/2015, texto refundido de la Ley de garantías, uso racional, TRLGURMPS, Ley 29/2006, legalmente reconocido, fórmula magistral, preparado oficinal, Formulario Nacional, receta médica, sustitución, precios de referencia y seleccionados, aportación, financiación, prestación farmacéutica, Comisión Interministerial de Precios, Comité Asesor, infracción, sanción, acción de cesación, tasas, exclusividad de datos, garantías de, radiofármaco, generador, equipo reactivo, producto de cuidado personal, oficina de farmacia, farmacia hospitalaria, publicidad, visita médica, validez y renovación de la autorización, laboratorio farmacéutico, director técnico, medidas cautelares, desabastecimiento, gases medicinales, homeopático, plantas medicinales, remedios secretos, Real Farmacopea Española, denominación oficial española, código nacional, cupón precinto…): <b>346 aciertos, 222 preguntas distintas</b>. <b>Segunda pasada, 30 términos</b> de uso racional y financiación (nomenclátor, visado, reservas singulares, podólogo, odontólogo, enfermería, botiquín, agrupación homogénea, precio menor, conflicto de intereses, incompatibilidad, comercialización efectiva, condición de medicamento, venta por correspondencia, dispensación, denominación comercial, receta oficial, margen…): <b>153 aciertos, 68 preguntas nuevas</b>. En total, <b>290 preguntas leídas una a una</b>: <b>43 dentro</b> del título y <b>247 fuera</b>, estas con su tema dueño. <code> 5</code>: ningún informe había atribuido preguntas al tema 5.</div>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título es el nombre de una ley y no tiene apartados. Los ejes salen de su <b>estructura</b> (título preliminar y once títulos) agrupada por la forma en que la pregunta el examen: sus dos sustantivos rectores —<b>garantías</b> y <b>uso racional</b>— se desdoblan en los bloques que el corpus mide por separado. Toda pregunta lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Marco, garantías generales y medicamentos legalmente reconocidos</h4>Texto refundido que consolida la <b>Ley 29/2006</b>, derogada salvo tres disposiciones finales, por autorización de la <b>Ley 10/2013</b>. Regula medicamentos de uso humano y productos sanitarios; fija criterios generales para los veterinarios y el régimen cautelar y sancionador de cosméticos y productos de cuidado personal. Definiciones legales (principio activo, excipiente, <span class="hl">fórmula magistral</span>, <span class="hl">preparado oficinal</span>, genérico, producto de cuidado personal, medicamento falsificado). Garantías de <b>abastecimiento</b> (continuidad del servicio; <span class="hl2">prohibida la venta telemática de los sujetos a prescripción</span>), de <b>independencia</b> y de <b>defensa de la salud pública</b>. Solo son medicamentos los <span class="hl">industriales, fórmulas magistrales, preparados oficinales y medicamentos especiales</span>; la condición la atribuye la <b>AEMPS</b> y los remedios secretos están prohibidos.</div>
+<div class="card t"><h4>② Garantías de los medicamentos y del ciclo del medicamento</h4>Autorización de la AEMPS o de la Unión e inscripción constitutiva en el Registro. Cinco garantías: <span class="hl">calidad, seguridad, eficacia, identificación e información</span>. Denegación por cuatro causas tasadas. Validez de <span class="hl2">cinco años</span>, renovación indefinida y caducidad por <span class="hl2">tres años</span> sin comercialización efectiva. Preparados oficinales en el Formulario Nacional y nunca bajo marca; <b>publicidad de fórmulas y preparados prohibida</b>. Medicamentos especiales: radiofármacos con sus <b>cuatro figuras</b> (radiofármaco, generador, equipo reactivo, precursor), gases medicinales licuados, homeopáticos, plantas. Arquitectura de investigación, fabricación, distribución y comercio exterior (materia desarrollada en sus temas propios).</div>
+<div class="card p"><h4>③ Uso racional de los medicamentos</h4>Formación e información independiente; promoción a profesionales ajustada a la ficha técnica. <b>Publicidad al público</b>: tres requisitos del medicamento (no financiado, sin intervención médica, no psicótropo ni estupefaciente) y <span class="hl">sin autorización previa</span>. Receta: <span class="hl">médico, odontólogo y podólogo</span>; enfermeros y fisioterapeutas indican medicamentos no sujetos a prescripción mediante orden de dispensación. Farmacia de atención primaria, farmacia hospitalaria y oficina de farmacia. <b>Prescripción por principio activo</b> en agudos y primera prescripción de crónicos; <b>sustitución</b> excepcional por desabastecimiento o urgencia.</div>
+<div class="card a"><h4>④ Financiación pública y precios</h4>Está en el <span class="hl2">título VIII</span>. Inclusión por <b>resolución expresa</b> de la unidad responsable del Ministerio de Sanidad; <b>financiación selectiva</b> con seis criterios, entre ellos el beneficio clínico incremental <span class="hl">teniendo en cuenta la relación coste-efectividad</span>. Qué no se incluye y por qué se excluye. La <b>Comisión Interministerial de Precios</b> fija los precios de financiación, asesorada por el <b>Comité Asesor</b>. Precios de referencia por <span class="hl">nivel ATC5 e idéntica vía</span>; precios seleccionados. Aportación del usuario proporcional a la renta, con un 40 % para los extranjeros no registrados ni autorizados como residentes.</div>
+<div class="card r"><h4>⑤ Régimen sancionador, acción de cesación y tasas</h4>Inspección y <b>medidas cautelares</b> ante riesgo inminente y grave, con información inmediata a la AEMPS. Infracciones <b>leves, graves y muy graves</b> (la publicidad de fórmulas y preparados es <span class="hl">leve</span>; preparar remedios secretos, <span class="hl2">muy grave</span>), multas por grados y prescripción de 5, 2 y 1 año. <b>Acción de cesación</b> frente a la publicidad ilícita que lesiona intereses colectivos de consumidores. <b>Tasas</b> de la Administración General del Estado.</div>
+<div class="card g"><h4>Conceptos transversales y fronteras</h4>El texto refundido es la <b>ley matriz</b> que casi todos los temas citan. Aquí se estudia su arquitectura y lo que ningún otro tema desarrolla: garantías generales, medicamentos reconocidos, fórmulas y preparados, uso racional, financiación, régimen sancionador. Remiten por contenido a sus temas propios: expediente y procedimientos de autorización (<b>22–24</b>), información del medicamento (<b>27</b>), situaciones especiales (<b>28</b>), radiofármacos y hemoderivados (<b>55</b>), farmacovigilancia (<b>57–63</b>), evaluación de tecnologías y cadena institucional de precio (<b>67</b>), laboratorios (<b>68</b>), distribución (<b>75</b>), falsificados y venta a distancia (<b>76</b>), abastecimiento (<b>77</b>), estupefacientes (<b>78</b>), productos sanitarios (<b>79–89</b>), productos de cuidado personal (<b>96</b>) y comercio exterior (<b>100</b>). Los temas <b>1–4</b> y <b>6</b> no tienen modelo.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta. El año va siempre visible. Las preguntas de parte común aparecen repetidas en los ocho cuestionarios de área de una convocatoria: la cabecera los indica todos, pero la tarjeta es única. Las del antiguo cuestionario veterinario sobre el capítulo veterinario del texto refundido se marcan <span class="tag sec">SECUNDARIA</span>: esa materia se rige hoy sobre todo por el Reglamento (UE) 2019/6 y el Real Decreto 1157/2021.</p>
+<div class="note">Tres núcleos concentran las preguntas: <b>medicamentos reconocidos, fórmulas y preparados oficinales</b> (eje ② y ①); La de <b>2025</b> (garantías de defensa de la salud pública) es la única del cuestionario fusionado y pesa más.</div>
+<h3>Eje ① · Marco, garantías generales y medicamentos legalmente reconocidos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q126 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos legalmente reconocidos según el Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley 29/2006, indique cuál de estos enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tendrán el tratamiento legal de medicamentos las sustancias autorizadas para investigación en animales</button>
+<button data-correct="1" onclick="qz(this)">B) Corresponde al Ministerio de Sanidad resolver sobre la atribución de la condición de medicamento</button>
+<button onclick="qz(this)">C) Los remedios secretos están prohibidos</button>
+<button onclick="qz(this)">D) Las fórmulas magistrales son medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cuatro afirmaciones sobre el artículo de medicamentos legalmente reconocidos; una cambia el órgano competente.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · los ocho cuestionarios de área · Q35 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la ley de garantías y uso racional de medicamentos y productos sanitarios, se considera medicamento a:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las fórmulas magistrales y preparados oficinales</button>
+<button onclick="qz(this)">B) Los remedios secretos magistrales</button>
+<button onclick="qz(this)">C) Los dispositivos con el objetivo de tratar una enfermedad</button>
+<button onclick="qz(this)">D) Los productos de cuidado personal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Lista cerrada de medicamentos legalmente reconocidos; los distractores mezclan una figura prohibida y productos de otros regímenes.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q53 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, indicar cuál de las siguientes definiciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Principio activo: Toda sustancia componente de un medicamento que se adiciona a él para facilitar la formulación galénica del producto</button>
+<button onclick="qz(this)">B) Fórmula magistral: El medicamento destinado a un paciente individualizado, preparado por un farmacéutico, o bajo su dirección, para cumplimentar expresamente una prescripción facultativa detallada de los principios activos que incluye, según las normas de correcta elaboración y control de calidad establecidas al efecto, dispensado en oficina de farmacia o servicio farmacéutico y con la debida información al usuario en los términos previstos en el artículo 42.5</button>
+<button onclick="qz(this)">C) Preparado oficinal: Aquel medicamento elaborado según las normas de correcta elaboración y control de calidad establecidas al efecto y garantizado por un farmacéutico o bajo su dirección, dispensado en oficina de farmacia o servicio farmacéutico, enumerado y descrito por el Formulario Nacional, destinado a su entrega directa a los enfermos a los que abastece dicha farmacia o servicio farmacéutico</button>
+<button onclick="qz(this)">D) Excipiente: Todo componente de un medicamento distinto del principio activo y del material de acondicionamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cuatro definiciones legales del artículo inicial; conviene leer cada una contra la función del componente.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q35 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. El artículo 5 sobre Garantías de defensa de la salud pública del Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios prohíbe:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La fabricación, importación exportación, comercialización y prescripción de preparados que se presenten como medicamentos sin estar legalmente reconocidos</button>
+<button onclick="qz(this)">B) La promoción, publicidad o información destinada al público de productos que se presenten como medicamentos sin estar legalmente reconocidos</button>
+<button onclick="qz(this)">C) La comercialización de cosméticos sin que hayan seguido los procedimientos establecidos en su normativa específica</button>
+<button data-correct="1" onclick="qz(this)">D) La promoción, publicidad o información destinada al público de productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Garantías de defensa de la salud pública: a qué productos alcanzan las prohibiciones.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q71 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Seleccione la respuesta FALSA sobre el Comité de Medicamentos de Uso Humano (CMH) de la Agencia Española de Medicamentos y Productos Sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Entre sus funciones se encuentra velar por la eficiencia y transparencia en los procedimientos de autorización</button>
+<button onclick="qz(this)">B) Sus funciones y composición se describen en el Real Decreto 1275/2011, de 16 de septiembre, por el que se crea la Agencia estatal "Agencia Española de Medicamentos y Productos Sanitarios" y se aprueba su Estatuto</button>
+<button data-correct="1" onclick="qz(this)">C) Los informes emitidos por el CMH tienen carácter vinculante</button>
+<button onclick="qz(this)">D) Está formado por vocales nombrados por el Consejo Rector y vocales por razón de su cargo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Q40 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Entre las funciones del Presidente de la Agencia Española de Medicamentos y Productos Sanitarios, NO se encuentra:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Convocar las sesiones del Consejo Rector y fijar el orden del día</button>
+<button onclick="qz(this)">B) Velar por la consecución de los objetivos asignados a la Agencia</button>
+<button onclick="qz(this)">C) Dar cuenta al Ministerio de Sanidad, del Informe anual de actividad aprobado por el Consejo Rector</button>
+<button data-correct="1" onclick="qz(this)">D) Aprobar los gastos de la AEMPS</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Q36 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la venta por correspondencia y medios telemáticos de medicamentos y productos sanitarios sujetos a prescripción, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está prohibida para medicamentos y permitida productos sanitarios</button>
+<button onclick="qz(this)">B) Está permitida para medicamentos y prohibida productos sanitarios</button>
+<button data-correct="1" onclick="qz(this)">C) Está prohibida para medicamentos y productos sanitarios</button>
+<button onclick="qz(this)">D) Está permitida para medicamentos y productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q40 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la Agencia Española de Medicamentos y Productos Sanitarios, ¿cuál de las siguientes afirmaciones NO es correcta?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Dispone de patrimonio y tesorería propios</button>
+<button data-correct="1" onclick="qz(this)">B) Está presidida por el Ministro de Sanidad</button>
+<button onclick="qz(this)">C) Tiene personalidad jurídica diferenciada respecto de la del Estado</button>
+<button onclick="qz(this)">D) Está adscrita al Ministerio de Sanidad a través de la Secretaria General de Sanidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ② · Garantías de los medicamentos y del ciclo del medicamento</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q74 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una fórmula magistral es un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Destinado a un paciente individualizado, preparado por un farmacéutico o un veterinario, según sea el destino de la fórmula</button>
+<button data-correct="1" onclick="qz(this)">B) Destinado a un paciente individualizado, preparado por un farmacéutico, o bajo su dirección</button>
+<button onclick="qz(this)">C) Dispensado en oficina de farmacia o corporación ganadera, según sea el uso</button>
+<button onclick="qz(this)">D) Descrito en el formulario nacional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Definición legal con cuatro elementos: destinatario, quién prepara, qué prescripción cumplimenta y dónde se dispensa.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química · Q76 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto al formulario nacional, indique la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es una publicación que contiene las fórmulas magistrales tipificadas</button>
+<button onclick="qz(this)">B) Contiene los preparados oficiales reconocidos como medicamentos</button>
+<button data-correct="1" onclick="qz(this)">C) No hace referencia a las normas de correcta fabricación de los preparados oficiales y fórmulas magistrales</button>
+<button onclick="qz(this)">D) Se indica que queda expresamente prohibida la publicidad de fórmulas magistrales y preparados oficinales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Contenido del Formulario Nacional según la ley.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q79 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La autorización de comercialización de un medicamento podrá perder su validez si el titular no procede a la comercialización efectiva del mismo en un plazo de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un año</button>
+<button onclick="qz(this)">B) Dos años</button>
+<button data-correct="1" onclick="qz(this)">C) Tres años</button>
+<button onclick="qz(this)">D) Cinco años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Plazo de caducidad por falta de comercialización efectiva.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q126 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación al Formulario Nacional:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Contendrá las fórmulas magistrales tipificadas y los preparados oficinales reconocidos como medicamentos</button>
+<button onclick="qz(this)">B) Las monografías también contendrán las indicaciones de las fórmulas magistrales tipificadas y los preparados oficinales</button>
+<button onclick="qz(this)">C) Las oficinas de farmacia y servicios farmacéuticos deben garantizar que disponen de acceso a la documentación correspondiente al Formulario Nacional</button>
+<button data-correct="1" onclick="qz(this)">D) La publicidad de fórmulas magistrales y preparados oficinales queda restringida al ámbito sanitario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Formulario Nacional: contenido, acceso de las farmacias y régimen de publicidad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · los ocho cuestionarios de área · Q36 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA. Según se establece en el artículo 43 del Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, los preparados oficinales deberán:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cumplir las normas de la Real Farmacopea Española</button>
+<button onclick="qz(this)">B) Estar enumerados y descritos en el Formulario Nacional</button>
+<button data-correct="1" onclick="qz(this)">C) Presentarse y dispensarse bajo marca comercial</button>
+<button onclick="qz(this)">D) Ser elaborados y garantizados por un farmacéutico de la oficina de farmacia o del servicio farmacéutico que los dispense</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Condiciones de los preparados oficinales, incluida la regla de denominación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q77 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes condiciones NO deben cumplir los preparados oficinales?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estar enumerados y descritos en el Formulario Nacional</button>
+<button onclick="qz(this)">B) Ser elaborados y garantizados por un farmacéutico de la oficina de farmacia o del servicio farmacéutico que los dispense</button>
+<button onclick="qz(this)">C) Ir acompañados del nombre del farmacéutico que los prepare y de la información suficiente que garantice su correcta identificación y conservación, así como su segura utilización</button>
+<button data-correct="1" onclick="qz(this)">D) Los preparados oficinales destinados a los animales estarán prescritos por un veterinario y se destinarán a un animal individualizado o a un reducido número de animales de una explotación concreta que se encuentren bajo el cuidado directo de dicho facultativo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Condiciones de los preparados oficinales; un distractor procede de otro régimen de la misma ley.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · los ocho cuestionarios de área · Q37 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el artículo 21, del Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, en cuanto a la validez de la autorización de un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tendrá una duración de cinco años</button>
+<button onclick="qz(this)">B) Podrá renovarse transcurridos cinco años, previa reevaluación de la relación beneficio/riesgo</button>
+<button onclick="qz(this)">C) La renovación de la autorización tendrá carácter indefinido, salvo que razones de farmacovigilancia justifiquen su sometimiento a un nuevo procedimiento de renovación</button>
+<button data-correct="1" onclick="qz(this)">D) La autorización de un medicamento se entenderá caducada si una vez autorizado, inscrito y comercializado deja de encontrarse de forma efectiva en el mercado durante dos años consecutivos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Tres plazos en el mismo artículo: duración, renovación y caducidad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · los ocho cuestionarios de área · Q38 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el artículo 48, del Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, se entiende por precursor:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier preparado industrial que deba combinarse con el radionucleido para obtener el radiofármaco final</button>
+<button onclick="qz(this)">B) Cualquier sistema que incorpore un radionucleido (radionucleido padre) que en su desintegración origine otro radionucleido (radionucleido hijo) que se utilizará como parte integrante de un radiofármaco</button>
+<button data-correct="1" onclick="qz(this)">C) Todo radionucleido producido industrialmente para el marcado radiactivo de otras sustancias antes de su administración</button>
+<button onclick="qz(this)">D) Cualquier producto que, cuando esté preparado para su uso con finalidad terapéutica o diagnóstica, contenga uno o más radionucleidos (isótopos radiactivos)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Las cuatro figuras del artículo de radiofármacos aparecen como opciones: hay que casar cada definición con su nombre.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q77 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA. En relación con el Formulario Nacional:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Formulario Nacional contiene las fórmulas magistrales tipificadas y los preparados oficinales reconocidos como medicamentos</button>
+<button onclick="qz(this)">B) Las oficinas de farmacia y servicios farmacéuticos deben garantizar que disponen de acceso a la documentación correspondiente al Formulario Nacional</button>
+<button data-correct="1" onclick="qz(this)">C) Está permitida la publicidad de fórmulas magistrales y preparados oficinales</button>
+<button onclick="qz(this)">D) En la preparación de fórmulas magistrales se observarán las normas de correcta elaboración y control de calidad de fórmulas magistrales y preparados oficinales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Formulario Nacional: contenido, acceso, publicidad y normas de elaboración.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q64 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las garantías de identificación de los medicamentos según el Real Decreto Legislativo 1/2015, de 24 de julio, indique cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cada principio activo de uso veterinario utilizará la correspondiente denominación oficial española (DOE)</button>
+<button onclick="qz(this)">B) La denominación del medicamento, cuando sea una marca o una denominación comercial, no podrá inducir a error sobre las propiedades terapéuticas del medicamento</button>
+<button onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios establecerá un Código Nacional de Medicamentos veterinarios de general aplicación</button>
+<button data-correct="1" onclick="qz(this)">D) Los medicamentos genéricos veterinarios no podrán designarse con una marca o denominación comercial en ningún supuesto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Capítulo veterinario del texto refundido, preguntado en el antiguo cuestionario de veterinaria.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q71 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, la dispensación al público de medicamentos veterinarios sujetos a prescripción veterinaria NO se puede realizar en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las entidades o agrupaciones ganaderas autorizadas</button>
+<button onclick="qz(this)">B) Las oficinas de farmacia legalmente establecidas</button>
+<button onclick="qz(this)">C) Los establecimientos comerciales detallistas autorizados</button>
+<button data-correct="1" onclick="qz(this)">D) Otros establecimientos comerciales distintos de los anteriores</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Capítulo veterinario del texto refundido: establecimientos de dispensación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q73 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Las oficinas de farmacia y servicios farmacéuticos que no dispongan de los medios necesarios para la elaboración de fórmulas magistrales:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Deberán dirigir a sus pacientes a una oficina de referencia en formulación magistral</button>
+<button data-correct="1" onclick="qz(this)">B) Excepcionalmente, podrán encomendar a una entidad autorizada por la administración sanitaria competente, la realización de una o varias fases de la elaboración y/o control de fórmulas magistrales</button>
+<button onclick="qz(this)">C) Ofrecer a sus pacientes un medicamento comercial similar</button>
+<button onclick="qz(this)">D) Todas las oficinas de farmacia y servicios de farmacéuticos deben de contar con medios para elaborar fórmulas magistrales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Encomienda a terceros de fases de elaboración: regla general y excepción.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q78 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de medicamentos y productos sanitarios, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los medicamentos veterinarios serán objeto de estudios toxicológicos y clínicos que permitan garantizar su seguridad en condiciones normales de uso</button>
+<button onclick="qz(this)">B) Los estudios de seguridad comprenderán ensayos de toxicidad aguda y crónica</button>
+<button onclick="qz(this)">C) La eficacia deberá establecerse para cada especie e indicaciones para las que vayan a estar destinados</button>
+<button data-correct="1" onclick="qz(this)">D) La Agencia Española de Medicamentos y Productos Sanitarios autorizará un medicamento veterinario únicamente si alcanza los requisitos mínimos de calidad, seguridad e información correcta y precisa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Capítulo veterinario del texto refundido: garantías exigibles para la autorización.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química · Q87 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo al Artículo 52.5 del real decreto legislativo 1/2015, de 24 de Julio, por el que se aprueba el texto refundido de la ley de garantías y uso racional de los medicamentos y productos sanitarios ¿Cuál de los siguientes gases NO se considera gas medicinal licuado?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Oxígeno líquido</button>
+<button onclick="qz(this)">B) Nitrógeno líquido</button>
+<button data-correct="1" onclick="qz(this)">C) Óxido Nítrico líquido</button>
+<button onclick="qz(this)">D) Protóxido de nitrógeno líquido</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Enumeración legal de los gases medicinales licuados.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q66 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a las garantías de seguridad exigibles a los medicamentos veterinarios fabricados industrialmente según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El medicamento veterinario deberá tener perfectamente establecida su composición cualitativa y cuantitativa</button>
+<button onclick="qz(this)">B) Serán objeto de estudios para cada una de las especies e indicaciones para las que estén destinados mediante la previa realización de estudios preclínicos</button>
+<button onclick="qz(this)">C) Serán objeto de estudios que únicamente comprendan estudios de toxicidad aguda y crónica</button>
+<button data-correct="1" onclick="qz(this)">D) Serán objeto de estudios, en los que se tendrá en cuenta, las repercusiones sobre las personas que los manejan</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Capítulo veterinario del texto refundido: garantías de seguridad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q70 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los medicamentos homeopáticos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se considera medicamento homeopático, el obtenido a partir de sustancias denominadas cepas homeopáticas con arreglo a un procedimiento de fabricación homeopático descrito en la Farmacopea Europea o en la Real Farmacopea Española</button>
+<button onclick="qz(this)">B) Se establecerán los requisitos de autorización de medicamentos homeopáticos atendiendo a sus condiciones especiales. En particular se establecerá un procedimiento simplificado para aquellos productos cuyas garantías de calidad y seguridad lo permita</button>
+<button onclick="qz(this)">C) El Ministerio de Sanidad establecerá un código nacional que facilite su pronta identificación</button>
+<button data-correct="1" onclick="qz(this)">D) El Ministerio de Agricultura, Pesca y Alimentación podrá autorizar la comercialización y distribución de medicamentos homeopáticos en determinadas situaciones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Definición, procedimiento simplificado, código nacional y órgano que autoriza.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q90 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, en su artículo 52, establece que se entenderá por gases medicinales licuados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos aquellos productos líquidos que se presenten envasados a presión</button>
+<button data-correct="1" onclick="qz(this)">B) El oxígeno líquido, nitrógeno líquido y protóxido de nitrógeno líquido, así como cualesquiera otros que, con similares características y utilización, puedan fabricarse en el futuro</button>
+<button onclick="qz(this)">C) Todos aquellos productos que se administren por vía inhalatoria</button>
+<button onclick="qz(this)">D) Todos aquellos productos en los que el principio activo esté suspendido en una fase gaseosa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Definición legal de gases medicinales licuados.</div>
+</div>
+
+
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q60 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de medicamentos y productos sanitarios, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todo medicamento veterinario deberá tener establecida su composición cualitativa y cuantitativa, pero en el caso de las sustancias biológicas si no es posible establecer esa composición, se admitirá siempre y cuando sus procedimientos de preparación sean reproducibles</button>
+<button data-correct="1" onclick="qz(this)">B) Las entidades de distribución no están obligados a comunicar a las autoridades competentes las anomalías de las que tuvieran conocimiento</button>
+<button onclick="qz(this)">C) Los procedimientos de control de calidad de los medicamentos veterinarios habrán de modificarse conforme el avance científico</button>
+<button onclick="qz(this)">D) Todos los principios activos emplearán su denominación oficial española</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q36 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes condiciones NO es un requisito para que un medicamento sea autorizado por la Agencia Española de Medicamentos y Productos Sanitarios?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estar correctamente identificado</button>
+<button onclick="qz(this)">B) Suministrar información precisa, en formato accesible y de forma comprensible</button>
+<button onclick="qz(this)">C) Alcanzar los requisitos de calidad que se establezcan</button>
+<button data-correct="1" onclick="qz(this)">D) Disponer de datos farmacoeconómicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Uso racional de los medicamentos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q79 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes medidas NO establece el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, para asegurar el uso racional de los medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La AEMPS adoptará cuantas medidas sean necesarias para adecuar el contenido de todos los envases de los nuevos medicamentos autorizados a la duración de los tratamientos en la práctica clínica</button>
+<button data-correct="1" onclick="qz(this)">B) Los únicos profesionales con facultad para recetar medicamentos sujetos a prescripción médica son los médicos</button>
+<button onclick="qz(this)">C) En las oficinas de farmacia, los farmacéuticos velarán por el cumplimiento de las pautas establecidas por el médico responsable del paciente</button>
+<button onclick="qz(this)">D) La publicidad de un medicamento que sea objeto de publicidad al público no debe incluir expresiones que proporcionen seguridad de curación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Medidas de uso racional repartidas por varios capítulos del título VII; revisar quién puede recetar.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · los ocho cuestionarios de área · Q41 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con el artículo 7 del Real Decreto 1275/2011, de 16 de septiembre, por el que se crea la Agencia estatal "Agencia Española de Medicamentos y Productos Sanitarios" y se aprueba su Estatuto, NO es competencia de la Agencia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Promover la existencia, pervivencia o rehabilitación de medicamentos de uso humano, veterinario y productos sanitarios por causa de interés sanitario o de elevado interés terapéutico</button>
+<button data-correct="1" onclick="qz(this)">B) Autorizar la publicidad de medicamentos de uso humano, de acuerdo con los requisitos establecidos en el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios</button>
+<button onclick="qz(this)">C) Ejercer las funciones correspondientes a los Laboratorios Oficiales de Control de Medicamentos</button>
+<button onclick="qz(this)">D) Evaluar y gestionar los riesgos derivados de problemas de calidad de los medicamentos autorizados en España</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Enunciado del Estatuto de la AEMPS; la opción clave se resuelve con el régimen de publicidad del texto refundido.</div>
+</div>
+
+
+
+<h3>Eje ④ · Financiación pública y precios</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · los ocho cuestionarios de área · Q34 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el caso de las personas extranjeras no registradas ni autorizadas como residentes en España, la aportación en la prestación farmacéutica ambulatoria será de un:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 30% del precio de venta al público (PVP)</button>
+<button data-correct="1" onclick="qz(this)">B) 40% del PVP</button>
+<button onclick="qz(this)">C) 50% del PVP</button>
+<button onclick="qz(this)">D) 60% del PVP</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Aportación de un colectivo concreto en la prestación farmacéutica ambulatoria.</div>
+</div>
+
+
+
+
+
+
+
+
+<h3>Eje ⑤ · Régimen sancionador, acción de cesación y tasas</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · los ocho cuestionarios de área · Q36 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo al Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, realizar publicidad de fórmulas magistrales o de preparados oficinales se considera:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Infracción grave</button>
+<button data-correct="1" onclick="qz(this)">B) Infracción leve</button>
+<button onclick="qz(this)">C) Infracción muy grave</button>
+<button onclick="qz(this)">D) No se considera infracción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Une la prohibición de publicidad del capítulo de fórmulas y preparados con su calificación en el catálogo de infracciones.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q119 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la adopción de medidas cautelares, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una autoridad sanitaria podrá adoptar medidas cautelares siempre que exista o se sospeche razonablemente la existencia de un riesgo inminente y grave para la salud</button>
+<button data-correct="1" onclick="qz(this)">B) La adopción de medidas cautelares en los laboratorios farmacéuticos corresponde exclusivamente a la AEMPS</button>
+<button onclick="qz(this)">C) La duración de las medidas cautelares no excederá de lo que exija la situación de riesgo inminente y grave</button>
+<button onclick="qz(this)">D) La AEMPS deberá acordar la iniciación del procedimiento de suspensión o del procedimiento de revocación, pronunciándose sobre la confirmación, modificación o levantamiento de las mismas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Presupuesto, autoridad que adopta la medida, duración y comunicación a la AEMPS.</div>
+</div>
+<h3>Reparto por tema de las candidatas que quedan fuera</h3>
+<p>Las 247 preguntas descartadas se agrupan por su <b>tema dueño</b>. La columna de cobertura es el resultado de buscar el término característico de cada pregunta en el <code>.tex</code> de ese tema (<code>grep</code> sin tildes); «materia presente» indica que el tema la trata, y «laguna» que el término no aparece y la pregunta queda pendiente allí. Incluye la candidata del emparejador 2024 · Q39 (derechos básicos de los consumidores), que no dio acierto en el barrido.</p>
+<table>
+<thead><tr><th>Preguntas (deduplicadas por área)</th><th>Tema dueño</th><th>¿Cubierta allí?</th><th>Por qué sale de aquí</th></tr></thead>
+<tbody>
+<tr><td>2024 · los ocho cuestionarios de área · Q39</td><td><b>6</b></td><td><span class="tag gap">SIN MODELO</span></td><td>derechos básicos de consumidores y usuarios (texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios)</td></tr>
+<tr><td>2022 · los ocho cuestionarios de área · Q7</td><td><b>1</b></td><td><span class="tag gap">SIN MODELO</span></td><td>competencias Estado-comunidades autónomas</td></tr>
+
+
+
+
+
+<tr><td>2022A · Med. Veterinarios · Q56</td><td><b>11</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>comités de la EMA</td></tr>
+<tr><td>2023 · Med. Veterinarios · Q109</td><td><b>12</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>ESVAC</td></tr>
+<tr><td>2022 · Eval. Clínica · Q128 ·<br/>2022 · Eval. Clínica · Q56 ·<br/>2023 · Eval. Clínica · Q55</td><td><b>13</b></td><td><span class="tag gap">LAGUNA</span> 2022 · Eval. Clínica · Q56, 2023 · Eval. Clínica · Q55</td><td>Ley de Investigación Biomédica; composición del CEIm; CEIm</td></tr>
+<tr><td>2024 · Med. Veterinarios · Q100 ·<br/>2022 · Med. Veterinarios · Q105</td><td><b>14</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>medicamento veterinario en investigación; BPC veterinarias</td></tr>
+<tr><td>2024 · Eval. Clínica · Q106</td><td><b>17</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>guía de infecciones bacterianas</td></tr>
+<tr><td>2023 · Farmacovigilancia · Q113</td><td><b>18</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>ajuste por multiplicidad</td></tr>
+<tr><td>2022 · Eval. Clínica · Q61 ·<br/>2022 · Farmacovigilancia · Q85 ·<br/>2022A · Eval. Clínica · Q107 ·<br/>2023 · Eval. Clínica · Q61 ·<br/>2023 · Farmacovigilancia · Q97 ·<br/>2025 · Garantías · Q47</td><td><b>19</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>no inferioridad; margen de no inferioridad</td></tr>
+
+<tr><td>2022 · Química · Q52</td><td><b>22</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>módulo 3 del expediente</td></tr>
+<tr><td>2024 · Inspección · Q81 ·<br/>2023 · Inspección · Q81</td><td><b>23</b></td><td><span class="tag gap">LAGUNA</span> 2024 · Inspección · Q81</td><td>validez y renovación (RD 1345/2007); comunicación de la comercialización efectiva</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q68 ·<br/>2022 · Med. Veterinarios · Q83 ·<br/>2022A · Med. Veterinarios · Q61</td><td><b>26</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>registro simplificado especial veterinario; mercados limitados; autorización veterinaria en circunstancias excepcionales</td></tr>
+
+<tr><td>2022 · Eval. Clínica · Q83 ·<br/>2024 · Eval. Clínica · Q76 ·<br/>2023 · Eval. Clínica · Q77 ·<br/>2023 · Inspección · Q84 ·<br/>2024 · Inspección · Q84</td><td><b>28</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>medicamentos huérfanos; huérfanos; uso en condiciones diferentes</td></tr>
+
+<tr><td>2022 · Med. Veterinarios · Q104 ·<br/>2022A · Med. Veterinarios · Q129 ·<br/>2023 · Med. Veterinarios · Q96 ·<br/>2025 · Garantías · Q61</td><td><b>33</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>tolerancia en especie de destino; margen de seguridad veterinario</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q99</td><td><b>39</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>residuos en animales (PNIR)</td></tr>
+<tr><td>2023 · Med. Veterinarios · Q90</td><td><b>41</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>seguridad del usuario veterinario</td></tr>
+<tr><td>2024 · Eval. Clínica · Q130</td><td><b>42</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>evaluación del riesgo medioambiental</td></tr>
+<tr><td>2022 · Química · Q57 ·<br/>2024 · Inspección · Q88</td><td><b>43</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>aplicabilidad de las monografías de la Farmacopea Europea; Real Farmacopea Española (RD 294/1995)</td></tr>
+
+<tr><td>2022 · Química · Q91</td><td><b>46</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>calidad de medicamentos a base de plantas</td></tr>
+
+<tr><td>2022 · Química · Q66</td><td><b>48</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>especificaciones ICH Q6A</td></tr>
+<tr><td>2022A · Química · Q105</td><td><b>52</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>disolución y disgregación</td></tr>
+<tr><td>2022 · Química · Q96</td><td><b>54</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>ISO/IEC 17025</td></tr>
+<tr><td>2022 · Química · Q88 ·<br/>2022A · Química · Q86 ·<br/>2023 · Inspección · Q86 ·<br/>2023 · Química · Q88 ·<br/>2024 · Química · Q81</td><td><b>55</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>radiofármacos según la Farmacopea Europea; especificaciones de radiofármacos; alérgenos (Orden SND/778/2023); radiofármacos (guía EMA); estabilidad de radiofármacos</td></tr>
+
+<tr><td>2022 · Farmacovigilancia · Q64 ·<br/>2022A · Farmacovigilancia · Q61</td><td><b>58</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>causalidad; señal</td></tr>
+<tr><td>2022 · Inspección · Q117 ·<br/>2023 · Eval. Clínica · Q82 ·<br/>2023 · Farmacovigilancia · Q75</td><td><b>59</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>plan de gestión de riesgos; exención de informes periódicos de seguridad; medidas de minimización de riesgos</td></tr>
+<tr><td>2022A · Farmacovigilancia · Q116 ·<br/>2024 · Farmacovigilancia · Q129 ·<br/>2024 · Farmacovigilancia · Q96</td><td><b>63</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>epidemiología; ruido léxico «tasas»; estudios de utilización de medicamentos; metaanálisis</td></tr>
+
+<tr><td>2025 · Garantías · Q91</td><td><b>65</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>vacunas ARNm</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q112</td><td><b>66</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>organismos modificados genéticamente</td></tr>
+
+
+<tr><td>2022 · Inspección · Q64 ·<br/>2022A · Inspección · Q55 ·<br/>2024 · Inspección · Q56 ·<br/>2025 · Garantías · Q94</td><td><b>69</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>NCF de medicamentos en investigación; NCF de radiofármacos; NCF en investigación</td></tr>
+<tr><td>2024 · Med. Veterinarios · Q87</td><td><b>70</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>esterilización</td></tr>
+<tr><td>2022 · Inspección · Q70</td><td><b>72</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>validación de la limpieza</td></tr>
+
+
+
+
+
+<tr><td>2022 · Prod. Sanitarios · Q57</td><td><b>79</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>productos de diagnóstico genético</td></tr>
+
+<tr><td>2023 · Prod. Sanitarios · Q83</td><td><b>81</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>instrucciones electrónicas de productos sanitarios</td></tr>
+
+<tr><td>2022A · Prod. Sanitarios · Q72 ·<br/>2025 · Garantías · Q111</td><td><b>89</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>venta de implantables activos; productos sanitarios</td></tr>
+<tr><td>2022A · Prod. Sanitarios · Q89 ·<br/>2023 · Prod. Sanitarios · Q120</td><td><b>90</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>cosméticos</td></tr>
+
+
+<tr><td>2024 · Prod. Sanitarios · Q109</td><td><b>95</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>reivindicaciones cosméticas</td></tr>
+
+<tr><td>2022 · Eval. Sustancias · Q66 ·<br/>2022 · Eval. Sustancias · Q72 ·<br/>2022A · Eval. Sustancias · Q67 ·<br/>2022A · Eval. Sustancias · Q68 ·<br/>2022A · Eval. Sustancias · Q72 ·<br/>2023 · Eval. Sustancias · Q65 ·<br/>2024 · Eval. Sustancias · Q59 ·<br/>2024 · Eval. Sustancias · Q66</td><td><b>97</b></td><td><span class="tag gap">LAGUNA</span> 2022 · Eval. Sustancias · Q72, 2022A · Eval. Sustancias · Q68, 2022A · Eval. Sustancias · Q72</td><td>régimen sancionador REACH/CLP; métodos de ensayo REACH; REACH/CLP; Red Nacional de Vigilancia de Productos Químicos; REACH; CLP</td></tr>
+<tr><td>2022A · Eval. Sustancias · Q96 ·<br/>2022A · Eval. Sustancias · Q107 ·<br/>2023 · Eval. Sustancias · Q94 ·<br/>2023 · Eval. Sustancias · Q101 ·<br/>2024 · Eval. Sustancias · Q92 ·<br/>2025 · Garantías · Q118</td><td><b>98</b></td><td><span class="tag gap">LAGUNA</span> 2022A · Eval. Sustancias · Q96, 2023 · Eval. Sustancias · Q94</td><td>biocidas; infracciones en biocidas; publicidad de biocidas; repelentes: biocidas, no productos de cuidado personal</td></tr>
+<tr><td>2022 · Med. Veterinarios · Q85 ·<br/>2022 · Prod. Sanitarios · Q88 ·<br/>2022A · Inspección · Q127 ·<br/>2022A · Prod. Sanitarios · Q87 ·<br/>2023 · Inspección · Q78 ·<br/>2023 · Med. Veterinarios · Q119 ·<br/>2023 · Prod. Sanitarios · Q129</td><td><b>100</b></td><td><span class="tag core">MATERIA PRESENTE</span></td><td>comercio exterior; control en frontera; exportación; importación de medicamentos; circular de comercio exterior</td></tr>
+
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Se recorrieron los treinta casos cargados en <code></code> y los textos completos de los supuestos (<code>Examenes/*/…EJ4….txt</code>, con el enunciado general) buscando 1/2015, texto refundido, uso racional, Ley 29/2006, infracción, sanción, legalmente reconocido, fórmula magistral, receta médica, precio, financiación y medidas cautelares. <b>No hay aciertos</b>; los dos únicos de la base («sustitución» y «publicidad») pertenecen a un caso de biocidas y a otro de reivindicaciones cosméticas.</p>
+<div class="note"><b>Veredicto.</b> El tema <b>no aparece en el cuarto ejercicio</b> de 2022 a 2024. El cuarto ejercicio de 2025 no está cargado en la base y se revisará cuando se incorpore. El rendimiento del tema se juega en el <b>primer ejercicio</b> —donde pide datos literales de la ley— y en el <b>tercero</b>, donde obliga a exponer la arquitectura de una ley muy extensa con peso proporcionado.</div>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="note"><b>Sin materia.</b> Ninguna sub-pregunta del cuarto ejercicio cargado (2022 a 2024) toca el texto refundido (parte 3), de modo que esta parte queda vacía por la naturaleza del tema y no por omisión. Si el cuarto ejercicio de 2025 o una convocatoria futura incorporan, por ejemplo, un supuesto de inspección de una oficina de farmacia o de publicidad ilícita, la respuesta se apoyaría en los apartados 3 y 5 del modelo.</div>
+<p>El control de cobertura del cuarto ejercicio decae por el mismo motivo.</p>
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo ya verificado (2.838 palabras de cuerpo y un anexo de 278).</p>
+<table>
+<thead><tr><th>Eje</th><th>Pregunta</th><th>Veredicto</th><th>Dónde se responde en el modelo</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2025 · Garantías · Q35 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 1.1: la prohibición alcanza a los productos que se presentan como productos sanitarios sin serlo, no a toda publicidad de productos sanitarios</td></tr>
+<tr><td>①</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 1.1: prohibida la venta telemática de medicamentos sujetos a prescripción</td></tr>
+<tr><td>①</td><td>2022 · Med. Veterinarios · Q126 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 1.2: tratamiento legal de las sustancias en investigación, atribución de la condición por la AEMPS y prohibición de remedios secretos</td></tr>
+<tr><td>①</td><td>2022A · los ocho cuestionarios de área · Q35 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 1.2: lista tasada de las cuatro clases de medicamentos legalmente reconocidos</td></tr>
+<tr><td>①</td><td>2022A · Med. Veterinarios · Q53 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 1: el principio activo es el componente que ejerce la acción; el excipiente, cualquier otro componente; definiciones de fórmula magistral y preparado oficinal en su caja</td></tr>
+<tr><td>②</td><td>2023 · Química · Q77 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: la lista de condiciones de los preparados oficinales no incluye la prescripción veterinaria individualizada</td></tr>
+<tr><td>②</td><td>2024 · los ocho cuestionarios de área · Q37 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.2: la caducidad se produce a los tres años, no a los dos</td></tr>
+<tr><td>②</td><td>2024 · los ocho cuestionarios de área · Q38 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo A.1: definición literal de precursor junto a las otras tres figuras</td></tr>
+<tr><td>②</td><td>2024 · Química · Q77 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: publicidad prohibida, acceso obligado y normas de correcta preparación</td></tr>
+<tr><td>②</td><td>2022 · Inspección · Q74 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Caja de definición del apartado 2.3 (paciente individualizado, preparada por un farmacéutico o bajo su dirección)</td></tr>
+<tr><td>②</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.2: cuatro causas tasadas de denegación; el peligro sin control médico es criterio de prescripción</td></tr>
+<tr><td>②</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: la prescripción médica no figura entre las condiciones de los preparados oficinales</td></tr>
+<tr><td>②</td><td><span class="tag core">CUBIERTA</span></td><td>Anexo A.1: definición literal de equipo reactivo</td></tr>
+<tr><td>②</td><td><span class="tag core">CUBIERTA</span></td><td>Anexo A.1: definición literal de radiofármaco</td></tr>
+<tr><td>②</td><td>2022 · Química · Q76 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: el Formulario Nacional incluye las normas de correcta preparación y control</td></tr>
+<tr><td>②</td><td>2022A · Inspección · Q126 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: publicidad expresamente prohibida, no restringida al ámbito sanitario</td></tr>
+<tr><td>②</td><td>2023 · los ocho cuestionarios de área · Q36 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: lista de condiciones de los preparados oficinales, nunca bajo marca comercial</td></tr>
+<tr><td>②</td><td>2022 · Inspección · Q79 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.2: caducidad si no hay comercialización efectiva en tres años</td></tr>
+<tr><td>②</td><td>2023 · Med. Veterinarios · Q66 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag desc">SE DESCARTA</span></td><td>Se descarta: estudios de seguridad complementarios del medicamento veterinario; detalle del capítulo veterinario (tema 41 para la seguridad del usuario)</td></tr>
+<tr><td>②</td><td>2024 · Med. Veterinarios · Q70 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.4: procedimiento simplificado; la autorización es de la AEMPS, no del Ministerio de Agricultura</td></tr>
+<tr><td>②</td><td>2024 · Química · Q90 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.4: enumeración legal de los gases medicinales licuados</td></tr>
+<tr><td>②</td><td>2022 · Med. Veterinarios · Q64 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag desc">SE DESCARTA</span></td><td>Se descarta: detalle del capítulo veterinario del texto refundido (denominación de genéricos veterinarios); la materia veterinaria se estudia con el Reglamento (UE) 2019/6 en el tema 21</td></tr>
+<tr><td>②</td><td><span class="tag desc">SE DESCARTA</span></td><td>Se descarta: la opción correcta procede del Real Decreto 175/2001 (garantía de calidad en la elaboración), desarrollo reglamentario sin tema dueño en el temario ETGOA</td></tr>
+<tr><td>②</td><td>2022 · Med. Veterinarios · Q71 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag desc">SE DESCARTA</span></td><td>Se descarta: establecimientos de dispensación veterinaria; dueño tema 21 (Real Decreto 666/2023)</td></tr>
+<tr><td>②</td><td>2022A · Inspección · Q73 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.3: encomienda excepcional a una entidad autorizada de fases de elaboración o control</td></tr>
+<tr><td>②</td><td>2022A · Med. Veterinarios · Q78 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.1: el capítulo veterinario exige las mismas cinco condiciones que el humano</td></tr>
+<tr><td>②</td><td>2022A · Química · Q87 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.4: oxígeno, nitrógeno y protóxido de nitrógeno líquidos</td></tr>
+<tr><td>③</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 3.2: esquema de prescripción en tres supuestos</td></tr>
+<tr><td>③</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 3.3: regla, excepción, medicamentos exceptuados y sustitución de la marca más cara, con salvedad para biosimilares</td></tr>
+<tr><td>③</td><td><span class="tag core">CUBIERTA</span></td><td>Anulada en la plantilla. El apartado 3.3 permite juzgar las cuatro opciones</td></tr>
+<tr><td>③</td><td>2023 · Eval. Clínica · Q79 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 3.2: médico, odontólogo y podólogo son los únicos facultados para recetar</td></tr>
+<tr><td>③</td><td>2023 · los ocho cuestionarios de área · Q41 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 3.1: la publicidad de medicamentos no sujetos a prescripción no requiere autorización previa</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: el criterio legal es la relación coste-efectividad</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: la exclusión se motiva en síntomas de gravedad menor, no graves</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: la financiación está en el título VIII</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: resolución expresa de la unidad responsable del Ministerio de Sanidad; la Comisión Interministerial fija precios y el Comité Asesor informa</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: no se financian los medicamentos para síntomas de gravedad menor</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: conjuntos por nivel ATC5, vía idéntica y presentaciones financiadas</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4: el criterio legal es la relación coste-efectividad</td></tr>
+<tr><td>④</td><td>2023 · los ocho cuestionarios de área · Q34 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo A.2: 40 % para las personas extranjeras no registradas ni autorizadas como residentes</td></tr>
+<tr><td>④</td><td><span class="tag desc">SE DESCARTA</span></td><td>Se descarta: competencias de la Dirección General de Cartera Común y de la Comisión Interministerial en el procedimiento; cadena institucional del tema 67</td></tr>
+<tr><td>⑤</td><td>2022 · los ocho cuestionarios de área · Q36 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 5: primera infracción leve de la lista; y apartado 2.3: prohibición de publicidad de fórmulas y preparados</td></tr>
+<tr><td>⑤</td><td>2022A · Inspección · Q119 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 5: las adoptan las autoridades sanitarias y la AEMPS debe ser informada de inmediato, lo que descarta la exclusividad de la Agencia</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 43 preguntas del ámbito, <b>38 cubiertas</b> y <b>5 descartadas</b> con motivo (tres del capítulo veterinario del texto refundido, una cuya opción correcta procede del Real Decreto 175/2001 y una sobre la cadena institucional de precio del tema 67). Las 17 prioritarias de ETGOA quedan cubiertas. Ninguna obliga a añadir contenido.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li><b>Temas 1 a 4 y 6</b>: sin modelo. Quedan registradas bajo su dueño las preguntas de Constitución y competencias, Ley General de Salud Pública, cartera de servicios y derechos de los consumidores (incluida la candidata 2024 · Q39 del emparejador).</li>
+<li><b>Tema 97</b>: menciona los métodos de ensayo pero no cita el Reglamento (CE) n.º 440/2008 que los recoge (2022 y 2022A, Eval. Sustancias) ni la Red Nacional de Vigilancia, Inspección y Control de Productos Químicos (2022A, Eval. Sustancias).</li>
+<li><b>Tema 98</b>: no localiza la equivalencia técnica de sustancias activas biocidas ni las leyendas prohibidas en la publicidad de biocidas (2022A y 2023, Eval. Sustancias).</li>
+<li><b>Tema 23</b>: no localiza la extinción de la autorización por falta de solicitud de renovación del Real Decreto 1345/2007 (2024, Inspección). El tema 5 cubre la validez legal de cinco años y la renovación indefinida.</li>
+<li><b>Tema 78</b>: no localiza la prescripción exclusiva del clonazepam en receta electrónica del Sistema Nacional de Salud desde 2024.</li>
+<li><b>Tema 13</b>: no localiza la composición de los Comités de Ética de la Investigación con medicamentos (farmacéutico de hospital, graduado en enfermería; 2022 y 2023, Eval. Clínica).</li>
+<li><b>Tema 55</b> (observación de precisión): presenta las cuatro figuras de los radiofármacos como definiciones del texto refundido y de la Directiva 2001/83/CE, pero las redacta con la fórmula de la directiva («preparado que debe reconstituirse o combinarse con radionucleidos», «radionucleido padre fijo… por elución»). La pregunta de 2024 en los ocho cuestionarios usa la redacción literal del texto refundido, que el anexo A.1 de este tema recoge.</li>
+<li><b>Tema 67</b> (observación): su cadena institucional sitúa la «decisión» en la Comisión Interministerial de Precios. Según el texto refundido, la inclusión en la financiación exige resolución expresa de la unidad responsable del Ministerio de Sanidad, y la Comisión fija los precios.</li>
+</ul></div>
+<div class="note"><b>Deslinde con los temas vecinos.</b> El texto refundido es la ley que casi todos los temas citan. Este modelo desarrolla lo que ningún otro tema tiene como objeto: definiciones y garantías generales, medicamentos legalmente reconocidos, garantías de autorización y validez, fórmulas magistrales y preparados oficinales, uso racional (publicidad, receta, prescripción, sustitución), financiación y precios, y régimen sancionador, cesación y tasas. Investigación, fabricación, distribución, comercio exterior y farmacovigilancia se enuncian en una línea y se desarrollan en sus temas (13–20, 68–75, 100, 57–63). Los radiofármacos se tratan aquí solo con las definiciones literales de la ley; su régimen técnico es del tema 55. La evaluación económica y la cadena institucional de precio son de los temas 10 y 67; aquí se da el marco legal de la financiación.</div>
+<div class="src">Directiva 2001/83/CE, texto consolidado a 1 de enero de 2025 (<code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

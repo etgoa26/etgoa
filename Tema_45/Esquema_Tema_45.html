@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 45 ETGOA — Seguridad viral, agentes extraños y EET</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box, .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4, .trio-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+
+.tag-resc{background:#b26a00;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+</style>
+</head>
+<body>
+<h1>🧬 Tema 45 — Seguridad viral, agentes extraños y EET</h1>
+<p class="subtitle">Seguridad viral de medicamentos de uso humano y agentes extraños de medicamentos veterinarios · Diseño y realización de los estudios para su autorización · Encefalopatías espongiformes transmisibles · Aspectos científicos y regulatorios</p>
+<div class="flow-bar">
+<span class="flow-step">Intro: marco normativo y regulatorio · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Seguridad viral, agentes extraños y estudios (trípode) · 32'</span><span class="flow-arrow">→</span>
+<span class="flow-step">EET · 15'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_45.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">🎯 Idea-fuerza: defensa en profundidad</div>
+<div class="card-body">
+<div class="kv"><span class="k">Trípode Q5A</span><span class="v"><span class="hl">(1)</span> seleccionar/ensayar líneas y materias primas + <span class="hl">(2)</span> validar la capacidad del proceso para eliminar/inactivar + <span class="hl">(3)</span> ensayar el producto</span></div>
+<div class="kv"><span class="k">Por qué</span><span class="v">ningún método aislado garantiza la seguridad: los ensayos víricos tienen <span class="hl2">límites estadísticos</span> (detección ↔ tamaño de muestra)</span></div>
+<div class="kv"><span class="k">Base científica</span><span class="v">fuente <b>biológica</b> variable (período ventana, retrovirus endógenos) + principio activo <b>termolábil</b> → <span class="hl2">no hay esterilización terminal</span> → la seguridad se construye en la selección y el proceso</span></div>
+<div class="kv"><span class="k">3 agentes</span><span class="v">virus (humano) · agentes extraños (veterinario) · <span class="hl2">priones</span> (EET)</span></div>
+<div class="kv"><span class="k">Estructura</span><span class="v">los <b>aspectos regulatorios</b> del título se tratan en la introducción; los <b>científicos</b> abren los bloques de virus y de EET</span></div>
+<div class="mnem"><b>Mnemo "S-E-V":</b> <b>S</b>eleccionar · <b>E</b>nsayar · <b>V</b>alidar. Y para priones: origen + proceso, no test del lote.</div>
+</div>
+</div>
+<div class="section-divider">Introducción · marco normativo y regulatorio</div>
+<div class="card c-slate full">
+<div class="card-header">📚 Marco normativo por rango (vinculante → soft law)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Norma / guía</th><th>ámbito</th></tr>
+<tr><td><b>Directiva 2001/83/CE</b> · <b>RDL 1/2015 (TRLGURMPS)</b></td><td><i>Vinculante</i> — exigencia de garantías en medicamentos de uso humano</td></tr>
+<tr><td><b>Reglamento (UE) 2019/6</b> · <b>RD 1157/2021</b></td><td><i>Vinculante</i> — medicamentos veterinarios e inmunológicos (liberación oficial AEMPS)</td></tr>
+<tr><td><b>Reg. (UE) 2025/2091</b> (NCF vet.) · <b>Ph. Eur. 5.2.5 / 2.6.37 / 0062</b></td><td><i>Técnico veterinario</i> — lotes de siembra; agentes extraños con enfoque de riesgo (supl. 10.2, 2020)</td></tr>
+<tr><td><b>EMA/CVMP/IWP/669993/2019</b> · <b>AEMPS MVET 10/2020</b></td><td><i>Guía / AEMPS</i> — gestión de agentes extraños en IVMPs (Q&amp;A del nuevo enfoque)</td></tr>
+<tr><td><b>Reglamento (CE) 999/2001</b></td><td><i>Vinculante</i> — prevención/control/erradicación de EET (clasificación OMSA vinculante)</td></tr>
+<tr><td><b>ICH Q5A(R2)</b></td><td><i>Soft law</i> — seguridad viral de biotecnológicos de líneas celulares (base para autorización)</td></tr>
+<tr><td><b>CPMP/BWP/268/95</b></td><td><i>Soft law</i> — diseño e interpretación de los estudios de validación viral (criterio de eficacia de etapa)</td></tr>
+<tr><td><b>EMEA/CHMP/BWP/398498/2005</b></td><td><i>Soft law</i> — seguridad viral en medicamentos en investigación (IMP)</td></tr>
+<tr><td><b>EMA/CHMP/BWP/706271/2010</b></td><td><i>Soft law</i> — medicamentos derivados del plasma (2 etapas, panel viral, NAT)</td></tr>
+<tr><td><b>EMA/410/01 rev.3</b></td><td><i>Soft law</i> — minimización del riesgo de EET (humano y veterinario)</td></tr>
+<tr><td><b>CPMP/BWP/5136/03</b> · <b>Ph. Eur. / EDQM</b></td><td><i>Soft law</i> — hemoderivados y riesgo vCJD; monografías; CEP con riesgo EET</td></tr>
+</table>
+<div class="mnem"><b>Regla de estilo:</b> la <b>obligación jurídica</b> nace de la legislación; las guías ICH/EMA solo detallan el <b>cómo</b> técnico. Enunciar siempre la vinculante primero.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏭 Arquitectura de control regulatorio</div>
+<div class="card-body">
+<ul>
+<li><b>En el expediente</b>: los datos de agentes adventicios (virus + EET) van en un <span class="hl">apartado propio</span> — CTD humano <b>Módulo 3, 3.2.A.2</b>; veterinario, documentación de calidad del <b>Anexo II</b> (Reg. (UE) 2019/6).</li>
+<li>Con el expediente, para materia prima animal se aporta el <b>CEP</b> de la <span class="hl2">EDQM</span> (modalidad de riesgo EET).</li>
+<li><b>Tras la autorización</b> (control continuo): <b>OCABR</b> — liberación oficial de biológicos humanos (vacunas, sangre/plasma) por la red <span class="hl">OMCL</span> (coord. EDQM); en <b>veterinaria</b>, la <span class="hl2">AEMPS</span>.</li>
+</ul>
+<div class="mnem"><b>Clave:</b> el <b>CEP</b> se aporta <b>con el expediente</b> (fase de solicitud); la <b>liberación oficial de lotes</b> (OCABR/AEMPS) es control <b>posterior</b> a la autorización.</div>
+</div>
+</div>
+<div class="section-divider">1 · Seguridad viral, agentes extraños y diseño de los estudios</div>
+<div class="card c-blue">
+<div class="card-header">🦠 Dos orígenes → dos defensas</div>
+<div class="card-body">
+<ul>
+<li><b>Endógeno / intrínseco</b>: <span class="hl">retrovirus endógenos</span> integrados en el genoma de la célula y virus latentes o persistentes. Es del propio sustrato: no se excluye seleccionando. → <b>Se caracteriza (1.1) y se elimina en el proceso (1.3)</b>.</li>
+<li><b>Adventicio</b>: llega <b>desde fuera</b>, y puede hacerlo en <span class="hl2">dos momentos</span> — (a) al constituir el banco: línea derivada de animal infectado, virus usado para inmortalizar, reactivos y materias primas contaminados (sueros, <b>tripsina porcina</b>), manipulación; (b) <b>durante la fabricación</b>: siembra vírica, reactivo de purificación, excipiente, ambiente. → <b>Defensa: (a) selección 1.1 + ensayo 1.2; (b) validación 1.3</b>.</li>
+</ul>
+<div class="mnem"><b>Regla de oro (material de origen):</b> <b>evitar</b> materias primas humanas/animales; si se usan → documentar <b>país + tejido + inactivación + ensayos</b>, proporcional al riesgo.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🧬 El trípode y su alcance (ICH Q5A)</div>
+<div class="card-body">
+<ul>
+<li><b>Pata 1 · Seleccionar/ensayar</b> líneas y materias primas → se desarrolla en <b>1.1</b>.</li>
+<li><b>Pata 2 · Validar</b> la capacidad del proceso para eliminar/inactivar virus → en <b>1.3</b>.</li>
+<li><b>Pata 3 · Ensayar</b> el producto en las etapas adecuadas → en <b>1.2</b>.</li>
+</ul>
+<div class="kv" style="margin-top:6px"><span class="k">Fuera de alcance</span><span class="v">vacunas víricas <span class="hl2">inactivadas</span> y vivas atenuadas autorreplicativas; terapias celulares (los vectores GM → anexo específico)</span></div>
+<div class="mnem"><b>Ojo al orden:</b> el desarrollo va <span class="hl">1.1 (pata 1) → 1.2 (pata 3) → 1.3 (pata 2)</span>, <b>no</b> en el orden de la lista: la limitación del ensayo directo (1.2) es la que obliga a validar (1.3). <b>Trampa de examen</b>: la pata 3 no es «analizar el producto terminado», sino <b>en las etapas apropiadas de producción</b> (2023·MedBio·95; caso 2024 EJ4 Nagar-FVIII).</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">💉 Agentes extraños (medicamentos veterinarios)</div>
+<div class="card-body">
+<ul>
+<li><b>EA</b> = cualquier <span class="hl2">bacteria, micoplasma, hongo o virus distinto del principio activo</span>; su ausencia se demuestra conforme a la Ph. Eur.</li>
+<li><b>Sistema de lotes de siembra</b>: lote de siembra <b>primario</b> → lote de siembra <b>de trabajo</b> (Reg. (UE) 2025/2091, NCF vet.). <span class="hl2">«Primario» y «maestro» son lo mismo</span>: la versión española de las NCF veterinarias dice <b>primario</b>; la ICH Q5A y el ámbito humano, <b>maestro</b> (<i>master</i>, MCB/WCB).<br/><span class="hl3">★ DATO MÁS PREGUNTADO DEL EJE VETERINARIO (5 veces, 2022–2024)</span>: el <b>número de generaciones o duplicaciones</b> entre el lote de siembra o banco de células y el <b>producto acabado</b> <span class="hl2">SÍ</span> es una especificación del expediente de autorización de comercialización <i>(2022·Insp·55, 2022A·Insp·56, 2023·Insp·55, 2023·Insp·57, 2024·Insp·57)</i>.</li>
+<li><span class="hl3">NUEVO ENFOQUE (Ph. Eur. supl. 10.2, 1-jul-2020)</span>: de un marco rígido de ensayos de laboratorio a un <b>análisis del riesgo</b> (identificar, evaluar, gestionar), restringido a <b>EA vivos replicativos</b>.</li>
+<li>Métodos detallados <b>suprimidos</b> de la monografía 0062 y de 5.2.4/2.6.24/2.6.25 → marco nuevo en <span class="hl">5.2.5 (Anexo I: listas de EA) y 2.6.37</span>.</li>
+<li>Figurar en la lista <b>no obliga</b> a ensayar; <b>no ensayar exige justificación</b> (origen geográfico, SPF, no contaminable, eliminado/inactivado). <b>Métodos in vitro</b> si existen (menos ensayos in vivo).</li>
+<li><b>Qué se descarta</b>: siembra primaria con un agente distinto de la especie y cepa declaradas → <span class="hl2">inservible</span>; sustrato o lote de sustancia → se descartan, salvo excepción justificada con tratamiento demostrado; producto acabado con cualquier agente extraño → <span class="hl2">se descarta</span>.</li>
+<li><b>Inactivación del material</b>: se valida una reducción acumulada de <span class="hl">un millón</span>; si no se demuestra, título máximo previo con margen de seguridad de <span class="hl">cien</span>.</li>
+<li>Salvaguarda final: la <b>AEMPS</b> somete los inmunológicos autorizados a <span class="hl">liberación oficial de lotes</span> (documental/analítica).</li>
+</ul>
+<div class="mnem"><b>Guías de referencia (NO ICH Q5A, de uso humano):</b> Reglamento (UE) 2019/6 · NCF vet. <b>Reg. (UE) 2025/2091</b> · <b>Ph. Eur. 5.2.5 + 2.6.37</b> (agentes extraños, enfoque de riesgo) · <b>EMA/CVMP/IWP/669993/2019</b> y <b>AEMPS MVET 10/2020</b> · RD 1157/2021.</div>
+</div>
+</div>
+<div class="section-divider" style="border-top:none; letter-spacing:1px;">El trípode, pata a pata (cada origen con su estudio)</div>
+<div class="card c-slate full">
+<div class="card-header">🧬 Bancos y lotes de siembra (repaso rápido)</div>
+<div class="card-body">
+<p style="margin-bottom:6px">El material vivo de partida (línea celular o cepa de virus) se guarda en <b>dos niveles</b> para que cada lote sea idéntico y trazable: <b>maestro</b> —o <b>primario</b>, según la norma: son la misma figura— (reserva caracterizada a fondo, casi no se toca) → <b>de trabajo</b> (el que abastece la producción diaria; al agotarse se hace otro desde aquel).</p>
+<div class="duo">
+<div class="duo-box"><h4>Humano (ICH Q5A)</h4>línea: <b>MCB → WCB</b>; virus: siembra maestra → de trabajo. Objetivo: <span class="hl">seguridad viral</span> — validar que el proceso <b>elimina/inactiva</b> el virus (el producto suele ser una proteína).</div>
+<div class="duo-box"><h4>Veterinario (NCF vet.)</h4>los mismos dos niveles. Como el producto <b>es</b> el virus (vacuna), no se elimina: objetivo <span class="hl3">ausencia de agentes extraños</span> por análisis del riesgo.</div>
+</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧬 1.1 · Selección y cualificación de materiales</div>
+<div class="card-body">
+<div class="kv"><span class="k">Dónde</span><span class="v">cribado de virus en <b>MCB, WCB</b> y células al límite de edad in vitro (<b>LIVCA</b>)</span></div>
+<div class="kv"><span class="k">Cómo · 2 tipos</span><span class="v"><b>Amplio espectro</b> — no buscan un virus concreto sino <i>cualquiera</i>, conocido o no sospechado; son de <b>infectividad</b> (virus vivo capaz de multiplicarse) y hay dos: <b>in vitro</b> (panel de líneas indicadoras: una de la especie de origen + una humana + una de riñón de mono; <b>28 días</b>) e <b>in vivo</b> (ratón lactante, ratón adulto, huevo embrionado) — el in vivo <span class="hl2">no es necesario</span> en <b>CHO, NS0, SP2/0</b> y la Q5A(R2) fomenta sustituirlo por <b>NGS</b>.<br/><b>Específicos</b> — a un virus determinado según la especie de origen, por <b>NAT</b>.</span></div>
+<div class="mnem"><b>Mnemo "M-W-L":</b> <b>M</b>aster → <b>W</b>orking → <b>L</b>IVCA.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🔬 1.2 · Ensayo del producto durante la producción</div>
+<div class="card-body">
+<ul>
+<li><b>Punto clave: el <span class="hl">granel sin procesar</span></b> (<i>unprocessed bulk</i>), cosecha de células y medio retirada del reactor <b>antes de seguir procesando</b>: es <span class="hl2">uno de los niveles más adecuados</span> para detectar contaminación adventicia con alta probabilidad.</li>
+<li><b>Cada</b> granel sin procesar se ensaya de forma rutinaria: <b>in vitro</b> sobre varias líneas indicadoras o <b>NGS no dirigida</b>, <b>28 días</b> con subcultivo a las 2 semanas (reducibles a <b>14</b> con justificación por riesgo) + <b>NAT</b> para virus concretos.</li>
+<li>Si se detecta virus adventicio → <span class="hl3">esa cosecha no se usa</span> salvo justificación + investigar causa raíz.</li>
+<li>Después, ensayos sobre el <b>granel purificado</b> según el plan A/B/C.</li>
+<li><span class="hl2">Limitación crítica</span>: la detección depende del tamaño de muestra → ningún ensayo aislado garantiza la seguridad → hay que validar (1.3).</li>
+</ul>
+<div class="mnem"><b>El error típico:</b> creer que basta con «analizar mucho». El ensayo es <b>foto fija</b>; la validación es <b>capacidad del proceso</b>. Se necesitan las tres patas.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🔧 1.3 · Validación de la reducción viral</div>
+<div class="card-body">
+<ul>
+<li><b>Doble objetivo</b>: identificar etapas efectivas + estimar la reducción global, por <span class="hl">adición deliberada de virus (<i>spiking</i>)</span>.</li>
+<li>Dos mecanismos: <span class="hl3">inactivación</span> (destruye sin retirar: calor, disolvente/detergente (S/D), pH bajo) vs. <span class="hl3">eliminación</span> (retira la partícula), y dentro de esta, por <b>tamaño</b> (nanofiltración) o por <b>partición</b> (cromatografía, precipitación). <b>No son sinónimos.</b></li>
+<li><b>Tamaño de poro</b>: nanofiltro de reducción vírica de <span class="hl">15–20 nm</span>; el filtro esterilizante de <span class="hl2">0,22 µm</span> retiene bacterias, no virus.</li>
+<li>Modelo a <span class="hl">escala reducida</span> bajo <b>BPL (GLP)</b>; eficacia en <b>factor de reducción log</b> (cada log = ×10).</li>
+<li>Robustez con <span class="hl3">≥ 3 virus distintos</span> de características diversas (con y sin envoltura, ADN y ARN, tamaños).</li>
+<li><b>Partición (268/95 §6.3)</b>: <span class="hl2">en general NO es etapa eficaz</span> —depende de propiedades de superficie del virus concreto—, aunque contribuye; <b>sí</b> lo es si la reducción es reproducible, sus parámetros están controlados y la fracción deseada se separa con fiabilidad.</li>
+</ul>
+<div class="mnem"><b>3 categorías de virus:</b> <b>R</b>elevantes · <b>M</b>odelo específicos · <b>M</b>odelo inespecíficos ("R-Me-Mi").</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🎯 Casos A / B / C (ICH Q5A)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Caso</th><th>Situación</th><th>Virus a usar</th></tr>
+<tr><td><b>A</b></td><td>Sin virus ni partículas detectadas</td><td>virus <span class="hl">modelo inespecíficos</span></td></tr>
+<tr><td><b>B</b></td><td>Solo retrovirus de roedor</td><td>+ virus modelo <span class="hl2">específico</span> (MLV)</td></tr>
+<tr><td><b>C</b></td><td>Virus identificado</td><td>el propio virus o relevante</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">✅ Criterio de etapa efectiva (CPMP/BWP/268/95)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Umbral</span><span class="v"><span class="hl">≥ 4 logs</span> = efecto claro (pero el nº de logs <b>no</b> es medida única/absoluta)</span></div>
+<div class="kv"><span class="k">Despreciable</span><span class="v">reducciones de <span class="hl2">≤ 1 log</span> se ignoran (poco fiables)</span></div>
+<div class="kv"><span class="k">Reparto</span><span class="v">en general <b>no</b> son etapas efectivas, aunque pueden contribuir</span></div>
+<div class="kv"><span class="k">Ortogonalidad</span><span class="v">≥ 2 etapas <span class="hl3">ortogonales</span> (mecanismos distintos)</span></div>
+<div class="kv"><span class="k">Reproducib.</span><span class="v">≥ 2 experimentos independientes</span></div>
+<div class="mnem"><b>Mnemo "4-1":</b> <b>4</b> logs cuenta, <b>1</b> log no cuenta.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">💊 Escenarios especiales</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>IMP / ensayos clínicos</h4>
+<ul>
+<li>Programa <span class="hl">reducido</span> (solo Caso A/B).</li>
+<li>Validar <b>antes</b> del ensayo: <span class="hl2">virus con envuelta + parvovirus</span> (pequeño sin envuelta).</li>
+<li>Parámetros clínicos = <b>no primarios</b>, pero contribuyen.</li>
+<li>Validación <b>completa Q5A</b> al fijar el proceso definitivo.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Hemoderivados (plasma) — EMA/CHMP/BWP/706271/2010</h4>
+<ul>
+<li><b>Es deseable en la mayoría de los casos</b> incorporar <span class="hl3">2 etapas</span> efectivas y complementarias en su modo de acción. <i>Matiz</i>: si una sola es fiablemente eficaz frente a amplio espectro y hay otras fases que contribuyen, puede no exigirse la segunda.</li>
+<li>≥ 1 efectiva frente a <b>virus sin envuelta</b> (críticos: <b>VHA</b>, <b>parvovirus B19</b>).</li>
+<li><b>Panel cerrado</b>: <span class="hl">VIH-1</span> · modelo del VHC = <span class="hl2">BVDV</span> («peor caso») · ADN envuelto = herpesvirus (<b>pseudorrabia</b>) · no envueltos = <b>VHA</b> (factores de coagulación) + modelo de <b>B19</b> (parvovirus canino, porcino, murino o bovino).</li>
+<li><b>Cribado por donación (RD 1088/2005)</b>: sífilis (serológica), <b>AgHBs</b>, anti-VIH I/II y, para la hepatitis C, <b>anti-VHC + NAT</b>. → el <span class="hl2">VHC es el único virus con NAT sistemática en toda donación</span>. Y además, obligatorio en el <i>pool</i>: <span class="hl">NAT del ARN del VHC</span> (monografía «Plasma humano para fraccionamiento», Ph. Eur.).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">2 · Encefalopatías espongiformes transmisibles (EET / TSE)</div>
+<div class="card c-orange">
+<div class="card-header">🧠 El prión: por qué es distinto</div>
+<div class="card-body">
+<ul>
+<li>Agente no convencional: <span class="hl">isoforma anormal PrP<sup>TSE</sup></span>, sin ácido nucleico.</li>
+<li><span class="hl2">Altamente resistente a la proteasa y al calor</span> → la seguridad viral convencional <b>no</b> lo elimina.</li>
+<li>EEB (BSE) bovina · <i>scrapie</i> ovino/caprino · <b>vCJD</b> humana.</li>
+<li>Las medidas = <span class="hl3">minimización del riesgo</span>, no eliminación.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">⚙️ 3 parámetros de control (EMA/410/01)</div>
+<div class="card-body">
+<ul>
+<li><b>Animales de origen</b> y su procedencia <span class="hl">geográfica</span>.</li>
+<li><b>Naturaleza del material</b> animal + procedimientos para evitar <span class="hl2">contaminación cruzada</span>.</li>
+<li><b>Procesos de producción</b> + sistema de <span class="hl3">garantía de calidad</span> (consistencia y trazabilidad).</li>
+</ul>
+<div class="kv"><span class="k">Dónde vive</span><span class="v">el texto de la nota lo reproduce la <b>Farmacopea Europea</b> en su capítulo general <span class="hl">5.2.8</span>, base del <b>CEP</b> en su modalidad de riesgo EET</span></div>
+<div class="mnem"><b>OJO examen:</b> NO existe ensayo in vitro que confirme de forma <b>inequívoca</b> el estado negativo del animal → el control es <b>origen + proceso</b>, no test del lote.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🌎 Origen geográfico (OMSA)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Categoría</th><th>Riesgo EEB</th></tr>
+<tr><td><b>A</b></td><td><span class="hl3">insignificante</span> (preferente)</td></tr>
+<tr><td><b>B</b></td><td>controlado</td></tr>
+<tr><td><b>C</b></td><td>indeterminado</td></tr>
+</table>
+<div class="kv" style="margin-top:6px"><span class="k">Vinculante</span><span class="v">clasificación por riesgo de EEB según las reglas de la <b>Organización Mundial de Sanidad Animal (OMSA)</b>, vinculante en la UE por el <span class="hl2">Reglamento (CE) 999/2001</span>; material de países de mayor riesgo → exige <span class="hl2">justificación</span></span></div>
+<div class="kv"><span class="k">Especies EET</span><span class="v"><span class="hl">bovino, ovino, caprino</span></span></div>
+<div class="mnem"><b>Mnemo "A-B-C":</b> <b>A</b>pto (insignificante) · <b>B</b>ajo control · <b>C</b>uidado (indeterminado).</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧬 Naturaleza del tejido y limpieza (EMA/410/01)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Categoría</th><th>Infectividad / ejemplos</th></tr>
+<tr><td><b>IA</b></td><td><span class="hl2">alta</span> — SNC y tejidos asociados</td></tr>
+<tr><td><b>IB</b></td><td>baja — tejidos periféricos positivos a infectividad/PrP<sup>TSE</sup></td></tr>
+<tr><td><b>IC</b></td><td><span class="hl3">sin infectividad detectable</span></td></tr>
+</table>
+<div class="kv" style="margin-top:6px"><span class="k">Preferencia</span><span class="v">usar tejidos de <b>menor categoría</b>; condiciones específicas para gelatina, sebo y sangre bovina</span></div>
+<div class="kv"><span class="k">Limpieza</span><span class="v">el prión se adsorbe al acero → <span class="hl">NaOH 1 M</span> o <span class="hl">hipoclorito 20.000 ppm de cloro, 1 h</span> (equipo no reemplazable)</span></div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🩸 Riesgo vCJD en hemoderivados (CPMP/BWP/5136/03)</div>
+<div class="card-body">
+<ul>
+<li>Traslada los principios de la <b>268/95</b> al prión: estimar la <span class="hl">capacidad de reducción</span> por un enfoque <b>por etapas</b>.</li>
+<li>Foco en etapas de <b>reparto</b> (fraccionación con etanol frío, método de Cohn).</li>
+<li><span class="hl2">Reino Unido: plasma NO se fracciona</span> (precaución).</li>
+<li><span class="hl3">Francia: plasma SÍ se fracciona</span> (beneficio/riesgo favorable).</li>
+</ul>
+<div class="mnem"><b>Trampa clásica:</b> UK <b>no</b> / Francia <b>sí</b>. Invertirlo es el error típico del test.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Trípode Q5A</b> (selección · testaje · validación) = columna vertebral de la seguridad viral.</li>
+<li><b>Validación</b> con <i>spiking</i>, escala reducida y criterio cuantitativo de eficacia (ver tarjeta de criterio).</li>
+<li><b>EET</b> = minimización por <span class="hl3">origen + naturaleza del material + proceso</span> (el prión resiste calor y proteasa).</li>
+<li>Sistema de <b>defensa en profundidad</b>, no de control único.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 45 ETGOA · Tercer ejercicio — Esquema de repaso visual. Preguntas EJ1/EJ4 en <i>Informe_EJ1_EJ4_Tema_45.html</i>.</p>
+</body></html>

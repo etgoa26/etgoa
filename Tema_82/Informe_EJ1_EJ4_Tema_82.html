@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 82 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 82 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Condiciones para la colocación del marcado CE en los productos sanitarios y en los productos sanitarios para diagnóstico in vitro. Procedimientos de evaluación de la conformidad aplicables en función del tipo de producto, su clasificación y sus riesgos.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Productos Sanitarios y Cosméticos</div>
+</header>
+<p class="lead">Tres cosas. Segundo, analiza el <b>EJ4</b> y resuelve con <b>fundamento normativo</b> las sub-preguntas que caen bajo este tema. Tercero, comprueba si el <b>modelo de examen permite responder</b>: las cuatro lagunas detectadas <b>ya se han incorporado</b> al modelo.</p>
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene dos apartados —<i>condiciones del marcado CE</i> y <i>procedimientos de evaluación de la conformidad</i>—, pero se pregunta en seis frentes. Cada pregunta de este informe lleva la etiqueta del eje que mide.</p>
+<div class="grid">
+<div class="card b"><h4>① Condiciones para colocar el marcado CE</h4>Cumplir los <b>RGSF del Anexo I</b> con evaluación clínica (MDR) o <span class="hl">evaluación del funcionamiento en todos los casos</span> (IVDR); colocación <b>visible, legible e indeleble</b> y <b>antes</b> de introducir en el mercado; <span class="hl2">número de identificación del ON</span> de 4 dígitos; único marcado de conformidad. Quiénes quedan fuera: <b>a medida</b>, <b>en investigación</b>, <b>in house</b>. <b>Sistemas y kits</b> (art. 22): <span class="hl3">no llevan marcado CE adicional</span>. Conservación: <span class="hl">10 años / 15 implantables</span>.</div>
+<div class="card t"><h4>② La declaración UE de conformidad</h4>Los <b>10 contenidos del Anexo IV</b>: SRN, UDI-DI básico, clase de riesgo, procedimiento seguido y certificados, responsabilidad exclusiva, firma. Se mantiene <b>actualizada</b> y traducida a la lengua del Estado miembro. Es el <b>eje favorito del EJ4</b>: en 2022 se pidió auditar una declaración real.</div>
+<div class="card p"><h4>③ La clasificación como llave del procedimiento</h4>No se pregunta la clasificación por sí misma (eso es del tema 80), sino <b>como paso previo</b>: <span class="hl">I, IIa, IIb, III</span> / <span class="hl">A, B, C, D</span>, subgrupos <b>Is, Im, Ir</b>, y las reglas que aparecen en los casos (10 vigilancia, 14 sustancia medicinal, 15 anticonceptivos). Si fabricante y ON discrepan, decide la <b>autoridad competente del EM del fabricante</b>.</div>
+<div class="card a"><h4>④ Procedimientos MDR (art. 52 y Anexos IX, X, XI, XIII)</h4>Qué anexo corresponde a cada clase y <b>qué combinaciones NO son válidas</b>: la vía de las <span class="hl2">secciones 10 y 18 del Anexo XI</span> es <b>solo de clase IIa</b>; el Anexo X <b>nunca va solo</b>; la clase III exige el <b>Capítulo II</b> del Anexo IX. Contenido de cada anexo: solicitud, <b>documentación técnica</b>, certificados, modificaciones del tipo. Consultas: <b>sustancia medicinal</b> y <b>panel de expertos</b> (art. 54).</div>
+<div class="card r"><h4>⑤ Procedimientos IVDR (art. 48)</h4>Clase A no estéril autocertificada / <span class="hl">A estéril con ON limitado a esterilidad</span>; B y C por Anexo IX; <b>clase D</b>: <span class="hl2">EURL</span> + panel de expertos si no hay especificaciones comunes (<b>escrutinio</b>). <b>Autodiagnóstico</b> y <i>near-patient</i>: EDT específica. <b>CDx</b>: consulta a autoridad de medicamentos o EMA. <b>Resumen de seguridad y funcionamiento</b>: clases C y D.</div>
+<div class="card g"><h4>⑥ Transversales: normas armonizadas y certificados</h4><b>Nuevo Enfoque</b> (requisitos esenciales + normas voluntarias); la presunción de conformidad <span class="hl3">solo alcanza a lo que la norma cubre</span> —ISO 13485 no autoriza a comercializar—; las <b>monografías de la Ph. Eur.</b> cuentan como normas armonizadas. Certificados: validez <span class="hl">≤ 5 años</span> y <b>régimen transitorio</b> del art. 120 tras el Reg. 2023/607.</div>
+</div>
+<h2 class="sec">2 · Preguntas reales del EJ1 que miden este tema</h2>
+<p class="legend">Respuesta correcta = plantilla oficial. El <b>año siempre visible</b>: la normativa de productos sanitarios se ha movido mucho (Reg. 2023/607), y una respuesta correcta en 2022 puede no serlo hoy. Las <b>ANULADAS</b> se muestran sin interactividad.</p>
+<h3>④ Procedimientos MDR — el bloque más preguntado</h3><div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q65 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según lo establecido en el artículo 52 del Reglamento (UE) nº 2017/745, de 5 de abril, relativo a los productos sanitarios, ¿qué procedimiento de evaluación de la conformidad NO es aplicable a un desfibrilador implantable?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Anexo II (Documentación técnica) y Anexo III (documentación sobre el seguimiento pos comercialización) cumplimentado con la sección 10 o la sección 18 del anexo XI (Evaluación de la Conformidad Basada en la Verificación de la Conformidad del Producto)</button>
+<button onclick="qz(this)">B) Anexo IX (Evaluación de la Conformidad Basada en un Sistema de Gestión de la Calidad y en la Evaluación de la Documentación Técnica)</button>
+<button onclick="qz(this)">C) Anexo X (Evaluación de la Conformidad basada en el Examen de Tipo) cumplimentado con la parte A (Aseguramiento de calidad de la producción) del Anexo XI (Evaluación de la Conformidad Basada en la Verificación de la Conformidad del Producto)</button>
+<button onclick="qz(this)">D) Anexo X (Evaluación de la Conformidad basada en el Examen de Tipo) cumplimentado con la parte B (Verificación de los productos) del Anexo XI (Evaluación de la Conformidad Basada en la Verificación de la Conformidad del Producto)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> la opción A es la vía del Anexo XI reservada a la <b>clase IIa</b> (secciones 10 y 18), y un desfibrilador implantable es clase III. El modelo lo explica desde la ampliación del Anexo XI.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q65 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes procedimientos de evaluación de la conformidad es aplicable a un producto sanitario de clase I no estéril, no implantable y no reutilizable?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Anexo XIII del Reglamento 2017/745, de 5 de abril</button>
+<button data-correct="1" onclick="qz(this)">B) Artículo 19 del Reglamento 2017/745, de 5 de abril tras haber elaborado la documentación técnica especificadas en los Anexos II y III del mencionado reglamento</button>
+<button onclick="qz(this)">C) Artículo 19 del Reglamento 2017/745, de 5 de abril, cumplimentado con los capítulos I y III del Anexo IX del Reglamento 2017/745, de 5 de abril</button>
+<button onclick="qz(this)">D) Capítulos I y III del Anexo IX del Reglamento 2017/745, de 5 de abril</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> el modelo describe la autocertificación de clase I —declaración UE del art. 19 tras elaborar la documentación técnica de los Anexos II y III, sin ON—.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (fusionada) · Q105 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De acuerdo con lo establecido en el Reglamento 2017/745, de 5 de abril, sobre los productos sanitarios, los productos sanitarios de la clase I requieren la participación de un organismo notificado:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En ningún caso, ya que todos los productos de clase I se pueden poner en el mercado únicamente mediante la emisión de una declaración UE de conformidad por parte del fabricante</button>
+<button onclick="qz(this)">B) En todos los casos, siempre que no sean productos a medida o en investigación</button>
+<button data-correct="1" onclick="qz(this)">C) Solamente si tales productos se introducen en el mercado en condiciones estériles, tienen funciones de medición o son instrumentos quirúrgicos reutilizables</button>
+<button onclick="qz(this)">D) Solamente si tales productos se introducen en el mercado en condiciones estériles</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> subgrupos <b>Is / Im / Ir</b>, con intervención del ON limitada al aspecto crítico.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosm. · Q65 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes productos debe seguir el procedimiento de consulta de la evaluación clínica que llevarán a cabo los organismos notificados conforme al artículo 54 del Reglamento MDR:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Productos implantables activos</button>
+<button onclick="qz(this)">B) Productos activos de la clase IIa destinados a administrar al organismo y/o retirar del mismo un medicamento</button>
+<button onclick="qz(this)">C) Productos implantables de la clase IIb</button>
+<button onclick="qz(this)">D) Productos no implantables de la clase III</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> el procedimiento de consulta ante el panel de expertos alcanza a los implantables de clase III —todo implantable activo lo es— y a los activos de clase IIb que administran o retiran un medicamento.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q54 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento 2017/745, de 5 de abril, el procedimiento de “verificación de lote” resulta de aplicación a productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Que sean implantables activos</button>
+<button onclick="qz(this)">B) Que incorporen sustancias que sean absorbidas por el cuerpo humano</button>
+<button data-correct="1" onclick="qz(this)">C) Que incorporen un medicamento derivado de sangre humana</button>
+<button onclick="qz(this)">D) Que incorporen tejidos de origen animal inviables</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>① Condiciones para colocar el marcado CE</h3><div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosm. · Q53 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Las personas físicas o jurídicas que introduzcan en el mercado un sistema o kit para procedimientos conforme al Reglamento MDR, redactarán una declaración en la que indicarán:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Que ha verificado la compatibilidad mutua de los productos y, en su caso, de otros productos, de acuerdo con las instrucciones de los fabricantes, y que ha actuado con arreglo a dichas instrucciones</button>
+<button onclick="qz(this)">B) Que ha embalado el sistema o kit para procedimientos y facilitado la correspondiente información a los usuarios, incorporando la información suministrada por los fabricantes de los diversos productos agrupados</button>
+<button data-correct="1" onclick="qz(this)">C) Que todos los productos incluidos en el sistema o kit para procedimientos son productos sanitarios o productos sanitarios para diagnóstico in vitro que lleven el marcado CE</button>
+<button onclick="qz(this)">D) Que el proceso de combinación de los productos como sistema o kit para procedimientos se ha sometido a métodos adecuados de control interno, verificación y validación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Laguna detectada y corregida:</b> el art. 22 permite que el kit incluya <b>productos sin marcado CE</b> conformes con su propia legislación cuando se usan en un procedimiento médico. El modelo no trataba los sistemas y kits; ahora sí.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q63 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La demostración de la conformidad de los productos sanitarios para diagnóstico in vitro con los requisitos generales de seguridad y funcionamiento establecidos en el Reglamento (UE) nº 2017/746, de 5 de abril, relativo a los productos sanitarios para diagnóstico in vitro deberá incluir una evaluación de funcionamiento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo si el producto sanitario para diagnóstico in vitro es innovador</button>
+<button onclick="qz(this)">B) De manera excepcional, para productos sanitarios para diagnóstico in vitro que sean de clase D</button>
+<button data-correct="1" onclick="qz(this)">C) En todos los casos</button>
+<button onclick="qz(this)">D) Siempre que el fabricante lo considere necesario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> el modelo subraya que la evaluación del funcionamiento del IVDR es exigible <b>en todos los casos</b>, frente a la evaluación clínica del MDR.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q58 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según lo establecido en el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios, si un producto destinado a administrar un medicamento y un medicamento se introducen en el mercado de modo que constituyen un único producto integrado destinado a ser utilizado exclusivamente como tal y que no sea reutilizable:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El producto único integrado es un producto sanitario de clase III</button>
+<button onclick="qz(this)">B) El organismo notificado deberá comunicar a la autoridad competente la emisión de su certificado de marcado CE</button>
+<button data-correct="1" onclick="qz(this)">C) Se aplicarán los requisitos generales de seguridad y funcionamiento pertinentes del anexo I del Reglamento 745/2017 en lo tocante a la seguridad y el funcionamiento de la parte que constituye un producto sanitario del producto único integrado</button>
+<button onclick="qz(this)">D) El organismo notificado, una vez verificada la utilidad de la sustancia como parte del producto y teniendo en cuenta la finalidad prevista de este, pedirá un dictamen científico a una de las autoridades competentes designadas por los Estados miembros conforme a la Directiva 2001/83/CE o a la Agencia Europea de Medicamentos (EMA)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> a la parte que constituye producto sanitario del producto único integrado se le aplican los RGSF del Anexo I. La consulta a la EMA (opción D) corresponde al caso distinto de la sustancia medicinal accesoria.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosm. · Q126 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, indica que los fabricantes de productos sanitarios de clase I deben mantener la documentación técnica a disposición de las autoridades competentes, a partir de la introducción en el mercado del último producto cubierto por la declaración UE de conformidad, durante un periodo de al menos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 5 años</button>
+<button data-correct="1" onclick="qz(this)">B) 10 años</button>
+<button onclick="qz(this)">C) 15 años</button>
+<button onclick="qz(this)">D) 20 años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> 10 años con carácter general.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q53 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, un fabricante de productos sanitarios implantables deberá tener a disposición de las autoridades competentes la documentación técnica, la declaración UE de conformidad y, en su caso, una copia de cualquier certificado correspondiente durante un periodo de al menos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 15 años después de que el primer producto haya sido introducido en el mercado</button>
+<button onclick="qz(this)">B) 10 años después de que el primer producto haya sido introducido en el mercado</button>
+<button data-correct="1" onclick="qz(this)">C) 15 años después de que el último producto haya sido introducido en el mercado</button>
+<button onclick="qz(this)">D) 20 años después de que el último producto haya sido introducido en el mercado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> 15 años en implantables, contados desde el <b>último</b> producto introducido en el mercado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q68 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Los productos sanitarios a medida:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No llevan marcado CE</button>
+<button onclick="qz(this)">B) Llevan marcado CE si son de clase III</button>
+<button onclick="qz(this)">C) Llevan marcado CE si son de clase IIb o III</button>
+<button onclick="qz(this)">D) Llevan marcado CE</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>⑤ Procedimientos IVDR</h3><div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosm. · Q66 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale el procedimiento de evaluación de la conformidad que debería seguirse para una prueba diagnóstica para selección terapéutica de clase C:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Capítulos I y II, excepto la sección 5 y capítulo III del anexo IX del Reglamento IVDR</button>
+<button onclick="qz(this)">B) Capítulos I y III del Anexo IX del Reglamento IVDR y se seguirá la evaluación de la documentación técnica, como se especifica en las secciones 4.4. a 4.8 y el procedimiento establecido en la sección 5.1 del capítulo II del anexo IX del Reglamento IVDR</button>
+<button data-correct="1" onclick="qz(this)">C) Capítulos I y III del Anexo IX del Reglamento IVDR y se seguirá la evaluación de la documentación técnica, como se especifica en las secciones 4.4. a 4.8 y el procedimiento establecido en la sección 5.2 del capítulo II del anexo IX, y el organismo notificado consultará a una autoridad competente designada por los Estados miembros con arreglo a la Directiva 2001/83/CE o a la Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">D) Declaración UE de conformidad a la que se refiere el artículo 17</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> las pruebas diagnósticas para selección terapéutica obligan al ON a consultar a una autoridad de medicamentos designada o a la EMA.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q66 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a lo establecido en el Reglamento (UE) nº 2017/746, de 5 de abril, sobre los productos sanitarios para diagnóstico in vitro, señale la afirmación VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El procedimiento de evaluación de la conformidad aplicable a los productos sanitarios para diagnóstico in vitro para autodiagnóstico es un procedimiento de autocertificación por parte del fabricante</button>
+<button data-correct="1" onclick="qz(this)">B) El procedimiento de evaluación de la conformidad aplicable a los productos de clase A estériles requiere la intervención de un organismo notificado</button>
+<button onclick="qz(this)">C) Los productos se clasifican como A, B, C o D en base a las listas positivas incluidas en el anexo VIII.</button>
+<button onclick="qz(this)">D) Los productos fabricados y utilizados exclusivamente en centros sanitario no tienen que cumplir con los requisitos generales de seguridad y funcionamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> clase A estéril con ON limitado a la esterilidad; el autodiagnóstico no es autocertificable; las clases A-D no salen de listas cerradas sino de reglas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q66 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El mecanismo de escrutinio de las evaluaciones de la conformidad de los productos sanitarios para diagnóstico in vitro establecido en el Reglamento 2017/746, de 5 de abril, es de aplicación para:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Productos de clase C</button>
+<button data-correct="1" onclick="qz(this)">B) Productos de clase D</button>
+<button onclick="qz(this)">C) Productos de clase B que no hayan sido incluidos en el plan de muestreo del organismo Notificado</button>
+<button onclick="qz(this)">D) Productos de clase A no estériles en cuyo proceso no ha intervenido un organismo notificado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> los controles reforzados de la clase D —EURL y panel de expertos— son el escrutinio del IVDR.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q54 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con los laboratorios de referencia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son designados por los Estados miembros</button>
+<button data-correct="1" onclick="qz(this)">B) Una de sus funciones es analizar adecuadamente muestras de productos o lotes de productos de la clase D</button>
+<button onclick="qz(this)">C) Contribuyen a evaluar los organismos de evaluación de la conformidad solicitantes y los organismos notificados</button>
+<button onclick="qz(this)">D) Contribuyen a la armonización de las prácticas administrativas de los Estados miembros relativas a los productos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> el EURL verifica por ensayo el funcionamiento declarado de los productos de clase D. Las opciones C y D describen funciones de otros órganos (autoridades de ON y MDCG).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosm. · Q71 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De conformidad con el Reglamento 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnostico in vitro, y en relación con los productos sanitarios de diagnóstico in vitro no destinados a estudios de funcionamiento, deben elaborar un resumen sobre seguridad y funcionamiento los fabricantes de productos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De las clases A, B, C y D</button>
+<button onclick="qz(this)">B) De las clases B, C y D</button>
+<button data-correct="1" onclick="qz(this)">C) De las clases C y D</button>
+<button onclick="qz(this)">D) De autodiagnóstico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> resumen de seguridad y funcionamiento en clases C y D.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q54 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA en relación con el resumen sobre seguridad y funcionamiento regulado en el Reglamento (UE) nº 2017/746, de 5 de abril, sobre los productos sanitarios para diagnóstico in vitro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El fabricante elaborará un resumen sobre seguridad y funcionamiento para todos los productos de clase C y D, incluidos los destinados a la evaluación del funcionamiento</button>
+<button onclick="qz(this)">B) El fabricante debe cargar el resumen sobre seguridad y funcionamiento en Eudamed una vez validado</button>
+<button data-correct="1" onclick="qz(this)">C) El resumen sobre seguridad y funcionamiento deberá incluir el resumen de la evaluación de funcionamiento y la información pertinente sobre el seguimiento del funcionamiento poscomercialización</button>
+<button onclick="qz(this)">D) El resumen sobre seguridad y funcionamiento deberá actualizarse para los productos sanitarios para diagnóstico in vitro de clase D, cada dos años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Parcial:</b> el modelo sitúa el resumen en clases C y D; el detalle de su contenido y su carga en EUDAMED pertenece al tema de información y trazabilidad.</div>
+</div>
+<h3>⑥ Normas armonizadas, presunción de conformidad y certificados</h3><div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (fusionada) · Q36 <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Cuál es una característica del “Nuevo Enfoque” de armonización dentro de la política de libre circulación de mercancías:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Eliminación del reconocimiento mutuo</button>
+<button onclick="qz(this)">B) Armonización exhaustiva de todos los detalles técnicos</button>
+<button data-correct="1" onclick="qz(this)">C) Uso de requisitos esenciales comunes y normas armonizadas voluntarias</button>
+<button onclick="qz(this)">D) Certificación obligatoria de los productos centralizada por la Comisión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> es la definición de Nuevo Enfoque con la que abre el modelo: requisitos esenciales comunes obligatorios + normas armonizadas voluntarias que dan presunción de conformidad.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q81 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la norma UNE EN ISO 13485:2018/ A11:2022, recientemente armonizada para los reglamentos de productos sanitarios, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los requisitos y procesos reglamentarios que el organismo notificado y la autoridad competente llevan a cabo quedan fuera del alcance de la norma</button>
+<button onclick="qz(this)">B) Los fabricantes deberán integrar los procesos de evaluación clínica, la gestión de riesgos, el seguimiento poscomercialización en el sistema de gestión de calidad</button>
+<button onclick="qz(this)">C) El proceso de asignación y verificación de una asignación única de los productos no está cubierto por la norma</button>
+<button data-correct="1" onclick="qz(this)">D) El cumplimiento de los requisitos de la norma proporciona conformidad con todas las obligaciones de los fabricantes y los requisitos del sistema de gestión de calidad establecidos en los reglamentos de productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> la presunción de conformidad alcanza solo a los requisitos que la norma cubre, no a todas las obligaciones del fabricante.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosm. · Q68 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Sobre una empresa fabricante que dispone de un certificado de cumplimiento de la norma UNE EN ISO 13485 bajo acreditación ENAC, señale la afirmación VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está autorizada para poner en el mercado los productos que fabrica</button>
+<button onclick="qz(this)">B) Está exenta de solicitar la evaluación de la conformidad a un organismo notificado</button>
+<button data-correct="1" onclick="qz(this)">C) Tiene un sistema de calidad certificado que proporciona confianza a sus clientes</button>
+<button onclick="qz(this)">D) Fabrica productos sanitarios que son conformes con la legislación aplicable</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Cobertura:</b> un certificado ISO 13485 acreditado por ENAC es certificación voluntaria de sistema: no sustituye a la evaluación de la conformidad ni autoriza a comercializar.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q76 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, las referencias en el reglamento a normas armonizadas, también incluyen las monografías de la Farmacopea Europea adoptadas de conformidad con el Convenio sobre la Elaboración de una Farmacopea Europea, siempre que estén publicadas en el Diario Oficial de la Unión Europea, en particular sobre:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Mascarillas quirúrgicas</button>
+<button onclick="qz(this)">B) Gasas quirúrgicas</button>
+<button data-correct="1" onclick="qz(this)">C) Suturas quirúrgicas</button>
+<button onclick="qz(this)">D) Apósitos quirúrgicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Laguna detectada y corregida:</b> el modelo no decía que las monografías de la Farmacopea Europea publicadas en el DOUE cuentan como normas armonizadas, «en particular sobre suturas quirúrgicas». Ya está incorporado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosm. · Q126 <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2023/607 de 15 de marzo de 2023 por el que se modifican los Reglamentos (UE) 2017/745 y (UE) 2017/746 en lo que respecta a las disposiciones transitorias relativas a determinados productos sanitarios y a productos sanitarios para diagnóstico in vitro, los productos a medida implantables de la clase III podrán seguir siendo introducidos en el mercado sin un certificado emitido por un organismo notificado hasta el:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 31 de diciembre de 2027</button>
+<button onclick="qz(this)">B) 31 de diciembre de 2028</button>
+<button data-correct="1" onclick="qz(this)">C) 26 de mayo de 2026</button>
+<button onclick="qz(this)">D) 26 de mayo de 2027</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Laguna detectada y corregida:</b> el régimen transitorio del art. 120 tras el Reg. 2023/607 está ahora en el anexo de repaso del modelo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosm. · Q126 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span> <span class="tag gap">DESACTUALIZADA</span></div>
+<div class="quiz-q">Según las disposiciones transitorias del Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios, un producto sanitario implantable activo que disponga de un certificado de marcado CE válido expedido de conformidad con la Directiva 90/385/CEE antes del 26 de mayo de 2021:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No puede ser introducido en el mercado europeo desde el 26 de mayo de 2021</button>
+<button data-correct="1" onclick="qz(this)">B) Puede ser introducido en el mercado o puesto en servicio hasta el 26 de mayo de 2024 si desde el 26 de mayo de 2021 sigue cumpliendo con la Directiva 90/385/CEE y no hay cambios significativos en el diseño y la finalidad prevista</button>
+<button onclick="qz(this)">C) Puede ser introducido en el mercado o puesto en servicio hasta el 26 de mayo de 2025 si desde el 26 de mayo de 2021 sigue cumpliendo con la Directiva 90/385/CEE y no hay cambios significativos en el diseño y la finalidad prevista</button>
+<button onclick="qz(this)">D) Su certificado se considera nulo desde el 26 de mayo de 2021</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">⚠ <b>Respuesta oficial superada.</b> En 2022 la correcta era el 26 de mayo de 2024; el <b>Reg. (UE) 2023/607</b> desplazó el plazo al <span class="hl2">31 de diciembre de 2027</span> para clase III e implantables de clase IIb, y al <b>31 de diciembre de 2028</b> para el resto, con condiciones. Estudia el mecanismo, no la fecha de la plantilla.</div>
+</div>
+<h3>Valor histórico: preguntas sobre las Directivas derogadas</h3>
+<p class="legend">Las convocatorias de 2022 aún preguntaban por los procedimientos de la Directiva 93/42/CEE y de la Directiva 98/79/CE. No son exigibles hoy, pero enseñan la <b>equivalencia de nombres</b> que el tribunal maneja: <i>garantía de calidad total</i> → Anexo IX; <i>examen CE de tipo</i> → Anexo X; <i>garantía de calidad de la producción</i> → Anexo XI parte A; <i>verificación CE</i> → Anexo XI parte B.</p><div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosm. · Q54 <span class="tag core">EJE ⑥</span> <span class="tag desc">HISTÓRICA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes procedimientos de evaluación de la conformidad NO está previsto en la Directiva 93/42/CEE, de 14 de junio, relativa de productos sanitarios?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Garantía de calidad de producto</button>
+<button data-correct="1" onclick="qz(this)">B) Verificación de lotes</button>
+<button onclick="qz(this)">C) Examen CE de tipo</button>
+<button onclick="qz(this)">D) Verificación CE</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Bajo la Directiva 93/42/CEE no existía la «verificación de lotes» como procedimiento (sí en la Directiva de implantables activos para los derivados de sangre).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosm. · Q55 <span class="tag core">EJE ⑥</span> <span class="tag desc">HISTÓRICA</span></div>
+<div class="quiz-q">Señale el procedimiento de evaluación de la conformidad que NO es aplicable a la evaluación de la conformidad de un equipo de autodiagnóstico para la medición de glucemia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Garantía de calidad total</button>
+<button onclick="qz(this)">B) Examen CE de tipo cumplimentado con garantía de calidad de la producción</button>
+<button onclick="qz(this)">C) Examen CE de tipo cumplimentado con verificación CE</button>
+<button data-correct="1" onclick="qz(this)">D) Examen CE de diseño cumplimentado con declaración CE de conformidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El «examen CE de diseño» pertenecía a la Directiva 90/385/CEE de implantables activos, no al régimen del autodiagnóstico in vitro.</div>
+</div>
+
+<h2 class="sec">3 · El tema en el 4.<sup>o</sup> ejercicio (caso práctico)</h2>
+<p>Los EJ4 del área son <b>casos integrados</b> de una empresa distribuidora: el tema 82 ocupa solo algunas sub-preguntas, casi siempre las primeras. El patrón se repite con una regularidad notable: <b>los cuatro años preguntan por el procedimiento de evaluación de la conformidad de un producto concreto</b>, y en tres de ellos hay que <b>justificar antes su clase</b>.</p>
+<table>
+<tr><th>Año</th><th>Producto del caso</th><th>Sub-preguntas del tema 82</th><th>Sub-preguntas de otros temas</th></tr>
+<tr><td><b>2022</b></td><td>DIU anticonceptivo</td><td><b>P1</b> clasificación + procedimientos · <b>P2</b> auditoría de la declaración UE de conformidad</td><td>P3 vigilancia (t. 99) · P4 reetiquetado por distribuidor (t. 89) · P5 publicidad (t. 89) · P6-P10 cosméticos y tintas</td></tr>
+<tr><td><b>2022A</b></td><td>Tensiómetro digital de brazo</td><td><b>P1</b> clasificación + procedimientos</td><td>P2 etiquetado (t. 88) · P3 evaluación clínica y equivalencia (t. 87) · P4 EUDAMED (t. 88) · P5 certificados falsificados (t. 83/99) · P6-P10 cosméticos y biocidas</td></tr>
+<tr><td><b>2023</b></td><td>Implante de relleno con lidocaína</td><td><b>P3</b> agrupación en sistema o kit · <b>P2</b> (parcial) documentos que acreditan la conformidad</td><td>P1 etiquetado (t. 88) · P4 vigilancia (t. 99) · P5 venta online (t. 89) · P6-P10 cosméticos y biocidas</td></tr>
+<tr><td><b>2024</b></td><td>Cemento quirúrgico con gentamicina (clase III)</td><td><b>P2a</b> validez de la solicitud y certificados · <b>P2b</b> controversia de clasificación · <b>P3</b> régimen transitorio del certificado</td><td>P1 etiquetado de estuche y envase estéril (t. 88) · P4 licencia y notificación (t. 89) · P5 acción correctiva de seguridad (t. 99) · P6-P10 cosméticos y biocidas</td></tr>
+</table>
+<p class="legend">El EJ4 de 2025 del área está pendiente de celebración y publicación.</p>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del tema</h2>
+<p class="legend">Cada respuesta cierra con la norma o guía que permite responderla. Los enunciados van resumidos; el PDF completo del caso se abre con el botón de cada bloque.</p>
+<div class="case-head"><h3>2022 · Productos Sanitarios y Cosméticos — Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>La empresa <b>ETGOAS S.A.</b>, con sede en Madrid, distribuye productos sanitarios, cosméticos y productos de cuidado personal. Uno de los productos sanitarios que distribuye es un <b>dispositivo intrauterino contraceptivo (DIU)</b> del fabricante DIUS S.L. Se aporta su declaración UE de conformidad.</div>
+<div class="ans"><h4>P1 · Clasificación del DIU y procedimientos de evaluación de la conformidad</h4>
+<p>El DIU es un <b>producto sanitario</b>: el Reglamento (UE) 2017/745 incluye expresamente entre ellos los productos de control o apoyo a la concepción. Su régimen depende de la composición:</p>
+<ul>
+<li><b>DIU inerte.</b> La regla 15 del anexo VIII clasifica los anticonceptivos en la clase IIb, salvo que sean implantables o invasivos de uso prolongado, en cuyo caso son clase III. El DIU permanece en el útero mucho más de treinta días: clase III.</li>
+<li><b>DIU de cobre o plata.</b> La guía MDCG 2022-5 lo cita como producto que incorpora como parte integrante una sustancia medicinal de acción accesoria, de modo que se le aplica también la regla 14, que conduce igualmente a la clase III. Cuando concurren varias reglas se aplica la más estricta.</li>
+<li><b>DIU que libera progestágenos.</b> La misma guía lo sitúa entre las combinaciones integrales que se regulan como medicamento, fuera del reglamento de productos sanitarios.</li>
+</ul>
+<p>Un producto de clase III que no es a medida ni en investigación se evalúa siempre con un organismo notificado, por una de estas vías:</p>
+<ul>
+<li><b>Anexo IX.</b> Sistema de gestión de la calidad (capítulo I), evaluación de la documentación técnica de cada producto (capítulo II) y disposiciones administrativas (capítulo III).</li>
+<li><b>Anexos X y XI.</b> Examen UE de tipo junto con la verificación de la conformidad del producto.</li>
+</ul>
+<p>En el DIU de cobre o plata, cuya sustancia tiene acción accesoria, antes de expedir el certificado de evaluación de la documentación técnica el organismo notificado pide un dictamen científico sobre la calidad y la seguridad de la sustancia a una autoridad de medicamentos o a la Agencia Europea de Medicamentos. El DIU encaja además en la definición de <b>producto implantable</b>, porque se introduce en el cuerpo mediante intervención médica y permanece tras ella al menos treinta días. Como implantable de clase III, el organismo sigue el procedimiento de consulta de la evaluación clínica ante un panel de expertos y comunica el certificado a las autoridades con su informe de evaluación y el resumen sobre seguridad y funcionamiento clínico. El certificado vale como máximo cinco años, prorrogables, y la documentación se conserva al menos quince años desde que se introdujo en el mercado el último producto.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, sobre los productos sanitarios (productos de control de la concepción, producto implantable, reglas 14 y 15 del anexo VIII y regla más estricta, procedimientos de los anexos IX, X y XI, consulta sobre la sustancia accesoria, consulta de la evaluación clínica, comunicación de certificados, validez y conservación de la documentación) · Guía MDCG 2022-5 Rev. 1 sobre la frontera entre productos sanitarios y medicamentos (DIU de cobre o plata y DIU con progestágenos).</div></div>
+<div class="ans"><h4>P2 — ¿Contiene la declaración UE de conformidad toda la información exigida?</h4><p>Se contrasta punto por punto con el <b>Anexo IV</b>, que fija los diez contenidos obligatorios. Los que con más frecuencia faltan en el documento del caso:</p>
+<ul>
+<li><b>SRN</b> (número de registro único) del fabricante y, en su caso, del representante autorizado, con dirección de contacto.</li>
+<li>Declaración expresa de que se emite bajo la <b>exclusiva responsabilidad del fabricante</b>.</li>
+<li><b>UDI-DI básico</b>.</li>
+<li><b>Clase de riesgo</b> del producto conforme al Anexo VIII.</li>
+<li>Nombre y <b>número de identificación del organismo notificado</b>, descripción del procedimiento seguido e <b>identificación de los certificados</b> expedidos —imprescindible en un producto de clase III—.</li>
+<li>Referencia a las <b>especificaciones comunes</b> utilizadas.</li>
+<li><b>Lugar y fecha</b>, nombre y cargo del firmante y firma.</li>
+</ul>
+<p>Además, la declaración debe mantenerse <b>continuamente actualizada</b> y traducirse a la lengua o lenguas oficiales que exija el Estado miembro de comercialización. Una declaración incompleta impide colocar lícitamente el marcado CE, porque su firma es precisamente la condición que lo habilita.</p><div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 (declaración UE de conformidad y su anexo IV).</div></div>
+<div class="case-head"><h3>2022 adicional (convocatoria de marzo) · Productos Sanitarios y Cosméticos — Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>La distribuidora <b>ETGOA S.L.</b>, con sede en Zaragoza, distribuye <b>tensiómetros digitales de brazo</b> fabricados por la española Blaspital S.A., además de cosméticos y biocidas.</div>
+<div class="ans"><h4>P1 · Tensiómetro digital de brazo: clasificación, procedimientos y requisitos de seguridad</h4>
+<p>El tensiómetro tiene finalidad médica, el diagnóstico y el seguimiento de la presión arterial, y es un <b>producto activo</b> no invasivo, porque funciona con una fuente de energía distinta de la generada por el cuerpo humano o por la gravedad.</p>
+<p>Es de <b>clase IIa por la regla 10</b>: los productos activos con fines de diagnóstico y vigilancia que permiten un diagnóstico directo o la vigilancia de procesos fisiológicos vitales son de clase IIa. Pasan a IIb solo los destinados específicamente a vigilar parámetros fisiológicos vitales cuyas variaciones puedan suponer un peligro inmediato para el paciente, como el funcionamiento cardíaco o la respiración, lo que no corresponde a un tensiómetro de brazo de uso doméstico.</p>
+<p>Para la clase IIa interviene siempre un organismo notificado. En las dos vías el fabricante elabora la <b>documentación técnica</b> de los anexos II y III, obligatoria para todo producto que no sea a medida; las vías difieren en el modo en que el organismo notificado comprueba la conformidad. El fabricante elige entre:</p>
+<ul>
+<li><b>Anexo IX, capítulos I y III.</b> El organismo notificado audita el sistema de gestión de la calidad en todo su alcance y lo somete después a seguimiento:
+<ul>
+<li><b>Diseño.</b> Incluye la estrategia de cumplimiento normativo, con la clasificación y la elección del procedimiento de evaluación de la conformidad, la gestión de riesgos y la evaluación clínica con su seguimiento clínico poscomercialización.</li>
+<li><b>Fabricación.</b> Comprende las técnicas de verificación y de garantía de calidad de la producción, en especial la esterilización.</li>
+<li><b>Control del producto.</b> Abarca los exámenes y ensayos antes, durante y después de la fabricación.</li>
+<li><b>Seguimiento.</b> Consiste en auditorías periódicas, al menos cada 12 meses, del sistema aprobado y del plan de seguimiento poscomercialización, y en auditorías sin previo aviso al menos cada 5 años.</li>
+</ul>
+Dentro de esa auditoría evalúa la documentación técnica de al menos un producto representativo de cada categoría, con los criterios de evaluación del capítulo II. El capítulo II como procedimiento propio, con evaluación de cada producto y certificado UE de evaluación de la documentación técnica, está reservado a la clase III y a la IIb implantable, salvo las tecnologías asentadas.</li>
+<li><b>Anexo XI, sección 10 o sección 18.</b> La documentación técnica de los anexos II y III ocupa el lugar del certificado de examen UE de tipo como referencia frente a la que se comprueba la fabricación. Por la sección 10, garantía de calidad de la producción, el organismo notificado audita el sistema de calidad de la fabricación y evalúa la documentación técnica de una muestra representativa; por la sección 18, verificación de los productos, examina y ensaya los productos fabricados frente a esa documentación.</li>
+</ul>
+<p>El tensiómetro tiene función de medición, pero la limitación de la intervención del organismo notificado a los aspectos metrológicos rige para la clase I; en la clase IIa el procedimiento es el completo.</p>
+<p><b>Requisitos de seguridad que debe acreditar.</b></p>
+<p>El tensiómetro digital es un <b>producto activo</b> con <b>función de medición</b>. Su expediente debe acreditar
+los requisitos generales de seguridad y funcionamiento del Anexo I del MDR que le resultan aplicables —selección que
+corresponde hacer y documentar al propio fabricante—, y en particular tres bloques:</p>
+<ul>
+<li><b>Función de medición.</b> Debe proporcionar exactitud, precisión y constancia suficientes para la finalidad
+prevista, con los límites de exactitud indicados por el fabricante.</li>
+<li><b>Seguridad eléctrica.</b> Al llevar incorporado un sistema electrónico programable, debe garantizar
+repetibilidad, fiabilidad y funcionamiento conformes al uso previsto, con medidas apropiadas ante
+<b>condiciones de primer fallo</b>; y, como producto activo, evitar en la medida de lo posible el riesgo de
+<b>descargas eléctricas accidentales</b> en uso normal y en primer fallo. Al depender su seguridad de una fuente de
+energía interna, debe incorporar un medio para determinar el estado de la fuente y una advertencia antes de que
+alcance un nivel crítico. La norma de referencia es la <b>UNE-EN 60601-1</b>, hoy armonizada, de la que derivan los
+ensayos de partes accesibles, corrientes de fuga, aislamiento y temperaturas.</li>
+<li><b>Compatibilidad electromagnética.</b> Debe reducirse al mínimo la creación de interferencias que afecten al
+propio producto o a otros del entorno previsto, y acreditarse un nivel de <b>inmunidad intrínseca</b> suficiente para
+funcionar según lo previsto; además de reducir los riesgos por influencias externas —campos magnéticos, efectos
+electromagnéticos, descargas electrostáticas, interferencias de radio—. Se acredita con la colateral
+<b>UNE-EN 60601-1-2</b>, ensayando por puertos (envolvente, alimentación y entrada/salida de señal) en el
+<b>entorno de asistencia domiciliaria</b>, que es el más exigente y el que corresponde a un tensiómetro de uso
+particular.</li>
+<li><b>Seguridad biológica.</b> El manguito contacta con <b>piel intacta</b> y con duración de
+<b>exposición limitada</b> (no mayor de 24 h). Conforme a la ISO 10993-1, el conjunto de datos exigible se reduce a
+la información física y química previa más <b>citotoxicidad, sensibilización e irritación</b>; no procede exigir
+hemocompatibilidad ni ensayos de implantación.</li>
+</ul>
+<p>Un punto de deslinde nacional: al tratarse de un producto cuya conformidad se determina conforme al MDR,
+<b>no le resulta de aplicación el Real Decreto 186/2016</b> de compatibilidad electromagnética de los equipos
+eléctricos y electrónicos. Toda la CEM se resuelve dentro del MDR.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, sobre los productos sanitarios (producto activo, regla 10 del anexo VIII y procedimientos de evaluación de la conformidad de la clase I con función de medición y de la clase IIa) · Reglamento (UE) 2017/745, Anexo I —requisitos generales, productos con función
+de diagnóstico o de medición, sistemas electrónicos programables, productos activos y productos conectados a ellos,
+y fabricación de productos e interacción con su entorno—; normas UNE-EN 60601-1 y UNE-EN 60601-1-2;
+UNE-EN ISO 10993-1; Real Decreto 192/2023, por el que se regulan los productos sanitarios.</div>
+</div>
+<div class="case-head"><h3>2023 · Productos Sanitarios y Cosméticos — Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>La española <b>FARMAETGOAS S.L.</b> distribuye un <b>implante de relleno con lidocaína</b> certificado conforme al MDR. Quiere <b>embalarlo junto con una aguja</b> fabricada por otra empresa de la Unión que tiene su propio certificado de marcado CE, e iniciar la venta online.</div>
+<div class="ans"><h4>P3 · Requisitos para agrupar el implante y la aguja: instalación y producto</h4>
+<p>Combinar el implante con una aguja de otro fabricante, ambos con marcado CE, para introducirlos juntos en el mercado es formar un <b>sistema o kit para procedimientos</b>. La empresa debe cumplir dos planos:</p>
+<ul>
+<li><b>Instalación.</b> La agrupación de productos sanitarios requiere licencia previa de funcionamiento de la AEMPS, igual que la fabricación, la importación y la esterilización. La empresa acredita un sistema de gestión de la calidad; instalaciones, procedimientos, equipamiento y personal adecuados; un responsable técnico con titulación universitaria o de ciclo formativo de grado superior y cualificación adecuada, que supervise directamente la actividad; y un archivo documental que garantice la trazabilidad durante al menos diez años desde la última unidad, quince en los implantables. Si concierta actividades, declara a los subcontratados y aporta los contratos.</li>
+<li><b>Producto.</b> La empresa redacta una declaración en la que hace constar que ha verificado la compatibilidad mutua de los productos según las instrucciones de sus fabricantes, que ha embalado el kit y facilitado a los usuarios la información correspondiente, y que la combinación se ha sometido a métodos adecuados de control interno, verificación y validación. El kit no lleva otro marcado CE, sino el nombre o la marca de la empresa y su dirección, y va acompañado de la información de la sección 23 del anexo I. La declaración se conserva a disposición de las autoridades durante el plazo aplicable a los productos combinados y, si difieren, el más largo.</li>
+</ul>
+<p>Si la empresa esterilizara el kit, aplicaría uno de los procedimientos del anexo IX o la parte A del anexo XI, con intervención del organismo notificado limitada a la esterilidad. Si el kit incluyera productos sin marcado CE o la combinación no fuera compatible con su finalidad original, se consideraría un producto por sí mismo y la empresa asumiría las obligaciones del fabricante.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (sistemas y kits para procedimientos) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (licencia previa de funcionamiento y requisitos para su otorgamiento).</div></div>
+<div class="ans"><h4>P2 · Documentos que el inspector autonómico puede pedir a la distribuidora</h4>
+<p>El personal inspector de las administraciones sanitarias puede solicitar cuanta información resulte necesaria para verificar el cumplimiento del Reglamento (UE) 2017/745 y del Real Decreto 192/2023. El distribuidor, previa solicitud de la autoridad competente, facilita toda la información y documentación de que disponga para demostrar la conformidad del producto, y cumple esa obligación si la presenta el fabricante o su representante autorizado; a petición de la autoridad, facilita también muestras gratuitas o acceso al producto. El inspector puede pedir:</p>
+<ul>
+<li><b>Declaración UE de conformidad.</b> Con el nombre y el número del organismo notificado, el procedimiento de evaluación seguido y la identificación de los certificados.</li>
+<li><b>Certificado del organismo notificado.</b> Vigente, con validez máxima de cinco años prorrogable, y con un alcance que cubra el producto. El organismo debe figurar en NANDO notificado para ese tipo de producto, y el certificado consta en el sistema electrónico europeo.</li>
+<li><b>Comprobaciones previas del distribuidor.</b> Que el producto lleva marcado CE, que se ha elaborado la declaración de conformidad, que va acompañado de la información del fabricante en castellano, que tiene identificador único y que el importador ha cumplido sus requisitos.</li>
+<li><b>Registro de trazabilidad.</b> El registro documentado de los productos puestos a disposición en España, con nombre comercial, modelo, identificador del producto (el identificador completo en los implantables de clase III), número de serie o lote, fecha de suministro y proveedor. Debe poder identificar a quién suministró, quién le suministró y a qué centros o profesionales sanitarios, durante al menos diez años, quince en los implantables.</li>
+<li><b>Registro de reclamaciones.</b> El de reclamaciones, productos no conformes, recuperaciones y retiradas.</li>
+<li><b>Comunicaciones de la actividad.</b> La comunicación de inicio de actividad a la comunidad autónoma, con la identificación del técnico responsable, y la comunicación al Registro de comercialización de la AEMPS, con el etiquetado y las instrucciones de uso con que se comercializa el producto, actualizada cada año.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (obligaciones generales de los distribuidores, identificación en la cadena de suministro, conservación de la documentación, declaración UE de conformidad, certificados y NANDO) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (inspección, registro documentado de los agentes económicos, Registro de comercialización y comunicación de inicio de actividad).</div></div>
+<div class="case-head"><h3>2024 · Productos Sanitarios y Cosméticos — Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>FARMAETGOAS S.L. distribuye el cemento quirúrgico <b>OSTEOBOND 1G</b> (fabricante Osteofabrics S.L.) para cementaciones y fijaciones óseas de prótesis. Incorpora <b>gentamicina</b> como sustancia medicinal, está certificado como <b>clase III</b> bajo el MDR, se esteriliza por óxido de etileno y su certificado conforme a la Directiva 93/42/CEE vence el <b>30.03.2024</b>.</div>
+<div class="ans"><h4>P2 · Procedimiento de evaluación de la conformidad y controversia de clasificación</h4>
+<p><b>a) Solicitud por los capítulos I y III del anexo IX.</b> La solicitud está incompleta, y el organismo notificado debe exigir que se complete. Los capítulos I y III cubren el sistema de gestión de la calidad y las disposiciones administrativas, que es el esquema de la clase IIb, con evaluación de la documentación técnica de un producto representativo por grupo genérico. La clase III exige el anexo IX completo, con el capítulo II, que evalúa la documentación técnica de cada producto; la alternativa es el examen UE de tipo del anexo X junto con la verificación de la conformidad del anexo XI. Al examinar la solicitud, el organismo notificado debe comprobar que el procedimiento elegido es aplicable al producto, y esa comprobación es una actividad interna que no puede subcontratar.</p>
+<p>Completada la solicitud, el organismo emitiría dos certificados, cada uno con una validez máxima de cinco años:</p>
+<ul>
+<li><b>Gestión de la calidad.</b> Certificado UE de sistema de gestión de la calidad, resultado del capítulo I.</li>
+<li><b>Documentación técnica.</b> Certificado UE de evaluación de la documentación técnica, resultado del capítulo II, con las conclusiones de la evaluación, las condiciones de validez y los datos que identifican el diseño aprobado.</li>
+</ul>
+<p>Antes de expedir el segundo, el organismo sigue dos consultas propias de este producto:</p>
+<ul>
+<li><b>Sustancia medicinal.</b> Por incorporar gentamicina con acción accesoria, pide un dictamen científico a una autoridad competente designada conforme a la Directiva 2001/83/CE o a la Agencia Europea de Medicamentos (EMA) sobre la calidad y la seguridad de la sustancia, incluida la relación beneficio-riesgo de su incorporación.</li>
+<li><b>Evaluación clínica.</b> Por ser un implantable de clase III, elabora un informe de examen de la evaluación clínica, que la Comisión transmite al panel de expertos, salvo las excepciones del Reglamento: renovación del certificado, modificación de un producto propio sin efecto en la relación beneficio-riesgo o especificación común aplicable.</li>
+</ul>
+<p><b>b) Quién decide la clasificación.</b> Toda controversia entre el fabricante y el organismo notificado sobre la aplicación de las reglas de clasificación se somete a la <b>autoridad competente del Estado miembro del domicilio social del fabricante</b>. Osteofabrics, S.L. está establecida en España, de modo que decide la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), a la que la reglamentación española atribuye decidir sobre la aplicación a un producto de las definiciones y de los criterios de clasificación, con consulta potestativa al Comité de Productos Sanitarios y a expertos. Si el organismo notificado estuviera establecido en otro Estado miembro, la AEMPS decidiría previa consulta a la autoridad que lo designó, y notificaría su decisión al Grupo de Coordinación de Productos Sanitarios y a la Comisión. El organismo notificado comprueba la clasificación al examinar la solicitud, pero no la decide.</p>
+<p>Si el nuevo producto incorpora una sustancia medicinal de acción accesoria, el criterio del organismo es el correcto. Cuando varias reglas son aplicables rige la más estricta, y la regla 14 clasifica en clase III todo producto que incorpore como parte integrante una sustancia que por separado sería un medicamento con acción accesoria; la propia regla 8 eleva a clase III los implantables que ejercen un efecto biológico o administran medicamentos. Ese carácter accesorio es también el que somete el conjunto al Reglamento de productos sanitarios.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (procedimientos de evaluación de la conformidad de las clases IIb y III; anexo IX, con la consulta sobre la sustancia medicinal y la consulta de la evaluación clínica; examen de las solicitudes y actividades no subcontratables del organismo notificado; validez de los certificados; productos con sustancia medicinal accesoria; reglas 8 y 14 del anexo VIII y regla más estricta; resolución de controversias de clasificación) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (decisión de la AEMPS sobre definiciones y clasificación).</div></div>
+<div class="ans"><h4>P3 · Respuesta del organismo notificado sobre el certificado vencido</h4>
+<p>El organismo notificado respondería que OSTEOBOND 1G <b>puede seguir introduciéndose en el mercado hasta el 31 de diciembre de 2027</b>, al amparo del régimen transitorio del Reglamento (UE) 2017/745, sobre los productos sanitarios, en la redacción dada por el Reglamento (UE) 2023/607. Los certificados expedidos conforme a la Directiva 93/42/CEE a partir del 25 de mayo de 2017, que seguían siendo válidos el 26 de mayo de 2021 y no se han retirado después, siguen siendo válidos una vez concluido el periodo que indican, hasta la fecha que corresponde a la clase de riesgo:</p>
+<ul>
+<li><b>31 de diciembre de 2027.</b> Todos los productos de clase III, entre ellos este cemento, y los implantables de clase IIb, salvo una lista tasada: material de sutura, grapas, materiales de obturación dental, aparatos de ortodoncia, coronas dentales, tornillos, cuñas, placas, cables, alfileres, clips y dispositivos de conexión.</li>
+<li><b>31 de diciembre de 2028.</b> El resto de la clase IIb, la clase IIa y la clase I introducida en el mercado en condiciones estériles o con función de medición.</li>
+</ul>
+<p>La prórroga exige cinco condiciones acumulativas:</p>
+<ol>
+<li>el producto sigue cumpliendo la Directiva 93/42/CEE;</li>
+<li>no hay cambios significativos en su diseño ni en su finalidad prevista;</li>
+<li>el producto no presenta un riesgo inaceptable para la salud o la seguridad de pacientes, usuarios u otras personas;</li>
+<li>a más tardar el 26 de mayo de 2024, el fabricante ha puesto en marcha un sistema de gestión de la calidad conforme al Reglamento;</li>
+<li>a más tardar el 26 de mayo de 2024, el fabricante ha presentado al organismo notificado una solicitud formal de evaluación de la conformidad del producto, o del destinado a sustituirlo, y a más tardar el 26 de septiembre de 2024 ambos han firmado el acuerdo escrito.</li>
+</ol>
+<p>Durante la transición se aplican al producto los requisitos del Reglamento sobre seguimiento poscomercialización, control del mercado, vigilancia y registro de agentes económicos y de productos, en lugar de los de la Directiva. El organismo que expidió el certificado sigue siendo responsable del seguimiento, salvo que el fabricante acuerde que lo asuma un organismo designado conforme al Reglamento; desde el 26 de septiembre de 2024 responde del seguimiento el organismo que firmó el acuerdo escrito. La respuesta advierte de que el incumplimiento de cualquiera de las condiciones hace decaer la cobertura.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios, disposiciones transitorias en la redacción dada por el Reglamento (UE) 2023/607, y anexo VII (solicitud formal y acuerdo escrito con el organismo notificado).</div></div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ETGOA, S.L., dentífrico, gel de manos y pinzas quirúrgicas</i> (Productos Sanitarios y cosméticos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La importadora y distribuidora <b>ETGOA, S.L.</b>, con sede e instalaciones en Bilbao, comercializa cosméticos, productos de cuidado personal y biocidas, e importa y distribuye <b>pinzas quirúrgicas de disección reutilizables</b> no estériles. <b>P9:</b> pasos y cambios en la evaluación de la conformidad de las pinzas para comercializarlas con el Reglamento (UE) 2017/745.
+</div>
+<div class="ans">
+<h4>P9 · Adaptación de las pinzas al Reglamento (UE) 2017/745</h4>
+<p>Las pinzas siguen siendo de <b>clase I</b> como instrumentos quirúrgicos reutilizables, pero dejan de bastar la documentación técnica y la declaración de conformidad. El fabricante aplica los capítulos I y III del anexo IX o la parte A del anexo XI, y el organismo notificado interviene limitado a la reutilización: limpieza, desinfección, esterilización, mantenimiento, pruebas funcionales e instrucciones de uso relacionadas. Pasos:</p>
+<ol>
+<li><b>Sistema de calidad y persona responsable.</b> Sistema de gestión de la calidad conforme al Reglamento y al menos una persona responsable del cumplimiento de la normativa.</li>
+<li><b>Documentación técnica.</b> La de los anexos II y III, con evaluación clínica, seguimiento poscomercialización e instrucciones de reprocesamiento validadas.</li>
+<li><b>Organismo notificado.</b> Uno designado con el Reglamento evalúa los aspectos de reutilización y expide el certificado.</li>
+<li><b>Declaración UE de conformidad y marcado CE</b>, ahora acompañado del número del organismo notificado.</li>
+<li><b>Registro e identificación.</b> Registro del fabricante en la base de datos europea antes de la introducción en el mercado y asignación del identificador único del producto.</li>
+</ol>
+<p><b>Plazo.</b> Si su declaración de conformidad con la Directiva es anterior al 26 de mayo de 2021, puede seguir introduciéndolas en el mercado hasta el 31 de diciembre de 2028. Para ello deben seguir conformes con la Directiva, sin cambios significativos de diseño ni de finalidad, y el fabricante debía tener el sistema de calidad y su solicitud al organismo notificado antes del 26 de mayo de 2024, y el acuerdo escrito antes del 26 de septiembre de 2024. Entretanto se le aplican los requisitos del Reglamento sobre seguimiento poscomercialización, vigilancia y registro.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (regla 6; procedimiento de la clase I con instrumentos quirúrgicos reutilizables; persona responsable del cumplimiento; registro; régimen transitorio modificado por el Reglamento (UE) 2023/607).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — kit de autodiagnóstico de gripe A/B</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Pregunta 9: el fabricante consulta a la AEMPS el marco regulatorio para comercializar en la Unión un kit de autodiagnóstico de gripe A/B por antígeno rápido, con tres elementos: casete inmunocromatográfico, hisopo estéril para la muestra nasal y tubo con solución de extracción.</div>
+<div class="ans"><h4>P9.b · Clase de riesgo y procedimientos de evaluación de la conformidad</h4>
+<p><b>Clase C.</b> El kit es un producto para autodiagnóstico, destinado por el fabricante a ser utilizado por profanos. La regla 4 de clasificación sitúa estos productos en la clase C, salvo los de embarazo, fertilidad y colesterol, y los de glucosa, eritrocitos, leucocitos y bacterias en orina, que son de clase B. La gripe no está entre las excepciones.</p>
+<p><b>Dos vías de evaluación.</b> Interviene siempre un organismo notificado y el fabricante elige una de estas vías:</p>
+<ul>
+<li><b>Anexo IX.</b> El organismo notificado evalúa el sistema de gestión de la calidad del fabricante. Junto con él revisa la documentación técnica de una muestra representativa de sus productos, al menos uno por grupo genérico, elegida y justificada por el propio organismo.</li>
+<li><b>Anexos X y XI.</b> Primero, el examen UE de tipo del anexo X: el organismo notificado comprueba y certifica el producto concreto, con su documentación técnica y una muestra representativa de la producción prevista. Después, el anexo XI: evalúa la garantía de calidad de la producción, sin la verificación de lotes, que el anexo XI reserva a la clase D.</li>
+</ul>
+<p><b>Evaluación individual del autodiagnóstico.</b> El muestreo del anexo IX no asegura que se revise este kit. Por eso, para el autodiagnóstico, el Reglamento exige además una evaluación individual de su documentación técnica, que se concreta así en cada vía:</p>
+<ul>
+<li><b>Vía del anexo IX.</b> Por la sección 5.1 del anexo IX, el fabricante presenta una solicitud específica de evaluación de la documentación técnica del kit. Si es conforme, el organismo notificado expide un certificado UE de evaluación de la documentación técnica, y los cambios que puedan afectar a la seguridad, al funcionamiento o a las condiciones de uso necesitan su aprobación adicional.</li>
+<li><b>Vía de los anexos X y XI.</b> El examen de tipo ya recae sobre el kit concreto, y su solicitud incorpora los datos del autodiagnóstico.</li>
+</ul>
+<p>En las dos vías, la solicitud aporta, junto con la documentación técnica, los datos propios del autodiagnóstico:</p>
+<ul>
+<li>informes de ensayo y resultados de estudios realizados con los usuarios previstos, es decir, con profanos;</li>
+<li>datos que muestren la idoneidad del producto para su finalidad de autodiagnóstico;</li>
+<li>cuando sea posible, un ejemplar del producto;</li>
+<li>la información de la etiqueta y de las instrucciones de uso.</li>
+</ul>
+<p>Con estos datos el organismo notificado comprueba los requisitos de diseño del autodiagnóstico. El producto debe funcionar según su finalidad teniendo en cuenta las habilidades y los medios del usuario previsto, poder usarse de forma segura y fiable en todas las fases del procedimiento y reducir todo lo posible el riesgo de error al manipular el producto y la muestra y al interpretar el resultado. La información que lo acompaña será de fácil comprensión y estará en la lengua oficial que determine el Estado miembro; en España, al menos en castellano.</p>
+<p><b>Hisopo: clase I estéril.</b> El hisopo se clasifica con las reglas del Reglamento (UE) 2017/745, sobre los productos sanitarios. La regla 5 sitúa en la clase I el producto que reúne estas condiciones:</p>
+<ul>
+<li>es invasivo en relación con un orificio corporal, la nariz, sin ser invasivo de tipo quirúrgico;</li>
+<li>no se conecta a ningún producto activo;</li>
+<li>se destina a un uso pasajero, es decir, a utilizarse de forma continua durante menos de 60 minutos.</li>
+</ul>
+<p>El fabricante declara la conformidad con la declaración UE de conformidad tras elaborar la documentación técnica. Al comercializarse estéril, sigue además una de estas vías, con el organismo notificado limitado a la obtención, el aseguramiento y el mantenimiento de las condiciones de esterilidad:</p>
+<ul>
+<li>los procedimientos de los capítulos I y III del anexo IX;</li>
+<li>el procedimiento de la parte A del anexo XI.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico in vitro (definición de producto para autodiagnóstico, regla 4 de clasificación, evaluación de la conformidad de la clase C, muestra representativa de la sección 2.3 del anexo IX, sección 5.1 del anexo IX, examen UE de tipo del anexo X y requisitos de la sección 19 del anexo I); Real Decreto 942/2025, por el que se regulan los productos sanitarios para diagnóstico in vitro (información al menos en castellano); Reglamento (UE) 2017/745, sobre los productos sanitarios (definiciones de uso pasajero y orificio corporal, regla 5 de clasificación y evaluación de la conformidad de la clase I estéril).</div>
+</div>
+<h2 class="sec">5 · Control de cobertura: ¿el modelo permite responder?</h2>
+<p>Se ha comprobado, una por una, que la respuesta correcta de cada pregunta del ámbito es <b>deducible del texto del modelo</b> (el anexo de repaso cuenta). Resultado sobre las <b>24 preguntas vigentes</b> del ámbito (las 27 del informe menos las 3 de normas derogadas o anuladas de valor histórico): <b>19 cubiertas</b>, <b>4 lagunas</b> —ya incorporadas al modelo sin superar el techo de palabras— y <b>1 descartada</b> con motivo.</p>
+<table>
+<tr><th>Laguna detectada</th><th>Pregunta que la revela</th><th>Decisión</th></tr>
+<tr><td><b>Sistemas y kits para procedimientos</b> (art. 22): no llevan marcado CE adicional; declaración del agrupador; kit con productos no-CE → producto por sí mismo</td><td>2024·ProdSan·Q53 y EJ4 2023 P3</td><td><b>Se añade al cuerpo</b> (§1, condiciones del marcado CE), 110 palabras</td></tr>
+<tr><td><b>Monografías de la Farmacopea Europea</b> como normas armonizadas (suturas quirúrgicas)</td><td>2023·ProdSan·Q76</td><td><b>Se añade al cuerpo</b> (normas armonizadas de soporte), 35 palabras</td></tr>
+<tr><td><b>Contenido de la declaración UE de conformidad</b> (los 10 puntos del Anexo IV)</td><td>EJ4 2022 P2</td></tr>
+<tr><td><b>Régimen transitorio de certificados</b> (art. 120 tras el Reg. 2023/607) y <b>reglas 10, 14 y 15</b> + controversia de clasificación</td><td>2023·ProdSan·Q126, 2022·ProdSan·Q126, EJ4 2024 P2b y P3</td><td><b>Se añade al anexo</b> <code>%%NOTRACE</code></td></tr>
+</table>
+<div class="note"><b>Antes de esta revisión el modelo tampoco permitía responder</b> a 2022·ProdSan·Q65 (la vía de las secciones 10/18 del Anexo XI) ni a  (el contenido de la solicitud del Anexo X): ambas quedaron cubiertas con la ampliación de los Anexos X y XI hecha en esta misma sesión.</div>
+<p><b>Descartadas con decisión expresa:</b> el detalle del contenido del resumen de seguridad y funcionamiento y su carga en EUDAMED (2022·ProdSan·Q54) —materia del tema de información y trazabilidad—, y las dos preguntas de 2022 sobre procedimientos de las Directivas derogadas, que se conservan en el informe con valor histórico pero no entran en el modelo.</p>
+<h2 class="sec">6 · Ruido: preguntas que el buscador devuelve y NO son de este tema</h2>
+<p>Se conserva el motivo de descarte de cada grupo para no repetir el trabajo en cada repaso.</p>
+<table>
+<tr><th>Grupo descartado</th><th>Ejemplos</th><th>Motivo</th></tr>
+<tr><td>Reglas de clasificación, cualificación y accesorios</td><td>2023·PS·Q81, 2022·PS·Q59, 2022A·PS·Q77, 2023·PS·Q52</td><td>Tema 80 (concepto y clasificación). Aquí la clase es <b>presupuesto</b>, no objeto</td></tr>
+<tr><td>Requisitos generales de seguridad y funcionamiento; gestión de riesgos</td><td>2022·PS·Q68, 2023·PS·Q68, 2024·PS·Q68, 2022A·PS·Q57</td><td>Temas 81 y 84</td></tr>
+<tr><td>Organismos notificados: designación, supervisión, personal, acreditación</td><td>2022·PS·Q64, 2022A·PS·Q53, 2023·PS·Q64, 2024·PS·Q64, 2023·PS·Q88, 2025·G·Q106</td><td>Tema 83. El modelo solo dice <b>quién</b> los designa, como frontera</td></tr>
+<tr><td>Obligaciones de agentes económicos, licencias, venta a distancia</td><td>2022·PS·Q87, 2024·PS·Q87, 2022A·PS·Q85, 2023·PS·Q56, 2024·PS·Q85, 2025·G·Q111</td><td>Tema 89</td></tr>
+<tr><td>Etiquetado, UDI, EUDAMED, instrucciones de uso</td><td>2022A·PS·Q70, 2025·G·Q129</td><td>Tema 88</td></tr>
+<tr><td>Investigaciones clínicas y estudios del funcionamiento</td><td>2022·PS·Q82, 2024·PS·Q82</td><td>Tema 87</td></tr>
+<tr><td>Especificaciones comunes del Reg. 2022/1107 (clase D)</td><td>2023·PS·Q63, 2024·PS·Q81, 2024·PS·Q126</td><td>Requisitos de funcionamiento: tema 81. Solo el <b>papel</b> de las especificaciones comunes en la clase D es de este tema</td></tr>
+<tr><td>MDCG, marco institucional y competencias</td><td>2022·PS·Q51</td><td>Tema 79</td></tr>
+<tr><td><b>Falsos amigos léxicos</b></td><td>«Anexo X / XI» de REACH y del Reglamento de biocidas; «libre circulación» del TFUE (parte común); marcado CE citado de pasada en preguntas de plasma rico en plaquetas o de acondicionamiento de medicamentos</td><td>Coincidencia de palabras, materia ajena</td></tr>
+</table>
+
+<footer>Tema 82 ETGOA · Informe EJ1/EJ4 · Preparación del tercer y cuarto ejercicio</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2025·Garantías (fusionada) · Q36</div>
+<div class="quiz-q">¿Cuál es una característica del "Nuevo Enfoque" de armonización dentro de la política de libre circulación de mercancías?</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Eliminación del reconocimiento mutuo</button>
+<button data-opt="B">B) Armonización exhaustiva de todos los detalles técnicos</button>
+<button data-opt="C">C) Uso de requisitos esenciales comunes y normas armonizadas voluntarias</button>
+<button data-opt="D">D) Certificación obligatoria de los productos centralizada por la Comisión Europea</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2025·Garantías (fusionada) · Q105</div>
+<div class="quiz-q">De acuerdo con el Reglamento 2017/745 (MDR), los productos sanitarios de la clase I requieren la participación de un organismo notificado:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) En ningún caso, ya que todos los productos de clase I se pueden poner en el mercado únicamente mediante la declaración UE de conformidad por parte del fabricante</button>
+<button data-opt="B">B) En todos los casos, siempre que no sean productos a medida o en investigación</button>
+<button data-opt="C">C) Solamente si tales productos se introducen en el mercado en condiciones estériles, tienen funciones de medición o son instrumentos quirúrgicos reutilizables</button>
+<button data-opt="D">D) Solamente si tales productos se introducen en el mercado en condiciones estériles</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2022 · Prod. Sanitarios y Cosméticos · Q63</div>
+<div class="quiz-q">La demostración de la conformidad de los PSDIV con los requisitos generales de seguridad y funcionamiento (Reg. 2017/746, IVDR) deberá incluir una evaluación de funcionamiento:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Solo si el producto sanitario para diagnóstico in vitro es innovador</button>
+<button data-opt="B">B) De manera excepcional, para productos de clase D</button>
+<button data-opt="C">C) En todos los casos</button>
+<button data-opt="D">D) Siempre que el fabricante lo considere necesario</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2022 · Prod. Sanitarios y Cosméticos · Q81</div>
+<div class="quiz-q">Sobre la norma UNE EN ISO 13485:2018/A11:2022, armonizada para los reglamentos de productos sanitarios, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Los requisitos y procesos reglamentarios que llevan a cabo el organismo notificado y la autoridad competente quedan fuera del alcance de la norma</button>
+<button data-opt="B">B) Los fabricantes deberán integrar la evaluación clínica, la gestión de riesgos y el seguimiento poscomercialización en el sistema de gestión de calidad</button>
+<button data-opt="C">C) El proceso de asignación y verificación de la asignación única de los productos (UDI) no está cubierto por la norma</button>
+<button data-opt="D">D) El cumplimiento de la norma proporciona conformidad con todas las obligaciones de los fabricantes y los requisitos del sistema de gestión de calidad de los reglamentos</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2024 · Prod. Sanitarios y Cosméticos · Q53</div>
+<div class="quiz-q">Indique la respuesta FALSA. Quienes introduzcan en el mercado un sistema o kit para procedimientos conforme al MDR redactarán una declaración indicando:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Que ha verificado la compatibilidad mutua de los productos según las instrucciones de los fabricantes y ha actuado conforme a ellas</button>
+<button data-opt="B">B) Que ha embalado el sistema o kit y facilitado la información a los usuarios, incorporando la suministrada por los fabricantes</button>
+<button data-opt="C">C) Que todos los productos incluidos en el sistema o kit son productos sanitarios o PSDIV que llevan el marcado CE</button>
+<button data-opt="D">D) Que el proceso de combinación se ha sometido a métodos adecuados de control interno, verificación y validación</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+</body>
+</html>

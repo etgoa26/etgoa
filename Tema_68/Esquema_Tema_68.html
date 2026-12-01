@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema de repaso — Tema 68 ETGOA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  
+  .quiz-section { margin: 40px auto 0; max-width: 1100px; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🏭 Tema 68 · Laboratorios farmacéuticos y fabricantes de principios activos</h1>
+<div class="subtitle">Su autorización o registro · inspecciones y certificación · procedimientos y formatos de la Unión Europea — texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (<b>TRLGURMPS</b>, Real Decreto Legislativo 1/2015) · <b>Real Decreto 824/2010</b> (mod. RD 782/2013 y RD 258/2019) · Directiva 2001/83/CE · Directiva (UE) 2017/1572 · Reg. Delegado (UE) 2017/1569 · Reg. Delegado (UE) 1252/2014 · Comunicación 2015/C 95/01 · EudraLex vol. 4 · Compilación de Procedimientos de la Unión (CoUP)</div>
+<div class="flow-bar">
+<span class="flow-step">I · Laboratorios: autorización (~15')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II · Fabricantes de principios activos: registro (~11')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III · Inspecciones (~13')</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV · Certificación (~8')</span><span class="flow-arrow">→</span>
+<span class="flow-step">V · Procedimientos y formatos de la Unión (~7')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_68.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y cobertura del modelo
+      <span class="ab-sub"> · 24 preguntas del ámbito, cuatro casos prácticos resueltos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">I · Laboratorios farmacéuticos</div>
+<div class="card c-blue"><div class="card-header">🏭 Tres figuras del RD 824/2010</div><div class="card-body">
+<div class="kv"><span class="k">Fabricante</span><span class="v">fabrica medicamentos o medicamentos en investigación (en la normativa europea, titular de la autorización de fabricación)</span></div>
+<div class="kv"><span class="k">Importador</span><span class="v">hace los análisis cualitativos y cuantitativos de los medicamentos de terceros países</span></div>
+<div class="kv"><span class="k">LTAC</span><span class="v">laboratorio titular de la autorización de comercialización con instalaciones, propias o contratadas, para almacenar y distribuir en España</span></div>
+<div class="mnem"><b>Una empresa, una autorización:</b> el fabricante o importador que además es titular obtiene una sola autorización de laboratorio farmacéutico, que incluye la condición de LTAC. Cada medicamento conserva su propia autorización de comercialización.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">📝 Autorización de fabricante o importador</div><div class="card-body">
+    Autorización <span class="hl">previa de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</span>, necesaria <b>incluso si se fabrica solo para exportar</b>. Se solicita por vía telemática en <b>Labofar</b>.
+    <ul>
+<li><b>Requisitos:</b> especificar medicamentos, formas farmacéuticas y lugar de fabricación o control · locales y equipos adecuados · director técnico + responsable de fabricación + responsable de control de calidad.</li>
+<li>Pequeñas cantidades o productos simples: el control de calidad puede recaer en el director técnico; la fabricación, en otra persona.</li>
+<li>Admisión a trámite: <span class="hl2">10 días</span>.</li>
+<li>Resolución: <span class="hl2">90 días</span> desde la recepción, previa inspección.</li>
+<li>Documento en formato armonizado: <b>autorización de fabricación e importación (MIA)</b>.</li>
+</ul>
+<div class="mnem"><b>Regla 10–90:</b> 10 días para admitir · 90 días para resolver.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">🏬 LTAC: cuándo se exige</div><div class="card-body">
+<div class="kv"><span class="k">Almacén propio o por contrato</span><span class="v">autorización de LTAC; el almacén por contrato (autorizado por la comunidad autónoma) se incluye en ella</span></div>
+<div class="kv"><span class="k">Titular fabricante o importador</span><span class="v">LTAC <b>incluida</b> en su autorización; el director técnico hace de técnico responsable</span></div>
+<div class="kv"><span class="k">Almacenamiento en el fabricante</span><span class="v"><b>ni</b> autorización de LTAC <b>ni</b> técnico responsable</span></div>
+<ul>
+<li><b>Requisitos:</b> especificar los medicamentos almacenados · locales y medios de almacenamiento y distribución · técnico responsable permanente, con la titulación y la formación académica del director técnico.</li>
+<li><b>Documentación:</b> memoria técnica · acreditación de buenas prácticas de distribución por la autoridad sanitaria · propuesta de técnico responsable · tasas.</li>
+</ul>
+</div></div>
+<div class="card c-blue"><div class="card-header">👤 Director técnico («persona cualificada»)</div><div class="card-body">
+    Máximo garante sanitario de la calidad de los medicamentos.
+    <ul>
+<li><b>Uno por planta</b>, permanente y continuo; al menos un suplente por titular.</li>
+<li>Técnico responsable en cada almacén situado fuera de las plantas.</li>
+<li>Título universitario de <span class="hl">4 años</span> (farmacia, medicina, veterinaria, química, química y tecnología farmacéuticas, biología); vale uno de 3 años y medio + 1 año de formación con 6 meses de prácticas en farmacia.</li>
+<li>Experiencia: <span class="hl">2 años</span> en análisis; se reduce 1 año si la carrera duró 5 años, y año y medio si duró 6.</li>
+<li>Instalaciones radiactivas: licencia de supervisor.</li>
+<li><b>Libera cada lote</b> → registro a disposición de la autoridad <span class="hl2">5 años</span>.</li>
+<li>Sustitución temporal: máximo <span class="hl2">4 meses</span>.</li>
+</ul>
+<div class="mnem"><b>4–2–5–4:</b> 4 años de carrera · 2 años de experiencia · 5 años de registro de lotes · 4 meses de sustitución.</div>
+</div></div>
+<div class="section-divider">II · Fabricantes de principios activos</div>
+<div class="card c-teal"><div class="card-header">🧪 Régimen: registro y declaración</div><div class="card-body">
+<b>Principio activo:</b> sustancia que, usada en la fabricación, se convierte en el componente activo del medicamento (definición del TRLGURMPS).
+    <ul>
+<li>Sin autorización de laboratorio, <span class="hl2">salvo principios activos estériles o de origen biológico</span>.</li>
+<li>Inscripción en el <b>Registro Unificado de Empresas de Sustancias Activas (RUESA)</b> y notificación de inicio <span class="hl">60 días antes</span>; sin aviso de inspección en ese plazo, puede empezar.</li>
+<li>Declaración anual de actividades (memoria anual) <b>antes del 31 de enero</b>.</li>
+<li>La AEMPS vuelca los datos en <b>EudraGMDP</b>, módulo <b>API REG</b>.</li>
+</ul>
+<div class="mnem"><b>60–31:</b> 60 días antes de empezar · declaración antes del 31 de enero.</div>
+</div></div>
+<div class="card c-teal"><div class="card-header">📐 Normas de correcta fabricación (NCF) y de distribución</div><div class="card-body">
+<div class="kv"><span class="k">Fabricación</span><span class="v"><b>Reg. Delegado (UE) 1252/2014</b>, vinculante; alineado con la guía <b>ICH Q7</b> del Consejo Internacional para la Armonización (ICH) (parte II de EudraLex vol. 4)</span></div>
+<div class="kv"><span class="k">Distribución</span><span class="v"><b>Comunicación 2015/C 95/01</b>: directrices para importadores y distribuidores de principios activos</span></div>
+<div class="kv"><span class="k">Deber del laboratorio</span><span class="v">asegurar el cumplimiento de proveedores · <b>auditarlos</b> <span class="hl">cada 3 años</span> como mínimo (salvo análisis de riesgos) · documentar la cadena de suministro</span></div>
+<span class="tag teal">Declaración de conformidad del director técnico por cada principio activo</span>
+</div></div>
+<div class="section-divider">III · Inspecciones</div>
+<div class="card c-amber"><div class="card-header">🔍 Quién, cuándo y cómo</div><div class="card-body">
+<div class="kv"><span class="k">Competencia</span><span class="v"><b>AEMPS + comunidades autónomas</b>; Plan de Inspección anual basado en riesgos</span></div>
+<div class="kv"><span class="k">Laboratorios</span><span class="v">periódicas <span class="hl">cada 3 años</span>, ampliable o reducible por riesgo</span></div>
+<div class="kv"><span class="k">Fabricantes de principios activos</span><span class="v">frecuencia <b>según análisis de riesgos</b></span></div>
+<div class="kv"><span class="k">Modalidad</span><span class="v">con o <b>sin</b> previo aviso; también en terceros países; conforme a la CoUP</span></div>
+</div></div>
+<div class="card c-amber"><div class="card-header">📄 Acta, informe y deficiencias</div><div class="card-body">
+<ul>
+<li><b>Acta</b> al término de cada inspección, firmada por inspectores y director técnico o responsable.</li>
+<li><b>Informe</b> de NCF en formato europeo, con trámite de comentarios.</li>
+<li>La empresa comunica las <b>medidas correctoras</b> y sus plazos de implantación.</li>
+</ul>
+<div class="kv"><span class="k"><span class="tag rose">crítica</span></span><span class="v">producto nocivo para el paciente, o fraude o falsificación</span></div>
+<div class="kv"><span class="k"><span class="tag amber">mayor</span></span><span class="v">producto no conforme con su autorización, entre otros supuestos</span></div>
+<div class="kv"><span class="k"><span class="tag">otra</span></span><span class="v">desviación de las NCF que no es crítica ni mayor</span></div>
+<div class="mnem"><b>Clasificación C-M-O</b> (guía PI 040-1 del Programa de Cooperación de Inspección Farmacéutica, PIC/S): crítica → mayor → otra.</div>
+</div></div>
+<div class="card c-amber"><div class="card-header">⚗️ Toma de muestras y análisis</div><div class="card-body">
+<ul>
+<li>Plan anual de toma de muestras en el mercado (AEMPS + autoridades sanitarias).</li>
+<li>Muestras <span class="hl">por triplicado</span>; cada ejemplar permite un <b>análisis completo</b>.</li>
+<li>1 queda en el laboratorio (contradictorio) · 2 al laboratorio oficial de control.</li>
+</ul>
+<div class="kv"><span class="k">Secuencia</span><span class="v"><b>inicial → contradictorio → tercero dirimente y definitivo</b></span></div>
+</div></div>
+<div class="card c-amber"><div class="card-header">⚠️ Problemas de calidad</div><div class="card-body">
+    Titular o fabricante: <b>notificación inmediata a la AEMPS</b>.
+    <ul>
+<li>La AEMPS <b>ordena la retirada</b> e informa a las comunidades autónomas y a todos los países donde se distribuyó el lote.</li>
+</ul>
+</div></div>
+<div class="section-divider">IV · Certificación</div>
+<div class="card c-purple"><div class="card-header">✅ Certificado de cumplimiento de NCF</div><div class="card-body">
+<ul>
+<li>Inspección conforme → certificado en los <span class="hl2">90 días</span> siguientes (también para fabricantes y distribuidores de principios activos).</li>
+<li>Refleja la planta en el momento de la inspección: <b>deja de ser representativo a los 3 años</b>.</li>
+<li>La AEMPS lo consigna en <b>EudraGMDP</b>.</li>
+</ul>
+<div class="mnem"><b>Regla del 3:</b> inspección cada 3 años · certificado representativo 3 años · auditoría de proveedores cada 3 años.</div>
+</div></div>
+<div class="card c-purple"><div class="card-header">🌍 Certificado de producto farmacéutico y CEP</div><div class="card-body">
+<div class="kv"><span class="k">CPP</span><span class="v">certificado de producto farmacéutico para el comercio exterior: fabricante autorizado y conforme a NCF (formato de la Organización Mundial de la Salud)</span></div>
+<div class="kv"><span class="k">CEP</span><span class="v"><b>Certificado de Idoneidad</b> de la <b>Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria (EDQM)</b>: la calidad de la sustancia está controlada por las monografías de la Farmacopea Europea</span></div>
+<div class="kv"><span class="k">Tipos de CEP</span><span class="v">pureza química · riesgo de encefalopatías espongiformes transmisibles · calidad microbiológica</span></div>
+<span class="tag purple">Puede conllevar inspección y suspensión o retirada del certificado</span>
+</div></div>
+<div class="section-divider">V · Procedimientos y formatos de la Unión Europea</div>
+<div class="card c-indigo"><div class="card-header">🗄️ EudraGMDP y CoUP</div><div class="card-body">
+<div class="kv"><span class="k">EudraGMDP</span><span class="v">base de datos de la Agencia Europea de Medicamentos (EMA): autorizaciones, certificados de NCF y conclusiones de incumplimiento</span></div>
+<div class="kv"><span class="k">CoUP</span><span class="v">procedimientos y plantillas de los inspectorados de NCF y de distribución (Unión + Espacio Económico Europeo)</span></div>
+<ul>
+<li><b>Procedimientos:</b> sistemas de calidad · realización y planificación por riesgo de inspecciones · certificados de NCF · inspección de principios activos · terceros países · defectos de calidad y alertas rápidas · incumplimientos graves · formación de inspectores.</li>
+<li><b>Formatos:</b> MIA · certificado de NCF · declaración de incumplimiento · notificación de incumplimiento grave · informe de inspección · certificado e informe de distribución · autorización de distribución mayorista · registro de principios activos · intercambio de información.</li>
+</ul>
+<span class="tag">Formatos comunes → reconocimiento mutuo entre Estados miembros y con países con acuerdo</span>
+</div></div>
+<div class="card c-indigo"><div class="card-header">📦 Importación de principios activos</div><div class="card-body">
+    Dos condiciones: NCF <b>al menos equivalentes a las de la Unión</b> + <b>confirmación escrita</b> de la autoridad del tercer país.
+    <ul>
+<li>Sin escrito si el país está en la <b>«lista blanca»</b> de la Comisión: Suiza, Australia, Japón, Estados Unidos, Israel, Brasil, Corea del Sur, Canadá, Taiwán.</li>
+</ul>
+<div class="mnem"><b>Lista blanca (9):</b> «<b>S</b>uiza <b>A</b>ustralia <b>J</b>apón <b>E</b>stados Unidos <b>I</b>srael <b>B</b>rasil <b>C</b>orea <b>C</b>anadá <b>T</b>aiwán».</div>
+</div></div>
+<div class="card full c-slate"><div class="card-header">⚖️ Laboratorio farmacéutico frente a fabricante de principio activo</div><div class="card-body">
+<table class="via-table">
+<tr><th></th><th>Laboratorio farmacéutico</th><th>Fabricante de principio activo</th></tr>
+<tr><td><b>Acto habilitante</b></td><td>Autorización previa de la AEMPS</td><td>Registro (RUESA); autorización solo si estéril o biológico</td></tr>
+<tr><td><b>Normas de fabricación</b></td><td>NCF: Directiva (UE) 2017/1572 y EudraLex vol. 4</td><td>Reg. Delegado (UE) 1252/2014 · parte II de EudraLex vol. 4</td></tr>
+<tr><td><b>Inspección</b></td><td>Periódica cada 3 años</td><td>Según análisis de riesgos</td></tr>
+<tr><td><b>Certificación</b></td><td>Certificado de NCF · CPP</td><td>Certificado de NCF o de distribución · CEP (EDQM)</td></tr>
+</table>
+</div></div>
+<div class="card full c-green"><div class="card-header">🎯 Conclusión visual</div><div class="card-body">
+<ul>
+<li><b>Autorización</b> para laboratorios; <b>registro</b> para fabricantes de principios activos, salvo estériles o biológicos.</li>
+<li><b>Una sola autorización</b> para el fabricante o importador que además es LTAC.</li>
+<li><b>Inspección → acta → informe → deficiencias C-M-O → certificado en 90 días → EudraGMDP.</b></li>
+<li><b>Certificación doble:</b> de la planta (NCF, CPP) y de la sustancia (CEP).</li>
+<li>Procedimientos y formatos comunes de la Unión → <b>reconocimiento mutuo</b>.</li>
+</ul>
+</div></div>
+</div>
+<p class="footer">Tema 68 · ETGOA · Tercer ejercicio — Esquema de repaso visual (~54 min). Preguntas de examen: Informe_EJ1_EJ4_Tema_68.html. Fuentes: RD 824/2010 y normativa de la Unión asociada (ver Trazabilidad_Tema_68.html).</p>
+</body></html>

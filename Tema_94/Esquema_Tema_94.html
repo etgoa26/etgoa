@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 94 — Esquema Visual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #0d9488; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #0d9488; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#0d9488; border-bottom:2px solid #0d9488; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e0f2f1; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#0d9488; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-radius:6px; padding:14px; margin-top:8px; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style>
+</head>
+<body>
+<h1>💄 TEMA 94 — Evaluación de la seguridad de los cosméticos</h1>
+<p class="subtitle">Criterios de evaluación del riesgo · Margen de seguridad · El informe de seguridad · El expediente de información (estructura y contenido) · Requisitos de lengua y accesibilidad</p>
+<div class="flow-bar">
+<span class="flow-step">Intro (~4')</span><span class="flow-arrow">→</span>
+<span class="flow-step">I. Evaluación y actores (~9')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II. Riesgo y margen de seguridad (~22')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III. Informe (~10')</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV. Expediente (~7')</span><span class="flow-arrow">→</span>
+<span class="flow-step">V. Lengua y accesibilidad (~6')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión (~2')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .step-n { display:inline-block; background:#be123c; color:#fff; border-radius:50%; width:20px; height:20px; text-align:center; font-size:0.72rem; line-height:20px; margin-right:6px; font-weight:700; }
+  .formula { text-align:center; font-size:0.95rem; margin:8px 0; font-weight:700; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_94.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+
+<div class="card c-slate full">
+<div class="card-header">📚 Marco normativo — por rango (vinculante → soft law)</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>🇪🇺 Reglamento (CE) 1223/2009</h4>
+<p>Sobre los productos cosméticos. Norma matriz, de <b>aplicación directa</b>: requisito general de seguridad, evaluación e informe (<span class="hl"><b>anexo I</b></span>), expediente y listas de sustancias (<b>anexos II a VI</b>).</p>
+</div>
+<div class="trio-box">
+<h4>🇪🇸 Real Decreto 85/2018</h4>
+<p>Por el que se regulan los productos cosméticos. Fija las <b>autoridades competentes</b> nacionales y la <span class="hl3"><b>lengua</b></span> del etiquetado y del expediente.</p>
+</div>
+<div class="trio-box">
+<h4>🔬 Notas de orientación del CCSC</h4>
+<p>Comité Científico de Seguridad de los Consumidores (CCSC), <b>12.ª revisión</b> (SCCS/1647/22). Metodología: etapas del riesgo, PoD, SED y <span class="hl2"><b>margen de seguridad</b></span>. <b>No prescriptivas</b>; útiles para el expediente del producto acabado.</p>
+</div>
+</div>
+<p style="margin-top:6px"><b>Interfaz:</b> Reglamento (CE) 1907/2006, relativo al registro, la evaluación, la autorización y la restricción de las sustancias y mezclas químicas (REACH), solo para el uso de sus ensayos en animales.</p>
+<div class="mnem"><b>Regla de oro:</b> la <b>obligación</b> de seguridad nace del Reglamento; el <b>cómo</b> técnico lo dan las Notas de orientación del CCSC. Primero la ley, después la guía.</div>
+</div>
+</div>
+<div class="section-divider">I — EVALUACIÓN DE LA SEGURIDAD DE LOS COSMÉTICOS</div>
+
+<div class="card c-teal">
+<div class="card-header">🛡️ Evaluación de la seguridad — quién hace qué</div>
+<div class="card-body">
+<p><b>Qué:</b> demostrar, <span class="hl">producto a producto</span> y <b>antes</b> de comercializar, que el cosmético es seguro en condiciones normales o razonablemente previsibles de uso.</p>
+<div class="kv"><span class="k">Persona responsable (PR)</span><span class="v">Encarga y custodia la evaluación; le corresponde la <b>gestión del riesgo del producto acabado</b></span></div>
+<div class="kv"><span class="k">Evaluador cualificado</span><span class="v">La realiza y firma la parte B (<b>B.4</b>)</span></div>
+<div class="kv"><span class="k">CCSC</span><span class="v">Evalúa <b>ingredientes</b> que pueden plantear riesgo, en el ámbito de la Comisión; con su dictamen la Comisión puede modificar los <b>anexos II a VI</b></span></div>
+<div class="mnem"><b>OJO examen:</b> el CCSC <b>no evalúa productos</b>. El producto lo evalúa el evaluador de la PR.</div>
+</div>
+</div>
+
+<div class="card c-cyan">
+<div class="card-header">⚙️ Exigencias de método → punto del informe</div>
+<div class="card-body">
+<div class="kv"><span class="k">Peso de la evidencia</span><span class="v">Datos de todas las fuentes; informe <b>actualizado</b> con la información poscomercialización → efectos no deseados en <span class="hl"><b>A.9</b></span></span></div>
+<div class="kv"><span class="k">Buenas prácticas de laboratorio (BPL)</span><span class="v">Estudios no clínicos posteriores al <span class="hl">30-jun-1988</span> → sostienen <span class="hl"><b>A.8</b></span></span></div>
+<div class="kv"><span class="k">Caso por caso</span><span class="v">Ausencia de consideraciones toxicológicas justificada en <b>A.8</b>; perfiles considerados o no, en <b>B.3</b></span></div>
+<div class="mnem"><b>Notación del tema:</b> parte A = datos (A.1 a A.10) · parte B = juicio experto (B.1 a B.4).</div>
+</div>
+</div>
+
+<div class="card c-amber full">
+<div class="card-header">📋 Anexos II a VI — requisito de composición que la PR aplica</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Qué fijan</h4>
+<table class="via-table">
+<tr><th>Anexo</th><th>Contenido</th></tr>
+<tr><td><b>II</b></td><td>Sustancias <b>prohibidas</b></td></tr>
+<tr><td><b>III</b></td><td>Sustancias <b>sujetas a restricción</b></td></tr>
+<tr><td><b>IV · V · VI</b></td><td>Colorantes · conservantes · filtros ultravioleta <b>admitidos</b>, con sus condiciones de uso</td></tr>
+</table>
+<p style="margin-top:6px">Carcinógenas, mutágenas o tóxicas para la reproducción (<b>CMR</b>) de categorías <span class="hl2"><b>1A, 1B y 2</b></span>: prohibidas, salvo excepciones evaluadas por el CCSC.</p>
+</div>
+<div class="duo-box">
+<h4>Cómo encajan en la evaluación</h4>
+<ul>
+<li>La <b>admisión</b> de la sustancia y sus límites se deciden en el ámbito de la Comisión, con dictamen del CCSC.</li>
+<li>La PR <b>aplica</b> las listas; cumplirlas se entiende <b>sin perjuicio del requisito general de seguridad</b> → el producto se evalúa igualmente.</li>
+<li>Trazas de sustancias prohibidas → prueba de inevitabilidad técnica en <span class="hl"><b>A.4</b></span>.</li>
+<li>Advertencias de los anexos III a VI → mínimo de lo que declara <span class="hl"><b>B.2</b></span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">II — CRITERIOS DE EVALUACIÓN DEL RIESGO Y MARGEN DE SEGURIDAD</div>
+
+<div class="card c-cyan full">
+<div class="card-header">🎯 Las 4 etapas del riesgo (Notas de orientación) → punto del informe que alimentan</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Etapa</th><th>Qué hace</th><th>Alimenta</th></tr>
+<tr><td><b>1. Identificación del peligro</b></td><td>Propiedades toxicológicas intrínsecas de la sustancia</td><td><b>A.8</b></td></tr>
+<tr><td><b>2. Evaluación de la exposición</b></td><td>Funciones y usos declarados, cantidad y frecuencia; por categoría de producto y vía, y <b>agregada</b> si el ingrediente está en varias categorías</td><td><b>A.5 – A.7</b></td></tr>
+<tr><td><b>3. Dosis-respuesta</b></td><td>Fija el <span class="hl">punto de partida (PoD)</span>: dosis de la curva desde la que se extrapola a las dosis bajas; suele ser el <b>NOAEL</b></td><td><b>A.8</b></td></tr>
+<tr><td><b>4. Caracterización del riesgo</b></td><td>Integra las anteriores y desemboca en el <b>MoS</b></td><td><b>A.8 · B.3</b></td></tr>
+</table>
+<div class="mnem"><b>Mnemotécnico «PEDR»:</b> <b>P</b>eligro · <b>E</b>xposición · <b>D</b>osis-respuesta · <b>R</b>iesgo. <b>Exposición encadenada:</b> A.5 uso previsible → A.6 exposición al producto (identifica la población destinataria) → A.7 exposición a cada sustancia. Vulnerables (niños, embarazadas) → exposición por separado.</div>
+</div>
+</div>
+
+<div class="card c-blue">
+<div class="card-header">🔎 Fuentes de datos y su sitio en el informe</div>
+<div class="card-body">
+<ul>
+<li>Propiedades fisicoquímicas y exposición por las vías relevantes</li>
+<li>In silico: modelos (Q)SAR, agrupación, <b>extrapolación por analogía</b>, modelado toxicocinético</li>
+<li>In vitro, ex vivo y datos animales <b>anteriores a las prohibiciones</b></li>
+<li>Datos clínicos, epidemiológicos, accidentes, vigilancia poscomercialización</li>
+</ul>
+<div class="kv"><span class="k">Extrapolación por analogía</span><span class="v">Documentada y justificada → <b>A.8</b></span></div>
+<div class="kv"><span class="k">Efectos no deseados</span><span class="v">Con datos estadísticos → <b>A.9</b></span></div>
+<div class="kv"><span class="k">Voluntarios y otros ámbitos</span><span class="v">Estudios con voluntarios humanos y evaluaciones de riesgo de otros ámbitos → <b>A.10</b></span></div>
+<div class="mnem"><b>Voluntarios:</b> confirman la compatibilidad cutánea en la primera aplicación; solo si los perfiles toxicológicos están disponibles y no suscitan preocupación.</div>
+</div>
+</div>
+
+<div class="card c-purple">
+<div class="card-header">🧬 Perfil toxicológico (A.8)</div>
+<div class="card-body">
+<p><b>Hincapié expreso del anexo I:</b></p>
+<div class="pill-row">
+<span class="tag rose">Toxicidad local: irritación cutánea y ocular</span>
+<span class="tag rose">Sensibilización cutánea</span>
+<span class="tag rose">Fotoinducida (si absorción UV)</span>
+</div>
+<p style="margin-top:6px"><b>Completan el perfil:</b></p>
+<ul>
+<li>Toxicidad aguda</li>
+<li>Corrosión cutánea y lesiones oculares graves</li>
+<li>Dosis repetida · reproducción</li>
+<li>Mutagenicidad/genotoxicidad · carcinogenicidad</li>
+<li>Toxicocinética (ADME)</li>
+</ul>
+<div class="mnem"><b>Genotoxicidad:</b> forma parte del conjunto mínimo de datos <b>incluso con absorción cutánea muy baja</b>.</div>
+</div>
+</div>
+
+<div class="card c-orange full">
+<div class="card-header">🐇 Prohibición de ensayos en animales y datos de otros marcos</div>
+<div class="card-body">
+<p><b>Doble prohibición</b> (ensayos hechos para cumplir el Reglamento): <span class="tag rose">comercialización</span> de productos o ingredientes ensayados con un método distinto de un alternativo validado · <span class="tag rose">ensayo</span> en la Comunidad. A.8 se exige <b>sin perjuicio</b> de la prohibición; los datos nuevos, con métodos alternativos validados (OCDE). Los datos animales <b>anteriores a las fechas límite</b> siguen siendo utilizables.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>✅ Ingrediente de uso compartido</h4>
+<p>Se usa también en otros productos (medicamentos, alimentos): los ensayos que exigen esas normativas <b>pueden servir</b> a la evaluación si son pertinentes y de calidad. Cada <b>Estado miembro</b> decide si caen bajo la prohibición.</p>
+</div>
+<div class="duo-box">
+<h4>⛔ Ingrediente exclusivamente cosmético</h4>
+<p>Los estudios en vertebrados que la ECHA exija por <b>REACH</b> <b>no sostienen</b> el informe de seguridad. Constan en el expediente y, si cuestionan la seguridad, rige el <b>requisito general de seguridad</b>.</p>
+</div>
+</div>
+<div class="mnem"><b>OJO examen:</b> «los datos animales de REACH no se pueden usar» es incompleto; depende del destino del ingrediente.</div>
+</div>
+</div>
+
+<div class="card c-rose full">
+<div class="card-header">📏 Margen de seguridad (MoS) — tres pasos y una división</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4><span class="step-n">1</span>Punto de partida (PoD)</h4>
+<p>Estudios en animales (dosis repetida de <span class="hl">90 días</span> o reproducción) → curva dosis-respuesta → <b>BMDL</b> preferente; si no, <b>NOAEL</b> o LOAEL.</p>
+<p style="margin-top:4px">«Partida» = <b>inicio de la extrapolación</b> hacia las dosis bajas del uso real.</p>
+</div>
+<div class="trio-box">
+<h4><span class="step-n">2</span>Dosis interna del PoD (PoD<sub>sys</sub>)</h4>
+<p>El PoD oral es una <b>dosis externa</b> (la administrada).</p>
+<p class="formula">PoD<sub>sys</sub> = PoD × F<sub>oral</sub></p>
+<p>F<sub>oral</sub>: datos de la sustancia → <span class="hl2"><b>50 %</b></span> por defecto → <span class="hl2"><b>10 %</b></span> si baja biodisponibilidad.</p>
+</div>
+<div class="trio-box">
+<h4><span class="step-n">3</span>Dosis interna del consumidor (SED)</h4>
+<p><b>Exposición externa</b> (lo que el producto deja en la piel) × absorción cutánea, referida al peso corporal.</p>
+<p class="formula">SED = DAa × 10⁻³ × SSA × fappl / 60 kg</p>
+<p>DAa absorción por superficie · SSA superficie tratada · fappl aplicaciones/día.</p>
+</div>
+</div>
+<p class="formula" style="font-size:1.1rem;margin-top:12px">MoS = PoD<sub>sys</sub> / SED  →  <span class="hl3">≥ 100 → seguro</span></p>
+<div class="duo">
+<div class="duo-box">
+<h4>Umbral 100 = 10 × 10</h4>
+<ul>
+<li><b>×10 interespecie</b> (animal → humano medio)</li>
+<li><b>×10 intraespecie</b> (variación entre humanos)</li>
+</ul>
+<p style="margin-top:4px">Anexo I: <b>A.8</b> lo calcula (sobre el NOAEL) · <b>B.3</b> lo evalúa y analiza.</p>
+</div>
+<div class="duo-box">
+<h4>Del juicio al informe</h4>
+<div class="kv"><span class="k">B.1</span><span class="v">Declara la seguridad frente al requisito general</span></div>
+<div class="kv"><span class="k">B.2</span><span class="v">Advertencias e instrucciones del etiquetado (al menos las de los anexos III a VI)</span></div>
+</div>
+</div>
+<div class="mnem"><b>Ejemplo (valores inventados):</b> NOAEL oral en rata <span class="hl">100 mg/kg</span> pc/día → PoD<sub>sys</sub> <span class="hl">50 mg/kg</span>/día (F<sub>oral</sub> 50 %) → SED de una crema <span class="hl">0,2 mg/kg</span>/día → MoS = 50 / 0,2 = <b>250 ≥ 100 → seguro</b>.</div>
+<div class="mnem"><b>Dosis ≠ exposición:</b> exposición externa = cantidad disponible en la puerta de entrada; dosis interna = lo que llega a la sangre. <b>El MoS compara dos dosis internas.</b></div>
+</div>
+</div>
+
+<div class="card c-teal full">
+<div class="card-header">📈 Descriptores de dosis y ensayos sin animales (anexo del modelo)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Descriptores</h4>
+<div class="kv"><span class="k">NOAEL</span><span class="v">Dosis más alta sin efectos adversos</span></div>
+<div class="kv"><span class="k">LOAEL</span><span class="v">Primera con efecto adverso; suele añadirse un factor de <b>3</b></span></div>
+<div class="kv"><span class="k">BMD / BMDL</span><span class="v">Cambio de respuesta predefinido / su límite inferior: <b>preferente</b> (EFSA y OMS)</span></div>
+<div class="kv"><span class="k">Sin datos propios</span><span class="v">Datos históricos · usos no cosméticos · analogía · umbral de preocupación toxicológica (TTC) · evaluación de nueva generación (NGRA)</span></div>
+</div>
+<div class="duo-box">
+<h4>Efectos locales: métodos validados</h4>
+<div class="kv"><span class="k">Irritación/corrosión cutánea</span><span class="v">Epidermis humana reconstruida (OCDE 439 y 431)</span></div>
+<div class="kv"><span class="k">Irritación ocular</span><span class="v">Epitelio corneal reconstruido (OCDE 492)</span></div>
+<div class="kv"><span class="k">Sensibilización</span><span class="v">DPRA (442C) · KeratinoSens (442D) · h-CLAT (442E)</span></div>
+<p style="margin-top:4px">Efectos <b>sistémicos</b>: sin sustituto completo validado.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">III — EL INFORME DE SEGURIDAD (ANEXO I)</div>
+
+<div class="card c-blue">
+<div class="card-header">📄 Parte A — Información (datos) · de dónde viene cada punto</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Punto</th><th>Contenido</th><th>Lo alimenta</th></tr>
+<tr><td><b>A.1</b></td><td>Composición cuantitativa y cualitativa</td><td>Acceso público</td></tr>
+<tr><td><b>A.2</b></td><td>Fisicoquímica y <b>estabilidad</b></td><td>—</td></tr>
+<tr><td><b>A.3</b></td><td>Calidad microbiológica (+ eficacia conservante)</td><td>—</td></tr>
+<tr><td><b>A.4</b></td><td>Impurezas, trazas, embalaje</td><td>Trazas de prohibidas</td></tr>
+<tr><td><b>A.5</b></td><td>Uso normal y razonablemente previsible</td><td>Exposición</td></tr>
+<tr><td><b>A.6</b></td><td>Exposición al producto</td><td>Exposición · población</td></tr>
+<tr><td><b>A.7</b></td><td>Exposición a las sustancias</td><td>Exposición → SED</td></tr>
+<tr><td><b>A.8</b></td><td>Perfil toxicológico + <span class="hl"><b>MoS</b></span></td><td>Peligro · PoD · analogía · BPL</td></tr>
+<tr><td><b>A.9</b></td><td>Efectos no deseados y graves no deseados</td><td>Poscomercialización</td></tr>
+<tr><td><b>A.10</b></td><td>Información sobre el producto</td><td>Voluntarios · otros ámbitos</td></tr>
+</table>
+<div class="mnem"><b>OJO examen:</b> la <b>descripción del método de fabricación</b> no va en el informe, va en el <b>expediente</b>.</div>
+</div>
+</div>
+
+<div class="card c-indigo">
+<div class="card-header">✍️ Parte B — Evaluación (juicio experto)</div>
+<div class="card-body">
+<div class="kv"><span class="k">B.1 Conclusión</span><span class="v">Seguridad frente al requisito general</span></div>
+<div class="kv"><span class="k">B.2 Etiquetado</span><span class="v"><b>Advertencias</b> e instrucciones de uso</span></div>
+<div class="kv"><span class="k">B.3 Razonamiento</span><span class="v">Analiza el MoS; justifica perfiles considerados o no; evaluación específica de <span class="hl2"><b>niños &lt; 3 años</b></span> e <span class="hl2"><b>higiene íntima externa</b></span></span></div>
+<div class="kv"><span class="k">B.4 Credenciales</span><span class="v">Nombre, dirección, prueba de cualificación, <b>fecha y firma</b></span></div>
+<p style="margin-top:6px"><b>Cualificación:</b> título universitario en <span class="hl3"><b>farmacia, toxicología, medicina</b></span> o disciplina similar, o estudios reconocidos como equivalentes por un Estado miembro.</p>
+<div class="mnem"><b>Clave:</b> con su <b>firma</b>, el evaluador <b>aprueba la parte B</b>.</div>
+</div>
+</div>
+<div class="section-divider">IV — EL EXPEDIENTE DE INFORMACIÓN</div>
+
+<div class="card c-purple full">
+<div class="card-header">🗂️ Expediente de información sobre el producto (<i>Product Information File</i>)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Contenido (5 elementos, actualizado cuando sea necesario)</h4>
+<ul>
+<li>a) Descripción del producto</li>
+<li>b) <b>Informe de seguridad</b>, con sus partes A y B</li>
+<li>c) Método de fabricación + <b>declaración de buenas prácticas de fabricación (BPF)</b></li>
+<li>d) Pruebas del efecto reivindicado (si procede)</li>
+<li>e) Información sobre experimentos en animales</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Custodia y disponibilidad</h4>
+<p>Conservación: <span class="hl"><b>10 años</b></span> desde el último lote introducido en el mercado.</p>
+<p style="margin-top:4px">A disposición de la <b>autoridad competente</b> del Estado miembro de custodia, en la dirección de la etiqueta, en <b>formato electrónico u otro</b>.</p>
+</div>
+</div>
+<div class="mnem"><b>Jerarquía documental:</b> expediente ⊃ informe de seguridad ⊃ partes A y B.</div>
+</div>
+</div>
+<div class="section-divider">V — REQUISITOS DE LENGUA Y ACCESIBILIDAD</div>
+
+<div class="card c-green">
+<div class="card-header">🌐 Requisitos de lengua (Reglamento + RD 85/2018)</div>
+<div class="card-body">
+<p><b>Regla UE:</b> la lengua del etiquetado obligatorio la fija cada <b>Estado miembro</b> donde el producto llega al usuario final.</p>
+<div class="kv"><span class="k">España</span><span class="v">Etiquetado y expediente custodiado en territorio español → en <span class="hl3"><b>español</b></span></span></div>
+<div class="kv"><span class="k">Excepción</span><span class="v">Documentación científica especializada: <b>francés o inglés</b></span></div>
+<div class="mnem"><b>Lógica:</b> los estudios de la parte A circulan en inglés; las advertencias de <b>B.2</b> llegan al consumidor en el etiquetado, en su idioma.</div>
+</div>
+</div>
+
+<div class="card c-amber">
+<div class="card-header">👁️ Accesibilidad — física y pública</div>
+<div class="card-body">
+<div class="kv"><span class="k">Física</span><span class="v">Menciones en recipiente y embalaje con caracteres <span class="hl"><b>indelebles, fácilmente legibles y visibles</b></span></span></div>
+<div class="kv"><span class="k">Pública</span><span class="v">La PR hace fácilmente accesibles la composición cualitativa y cuantitativa (<b>A.1</b>) y los efectos no deseados, graves o no (<b>A.9</b>)</span></div>
+<div class="mnem"><b>Límite:</b> sin perjuicio del <b>secreto comercial</b>.</div>
+</div>
+</div>
+
+<div class="card c-slate full">
+<div class="card-header">✅ Conclusión visual — la cadena de la seguridad</div>
+<div class="card-body">
+<ul>
+<li><b>PR</b> garantiza la evaluación caso por caso · <b>evaluador cualificado</b> la firma · <b>CCSC</b> evalúa ingredientes (anexos II a VI)</li>
+<li><b>PoD<sub>sys</sub></b> y <b>SED</b>, dos dosis internas → <b>MoS ≥ 100</b></li>
+<li><b>Informe del anexo I</b>: A.1–A.10 datos · B.1–B.4 juicio</li>
+<li><b>Expediente</b>: lo conserva <b>10 años</b> y lo pone a disposición de la autoridad</li>
+<li><b>Español</b> + legibilidad + acceso público → comprensible y controlable</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 94 ETGOA · Esquema visual de repaso · Fundamentado en el Reglamento (CE) 1223/2009, el Real Decreto 85/2018 y las Notas de orientación del CCSC (12.ª revisión).</p>
+</body>
+</html>

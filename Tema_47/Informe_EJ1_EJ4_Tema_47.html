@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 47 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 47 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Excipientes de uso farmacéutico. Agua para uso farmacéutico; tecnologías y procesos de producción. Normativa aplicable.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Química y Tecnología Farmacéutica</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido por palabra clave. Segundo, analiza el <b>EJ4</b> (caso práctico) e identifica las sub-preguntas que tocan el Tema 47. Tercero, comprueba si el modelo de examen permite responder a esas preguntas. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas con su tema dueño en la tabla de reparto.</p>
+<div class="note"><b>Construcción en dos tiempos.</b> El tema 47 no tenía modelo cuando se redactó este informe. Las partes 1, 2 y 3 se escribieron <b>antes</b> de redactar el modelo, porque son las que fijan el ámbito y el plan de contenido; las partes 4 y 5 —modelo de respuesta EJ4 y control de cobertura— se cierran <b>después</b>, sobre el modelo ya verificado.</div>
+<div class="src"><b>Barrido por ámbito declarado (fase 0.5).</b> Términos usados sobre los dos corpus: <i>excipiente, excipientes, agua purificada, agua para preparaciones inyectables, agua altamente purificada, ósmosis inversa, destilación, electrodesionización, carbono orgánico total, conductividad, endotoxina, pirógeno, agua para uso farmacéutico, water for injection, vapor de agua, lactosa, alcohol bencílico, declaración obligatoria, conservante, antioxidante, antimicrobiano, sacarosa, sorbitol, almidón, gelatina, excipiente novedoso, excipiente de origen animal, propilenglicol</i>. <b>113 aciertos</b>, clasificados uno a uno. Barrido complementario con <i>sistema de agua, vapor limpio, biopelícula, agua de proceso, agua potable, intercambio iónico, ultrafiltración, nanofiltración, funcionalidad, excipiente nuevo</i>: sin aciertos nuevos dentro del ámbito. <b>Lagunas heredadas:</b> ningún informe anterior atribuyó preguntas a este tema.</div>
+
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados y el segundo nombra dos objetos distintos —el agua y sus tecnologías de producción—, de modo que la rejilla queda en cuatro ejes más los transversales. «Normativa aplicable» no es un eje autónomo con preguntas propias: la norma se cita dentro de cada uno de los tres primeros, y así se refleja en el plan de contenido del modelo.</p>
+<div class="grid">
+<div class="card b"><h4>① Excipientes de uso farmacéutico</h4>Definición legal —<span class="hl">todo componente distinto del principio activo y del material de acondicionamiento</span>—, tipos y función. Calidad: monografía de la Farmacopea, <span class="hl">características relacionadas con la funcionalidad</span>, terceras farmacopeas y excipientes sin monografía. Documentación en el expediente: composición, desarrollo farmacéutico y <span class="hl2">control de excipientes (3.2.P.4)</span>, nunca 3.2.P.7. <span class="hl3">Excipiente nuevo</span> = se documenta como una sustancia activa. Promotores de la permeación en transdérmicos.</div>
+<div class="card a"><h4>② Conservantes y antioxidantes</h4>Su inclusión <span class="hl">necesita justificación especial</span> y la concentración ha de ser la más baja viable; nunca como alternativa a las normas de correcta fabricación. Prohibiciones tasadas: <span class="hl2">perfusiones, vías que dan acceso al líquido cefalorraquídeo e inyección retroocular</span>; en inyectables, sin conservante si el volumen de una dosis única supera <span class="hl">15 mL</span>. Especificación: identificación y contenido <b>a liberación</b> y también <b>a plazo de validez</b> para el conservante. Eficacia por el capítulo 5.1.3.</div>
+<div class="card t"><h4>③ Agua: grados y calidad mínima</h4>Los tres grados con monografía —<span class="hl">agua purificada (0008)</span>, <span class="hl">agua para preparaciones inyectables (0169)</span> y agua para preparación de extractos (2249)—; el <span class="hl2">agua altamente purificada quedó suprimida</span> y el agua de consumo humano no tiene monografía. Tabla de calidad mínima por producto: <span class="hl3">parenteral, biológico, hemofiltración, diálisis peritoneal e irrigación → agua para inyección</span>; <span class="hl3">oftálmico, nasal, ótico, cutáneo y oral → agua purificada</span>. La calidad se declara en la solicitud de autorización.</div>
+<div class="card p"><h4>④ Tecnologías y procesos de producción</h4>Agua purificada: destilación, intercambio iónico, ósmosis inversa <b>o cualquier otro método adecuado</b> a partir de agua de consumo humano. Agua para inyección: destilación <b>o</b> proceso equivalente —<span class="hl">ósmosis inversa de uno o dos pasos acoplada a electrodesionización, ultrafiltración o nanofiltración</span>—, con <span class="hl2">aviso previo a la autoridad de supervisión</span>. Almacenamiento y distribución: flujo turbulento, sin puntos muertos, <span class="hl3">circulación por encima de 70 °C</span>; sanitización y biopelículas; vigilancia continua de conductividad y carbono orgánico total.</div>
+<div class="card g"><h4>⑤ Transversales</h4>El código comunitario sobre medicamentos de uso humano y el texto refundido de la Ley de garantías; el <b>Reglamento sobre medicamentos veterinarios</b> para el ámbito animal; la <b>Farmacopea Europea</b> y la Real Farmacopea Española como código de calidad; las <b>normas de correcta fabricación</b> —anexo de estériles, parte de sustancias activas— y las <b>Directrices de 2015 sobre evaluación formal de riesgos</b> en excipientes. Guías de la Agencia Europea de Medicamentos sobre excipientes y sobre calidad del agua.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p class="legend">Haz clic en la opción que creas correcta.</p>
+<h3>Eje ① · Excipientes: concepto, calidad y expediente</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología · Q74 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a lo establecido en la «Guideline on Excipients in the Dossier for Application for Marketing Authorisation of a Medicinal Product», indique la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La compatibilidad entre excipientes y con la sustancia activa debe establecerse durante el desarrollo farmacéutico</button>
+<button data-correct="1" onclick="qz(this)">B) La información sobre los excipientes utilizados en un medicamento se debe proporcionar en la sección 3.2.P.7 del dosier de registro</button>
+<button onclick="qz(this)">C) La inclusión y la cantidad añadida de conservantes antimicrobianos o antioxidantes en un medicamento necesita ser justificada</button>
+<button onclick="qz(this)">D) Para avalar el uso de un nuevo excipiente se debe remitir toda la información referente al mismo, como si se tratara de una sustancia activa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La guía enumera las secciones donde vive la información de excipientes; la sección de envase y cierre no es una de ellas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q73 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las Directrices de 19 de marzo de 2015 sobre la evaluación formal de riesgos a efectos de determinar las prácticas correctas de fabricación apropiadas para los excipientes de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El procedimiento de evaluación y gestión de riesgos de los excipientes debe incorporarse en el sistema de calidad farmacéutica del titular de la autorización de fabricación</button>
+<button data-correct="1" onclick="qz(this)">B) Serán de aplicación para excipientes y sustancias activas añadidas para estabilizar los principios activos que no pueden existir por sí mismos</button>
+<button onclick="qz(this)">C) En lo que respecta a la utilización y la función de cada excipiente, el titular de la autorización de fabricación debe tener en cuenta la ingesta diaria de excipiente por el paciente</button>
+<button onclick="qz(this)">D) El titular de la autorización de fabricación deberá garantizar que se apliquen las prácticas correctas de fabricación que se hayan determinado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El capítulo de ámbito de las Directrices excluye expresamente un supuesto. Merece la pena leerlo antes que la lista de factores.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q73 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a las directrices para la evaluación del riesgo para determinar las normas de correcta fabricación apropiadas para excipientes para medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La evaluación de riesgo es un ejercicio de uso interno del fabricante del medicamento y no debe ser compartido con terceras partes</button>
+<button onclick="qz(this)">B) Entre los factores a tener en cuenta por el fabricante se encuentra las impurezas procedentes de las materias primas</button>
+<button onclick="qz(this)">C) Las directrices son de aplicación a excipientes de medicamentos de uso humano</button>
+<button onclick="qz(this)">D) Estas directrices no aplican a las sustancias añadidas para estabilizar sustancias activas que no pueden existir por sí solas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La documentación se conserva para que los inspectores la revisen, y las Directrices animan además a un uso concreto de esa información fuera de la empresa.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q72 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA con respecto a factores a tener en cuenta por el fabricante del medicamento para determinar las buenas prácticas de fabricación aplicables a los excipientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Riesgo de transmisión de encefalopatía espongiforme</button>
+<button onclick="qz(this)">B) Las impurezas procedentes de las materias primas</button>
+<button onclick="qz(this)">C) La estabilidad del excipiente</button>
+<button data-correct="1" onclick="qz(this)">D) Su posible uso fraudulento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las Directrices sí cuentan el fraude entre los factores, pero como historial del excipiente: «cualquier defecto de calidad o adulteración fraudulenta», ya registrados a nivel global o de empresas locales. Compara esa redacción palabra por palabra con cada opción: el tribunal suele alterar un solo término de un factor real.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q71 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes elementos NO forma parte de la evaluación de riesgo para determinar las buenas prácticas de fabricación para los excipientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La estabilidad del excipiente</button>
+<button onclick="qz(this)">B) Las impurezas procedentes de las materias primas</button>
+<button onclick="qz(this)">C) La garantía de esterilidad de aquellos excipientes sobre los que se afirma que son estériles</button>
+<button data-correct="1" onclick="qz(this)">D) La caducidad del excipiente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La lista de diez factores de riesgo se memoriza mejor por parejas; una de las opciones se le parece mucho a otra que sí está.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q53 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, indicar cuál de las siguientes definiciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Principio activo: Toda sustancia componente de un medicamento que se adiciona a él para facilitar la formulación galénica del producto</button>
+<button onclick="qz(this)">B) Fórmula magistral: El medicamento destinado a un paciente individualizado, preparado por un farmacéutico, o bajo su dirección, para cumplimentar expresamente una prescripción facultativa detallada de los principios activos que incluye, según las normas de correcta elaboración y control de calidad establecidas al efecto</button>
+<button onclick="qz(this)">C) Preparado oficinal: Aquel medicamento elaborado según las normas de correcta elaboración y control de calidad establecidas al efecto y garantizado por un farmacéutico o bajo su dirección, enumerado y descrito por el Formulario Nacional</button>
+<button onclick="qz(this)">D) Excipiente: Todo componente de un medicamento distinto del principio activo y del material de acondicionamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una de las definiciones ha cambiado de sujeto: describe al excipiente con el nombre del principio activo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología · Q70 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Como parte de los estudios de desarrollo farmacéutico de un producto se realizan estudios de compatibilidad entre:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La sustancia activa y los excipientes incluidos en la formulación</button>
+<button onclick="qz(this)">B) La formulación del producto y el envase primario</button>
+<button data-correct="1" onclick="qz(this)">C) La sustancia activa y otras sustancias activas con la misma indicación autorizada, que pueden administrarse de manera concomitante</button>
+<button onclick="qz(this)">D) Las sustancias activas en combinaciones a dosis fija</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La compatibilidad se estudia dentro de la formulación y con su envase, no entre medicamentos distintos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q92 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a los sistemas transdérmicos, la permeabilidad de la piel puede aumentarse con el empleo de promotores, que deben tener alguna de las siguientes características:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ser farmacológicamente activos</button>
+<button data-correct="1" onclick="qz(this)">B) Compatibilidad físico-química con el principio activo y resto de excipientes</button>
+<button onclick="qz(this)">C) No disolver el principio activo para garantizar su absorción</button>
+<button onclick="qz(this)">D) Contar con una acción sensibilizante del tejido donde se aplica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Los promotores de la permeación tienen anexo propio en la guía de excipientes: modifican la barrera del estrato córneo y su necesidad y cantidad se justifican con estudios de permeación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q74 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes elementos NO forma parte de la evaluación de riesgo para determinar las buenas prácticas de fabricación para los excipientes, según las directrices de la Comisión:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Riesgo de transmisión de encefalopatía espongiforme</button>
+<button onclick="qz(this)">B) Riesgo de contaminación microbiológica</button>
+<button data-correct="1" onclick="qz(this)">C) Riesgo de migración de contaminantes del material de envasado</button>
+<button onclick="qz(this)">D) Riesgo por la complejidad de la cadena de suministro</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Conservantes antimicrobianos y antioxidantes</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología · Q74 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con el empleo de conservantes en un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La concentración utilizada de un conservante debe ser la más baja posible</button>
+<button onclick="qz(this)">B) La eficacia de un conservante antimicrobiano se evalúa durante el desarrollo y el plazo de validez del medicamento</button>
+<button onclick="qz(this)">C) Los conservantes antimicrobianos no deben emplearse en medicamentos destinados a ser utilizados por cualquier vía de administración que den acceso al líquido cefalorraquídeo</button>
+<button data-correct="1" onclick="qz(this)">D) Los conservantes antimicrobianos se utilizan como una alternativa a las buenas prácticas de fabricación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La frase que desmiente la opción falsa está literalmente en el anexo de conservantes de la guía de excipientes.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química y Tecnología · Q78 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Para soluciones orales que necesitan en su composición un conservante, indique lo correcto:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo se requiere incluir en especificaciones un criterio de aceptación para el ensayo de pH</button>
+<button data-correct="1" onclick="qz(this)">B) Se debe establecer en la especificación un criterio de aceptación para el contenido en conservante</button>
+<button onclick="qz(this)">C) No es necesario establecer en la especificación un criterio de aceptación para el contenido en conservante</button>
+<button onclick="qz(this)">D) Las soluciones orales no pueden contener conservantes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología · Q75 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un medicamento se utiliza el butilhidroxitolueno como excipiente. ¿Al establecer la especificación del producto terminado debería tenerse en cuenta la utilización de este antioxidante?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No, no es necesario incluir un ensayo de identificación y cuantificación de los excipientes en las especificaciones del medicamento</button>
+<button onclick="qz(this)">B) Sí, las especificaciones del medicamento a liberación y a plazo de validez deben incluir un ensayo de identificación y cuantificación del antioxidante</button>
+<button data-correct="1" onclick="qz(this)">C) Sí, las especificaciones del medicamento a liberación deben incluir un ensayo de identificación y cuantificación del antioxidante</button>
+<button onclick="qz(this)">D) Sí, las especificaciones del medicamento a plazo de validez deben incluir un ensayo de identificación y cuantificación del antioxidante</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Aquí está el matiz más rentable del eje: el conservante y el antioxidante no reciben el mismo trato en la especificación a plazo de validez.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q95 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA sobre el uso de conservantes antimicrobianos descrito en la monografía 0520 «Parenteral preparations» de la Farmacopea Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Salvo que esté justificado y autorizado, las preparaciones intravítreas no contienen conservantes añadidos</button>
+<button data-correct="1" onclick="qz(this)">B) Salvo justificación, no se añaden conservantes a las inyecciones cuando el volumen que se inyecta en una única dosis sobrepasa 10 ml</button>
+<button onclick="qz(this)">C) Las infusiones no contienen conservantes añadidos</button>
+<button onclick="qz(this)">D) En el etiquetado de las preparaciones parenterales debe figurar el nombre y la concentración de cualquier conservante añadido</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El volumen umbral de la monografía no es el que dice la opción falsa. La revisión posterior de la 0520 tocó el ensayo de pirógenos, no esta regla.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología · Q84 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto a los aspectos a considerar durante el desarrollo de una solución para perfusión:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La tonicidad, ya que suele ajustarse a la de la sangre</button>
+<button onclick="qz(this)">B) Las emulsiones para perfusión no pueden mostrar ninguna evidencia de separación de fases</button>
+<button data-correct="1" onclick="qz(this)">C) Si la formulación contiene un conservante antimicrobiano, debe demostrarse la eficacia del conservante siguiendo la Farmacopea Europea (5.1.3)</button>
+<button onclick="qz(this)">D) Debe satisfacer el ensayo de endotoxinas bacterianas de Farmacopea Europea (2.6.14) o, cuando esté justificado y autorizado, el ensayo de pirógenos de Farmacopea Europea (2.6.8)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La opción falsa parte de una premisa imposible: la propia definición de esa forma farmacéutica la desmiente.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q69 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el uso de conservantes en la fabricación de un medicamento, indique cuál es la afirmación VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) En el caso de preparaciones orales con un alto contenido de azúcares, el test de eficacia del conservante se debe realizar con Zygosaccharomyces rouxii</button>
+<button onclick="qz(this)">B) En el desarrollo farmacéutico del medicamento se incluirá una evaluación de experto del riesgo del uso del conservante en distintas poblaciones</button>
+<button onclick="qz(this)">C) A los conservantes que desaparecen durante el plazo de validez no les es de aplicación la guía de declaración de excipientes en el etiquetado y prospecto</button>
+<button onclick="qz(this)">D) Las soluciones parenterales no pueden contener conservantes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q65 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se desarrolla un medicamento que incluye en su composición un antioxidante. ¿Cuál de las siguientes afirmaciones es FALSA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los antioxidantes sólo deben incluirse en una formulación si se ha probado que su uso es inevitable</button>
+<button onclick="qz(this)">B) Se deberá demostrar la compatibilidad física y química del antioxidante con el resto de los componentes de la formulación</button>
+<button onclick="qz(this)">C) La eficacia del antioxidante debe ser evaluada en el medicamento, en condiciones que simulan su uso, mediante la medición del nivel de degradación del producto, con y sin oxidantes</button>
+<button data-correct="1" onclick="qz(this)">D) Si el uso del antioxidante está adecuadamente justificado no es necesario incluir un ensayo de identificación del mismo en las especificaciones del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Agua para uso farmacéutico: grados y calidad mínima</h3>
+<p class="legend">Nueve preguntas de cuatro convocatorias y de tres áreas distintas repiten el mismo contenido. Es el bloque más rentable del tema.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q73 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De acuerdo con la «Guideline on the quality of water for pharmaceutical use», qué tipo de agua debe utilizarse para la fabricación de formas farmacéuticas parenterales:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agua altamente purificada</button>
+<button onclick="qz(this)">B) Agua purificada obtenida por destilación</button>
+<button onclick="qz(this)">C) Agua purificada obtenida por ósmosis inversa</button>
+<button data-correct="1" onclick="qz(this)">D) Agua para inyección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una de las opciones nombra un grado que ya no existe en la Farmacopea. Saberlo resuelve varias preguntas de esta serie.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología · Q76 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía EMA/CHMP/CVMP/QWP/496873/2018 «Guideline on the quality of water for pharmaceutical use», la calidad mínima aceptable para el agua como excipiente en un medicamento oftálmico es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Agua purificada</button>
+<button onclick="qz(this)">B) Agua para inyección</button>
+<button onclick="qz(this)">C) Agua potable</button>
+<button onclick="qz(this)">D) Agua altamente purificada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Estéril no equivale a parenteral: la tabla de productos estériles reparte el grado de agua entre dos categorías distintas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología · Q76 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se está desarrollando un colirio en solución. ¿Cuál es la calidad mínima aceptable de agua que podría utilizarse como excipiente?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agua potable</button>
+<button data-correct="1" onclick="qz(this)">B) Agua purificada</button>
+<button onclick="qz(this)">C) Agua destilada</button>
+<button onclick="qz(this)">D) Agua para inyección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La misma regla que la anterior, con la forma farmacéutica nombrada en vez de la vía.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q87 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la «Guideline on the quality of water for pharmaceutical use», ¿qué tipo de agua debe utilizarse para la fabricación de formas farmacéuticas parenterales?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agua potable</button>
+<button onclick="qz(this)">B) Agua altamente purificada</button>
+<button onclick="qz(this)">C) Agua purificada</button>
+<button data-correct="1" onclick="qz(this)">D) Agua para inyección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología · Q75 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la «Guideline on the quality of water for pharmaceutical use», ¿qué tipo de agua debe utilizarse para la fabricación de formas farmacéuticas parenterales?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agua potable</button>
+<button onclick="qz(this)">B) Agua altamente purificada</button>
+<button onclick="qz(this)">C) Agua purificada</button>
+<button data-correct="1" onclick="qz(this)">D) Agua para inyección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Idéntica a la de Inspección del mismo año: la pregunta viaja entre áreas sin cambiar una coma.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q89 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el agua para uso farmacéutico, la «Guideline on the quality of water for pharmaceutical use» recoge que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Farmacopea Europea proporciona estándares de calidad para el agua potable, agua para inyección, agua purificada y agua para la preparación de extractos</button>
+<button onclick="qz(this)">B) El agua para inyección se empleará para productos de administración parenteral a excepción de la diálisis peritoneal</button>
+<button data-correct="1" onclick="qz(this)">C) La calidad del agua empleada en las diferentes etapas de la fabricación de sustancias activas y medicamentos se deberá indicar en la solicitud de autorización de comercialización</button>
+<button onclick="qz(this)">D) En ningún caso se empleará agua purificada para la fabricación de soluciones de diálisis</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres de las cuatro opciones se caen por un detalle concreto: cuántos grados tienen monografía, qué pasa con la diálisis peritoneal y qué agua admite la monografía 0008 para soluciones de diálisis.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q85 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al agua para uso farmacéutico, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El grado del agua utilizada debe tener en cuenta la naturaleza y el uso previsto del producto terminado</button>
+<button data-correct="1" onclick="qz(this)">B) La Farmacopea Europea establece estándares de calidad para agua de consumo humano</button>
+<button onclick="qz(this)">C) La validación y cualificación de agua purificada son una parte fundamental de las Normas de Correcta Fabricación (NCF) y forman parte integral de las inspecciones de NCF</button>
+<button onclick="qz(this)">D) Se requiere WFI para aquellos productos destinados a la administración parenteral</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q89 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al agua para uso farmacéutico, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El grado del agua utilizada debe tener en cuenta la naturaleza y el uso previsto del producto terminado</button>
+<button data-correct="1" onclick="qz(this)">B) La Farmacopea Europea no establece estándares de calidad</button>
+<button onclick="qz(this)">C) La validación y cualificación de agua purificada son una parte fundamental de las Normas de Correcta Fabricación (NCF) y forman parte integral de las inspecciones de NCF</button>
+<button onclick="qz(this)">D) Se requiere agua para preparaciones inyectables (WFI) para aquellos productos destinados a la administración parenteral</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Variante del año anterior con la opción falsa reformulada: en 2022A negaba solo el agua de consumo humano; aquí niega la existencia de estándares.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q71 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Para qué tipo de calidad de agua la Farmacopea Europea no tiene estándar?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agua para preparaciones inyectables</button>
+<button data-correct="1" onclick="qz(this)">B) Agua potable</button>
+<button onclick="qz(this)">C) Agua para preparación de extractos</button>
+<button onclick="qz(this)">D) Agua para cromatografía</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Tecnologías y procesos de producción</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química y Tecnología · Q76 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo al apartado de Producción de la monografía 0008 de Farmacopea Europea, el agua purificada a granel puede obtenerse:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Únicamente por destilación</button>
+<button onclick="qz(this)">B) Únicamente por destilación o por intercambio iónico</button>
+<button onclick="qz(this)">C) Únicamente por destilación o por ósmosis reversa</button>
+<button data-correct="1" onclick="qz(this)">D) Por destilación, por intercambio iónico y por ósmosis reversa o por cualquier otro método que cumpla con la regulación sobre consumo humano establecido por la Autoridad Competente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La monografía del agua purificada es abierta en cuanto al método; la del agua para inyección, no. Conviene no cruzarlas.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q72 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El límite de endotoxinas bacterianas establecido por la Farmacopea Europea para el agua para inyección es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 0,25 U l / mL</button>
+<button onclick="qz(this)">B) 0,0 U l / mL</button>
+<button onclick="qz(this)">C) 0 U l / mL</button>
+<button onclick="qz(this)">D) 0,22 U l / mL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto por tema: las descartadas y quién las cubre</h3>
+<p>El barrido devolvió 113 aciertos. Los que caen bajo un título vecino se anotan aquí con el <b>número de su tema dueño</b> y con el veredicto de si aquel modelo las cubre.</p>
+<table>
+<tr><th>Pregunta</th><th>Materia que mide</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr>
+<tr><td>2022·Quim·Q93; 2024·Quim·Q63; ; 2023·EvalCli·Q74, Q75; 2022A·Quim·Q75; 2023·Quim·Q92</td><td>Excipientes de declaración obligatoria, su lugar en la ficha técnica y en el etiquetado</td><td>27 — ficha técnica, etiquetado y prospecto</td><td>Sí en el concepto y la lista armonizada · los ejemplos concretos (manitol, sorbitol) no figuran · <span class="tag gap">laguna menor</span></td></tr>
+<tr><td>2024·Quim·Q51; 2022·Quim·Q70</td><td>Estructura del módulo 3 y contenido de la sección de desarrollo farmacéutico</td><td>22 — expediente de registro y documento técnico común</td><td>Sí</td></tr>
+<tr><td>2022A·Insp·Q53</td><td>Materiales de partida: cadena de suministro, certificado de análisis y ensayo de identificación de cada lote</td><td>69 — normas de correcta fabricación, requisitos básicos</td><td>Sí</td></tr>
+<tr><td>2024·Insp·Q88</td><td>Contenido de las especificaciones de la Real Farmacopea Española</td><td>43 — Farmacopea Europea y otras farmacopeas</td><td>Sí en el concepto</td></tr>
+<tr><td>2024·MedVet·Q53; 2022·MedVet·Q129; 2024·MedVet·Q52</td><td>Definiciones del Reglamento sobre medicamentos veterinarios y calificación del medicamento en investigación veterinario</td><td>21 y 15 — autorización y ensayos clínicos veterinarios</td><td>Sí</td></tr>
+<tr><td>2023·Insp·Q96; 2024·Quim·Q84; 2022A·Quim·Q84; 2024·Insp·Q92; ; 2024·Quim·Q86, Q129</td><td>Bases de emulsión, semisólidos cutáneos, parches transdérmicos y especificaciones de formas parenterales y nasales</td><td>53 — formas semisólidas y líquidas</td><td>Sí</td></tr>
+<tr><td>2024·MedVet·Q88</td><td>Periodo de validez en uso de estériles multidosis tras la primera apertura</td><td>50 — estudios de estabilidad</td><td>No · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2023·Quim·Q73; 2024·Quim·Q73; 2023·MedVet·Q84</td><td>Guía de esterilización de medicamentos, sustancias activas, excipientes y acondicionamientos primarios</td><td>70 — fabricación de estériles y procesos de esterilización</td><td>Sí</td></tr>
+<tr><td>; 2023·Quim·Q117; 2024·Quim·Q68</td><td>Definición de impureza, espectrofotometría de infrarrojo y fluorescencia de rayos X</td><td>51 y 54 — impurezas y técnicas analíticas de control</td><td>Sí</td></tr>
+<tr><td>2022A·MedBio·Q54, Q59, Q62, Q126; 2022·MedBio·Q90, Q129; 2023·MedBio·Q77, Q88, Q90, Q95, Q97; 2024·MedBio·Q76, Q77, Q87, Q88, Q96, Q97</td><td>Seguridad viral, comparabilidad, impurezas y especificaciones de medicamentos biotecnológicos</td><td>45, 32 y 55 — seguridad viral, biosimilares y biológicos de uso humano</td><td>Sí</td></tr>
+<tr><td>2022·EvalSust·Q58; 2025·Garantías·Q120; 2024·EvalSust·Q101; 2022·EvalSust·Q105</td><td>Autorización de sustancias químicas y tipos de producto biocida</td><td>96 y 97 — sustancias químicas y biocidas</td><td>Sí</td></tr>
+<tr><td>2022·ProdSan·Q97, Q98, Q112; 2022A·ProdSan·Q101, Q104, Q105, Q127; 2023·ProdSan·Q92, Q101, Q105; 2024·ProdSan·Q93, Q95, Q104, Q105, Q109, Q130; 2022A·Insp·Q59, Q89; 2023·Insp·Q60</td><td>Conservantes en productos cosméticos: lista positiva, evaluación del riesgo microbiológico y reivindicaciones</td><td>93 y 95 — calidad microbiológica y seguridad de los cosméticos</td><td>Sí</td></tr>
+<tr><td>2022·MedBio·Q115, Q128; 2023·MedBio·Q128; 2024·MedBio·Q115; 2022A·MedBio·Q87</td><td>Ensayo de endotoxinas bacterianas y calidad microbiológica de no estériles</td><td>46 — control de la esterilidad y calidad microbiológica</td><td>Sí</td></tr>
+<tr><td>2025·Garantías·Q64, Q92; 2023·EvalCli·Q120; 2024·FV·Q73; 2022A·Quim·Q52; 2022·MedBio·Q83; 2024·MedVet·Q63, Q66, Q94, Q106, Q107, Q113, Q115; 2023·MedVet·Q64, Q93, Q95, Q100, Q107, Q109; 2022·MedVet·Q72, Q108, Q115; 2022A·MedVet·Q130; 2022A·EvalCli·Q112; 2023·MedBio·Q120; 2024·MedBio·Q71, Q120; ; ; 2022·Quim·Q59; 2024·MedVet·Q84; 2022·MedVet·Q89</td><td>Aciertos por coincidencia de una palabra suelta —«conservante», «antimicrobiano», «excipiente» dentro de otra materia—: toxicidad reproductiva, evaluación de tecnologías sanitarias, farmacovigilancia, inmunológicos veterinarios, procesos estándar y no estándar</td><td>Diversos</td><td>Ruido del barrido · no se reasignan</td></tr>
+</table>
+<div class="note"><b>Un solape que no se reparte.</b> Las preguntas sobre <b>excipientes de declaración obligatoria</b> miden la lista armonizada del etiquetado y pertenecen al tema 27, pero la <b>definición de excipiente</b> y su régimen de calidad son de este tema. El deslinde adoptado: aquí se define el excipiente, se fija su calidad y se documenta en el expediente; el tema 27 dice cuáles se declaran al paciente y con qué advertencia. El modelo del tema 47 remite a esa lista sin reproducirla.</div>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Los casos del área de Química y Tecnología Farmacéutica recorren un expediente de registro completo, y el tema 47 nunca ocupa el caso entero. Aparece por dos puertas: la documentación que hay que aportar de un <b>excipiente nuevo</b> y el tratamiento de <b>conservantes y antioxidantes</b> en la especificación. El eje del agua, muy preguntado en el test, <b>no ha aparecido todavía</b> en ninguna sub-pregunta del cuarto ejercicio.</p>
+<div class="case-head">
+<h3>2022A · Medicamentos Biológicos y Biotecnológicos · vacuna de ARN mensajero</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<ul>
+<li><b>Pregunta 3 — dentro del tema (eje ①).</b> Dos de los excipientes de la vacuna se consideran excipientes nuevos; pide qué documentación del módulo de calidad se espera presentar para su evaluación en la solicitud de autorización de comercialización.</li>
+<li><b>Fuera:</b> materiales de partida de la vacuna y consideración del ARN mensajero y de los lípidos de la nanopartícula (temas 55 y 66); revisión continua de la Agencia Europea de Medicamentos (tema 23).</li>
+</ul>
+<div class="case-head">
+<h3>2024 · Medicamentos Biológicos y Biotecnológicos · Nagar-antiHIV, suspensión oral multidosis</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<ul>
+<li><b>Pregunta 7.a — dentro del tema (eje ②).</b> El solicitante propone recoger en la especificación del producto terminado solo la <b>identificación</b> del conservante antimicrobiano y del antioxidante; pregunta si basta.</li>
+<li><b>Pregunta 7.b — dentro del tema (eje ②).</b> Justifica el conservante como medida de precaución; pregunta si es razonable y qué estudios de soporte necesita.</li>
+<li><b>Fuera:</b> especificaciones del principio activo por vía de administración y control de sustancias relacionadas (temas 51 y 22); registro de un anticuerpo monoclonal (tema 55).</li>
+</ul>
+<div class="case-head">
+<h3>Casos del área propia (2022, 2023 y 2024 · Química y Tecnología Farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2023</a>
+</div>
+<p>Los tres casos del área propia recorren el módulo 3 de un genérico —certificado de conformidad, disolventes residuales, impurezas elementales, validación de métodos, estabilidad, nitrosaminas, patrones de referencia—. Ninguna sub-pregunta cae dentro del tema 47: el excipiente aparece nombrado en las tablas de composición, pero lo que se pide evaluar pertenece a los temas 43, 48, 50, 51 y 54. Se listan aquí para dejar constancia de que se revisaron uno a uno.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="case-head">
+<h3>2022A · Medicamentos Biológicos · vacuna de ARN mensajero frente al virus respiratorio sincitial</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  El laboratorio A.T.L.E.T.I. Biotech, ficticio, desarrolla una <b>vacuna de ARN mensajero</b> frente al virus respiratorio sincitial y pide asesoría científica para su plan de calidad. El ARN mensajero codifica la proteína F del virus y se obtiene por transcripción in vitro a partir de un plásmido linealizado; se administra <b>encapsulado en una nanopartícula formada por cuatro lípidos distintos</b>.
+</div>
+<h4>P3 · Documentación del módulo de calidad de dos excipientes nuevos</h4>
+<div class="ans">
+<p>Un excipiente nuevo es el que se emplea por primera vez en un medicamento o por una nueva vía de administración, sea una entidad química nueva o una conocida sin uso previo en humanos o por esa vía; en esta vacuna, los lípidos sin uso previo por vía intramuscular. Se aportan todos los detalles de fabricación, caracterización y control en el formato de una sustancia activa, en la sección de control de excipientes del módulo de calidad y con remisiones cruzadas a los datos de seguridad:</p>
+<ul>
+<li><b>Identidad y uso.</b> Descripción detallada del excipiente, su función y sus condiciones de uso; si es complejo o una mezcla, su composición cualitativa y cuantitativa.</li>
+<li><b>Antecedentes.</b> Datos bibliográficos de química y de toxicología, campo en que ya se emplea, disposiciones sobre aditivos alimentarios y especificaciones internacionales aplicables.</li>
+<li><b>Documentación química.</b> Origen con nombre y dirección del fabricante, esquema de fabricación y purificación, estructura, propiedades fisicoquímicas con ensayos de identificación y pureza, métodos de análisis validados con resultados de lotes, contaminación, sustancias extrañas, disolventes residuales.</li><li><b>Estabilidad.</b> Datos como los de una sustancia activa, conforme a la guía ICH Q1A de estabilidad de nuevas sustancias activas y productos.</li>
+<li><b>Especificación propia.</b> Sin monografía, se construye con características físicas, ensayos de identificación, ensayos de pureza con límites totales e individuales, valoración o ensayos límite con sus parámetros de validación y ensayos de los parámetros que influyan en el comportamiento de la forma farmacéutica.</li>
+<li><b>Seguridad.</b> Los datos toxicológicos correspondientes a la forma farmacéutica y a la vía de administración se presentan en el módulo de seguridad.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía EMEA/CHMP/QWP/396951/2006 de la Agencia Europea de Medicamentos sobre los excipientes en el expediente de solicitud de autorización de comercialización (definiciones, excipientes nuevos y especificaciones) · Guía EMA/CHMP/BWP/82416/2025 de la Agencia Europea de Medicamentos sobre la calidad de las vacunas de ARNm, en borrador (control de excipientes).</div>
+</div>
+<div class="case-head">
+<h3>2024 · Medicamentos Biológicos · Nagarlabs, suspensión oral multidosis Nagar-antiHIV</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  Nagarlabs solicita autorización para <b>Nagar-antiHIV</b>, antiviral desarrollado en dos formulaciones, una inyectable y una <b>suspensión oral multidosis</b>. En esta última el solicitante incluye <b>un conservante antimicrobiano y un antioxidante</b> y consulta a la Agencia sobre su control y su justificación.
+</div>
+<h4>P7 · Antioxidante y conservante: especificación y justificación</h4>
+<div class="ans">
+<p><b>a) Identificación y contenido en la especificación.</b></p>
+<p>La identificación sola resulta insuficiente. La especificación de liberación del medicamento debe incluir, <b>para cada antioxidante y para cada conservante antimicrobiano</b>, un ensayo de identificación <b>y</b> una determinación del contenido con sus criterios de aceptación y límites. Además, la <b>especificación a plazo de validez</b> debe incluir límites para el conservante antimicrobiano, de modo que su contenido se vigile a lo largo del periodo de validez y se mantenga por encima del nivel desafiado en el ensayo de eficacia conservante. Para el antioxidante, la ausencia de identificación y contenido a plazo de validez tendría que justificarse con datos de lote o con datos de estabilidad en uso que demuestren que queda antioxidante suficiente durante todo el periodo de validez.</p>
+<p><b>b) Justificación del conservante.</b></p>
+<p>La justificación por precaución no se sostiene. La inclusión de un conservante antimicrobiano <b>necesita justificación especial</b>: siempre que sea posible debe evitarse, la concentración empleada ha de ser la más baja viable y <b>en ningún caso puede emplearse como alternativa a las normas de correcta fabricación</b>, que es exactamente lo que significa añadirlo «por precaución». Lo que sí justifica su presencia es el riesgo real de proliferación microbiana durante el uso normal del producto por el paciente, que en una suspensión acuosa oral multidosis con retiradas sucesivas es un riesgo tangible.</p>
+<p>Los estudios de soporte son tres y distintos entre sí.</p>
+<ul>
+<li><b>Necesidad.</b> Se demuestra que la preparación no tiene por sí misma actividad antimicrobiana adecuada, y que el sistema de envase y cierre no impide la entrada de microorganismos.</li>
+<li><b>Eficacia conservante.</b> Ensayo del capítulo de eficacia de la conservación antimicrobiana de la Farmacopea Europea, que desafía la preparación —siempre que sea posible en su envase final— con un inóculo prescrito de microorganismos, la mantiene a temperatura prescrita y cuenta los supervivientes a intervalos determinados; los criterios se expresan como reducción logarítmica. Se evalúa durante el desarrollo y al final del periodo de validez propuesto, y en un multidosis no sólido también <b>en condiciones que simulan las de uso</b>, siguiendo las recomendaciones de dosificación de la ficha técnica.</li>
+<li><b>Seguridad del conservante.</b> Se avala con datos bibliográficos o experimentales, salvo que se trate de un conservante bien conocido empleado a la misma concentración y por la misma vía.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> guía sobre excipientes en el expediente de solicitud de autorización de comercialización de un medicamento, apartados de control del producto terminado y de estabilidad · guía sobre excipientes en el expediente de solicitud de autorización de comercialización de un medicamento, anexo de antioxidantes y conservantes antimicrobianos; capítulo 5.1.3 de la Farmacopea Europea, eficacia de la conservación antimicrobiana.</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas? (control de cobertura)</h2>
+<p>Se comprobó una a una, sobre el modelo verificado, la respondibilidad de las 25 preguntas del ámbito y de las tres sub-preguntas EJ4.</p>
+<table>
+<tr><th>Bloque</th><th>Preguntas</th><th>Veredicto</th></tr>
+<tr><td>Eje ① · excipientes, calidad y expediente</td><td>2022·Quim·Q74; 2024·Insp·Q73; 2022·Insp·Q72; 2022A·Insp·Q71; 2022A·MedVet·Q53; 2024·Quim·Q70; 2023·Insp·Q92</td><td>Cubiertas por las secciones 1, 2 y 4 del modelo</td></tr>
+<tr><td>Eje ① · evaluación formal de riesgos</td><td>2023·Insp·Q73</td><td><b>Se añadió</b>: la sección 4 cerraba en la conservación del expediente para los inspectores y no decía que la información pertinente conviene compartirla con el fabricante del excipiente, que es justo lo que la opción falsa niega. Se incorporó al párrafo de cierre de esa sección, comprimiendo la frase anterior</td></tr>
+<tr><td>Eje ② · conservantes y antioxidantes</td><td>2024·Quim·Q74; 2022A·Quim·Q78; 2023·Quim·Q75; ; 2024·Insp·Q95; 2023·Quim·Q84</td><td>Cubiertas por la sección 3</td></tr>
+<tr><td>Eje ③ · agua, grados y calidad mínima</td><td>2025·Garantías·Q73; ; 2024·Quim·Q76; 2023·Quim·Q76; 2022·Insp·Q87; 2022·Quim·Q75; 2024·Insp·Q89; 2022A·Insp·Q85; 2023·Insp·Q89</td><td>Cubiertas por la sección 5, incluidas las cuatro opciones de 2024·Insp·Q89</td></tr>
+<tr><td>Eje ④ · tecnologías y procesos</td><td>2022A·Quim·Q76; </td><td>Cubiertas por la sección 6</td></tr>
+<tr><td>EJ4</td><td>2022A·MedBio P3; 2024·MedBio P7.a y P7.b</td><td>Cubiertas por las secciones 2 y 3; las tres respuestas se apoyan solo en material presente en el modelo</td></tr>
+</table>
+<p>El anexo de límites de las monografías del agua no se amplió: ninguna pregunta del ámbito exige una cifra que no esté ya en él.</p>
+<div class="gapbox">
+<h4>Lagunas detectadas en otros temas</h4>
+<p>Aparecieron al aplicar la regla del dueño sobre las descartadas.</p>
+<ul>
+<li><b>Tema 50 · estudios de estabilidad.</b> La pregunta 2024·MedVet·Q88, sobre el <b>periodo de validez en uso tras la primera apertura</b> de un estéril multidosis veterinario, cae bajo su título y su modelo no la cubre.</li>
+<li><b>Tema 27 · ficha técnica, etiquetado y prospecto.</b> Su modelo explica el concepto de excipiente de declaración obligatoria y la lista armonizada, pero solo cita un ejemplo. Las preguntas 2022·Quim·Q93, 2024·Quim·Q63 y  piden identificar cuál de cuatro excipientes concretos es de declaración obligatoria (manitol, lactosa, sorbitol): laguna menor de ejemplos.</li>
+</ul>
+</div>
+<div class="note"><b>Nota de construcción.</b> Este informe se hizo en dos tiempos. El primero —mapa de ejes, análisis EJ1 con la tabla de reparto y mapa EJ4— cerró la fase 0 y de él salió el plan de contenido del modelo. El segundo —modelo de respuesta EJ4 y control de cobertura— se escribió sobre el modelo ya verificado. El juicio de ámbito del primer tiempo no se reabrió y ninguna frontera se movió.</div>
+<footer>Informe EJ1/EJ4 · Tema 47 ETGOA · cerrado en dos tiempos el 3 de septiembre de 2026 · fuentes: exámenes oficiales EJ1/EJ4 y plantillas de respuestas, guía sobre excipientes en el expediente de registro, Directrices sobre la evaluación formal de riesgos en excipientes, guía sobre la calidad del agua para uso farmacéutico, monografías y capítulos generales de la Farmacopea Europea y normas de correcta fabricación.</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

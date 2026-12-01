@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 33 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 33 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Consideraciones generales sobre la evaluación de la eficacia de los medicamentos veterinarios en su procedimiento de autorización. Evaluación del margen de seguridad en la dosificación de un medicamento veterinario en la especie de destino. Tolerancia sistémica y local en las diferentes especies animales.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido por palabra clave. Segundo, analiza el <b>EJ4</b> (caso práctico) e identifica las sub-preguntas que tocan el Tema 33. Tercero, comprueba si el modelo de examen permite responder a esas preguntas. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas con su tema dueño en la tabla de reparto.</p>
+<div class="note"><b>Construcción en dos tiempos.</b> El tema 33 no tenía modelo cuando se redactó este informe. Las partes 1, 2 y 3 se escribieron <b>antes</b> de redactar el modelo, porque son las que fijan el ámbito y el plan de contenido; las partes 4 y 5 —modelo de respuesta EJ4 y control de cobertura— se cierran <b>después</b>, sobre el modelo ya verificado.</div>
+<div class="src"><b>Barrido por ámbito declarado (fase 0.5).</b> Términos usados sobre los dos corpus: <i>margen de seguridad, tolerancia, especie de destino, especie animal de destino, eficacia, ensayo clínico, determinación de la dosis, confirmación de la dosis, VICH, GL43, punto de inyección, tolerancia local, sobredosis, preclínico, farmacodinamia, resistencias, desafío, no inferioridad, placebo, animales de destino, seguridad en la especie</i>. <b>293 aciertos</b>, clasificados uno a uno. Se incorporan además las <b>lagunas heredadas</b> que otros informes atribuyeron a este tema: cuatro procedentes del tema 16, dos del tema 17 y una del tema 35.</div>
+
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Evaluación de la eficacia en la autorización</h4>Qué contiene la <span class="hl">parte 4 del expediente</span> —estudios preclínicos y ensayos clínicos— y qué la distingue de la parte 3: farmacodinamia, farmacocinética, <span class="hl">aparición de resistencia</span> (solo en antimicrobianos y antiparasitarios), <span class="hl">determinación y confirmación de la dosis</span> y tolerancia en la especie de destino. El <span class="hl2">ensayo clínico de campo</span> es la prueba de elección en condiciones de uso; testigos con producto autorizado, placebo o ningún tratamiento. Los <b>residuos</b> pertenecen a la parte 3, no a la 4.</div>
+<div class="card a"><h4>② Margen de seguridad en la dosificación</h4>Diseño de la <span class="hl">VICH GL43</span>: <span class="hl2">control negativo + 1X + 3X + 5X</span> durante un período que <b>excede</b> la duración máxima recomendada; animales <b>sanos</b> y representativos; <span class="hl">8 por grupo</span> (4 machos y 4 hembras); pocas unidades y muchas variables, de modo que la estadística sola no acredita seguridad. Definición de glosario: <span class="hl3">estudio bien controlado diseñado para mostrar si el producto en investigación es seguro para la especie prevista</span>.</div>
+<div class="card t"><h4>③ Tolerancia sistémica y local</h4>Las <span class="hl">cuatro clases de variables</span>: examen físico, patología clínica (hematología, bioquímica, urianálisis), necropsia e histopatología. Estudios de <span class="hl2">punto de inyección</span> —signos clínicos <b>incluidos</b> los cambios de comportamiento y locomoción, aspecto e inflamación, <span class="hl">creatina quinasa y aspartato transaminasa</span>, histopatología—; tópicos de absorción sistémica evaluados <b>dentro</b> del estudio de tolerancia sistémica; seguridad reproductiva y glándula mamaria.</div>
+<div class="card p"><h4>④ Las diferentes especies animales</h4>El ámbito de la GL43 alcanza bovino, ovino, caprino, felino, canino, porcino, equino y aves; <span class="hl2">acuáticos y especies menores quedan fuera</span> y siguen guía nacional o regional. Las <b>abejas</b> tienen guía propia: eficacia por <span class="hl">mortalidad de ácaros</span> con tratamiento de seguimiento, umbrales <span class="hl3">≥95 % sintéticas / ≥90 % no sintéticas</span>, sin colonias débiles, y seguridad sobre obreras, cría, reina y zánganos.</div>
+<div class="card g"><h4>⑤ Transversales</h4>Reglamento sobre medicamentos veterinarios y su anexo II; <span class="hl">VICH GL43</span> (farmacológicos) frente a <span class="hl">VICH GL44</span> (vacunas), con la reversión a la virulencia en la GL41; <b>buenas prácticas de laboratorio</b> en los estudios de laboratorio y <b>buenas prácticas clínicas</b> de la VICH GL9 en los de campo; aleatorización y enmascaramiento; guías de eficacia por familia terapéutica.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p class="legend">Etiquetas: <span class="tag core">EJE</span> apartado del título · <span class="tag prior">PRIORITARIA</span> mide el núcleo del tema · <span class="tag sec">SECUNDARIA</span> lo roza o lo mide por un borde. Haz clic en la opción que creas correcta.</p>
+<h3>Eje ① · Evaluación de la eficacia en el procedimiento de autorización</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q95 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En general, el expediente de registro de un medicamento veterinario no biológico, en su sección de eficacia, incluye la información y estudios relativos a:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La farmacología, el desarrollo de resistencias y riesgos en los animales tratados (para ciertos medicamentos, como los antimicrobianos y los antiparasitarios), los estudios de determinación y confirmación de dosis, el estudio de tolerancia en la especie de destino, y los ensayos clínicos</button>
+<button onclick="qz(this)">B) La seguridad tras la administración de una sola dosis del principio activo, de dosis repetidas, la seguridad para el usuario y para el medio ambiente, así como los estudios dirigidos a establecer los tiempos de espera</button>
+<button onclick="qz(this)">C) Los estudios dirigidos a determinar la validez de la cepa desafío, los propios estudios de desafío para el establecimiento del inicio y la duración de inmunidad, y los estudios para la determinación de la interferencia de anticuerpos maternales</button>
+<button onclick="qz(this)">D) La caracterización físico-química del medicamento, el desarrollo farmacéutico, el método de fabricación, los controles el proceso, las especificaciones, la consistencia de lotes y la estabilidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las cuatro opciones recorren las cuatro partes del expediente. Distinguirlas es la primera destreza del tema.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q108 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De la documentación sobre la eficacia de los medicamentos veterinarios en su procedimiento de autorización, indique cuál de los siguientes estudios NO es un estudio preclínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Farmacodinamia</button>
+<button onclick="qz(this)">B) Determinación y confirmación de la dosis</button>
+<button onclick="qz(this)">C) Tolerancia en la especie animal de destino</button>
+<button data-correct="1" onclick="qz(this)">D) Estudio de los residuos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q102 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la parte de eficacia en el expediente de registro de un medicamento veterinario, es de elección para justificar la seguridad y la eficacia del medicamento en condiciones de uso:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de determinación de dosis</button>
+<button onclick="qz(this)">B) Estudio de PK/PD</button>
+<button onclick="qz(this)">C) Estudio de tolerancia en la especie de destino</button>
+<button data-correct="1" onclick="qz(this)">D) Ensayo clínico pivotal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La expresión clave es «en condiciones de uso»: remite al ensayo de campo, no al estudio de laboratorio.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q103 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el caso de un medicamento veterinario para el que se solicite una autorización con arreglo al artículo 8 del Reglamento (UE) 2019/6 (expediente completo), señale cuál de los siguientes datos preclínicos NO sería necesario aportar en todos los casos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Farmacodinamia</button>
+<button onclick="qz(this)">B) Farmacocinética</button>
+<button data-correct="1" onclick="qz(this)">C) Información sobre las resistencias</button>
+<button onclick="qz(this)">D) Tolerancia en la especie animal de destino</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La información de resistencias se exige «para los medicamentos veterinarios pertinentes», no para todos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q111 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la documentación preclínica del expediente de un medicamento veterinario biológico no inmunológico, indique cuál de las siguientes afirmaciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Debido a la naturaleza de los principios activos, no es necesario aportar información sobre la aparición y diseminación de resistencias de interés clínico</button>
+<button onclick="qz(this)">B) Se caracterizarán los efectos farmacodinámicos de los principios activos</button>
+<button onclick="qz(this)">C) Se estudiará la relación entre la posología, la concentración plasmática y tisular a lo largo del tiempo y los efectos farmacológicos</button>
+<button onclick="qz(this)">D) Se aportarán datos apropiados para justificar la propuesta de dosis, el intervalo de administración, la duración del tratamiento y posibles repeticiones del tratamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La sección de biológicos no inmunológicos reproduce la estructura de eficacia de los farmacológicos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q44 <span class="tag core">EJE ①</span> <span class="tag y2025">2025</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La razón fundamental para utilizar un control negativo (p. ej. placebo) en ensayos clínicos con medicamentos veterinarios es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Permitir diferenciar los efectos reales del tratamiento de las variaciones fisiológicas propias de la especie animal</button>
+<button onclick="qz(this)">B) Reducir el número de animales necesarios para demostrar eficacia</button>
+<button onclick="qz(this)">C) Evitar la necesidad de aplicar procedimientos de enmascaramiento</button>
+<button onclick="qz(this)">D) Garantizar que todos los animales reciban algún tipo de beneficio terapéutico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q115 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la directriz de evaluación de eficacia de medicamentos veterinarios antimicrobianos, en función de la cinética de muerte bacteriana, la actividad antimicrobiana puede ser (señale la opción FALSA):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Concentración-dependiente</button>
+<button data-correct="1" onclick="qz(this)">B) Dependiente de la bacteria</button>
+<button onclick="qz(this)">C) Co-dependiente</button>
+<button onclick="qz(this)">D) Tiempo-dependiente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q107 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía para la demostración de eficacia de medicamentos veterinarios que contienen antimicrobianos EMA/CVMP/627/2001-Rev.1, indique cuál de la siguiente información NO es esencial para demostrar la eficacia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Datos sobre mecanismos de resistencia</button>
+<button onclick="qz(this)">B) Ensayo clínico de campo</button>
+<button data-correct="1" onclick="qz(this)">C) Posibles efectos sobre la flora intestinal</button>
+<button onclick="qz(this)">D) Datos de farmacocinética</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La guía enumera como temas esenciales farmacodinamia, farmacocinética, ensayos clínicos y detección de resistencias.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q117 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la afirmación FALSA en relación con la evaluación de la eficacia de los medicamentos veterinarios antimicrobianos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se deben aportar datos de concentración mínima inhibitoria del antimicrobiano frente a todas las bacterias para las que esté indicado el medicamento</button>
+<button data-correct="1" onclick="qz(this)">B) Deberá llevarse a cabo en todos los casos un estudio de determinación de dosis para justificar la posología del medicamento</button>
+<button onclick="qz(this)">C) Se incluirá, siempre que sea posible, información sobre los mecanismos de resistencia y transferencia de resistencias en las bacterias de destino</button>
+<button onclick="qz(this)">D) Se describirá adecuadamente el mecanismo de acción y el espectro de actividad antimicrobiana del fármaco</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q108 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a la evaluación de la eficacia de los medicamentos veterinarios, se deben describir de manera adecuada el mecanismo de acción y los efectos farmacológicos de la/s sustancia/s activa/s. Estos datos forman parte de la documentación:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Farmacocinética</button>
+<button data-correct="1" onclick="qz(this)">B) Farmacodinámica</button>
+<button onclick="qz(this)">C) Tolerancia en la especie animal de destino</button>
+<button onclick="qz(this)">D) Estudios clínicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Margen de seguridad en la dosificación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q61 <span class="tag core">EJE ②</span> <span class="tag y2025">2025</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué caracteriza a la evaluación de la tolerancia (margen de seguridad) de un medicamento veterinario en su especie de destino:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo se evalúa en animales jóvenes</button>
+<button data-correct="1" onclick="qz(this)">B) Consiste en administrar generalmente dosis a 1X, 3X y 5X para identificar niveles que produzcan efectos adversos</button>
+<button onclick="qz(this)">C) Debe reproducir exactamente las condiciones de uso en campo</button>
+<button onclick="qz(this)">D) Únicamente requiere datos extrapolados de estudios en otras especies</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera: el informe del tema 35 la había dado por cubierta; mide tolerancia veterinaria en la especie de destino y su dueño es este tema.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q104 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes enunciados sobre los estudios para evaluar el margen de seguridad de un medicamento en la especie de destino es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Generalmente deben llevarse a cabo en animales sanos, representativos de la especie de destino del medicamento</button>
+<button data-correct="1" onclick="qz(this)">B) No se recomienda el uso de un grupo control negativo</button>
+<button onclick="qz(this)">C) A menos que se justifique un diseño distinto, se estudiarán la dosis máxima recomendada y dos múltiplos de la misma (normalmente 3 y 5 veces esta dosis)</button>
+<button onclick="qz(this)">D) Se deben incluir tanto machos como hembras, a no ser que el medicamento esté destinado a animales de un solo sexo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cualquiera que sea el diseño alternativo aceptado, el control negativo se incluye siempre.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q96 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía VICH GL43 sobre la evaluación de la seguridad en la especie de destino de medicamentos veterinarios, las dosis a utilizar en los estudios para establecer el margen de seguridad deben seguir las siguientes recomendaciones, a no ser que se justifique, debido a las propiedades fármaco-toxicológicas del principio activo y el uso propuesto del medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La dosis máxima recomendada (1X), y dos múltiplos de dicha dosis (en la mayoría de los casos 3X y 5X) por el período de tiempo de duración máxima recomendada</button>
+<button onclick="qz(this)">B) La dosis máxima recomendada (1X), y un múltiplo de dicha dosis (en la mayoría de los casos 5X) por el período de tiempo de duración máxima recomendada</button>
+<button onclick="qz(this)">C) Un control negativo, la dosis máxima recomendada (1X), y tres múltiplos de dicha dosis (en la mayoría de los casos 3X, 10X, 20X) por un período de tiempo que excede la duración máxima recomendada</button>
+<button data-correct="1" onclick="qz(this)">D) Un control negativo, la dosis máxima recomendada (1X), y dos múltiplos de dicha dosis (en la mayoría de los casos 3X y 5X) por un período de tiempo que excede la duración máxima recomendada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las dos piezas que separan la correcta de la A son el control negativo y el exceso sobre la duración máxima.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q129 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes definiciones se corresponde con «estudio del margen de seguridad»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estándar para el diseño, realización, seguimiento, registro, auditoría, análisis y presentación de informes de estudios clínicos</button>
+<button onclick="qz(this)">B) Estándar para el diseño, conducción, monitoreo, registro, auditoría, análisis y presentación de informes de estudios no clínicos</button>
+<button data-correct="1" onclick="qz(this)">C) Estudio bien controlado diseñado para mostrar si un medicamento veterinario en investigación es seguro para las especies previstas</button>
+<button onclick="qz(this)">D) Procedimiento para reducir el posible sesgo del estudio en el que el estudio designado se mantiene al personal desinformado de la(s) asignación(es) de tratamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Los tres distractores son las definiciones vecinas del mismo glosario: buenas prácticas clínicas, buenas prácticas de laboratorio y enmascaramiento.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q109 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los estudios de tolerancia en el punto de inyección en la especie animal de destino, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se evaluarán como mínimo 20 animales por grupo</button>
+<button onclick="qz(this)">B) Normalmente se administra la dosis máxima recomendada (1X)</button>
+<button onclick="qz(this)">C) Debe incluir un grupo control negativo</button>
+<button onclick="qz(this)">D) Se evalúan, entre otros aspectos, la presencia de inflamación, edema u otras alteraciones en el lugar de la inyección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ y ④ · Tolerancia sistémica y local en las diferentes especies</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q103 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los estudios de tolerancia en la especie de destino:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En general, se deberían considerar cuatro tipos de variables: examen físico, patología clínica (hematología, bioquímica, urianálisis), necropsias y exámenes histopatológicos</button>
+<button data-correct="1" onclick="qz(this)">B) Los estudios de tolerancia en la especie de destino generalmente incluyen un número grande de animales y evalúan muchas variables para conseguir evidencias acerca de los efectos observados</button>
+<button onclick="qz(this)">C) Para productos tópicos de acción sistémica, se recomienda que la evaluación en la zona de administración se incluya en los estudios de tolerancia sistémica</button>
+<button onclick="qz(this)">D) Los estudios de seguridad reproductiva se requieren cuando para la sustancia activa es de absorción sistémica y está destinadas a utilizarse en animales reproductores</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta de máxima densidad del tema: en una sola tarjeta caben las cuatro variables, los tópicos sistémicos y la seguridad reproductiva.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q109 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la tolerancia local de un medicamento veterinario, indique cuál de estos grupos de síntomas que se deben evaluar en los estudios de seguridad en el punto de inyección es FALSO:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Signos clínicos, excepto los cambios en el comportamiento y en la locomoción</button>
+<button onclick="qz(this)">B) Aspecto, inflamación, edema u otros cambios en el sitio de inyección</button>
+<button onclick="qz(this)">C) Niveles de la creatin quinasa y de la aspartato transaminasa</button>
+<button onclick="qz(this)">D) Lesiones anatomopatológicas e histopatológicas en los tiempos adecuados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q118 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto a la evaluación de la eficacia y seguridad de los medicamentos veterinarios destinados a controlar la varroosis en abejas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe documentarse el tipo y número de colmenas estudiadas</button>
+<button onclick="qz(this)">B) La evaluación de la eficacia debe basarse fundamentalmente en la mortalidad de los parásitos mediante recuentos periódicos de ácaros muertos</button>
+<button onclick="qz(this)">C) Se recomienda la inclusión de un grupo control tratado con placebo</button>
+<button data-correct="1" onclick="qz(this)">D) La seguridad del medicamento se estudiará únicamente en la abeja reina</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Laguna heredada del tema 17. La seguridad alcanza a obreras, cría, reina y zánganos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q120 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con la evaluación de la eficacia en un medicamento veterinario destinado a controlar la varroosis en abejas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La evaluación de la eficacia debe basarse en la tasa de mortalidad de los ácaros como variable principal</button>
+<button data-correct="1" onclick="qz(this)">B) El porcentaje de eficacia del tratamiento debe ser preferiblemente del 75% o superior para las sustancias sintéticas y del 60% o superior para otras sustancias no sintéticas</button>
+<button onclick="qz(this)">C) Debe utilizarse un tratamiento de seguimiento (follow-up treatment) para conocer el número residual de ácaros en los ensayos de campo</button>
+<button onclick="qz(this)">D) Para la realización de los estudios de eficacia y seguridad no se recomienda incluir colonias débiles</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Laguna heredada del tema 17. Los umbrales de la revisión vigente son bastante más exigentes que los que propone la opción falsa.</div>
+</div>
+<h3>Tabla de reparto por tema: las descartadas y quién las cubre</h3>
+<p>El barrido devolvió 293 aciertos. Los que caen bajo un título vecino se anotan aquí con el <b>número de su tema dueño</b> y con el veredicto de si aquel modelo las cubre.</p>
+<table>
+<tr><th>Pregunta</th><th>Materia que mide</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr>
+<tr><td>2022·MedVet·Q94</td><td>Toxicidad por dosis única y nivel sin efecto adverso observado</td><td>38 — estudios toxicológicos agudos, subcrónicos y crónicos</td><td>Sin modelo · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2022·MedVet·Q95, Q96; 2023·MedVet·Q74; 2024·MedVet·Q93; 2025·Garantías·Q65, Q66</td><td>Límites máximos de residuos, depleción y tiempos de espera</td><td>40 — seguridad para el consumidor</td><td>Sin modelo · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2022A·MedVet·Q97</td><td>Seguridad para las personas que manejan el medicamento</td><td>41 — riesgo para los usuarios</td><td>Sin modelo · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2022·MedVet·Q107, Q110; 2022A·MedVet·Q114, Q115; 2023·MedVet·Q101, Q103, Q130; 2024·MedVet·Q109, Q110</td><td>Calidad, seguridad y eficacia de inmunológicos: prueba de provocación, sobredosis de vacunas vivas, adyuvantes, multivalentes, células madre</td><td>56 — medicamentos veterinarios biológicos</td><td>Sin modelo · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2022·MedVet·Q74; 2022A·MedVet·Q66; 2024·MedVet·Q75</td><td>Uso al margen de la autorización y plazos de espera de la cascada</td><td>21 — autorización y uso de medicamentos veterinarios</td><td>Sí</td></tr>
+<tr><td>2022·MedVet·Q83; 2025·Garantías·Q54</td><td>Autorización para mercados limitados</td><td>26 — disponibilidad y mercados limitados</td><td>Sí</td></tr>
+<tr><td>2024·MedVet·Q77</td><td>Los informes preclínicos como fuente de farmacovigilancia veterinaria</td><td>62 — farmacovigilancia</td><td>No · <span class="tag gap">laguna</span></td></tr>
+<tr><td>2022A·ProdSan·Q103; 2022·ProdSan·Q107; </td><td>Margen de seguridad de un ingrediente cosmético</td><td>94 — evaluación de la seguridad de los cosméticos</td><td>Sí</td></tr>
+<tr><td>2023·FV·Q97</td><td>Estudios de no inferioridad y su margen</td><td>19 — superioridad y no inferioridad</td><td>Sí</td></tr>
+<tr><td>2022·Insp·Q90; 2022·Quim·Q85</td><td>Parches transdérmicos como forma farmacéutica</td><td>53 — formas farmacéuticas</td><td>Sí</td></tr>
+<tr><td>2022A·MedVet·Q110; 2023·MedVet·Q52, Q54, Q97; 2024·MedVet·Q104; 2025·Garantías·Q42</td><td>Autorización y conducción del ensayo clínico veterinario, buenas prácticas clínicas, figuras del ensayo</td><td>14 y 15 — investigación y ensayos clínicos</td><td>15 sí · 14 sin modelo</td></tr>
+<tr><td>2022A·MedVet·Q78; 2023·MedVet·Q66; 2023·MedVet·Q58</td><td>Garantías exigibles y causas de denegación de la autorización</td><td>21 — autorización de medicamentos veterinarios</td><td>Sí</td></tr>
+<tr><td>2024·MedVet·Q113, Q114; 2023·MedVet·Q89, Q93</td><td>Categorización de antimicrobianos, guías VICH de residuos, riesgo ambiental</td><td>26, 40 y 42</td><td>26 sí · 40 y 42 sin modelo</td></tr>
+<tr><td>2024·EvalCli·Q119; 2023·Quim·Q70; 2024·MedBio·Q58</td><td>Carcinogenicidad de uso humano, desarrollo farmacéutico, monografía de semisólidos</td><td>35, 49 y 53</td><td>Sí</td></tr>
+</table>
+<div class="note"><b>Una frontera se mueve.</b> El informe del tema 35 dio por cubierta la pregunta 2025·Garantías·Q61, que mide la tolerancia de un medicamento veterinario en su especie de destino con el diseño 1X/3X/5X. El tema 35 desarrolla la toxicidad a dosis única y repetida de medicamentos de uso humano y su margen de seguridad, que es otro concepto: allí el margen compara la exposición tóxica animal con la exposición terapéutica humana prevista. La pregunta pasa al tema 33 como PRIORITARIA del eje ②.</div>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Los cuatro casos del área de Medicamentos Veterinarios son supuestos integrados que recorren un expediente completo. El tema 33 nunca ocupa el caso entero: aparece en las sub-preguntas que piden enumerar o completar la parte de eficacia, y en las que exigen decidir qué estudios hay que repetir al ampliar la especie de destino.</p>
+<div class="case-head">
+<h3>2024 · Medicamentos Veterinarios · X-CELL (terapia celular en perros) y genérico de premezcla</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td><b>Pregunta 4</b></td><td>Completar los huecos de la tabla resumen del expediente. El hueco de la columna de <b>eficacia</b> va después de «Determinación y confirmación de la dosis», y el de la columna de <b>seguridad</b> cae entre los estudios de toxicidad y la evaluación del riesgo medioambiental.</td><td><span class="tag core">EJE ①</span> <span class="tag core">EJE ③</span></td></tr>
+<tr><td>Preguntas 1, 2 y 3</td><td>Solicitud de ensayo clínico veterinario y elección de procedimiento de autorización.</td><td>Temas 14 y 21</td></tr>
+<tr><td>Preguntas 5 a 10</td><td>Notificación de reacción adversa, bioexención, estabilidad de premezclas, ecotoxicidad, indicación de antimicrobiano y plan nacional de resistencias.</td><td>Temas 62, 31, 50, 42 y 26</td></tr>
+</table>
+<div class="case-head">
+<h3>2022 · Medicamentos Veterinarios · SYNTRALEUTIN y SYNTRAMINK D</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td><b>Pregunta 6</b></td><td>Qué tipo de modificación permite <b>añadir el hurón como especie de destino</b> y si hace falta aportar todos los estudios de seguridad y eficacia para esa especie nueva.</td><td><span class="tag core">EJE ①</span> <span class="tag core">EJE ④</span></td></tr>
+<tr><td><b>Pregunta 9</b> (parcial)</td><td>Los <b>abscesos en el punto de inyección</b> detectados en perros. La actuación de farmacovigilancia es del tema 62; la lectura del hallazgo como fallo de tolerancia local corresponde a este tema.</td><td><span class="tag core">EJE ③</span></td></tr>
+<tr><td>Preguntas 1 a 5, 7, 8 y 10</td><td>Procedimientos de autorización, clases de solicitud, mercados limitados y circunstancias excepcionales, protección de datos, cascada y medidas de oficio.</td><td>Temas 21, 24 y 26</td></tr>
+</table>
+<div class="case-head">
+<h3>2022A · Medicamentos Veterinarios · vacuna con signos en el punto de inyección</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td><b>Pregunta 3</b> (parcial)</td><td>Qué aspectos <b>de calidad</b> pueden originar los signos descritos en el punto de inyección. La respuesta de calidad es de otro tema; el encuadre del hallazgo como reacción local y las variables con que se documenta son de este.</td><td><span class="tag core">EJE ③</span></td></tr>
+<tr><td>Preguntas 1, 2, 4 a 10</td><td>Estado miembro de referencia, clases de solicitud, cascada, obligaciones de farmacovigilancia, modificaciones y comités de apoyo.</td><td>Temas 21, 24 y 62</td></tr>
+</table>
+<div class="case-head">
+<h3>2023 · Medicamentos Veterinarios · INTESTIVET y FAGIVET</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td><b>Pregunta 7</b> (parcial)</td><td>Enumerar los apartados de las partes del expediente de registro de FAGIVET. La columna de <b>eficacia</b> es de este tema; calidad y seguridad, de los suyos.</td><td><span class="tag core">EJE ①</span></td></tr>
+<tr><td>Preguntas 1 a 6, 8 a 10</td><td>Tipo de solicitud, certificado de idoneidad, bioexención, estudios de seguridad de la parte 3, arbitraje, cascada y modificaciones.</td><td>Temas 21, 24, 31, 40 y 43</td></tr>
+</table>
+<div class="note"><b>Patrón que repite el EJ4.</b> El tema entra por dos puertas: la <b>estructura del expediente</b> —enumerar o completar la parte de eficacia y distinguirla de la parte de seguridad— y la <b>extensión a una nueva especie de destino</b>, donde hay que decidir qué estudios de tolerancia y eficacia se repiten. Los hallazgos en el punto de inyección aparecen en dos casos, siempre mezclados con la actuación de farmacovigilancia.</div>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="case-head">
+<h3>2024 · X-CELL: completar la tabla del expediente (pregunta 4)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado</div>Un laboratorio quiere autorizar <b>X-CELL</b>, producto innovador con un principio activo no incluido en ningún medicamento veterinario autorizado, <b>basado en terapia celular</b> y concebido para medicina regenerativa, con indicación de regeneración de ligamentos <b>en perros</b>. La pregunta aporta una tabla resumen de las partes 2, 3 y 4 del expediente con tres huecos marcados «COMPLETAR», y pide qué información falta <b>teniendo en cuenta el tipo de medicamento que es X-CELL</b>.</div>
+<div class="ans">
+<h4>P4 · Huecos de la tabla del expediente de X-CELL</h4>
+<p>X-CELL es un <b>medicamento veterinario biológico no inmunológico</b>. Como producto de terapia celular concebido para medicina regenerativa es también un medicamento veterinario para nuevas terapias, y estos siguen la sección del anexo II que corresponde a su clasificación. El expediente se ajusta por eso a la sección IIIa del anexo II del Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, en la redacción del Reglamento Delegado (UE) 2021/805, cuya numeración es la que emplea la tabla; la sección IIIb queda reservada a los inmunológicos. Los tres huecos son apartados que la tabla salta dentro de esa secuencia:</p>
+<ul>
+<li><b>Calidad, tras «Impurezas».</b> Falta IIIa.2B, descripción del método de fabricación: fabricantes y lugares de fabricación, fases sucesivas con diagrama de flujo, controles en proceso con sus criterios de aceptación y validación del proceso con tres lotes consecutivos.</li>
+<li><b>Seguridad, tras «Carcinogenicidad».</b> Faltan los apartados que cierran las pruebas de seguridad antes de la evaluación del riesgo medioambiental:
+<ul>
+<li>IIIa.3A3.7, excepciones, que permite omitir la toxicidad por administración repetida, la teratogenicidad y la carcinogenicidad en medicamentos de uso tópico con absorción sistémica desdeñable;</li>
+<li>IIIa.3A4, otros requisitos, con los estudios especiales, las observaciones sobre el uso terapéutico en personas y la aparición de resistencia y riesgo para las personas;</li>
+<li>IIIa.3A5, seguridad para el usuario, que relaciona los efectos hallados con el tipo y el grado de exposición humana para formular las advertencias y las medidas de gestión del riesgo.</li>
+</ul></li>
+<li><b>Eficacia, tras «Determinación de la dosis».</b> Falta IIIa.4A4, tolerancia en la especie animal de destino: tolerancia local y sistémica para caracterizar los signos de intolerancia y establecer un margen adecuado de seguridad, aumentando la dosis o la duración del tratamiento.</li>
+</ul>
+<p>El tipo de medicamento matiza tres puntos de la tabla:</p>
+<ul>
+<li><b>Especie no productora.</b> Al ser el perro una especie no productora de alimentos, el expediente no lleva pruebas de residuos, y sin ellas no hay tiempo de espera que fijar. La seguridad para el usuario y la evaluación del riesgo medioambiental se mantienen, porque no dependen del destino alimentario de la especie.</li>
+<li><b>Requisitos de terapia celular.</b> La celda suelta del enunciado, sobre la caracterización de la población celular en identidad, pureza, viabilidad, potencia, cariotipo, tumorigenicidad y estabilidad genética, procede de los requisitos de datos específicos de la sección V para medicina regenerativa, ingeniería tisular y terapia celular, que se suman a los de la sección IIIa. Las desviaciones de los requisitos generales caben cuando están justificadas, con un perfil de riesgo propio del producto.</li>
+<li><b>Omisiones sin hueco.</b> La tabla omite también, sin marcarlos, la tolerancia en la especie de destino de la parte 3, que allí se limita al resumen de los signos de intolerancia y remite los informes detallados a la parte 4, y la aparición de resistencia y riesgo para los animales, prevista para sustancias antimicrobianas o antiparasitarias.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, anexo II en la redacción del Reglamento Delegado (UE) 2021/805 (secciones IIIa y IIIb; partes 2, 3 y 4 de la sección IIIa, incluidas las pruebas de residuos; sección V, medicamentos veterinarios para nuevas terapias y terapia celular) · Reglamento (UE) 2019/6 (definición de medicamento veterinario para nuevas terapias; tiempo de espera en el resumen de las características).</div>
+</div>
+<div class="case-head">
+<h3>2023 · FAGIVET: apartados de la parte de eficacia (pregunta 7, parcial)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado</div><b>FAGIVET</b>, terapia de fagos, suspensión para administración <b>intramamaria</b>, compuesta de tres bacteriófagos de composición fija, para el tratamiento de <b>mastitis en bovino</b>. Se pide enumerar los apartados que comprenden las diferentes partes de su expediente de registro. Aquí se resuelve la columna de eficacia.</div>
+<div class="ans">
+<h4>P7 · Estructura del expediente de FAGIVET, medicamento de terapia de fagos</h4>
+<p>La terapia de fagos es un <b>medicamento veterinario para nuevas terapias</b>, y esa condición no crea un expediente aparte. Según su principio activo y su mecanismo de acción, el producto se encuadra en una de las tres familias del anexo II, no biológico, biológico no inmunológico o inmunológico, presenta normalmente un expediente completo de partes 1 a 4 con el formato de esa familia y añade los requisitos de la sección V. Un bacteriófago lítico es un <b>biológico no inmunológico</b>, y el expediente sigue la sección IIIa:</p>
+<ul>
+<li><b>Calidad (parte 2).</b> Descripción del producto con su composición y desarrollo farmacéutico, caracterización e impurezas, método de fabricación, producción y control de los materiales de partida, controles en proceso y del producto terminado, constancia entre lotes y estabilidad.</li>
+<li><b>Seguridad (parte 3).</b> Identificación del medicamento, farmacología, toxicología, seguridad para el usuario, evaluación del riesgo medioambiental y pruebas de residuos, que permiten fijar el tiempo de espera de la leche y la carne del vacuno tratado.</li>
+<li><b>Eficacia (parte 4).</b> Estudios preclínicos, con farmacología, aparición de resistencia y riesgo para los animales, determinación y confirmación de la dosis y tolerancia en la especie de destino, y ensayos clínicos con su documentación.</li>
+<li><b>Requisitos de la sección V.</b> Reserva de cepas bacteriófagas, porque una composición fija es inhabitual; producción a partir de un sistema de cepas primarias para los fagos y los bancos de bacterias hospedadoras; confirmación del carácter lítico; ausencia de genes de resistencia y de genes de factores de virulencia en todas las cepas primarias; y descripción de la modificación genética si los fagos están modificados.</li>
+</ul>
+<p>Por la vía intramamaria en vacas en lactación, la tolerancia local puede seguir el diseño de los estudios de seguridad de la glándula mamaria: animales libres de mastitis clínica o subclínica, una dosis por pezón en las condiciones propuestas y seguimiento del recuento de células somáticas, del cultivo bacteriano de cada pezón y de la producción, composición y aspecto de la leche.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (definición de medicamento veterinario para nuevas terapias) · Reglamento Delegado (UE) 2021/805, que modifica el anexo II del Reglamento (UE) 2019/6, secciones IIIa (biológicos no inmunológicos) y V (nuevas terapias, bacteriófagos) · Directriz VICH GL43 sobre la seguridad en la especie de destino (estudios de la glándula mamaria).</div>
+</div>
+<div class="case-head">
+<h3>2022 · SYNTRALEUTIN en hurones (pregunta 6, parcial) y abscesos en el punto de inyección (pregunta 9, parcial)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado</div><b>SYNTRALEUTIN</b> es una vacuna contra la enfermedad aleutiana del visón, con el <b>visón</b> como única especie de destino. El titular quiere <b>añadir el hurón</b> como especie de destino. Por otra parte, con la vacuna <b>SYNTRAMINK D</b> se han detectado durante tres meses <b>abscesos en el punto de inyección en perros</b>, signo no descrito en el resumen de las características del medicamento y nunca antes observado.</div>
+<div class="ans">
+<h4>P6 · Añadir los hurones como especie de destino de SYNTRALEUTIN</h4>
+<p>Es una <b>modificación que exige evaluación</b>. Añadir una especie de destino no figura en la lista cerrada de modificaciones que no la exigen, de modo que el titular presenta por vía electrónica una solicitud de modificación a las autoridades que concedieron la autorización. La guía de clasificación de la Agencia Europea de Medicamentos y del Grupo de Coordinación la sitúa en el capítulo G, como cambio o adición de una especie de destino no productora de alimentos, con calendario ampliado. El informe de evaluación se elabora en sesenta días desde la solicitud válida, prorrogables a noventa; si la autorización fue descentralizada, lo prepara el Estado miembro de referencia, y un Estado en desacuerdo abre el procedimiento de revisión.</p>
+<p>El expediente se mantiene: la solicitud contiene la descripción del cambio y los datos pertinentes para él, y los cambios que la nueva especie provoca en el resumen de las características, el etiquetado y el prospecto forman parte de la propia modificación. La calidad de la vacuna no varía. Lo que falta es demostrar la seguridad y la eficacia en el hurón, porque el anexo II exige demostrarlas para cada categoría de especie de destino, por cada vía y modo de administración y con la pauta propuesta:</p>
+<ul>
+<li><b>Seguridad, en la parte 3.</b> Los estudios preclínicos (IIIb.3B) se hacen con la dosis de título, contenido de antígeno o potencia máximos (IIIb.3A):
+<ul>
+<li>dosis recomendada con observación diaria durante al menos 14 días (punto 1);</li>
+<li>administración repetida cuando la pauta la prevea (punto 3);</li>
+<li>sobredosis de normalmente diez dosis en las categorías más sensibles, si la vacuna contiene microorganismos vivos (punto 2).</li>
+</ul>
+Los ensayos de campo que completan esos datos van en IIIb.3C.</li>
+<li><b>Eficacia, en la parte 4.</b>
+<ul>
+<li>prueba de provocación en condiciones de laboratorio controladas, con un lote de título o potencia mínimos si la vacuna es atenuada (IIIb.4B);</li>
+<li>inicio y duración de la inmunidad establecidos con datos de ensayo, entre los requisitos generales (IIIb.4A);</li>
+<li>ensayos de campo (IIIb.4C), innecesarios si los estudios preclínicos confirman plenamente las alegaciones del resumen de las características.</li>
+</ul></li>
+</ul>
+<p>El alcance de esos estudios puede ajustarse. El hurón es una especie distinta de las principales y la enfermedad aleutiana es poco frecuente, de modo que el producto encaja en la definición de mercado limitado. La monografía de vacunas para uso veterinario de la Farmacopea Europea admite además, para un uso menor, excluir ciertos ensayos o adaptar sus protocolos con la aprobación de la autoridad competente.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (mercado limitado y modificaciones que exigen evaluación: solicitud, cambios derivados y procedimiento) · Reglamento de Ejecución (UE) 2021/17 (lista de modificaciones que no exigen evaluación) · Guía EMA/CMDv/7381/2021 Rev. 5 Corr. 1 sobre la clasificación de las modificaciones que exigen evaluación (capítulo G y calendarios) · Reglamento Delegado (UE) 2021/805, por el que se modifica el anexo II del Reglamento (UE) 2019/6 (seguridad y eficacia de los inmunológicos) · Farmacopea Europea, monografía de vacunas para uso veterinario (uso menor).</div>
+<h4>P9 · Actuaciones de farmacovigilancia del titular ante los abscesos en el punto de inyección</h4>
+<p>Los abscesos en el punto de inyección son una <b>reacción desfavorable y no intencionada</b> a un medicamento veterinario, el primero de los supuestos notificables. Su naturaleza no es coherente con la ficha técnica, de modo que es además una <b>reacción adversa inesperada</b>, y habrá que valorar si algún caso alcanza la condición de grave. El titular actúa a través de su sistema de farmacovigilancia, descrito en el archivo maestro, con una sola persona cualificada por archivo:</p>
+<ul>
+<li><b>Registro.</b> Cada sospecha comunicada se registra en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción. El registro incluye como mínimo un notificador identificable, los animales afectados, el medicamento y la descripción del acontecimiento, codificados con normas internacionales.</li>
+<li><b>Seguimiento.</b> El titular solicita la información que falte para investigar los casos, incluidos los resultados de las pruebas diagnósticas.</li>
+<li><b>Gestión de señales.</b> Detección, priorización, validación y evaluación. La señal se valida porque hay asociación temporal, los casos no son duplicados y el signo no figura en la información del medicamento. La evaluación es acumulativa, con todos los casos previos y los términos relacionados, la coherencia entre casos y la incidencia estimada a partir de los datos de ventas.</li>
+<li><b>Problema emergente.</b> Si la información puede requerir una acción reguladora urgente, se comunica a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Notificación del resultado.</b> Un riesgo nuevo o un cambio de la relación beneficio-riesgo se notifica sin demora y a más tardar en treinta días.</li>
+<li><b>Modificación.</b> El titular solicita sin dilación indebida la modificación de los términos de la autorización para incorporar los abscesos al resumen de las características y al prospecto.</li>
+<li><b>Comunicación.</b> El titular no puede hacer anuncios públicos sobre farmacovigilancia sin avisar antes o a la vez a la autoridad.</li>
+<li><b>Documentación.</b> El resultado se registra, con el razonamiento listo para la inspección, y entra en la conclusión anual sobre la relación beneficio-riesgo.</li>
+</ul>
+<p>La evaluación clínica de los casos se contrasta con los datos de tolerancia local del expediente: en las vacunas, el punto de inyección se examina por inspección y palpación durante al menos catorce días tras cada administración, y la observación se prolonga hasta la resolución de la lesión.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (supuestos notificables, registro de sospechas, sistema de farmacovigilancia y gestión de señales) · Reglamento de Ejecución (UE) 2021/1281, sobre las buenas prácticas de farmacovigilancia veterinarias (registro, incidencia, gestión de señales y conclusión anual) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (reacción adversa inesperada) · Directriz VICH GL44 sobre la seguridad en la especie de destino de las vacunas veterinarias (examen del punto de inyección).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 A — FLOXPRIM (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 A (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+FLOXPRIM 100 mg/ml <b>solución inyectable</b> para bovino y porcino, de enrofloxacino. En una explotación de vacuno de carne aparecen <b>inflamaciones en el punto de inyección y abscesos en el 15 %</b> de los animales tratados; el resumen de las características describe esos signos «en muy raras ocasiones». <b>P3:</b> aspectos de calidad que podrían explicarlos y medidas que adoptaría como titular.</div>
+<div class="ans">
+<h4>P3 · Causas de calidad en el punto de inyección y actuación del titular</h4>
+<p>La frecuencia que declara el resumen de las características procede del estudio de tolerancia en la especie de destino y de los datos de campo. Ese estudio se realiza a la dosis 1X con la duración, las vías, el vehículo y el volumen máximo de inyección propuestos, generalmente con ocho animales por grupo y un control de suero salino del mismo volumen. Una frecuencia del 15 % frente a una reacción descrita como muy rara indica que el producto administrado no se comporta como el lote ensayado. La investigación mide el lote contra las especificaciones aprobadas y contra los requisitos de las preparaciones parenterales.</p>
+<p><b>a) Aspectos de calidad que pueden originar los signos</b></p>
+<ul>
+<li><b>Fallo de esterilidad.</b> Toda preparación parenteral es estéril y cumple el ensayo de esterilidad. Los abscesos orientan sobre todo a una contaminación microbiana del lote: fallo de la esterilización o del llenado aséptico, o pérdida de la estanqueidad del cierre, que debe impedir la entrada de microorganismos y otros contaminantes.</li>
+<li><b>Conservante en envase multidosis.</b> Si FLOXPRIM se presenta en viales multidosis, la inyección acuosa lleva un conservante adecuado salvo que la propia preparación tenga propiedades antimicrobianas suficientes. Un contenido bajo o una eficacia insuficiente permiten que el vial se contamine entre extracciones sucesivas.</li>
+<li><b>Endotoxinas bacterianas.</b> Un lote estéril puede contenerlas. En veterinaria la monografía exige el ensayo de endotoxinas solo cuando la dosis única es de 15 mL o más y equivale a 0,2 mL o más por kilogramo, de modo que puede no figurar en la especificación y conviene investigarlo igualmente.</li>
+<li><b>pH y excipientes.</b> Los excipientes de un parenteral ajustan la tonicidad, el pH o la solubilidad del principio activo, y no deben causar, a la concentración empleada, toxicidad ni irritación local indebida. Un pH fuera de límites o un error en la cantidad o la calidad de un excipiente explican una peor tolerancia local.</li>
+<li><b>Partículas.</b> Las soluciones inyectables están prácticamente exentas de partículas visibles, y el tapón de elastómero deja pasar la aguja sin desprender partículas y, en multidosis, vuelve a sellar al retirarla. La fragmentación del tapón o la precipitación del principio activo aportan partículas al punto de inyección.</li>
+</ul>
+<p>Antes de atribuirlo a la calidad se descartan causas de uso: un volumen por punto de inyección superior al estudiado, una vía distinta de la autorizada o la falta de asepsia en la administración.</p>
+<p><b>b) Medidas como titular de la autorización de comercialización</b></p>
+<ol>
+<li><b>Registrar el acontecimiento adverso.</b> Cada sospecha se registra en la base de datos de farmacovigilancia de la Unión sin demora y no más tarde de <b>30 días</b> desde que se recibe su comunicación, y entra en el proceso de gestión de señales. Si ese proceso detecta un cambio de la relación beneficio-riesgo o un riesgo nuevo, el titular lo notifica a la autoridad competente o a la Agencia sin demora y a más tardar en <b>30 días</b>, y adopta las medidas necesarias. Son dos plazos distintos: el primero corre desde la recepción de cada notificación; el segundo, desde el resultado de la gestión de señales.</li>
+<li><b>Comunicar la sospecha de defecto de calidad.</b> A la AEMPS, de inmediato y en todo caso en un plazo máximo de 10 días.</li>
+<li><b>Investigar con el fabricante.</b> Las buenas prácticas de fabricación de medicamentos veterinarios exigen procedimientos que determinen el alcance del defecto, evalúen sus riesgos e identifiquen su causa o, cuando no pueda determinarse, la razón más probable. Se evalúan las muestras de referencia y para conservación del lote, que se guardan para su evaluación en las investigaciones de calidad. Se estudia si otros lotes o productos están afectados, en especial los que puedan contener partes del lote defectuoso o componentes defectuosos, y se revisan los informes previos de defectos para detectar problemas recurrentes.</li>
+<li><b>Proponer y ejecutar la retirada.</b> Si el defecto se confirma, el titular propone la retirada del lote, con medidas proporcionales al riesgo y la prioridad en la protección de los animales tratados y la seguridad de los usuarios; si es necesario, la recuperación se plantea antes de determinar la causa o la extensión completa del defecto. La decisión es de la AEMPS: ordena la retirada, decreta la alerta e informa a las comunidades autónomas para que supervisen su ejecución. Antes de iniciar la recuperación se informa a todas las autoridades afectadas; solo cuando hay que actuar con urgencia para proteger la salud de los consumidores o de los animales puede iniciarse antes. El titular la ejecuta y comunica a la AEMPS, a las comunidades autónomas y a las autoridades de los países de distribución, exponiendo los motivos, toda acción para retirar un lote. La prohibición de suministro y la retirada pueden limitarse a los lotes objetados.</li>
+<li><b>Acciones correctivas y preventivas.</b> Se aplican y se supervisa su eficacia. Si la causa exige un cambio de especificación fuera de los límites aprobados o de la composición, se solicita la modificación que exige evaluación. Si el riesgo resulta propio del medicamento, se modifica el resumen de las características con los nuevos datos.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, monografía 0520, preparaciones parenterales (excipientes, cierres, conservantes en multidosis, esterilidad, endotoxinas y partículas) · Directriz VICH GL43, seguridad en la especie de destino (estudio del punto de inyección) · Reglamento Delegado (UE) 2021/805, anexo II (tolerancia en la especie animal de destino) · Reglamento (UE) 2019/6, sobre medicamentos veterinarios (registro de sospechas, gestión de señales, prohibición de suministro limitada a lotes, modificaciones) · Real Decreto 1157/2021 (obligaciones del titular: defectos de calidad y retiradas) · Reglamento de Ejecución (UE) 2025/2091, de buenas prácticas de fabricación de medicamentos veterinarios (defectos de calidad, muestras de referencia y para conservación, recuperaciones) · Guía EMA/CMDv/7381/2021 Rev. 5 Corr. 1 (clasificación de las modificaciones que exigen evaluación).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P3.d:</b> datos de eficacia específicos de los medicamentos con antimicrobianos que debe incluir el expediente para la nueva especie e indicación.
+</div>
+<div class="ans">
+<h4>P3 · Solicitud de la premezcla antimicrobiana para una nueva especie: clase, farmacovigilancia, eficacia y uso</h4>
+<p><b>a) y b) Tipo de solicitud y estudio de bioequivalencia de la premezcla.</b></p>
+<p><b>a) Es aceptable como solicitud de medicamento veterinario híbrido.</b> Un genérico no necesita documentación de seguridad y eficacia si cumple estas condiciones:</p>
+<ul>
+<li>los estudios de biodisponibilidad demuestran su bioequivalencia con el medicamento de referencia, o se justifica por qué no se han hecho;</li>
+<li>la solicitud cumple los requisitos técnicos del Reglamento;</li>
+<li>el periodo de protección de la documentación técnica del medicamento de referencia ha transcurrido o va a transcurrir en menos de 2 años.</li>
+</ul>
+<p>Cuando cambian, respecto al medicamento de referencia, el principio activo, las indicaciones de uso, la concentración, la forma farmacéutica o la vía de administración, se exigen además los resultados de los estudios preclínicos o ensayos clínicos adecuados. Esa es la solicitud híbrida, y encaja aquí:</p>
+<ul>
+<li><b>Especies e indicaciones del medicamento de referencia.</b> Se apoyan en la bioequivalencia.</li>
+<li><b>Nueva especie e indicación.</b> Se cubren con los datos propios de seguridad y eficacia, incluido el ensayo clínico de campo.</li>
+<li><b>Requisitos del antimicrobiano.</b> Se añade la documentación sobre los riesgos de su uso para la salud pública, la sanidad animal o el medio ambiente, y las medidas para limitar las resistencias.</li>
+</ul>
+<p>Si la nueva especie produce alimentos y la sustancia no tiene límite máximo de residuos para ella, la solicitud acredita que se ha presentado una solicitud válida para fijarlo.</p>
+<p><b>b) No necesariamente.</b> Las premezclas y otras formas para administración en el pienso pueden tratarse como formas de liberación inmediata y acogerse a una bioexención si la sustancia activa pertenece a las clases I o III del Sistema de Clasificación Biofarmacéutica, ambas de alta solubilidad. La variabilidad de los componentes del pienso no impide la bioexención, y una premezcla con excipientes insolubles también puede acogerse si la sustancia activa cumple los criterios. Si no cabe la bioexención, el estudio in vivo se hace normalmente en cada especie de destino, aunque puede extrapolarse de una especie mayor a una menor con justificación científica.</p>
+<p><b>c) Documentación de farmacovigilancia de la solicitud.</b></p>
+<p>La solicitud incluye un <b>resumen del archivo maestro del sistema de farmacovigilancia</b> con este contenido:</p>
+<ul>
+<li>número de referencia del archivo maestro;</li>
+<li>ubicación del archivo maestro;</li>
+<li>nombre, datos de contacto y lugar de actividad de la persona cualificada responsable de la farmacovigilancia;</li>
+<li>declaración firmada que exige el reglamento de buenas prácticas de farmacovigilancia veterinaria;</li>
+<li>tipo de sistema de gestión de registros de las comunicaciones de acontecimientos adversos, con el nombre de la base de datos si procede.</li>
+</ul>
+<p>El archivo maestro completo no se presenta, pero el titular debe tenerlo, uno como máximo por medicamento, describiendo en detalle su sistema de farmacovigilancia. Si la autoridad lo pide, entrega su registro de cambios o la parte solicitada en 7 días. La persona cualificada reside y trabaja en la Unión, y los cambios del resumen se comunican mediante una modificación de la autorización.</p>
+<p><b>Ubicación en el expediente.</b> El resumen no ocupa ninguna de las cuatro partes del anexo II: es el tercer componente de la solicitud, junto a la información del anexo I y la documentación técnica del anexo II. Su número de referencia figura además en el anexo I, punto 4.2, cuya información administrativa se presenta en la parte 1A del expediente.</p>
+<p><b>d) Datos de eficacia propios de un antimicrobiano.</b></p>
+<p>La guía europea de eficacia de los antimicrobianos veterinarios parte de que todo uso selecciona resistencias, y exige justificar la necesidad del antimicrobiano y su pauta:</p>
+<ul>
+<li><b>Justificación de la indicación.</b> Población diana bien definida e identificable en el campo, coherente con las recomendaciones oficiales sobre elección de antimicrobianos.</li>
+<li><b>Farmacodinamia.</b> Clase, modo y mecanismo de acción y espectro, señalando las especies bacterianas con resistencia intrínseca.</li>
+<li><b>Concentración mínima inhibitoria (CMI).</b> Aislados clínicos de cada bacteria diana, representativos de la Unión, recogidos en los 5 años previos a la solicitud y sin relación epidemiológica. Se aporta la distribución completa de la CMI, el punto de corte epidemiológico y, idealmente, un punto de corte clínico.</li>
+<li><b>Resistencia.</b> Corresistencia y resistencia cruzada en los aislados fuera de la distribución normal, con los mecanismos de resistencia y su transferencia.</li>
+<li><b>Relación PK/PD.</b> Justifica la dosis y el intervalo con índices como Cmax/CMI, %T &gt; CMI o AUC/CMI y su valor objetivo.</li>
+<li><b>Estudios clínicos.</b> Determinación de dosis con control negativo, confirmación de dosis con infección comprobada y pruebas de sensibilidad, y ensayos de campo multicéntricos, aleatorizados, ciegos y controlados en animales con infección natural.</li>
+<li><b>Metafilaxis.</b> Solo se acepta junto con la indicación de tratamiento, justificando su necesidad y el umbral para iniciarla.</li>
+</ul>
+<p>La duración de la exposición no debe superar la necesaria. Estos datos se suman a la documentación sobre los riesgos de resistencia que el Reglamento (UE) 2019/6 exige a todo antimicrobiano.</p>
+<p><b>e) Premezcla antimicrobiana en un rebaño sin animales enfermos.</b></p>
+<p><b>No está permitido.</b> Sin animales clínicamente enfermos la administración sería profilaxis, no metafilaxis:</p>
+<ul>
+<li><b>Metafilaxis.</b> Administración a un grupo de animales previo diagnóstico de enfermedad clínica en parte del grupo, para tratar a los enfermos y controlar la transmisión a los animales en contacto que ya puedan estar infectados de forma subclínica.</li>
+<li><b>Profilaxis.</b> Administración antes de que existan signos clínicos de la enfermedad, para evitar su aparición.</li>
+</ul>
+<p>La premezcla se administra en un pienso medicamentoso, y los piensos medicamentosos con antimicrobianos <b>no se usan con fines de profilaxis</b>. Para los antimicrobianos en general, la profilaxis solo cabe en casos excepcionales, en un animal determinado o un número limitado de animales, con riesgo muy elevado y consecuencias graves. La metafilaxis exige un riesgo elevado de propagación y que no haya alternativas adecuadas.</p>
+<p>En España, la prescripción metafiláctica exige además un diagnóstico de enfermedad infecciosa por el veterinario de la explotación o el prescriptor, que la haya seguido durante los 6 meses anteriores, basado en un examen clínico y laboratorial reciente. El veterinario fija por escrito medidas de mejora de higiene y manejo. Coherentemente, la guía de eficacia solo acepta la metafilaxis junto con la indicación de tratamiento.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (medicamentos veterinarios genéricos e híbridos; documentación adicional de los antimicrobianos; solicitud de límites máximos de residuos) · Guía EMA/CVMP/EWP/16/2000 Rev. 4 de la Agencia Europea de Medicamentos sobre estudios de bioequivalencia de medicamentos veterinarios (bioexención de las formas para pienso, especies que deben estudiarse) · Reglamento (UE) 2019/6 (contenido de la solicitud; anexo I, punto 4.2; anexo II, parte 1A; archivo maestro y persona cualificada de farmacovigilancia) · Reglamento de Ejecución (UE) 2021/1281, sobre buenas prácticas de farmacovigilancia veterinaria (contenido y mantenimiento del resumen y del archivo maestro) · Guía EMA/CVMP/627/2001-Rev.1 de la Agencia Europea de Medicamentos para la demostración de la eficacia de los medicamentos veterinarios con sustancias antimicrobianas (consideraciones generales, farmacodinamia, CMI, resistencia, PK/PD, estudios clínicos, metafilaxis) · Reglamento (UE) 2019/6 (documentación adicional de los antimicrobianos) · Reglamento (UE) 2019/6 (definiciones de metafilaxis y profilaxis; uso de antimicrobianos) · Reglamento (UE) 2019/4, sobre piensos medicamentosos (prohibición de la profilaxis con antimicrobianos) · Real Decreto 666/2023, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios (prescripción metafiláctica) · Guía EMA/CVMP/627/2001-Rev.1 (metafilaxis).</div>
+</div>
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas? (control de cobertura)</h2>
+<p>Veredicto pregunta a pregunta sobre el modelo verificado. El cuerpo tiene 2.995 palabras y el anexo 236.</p>
+<table>
+<tr><th>Pregunta</th><th>Dónde se responde en el modelo</th><th>Veredicto</th></tr>
+<tr><td>2023·MedVet·Q95 · contenido de la sección de eficacia</td><td>Apartado 1.2, los cinco bloques de estudios preclínicos, y el anexo, columna derecha</td><td>Cubierta</td></tr>
+<tr><td>2022A·MedVet·Q108 · cuál NO es preclínico</td><td>Apartado 1.1 y anexo: los estudios de residuos quedan en la parte 3</td><td>Cubierta</td></tr>
+<tr><td>2024·MedVet·Q102 · prueba de elección en condiciones de uso</td><td>Apartado 1.3, finalidad de los ensayos clínicos</td><td>Cubierta</td></tr>
+<tr><td>2022·MedVet·Q103 · dato preclínico no exigible siempre</td><td>Apartado 1.2, bloque de aparición de resistencia y la condición de pertinencia</td><td>Cubierta</td></tr>
+<tr><td>2022·MedVet·Q111 · biológico no inmunológico</td><td>Apartado 1.2; la estructura de eficacia es común</td><td>Cubierta</td></tr>
+<tr><td>2025·Garantías·Q44 · razón del control negativo</td><td>Apartado 1.3, ensayo comparativo: el testigo separa el efecto de la variación fisiológica</td><td>Cubierta</td></tr>
+<tr><td>2022·MedVet·Q115 · cinética de muerte bacteriana</td><td>Apartado 1.4, directriz de antimicrobianos</td><td>Cubierta</td></tr>
+<tr><td>2023·MedVet·Q107 · información esencial en antimicrobianos</td><td>Apartado 1.4, temas esenciales</td><td>Cubierta</td></tr>
+<tr><td>2025·Garantías·Q61 · dosis 1X, 3X y 5X</td><td>Apartado 2.2 y anexo</td><td>Cubierta</td></tr>
+<tr><td>2022·MedVet·Q104 · animales sanos, control negativo, ambos sexos</td><td>Apartados 2.2, 2.3 y 2.4</td><td>Cubierta</td></tr>
+<tr><td>2023·MedVet·Q96 · diseño completo de la VICH GL43</td><td>Apartado 2.2, con el control negativo y el exceso sobre la duración máxima</td><td>Cubierta</td></tr>
+<tr><td>2022A·MedVet·Q129 · definición de estudio del margen de seguridad</td><td>Apartado 2.1, caja de definición</td><td>Cubierta</td></tr>
+<tr><td>2024·MedVet·Q103 · cuatro variables, tópicos sistémicos, reproductiva</td><td>Apartados 2.4, 2.5 y 3.1</td><td>Cubierta</td></tr>
+<tr><td>2022A·MedVet·Q109 · variables del punto de inyección</td><td>Apartado 3.1, primer elemento</td><td>Cubierta</td></tr>
+<tr><td>2022·MedVet·Q118 · seguridad en varroosis</td><td>Apartado 3.2, unidad de seguridad: obreras, cría, reina y zánganos</td><td>Cubierta</td></tr>
+<tr><td>2024·MedVet·Q120 · umbrales de eficacia en varroosis</td><td>Apartado 3.2, umbral de eficacia y tratamiento de seguimiento</td><td>Cubierta</td></tr>
+</table>
+<p>Las dieciséis preguntas del ámbito son respondibles con el modelo. No se añadió contenido en este paso.</p>
+<div class="gapbox">
+<h4>Lagunas detectadas en otros temas (regla del dueño)</h4>
+<p>Se reportan, no se corrigen aquí.</p>
+<ul>
+<li><b>Tema 62, farmacovigilancia.</b> Su modelo no recoge que los informes preclínicos de experimentación animal cuenten como fuente de información de farmacovigilancia veterinaria, aunque se realicen en otras especies de destino o con formulación distinta de la que se comercializa (2024·MedVet·Q77).</li>
+<li><b>Tema 56, biológicos veterinarios.</b> Sin modelo. Quedan sin dueño efectivo nueve preguntas sobre eficacia y seguridad de inmunológicos: prueba de provocación, sobredosis de vacunas vivas, adyuvantes, multivalentes, conservantes y terapias celulares.</li>
+<li><b>Tema 40, seguridad para el consumidor.</b> Sin modelo. Seis preguntas sobre límites máximos de residuos, depleción y tiempos de espera.</li>
+<li><b>Tema 41, riesgo para los usuarios.</b> Sin modelo. Una pregunta sobre los estudios relevantes para la seguridad de las personas.</li>
+<li><b>Tema 38, estudios toxicológicos.</b> Sin modelo. Una pregunta sobre la utilidad del estudio de toxicidad por dosis única.</li>
+<li><b>Tema 14, investigación con medicamentos veterinarios.</b> Sin modelo. Preguntas sobre la solicitud y las figuras del ensayo clínico veterinario que el tema 15 cubre solo en parte.</li>
+</ul>
+</div>
+<div class="note"><b>Nota de construcción.</b> Este informe se hizo en dos tiempos. El primero —mapa de ejes, análisis EJ1 con la tabla de reparto y mapa EJ4— cerró la fase 0 y de él salió el plan de contenido del modelo. El segundo —modelo de respuesta EJ4 y control de cobertura— se escribió sobre el modelo ya verificado. El juicio de ámbito del primer tiempo no se reabrió: la única frontera movida, la de la pregunta 2025·Garantías·Q61, quedó declarada allí.</div>
+<footer>Informe EJ1/EJ4 · Tema 33 ETGOA · primer tiempo cerrado el 3 de septiembre de 2026 · fuentes: exámenes oficiales EJ1/EJ4 y plantillas de respuestas, Reglamento sobre medicamentos veterinarios y su anexo II, VICH GL43 y GL44, guías del Comité de Medicamentos de Uso Veterinario.</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

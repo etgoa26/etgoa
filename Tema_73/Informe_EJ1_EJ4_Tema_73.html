@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 73 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935} .tag.front{background:var(--amber)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-card.anulada{opacity:.85;border-style:dashed}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 73 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Certificación por la persona cualificada y liberación de lotes. Normas de correcta fabricación sobre importación de medicamentos. Ensayos de liberación a tiempo real y liberación paramétrica. Tecnología Analítica de Procesos.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Inspección y Control de Medicamentos</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> que miden el tema como un <b>quiz interactivo que respondes haciendo clic</b>, agrupadas por eje del título. Segundo, analiza el <b>EJ4</b> y resuelve, con modelo de respuesta fundamentado, las sub-preguntas que tocan el Tema 73. Tercero, comprueba si el <b>modelo de examen</b> permite responderlas.</p>
+<div class="note"><b>Aviso de frontera (lo que este informe NO cuenta como Tema 73).</b> El tema convive con seis vecinos que comparten vocabulario y el buscador los arrastra. Se han <b>excluido</b>, con motivo escrito en la tabla de descartes: <b>validación de procesos</b> y cualificación (Tema 72), <b>estériles y esterilización</b> como tal (Tema 70), <b>sistemas informatizados e integridad de datos</b> (Tema 71), <b>NCF de principios activos</b> (Tema 74), <b>autorización de laboratorios e inspecciones</b> (Tema 68), <b>defectos de calidad, retiradas y suministro</b> (Tema 77) y <b>OMCL / liberación oficial de lotes</b> (Tema 54). Solo entra lo que responde a uno de los cuatro apartados del título.</div>
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados; toda pregunta cae en uno de ellos (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Certificación por la QP y liberación de lotes</h4>Quién certifica: <span class="hl">solo la QP del fabricante y/o importador descritos en la AC</span>, dentro de la UE, antes de venta, suministro o exportación. Reparto TAC (responsabilidad última del medicamento) vs. QP (conformidad del <b>lote</b>). Los <b>tres pasos</b>: comprobación → certificación (= liberación de calidad) → transferencia a existencias vendibles. Responsabilidad <b>compartible</b> entre QP con confirmaciones parciales. Cuarentena hasta certificar; registro a disposición de la autoridad <span class="hl">5 años</span>; desviaciones inesperadas; <b>QP declaration</b> del principio activo.</div>
+<div class="card a"><h4>② NCF sobre importación (Anexo 21)</h4>Ámbito: titular de <b>MIA</b> que importa desde fuera de la UE/EEE (quedan fuera los que solo transitan para exportarse). <span class="hl">Importación = traer físicamente</span>; la certificación es <b>posterior</b> a la importación física y al despacho aduanero. Dos instalaciones: la de importación física y la que certifica. <span class="hl2">Recontrol en la UE</span> (análisis cualitativo completo + cuantitativo de principios activos) salvo <b>ARM/ACAA</b>. Cuarentena a la recepción; documentación de pedido y entrega <b>en la instalación que certifica</b>, no en la que importa.</div>
+<div class="card p"><h4>③ RTRT y liberación paramétrica (Anexo 17)</h4><b>RTRT</b>: evaluar la calidad con datos del proceso (atributos de materiales + controles en proceso) <b>en lugar</b> de ensayos del producto final. Si el RTRT falla o tiende al fallo, <span class="hl2">no puede sustituirse por el ensayo final</span>. <b>Liberación paramétrica</b> = RTRT aplicado a la esterilidad: solo <span class="hl">esterilización terminal por vapor, calor seco o radiación ionizante</span> (nunca filtración, aséptico, óxido de etileno ni peróxido). Carga biológica medida <b>en cada lote</b>; un ensayo de esterilidad conforme <b>no</b> rescata un incumplimiento paramétrico.</div>
+<div class="card t"><h4>④ Tecnología analítica de procesos (PAT)</h4>Definición ICH Q8: <b>sistema para diseñar, analizar y controlar</b> la fabricación mediante mediciones oportunas —durante el procesado— de atributos críticos de calidad y rendimiento. Es filosofía de control, no un aparato. Entorno <b>QbD</b>: perfil objetivo, CQA, CPP y <span class="hl">espacio de diseño</span> (trabajar dentro no es cambio; salir sí, y abre variación). Herramienta típica: <b>diseño de experimentos</b>. Medida <i>in-line</i> / <i>on-line</i>; <b>estrategia de control</b> y estado de control.</div>
+<div class="card g"><h4>Conceptos transversales y trampas</h4>La QP <b>no</b> responde del medicamento durante su vida útil (eso es del TAC). Un lote certificado en un EM queda <b>exento de controles adicionales</b> en otro EM si lo acompaña el informe de control. No confundir <b>certificación por la QP</b> (industria, cada lote, siempre) con la <span class="hl2">liberación oficial de lotes</span> (OCABR: autoridad/OMCL, solo vacunas y hemoderivados). En España la QP es el <b>director técnico</b>; en veterinaria, desde el 16-jul-2026, no rige el Anexo 16 sino el Reglamento de Ejecución (UE) 2025/2091 (<b>informe de control</b>).</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Preguntas reales que miden el Tema 73, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible.</p>
+<p class="legend">Calibración: las preguntas de <b>2025</b> (especialidad ya fusionada) pesan más.</p>
+<h3>Eje ① · Certificación por la QP y liberación de lotes</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q128 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En cuanto a la certificación por la persona cualificada (QP) y liberación de lotes, descritas en el anexo 16 de las NCF:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El anexo no incluye en su alcance a los medicamentos para uso humano o veterinario fabricados para exportación</button>
+<button onclick="qz(this)">B) La responsabilidad última respecto al comportamiento de un medicamento durante su vida útil, su seguridad, calidad y eficacia recae en la QP</button>
+<button onclick="qz(this)">C) No está permitido el traslado de lotes sin certificar desde una planta autorizada a otra</button>
+<button data-correct="1" onclick="qz(this)">D) La certificación de cada lote de producto terminado solo puede realizarse por la QP del fabricante y/o importador descritos en su autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta-madre del tema: mide de golpe las tres trampas clásicas (alcance, reparto TAC/QP y traslado en cuarentena).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (turno A) · Inspección y Control · Q65 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La persona cualificada (QP) que realiza la certificación del lote de producto terminado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Puede asumir plena responsabilidad para todas las etapas de la fabricación del lote o dicha responsabilidad puede compartirse con otras QP</button>
+<button onclick="qz(this)">B) Debe asumir siempre plena responsabilidad para todas las etapas de la fabricación del lote</button>
+<button onclick="qz(this)">C) Debe de estar siempre integrado en el departamento de garantía de calidad de la empresa</button>
+<button onclick="qz(this)">D) Debe de estar siempre integrado en el departamento de producción de la empresa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ojo a la distinción <b>certificar</b> (una sola QP, la final) frente a <b>confirmar</b> (QP de cada planta, operaciones parciales).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q62 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Con respecto a la declaración de la persona cualificada (QP declaration):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe estar basada en una auditoría realizada en el lugar de fabricación de la sustancia activa e intermedios de la síntesis</button>
+<button onclick="qz(this)">B) El firmante de la declaración confirma que la fabricación de la sustancia activa e intermedios cumple con las normas de correcta fabricación aplicable a las mismas</button>
+<button data-correct="1" onclick="qz(this)">C) La declaración debe estar firmada por el fabricante de la sustancia activa</button>
+<button onclick="qz(this)">D) La declaración no se requiere para aquellos fabricantes que no utilicen la sustancia activa como material de partida, por ejemplo, lugares de acondicionamiento secundario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La firma la pone la QP del fabricante del <b>medicamento</b>, no el fabricante del principio activo: es una declaración del expediente de registro, apoyada en auditoría.</div>
+</div>
+<div class="quiz-card anulada">
+<div class="quiz-meta">2023 · Inspección y Control · Q66 <span class="tag core">EJE ①</span> <span class="tag anul">ANULADA</span></div>
+<div class="quiz-q">Una de las principales finalidades de controlar la liberación de lotes es asegurar que:</div>
+<div class="quiz-opts">
+<button disabled="">A) El lote ha sido fabricado y controlado de acuerdo con los requisitos de su Autorización de Comercialización</button>
+<button disabled="">B) El lote ha sido fabricado y controlado de acuerdo con los principios y la guía de Normas de Correcta Fabricación</button>
+<button disabled="">C) Se tiene en cuenta cualquier otro requisito legal relevante</button>
+<button disabled="">D) En el caso de que un defecto de calidad necesite ser investigado, se asegure que cualquier operario implicado en la fabricación del lote sea inmediatamente identificable</button>
+</div>
+<div class="qcov">Anulada con razón: A, B y C son las tres primeras finalidades del Anexo 16 y la D falla solo por decir «operario» donde la guía dice <b>QP y registros</b>. Aun anulada, memoriza la lista de cuatro finalidades: es material de EJ3.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q67 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cada lote de producto terminado debe ser certificado antes de ser liberado al mercado por:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El técnico responsable del laboratorio titular del medicamento</button>
+<button onclick="qz(this)">B) La persona cualificada (QP) del laboratorio titular del medicamento</button>
+<button data-correct="1" onclick="qz(this)">C) La QP del fabricante y/o importador en la UE descrito en su autorización de comercialización, tanto para su venta en la UE o para su exportación</button>
+<button onclick="qz(this)">D) La QP del fabricante y/o importador en la UE descrito en su autorización de comercialización, sólo si su destino es la venta o suministro en la UE</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · NCF sobre importación de medicamentos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q66 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la importación de medicamentos descrita en el anexo 21 de las NCF:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La instalación de importación física debe tener, como mínimo, información detallada sobre el transporte y la recepción del producto</button>
+<button data-correct="1" onclick="qz(this)">B) La documentación pertinente del pedido y entrega debe estar disponible para su inspección en la instalación de importación física</button>
+<button onclick="qz(this)">C) La instalación que realiza la certificación por la persona cualificada debe garantizar que se ha establecido un programa de estabilidad en curso</button>
+<button onclick="qz(this)">D) La persona cualificada certificadora es responsable de garantizar que se han tomado las muestras de referencia y retención requeridas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El reparto documental es el núcleo del Anexo 21: transporte y recepción en la instalación física; pedido, entrega, ruta y aduana en la que <b>certifica</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q78 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la importación de medicamentos autorizados en España:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Deberá venir acompañada por la correspondiente confirmación escrita de las autoridades del país de origen</button>
+<button data-correct="1" onclick="qz(this)">B) Se realizará por el laboratorio farmacéutico importador o por el titular de la autorización de comercialización</button>
+<button onclick="qz(this)">C) Sólo podrá ser solicitada por el laboratorio importador que figura en el registro</button>
+<button onclick="qz(this)">D) Podrá realizarse por el laboratorio titular de la autorización de comercialización, por los laboratorios fabricantes y/o importadores así como por los almacenes mayoristas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La opción D es la regla de la <b>exportación</b>, no de la importación: el examinador cruza los dos artículos del RD 824/2010 a propósito. La A confunde medicamento con <b>principio activo</b> (la confirmación escrita es de estos).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (turno A) · Inspección y Control · Q76 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La confirmación escrita emitida por la autoridad del país exportador que acompaña a los principios activos importados certifica que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La instalación de fabricación está sometida a controles periódicos, estrictos y transparentes según las normas de correcta fabricación (NCF), que incluyen inspecciones repetidas y sin previo aviso</button>
+<button onclick="qz(this)">B) La instalación de fabricación no ha incumplido nunca las NCF</button>
+<button onclick="qz(this)">C) Es equivalente al certificado de NCF emitido por autoridades de la Unión Europea (UE)</button>
+<button onclick="qz(this)">D) Ha sido inspeccionado por una autoridad con acuerdo de reconocimiento mutuo (ARM)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Secundaria porque el objeto es el <b>principio activo</b> (Tema 74), pero se pregunta siempre junto a la importación de medicamentos y la QP la necesita para su declaración.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (especialidad fusionada) · Q93 <span class="tag core">EJE ②</span> <span class="tag y2025">2025</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 824/2010, para obtener la autorización de laboratorio farmacéutico importador, el solicitante deberá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificar los medicamentos y las formas farmacéuticas que vaya a fabricar</button>
+<button onclick="qz(this)">B) Disponer de autorización como entidad de distribución</button>
+<button data-correct="1" onclick="qz(this)">C) Disponer de locales, equipos técnicos y de control, adecuados y suficientes, para la actividad que pretende desarrollar</button>
+<button onclick="qz(this)">D) Disponer de un técnico responsable</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera con el Tema 68 (autorización de laboratorios). Se conserva porque define quién puede importar: el importador no es un distribuidor, y quien exige la norma es un <b>director técnico</b>, no un genérico «técnico responsable».</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q76 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la exportación de medicamentos registrados en España:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El titular del medicamento deberá notificar su exportación el mismo día que vaya a realizar el envío a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</button>
+<button data-correct="1" onclick="qz(this)">B) Podrá realizarse por el laboratorio titular de la autorización de comercialización, por los laboratorios fabricantes y/o importadores, así como por los almacenes mayoristas</button>
+<button onclick="qz(this)">C) Está sujeta a la emisión del correspondiente certificado de exportación por la AEMPS</button>
+<button onclick="qz(this)">D) Solo pueden exportar los almacenes de medicamentos bajo control o vigilancia aduanera</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La cara simétrica del eje: la certificación por la QP precede también a la <b>exportación</b>. Esta pregunta es la clave de la sub-pregunta 7 del EJ4 de 2022 (sección 4).</div>
+</div>
+<h3>Eje ③ · Ensayos de liberación a tiempo real y liberación paramétrica</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (especialidad fusionada) · Q97 <span class="tag core">EJE ③</span> <span class="tag y2025">2025</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la liberación paramétrica y esterilización:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El ensayo de esterilidad del producto final es el medio más eficaz para garantizar la esterilidad del producto terminado</button>
+<button onclick="qz(this)">B) Solo puede aplicarse a productos esterilizados en su envase final utilizando vapor, calor seco o radiación ionizante</button>
+<button onclick="qz(this)">C) El ensayo de esterilidad puede detectar fallos en el sistema de garantía de la esterilidad</button>
+<button onclick="qz(this)">D) La garantía de la esterilidad del producto se basa en los controles en proceso, la monitorización ambiental y la monitorización de los parámetros de esterilización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Idéntica a la de 2022 (turno A, Q66): el examen la ha repetido literalmente en la convocatoria fusionada. Es la pregunta con más probabilidad de volver.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q67 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la liberación paramétrica y esterilización, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los puntos de muestreo de las unidades llenas antes de su esterilización deben basarse en un escenario de peor caso y ser representativos del lote</button>
+<button onclick="qz(this)">B) Aplica a productos esterilizados en su envase final utilizando vapor, calor seco o radiación ionizante</button>
+<button data-correct="1" onclick="qz(this)">C) La liberación paramétrica se define como la liberación de un lote de un producto de preparación aséptica basándose en la revisión de los parámetros críticos del proceso y no en el test esterilidad</button>
+<button onclick="qz(this)">D) Para productos acuosos se debe definir el intervalo de tiempo entre la disolución de los materiales de partida y la esterilización, para minimizar el desarrollo de carga biológica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La trampa es de una sola palabra: la definición dice <b>esterilización terminal</b>, no «preparación aséptica».</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q67 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La liberación paramétrica NO puede aplicarse a productos esterilizados en su envase final mediante:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Vapor</button>
+<button onclick="qz(this)">B) Calor seco</button>
+<button onclick="qz(this)">C) Radiación ionizante</button>
+<button data-correct="1" onclick="qz(this)">D) Inyección de peróxido de hidrogeno estabilizado al 6 %</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Biológicos · Q119 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En consonancia con la <i>Guideline on real-time release testing</i> (anteriormente <i>Guideline on parametric release</i>), EMA/CHMP/QWP/811210/2009 Rev. 1, la liberación paramétrica NO se puede aplicar a productos esterilizados en su envase final mediante:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Calor húmedo</button>
+<button data-correct="1" onclick="qz(this)">B) Óxido de etileno</button>
+<button onclick="qz(this)">C) Calor seco</button>
+<button onclick="qz(this)">D) Radiación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Aunque venga del área de Biológicos, es Tema 73 puro: aporta el <b>nombre y código de la guía EMA</b> del eje y la exclusión del óxido de etileno, que la triada del Anexo 17 deja fuera aunque sea esterilización terminal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Biológicos · Q116 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes afirmaciones sobre liberación paramétrica es FALSA. Se puede aplicar al ensayo de esterilidad de medicamentos esterilizados:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Mediante filtración</button>
+<button onclick="qz(this)">B) En su envase final, por calor seco</button>
+<button onclick="qz(this)">C) En su envase final, por calor húmedo</button>
+<button onclick="qz(this)">D) En su envase final, por radiación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q67 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con el proceso de esterilización en la liberación paramétrica descrito en el anexo 17 de las NCF:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No será preciso especificar los estándares utilizados para los dispositivos de medida del proceso siempre y cuando su calibración sea trazable a estándares nacionales</button>
+<button onclick="qz(this)">B) Los parámetros de proceso críticos deben establecerse, definirse y ser reevaluados periódicamente</button>
+<button onclick="qz(this)">C) Se debe planificar y justificar una recualificación y revalidación periódica de equipos y procesos, de acuerdo con los requisitos de los anexos 1 y 15</button>
+<button onclick="qz(this)">D) Los procesos críticos deben ser específicamente monitorizados durante la fase de esterilización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Regla general del anexo: si la liberación descansa en un parámetro, el instrumento que lo mide exige <b>más</b> exigencia documental, no menos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q92 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La liberación paramétrica puede ser aplicada a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier producto estéril cuya liberación esté basada en datos del proceso de fabricación</button>
+<button data-correct="1" onclick="qz(this)">B) Productos esterilizados terminalmente en su envase definitivo</button>
+<button onclick="qz(this)">C) Productos de preparación aséptica</button>
+<button onclick="qz(this)">D) Productos liofilizados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q68 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con lo establecido en la monografía de Farmacopea Europea “Métodos de preparación de productos estériles”, señale cuál de las siguientes opciones en relación a la liberación paramétrica es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Puede aplicarse a productos estériles en los que el método de esterilización utilizado es esterilización terminal por vapor</button>
+<button data-correct="1" onclick="qz(this)">B) Puede aplicarse a productos estériles en los que el método de esterilización utilizado es esterilización terminal por filtración esterilizante</button>
+<button onclick="qz(this)">C) Puede aplicarse a productos estériles en los que el método de esterilización utilizado es esterilización terminal por radiación ionizante</button>
+<button onclick="qz(this)">D) Puede aplicarse a productos estériles en los que el método de esterilización utilizado es esterilización terminal por calor seco</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Tecnología analítica de procesos, QbD y espacio de diseño</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q127 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La «calidad por diseño» en la industria farmacéutica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Da especial importancia a la forma y el color de los medicamentos, de forma que éstos no sean confundibles entre sí y, al mismo tiempo, resulten atractivos para el paciente</button>
+<button onclick="qz(this)">B) Es una rama de la ingeniería que se ocupa de la fabricación de equipos industriales perfectamente ajustados a la producción de formas farmacéuticas específicas</button>
+<button onclick="qz(this)">C) Se asegura de que el acondicionamiento secundario del producto medicinal incluya toda la información exigida por ley además de que el aspecto del embalaje resulte atractivo</button>
+<button data-correct="1" onclick="qz(this)">D) Pretende un conocimiento exhaustivo del proceso de fabricación que, idealmente, haga innecesaria la comprobación de las especificaciones del producto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La opción correcta es, literalmente, la lógica del RTRT: conocer tanto el proceso que el ensayo final sobre.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q71 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una herramienta habitual en la calidad por diseño es el espacio de diseño, que se define como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un rango de un parámetro de proceso que, cuando se trabaja en sus límites y manteniendo los demás parámetros constantes, permite obtener la calidad deseada</button>
+<button data-correct="1" onclick="qz(this)">B) La combinación e interacción multidimensional de variables de entrada (como los atributos de los materiales) y parámetros de proceso que ha demostrado garantizar la calidad</button>
+<button onclick="qz(this)">C) El resumen prospectivo de las características que idealmente debería reunir el producto para asegurar su calidad, teniendo en cuenta seguridad y eficacia</button>
+<button onclick="qz(this)">D) Una propiedad o característica física, química, biológica o microbiológica que debe encontrarse en un límite, rango o distribución adecuados para asegurar la calidad deseada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las tres opciones falsas son las definiciones de <b>rango probado aceptable</b>, <b>perfil de calidad objetivo</b> y <b>atributo crítico de calidad</b>: se pregunta el glosario entero de la ICH Q8 en una sola pregunta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q71 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA en relación con un «Espacio de diseño» definido en la guía <i>ICH Guideline Q8 (R2) on Pharmaceutical Development</i>:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El movimiento fuera del espacio de diseño no se considera un cambio y normalmente no iniciaría un proceso regulatorio de cambio posterior a la aprobación</button>
+<button onclick="qz(this)">B) Es posible describir un espacio de diseño como una función tiempo dependiente (por ejemplo, ciclo de temperatura y presión de un ciclo de liofilización), o como una combinación de variables como componentes de un modelo multivariante</button>
+<button onclick="qz(this)">C) Independientemente de cómo se desarrolle un espacio de diseño, se espera que la operación dentro del espacio de diseño dé como resultado un producto que cumpla con los requisitos de calidad definidos</button>
+<button onclick="qz(this)">D) Un espacio de diseño puede describirse en términos de rangos de atributos de materiales y parámetros de proceso, o a través de relaciones matemáticas más complejas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q57 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Con respecto a un espacio de diseño:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se puede desarrollar para un producto ya autorizado</button>
+<button onclick="qz(this)">B) Puede ser escala independiente</button>
+<button onclick="qz(this)">C) Movimientos fuera del espacio de diseño se consideran un cambio y deben solicitarse con la variación correspondiente</button>
+<button data-correct="1" onclick="qz(this)">D) Movimientos fuera del espacio de diseño no se consideran un cambio y no deben solicitarse con la variación correspondiente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres convocatorias seguidas preguntando <b>lo mismo</b>: dentro del espacio no hay cambio, fuera sí. Es el dato más rentable del eje ④.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (turno A) · Química y Tecnología Farmacéutica · Q71 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto al diseño de experimentos (DoE) ¿Cuál de las siguientes opciones es FALSA?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un diseño de experimentos es un método estructurado y organizado para determinar la relación entre los factores que afectan a un proceso y la respuesta obtenida</button>
+<button onclick="qz(this)">B) El objetivo del estudio determina la complejidad del diseño de experimentos que debe utilizarse</button>
+<button data-correct="1" onclick="qz(this)">C) La utilización de diseño de experimentos implica necesariamente el desarrollo de un espacio de diseño</button>
+<button onclick="qz(this)">D) Con el uso de diseño de experimentos se puede obtener información relevante con un número menos de experimentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El DoE es una <b>herramienta</b> del desarrollo, no un compromiso regulatorio: se puede usar sin proponer espacio de diseño.</div>
+</div>
+
+<h3>Frontera con el Tema 54 · Liberación oficial de lotes (OCABR)</h3>
+<p class="legend">No es certificación por la QP, pero el título dice «liberación de lotes» y el examen mezcla las dos figuras. Se incluyen dos preguntas para fijar la distinción; el desarrollo del procedimiento pertenece al Tema 54 (red de OMCL).</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (especialidad fusionada) · Q80 <span class="tag front">FRONTERA</span> <span class="tag y2025">2025</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Qué afirmación es correcta sobre el procedimiento OCABR (<i>Official Control Authority Batch Release</i>) para medicamentos de uso humano, coordinado por el EDQM del Consejo de Europa:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo se aplica a medicamentos de síntesis química</button>
+<button data-correct="1" onclick="qz(this)">B) Implica el control de calidad de cada lote de ciertos productos biológicos (vacunas y derivados de sangre) antes de su puesta en el mercado</button>
+<button onclick="qz(this)">C) Es un procedimiento obligatorio para todos los Estados miembros</button>
+<button onclick="qz(this)">D) No requiere ensayos de laboratorio, solo revisión de documentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Doble filo: el OCABR <b>no sustituye</b> a la certificación por la QP —se suma a ella— y la Directiva 2001/83/CE <b>permite</b>, no impone, que el Estado miembro lo exija.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q86 <span class="tag front">FRONTERA</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La autorización previa, por parte de la AEMPS, de cada lote de fabricación de producto terminado de vacunas, según el Real Decreto 717/2019, por el que se modifica el Real Decreto 1345/2007:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No es aplicable a la vacuna de la gripe estacional</button>
+<button onclick="qz(this)">B) El plazo para resolver la solicitud por parte de la AEMPS es de 20 días desde su recepción</button>
+<button onclick="qz(this)">C) La realización de los ensayos analíticos que se considere oportunos es obligatoria en todos los casos salvo para los lotes que han sido certificados por otro Estado miembro de la UE</button>
+<button data-correct="1" onclick="qz(this)">D) Implica, como mínimo, la revisión de los protocolos de producción y control</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Versión nacional del OCABR: revisión documental obligatoria, ensayos analíticos <b>potestativos</b>.</div>
+</div>
+<h3>Descartes del barrido: qué arrastra el buscador y por qué no es de este tema</h3>
+<p>El listado se conserva para no volver a decidirlas cada vez.</p>
+<table>
+<thead><tr><th style="width:22%">Pregunta(s)</th><th style="width:26%">Por qué la arrastra</th><th>Motivo del descarte · tema propietario</th></tr></thead>
+<tbody>
+<tr><td>2022·Insp·66 · 2022A·Insp·64 · 2024·Insp·65 · 2025·Garantias·96 · 2023·Quim·82</td><td>«liberación de los lotes de validación»</td><td>Miden el <b>Anexo 15</b> (enfoque tradicional, tres lotes, <i>bracketing</i>, verificación continua). <b>Tema 72</b>.</td></tr>
+<tr><td>2023·Insp·58 · 2024·Insp·59 · 2023·Insp·52 · 2025·Garantias·98</td><td>«lote», «control», «NCF»</td><td>Gases medicinales (<b>T70</b>), control de materiales de partida (<b>T69</b>), reclamaciones y retiradas (<b>T77</b>), mezcla de lotes de principios activos (<b>T74</b>).</td></tr>
+<tr><td>2023·Insp·61 · 2022A·Insp·60</td><td>«la liberación de lotes usando un sistema informatizado»</td><td>El objeto medido es la <b>integridad de datos</b> y la validación de sistemas. <b>Tema 71</b>.</td></tr>
+<tr><td>2023·Insp·63 · 2022A·Insp·62 · 2022·Insp·64 · 2025·Garantias·94</td><td>«persona cualificada», «importación» en medicamentos en investigación</td><td>Ámbito de las Directrices de NCF de <b>medicamentos en investigación</b>. <b>Tema 69</b>. (Útil como contraste: la certificación del MI la regula el Reglamento Delegado (UE) 2017/1569.)</td></tr>
+<tr><td>2023·Insp·68 · 2024·Insp·68 · 2022·Insp·68 · 2022A·Insp·67 · 2022A·Insp·68 · 2022·Insp·80 · 2023·Insp·82</td><td>ICH Q9/Q10/Q12 aparecen citadas en el Anexo 17</td><td>Sistema de calidad farmacéutico y gestión del ciclo de vida como tales. <b>Tema 69</b> (capítulo 1 de NCF).</td></tr>
+<tr><td>2024·MedBio·88 · 2023·MedBio·88 · 2022·MedBio·90 · 2022A·MedBio·59</td><td>«especificaciones de liberación»</td><td>ICH Q6B y comparabilidad de biotecnológicos: son <b>especificaciones</b>, no liberación de lote. <b>Temas 51 y 64-66</b>.</td></tr>
+<tr><td>2024·MedBio·110 · 2024·MedBio·109 · 2023·MedBio·109 · 2022·MedBio·110 · 2022A·MedBio·118</td><td>«liberación oficial de lotes»</td><td>Procedimiento OCABR en hemoderivados y vacunas: certificado europeo, monografía, red de OMCL. <b>Tema 54</b> (se conservan arriba las dos que fijan la distinción conceptual).</td></tr>
+<tr><td>2024·ProdSan·81 · 2022·ProdSan·70</td><td>«ensayos de liberación de lotes», «dosis esterilizante»</td><td>Productos sanitarios para diagnóstico in vitro y norma ISO 11137. <b>Temas 79-96</b>.</td></tr>
+<tr><td>2024·MedVet·86 · 2023·MedVet·95 · 2022·MedVet·89 · 2024·Quim·73 · 2022A·Insp·129 · 2024·Quim·60</td><td>«parámetros», «validación», «importador», «esterilización»</td><td>Validación de métodos analíticos (<b>T48</b>), expediente veterinario (<b>T38-41</b>), guía de esterilización EMA (<b>T70</b>), obligaciones del laboratorio y CEP (<b>T68</b>, <b>T54</b>).</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Los tres EJ4 disponibles del área de Inspección son <b>casos integrados</b> de diez sub-preguntas: el Tema 73 nunca ocupa el caso entero, sino dos o tres sub-preguntas. Lo que sigue identifica, año por año, cuáles son y cuáles pertenecen a otros temas (se listan, pero no se resuelven aquí).</p>
+<table>
+<thead><tr><th style="width:12%">Convocatoria</th><th style="width:34%">Sub-preguntas del Tema 73</th><th>Sub-preguntas de otros temas</th></tr></thead>
+<tbody>
+<tr>
+<td><b>2022 · Insp.</b><br/><span class="legend">Alerta de calidad francesa; partículas visibles en inyectable estupefaciente; fabricante español, TAC belga</span></td>
+<td><b>P7</b> envío intracomunitario a Francia: ¿hace falta permiso? <span class="tag prior">NÚCLEO</span><br/><b>P8</b> requisitos que el TAC debe verificar en el fabricante <span class="tag prior">NÚCLEO</span><br/><b>P1</b> (parcial) mismo <b>granel</b> → alcance del lote afectado</td>
+<td>P2 retirada y clasificación (T77) · P3-P4 clasificación de deficiencias y CAPA (T68/T70) · P5 registro del fabricante de principio activo (T74) · P6 y P10 estupefacientes (T78) · P9 flujo de notificación de reacciones adversas (T57-63)</td>
+</tr>
+<tr>
+<td><b>2023 · Insp.</b><br/><span class="legend">CRO con inspección de BPC + planta de sólidos orales; muestras reglamentarias fuera de especificación</span></td>
+<td><b>P6</b> (parcial) la deficiencia de <b>retrabajos y reprocesos habituales</b> no autorizados, leída desde la decisión de la QP<br/>Situación de fondo: lotes <b>a la espera de liberación</b> con resultados no conformes</td>
+<td>P1-P5 inspección de BPC y sus consecuencias (T79 y área clínica) · P7-P8 CAPA y acciones de la autoridad (T68) · P9-P10 análisis contradictorio y actuaciones de mercado (T77)</td>
+</tr>
+<tr>
+<td><b>2024 · Insp.</b><br/><span class="legend">Fallo de simulación aséptica; 4 lotes afectados, 2 pendientes de liberación; problema de suministro</span></td>
+<td><b>P1</b> (parcial) acciones inmediatas: cuarentena y <b>no certificación</b> de los lotes pendientes <span class="tag prior">NÚCLEO</span><br/><b>P2</b> (parcial) qué hace falta para que la QP pueda volver a certificar</td>
+<td>P2 (causa raíz y revalidación) T70/T72 · P3 clasificación de retirada y alerta rápida (T77) · P4-P5, P7 problema de suministro y mecanismo de solidaridad (T77) · P6 medicamento extranjero (T77, situaciones especiales) · P8-P10 autorización de la nueva planta y psicótropos (T68/T78)</td>
+</tr>
+</tbody>
+</table>
+<div class="note"><b>Lectura estratégica.</b> El tema entra en el EJ4 casi siempre por la misma puerta: <b>hay lotes que no se pueden liberar</b>. Ante cualquier defecto de calidad, la primera respuesta que el tribunal espera es de este tema —cuarentena, no certificación, garantías físicas o electrónicas frente a la salida a existencias vendibles— y solo después vienen la retirada, la alerta y el suministro, que son del Tema 77. La segunda puerta es la <b>circulación del producto</b>: qué hace falta para enviarlo a otro Estado miembro, para exportarlo o para importarlo.</div>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="case-head">
+<h3>2022 · Inspección y Control de Medicamentos · Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+  Francia emite por el sistema de alerta rápida una alerta de calidad de un medicamento <b>estupefaciente, 100 mL solución inyectable</b>, por presencia de <b>partículas visibles</b> (500-700 µm) en viales de varios lotes del mercado francés. Podría afectar a <b>dos lotes distribuidos en España</b>, fabricados <b>con el mismo granel</b> que los franceses; en España no se han detectado partículas ni hay reclamaciones. El <b>único fabricante para toda Europa está en España</b>, autorizado conforme al RD 824/2010 como laboratorio farmacéutico fabricante e importador, con certificado de NCF que incluye estériles de preparación aséptica. El <b>TAC está en Bélgica</b>. Tras la alerta se gira visita de inspección de NCF y se detectan deficiencias en la inspección visual de parenterales y en el control de materiales de partida.
+</div>
+<div class="ans">
+<h4>P7 · ¿Necesita permiso el fabricante para enviar el medicamento a Francia?</h4>
+<p><b>Sí.</b> Entre Estados miembros los medicamentos circulan libremente, pero este medicamento es un <b>estupefaciente</b>. Su envío a Francia necesita autorización previa de la AEMPS, un certificado de importación francés y control sanitario a la salida. El Tratado admite estas restricciones porque protegen la salud.</p>
+<p><b>Régimen del estupefaciente</b></p>
+<ol>
+<li><b>Autorización previa española:</b> los estupefacientes que se destinan a otros Estados miembros necesitan autorización previa de la autoridad sanitaria y control aduanero. La ley de estupefacientes somete a autorización toda exportación. La expide el Área de Estupefacientes y Psicótropos de la AEMPS, y la ley de medicamentos fija una tasa propia para autorizar la exportación de medicamentos estupefacientes, también a países de la Unión.</li>
+<li><b>Una autorización por envío:</b> la Convención Única de 1961 sobre Estupefacientes exige una autorización distinta para cada exportación. En ella constan el estupefaciente con su denominación común internacional, la cantidad, el exportador, el importador y el plazo de la operación.</li>
+<li><b>Certificado de importación francés:</b> la autorización española solo se concede si el laboratorio presenta el certificado de importación expedido por la autoridad francesa. Una copia de la autorización viaja con el envío, y Francia la devuelve anotada con la cantidad realmente recibida.</li>
+<li><b>Permiso sanitario y control a la salida:</b> la mercancía se presenta en aduana con el permiso sanitario de salida. Los inspectores farmacéuticos la controlan y certifican al dorso del permiso que coincide con lo autorizado. Es un control sistemático, también en el tráfico intracomunitario, que se documenta con el documento oficial de inspección farmacéutica de exportación.</li>
+</ol>
+<p><b>Lo que sigue aplicándose del régimen general</b></p>
+<ul>
+<li><b>Sin autorización de distribución:</b> la autorización de fabricación incluye la de distribuir al por mayor los propios medicamentos.</li>
+<li><b>Autorización en Francia:</b> ningún medicamento se comercializa en un Estado miembro sin autorización de comercialización. El enunciado la da por existente.</li>
+<li><b>Destinatario legal:</b> solo se envía a quien esté autorizado en Francia para distribuir o dispensar. El director técnico comprueba que lo está.</li>
+<li><b>Sin nuevo análisis:</b> el lote certificado en España entra en Francia sin nuevos controles si lleva el informe de control firmado por la persona cualificada.</li>
+<li><b>Sin notificación previa de envío:</b> la circular de la AEMPS sobre envíos a otros Estados miembros excluye los estupefacientes, que siguen su régimen propio.</li>
+</ul>
+<p><b>En el contexto de la alerta</b>, la persona cualificada no puede certificar ni mantener liberado un lote cuya conformidad está en cuestión, de modo que los lotes afectados no se expiden mientras no se resuelva el defecto.</p>
+<div class="fund"><b>Fundamento:</b> Convención Única de 1961 sobre Estupefacientes (autorización por operación y certificado de importación); Ley por la que se actualizan las normas vigentes sobre estupefacientes (autorización de toda exportación); Real Decreto por el que se somete a ciertas restricciones la circulación de los productos psicotrópicos y estupefacientes (autorización previa, permiso sanitario y certificación de la inspección); Orden por la que se establecen las modalidades de control sanitario a productos de comercio exterior destinados a uso y consumo humano (control sistemático y documento oficial de exportación); texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (tasa de la autorización de exportación de estupefacientes); página de la AEMPS sobre estupefacientes y psicótropos (comercio exterior); Tratado de Funcionamiento de la Unión Europea (excepción de protección de la salud); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (autorización de comercialización, distribución por el fabricante, destinatarios admisibles y exención de controles); Guía de Normas de Correcta Fabricación, Anexo 16 (informe de control y liberación de lotes); Real Decreto de distribución de medicamentos de uso humano (fabricante que distribuye lo suyo y verificación de clientes); Circular de la AEMPS sobre notificación previa de envíos de medicamentos a otros Estados miembros (exclusión de los estupefacientes).</div>
+</div>
+<div class="ans">
+<h4>P8 · Requisitos que el TAC debe verificar respecto del fabricante</h4>
+<p>El titular de la autorización de comercialización (TAC), establecido en Bélgica, tiene la <b>responsabilidad última</b> sobre el comportamiento del medicamento durante su vida útil, su seguridad, su calidad y su eficacia. La persona cualificada del fabricante español responde de cada lote. Como el TAC no fabrica, las normas de correcta fabricación (NCF) le tratan como <b>contratante</b>, y sus verificaciones se ordenan en tres momentos.</p>
+<p><b>1. Antes de contratar: legalidad, idoneidad y competencia del fabricante</b></p>
+<ul>
+<li><b>Autorización del fabricante:</b> autorización vigente como laboratorio farmacéutico fabricante e importador, que figura en el registro público de laboratorios de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), con un alcance que cubra los estériles de preparación aséptica.</li>
+<li><b>Certificado de NCF:</b> certificado de cumplimiento en vigor, expedido tras la inspección y consignado en la base de datos de la Unión (EudraGMDP), donde constaría también una conclusión de incumplimiento. Las inspecciones son periódicas cada tres años, plazo que se ajusta por riesgo.</li>
+<li><b>Fabricante en el expediente:</b> la planta figura en la autorización de comercialización. El expediente incluye además el documento que acredita que el fabricante del medicamento ha verificado mediante auditorías, con su fecha, el cumplimiento de las NCF por el fabricante del principio activo.</li>
+<li><b>Estupefacientes:</b> autorizaciones específicas del fabricante para esas sustancias.</li>
+</ul>
+<p><b>2. En el contrato</b></p>
+<ul>
+<li><b>Reparto de responsabilidades:</b> contrato escrito entre titular y fabricante que reparta las responsabilidades de cada etapa, como la cadena de suministro, la compra y la liberación de materiales, la producción y los controles de calidad.</li>
+<li><b>NCF y autorización:</b> por contrato, el titular asegura que se siguen las NCF y que todas las operaciones se llevan a cabo conforme a la autorización de comercialización.</li>
+<li><b>Subcontratación:</b> el fabricante no subcontrata ninguna parte del trabajo sin que el titular la haya evaluado y aprobado antes.</li>
+<li><b>Registros, muestras y auditoría:</b> el titular conserva o tiene a su disposición los registros de producción, análisis y distribución y las muestras de referencia, y puede auditar al fabricante. El fabricante permite además a las autoridades el acceso a locales, archivos y documentos.</li>
+<li><b>Defectos y retiradas:</b> el contrato fija el papel de cada parte ante un defecto y cómo contactar con los responsables. El fabricante mantiene un sistema de registro y examen de reclamaciones y sistema eficaz de retirada rápida, y avisa a tiempo al titular de cualquier defecto que pueda llevar a una retirada, para que este informe a la AEMPS con indicación de los países de destino.</li>
+</ul>
+<p><b>3. Durante la vida del producto</b></p>
+<ul>
+<li><b>Supervisión del desempeño:</b> el titular facilita al fabricante la información de la autorización y de los riesgos del producto, controla su desempeño y revisa sus registros y resultados.</li>
+<li><b>Conformidad de cada lote:</b> se asegura, por sí mismo o con la confirmación de la persona cualificada del fabricante, de que lo entregado se ha fabricado conforme a las NCF y a la autorización. La persona cualificada certifica cada lote antes de su liberación y lo deja registrado. Las desviaciones inesperadas solo permiten certificar si se cumplen las especificaciones registradas.</li>
+<li><b>Revisión de la calidad del producto:</b> titular y fabricante evalúan juntos la revisión periódica y deciden las medidas correctoras, según un acuerdo técnico que reparta sus responsabilidades. La revisión incluye la cadena de suministro de los principios activos y el programa de estabilidad en curso.</li>
+<li><b>Expediente al día:</b> el titular mantiene los métodos de fabricación y control al día con los avances científicos y técnicos, mediante las modificaciones que procedan, y comunica de inmediato a la AEMPS cualquier información nueva que afecte al expediente.</li>
+</ul>
+<p>En el caso, esa supervisión habría debido detectar las dos deficiencias de la inspección: un control visual de parenterales sin procedimiento ni cualificación y una liberación de materiales basada solo en el certificado del proveedor.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 7 (acuerdos entre titular y fabricante, obligaciones del contratante, contrato, subcontratación, registros y auditoría), capítulo 1 (revisión de la calidad del producto y acuerdo técnico) y capítulo 8 (contrato ante defectos y aviso al titular), y Anexo 16 (responsabilidad última del titular, certificación y desviaciones); Real Decreto por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (responsabilidad del titular, documento de auditoría del fabricante del principio activo y actualización de los métodos); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (registro de laboratorios, inspecciones, certificados y base de datos de la Unión, reclamaciones y retiradas, acceso de la inspección); Directiva por la que se establecen los principios y directrices de las prácticas correctas de fabricación de los medicamentos de uso humano (fabricación conforme a la autorización); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (certificación de cada lote por la persona cualificada).</div>
+</div>
+<div class="ans">
+<h4>P1 · ¿Pueden estar afectados los lotes distribuidos en España?</h4>
+<p><b>Sí, deben presumirse afectados.</b> El nexo es el <b>granel común</b>: los dos lotes españoles proceden del mismo granel que los lotes franceses en los que se detectaron partículas, y de un mismo lote a granel pueden originarse varios lotes de producto terminado que comparten historia de fabricación. Si el origen de las partículas está en el proceso de fabricación, como indica la compañía, la causa raíz potencial es común a todo lo producido a partir de ese granel.</p>
+<p>Los datos negativos del mercado español carecen de valor probatorio. Que no se hayan detectado partículas ni recibido reclamaciones en España <b>no acredita la ausencia del defecto</b>, y menos cuando la inspección ha demostrado que el control que debía detectarlo, la inspección visual, carecía de procedimiento, de límites de rechazo y de operarios cualificados de forma documentada.</p>
+<p>La extensión del defecto se determina con datos:</p>
+<ul>
+<li>comprobar o ensayar las <b>muestras de referencia y de retención</b> de los lotes;</li>
+<li>revisar el registro de producción del lote, el registro de su certificación y los registros de distribución;</li>
+<li>extender la evaluación a los demás lotes del mismo producto, y en su caso de otros productos, que puedan contener partes del lote defectuoso o verse afectados por la misma causa.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 8 (determinación del alcance del defecto, comprobación de otros lotes y evaluación del riesgo por su gravedad y alcance) y Anexo 16 (varios lotes de producto terminado originados a partir del mismo lote a granel); Compilación de Procedimientos de la Unión, procedimiento de gestión de alertas rápidas derivadas de defectos de calidad (evaluación de otros lotes del mismo producto o de otros productos que puedan estar afectados por el mismo defecto).</div>
+</div>
+<div class="case-head">
+<h3>2023 · Inspección y Control de Medicamentos · Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+  Inspección de <b>buena práctica clínica</b> a una CRO española con actividad bioanalítica y <b>planta de fabricación de sólidos orales</b> bajo un único sistema de calidad. Entre las deficiencias de NCF: procesos de comprimidos <b>no controlados dentro de un sistema de calidad efectivo</b>, evidenciado por <b>retrabajos y reprocesos repetidos y habituales que no se corresponden con el proceso autorizado</b>; laboratorio de control con análisis fuera del sistema informatizado y sin registro de resultados fuera de especificación. Los inspectores toman <b>muestras reglamentarias de productos a la espera de liberación</b> y un lote de amoxicilina resulta no conforme en valoración, disolución e impurezas.
+</div>
+<div class="ans">
+<h4>P6 · Clasificación y repercusión de las deficiencias de normas de correcta fabricación</h4>
+<p>La guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S) define tres niveles:</p>
+<ul>
+<li><b>Crítica.</b> Ha producido, o conlleva un riesgo significativo de producir, un medicamento nocivo para el paciente. También lo es el fraude o la falsificación de productos o datos, y el conjunto de deficiencias relacionadas que representa un fallo de sistema con riesgo de daño identificado.</li>
+<li><b>Mayor.</b> Sin ser crítica, ha producido o puede producir un medicamento no conforme con su autorización o especificación, no asegura la implantación efectiva de las medidas de control exigidas o revela una desviación importante de los términos de la autorización de fabricación.</li>
+<li><b>Otra.</b> Supone un apartamiento de las normas de correcta fabricación sin alcanzar los niveles anteriores.</li>
+</ul>
+<p>Una deficiencia sube un nivel cuando un factor de aumento del riesgo, como la agrupación de deficiencias relacionadas, permite alcanzar la definición del nivel superior. Con ese criterio, la clasificación es:</p>
+<ul>
+<li><b>Procesos fuera de control: mayor.</b> El producto retrabajado sin la aprobación adecuada y las desviaciones de las instrucciones no aprobadas son ejemplos expresos de deficiencia mayor. Aquí la práctica es habitual y se aparta del proceso autorizado, de modo que el producto no es conforme con su autorización. La Guía de normas de correcta fabricación solo admite el reproceso como medida excepcional, con procedimiento definido y autorizado tras evaluar el riesgo.</li>
+<li><b>Mantenimiento y limpieza: mayor.</b> Los procedimientos de limpieza no documentados o sin registros y el diseño que impide una limpieza eficaz son ejemplos de mayor. Subiría a crítica con contaminación cruzada real, o con riesgo significativo de ella, por encima del límite de exposición basado en la salud, algo que el enunciado no acredita.</li>
+<li><b>Laboratorio de control de calidad: mayor de partida.</b> Análisis registrados en una hoja de cálculo al margen del sistema, resultados fuera de especificación y de tendencia sin documentar ni investigar, y equipos de control en proceso sin cuaderno de uso ni registro del ensayo. Las medidas de control analítico no están implantadas de forma efectiva.</li>
+</ul>
+<p>Las deficiencias primera y tercera están relacionadas: el sistema de calidad farmacéutico no detecta los apartamientos del proceso y el laboratorio no registra los resultados que los revelarían. Agrupadas, configuran un <b>fallo de sistema con riesgo de daño identificado</b>, que se comunica como crítica, porque el lote de amoxicilina pendiente de liberación incumple valoración, disolución e impurezas. Si se acreditara la falsificación de resultados analíticos, la deficiencia del laboratorio sería crítica por sí sola. Agrava el cuadro que el sistema de gestión de calidad, único para todas las actividades, ya falló en la inspección de buena práctica clínica.</p>
+<p>La repercusión se concreta en tres planos:</p>
+<ul>
+<li><b>Actuación de la autoridad.</b> Una deficiencia crítica puede motivar medidas reguladoras, y si los hallazgos afectan a la seguridad del paciente se actúa de inmediato. Las medidas van desde la advertencia y la reinspección hasta la suspensión de la autorización del establecimiento, la retirada del mercado, la prohibición del suministro y la suspensión o revocación de autorizaciones de comercialización.</li>
+<li><b>Lotes pendientes de liberación.</b> Ningún lote sale al mercado sin la certificación de la persona cualificada, y hasta entonces permanece en cuarentena con garantías que impidan su paso a existencias vendibles. El lote de amoxicilina no es certificable porque incumple las especificaciones registradas. Un retrabajo habitual tampoco es una desviación inesperada certificable: es un proceso distinto del autorizado, y fabricar así de forma continuada puede requerir una variación de la autorización de comercialización.</li>
+<li><b>Lotes ya liberados.</b> La persona cualificada certifica confiando en el sistema de calidad farmacéutico y debe tener seguridad continua en que esa confianza está fundada. Un sistema que no registra los resultados fuera de especificación pone en duda las certificaciones anteriores y obliga a revisar los lotes fabricados con retrabajo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía PI 040-1 del PIC/S sobre la clasificación de las deficiencias de normas de correcta fabricación (definiciones, factores de aumento del riesgo, ejemplos de deficiencias críticas y mayores, medidas de la inspección) · Guía de normas de correcta fabricación de la Unión Europea, parte I, capítulos 1, 3, 4, 5 y 6, y anexo 16, certificación por la persona cualificada y liberación de lotes · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (certificación de cada lote por el director técnico).</div>
+</div>
+<div class="case-head">
+<h3>2024 · Inspección y Control de Medicamentos · Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+  El TAC notifica a la AEMPS un fallo en la última <b>simulación del proceso aséptico</b> del fabricante: <b>2 unidades contaminadas de 8.500</b> viales llenados el 18/2/2025; la última simulación satisfactoria fue de <b>agosto de 2024</b>. Afecta a <b>cuatro lotes</b>: dos ya distribuidos en España, Francia e Italia y <b>dos pendientes de liberación</b> en las instalaciones del fabricante. En paralelo se notifica un problema de suministro de un medicamento de uso hospitalario, psicótropo y único autorizado para su indicación en el parto.
+</div>
+<div class="ans">
+<h4>P1 · Cuatro acciones inmediatas del fabricante tras detectar las unidades contaminadas</h4>
+<p>Una sola unidad contaminada convierte la simulación del proceso aséptico en <b>fallida</b>, porque el objetivo es el crecimiento cero. Las cuatro acciones inmediatas del fabricante son:</p>
+<ol>
+<li><b>Cuarentena y bloqueo.</b> Poner en cuarentena todo lo fabricado en la línea después del fallo de la simulación, hasta su resolución satisfactoria. Los dos lotes pendientes no se certifican ni se liberan: permanecen en la planta con garantías físicas o electrónicas que impidan su paso a existencias vendibles, y entran en el alcance de la investigación.</li>
+<li><b>Investigación de la causa raíz.</b> Abrir la investigación de la causa o causas raíz más probables e identificar a nivel de especie los microorganismos aislados en las dos unidades, para orientar la fuente probable del contaminante. La línea no vuelve a producir hasta completar con éxito la revalidación.</li>
+<li><b>Revisión retrospectiva de lotes.</b> Revisar sin demora todos los registros de producción aséptica desde la última simulación satisfactoria —agosto de 2024, unos seis meses de producción— con una evaluación del riesgo de incumplimiento de la esterilidad de los lotes fabricados en ese intervalo, incluidos los dos ya distribuidos en España, Francia e Italia.</li>
+<li><b>Notificación del defecto.</b> Informar a tiempo al titular de la autorización de comercialización y a todas las autoridades competentes concernidas, porque el defecto puede conllevar una retirada y una restricción anormal del suministro. El titular, o el fabricante, lo notifica de inmediato a la AEMPS por el sistema electrónico establecido, con la distribución de los lotes afectados. La persona cualificada que certificó los lotes recibe comunicación formal de la investigación y de las medidas de minimización del riesgo.</li>
+</ol>
+<p>El fabricante deja preparado su sistema de retirada rápida para ejecutarla si la AEMPS la ordena. Si la investigación apunta a un operario, limita su actividad aséptica hasta que vuelva a estar formado y recualificado.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación (NCF), Anexo 1 (fabricación de medicamentos estériles), régimen de la simulación del proceso aséptico fallida e identificación de los microorganismos aislados; Anexo 16 (certificación por la persona cualificada y liberación de lotes: cuarentena y garantías frente al paso a existencias vendibles); Parte I, capítulo 8 (información del defecto al titular, a las autoridades concernidas y a la persona cualificada) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (sistema de retirada rápida y notificación de los problemas de calidad).</div>
+</div>
+<div class="ans">
+<h4>P2 · Cuatro aspectos para identificar la causa raíz y requisitos para reanudar la fabricación</h4>
+<p><b>Aspectos que deben evaluarse</b></p>
+<ol>
+<li><b>Personal e intervenciones.</b> Las intervenciones registradas durante la simulación, con su hora de inicio y de fin y la persona que las ejecutó; la técnica aséptica, la vestimenta y el estado de cualificación de cada operario. Si se atribuye el fallo a un error humano, debe justificarse que no se han pasado por alto errores de proceso, procedimiento o sistema.</li>
+<li><b>Microorganismo y monitorización.</b> La identificación a nivel de especie de los aislados de las dos unidades, que orienta hacia una fuente humana, ambiental o de un material, cotejada con los datos de monitorización microbiana registrados en el protocolo de lote de la simulación y con su tendencia.</li>
+<li><b>Instalaciones, equipos y servicios.</b> El estado de cualificación de la línea de llenado, de la barrera o el aislador y del tratamiento de aire, su mantenimiento y limpieza, y los cambios introducidos desde la última simulación satisfactoria, con la evaluación de impacto que exige el control de cambios.</li>
+<li><b>Materiales y ejecución de la simulación.</b> La esterilización e introducción de viales, tapones y componentes; la aptitud del medio para hacer crecer los microorganismos de referencia y las condiciones de incubación; y el balance de unidades llenadas, incubadas y no incubadas, con la justificación de las descartadas.</li>
+</ol>
+<p><b>Requisitos para reanudar la fabricación en la línea</b></p>
+<ol>
+<li><b>Causa y corrección.</b> Determinar la causa raíz más probable e implantar las medidas correctoras apropiadas, cuya efectividad se monitoriza y evalúa.</li>
+<li><b>Revalidación.</b> Un número suficiente de simulaciones consecutivas satisfactorias, normalmente un mínimo de tres, que demuestren que el proceso ha vuelto a un estado de control.</li>
+<li><b>Operarios.</b> Si el fallo se vincula a un operario, limitar su actividad hasta que vuelva a estar formado y recualificado.</li>
+<li><b>Cierre de la revisión de lotes.</b> Concluir la evaluación de riesgos de los lotes fabricados desde la última simulación satisfactoria y decidir el destino de los no liberados con el resultado de la investigación.</li>
+</ol>
+<p>La producción se reanuda solo después de completar con éxito la revalidación. Desde ese momento la persona cualificada vuelve a tener base para certificar, porque debe asegurar que todas las etapas se han completado bajo sistemas de calidad farmacéuticos aprobados.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación (NCF), Anexo 1 (simulación del proceso aséptico: diseño, identificación de los aislados, acciones ante la simulación fallida y documentación de la ejecución); Anexo 15 (control de cambios y estado de control de equipos, instalaciones y servicios); Anexo 16 (certificación por la persona cualificada); Parte I, capítulo 1 (análisis de la causa raíz, error humano y acciones correctoras y preventivas).</div>
+</div>
+
+<div class="case-head">
+<h3>2022A · Química y tecnología farmacéutica · Ejercicio 4 · Pregunta 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+<b>Etgoamina solución inyectable 2 mg/ml</b>, autorizada por procedimiento nacional y sometida a <b>esterilización terminal</b> (121 ºC, 15 minutos). El titular solicita una variación para <b>incluir la liberación paramétrica</b>.
+</div>
+<div class="ans">
+<h4>P4 · Liberación paramétrica: admisibilidad, requisitos, tipo de variación y documentación</h4>
+<p><b>Admisibilidad: sí es admisible</b>, precisamente porque Etgoamina se esteriliza por <span class="hl">esterilización terminal en su envase final</span>, que es el único escenario en que la Farmacopea Europea admite la liberación paramétrica. La <b>liberación paramétrica</b> sustituye el ensayo de esterilidad del producto terminado por la <b>garantía documentada de que el ciclo de esterilización validado se ha cumplido</b> (control y registro de los parámetros críticos —temperatura, tiempo, F0—), asegurando un nivel de garantía de esterilidad ≤ 10⁻⁶. La Farmacopea Europea supedita además la liberación paramétrica a la aprobación de la autoridad competente.</p>
+<p><b>Requisitos.</b> La variación solo puede aprobarse si el producto y el fabricante cumplen los requisitos del Anexo 17 de las normas de correcta fabricación (NCF). Etgoamina cumple el primero, porque se esteriliza con vapor en su envase final; los demás se acreditan en la solicitud y se comprueban en el fabricante:</p>
+<ul>
+<li><b>Método de esterilización.</b> Solo productos esterilizados en su envase final con vapor, calor seco o radiación ionizante, según la Farmacopea Europea. El procesamiento aséptico queda fuera.</li>
+<li><b>Fabricante.</b> Historial adecuado de cumplimiento de NCF y un programa robusto de garantía de la esterilidad, documentado. Incluye como mínimo los parámetros críticos, la validación del ciclo, la integridad del envase, la carga biológica, la monitorización ambiental, la segregación de producto, la cualificación de equipos, servicios e instalaciones, el mantenimiento y la calibración, el control de cambios, la formación y la gestión de riesgos.</li>
+<li><b>Gestión de riesgos.</b> Se centra en mitigar los factores que aumentan el riesgo de fallo, para alcanzar y mantener la esterilidad en cada unidad de cada lote.</li>
+<li><b>Personal y cambios.</b> Experiencia documentada en microbiología, garantía de la esterilidad, ingeniería, producción y esterilización. Todo cambio con impacto en la garantía de la esterilidad pasa por el control de cambios y lo revisa personal con experiencia en ella.</li>
+<li><b>Carga biológica.</b> Se mide en cada lote antes de esterilizar, con muestreo de peor caso, y se identifican los microorganismos hallados para descartar los formadores de esporas. En un producto acuoso como este se define además el tiempo entre la disolución, la filtración y la esterilización.</li>
+<li><b>Proceso de esterilización.</b> Equipo cualificado y ciclo validado, con recualificación y revalidación periódicas. Los parámetros críticos se miden con instrumentos calibrados trazables a estándares nacionales o internacionales y se monitorizan en cada ciclo. El registro de esterilización recoge todos los parámetros críticos y se comprueba mediante dos sistemas independientes: dos personas, o un sistema informático validado más una persona.</li>
+<li><b>Decisión de liberación.</b> Una vez aprobada, el lote se libera o rechaza sobre las especificaciones aprobadas y la revisión de los datos críticos. Un incumplimiento no puede invalidarse con un ensayo de esterilidad conforme.</li>
+</ul>
+<p><b>Tipo de variación: de importancia MAYOR de tipo II.</b> Introducir la liberación paramétrica es un <span class="hl">cambio sustancial de la estrategia de control y de las especificaciones de un producto estéril</span>, con repercusión significativa en la garantía de calidad; encaja entre los cambios sustanciales de especificaciones/proceso que el Reglamento (CE) 1234/2008 clasifica como tipo II. Exige, por tanto, <b>aprobación previa</b> antes de aplicarse.</p>
+<p><b>Documentación (Módulo 3 del expediente CTD):</b></p>
+<ul>
+<li><b>3.2.P.3.3 / 3.2.P.3.5</b> — descripción y <b>validación completa del proceso de esterilización terminal</b>: estudios de penetración y distribución de calor, carga biológica, cálculo de F0 e identificación de los <b>parámetros críticos</b> monitorizados en cada lote.</li>
+<li><b>3.2.P.5</b> — <b>especificación del producto terminado revisada</b>, sustituyendo el ensayo de esterilidad por el control paramétrico, con su justificación y los sistemas de registro/monitorización.</li>
+<li><b>3.2.P.8</b> — datos de estabilidad que no se vean afectados por el cambio.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, cap. 5.1.1 (admisibilidad de la liberación paramétrica en esterilización terminal y aprobación de la autoridad competente); Guía de Normas de Correcta Fabricación, Anexo 17 (liberación paramétrica: ámbito, programa de garantía de la esterilidad, gestión de riesgos, personal, control de cambios, carga biológica, proceso de esterilización y decisión de liberación); Reglamento (CE) 1234/2008 y directrices de clasificación de las variaciones (variación de tipo II, aprobación previa); Guía ICH M4Q (secciones del módulo 3).</div>
+</div>
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas? (control de cobertura)</h2>
+<p>Cada pregunta PRIORITARIA del EJ1 y cada respuesta EJ4 se contrasta con el texto del modelo verificado del tema. El resultado se resume así:</p>
+<table>
+<thead><tr><th style="width:38%">Contenido que la pregunta exige</th><th style="width:26%">Preguntas que lo miden</th><th>Estado en el modelo</th></tr></thead>
+<tbody>
+<tr><td>Certificación solo por la QP del fabricante/importador de la AC; reparto TAC/QP; traslado en cuarentena</td><td>2024·Insp·128</td><td><span class="tag core">CUBIERTA</span> Secciones 1.1 y 1.2.</td></tr>
+<tr><td>Responsabilidad plena o compartida entre QP; certificar frente a confirmar</td><td>2022A·Insp·65</td><td><span class="tag core">CUBIERTA</span> Sección 1.2.</td></tr>
+<tr><td>Registro de la certificación, cinco años; regla veterinaria</td><td></td><td><span class="tag core">CUBIERTA</span> Sección 1.2.</td></tr>
+<tr><td>Anexo 21: ámbito, importación física previa, dos instalaciones, reparto documental, cuarentena</td><td>2024·Insp·66</td><td><span class="tag core">CUBIERTA</span> Sección 2.1 a 2.3.</td></tr>
+<tr><td>Recontrol en la UE salvo ARM/ACAA</td><td>2024·Insp·66 · EJ4 2022·P7</td><td><span class="tag core">CUBIERTA</span> Sección 2.2.</td></tr>
+<tr><td>Liberación paramétrica: definición, tres métodos, carga biológica por lote, prevalencia sobre el ensayo de esterilidad</td><td>2025·Garantias·97 · 2023·Insp·67 · 2022·Insp·67 · 2023·MedBio·116 · 2024·Insp·67</td><td><span class="tag core">CUBIERTA</span> Sección 3.4.</td></tr>
+<tr><td>RTRT: definición, no sustitución por el ensayo final si falla</td><td>2024·MedBio·119</td><td><span class="tag core">CUBIERTA</span> Sección 3.3.</td></tr>
+<tr><td>PAT y QbD: definición, espacio de diseño, dentro/fuera = cambio</td><td>2022·Quim·127 · 2022·Quim·71 · 2023·Quim·71 · 2024·Quim·57</td><td><span class="tag core">CUBIERTA</span> Sección 3.2 y anexo didáctico.</td></tr>
+<tr><td>Diseño de experimentos como herramienta que no obliga a espacio de diseño</td><td>2022A·Quim·71</td><td><span class="tag desc">NO CUBIERTA · SE DESCARTA</span> Detalle de desarrollo farmacéutico; deducible del propio concepto de espacio de diseño. No justifica gastar palabras del cuerpo.</td></tr>
+<tr><td><b>QP declaration</b> del principio activo: quién la firma, base en auditoría, cuándo no se exige</td><td>2024·Quim·62</td><td><span class="tag gap">LAGUNA → AÑADIDA AL CUERPO</span> Sección 1.3.</td></tr>
+<tr><td><b>Exención de controles adicionales</b> en otro Estado miembro con informe de control; <b>notificación previa</b> del envío intracomunitario</td><td>EJ4 2022·P7 · 2022·Insp·76</td><td><span class="tag gap">LAGUNA → AÑADIDA AL CUERPO</span> Nueva sección 2.4.</td></tr>
+<tr><td><b>Lista de comprobación de la QP</b>, auditorías de terceros y <b>acuerdos técnicos</b> (base de lo que el TAC verifica)</td><td>EJ4 2022·P8</td><td><span class="tag gap">LAGUNA → AÑADIDA AL CUERPO</span> Sección 1.3.</td></tr>
+<tr><td>Distinción certificación por la QP / <b>liberación oficial de lotes</b> (OCABR)</td><td>2025·Garantias·80 · 2024·Insp·86</td><td><span class="tag gap">LAGUNA → AÑADIDA AL CUERPO</span> Nueva sección 1.5 (deslinde; el desarrollo del procedimiento es del Tema 54).</td></tr>
+<tr><td>Acciones tras una simulación aséptica fallida</td><td>EJ4 2024·P1 y P2</td><td><span class="tag desc">NO SE AÑADE</span> Es contenido del Tema 70 (Anexo 1). El modelo cubre la parte propia —cuarentena y no certificación—; duplicar el resto sería invadir el tema vecino.</td></tr>
+</tbody>
+</table>
+<div class="ans"><h4>✓ Actualización aplicada al modelo (en el cuerpo, por sustitución)</h4>
+<p>Las cuatro lagunas se han incorporado al <b>cuerpo</b> del modelo, no a un anexo, reordenando la sección 1 y añadiendo dos apartados nuevos: <b>1.3</b> (de qué responde la QP: lista de comprobación, auditorías, acuerdo técnico y declaración sobre el principio activo), <b>1.5</b> (deslinde con la liberación oficial de lotes) y <b>2.4</b> (circulación intracomunitaria del lote certificado). El espacio salió de suprimir la cualificación reglada del director técnico —materia del Tema 68— y de eliminar las repeticiones internas. Además, los apartados de <b>RTRT/paramétrica</b> y <b>PAT</b> se han <b>fusionado</b> en un solo apartado 3 con el orden lógico <i>PAT (mide) → RTRT (decide) → paramétrica (esterilidad)</i>, y el modelo cierra con un <b>anexo didáctico</b> que desglosa la definición de PAT término a término. Cuerpo: <b>2.991 palabras</b>, dentro del techo de 3.000.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE y Guía de NCF, Anexo 16 (informe de control y exención de controles adicionales; lista de comprobación de la QP; auditorías de terceros; acuerdos técnicos); Real Decreto 824/2010 (notificación previa del envío a otros Estados miembros); Anexo 16 y Real Decreto 1345/2007 (deslinde con la liberación oficial de lotes).</div>
+</div>
+
+<h2 class="sec">6 · Síntesis operativa</h2>
+<div class="two">
+<div class="card b"><h4>Qué domina el EJ1</h4><ul>
+<li><b>Liberación paramétrica</b>: es el subtema más preguntado, en todas las convocatorias y desde tres áreas distintas. Memoriza la triada <b>vapor / calor seco / radiación ionizante</b> y sus exclusiones (filtración, aséptico, óxido de etileno, peróxido).</li>
+<li><b>Espacio de diseño</b>: dentro no es cambio, fuera sí. Preguntado tres años seguidos.</li>
+<li><b>Anexo 16</b>: quién certifica, TAC vs. QP, cuarentena, cinco años.</li>
+<li><b>Anexo 21</b>: el reparto documental entre la instalación física y la que certifica.</li>
+<li>Distingue las cuatro definiciones de la ICH Q8: <b>QbD, PAT, QTPP y espacio de diseño</b>; el examen las intercambia.</li>
+</ul></div>
+<div class="card a"><h4>Qué domina el EJ4 (área Inspección)</h4><ul>
+<li>Ante cualquier incidencia, lo primero del tema: <b>qué lotes no se pueden certificar</b> y en qué régimen quedan.</li>
+<li>Segunda puerta: <b>circulación</b> —envío intracomunitario sin recontrol pero con notificación; importación de tercer país con recontrol salvo ARM.</li>
+<li>Tercera: qué verifica el <b>TAC</b> en su fabricante (autorización, certificado NCF, QP, acuerdo técnico, auditorías).</li>
+<li>No invadas el Tema 77: retirada, alerta rápida y desabastecimiento se enuncian, pero no son tuyos.</li>
+</ul></div>
+</div>
+<div class="src">1 <i>Guideline on real-time release testing</i> (citada por la propia pregunta de 2024). Respuestas EJ4 fundamentadas en el modelo verificado del tema y en estas fuentes.<br/>
+<b>Preguntas EJ1/EJ4:</b> <code>ETGOA/Exa</code> (convocatorias 2022, 2022 turno A, 2023, 2024 y 2025, plantillas oficiales) y <code>Examenes_</code>, vía <code> 73</code> más barrido por ámbito sobre el corpus completo.</div>
+<footer>Tema 73 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

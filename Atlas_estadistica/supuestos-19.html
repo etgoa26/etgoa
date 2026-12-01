@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Supuestos prácticos del tema 19</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+
+  .wrap{gap:14px; padding-bottom:30px}
+  h1{max-width:none}
+  .intro{font-size:14.6px; line-height:1.55; max-width:78ch; color:#2A3B52; margin:0}
+  .sup{background:#fff; border:1px solid var(--hair); padding:18px 22px 16px}
+  .sup .meta{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:4px}
+  .sup .nsup{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .sup .tipo{font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border:1px solid currentColor}
+  .t-int{color:var(--h0)} .t-fal{color:var(--alfa)} .t-dis{color:var(--h1)}
+  .sup h2{font-family:var(--serif); font-size:21px; margin:2px 0 10px; line-height:1.2}
+  .sup .enun{font-size:15px; line-height:1.55; max-width:78ch}
+  .sup .enun p{margin:0 0 8px}
+  .sup .enun blockquote{margin:6px 0 10px; padding:8px 14px; border-left:3px solid var(--hair); background:var(--paper); font-size:14.6px}
+  .sup .enun ul,.sup .enun ol{margin:4px 0 8px; padding-left:22px}
+  .sup .enun li{margin:3px 0}
+  .sup table{border-collapse:collapse; margin:4px 0 12px; font-size:14px}
+  .sup th,.sup td{border:1px solid var(--hair); padding:5px 10px; text-align:left; vertical-align:top}
+  .sup th{background:var(--paper); font-weight:600}
+  .sup td{font-family:var(--mono); font-size:13.2px}
+  .sup td:first-child{font-family:var(--sans); font-size:14px}
+  .preg{list-style:none; padding:0; margin:6px 0 10px}
+  .preg li{margin:4px 0; font-size:15px; line-height:1.5}
+  .preg b{display:inline-block; min-width:1.6em}
+  details{border-top:1px solid var(--hair); padding-top:8px}
+  summary{cursor:pointer; font-weight:600; font-size:14px; color:var(--calc)}
+  .resp{font-size:14.8px; line-height:1.55; max-width:80ch}
+  .resp h3{font-size:14.5px; margin:12px 0 4px}
+  .resp ul,.resp ol{margin:0 0 6px; padding-left:22px}
+  .resp li{margin:5px 0}
+  .ref{font-family:var(--mono); font-size:11px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:0 5px; cursor:pointer; vertical-align:1px}
+  .ref:hover{border-color:var(--ink)}
+  .ref.c{color:var(--calc); border-color:#CDBFE6}
+  .repasa{font-size:13px; color:var(--muted); margin-top:10px}
+  .repasa a{color:var(--h0)}
+  .resp .exam{margin-top:10px}
+  .glosa{font-size:13.6px; line-height:1.5; background:#F4F1FA; border-left:3px solid var(--calc); padding:8px 12px; margin:8px 0 10px}
+  .barra{position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .barra a{font-size:13px; color:var(--ink); text-decoration:none; border:1px solid var(--hair); background:#fff; padding:3px 9px}
+  .barra a:hover{border-color:var(--ink)}
+  .barra .esp{flex:1}
+  @media (max-width:640px){ .wrap{padding:16px 16px 0} .sup{padding:14px 14px} .sup table{display:block; overflow-x:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="eyebrow">Tema 19 · ETGOA · Superioridad, no inferioridad, margen y diseños adaptativos</span></header>
+<h1>Supuestos prácticos del tema 19</h1>
+<p class="intro">Supuestos de práctica con datos inventados. Todo lo necesario para resolverlos está en el enunciado o en las guías transversales: ICH E9 y su adenda E9(R1), ICH E10 y las guías metodológicas de la Agencia Europea de Medicamentos. Ninguno necesita la guía de una patología concreta. Intenta responder antes de abrir la respuesta modelo; los números entre corchetes abren la cita literal.</p>
+<div class="barra"><a href="#s19-1">19.1</a><a href="#s19-2">19.2</a><a href="#s19-3">19.3</a><span class="esp"></span><a href="#" id="todas">Mostrar todas las respuestas</a><button class="ctl fu" id="btnfu" type="button">Fuentes (20)</button></div>
+<article class="sup" id="s19-1"><div class="meta"><span class="nsup">Supuesto 19.1</span><span class="tipo t-int">Interpretar resultados</span></div><h2>Un HR frente a su margen de no inferioridad</h2><div class="enun"><p>Ensayo de no inferioridad de un anticoagulante oral nuevo frente al tratamiento de referencia para prevenir el ictus en la fibrilación auricular. Variable principal: ictus o embolia sistémica. Criterio preespecificado en el protocolo: no inferioridad si el límite superior del IC 95 % del HR es menor de 1,46.</p><table><thead><tr><th>Conjunto de análisis</th><th>HR (IC 95 %)</th></tr></thead><tbody><tr><td>Completo</td><td>0,88 (0,75 a 1,03)</td></tr><tr><td>Por protocolo</td><td>0,90 (0,76 a 1,06)</td></tr></tbody></table></div><ol class="preg"><li><b>A.</b>¿Se demuestra la no inferioridad?</li><li><b>B.</b>El promotor quiere afirmar además la superioridad. ¿Es posible? ¿Por qué no se hizo el ensayo frente a placebo?</li></ol><details><summary>Ver respuesta modelo</summary><div class="resp"><h3>A. ¿Se demuestra la no inferioridad?</h3><ul><li><b>Sí.</b> El intervalo debe quedar entero del lado favorable del margen <button class="ref" data-n="1" type="button">1</button>: los límites superiores, 1,03 y 1,06, son menores de 1,46.</li><li><b>Los dos conjuntos coinciden.</b> En no inferioridad el conjunto completo y el por protocolo pesan lo mismo y deben llevar a la misma conclusión, como aquí <button class="ref" data-n="2" type="button">2</button>.</li></ul><h3>B. El promotor quiere afirmar además la superioridad. ¿Es posible? ¿Por qué no se hizo el ensayo frente a placebo?</h3><ul><li><b>Superioridad, no.</b> Exigiría un intervalo entero por debajo de 1, y el límite superior es 1,03. Si lo hubiera estado, el paso de no inferioridad a superioridad se admite sin problema de multiplicidad <button class="ref" data-n="3" type="button">3</button>.</li><li><b>Placebo, no.</b> El tratamiento de referencia previene un daño grave e irreversible, el ictus, y un brazo placebo no sería ético <button class="ref" data-n="4" type="button">4</button>.</li><li><b>Requisito.</b> La no inferioridad presupone sensibilidad del ensayo: sin ella, un tratamiento ineficaz puede parecer no inferior <button class="ref" data-n="5" type="button">5</button>.</li></ul><p class="repasa">Repasa en el Atlas: <a href="Atlas_estadistica_ensayos.html#no-inferioridad" target="_top">No inferioridad</a> · <a href="Atlas_estadistica_ensayos.html#margen" target="_top">Margen de no inferioridad</a></p></div></details></article><article class="sup" id="s19-2"><div class="meta"><span class="nsup">Supuesto 19.2</span><span class="tipo t-fal">Encontrar los fallos</span></div><h2>Un margen fijado por el tamaño del ensayo</h2><div class="enun"><p>Protocolo de un ensayo de no inferioridad de un antibiótico T frente al de referencia R; variable principal: proporción de curación clínica.</p><blockquote>«Margen de no inferioridad: 15 puntos porcentuales. Con 120 pacientes por brazo, un margen menor exigiría un tamaño muestral inviable. El efecto de R frente a placebo procede de tres ensayos de hace 25 años, con otros criterios diagnósticos: 12 puntos (IC 95 % 8 a 16). Si no se observa una diferencia significativa entre T y R, se concluirá que T no es inferior.»</blockquote></div><ol class="preg"><li><b>A.</b>Identifique los defectos.</li><li><b>B.</b>¿Qué margen sería defendible y qué consecuencia tiene?</li></ol><details><summary>Ver respuesta modelo</summary><div class="resp"><h3>A. Identifique los defectos.</h3><ul><li><b>Margen por el tamaño.</b> Un estudio pequeño no justifica un margen más amplio <button class="ref" data-n="6" type="button">6</button>.</li><li><b>Margen mayor que el efecto de R.</b> Con 15 puntos, el límite inferior indirecto de T frente a placebo sería −15 + 8 = −7: el ensayo aceptaría un T peor que el placebo <button class="ref c" data-n="7" type="button">7</button>. El margen debe garantizar que T sigue siendo mejor que el placebo y ser menor que el efecto del comparador en sus ensayos de superioridad <button class="ref" data-n="8" type="button">8</button> <button class="ref" data-n="9" type="button">9</button>.</li><li><b>Constancia.</b> Ensayos antiguos con otros criterios no garantizan que el efecto de R siga siendo el mismo, lo que obliga a un margen conservador y a una revisión sistemática de R frente a placebo <button class="ref" data-n="10" type="button">10</button> <button class="ref" data-n="11" type="button">11</button>.</li><li><b>Conclusión por ausencia de diferencia.</b> Concluir no inferioridad porque la diferencia no es significativa es inadecuado <button class="ref" data-n="12" type="button">12</button>; lo que cuenta es que el intervalo quede entero por encima de −Δ <button class="ref" data-n="1" type="button">1</button>.</li></ul><h3>B. ¿Qué margen sería defendible y qué consecuencia tiene?</h3><ul><li><b>Margen.</b> Menor de 8 puntos, y más pequeño todavía por las dudas sobre la constancia; por ejemplo, 4 puntos si se quiere conservar la mitad del efecto mínimo de R. Se justifica con criterios clínicos y estadísticos <button class="ref" data-n="13" type="button">13</button> <button class="ref" data-n="8" type="button">8</button>.</li><li><b>Consecuencia.</b> Con un 60 % de curación, el ensayo pasa de unos 170 pacientes por brazo con 15 puntos a unos 2.350 con 4 <button class="ref c" data-n="7" type="button">7</button>. El tamaño se deduce del margen, nunca al revés <button class="ref" data-n="6" type="button">6</button>.</li></ul><div class="exam"><span class="rl">Para el examen</span>Encadenar ensayos de no inferioridad con márgenes holgados erosiona el efecto real generación tras generación: es el efecto de arrastre del apartado de margen del modelo del tema 19.</div><p class="repasa">Repasa en el Atlas: <a href="Atlas_estadistica_ensayos.html#margen" target="_top">Margen de no inferioridad</a> · <a href="Atlas_estadistica_ensayos.html#no-inferioridad" target="_top">No inferioridad</a></p></div></details></article><article class="sup" id="s19-3"><div class="meta"><span class="nsup">Supuesto 19.3</span><span class="tipo t-fal">Encontrar los fallos</span></div><h2>Un diseño «adaptativo» sin método</h2><div class="enun"><p>Ensayo de fase III con tres brazos: dosis alta, dosis baja y placebo. El protocolo dice:</p><blockquote>«A mitad del reclutamiento, el equipo del promotor revisará los resultados por brazo y decidirá si abandona una dosis y cuántos pacientes más incluye. No se prevé ningún método estadístico especial: al final se analizarán juntos los datos de las dos etapas con las pruebas habituales.»</blockquote></div><ol class="preg"><li><b>A.</b>¿Es un diseño adaptativo aceptable?</li><li><b>B.</b>¿Qué exigiría para aceptarlo?</li></ol><details><summary>Ver respuesta modelo</summary><div class="resp"><h3>A. ¿Es un diseño adaptativo aceptable?</h3><ul><li><b>No es adaptativo.</b> Un diseño solo es adaptativo si su método permite modificarlo con control completo del error de tipo I <button class="ref" data-n="14" type="button">14</button>. Elegir la mejor dosis y ampliar el ensayo a la vista de los datos, y analizar después con las pruebas habituales, no lo controla.</li><li><b>Flujo de información.</b> El promotor no debe ver los datos por brazo: los entrega un estadístico independiente a un comité independiente <button class="ref" data-n="15" type="button">15</button>.</li><li><b>Combinar etapas.</b> Rechazar una hipótesis nula global sobre las dos etapas puede no bastar para demostrar el efecto de la dosis elegida <button class="ref" data-n="16" type="button">16</button> <button class="ref" data-n="17" type="button">17</button>.</li></ul><h3>B. ¿Qué exigiría para aceptarlo?</h3><ul><li><b>Método preespecificado.</b> Reglas de adaptación y método de combinación de etapas fijados en el protocolo <button class="ref" data-n="14" type="button">14</button> <button class="ref" data-n="16" type="button">16</button>.</li><li><b>Independencia.</b> Comité y estadístico independientes <button class="ref" data-n="15" type="button">15</button> <button class="ref" data-n="18" type="button">18</button>.</li><li><b>Justificación.</b> En fase III las modificaciones de diseño se aceptan rara vez sin una justificación adicional, y el diseño adaptativo no sustituye a una planificación rigurosa <button class="ref" data-n="19" type="button">19</button>. Si la dosis sigue sin decidir al empezar la fase III, lo que falta probablemente es información de la fase II.</li><li><b>Tamaño muestral.</b> Si se revisa, preferiblemente sobre datos enmascarados <button class="ref" data-n="20" type="button">20</button>.</li></ul><p class="repasa">Repasa en el Atlas: <a href="Atlas_estadistica_ensayos.html#adaptativos" target="_top">Diseños adaptativos</a> · <a href="Atlas_estadistica_ensayos.html#intermedios" target="_top">Análisis intermedios</a></p></div></details></article>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de estos supuestos</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FU=[[1, "Points to consider on switching between superiority and non-inferiority (CPMP/EWP/482/99) (apartado II.3, ensayo de no inferioridad)", "«In these we wish to show that a new treatment is no less effective than an existing treatment - it may be more effective or it may have a similar effect. Again a confidence interval approach is the most straightforward way of performing the analysis but now we are only interested in a possible difference in one direction. Hence the two-sided 95% confidence interval should lie entirely to the right of the value -∆.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/points-consider-switching-between-superiority-and-non-inferiority_en.pdf#page=4"], [2, "Points to consider on switching between superiority and non-inferiority (CPMP/EWP/482/99) (apartado IV.1.4, elección del conjunto de análisis)", "«In a superiority trial the full analysis set, based on the ITT (intention-to-treat) principle, is the analysis set of choice, with appropriate support provided by the PP (per protocol) analysis set. In a non-inferiority trial, the full analysis set and the PP analysis set have equal importance and their use should lead to similar conclusions for a robust interpretation.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/points-consider-switching-between-superiority-and-non-inferiority_en.pdf#page=7"], [3, "Points to consider on switching between superiority and non-inferiority (CPMP/EWP/482/99) (apartado IV.1, de no inferioridad a superioridad)", "«If the 95% confidence interval for the treatment effect not only lies entirely above -∆ but also above zero then there is evidence of superiority in terms of statistical significance at the 5% level (p&lt;0.05). (…) There is no multiplicity argument that affects this interpretation because, in statistical terms, it corresponds to a simple closed test procedure.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/points-consider-switching-between-superiority-and-non-inferiority_en.pdf#page=6"], [4, "ICH E10 — Elección del grupo control en los ensayos clínicos (apartado 2.1.3, consideraciones éticas)", "«In cases where an available treatment is known to prevent serious harm, such as death or irreversible morbidity in the study population, it is generally inappropriate to use a placebo control. (…) In other situations, when there is no serious harm, it is generally considered ethical to ask patients to participate in a placebo-controlled trial, even if they may experience discomfort as a result, provided the setting is noncoercive and patients are fully informed about available therapies and the consequences of delaying treatment.»", "https://www.ema.europa.eu/en/ich-e10-choice-control-group-clinical-trials-scientific-guideline"], [5, "ICH E10 — Elección del grupo control en los ensayos clínicos (apartado 1.5, sensibilidad del ensayo)", "«Assay sensitivity is a property of a clinical trial defined as the ability to distinguish an effective treatment from a less effective or ineffective treatment. (…) if a trial is intended to demonstrate efficacy by showing a test treatment to be non-inferior to an active control, but lacks assay sensitivity, the trial may find an ineffective treatment to be non-inferior and could lead to an erroneous conclusion of efficacy.»", "https://www.ema.europa.eu/en/ich-e10-choice-control-group-clinical-trials-scientific-guideline"], [6, "Guideline on the choice of the non-inferiority margin (EMEA/CPMP/EWP/2158/99) (apartado II, el tamaño del estudio no justifica el margen)", "«It should be based upon the clinical and statistical principles noted in later sections of this document and not upon issues of sample size, as the size of the clinically important difference is not altered by the size of the study. A small study is not a justification for a wider non-inferiority margin.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-choice-non-inferiority-margin_en.pdf"], [7, "Cálculo propio: margen y tamaño muestral del supuesto 19.2", "Intervalo indirecto de T frente a placebo: límite inferior de T − R igual a −15 (el margen) más el límite inferior de R − P, 8 puntos: −15 + 8 = −7. Con ese margen el ensayo aceptaría un T hasta 7 puntos peor que el placebo. Tamaño por brazo para no inferioridad con proporción de curación del 60 % en los dos brazos, α unilateral 2,5 % y potencia del 80 %: n = (1,96 + 0,84)² × 2 × 0,6 × 0,4 / Δ². Con Δ = 0,15, unos 170 pacientes; con Δ = 0,04, unos 2.350. Cifras ilustrativas.", ""], [8, "Guideline on the choice of the non-inferiority margin (EMEA/CPMP/EWP/2158/99) (apartado III, intervalo indirecto)", "«Delta can be defined as the lower bound of t minus r that ensures that the lower bound of the indirect confidence interval of t minus p will be above zero. As the comparison is indirect it might be wise to be conservative and select some value smaller than that suggested by this indirect calculation. In a submission the applicant should present both the direct confidence interval T minus R and the indirect interval T minus P.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-choice-non-inferiority-margin_en.pdf"], [9, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.3.2, margen de no inferioridad)", "«this margin is the largest difference that can be judged as being clinically acceptable and should be smaller than differences observed in superiority trials of the active comparator. For the active control equivalence trial, both the upper and the lower equivalence margins are needed, while only the lower margin is needed for the active control non-inferiority trial. The choice of equivalence margins should be justified clinically.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [10, "Guideline on the choice of the non-inferiority margin (EMEA/CPMP/EWP/2158/99) (apartado 3.2, constancia del diseño y del efecto)", "«Constancy of trial design and clinical practice over time. Some of the studies may be of little relevance because clinical practice may have changed, or the criteria or methods for measuring the reference product’s effect have been modified. (…) Examples include entry criteria, method of diagnosis, concomitant treatments allowed, dosing regime of reference product, endpoints measured, timing of assessments, etc. (…) Constancy of effects over time. Consideration should be given to changes in the treatment difference seen over time. (…) If constancy of effect from recent trials to the current trial cannot be assured then a conservative approach to selecting a margin should be considered.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-choice-non-inferiority-margin_en.pdf#page=7"], [11, "Guideline on the choice of the non-inferiority margin (EMEA/CPMP/EWP/2158/99) (apartado III, placebo putativo)", "«The term ‘putative placebo’ is often used in this situation where no placebo has actually been used. A systematic review should be conducted to identify studies relevant to the comparison of the reference treatment with placebo in the condition being considered.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-choice-non-inferiority-margin_en.pdf"], [12, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.3.2, conclusión inadecuada)", "«Concluding equivalence or non-inferiority based on observing a non-significant test result of the null hypothesis that there is no difference between the investigational product and the active comparator is inappropriate.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [13, "Guideline on the choice of the non-inferiority margin (EMEA/CPMP/EWP/2158/99) (apartado de introducción)", "«In order to demonstrate non-inferiority, the recommended approach is to pre-specify a margin of non-inferiority in the protocol. (…) The choice of delta must always be justified on both clinical and statistical grounds. It always needs to be tailored specifically to the particular clinical context and no rule can be provided that covers all clinical situations.»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-choice-non-inferiority-margin_en.pdf#page=3"], [14, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (definiciones)", "«A study design is called “adaptive” if statistical methodology allows the modification of a design element (e.g. sample-size, randomisation ratio, number of treatment arms) at an interim analysis with full control of the type I error.»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"], [15, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (apartado 4.1, flujo de información)", "«(i) is there a need to perform any interim analysis? (ii) is the number of interim analyses justified? and (iii) is the information flow carefully described and controlled? In general, interim data should be provided by an independent statistician to an independent decision-making committee (see Guideline on DMCs); sponsor involvement is discouraged.»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"], [16, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (combinación de etapas)", "«Depending on the nature of the design modification, the simple rejection of a global null hypothesis across all stages of the trial may not be sufficient to establish a convincing treatment effect. Addressing such issues at the planning stage of the trial is essential to avoid post-hoc discussions about whether observed data may indicate that combining results from different stages of the trial is justified or not.»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"], [17, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (selección de brazos o dosis)", "«The mere rejection of the global null hypothesis at the end of the trial is not usually sufficient as proof of efficacy»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"], [18, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 4.6, comité independiente de monitorización de datos)", "«An IDMC may be established by the sponsor to assess at intervals the progress of a clinical trial, safety data, and critical efficacy variables and recommend to the sponsor whether to continue, modify or terminate a trial. (…) The independence of the IDMC is intended to control the sharing of important comparative information and to protect the integrity of the clinical trial from adverse impact resulting from access to trial information.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [19, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (apartado 4, naturaleza confirmatoria)", "«To argue for design modifications in a phase III trial (or a late stage phase II trial supposed to be part of the confirmatory package) is then a contradiction to the confirmatory nature of such studies and will be rarely acceptable without further justification: adaptive designs should not be seen as a means to alleviate the burden of rigorous planning of clinical trials.»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"], [20, "Reflection paper on methodological issues in confirmatory clinical trials planned with an adaptive design (CHMP/EWP/2459/02) (apartado 4.2.2, reestimación del tamaño)", "«Whenever possible, methods for blinded sample size reassessment that properly control the type I error should be used, especially if the sole aim of the interim analysis is the re-calculation of sample size. (…) if more than one sample size reassessment becomes necessary, concerns would be raised that the experimental conditions are fluctuating and are not fully understood.»", "https://www.ema.europa.eu/en/methodological-issues-confirmatory-clinical-trials-planned-adaptive-design-scientific-guideline"]];</script>
+<script>
+(function{
+  var FU=window.FU, $=function(id){return document.getElementById(id);};
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=!f[3];
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrir(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".ref"); if(b){ abrir(+b.dataset.n); return; }
+    if(e.target.id==="btnfu"){ abrir(0); return; }
+    if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open");
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") $("fuentes").classList.remove("open"); });
+  $("todas").addEventListener("click",function(e){
+    e.preventDefault; var ds=document.querySelectorAll("details"), abrirT=[].some.call(ds,function(d){return !d.open;});
+    [].forEach.call(ds,function(d){d.open=abrirT;}); this.textContent=abrirT?"Ocultar respuestas":"Mostrar todas las respuestas";
+  });
+});
+</script>
+</body>
+</html>

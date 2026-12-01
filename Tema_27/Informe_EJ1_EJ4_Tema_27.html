@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 27 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 27 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Información de medicamentos de uso humano y veterinarios: la ficha técnica/resumen de características, el etiquetado y el prospecto. Consideraciones específicas de medicamentos de uso humano: test de legibilidad, y excipientes de declaración obligatoria.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Áreas: Evaluación Clínica y Preclínica · Medicamentos Veterinarios · Química</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del EJ1</b> que miden el tema, como un <b>quiz interactivo</b> agrupado por eje; analiza el <b>EJ4</b> y resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan la ficha técnica, el etiquetado y el prospecto; y <b>comprueba si el modelo de examen permite responderlas</b>. Sustituye al antiguo cuestionario del esquema, cuyas tarjetas quedan todas aquí o en la tabla de reparto.</p>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene dos apartados. El primero nombra tres documentos y el segundo, dos consideraciones propias del uso humano. Cada objeto es un eje, y una tarjeta final recoge lo transversal.</p>
+<div class="grid">
+<div class="card b"><h4>① Ficha técnica / resumen de las características</h4>Documento matriz para el profesional, con <span class="hl">diez apartados en orden tasado</span> (Real Decreto 1345/2007). El tribunal pregunta por el <b>número de subsección</b>: <span class="hl2">4.4 advertencias · 4.5 interacciones · 4.8 reacciones adversas · 5.1 farmacodinámica · 5.3 datos preclínicos · 6.1 excipientes · 6.5 envase</span>. Lo que <b>no</b> contiene: alternativas terapéuticas, fabricante del principio activo, balance beneficio-riesgo (va al informe de evaluación). En veterinario, el contenido lo fija el <b>Reglamento (UE) 2019/6</b>, con especies de destino y tiempo de espera.</div>
+<div class="card t"><h4>② Etiquetado</h4><b>Uso humano</b>: <span class="hl">22 datos</span> en el embalaje exterior (contenido, conservación, representante local, Código Nacional, braille, cupón, dispositivos de seguridad…); el acondicionamiento primario los repite salvo prescripción, posología, cupón y leyendas; <b>contenido reducido</b> en blíster, envase muy pequeño y ampolla de disolvente, con <span class="hl2">nombre, caducidad y lote en cada unidad cortable</span>. <b>Veterinario</b>: lista cerrada del Reglamento, «Lot» y «Exp.», especies, tiempo de espera, <span class="hl3">braille potestativo</span>.</div>
+<div class="card p"><h4>③ Prospecto</h4>Obligatorio salvo que todo quepa en el envase. <b>Humano</b>: orden tasado que sigue el recorrido del paciente; remite a la <span class="hl">caducidad que figura en el envase</span>; <b>no</b> lleva el código ATC. <b>Veterinario</b>: titular, fabricante y representante, especies y posología, tiempo de espera, conservación, número de autorización, recogida y contacto para notificar; <b>no</b> lleva la fecha de primera autorización.</div>
+<div class="card a"><h4>④ Test de legibilidad</h4>Consulta a grupos diana de pacientes (Directiva 2001/83/CE). Criterio <span class="hl">90/90 = 16 de 20</span> por pregunta, sin agregar; piloto de 3 a 6 y rondas de 10; 12 a 15 preguntas; ≤ 45 minutos; maquetas reales a color; resultados en el <span class="hl2">módulo 1.3.4</span>.</div>
+<div class="card r"><h4>⑤ Excipientes de declaración obligatoria</h4>Los de <b>acción o efecto conocidos</b> de la lista armonizada de la Comisión. En el embalaje se declaran esos, y <span class="hl">todos en inyectables, tópicos y colirios</span>. En la ficha técnica: <span class="hl2">sección 2 cualitativa y cuantitativamente; 6.1 todos, solo cualitativamente</span>. Ejemplos preguntados: <b>lactosa, manitol, sorbitol</b>; no figuran en el anexo la celulosa microcristalina, el estearato magnésico, los óxidos de hierro ni el dióxido de titanio.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Los tres documentos forman parte de la <b>autorización</b> y del <b>módulo 1.3</b> del expediente, nunca del módulo 3. Etiquetado y prospecto <b>se ajustan a la ficha técnica</b>. Fronteras: minimización de riesgos (tema 59), seguimiento adicional (57-58), identificador único (76), uso fuera de ficha técnica (28), modificaciones (24 y 25), armonización del resumen veterinario (23).</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Preguntas reales que miden el Tema 27, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). La respuesta sale de la <b>plantilla oficial</b>; el año va siempre visible.</p>
+<p class="legend"><b>Barrido por ámbito declarado.</b> Veintidós términos sobre los dos corpus: <i>ficha técnica</i>, <i>resumen de las características</i>, <i>resumen de características</i>, <i>SmPC</i>, <i>etiquetado</i>, <i>embalaje exterior</i>, <i>acondicionamiento primario</i>, <i>prospecto</i>, <i>legibilidad</i>, <i>grupos diana</i>, <i>user testing</i>, <i>excipientes de declaración obligatoria</i>, <i>declaración obligatoria</i>, <i>excipiente</i>, <i>braille</i>, <i>Blue Box</i>, <i>QRD</i>, <i>cupón precinto</i>, <i>código nacional</i>, <i>identificador único</i>, <i>tiempo de espera</i> y <i>CIMA</i>. <b>235 aciertos</b>, más las 40 candidatas del extractor, las diez preguntas que otros informes atribuyeron al tema y las ocho tarjetas del cuestionario retirado. <b>26 preguntas quedan dentro</b> del título. El ruido llega sobre todo por <i>etiquetado</i> (sustancias químicas, cosméticos, productos sanitarios, alimentos), <i>excipiente</i> (calidad y fabricación) y <i>tiempo de espera</i> (residuos). Ninguna pregunta de 2022 a 2025 mide el <b>test de legibilidad</b>: el eje ④ no tiene tarjetas.</p>
+<h3>2.1 · Eje ① · Ficha técnica / resumen de las características</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q55 <span class="tag core">EJE ①</span> <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Conforme a los requisitos europeos sobre la información de medicamentos de uso humano y veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El prospecto de medicamentos de uso humano y veterinarios no se considera parte de la información oficial exigida por el procedimiento centralizado</button>
+<button onclick="qz(this)">B) En medicamentos de uso humano, la ficha técnica forma parte de la autorización, pero en los de uso veterinario no constituye un documento obligatorio vinculado a la autorización</button>
+<button data-correct="1" onclick="qz(this)">C) Para medicamentos de uso humano y veterinarios, la normativa europea exige una ficha técnica armonizada con estructura, contenido y formato definidos por directrices de la EMA y legislación de la UE</button>
+<button onclick="qz(this)">D) El etiquetado de medicamentos veterinarios se define en guías nacionales, sin estar sometido a requisitos oficiales establecidos a nivel europeo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cuatro afirmaciones sobre el carácter europeo de la información: qué documentos forman parte de la autorización y qué norma rige el etiquetado veterinario. Apartados 1.2, 2.2 y marco normativo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q81 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La ficha técnica o el resumen de características del producto, NO contendrá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Nombre del medicamento</button>
+<button onclick="qz(this)">B) Composición cualitativa y cuantitativa</button>
+<button data-correct="1" onclick="qz(this)">C) Alternativas terapéuticas</button>
+<button onclick="qz(this)">D) Datos clínicos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Lista cerrada de diez apartados de la ficha técnica (apartado 1.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q95 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La ficha técnica NO incluye:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El fabricante de la sustancia activa autorizado</button>
+<button onclick="qz(this)">B) El plazo de validez autorizado</button>
+<button onclick="qz(this)">C) El envase autorizado</button>
+<button onclick="qz(this)">D) La lista de excipientes autorizados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Qué datos del expediente pasan a la ficha técnica y cuáles se quedan en el módulo de calidad. Apartado 1.1, con las subsecciones del apartado 6.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Evaluación Clínica y Preclínica · Q82 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué apartado de la ficha técnica de un medicamento se incluye la información relativa a las interacciones con otros medicamentos y otras formas de interacción?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 4.4</button>
+<button data-correct="1" onclick="qz(this)">B) 4.5</button>
+<button onclick="qz(this)">C) 4.8</button>
+<button onclick="qz(this)">D) 4.9</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Numeración de la sección 4 (caja «Sección 4 — Datos clínicos»).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q130 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué número de apartado de la ficha técnica se encuentran las reacciones adversas?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 4.2</button>
+<button onclick="qz(this)">B) 4.4</button>
+<button data-correct="1" onclick="qz(this)">C) 4.8</button>
+<button onclick="qz(this)">D) 5.3</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma caja de la sección 4.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Evaluación Clínica y Preclínica · Q61 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué número de apartado de la ficha técnica se encuentra las “advertencias y precauciones especiales de empleo”?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 4.4</button>
+<button onclick="qz(this)">B) 4.6</button>
+<button onclick="qz(this)">C) 4.2</button>
+<button onclick="qz(this)">D) 5.3</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma caja de la sección 4.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Evaluación Clínica y Preclínica · Q74 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En qué sección de la ficha técnica se incluyen las Propiedades farmacodinámicas del medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sección 4.1</button>
+<button onclick="qz(this)">B) Sección 4.2</button>
+<button onclick="qz(this)">C) Sección 5.2</button>
+<button data-correct="1" onclick="qz(this)">D) Sección 5.1</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Subsecciones del apartado 5 (apartado 1.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Evaluación Clínica y Preclínica · Q74 <span class="tag core">EJE ①</span> <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En qué sección de la ficha técnica de un medicamento se incluye la lista completa de excipientes:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Sección 6.1</button>
+<button onclick="qz(this)">B) Sección 6.2</button>
+<button onclick="qz(this)">C) Sección 6.3</button>
+<button onclick="qz(this)">D) Sección 6.4</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Subsecciones del apartado 6 (apartado 1.1) y plano de la ficha técnica en el apartado 5.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q94 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Si el envase de un medicamento consiste en un frasco con cierre de seguridad a prueba de niños, en qué sección de la ficha técnica se debe indicar:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sección 6.1</button>
+<button onclick="qz(this)">B) Sección 4.4</button>
+<button data-correct="1" onclick="qz(this)">C) Sección 6.5</button>
+<button onclick="qz(this)">D) Sección 5.1</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Subsecciones del apartado 6 (apartado 1.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farmacéutica · Q92 <span class="tag core">EJE ①</span> <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía “A Guideline on Summary of Product Characteristics (SmPC)”, en la sección 2 “Composición cualitativa y cuantitativa” de la Ficha Técnica debe:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Declararse cualitativamente todos los excipientes</button>
+<button onclick="qz(this)">B) Declararse cualitativamente todos los excipientes y cuantitativamente los excipientes de declaración obligatoria</button>
+<button data-correct="1" onclick="qz(this)">C) Declararse cualitativa y cuantitativamente los excipientes de declaración obligatoria</button>
+<button onclick="qz(this)">D) Declararse cuantitativamente todos los excipientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reparto de los excipientes entre las secciones 2 y 6.1 (apartado 5, plano de la ficha técnica).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química y Tecnología Farmacéutica · Q75 <span class="tag core">EJE ①</span> <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la “Guideline on summary of product characteristics (SmPC)” señale la opción FALSA con respecto a la ficha técnica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los excipientes químicamente modificados se deben declarar de tal forma que se evite la confusión con el excipiente sin modificar</button>
+<button onclick="qz(this)">B) Se deben declarar todos los componentes de un excipiente compuesto o de una mezcla</button>
+<button onclick="qz(this)">C) Todos los excipientes presentes en el producto deben estar incluidos en la ficha técnica, incluso aquellos que estén en cantidades pequeñas, como las tintas de impresión</button>
+<button data-correct="1" onclick="qz(this)">D) En la sección 6.1 se deben declarar cuantitativamente todos los excipientes que contiene el medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma regla: declaración cualitativa en 6.1 de todos los excipientes, incluidas las tintas de impresión.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q66 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la información incluida en el resumen de las características del medicamento, NO incluirá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La denominación del medicamento veterinario, seguida de su concentración y su forma farmacéutica</button>
+<button onclick="qz(this)">B) La composición cualitativa y cuantitativa del principio o principios activos y la composición cualitativa de los excipientes y otros componentes</button>
+<button onclick="qz(this)">C) Información clínica</button>
+<button data-correct="1" onclick="qz(this)">D) Evaluación del balance beneficio-riesgo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Contenido del resumen veterinario y lugar del balance beneficio-riesgo (apartado 1.2).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q52 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Respecto al módulo 3 del expediente de registro de un medicamento, cuál es la afirmación FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es aplicable a todos los tipos de solicitud de autorización de comercialización para cualquier procedimiento que se aplique (centralizado, reconocimiento mutuo o nacional) y tanto si se basa en una solicitud completa o abreviada</button>
+<button onclick="qz(this)">B) Es aplicable a todos los tipos de productos, incluidas las Nuevas Entidades Químicas, radiofármacos, derivados del plasma, vacunas, medicamentos a base de plantas</button>
+<button onclick="qz(this)">C) Sigue un formato común para todas las regiones del Consejo Internacional de Armonización de los requisitos técnicos para el registro de medicamentos de uso humano (ICH)</button>
+<button data-correct="1" onclick="qz(this)">D) Dentro del módulo 3 se incluye la ficha técnica, el etiquetado y el prospecto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ubicación de los tres documentos en el expediente (caja «Dónde va en el expediente»). Frontera con el tema del expediente de calidad.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q74 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué sección de la ficha técnica se describe el mecanismo de acción del medicamento?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sección 4.8</button>
+<button data-correct="1" onclick="qz(this)">B) Sección 5.1</button>
+<button onclick="qz(this)">C) Sección 5.2</button>
+<button onclick="qz(this)">D) Sección 5.3</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>2.2 · Eje ② · Etiquetado</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q66 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las garantías de información del medicamento veterinario, indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El etiquetado y el prospecto del medicamento serán conformes a la información del resumen de las características del medicamento</button>
+<button onclick="qz(this)">B) En ausencia de embalaje exterior, toda la información prevista para el mismo quedará contenida en el etiquetado del acondicionamiento primario del medicamento</button>
+<button data-correct="1" onclick="qz(this)">C) Los textos y demás características del etiquetado y el prospecto de los medicamentos autorizados en España se presentarán exclusivamente en castellano</button>
+<button onclick="qz(this)">D) El prospecto podrá llevar información relativa a cualquier precaución necesaria de conformidad con la autorización de comercialización, siempre que no tenga carácter publicitario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Conformidad con el resumen de características, ausencia de embalaje exterior y régimen de lengua (introducción y apartado 2.2).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q60 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En el acondicionamiento primario constará la vía de administración</button>
+<button onclick="qz(this)">B) En el acondicionamiento primario constará la denominación del medicamento</button>
+<button onclick="qz(this)">C) En el etiquetado del embalaje exterior constará el número de autorización de comercialización</button>
+<button data-correct="1" onclick="qz(this)">D) En el acondicionamiento exterior la autoridad competente podrá obligar a incluir la identificación del medicamento en lenguaje braille</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Datos del acondicionamiento primario y del embalaje exterior veterinarios, y alcance del braille (apartado 2.2).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Evaluación Clínica y Preclínica · Q75 <span class="tag core">EJE ②</span> <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes afirmaciones sobre el etiquetado de medicamentos es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El embalaje exterior debe incluir siempre la advertencia: «Mantener fuera del alcance y de la vista de los niños»</button>
+<button onclick="qz(this)">B) En los envases clínicos se debe suprimir el cupón precinto del Sistema Nacional de Salud del embalaje exterior</button>
+<button data-correct="1" onclick="qz(this)">C) Cuando se trate de un producto inyectable, de una preparación tópica o de una solución oral, en el embalaje exterior deberán indicarse todos los excipientes</button>
+<button onclick="qz(this)">D) Si el acondicionamiento primario está preparado para cortarse en unidades, la integridad de la identificación del producto, la fecha de caducidad y el número de lote, deberán garantizarse en cada unidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Advertencia sobre los niños, excipientes que se declaran todos y unidades cortables (apartado 2.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Evaluación Clínica y Preclínica · Q79 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el caso de que el acondicionamiento primario de un medicamento esté preparado para cortarse en unidades. ¿Qué información de las siguientes opciones NO es obligatorio que figure en cada unidad?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Identificación del producto</button>
+<button onclick="qz(this)">B) Fecha de caducidad</button>
+<button onclick="qz(this)">C) Número de lote</button>
+<button data-correct="1" onclick="qz(this)">D) Nombre del fabricante</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Blíster preparado para cortarse en unidades (apartado 2.1, contenido reducido).</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q62 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1246/2008, de 18 de julio, por el que se regula el procedimiento de autorización, registro y farmacovigilancia de los medicamentos veterinarios fabricados industrialmente, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El prospecto es obligatorio en todos los medicamentos veterinarios, salvo si toda la información se contiene en el etiquetado exterior o, en su defecto, en el acondicionamiento primario</button>
+<button onclick="qz(this)">B) La Agencia Española de Medicamentos y Productos Sanitarios podrá decidir que ciertas indicaciones no figuren en el prospecto siempre que el solicitante de la autorización de un medicamento genérico comunique que estén protegidas por el derecho de protección de datos</button>
+<button data-correct="1" onclick="qz(this)">C) Al objeto de promocionar el medicamento, se permitirá que en el prospecto figuren motivos gráficos que complementen la información</button>
+<button onclick="qz(this)">D) El titular de la autorización garantizará que, previa solicitud de las asociaciones de afectados, y en el caso de medicamentos para animales de compañía, el prospecto esté disponible en formatos apropiados para personas invidentes o con visión parcial</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El real decreto del enunciado quedó derogado por el Real Decreto 1157/2021, de medicamentos veterinarios: la clave oficial responde al régimen de la convocatoria.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q82 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">NO es obligatorio que figure la siguiente información en los blíster de medicamentos, siempre y cuando lleven un acondicionamiento secundario exterior:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Nombre del medicamento</button>
+<button onclick="qz(this)">B) Fecha de caducidad</button>
+<button onclick="qz(this)">C) Número de lote de fabricación</button>
+<button data-correct="1" onclick="qz(this)">D) Nombre del responsable de la fabricación del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>2.3 · Eje ③ · Prospecto</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Evaluación Clínica y Preclínica · Q75 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, el prospecto de los medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Deberá incluir la denominación del medicamento, seguida de la dosificación y de la forma farmacéutica</button>
+<button onclick="qz(this)">B) Deberá incluir Instrucciones necesarias y habituales para una buena utilización como la posología</button>
+<button onclick="qz(this)">C) Deberá incluir una descripción de los efectos adversos que puedan observarse durante el uso normal del medicamento y, en su caso, medidas que deban adoptarse</button>
+<button data-correct="1" onclick="qz(this)">D) Deberá incluir el Código ATC (clasificación anatómico-químico-terapéutica) del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Orden tasado del prospecto de uso humano (apartado 3.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química y Tecnología Farmacéutica · Q91 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El prospecto de un medicamento NO incluye entre la información que facilita:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El plazo de validez autorizado para el producto</button>
+<button onclick="qz(this)">B) Las condiciones de conservación autorizadas para el producto</button>
+<button onclick="qz(this)">C) La composición autorizada del producto</button>
+<button onclick="qz(this)">D) La fecha de la última revisión del texto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Qué dice el prospecto sobre la caducidad y qué dato se queda en la ficha técnica (apartados 3.1 y 1.1).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q68 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Conforme a la información que debe contener el prospecto de un medicamento veterinario según el Reglamento (UE) 2019/6, de 11 de diciembre, cuál de las siguientes informaciones NO es necesaria que se incluya:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La fecha de la primera autorización de comercialización</button>
+<button onclick="qz(this)">B) La composición cualitativa y cuantitativa del principio o principios activos</button>
+<button onclick="qz(this)">C) Las precauciones especiales de conservación</button>
+<button onclick="qz(this)">D) El número de la autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Contenido del prospecto veterinario (apartado 3.2).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q67 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes opciones es FALSA en relación con la aplicación sobre información de medicamentos veterinarios “CIMAVET” implantada por la AEMPS:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Incluye información sobre todos los medicamentos veterinarios autorizados en España</button>
+<button onclick="qz(this)">B) Ofrece acceso al usuario al resumen de características del medicamento veterinario</button>
+<button data-correct="1" onclick="qz(this)">C) Los medicamentos veterinarios a los cuales se ha revocado su autorización permanecen en CIMAVET a título informativo durante 3 años</button>
+<button onclick="qz(this)">D) Ofrece acceso al usuario al prospecto del medicamento veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Aplicación informática de la AEMPS, sin norma que la regule en las fuentes locales: se descarta del modelo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q94 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El prospecto de un producto NO incluye entre la información que facilita:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El responsable de la fabricación del medicamento</button>
+<button data-correct="1" onclick="qz(this)">B) El número de registro del medicamento</button>
+<button onclick="qz(this)">C) El titular de la autorización de comercialización</button>
+<button onclick="qz(this)">D) La fecha de la revisión del texto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q117 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Sobre los requisitos generales del prospecto de un medicamento, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En él se identifica al titular de la autorización y en su caso, el nombre del representante del titular de la autorización de comercialización y al responsable de la fabricación del medicamento</button>
+<button onclick="qz(this)">B) En él se declara su composición y se dan instrucciones para su administración, empleo y conservación</button>
+<button data-correct="1" onclick="qz(this)">C) El prospecto deberá contar con actualizaciones anuales</button>
+<button onclick="qz(this)">D) Proporcionará información sobre efectos adversos, interacciones y contraindicaciones así como las medidas a adoptar en caso de intoxicación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q68 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes supuestos NO sería una justificación válida para la realización de un test puente de legibilidad del prospecto en lugar de la realización completa de la consulta a grupos de pacientes o usuarios?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Para medicamentos de uso hospitalario, por el hecho de que no van dirigidos directamente al paciente</button>
+<button onclick="qz(this)">B) En las extensiones de línea, donde el prospecto padre sería el que mayor información de seguridad y eficacia presenta</button>
+<button onclick="qz(this)">C) En medicamentos con similar información de seguridad y formato que el prospecto padre</button>
+<button onclick="qz(this)">D) En medicamentos del mismo grupo terapéutico, para una población determinada y con similar información de seguridad que el prospecto padre</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>2.4 · Eje ⑤ · Excipientes de declaración obligatoria</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q93 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes excipientes es de declaración obligatoria?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Celulosa microcristalina</button>
+<button data-correct="1" onclick="qz(this)">B) Manitol</button>
+<button onclick="qz(this)">C) Estearato magnésico</button>
+<button onclick="qz(this)">D) Carboximetilcelulosa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ejemplos del anexo de la guía europea (apartado 5).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farmacéutica · Q63 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De los siguientes excipientes, cuál es de declaración obligatoria:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Lactosa</button>
+<button onclick="qz(this)">B) Celulosa microcristalina</button>
+<button onclick="qz(this)">C) Óxido de hierro rojo</button>
+<button onclick="qz(this)">D) Estearato magnésico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Mismos ejemplos (apartado 5).</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q70 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes excipientes NO es de declaración obligatoria:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Aceite de palma</button>
+<button onclick="qz(this)">B) Aceite de sésamo</button>
+<button onclick="qz(this)">C) Aceite de cacahuete</button>
+<button onclick="qz(this)">D) Aceite de soja</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>2.5 · Reparto por tema de las preguntas descartadas (regla del dueño)</h3>
+<p>Cada pregunta que cae fuera del título se anota con <b>el número del tema al que pertenece</b> y con el veredicto de si aquel modelo la cubre. Las lagunas <b>se reportan, no se corrigen aquí</b>.</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Materia que mide</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr></thead>
+<tbody>
+<tr><td>2022·FV·71 · 2023·FV·72 · 2022A·FV·127 · 2022A·FV·70 · 2022·EvalCli·79 · 2023·EvalCli·83 · 2023·FV·81</td><td>Medidas rutinarias y adicionales de minimización de riesgos; programas de prevención de embarazo. La ficha técnica, el etiquetado y el prospecto aparecen solo como medida rutinaria</td><td>59</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·Insp·130 · 2023·FV·60 · 2022A·FV·61 · 2022·FV·52 · 2022·FV·84</td><td>Triángulo negro del seguimiento adicional; notificación y señales</td><td>57 · 58</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·Insp·82 · 2023·Insp·84 · 2023·EvalCli·P8 (EJ4)</td><td>Uso de medicamentos en condiciones distintas de las autorizadas en la ficha técnica</td><td>28</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·Insp·118 · 2023·EvalCli·72 · 2022A·Insp·115</td><td>Modificación de la ficha técnica como variación de la autorización</td><td>24</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·MedVet·79 · 2025·Garantias·53</td><td>Modificaciones veterinarias que no exigen evaluación, incluido un cambio administrativo del prospecto</td><td>25</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·MedVet·58 · 2022·MedVet·62</td><td>Armonización de los resúmenes de las características veterinarios</td><td>23</td><td><span class="tag gap">NO</span> laguna ya reportada por el informe del tema 25</td></tr>
+<tr><td>2022·Insp·78 · 2024·Insp·80 · 2023·Insp·80 · 2025·Garantias·100 · 2022A·Insp·78</td><td>Identificador único, verificación y desactivación; definición de medicamento falsificado</td><td>76</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·EvalCli·126</td><td>Símbolo del círculo negro de los estupefacientes en el etiquetado</td><td>78</td><td><span class="tag core">SÍ</span> triada allí como secundaria</td></tr>
+<tr><td>2022·MedVet·64 · 2024·MedVet·70 · 2022A·MedVet·53</td><td>Garantías de identificación veterinarias, homeopáticos y definiciones del texto refundido</td><td>5</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·MedVet·57 · 2024·MedVet·53</td><td>Número de registro y Código Nacional por formato; definiciones del Reglamento veterinario</td><td>21</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·Quim·52</td><td>Funciones del Comité de Medicamentos de Uso Humano</td><td>23</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·MedVet·70 · 2024·MedVet·69 · 2022·MedVet·127</td><td>Comercio paralelo veterinario, con su etiquetado</td><td>26</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·MedVet·94 · 2025·Garantias·67</td><td>Advertencias para el usuario en la ficha técnica veterinaria</td><td>41</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·MedVet·79</td><td>Notificación de acontecimientos adversos veterinarios</td><td>60</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·MedVet·95 · 2022·MedVet·96 · 2022A·MedVet·100 · 2022A·MedVet·103 · 2023·Insp·85 · 2023·MedVet·74 · 2023·MedVet·88 · 2023·MedVet·92 · 2024·MedVet·92 · 2024·MedVet·93 · 2024·MedVet·96 · 2025·Garantias·49 · 2025·Garantias·66</td><td>Tiempo de espera, residuos y límites máximos</td><td>40 · 26</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·Insp·63</td><td>Etiquetado de los medicamentos en investigación</td><td>20</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·Quim·59 · 2022·Quim·70 · 2022·Quim·74 · 2022A·Quim·82 · 2022A·Quim·84 · 2023·Quim·75 · 2023·Quim·76 · 2024·Quim·51 · 2024·Quim·70 · 2024·Quim·76 · 2022·Insp·72 · 2022A·Insp·53 · 2022A·Insp·71 · 2023·Insp·73 · 2024·Insp·73 · 2022A·MedBio·96 · 2022A·MedVet·130</td><td>Excipientes y material de acondicionamiento desde la <b>calidad</b>: desarrollo farmacéutico, agua, NCF de excipientes, envase primario</td><td>47 · 49 · 72</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>Preguntas de clasificación y etiquetado de sustancias y mezclas, biocidas, fitosanitarios, cosméticos, productos sanitarios y alimentos (2022·EvalSust·60 a 127, 2023·Quim·54, 2024·Quim·98, 2022A·Quim·94, 2025·Garantias·117 y 119, 78 y 114 y 77, 60, 116 y 117, entre otras)</td><td>Etiquetado de otros productos</td><td>temas de Sustancias, Cosméticos, Productos Sanitarios y bloque de alimentos</td><td><span class="tag desc">FUERA</span> falso positivo del término</td></tr>
+<tr><td>2023·EvalCli·5 y homólogas · 2023·EvalCli·99 · 2024·EvalCli·106 y 111 · 2022A·Quim·68 · 2024·FV·61 y 73 · 2024·MedVet·115 y 53 · resto de preguntas de terapias avanzadas, calidad y ensayos que solo repiten la palabra</td><td>Ruido del barrido («inelegibilidad», «CIMA» dentro de otras palabras, menciones de paso a la ficha técnica)</td><td>—</td><td><span class="tag desc">FUERA</span></td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4): dónde aparece el tema</h2>
+<p>Ningún caso de 2022 a 2024 está construido sobre la información del medicamento. El tema entra <b>de lado</b>: cómo se describe un hallazgo en la ficha técnica, en qué apartado va, o qué exige una frase de dilución propuesta para la ficha técnica y el prospecto. Los casos de Medicamentos Veterinarios no preguntan por el etiquetado.</p>
+<div class="case-head">
+<h3>2022A · Evaluación Clínica y Preclínica — avantina de liberación prolongada</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 27?</th></tr></thead><tbody>
+<tr><td><b>6</b></td><td>Cómo describir en la ficha técnica una teratogenicidad animal con margen superior a 20</td><td><span class="tag core">PARCIAL — EJE ①</span> apartados 4.6 y 5.3; la interpretación del margen es del tema 37</td></tr>
+<tr><td><b>9</b></td><td>Tipo de variación para actualizar la ficha técnica tras un estudio posautorización</td><td><span class="tag desc">NO</span> tema 24</td></tr>
+<tr><td>1 a 5, 7, 8, 10</td><td>Base legal, farmacocinética, ensayos y seguridad</td><td><span class="tag desc">NO</span> temas 23, 30, 16-19, 37</td></tr>
+</tbody></table>
+<div class="case-head">
+<h3>2023 · Evaluación Clínica y Preclínica — Rybiko (opoglutida)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 27?</th></tr></thead><tbody>
+<tr><td><b>4 b)</b></td><td>Apartado de la ficha técnica para los hallazgos preclínicos de seguridad</td><td><span class="tag core">SÍ — EJE ①</span> también resuelta en los informes de los temas 34 y 36</td></tr>
+<tr><td><b>8</b></td><td>Prescripción fuera de la indicación de la ficha técnica</td><td><span class="tag desc">NO</span> tema 28</td></tr>
+<tr><td>Resto</td><td>Batería preclínica, pediatría, ensayos</td><td><span class="tag desc">NO</span> temas 28, 34-37 y de ensayos</td></tr>
+</tbody></table>
+<div class="case-head">
+<h3>2022A · Química y Tecnología Farmacéutica — Etgoamina solución inyectable</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 27?</th></tr></thead><tbody>
+<tr><td><b>3</b></td><td>Aceptabilidad de la frase «puede diluirse con suero glucosado al 5 %» en ficha técnica y prospecto, y documentación que la respalda</td><td><span class="tag core">PARCIAL — EJE ①</span> secciones de la ficha técnica; la documentación de compatibilidad y estabilidad es del bloque de calidad</td></tr>
+<tr><td>Resto</td><td>Certificado de conformidad, esterilización, impurezas</td><td><span class="tag desc">NO</span> temas de calidad</td></tr>
+</tbody></table>
+<p class="legend">Revisados sin sub-preguntas del tema: los casos de Medicamentos Veterinarios de 2022, 2022A, 2023 y 2024, los de Evaluación Clínica de 2022 y 2024 y los de Farmacovigilancia (2022A, pregunta 2, menciona la ficha técnica como dato, y su análisis de causalidad es del bloque de farmacovigilancia).</p>
+
+<h2 class="sec">4 · Modelo de respuesta del EJ4</h2>
+<p>Se resuelve solo la parte de cada sub-pregunta que corresponde al Tema 27. Cada respuesta lleva al pie la norma o guía que la fundamenta.</p>
+<div class="case-head">
+<h3>2022A · Evaluación Clínica y Preclínica · Pregunta 6 — teratogenicidad animal en la ficha técnica</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>
+<b>Avantina</b>, ligando de la subunidad α2δ de los canales de calcio, comercializada desde 2000 en liberación inmediata para el dolor neuropático periférico. Se solicita una forma de <b>liberación prolongada</b> (300 y 600 mg) para la neuralgia posherpética. En reprotoxicidad animal hubo <b>teratogenicidad con un margen de seguridad superior a 20</b> respecto a la dosis humana máxima. ¿Cómo se describe ese riesgo en la ficha técnica?</div>
+<div class="ans"><h4>P6 · Cómo describir en la ficha técnica una teratogenicidad animal con margen superior a 20</h4>
+<p>El margen se interpreta primero con la guía ICH S5(R3), que gradúa la preocupación según la distancia entre la exposición del hallazgo y la exposición humana a la dosis máxima recomendada:</p>
+<ul>
+<li><b>Menos de diez veces.</b> La preocupación aumenta cuando el nivel sin efecto adverso observado queda por debajo de diez veces la exposición humana.</li>
+<li><b>Más de 25 veces.</b> Los efectos limitados a exposiciones superiores a 25 veces la humana suelen ser de escasa relevancia clínica; es también el múltiplo que la guía acepta para fijar la dosis alta.</li>
+</ul>
+<p>Un margen superior a 20 queda fuera de la zona de mayor preocupación pero por debajo del umbral de escasa relevancia, de modo que la relevancia clínica no puede descartarse. La lectura se completa con dos datos. Si el hallazgo apareció en una o en las dos especies, porque un resultado claramente positivo en una sola puede bastar para evaluar el riesgo. Y si hubo toxicidad materna, que obliga a valorar con cuidado la atribución sin presumir que el efecto sea secundario a ella.</p>
+<p>En la ficha técnica el hallazgo se reparte entre dos secciones:</p>
+<ul>
+<li><b>Sección 4.6.</b> En fertilidad, embarazo y lactancia figuran solo las conclusiones de los estudios de toxicidad para la reproducción, con la recomendación de uso en el embarazo y, cuando proceda, la necesidad de prueba de embarazo o de medidas anticonceptivas en las mujeres en edad fértil.</li>
+<li><b>Sección 5.3.</b> En los datos preclínicos sobre seguridad se describe el detalle de forma breve y cualitativa. La guía ofrece una fórmula para los efectos observados solo a exposiciones suficientemente superiores a la humana máxima y otra para los vistos a exposiciones de posible relevancia clínica; con un margen por debajo del umbral de escasa relevancia, la descripción indica el múltiplo de exposición sin presentarlo como irrelevante.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH S5(R3) sobre la detección de la toxicidad para la reproducción y el desarrollo (márgenes de exposición, dosis alta, una sola especie y toxicidad materna) · Comisión Europea, guía sobre el resumen de las características del producto, rev. 2 (secciones 4.6 y 5.3) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (estructura de la ficha técnica).</div>
+</div>
+<div class="case-head">
+<h3>2023 · Evaluación Clínica y Preclínica · Pregunta 4 b) — dónde van los hallazgos preclínicos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>
+<b>Rybiko</b> (opoglutida, agonista del receptor de GLP-1 obtenido por ADN recombinante), subcutáneo semanal para el control de peso. En roedores se observaron <b>tumores no letales de células C de tiroides</b> a exposiciones clínicamente significativas, por un mecanismo no genotóxico al que los roedores son especialmente sensibles; en los ensayos clínicos no hubo carcinoma medular de tiroides.</div>
+<div class="ans"><h4>P4 · Estudios preclínicos de opoglutida y su reflejo en la ficha técnica</h4>
+<p><b>a) Batería de estudios.</b> Opoglutida es un péptido producido por tecnología de ADN recombinante en levadura. Su evaluación preclínica sigue la guía ICH S6(R1) sobre los medicamentos derivados de la biotecnología, que adapta el programa estándar de las moléculas pequeñas y exige especies <b>farmacológicamente relevantes</b>, aquellas en las que el producto es activo por expresar el receptor. La batería comprende:</p>
+<ul>
+<li><b>Farmacología de la seguridad.</b> Efectos funcionales sobre los sistemas cardiovascular, respiratorio, renal y nervioso central, en estudios separados o integrados en los de toxicidad.</li>
+<li><b>Toxicidad a dosis repetida.</b> Con toxicocinética. Para un uso crónico, estudios de seis meses en roedores o no roedores se consideran suficientes.</li>
+<li><b>Inmunogenicidad.</b> Determinación de anticuerpos frente al fármaco si se altera la actividad farmacodinámica, cambia la exposición de forma inesperada o aparecen reacciones inmunomediadas, para interpretar los estudios. La inmunotoxicidad no se evalúa con baterías estándar en estos productos.</li>
+<li><b>Toxicidad para la reproducción y el desarrollo.</b> Su necesidad depende del producto, la indicación y la población; aquí procede, porque el tratamiento es crónico y la población incluye mujeres en edad fértil. Si el producto es activo en roedores y conejos, ambas especies se usan para el desarrollo embriofetal. Si solo lo es en el primate no humano, un único estudio de desarrollo pre y posnatal ampliado puede sustituir a los estudios separados, y la fertilidad se valora por el aparato reproductor en estudios de dosis repetida de al menos tres meses.</li>
+<li><b>Genotoxicidad.</b> La batería estándar no es aplicable ni necesaria, porque no se espera interacción directa con el ADN. Solo se hacen estudios específicos si hay motivo de preocupación, como una molécula orgánica de unión en un conjugado, lo que obliga a valorar el ácido graso unido al péptido.</li>
+<li><b>Potencial carcinógeno.</b> Los bioensayos estándar son en general inadecuados, pero un uso continuado de al menos seis meses hace necesaria una evaluación específica, basada en el peso de la evidencia. Cuando el producto es biológicamente activo y no inmunógeno en roedores y los demás datos no bastan, se considera un estudio en una sola especie de roedor, que es el origen de los tumores de células C del enunciado. Su mecanismo y su relevancia humana se trasladan a la ficha técnica y al plan de gestión de riesgos.</li>
+</ul>
+<p><b>b) Apartado de la ficha técnica.</b> La sección 5.3, datos preclínicos sobre seguridad, recoge los hallazgos no clínicos relevantes para el prescriptor que no figuren ya en otras secciones. Como los tumores aparecieron a exposiciones clínicamente significativas, encajan en la fórmula de reacciones no observadas en los ensayos clínicos pero vistas en animales a exposiciones similares a las clínicas y con posible relevancia para el uso clínico. El riesgo pasa además a la sección 4.4 solo si conduce a una precaución de uso o exige advertir a los profesionales sanitarios.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH S6(R1) sobre la evaluación de la seguridad preclínica de los medicamentos derivados de la biotecnología (especie relevante, farmacología de la seguridad, duración de la dosis repetida, inmunogenicidad, reproducción, genotoxicidad y potencial carcinógeno) · Guía ICH S1A sobre la necesidad de estudios de carcinogenicidad (uso continuado de al menos seis meses) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (contenido de la ficha técnica) · Guía de la Comisión Europea sobre el resumen de las características del producto, revisión 2 (secciones 4.4 y 5.3).</div>
+</div>
+<div class="case-head">
+<h3>2022A · Química y Tecnología Farmacéutica · Pregunta 3 — dilución con suero glucosado en la ficha técnica</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>
+<b>Etgoamina 2 mg/ml solución inyectable</b>, procedimiento nacional, esterilización terminal. El solicitante propone en ficha técnica y prospecto: «Este medicamento puede diluirse con suero glucosado al 5 %».</div>
+<div class="ans"><h4>✓ Respuesta (parte que corresponde al Tema 27)</h4>
+<p>La frase es <b>aceptable si el expediente la respalda</b>, porque la ficha técnica solo puede recoger lo que se ha demostrado. Su lugar y sus consecuencias en la ficha técnica son estos:</p>
+<ul>
+<li><b>Sección 6.6.</b> Las instrucciones de preparación, incluida la dilución, y las declaraciones de compatibilidad con otros productos, que la guía admite <b>siempre que los datos se hayan aportado en el expediente</b>. La sección 4.2 puede remitir a ella.</li>
+<li><b>Sección 6.2.</b> Las incompatibilidades físicas y químicas, especialmente importantes en los parenterales que se diluyen.</li>
+<li><b>Sección 6.3.</b> El periodo de validez del producto <b>después de la dilución</b>, además del de la presentación comercial. Para un inyectable sin conservante, la fórmula de la Agencia Europea de Medicamentos declara la estabilidad química y física demostrada durante un tiempo y a una temperatura, y añade que, desde el punto de vista microbiológico, el producto diluido debe usarse de inmediato; si no, su conservación es responsabilidad del usuario y normalmente no supera 24 horas entre 2 y 8 °C, salvo dilución en condiciones asépticas controladas y validadas.</li>
+<li><b>Prospecto.</b> Refleja lo mismo, conforme a la ficha técnica, con las condiciones de conservación del preparado diluido.</li>
+</ul>
+<p>En el expediente, el real decreto exige documentar, en el desarrollo farmacéutico, la compatibilidad del producto terminado con los diluyentes <b>para ofrecer información adecuada para el etiquetado</b>. En el módulo 3 del documento técnico común, la frase se respalda en dos secciones:</p>
+<ul>
+<li><b>3.2.P.2.6, compatibilidad.</b> Estudios del producto diluido en glucosa al 5 % a las concentraciones de uso, que descarten la <b>precipitación del principio activo</b> y la <b>sorción</b> al envase o al equipo de infusión, y que midan su estabilidad.</li>
+<li><b>3.2.P.8, estabilidad.</b> Los datos del producto diluido, obtenidos sobre lotes primarios dentro de los estudios formales de estabilidad, y las conclusiones sobre las <b>condiciones y el periodo de validez en uso</b>, que pasan a la sección 6.3.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Comisión Europea, guía sobre el resumen de las características del producto, rev. 2 (secciones 4.2, 6.2, 6.3 y 6.6); Real Decreto 1345/2007 (conformidad del prospecto con la ficha técnica; anexo del expediente, desarrollo farmacéutico: compatibilidad con los diluyentes); Guía ICH M4Q sobre el documento técnico común, calidad (apartados 3.2.P.2.6 y 3.2.P.8.1); Guía ICH Q1A(R2) sobre estabilidad (producto reconstituido o diluido); nota explicativa de la Agencia Europea de Medicamentos sobre el periodo de validez máximo de los productos estériles tras la primera apertura o la reconstitución (CPMP/QWP/159/96).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 6: la trombosis se confirma como riesgo importante identificado, de frecuencia poco frecuente, y hay que actualizar la información del producto.</div>
+<div class="ans"><h4>P6.b · Secciones del prospecto y propuesta de texto</h4>
+<p>El prospecto recoge, antes del uso, las precauciones de empleo y las advertencias especiales, y después la descripción de las reacciones adversas con las medidas que deban adoptarse. La trombosis entra en las dos partes.</p>
+<ul>
+<li><b>Sección 2, antes de usar HEMO-X.</b> En «Advertencias y precauciones»: «Consulte a su médico antes de usar HEMO-X si ha tenido alguna vez coágulos de sangre o tiene factores de riesgo de trombosis. Tras recibir HEMO-X se han producido coágulos en las venas del abdomen».</li>
+<li><b>Sección 4, posibles efectos adversos.</b> Al ser un efecto grave que exige actuar con urgencia, se destaca al principio de la sección: «Busque atención médica de inmediato si nota dolor abdominal intenso, hinchazón del abdomen, náuseas, vómitos o fiebre, porque pueden ser signos de un coágulo en las venas del abdomen (trombosis de la vena porta o de la vena mesentérica). Es un efecto poco frecuente: puede afectar hasta a 1 de cada 100 personas».</li>
+</ul>
+<p>«Poco frecuente» corresponde en la ficha técnica a una frecuencia de 1/1.000 a menos de 1/100, y en el prospecto la frecuencia se explica en términos que el paciente entienda. Los mismos cambios se llevan a la ficha técnica (secciones 4.4 y 4.8) y al plan de gestión de riesgos.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE (contenido del prospecto) · Comisión Europea, guía sobre la legibilidad del etiquetado y del prospecto · Comisión Europea, guía sobre el resumen de las características del producto (rev. 2).</div>
+</div>
+
+<h2 class="sec">5 · Control inverso: ¿permite el modelo responder a todo esto?</h2>
+<p>Veredicto sobre el modelo verificado (cuerpo de <b>2.693 palabras</b>, techo 3.000).</p>
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>¿Cubierto por el modelo?</th></tr></thead>
+<tbody>
+<tr><td>Diez apartados de la ficha técnica y numeración de la sección 4</td><td>2022A·Insp·81 · 2022·EvalCli·82 · 2022·FV·130 · 2022A·EvalCli·61</td><td><span class="tag core">CUBIERTA</span> Apartado 1.1 y caja de la sección 4</td></tr>
+<tr><td>Subsecciones 5.1, 6.1 y 6.5; qué no incluye la ficha técnica</td><td>2024·EvalCli·74 · 2023·EvalCli·74 · 2024·Quim·94 · 2024·Quim·95</td><td><span class="tag gap">SE AÑADE</span> subsecciones de los apartados 5 y 6 en el apartado 1.1</td></tr>
+<tr><td>Excipientes en las secciones 2 y 6.1</td><td>2023·Quim·92 · 2022A·Quim·75</td><td><span class="tag gap">SE AÑADE</span> plano «ficha técnica» en el apartado 5, con fuente nueva (guía europea de la ficha técnica)</td></tr>
+<tr><td>Descripción de datos preclínicos en 4.6 y 5.3</td><td>EJ4 2022A·EvalCli·6 · EJ4 2023·EvalCli·4 b)</td><td><span class="tag gap">SE AÑADE</span> párrafo tras la caja de la sección 4</td></tr>
+<tr><td>Secciones 6.2, 6.3 y 6.6 para la dilución</td><td>EJ4 2022A·Quim·3</td><td><span class="tag core">CUBIERTA</span> subsecciones del apartado 6 (añadidas en esta revisión)</td></tr>
+<tr><td>Contenido del resumen veterinario; balance beneficio-riesgo</td><td>2024·MedVet·66 · 2025·Garantias·55</td><td><span class="tag core">CUBIERTA</span> Apartado 1.2</td></tr>
+<tr><td>Ubicación en el módulo 1.3</td><td>2022·Quim·52</td><td><span class="tag core">CUBIERTA</span> Caja del expediente</td></tr>
+<tr><td>Contenido de la sección 5.1</td><td></td><td><span class="tag desc">SE DESCARTA</span> detalle de la guía por subsección; el modelo da la estructura</td></tr>
+<tr><td>Etiquetado humano: advertencias, excipientes, unidades cortables, envase pequeño</td><td>2023·EvalCli·75 · 2022A·EvalCli·79</td><td><span class="tag core">CUBIERTA</span> Apartado 2.1, rehecho en la revisión del 15 de septiembre</td></tr>
+<tr><td>Etiquetado veterinario: datos, braille, lengua</td><td>2022A·MedVet·60 · 2022·MedVet·66</td><td><span class="tag core">CUBIERTA</span> Introducción y apartado 2.2</td></tr>
+<tr><td>Prospecto humano: orden, código ATC, caducidad</td><td>2024·EvalCli·75 · 2022A·Quim·91</td><td><span class="tag gap">SE AÑADE</span> referencia a la caducidad que figura en el envase (apartado 3.1)</td></tr>
+<tr><td>Prospecto veterinario</td><td>2023·MedVet·68</td><td><span class="tag gap">SE AÑADE</span> número de autorización, recogida y contacto para notificar (apartado 3.2)</td></tr>
+<tr><td>Aplicación CIMAVET</td><td>2023·MedVet·67</td><td><span class="tag desc">SE DESCARTA</span> sin norma ni documento oficial en las fuentes locales</td></tr>
+<tr><td>Excipientes de declaración obligatoria concretos</td><td>2022·Quim·93 · 2024·Quim·63</td><td><span class="tag gap">SE AÑADE</span> manitol y sorbitol entre los ejemplos del apartado 5 (lactosa ya estaba)</td></tr>
+</tbody>
+</table>
+<p><b>Sustitución.</b> Para absorber los añadidos se suprimió la caja «FT y prospecto = minimización rutinaria», materia del tema 59, y se comprimieron las frases de anuncio de los apartados 1.1 y 5. El cuerpo sigue bajo el techo.</p>
+<div class="gapbox"><h4>Lagunas detectadas en otros temas</h4>
+<ul>
+<li><b>Tema 23.</b> No trata la armonización de los resúmenes de las características veterinarios (2022A·MedVet·58 y 2022·MedVet·62). Ya reportada desde el tema 25.</li>
+</ul></div>
+<div class="note"><b>Nota de construcción.</b> Informe hecho sobre un tema que ya tenía modelo, a raíz de la supresión del cuestionario del esquema (<code>Preguntas_Tema_27.html</code>, retirado a <code>_to_delete/</code>). Sus ocho tarjetas EJ1 están aquí o en la tabla de reparto (2022·MedVet·62 → tema 23; 2022·MedVet·96 → tema 40; 2022·EvalCli·79 → tema 59), y sus casos EJ4, que eran enunciados sin resolver, en la parte 3. Triaje registrado en <code></code>; equivalencia <b>27 → II-14</b> añadida a <code></code>.</div>
+<div class="src">2 (2009, descargada el 15-09-2026) · <b>anexo de la guía de excipientes</b> en el etiquetado y el prospecto (EMA/CHMP/302620/2017 Rev. 2) · <b>guía de legibilidad</b> (2009).<br/>
+<b>Preguntas EJ1/EJ4:</b> <code>ETGOA/Exa</code> y <code>Examenes_</code> (plantillas oficiales), vía <code> 27</code>, <code> 27</code> y <code> --corpus ambos</code>.</div>
+<footer>Tema 27 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

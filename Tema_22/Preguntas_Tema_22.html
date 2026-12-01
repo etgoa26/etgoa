@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema Tema 22 — Expediente de autorización de comercialización (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:#f0f2f5; color:#1a1a2e; padding:24px; }
+  h1 { text-align:center; font-size:1.5rem; margin-bottom:4px; }
+  .subtitle { text-align:center; font-size:0.82rem; color:#555; margin:0 auto 20px; max-width:840px; line-height:1.5; }
+  .flow-bar { display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:24px; flex-wrap:wrap; }
+  .flow-step { background:#2563eb; color:#fff; padding:7px 14px; border-radius:20px; font-size:0.75rem; font-weight:700; white-space:nowrap; }
+  .flow-arrow { color:#2563eb; font-size:1.2rem; font-weight:800; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; max-width:1150px; margin:0 auto; }
+  .card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding:10px 16px; color:#fff; font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:8px; }
+  .card-body { padding:14px 16px; font-size:0.78rem; line-height:1.55; }
+  .card-body ul { padding-left:16px; } .card-body li { margin-bottom:4px; } .card-body li::marker { color:#888; }
+  .c-blue .card-header{background:#2563eb;} .c-teal .card-header{background:#0d9488;}
+  .c-purple .card-header{background:#7c3aed;} .c-amber .card-header{background:#d97706;}
+  .c-rose .card-header{background:#e11d48;} .c-slate .card-header{background:#475569;}
+  .c-green .card-header{background:#16a34a;} .c-indigo .card-header{background:#4f46e5;}
+  .c-cyan .card-header{background:#0891b2;}
+  .tag { display:inline-block; background:#e0e7ff; color:#3730a3; padding:2px 7px; border-radius:4px; font-size:0.68rem; font-weight:600; margin:1px 2px; }
+  .tag.green{background:#d1fae5;color:#065f46;} .tag.amber{background:#fef3c7;color:#92400e;}
+  .tag.rose{background:#ffe4e6;color:#9f1239;} .tag.purple{background:#ede9fe;color:#5b21b6;}
+  .tag.teal{background:#ccfbf1;color:#134e4a;}
+  .kv { display:flex; gap:6px; margin-bottom:5px; }
+  .kv .k { font-weight:700; min-width:120px; flex-shrink:0; color:#334155; } .kv .v { color:#475569; }
+  .mnem { background:#fefce8; border-left:3px solid #eab308; padding:8px 12px; border-radius:6px; margin-top:8px; font-size:0.75rem; }
+  .mnem b { color:#854d0e; }
+  .hl{background:#dbeafe;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .hl2{background:#fce7f3;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .hl3{background:#d1fae5;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .hl4{background:#fef3c7;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .footer { text-align:center; margin-top:24px; font-size:0.7rem; color:#94a3b8; }
+  .full { grid-column:1 / -1; }
+  .via-table { width:100%; border-collapse:collapse; font-size:0.73rem; margin-top:6px; }
+  .via-table th { text-align:left; padding:5px 8px; background:#f1f5f9; color:#334155; font-weight:700; }
+  .via-table td { padding:5px 8px; border-top:1px solid #e2e8f0; vertical-align:top; }
+  .section-divider { grid-column:1 / -1; text-align:center; padding:6px 0; font-size:0.72rem; font-weight:700; color:#94a3b8; letter-spacing:2px; text-transform:uppercase; border-top:2px dashed #cbd5e1; margin-top:4px; }
+  .modtag{display:inline-block;min-width:26px;text-align:center;background:#1e293b;color:#fff;border-radius:5px;padding:1px 6px;font-weight:800;margin-right:6px;font-size:0.72rem;}
+  .quiz-section{margin:40px auto 0;max-width:1150px;}
+  .quiz-section>h2{font-size:1.1rem;color:#1565c0;border-bottom:2px solid #1565c0;padding-bottom:4px;margin-bottom:12px;}
+  .quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0;}
+  .quiz-card .quiz-meta{font-size:0.72rem;color:#666;margin-bottom:6px;}
+  .quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45;}
+  .quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;font-size:0.88rem;transition:background .15s;}
+  .quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd;}
+  .quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+  .quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000;}
+  .quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;}
+  .quiz-card .quiz-opts button:disabled{cursor:default;}
+  .quiz-reset{font-size:0.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0;}
+  .quiz-card.anulada{border-left:4px solid #e53935;opacity:.85;}
+  .tag-prior{background:#1565c0;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .tag-sec{background:#6d4c41;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .tag-anul{background:#e53935;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+</style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:22px 26px 60px">
+<div style="border-bottom:2px solid #1565c0;margin-bottom:18px;padding-bottom:10px">
+<div style="font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.5px;font-weight:700">Tema 22 — Preguntas de examen</div>
+<div style="font-size:.95rem;color:#333;margin-top:4px;line-height:1.4">📁 Tema 22 — Expediente de autorización de comercialización (ETGOA)</div>
+</div>
+<div class="quiz-section"><h2>📝 Preguntas de examen ETGOA asociadas al Tema 22</h2><p style="font-size:0.76rem;color:#555;margin-bottom:8px;">Preguntas reales del 1.er ejercicio mapeadas a este tema (mapeo orientativo: varias tocan procedimientos de autorización colindantes con los temas 23–26). Pulsa una opción para autocorregirte.</p><div class="quiz-card" data-correct="3"><div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> Fuente: 2022·MedVet·Q83 · ETGOA 1.er ejercicio</div><div class="quiz-q">En relación con las autorizaciones de comercialización para mercados limitados, indique cuál de estos enunciados es VERDADERO:</div><div class="quiz-opts"><button onclick="qpick(this,0)">Los mercados limitados se regulan de acuerdo con los artículos 25 y 26 del Reglamento 2019/6, del Parlamento Europeo y del Consejo, de 11 de diciembre</button><button onclick="qpick(this,1)">La validez de la autorización es de un año, prorrogable si la evaluación beneficio-riesgo sigue siendo positiva</button><button onclick="qpick(this,2)">El expediente de autorización puede no cumplir todos los requisitos de calidad, seguridad y eficacia</button><button onclick="qpick(this,3)">Se otorgan a medicamentos destinados a especies distintas de los bovinos, ovinos destinados a la producción de carne, porcinos, pollos, perros y gatos</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="2"><div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> Fuente: 2024·MedVet·Q85 · ETGOA 1.er ejercicio</div><div class="quiz-q">De acuerdo al Reglamento Delegado (UE) 2021/805 de la Comisión por el que se modifica el anexo II del Reglamento (UE) 2019/6, la documentación relativa a la calidad de medicamentos veterinarios no biológicos en el expediente de autorización de comercialización, NO incluirá:</div><div class="quiz-opts"><button onclick="qpick(this,0)">Composición cualitativa y cuantitativa</button><button onclick="qpick(this,1)">Descripción del método de fabricación</button><button onclick="qpick(this,2)">Pruebas de residuos</button><button onclick="qpick(this,3)">Pruebas de control efectuadas en una fase intermedia del proceso de fabricación</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="3"><div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> Fuente: 2024·MedVet·Q100 · ETGOA 1.er ejercicio</div><div class="quiz-q">Indique la respuesta FALSA. La AEMPS podrá suspender o revocar la calificación de un medicamento en fase de investigación clínica veterinaria:</div><div class="quiz-opts"><button onclick="qpick(this,0)">Cuando el medicamento no tenga la composición cuantitativa o cualitativa autorizada o cuando se incumplan las garantías de calidad o cuando no se ejecuten los controles de calidad exigidos</button><button onclick="qpick(this,1)">Cuando los datos e informaciones contenidos en la documentación de la solicitud de autorización sean erróneos o incumplan la normativa de aplicación</button><button onclick="qpick(this,2)">Cuando se incumpla con los requisitos establecidos en las condiciones de autorización de comercialización en materia de farmacovigilancia</button><button onclick="qpick(this,3)">Una vez autorizada la calificación de un medicamento en fase de investigación clínica veterinaria, esta autorización no puede ser revocada o suspendida</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="2"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q56 · ETGOA 1.er ejercicio</div><div class="quiz-q">En relación con el procedimiento de autorización de comercialización de un medicamento según el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente, señale la opción FALSA:</div><div class="quiz-opts"><button onclick="qpick(this,0)">El procedimiento de autorización tiene por objetivo comprobar que el medicamento reúne los requisitos de calidad, seguridad y eficacia establecidos</button><button onclick="qpick(this,1)">La evaluación de los efectos positivos del medicamento se apreciará en relación al beneficio- riesgo</button><button onclick="qpick(this,2)">La solicitud de autorización tendrá carácter confidencial, no así su documentación aneja</button><button onclick="qpick(this,3)">La Agencia Española de Medicamentos y Productos Sanitarios se asegurará de la correcta identificación del medicamento</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="3"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q58 · ETGOA 1.er ejercicio</div><div class="quiz-q">De las siguientes opciones acerca de la autorización nacional de comercialización, indique cuál es VERDADERA:</div><div class="quiz-opts"><button onclick="qpick(this,0)">El procedimiento nacional de autorización no está incluido en el ámbito del Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE</button><button onclick="qpick(this,1)">La solicitud de autorización nacional de comercialización se presenta simultáneamente a las autoridades competentes implicadas en la evaluación</button><button onclick="qpick(this,2)">Se pueden conceder autorizaciones nacionales de comercialización de medicamentos veterinarios ya autorizados en otro Estado miembro de la Unión en el momento de la solicitud</button><button onclick="qpick(this,3)">El procedimiento para la concesión nacional de autorización de comercialización se completará en un plazo máximo de 210 días tras la presentación de la solicitud</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="3"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q60 · ETGOA 1.er ejercicio</div><div class="quiz-q">De las siguientes opciones acerca del procedimiento de reconocimiento posterior de las autorizaciones de comercialización, indique cuál es FALSA:</div><div class="quiz-opts"><button onclick="qpick(this,0)">La solicitud de reconocimiento posterior se tiene que presentar a las autoridades competentes de los nuevos Estados miembros interesados y del Estado miembro de referencia del medicamento en cuestión</button><button onclick="qpick(this,1)">Debe contener la información sobre todas las modificaciones introducidas desde la concesión de autorización del medicamento por el procedimiento correspondiente</button><button onclick="qpick(this,2)">Las autoridades competentes de los Estados miembros interesados pueden formular objeciones motivadas a la concesión de la autorización</button><button onclick="qpick(this,3)">El procedimiento de reconocimiento posterior se aplica también a los procedimientos centralizados</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="0"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·EvalCli·Q66 · ETGOA 1.er ejercicio</div><div class="quiz-q">Sobre las autorizaciones condicionales de comercialización de un medicamento en un procedimiento centralizado señale la respuesta FALSA:</div><div class="quiz-opts"><button onclick="qpick(this,0)">Tienen una validez de 5 años</button><button onclick="qpick(this,1)">Tienen una validez de un año</button><button onclick="qpick(this,2)">Tienen posibilidad de pasar a una autorización normal</button><button onclick="qpick(this,3)">Se trata de una autorización sin datos completos</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="2"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q66 · ETGOA 1.er ejercicio</div><div class="quiz-q">En relación con las garantías de información del medicamento veterinario, indique cuál de los siguientes enunciados es FALSO:</div><div class="quiz-opts"><button onclick="qpick(this,0)">El etiquetado y el prospecto del medicamento serán conformes a la información del resumen de las características del medicamento</button><button onclick="qpick(this,1)">En ausencia de embalaje exterior, toda la información prevista para el mismo quedará contenida en el etiquetado del acondicionamiento primario del medicamento</button><button onclick="qpick(this,2)">Los textos y demás características del etiquetado y el prospecto de los medicamentos autorizados en España se presentarán exclusivamente en castellano</button><button onclick="qpick(this,3)">El prospecto podrá llevar información relativa a cualquier precaución necesaria de conformidad con la autorización de comercialización, siempre que no tenga carácter publicitario</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="1"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q67 · ETGOA 1.er ejercicio</div><div class="quiz-q">En relación con los cambios en los términos de las autorizaciones de comercialización según el Reglamento (UE) 2019/6, de 11 de diciembre, indique cuál de los siguientes enunciados es FALSO:</div><div class="quiz-opts"><button onclick="qpick(this,0)">Las modificaciones que no exigen evaluación se registran en la base de datos de la Unión sobre medicamentos</button><button onclick="qpick(this,1)">El procedimiento de reparto del trabajo está excluido del ámbito del Reglamento</button><button onclick="qpick(this,2)">Las modificaciones que exigen evaluación se solicitarán por vía electrónica a las autoridades competentes que otorgaron la autorización de comercialización o a la Agencia Europea de Medicamentos</button><button onclick="qpick(this,3)">Un titular podrá presentar en una sola solicitud la misma modificación que exige evaluación para varias de sus autorizaciones de comercialización</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div><div class="quiz-card" data-correct="2"><div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> Fuente: 2022·MedVet·Q74 · ETGOA 1.er ejercicio</div><div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de las siguientes opciones es FALSA en relación con el uso de medicamentos al margen de la autorización de comercialización:</div><div class="quiz-opts"><button onclick="qpick(this,0)">El tratamiento a un animal con un medicamento no autorizado para dicha especie animal recae sobre la responsabilidad personal directa del veterinario</button><button onclick="qpick(this,1)">El veterinario podrá permitir que el tratamiento lo haga una persona bajo su responsabilidad, conforme a las disposiciones nacionales</button><button onclick="qpick(this,2)">En ningún caso se pueden usar medicamentos de uso humano autorizados en la Unión Europea</button><button onclick="qpick(this,3)">Se pueden usar medicamentos autorizados en un tercer país, salvo en lo que respecta a los medicamentos veterinarios inmunológicos</button></div><button class="quiz-reset" onclick="qreset(this)">↺ Reintentar</button></div>
+
+<div class="quiz-meta" style="margin-top:18px;border-top:1px dashed #00897b;padding-top:10px;color:#00897b;font-weight:600;">Examen 2025 (especialidad fusionada · plantilla definitiva)</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span style="background:#00897b;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;">2025</span>2025·Garantias·Q51</div>
+<div class="quiz-q">De qué plazo dispone el Estado Miembro de Referencia para preparar el informe de evaluación actualizado de un medicamento una vez recibida una solicitud válida de reconocimiento mutuo de una autorización nacional de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 60 días</button>
+<button data-correct="1" onclick="qz(this)">B) 90 días</button>
+<button onclick="qz(this)">C) 120 días</button>
+<button onclick="qz(this)">D) 180 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span style="background:#00897b;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;">2025</span>2025·Garantias·Q55</div>
+<div class="quiz-q">Conforme a los requisitos europeos sobre la información de medicamentos de uso humano y veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El prospecto de medicamentos de uso humano y veterinarios no se considera parte de la información oficial exigida por el procedimiento centralizado</button>
+<button onclick="qz(this)">B) En medicamentos de uso humano, la ficha técnica forma parte de la autorización, pero en los de uso veterinario no constituye un documento obligatorio vinculado a la autorización</button>
+<button data-correct="1" onclick="qz(this)">C) Para medicamentos de uso humano y veterinarios, la normativa europea exige una ficha técnica armonizada con estructura, contenido y formato definidos por directrices de la EMA y legislación de la UE</button>
+<button onclick="qz(this)">D) El etiquetado de medicamentos veterinarios se define en guías nacionales, sin estar sometido a requisitos oficiales establecidos a nivel europeo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+</div>
+<p class="footer">Tema 22 — ETGOA · Esquema de repaso visual para tercer ejercicio · Verificado contra Dir. 2001/83/CE (Anexo I), RD 1345/2007 (Anexo I, CTD), Reg. (UE) 2019/6 (art. 8 y Anexo II) y Reg. Delegado (UE) 2021/805 · Preguntas de </p>
+</div>
+<script>
+function qpick(btn,idx){var w=btn.closest('.quiz-card');var c=parseInt(w.getAttribute('data-correct'));var bs=w.querySelectorAll('.quiz-opts button');bs.forEach(function(b){b.disabled=true;});if(idx===c){btn.classList.add('correct');btn.innerHTML='✓ '+btn.innerHTML;}else{btn.classList.add('wrong');bs[c].classList.add('revealed');}}
+function qreset(btn){var w=btn.closest('.quiz-card');var bs=w.querySelectorAll('.quiz-opts button');bs.forEach(function(b){b.disabled=false;b.classList.remove('correct','wrong','revealed');b.innerHTML=b.innerHTML.replace(/^✓\s/,'');});}
+</script>
+</body></html>

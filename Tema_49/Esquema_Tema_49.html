@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 49</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28); }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .exam { display:inline-block; background:#ede9fe; color:#5b21b6; border-radius:4px; padding:1px 6px; font-size:0.66rem; font-weight:700; margin-left:4px; vertical-align:middle; }
+  @media (max-width: 640px) { .duo { grid-template-columns: 1fr; } .kv { flex-direction: column; gap: 0; } .kv .k { min-width: 0; } .flow-step { white-space: normal; } }
+</style>
+</head>
+<body>
+<h1>📦 Tema 49 · El envase primario y los dispositivos de administración</h1>
+<div class="subtitle">El envase primario · Tipos de envases · Control de calidad · Normativa de referencia · Dispositivos para la administración de medicamentos de uso humano y veterinarios</div>
+<div class="flow-bar">
+<span class="flow-step">Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">1. Envase primario · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">2. Materiales y control · 28'</span><span class="flow-arrow">→</span>
+<span class="flow-step">3. Dispositivos · 17'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_49.html" rel="noopener" target="_blank">
+<span>🔍 Informe de examen del primer ejercicio (EJ1) y del cuarto ejercicio (EJ4)
+      <span class="ab-sub"> · preguntas reales por eje y modelo de respuesta del caso práctico</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">⚖️ Marco del tema: el envase forma parte del producto</div>
+<div class="card-body">
+<p>El envase <b>forma parte del medicamento</b>: condiciona la <b>estabilidad</b>, permite la <b>identificación y conservación</b> y hace posible la <b>administración</b> → su composición y su control se documentan en el expediente, y <span class="hl">sus textos forman parte de la autorización</span>.</p>
+<div class="trio">
+<div class="trio-box"><h4>Uso humano</h4><b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (<b>TRLGURMPS</b>) · <b>Real Decreto 1345/2007</b>, de autorización, registro y dispensación de medicamentos de uso humano → garantías de información del etiquetado, incluidas las <b>precauciones de conservación</b>.</div>
+<div class="trio-box"><h4>Uso veterinario</h4><b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios → el envase y los dispositivos suministrados con el medicamento.</div>
+<div class="trio-box"><h4>Calidad del material</h4><b>Farmacopea Europea (Ph. Eur.)</b>, que elabora y mantiene la <b>Comisión de la Farmacopea Europea</b> <span class="exam">2024</span>; sus monografías constituyen la <b>Real Farmacopea Española (RFE)</b> · <b>Normas de Correcta Fabricación (NCF)</b> · norma <b>UNE-EN ISO 15378</b>, sobre materiales de acondicionamiento primario.</div>
+<div class="trio-box"><h4>Dispositivos</h4><b>Reglamento (UE) 2017/745</b>, sobre los productos sanitarios (Reglamento de productos sanitarios, <b>MDR</b> por su nombre inglés <i>Medical Devices Regulation</i>).</div>
+<div class="trio-box"><h4>Residuo</h4><b>Ley 7/2022</b>, de residuos y suelos contaminados para una economía circular · <b>Real Decreto 1055/2022</b>, de envases y residuos de envases → el titular de la autorización <b>participa en un sistema de recogida</b> de residuos de medicamentos.</div>
+</div>
+</div>
+</div>
+<div class="section-divider">1 · El envase primario · concepto, funciones y tipos</div>
+<div class="card c-blue">
+<div class="card-header">📦 Tres conceptos del RD 1345/2007</div>
+<div class="card-body">
+<div class="kv"><span class="k">Acondicionamiento primario</span><span class="v">envase en <span class="hl">contacto directo</span> con el medicamento</span></div>
+<div class="kv"><span class="k">Embalaje exterior</span><span class="v">el que contiene al acondicionamiento primario</span></div>
+<div class="kv"><span class="k">Etiquetado</span><span class="v">la información de ambos</span></div>
+<div class="mnem"><b>El envase es parte del medicamento:</b> el TRLGURMPS define el <b>excipiente</b> como todo componente distinto del principio activo <i>y del material de acondicionamiento</i> → el material de envase es un componente del producto y <span class="hl2">se controla como tal</span>.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🎯 Seis funciones → requisito → ensayo</div>
+<div class="card-body">
+<ul>
+<li><b>Contener</b> la forma farmacéutica</li>
+<li><b>Proteger</b> de humedad, oxígeno, luz, microorganismos y manipulación</li>
+<li><b>Ser compatible</b> (inerte): no cede ni capta → <span class="hl">medir qué cede o capta</span></li>
+<li><b>Identificar e informar</b>: datos tasados del RD 1345/2007 en el acondicionamiento primario → <span class="hl3">denominación · vía · lote · caducidad</span></li>
+<li><b>Dosificar</b> y permitir la administración</li>
+<li><b>Garantizar la inviolabilidad</b>: dispositivo de precinto → <span class="hl">verificar el precinto</span></li>
+</ul>
+<div class="mnem"><b>Fuera de este tema:</b> el detalle del etiquetado (braille, símbolos, prospecto) pertenece a la información del medicamento; aquí el envase es solo su <b>soporte físico</b>.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🗂️ Tipos de envase: tres clasificaciones</div>
+<div class="card-body">
+<div class="kv"><span class="k">Por nivel</span><span class="v"><span class="hl">primario</span> (toca el medicamento) · secundario o embalaje exterior</span></div>
+<div class="kv"><span class="k">Por número de dosis</span><span class="v"><span class="hl">unidosis</span> (un solo uso) · <span class="hl">multidosis</span> (varias dosis → conserva la protección tras cada cierre)</span></div>
+<p style="margin-top:4px"><b>Por el cierre</b> (Ph. Eur.), entre otros:</p>
+<ul>
+<li><b>Bien cerrado</b>: materias extrañas sólidas y líquidas y pérdida de contenido</li>
+<li><b>Hermético</b>: impermeable a sólidos, líquidos y gases</li>
+<li><b>Sellado</b>: cerrado por fusión del material (ampolla de vidrio)</li>
+<li><b>Inviolable</b>: revela <span class="hl">inequívocamente</span> si se abrió</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Materiales y su control de calidad</div>
+<div class="card c-slate full">
+<div class="card-header">🧭 Cómo se ordena el control: la Farmacopea <span class="exam">preguntado 2024 y 2025</span></div>
+<div class="card-body">
+<p>El control nace de la <b>composición</b> del material y de su <b>uso</b> → cada material va con sus ensayos: <span class="hl">composición → propiedad → uso → ensayo</span>.</p>
+<div class="duo">
+<div class="duo-box"><h4>Dos bloques de la Ph. Eur.</h4><b>Sección 3.1</b>: materiales admitidos para fabricar envases (<span class="hl3">14</span> en la edición vigente) · <b>sección 3.2</b>: envases ya formados.</div>
+<div class="duo-box"><h4>Por qué obligan</h4>La <b>monografía general de preparaciones farmacéuticas</b> (2619) remite a ellos · por el TRLGURMPS, las monografías de la RFE son <span class="hl2">exigencias mínimas de obligado cumplimiento</span>, <b>iguales en uso humano y veterinario</b>.</div>
+</div>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">🍶 Vidrio: composición → tipo → uso <span class="exam">4 preguntas 2022-2024</span></div>
+<div class="card-body">
+<div class="kv"><span class="k">Vidrio neutro</span><span class="v"><b>borosilicato</b>: fuerte resistencia hidrolítica y a los choques térmicos; cede muy poco álcali</span></div>
+<div class="kv"><span class="k">Sodo-cálcico-silícico</span><span class="v">rico en óxidos de sodio y calcio, que se liberan con facilidad → resistencia <b>moderada</b></span></div>
+<table class="via-table">
+<tr><th>Tipo</th><th>Vidrio</th><th>Resistencia</th><th>Uso</th></tr>
+<tr><td><span class="hl">I</span></td><td>Neutro</td><td>Alta, por composición (en toda la masa)</td><td>Casi todas, parenterales o no; también alcalinas</td></tr>
+<tr><td><span class="hl">II</span></td><td>Sodo-cálcico con tratamiento de superficie</td><td>Alta, solo en la superficie</td><td>Acuosas <b>ácidas y neutras</b></td></tr>
+<tr><td><span class="hl">III</span></td><td>Sodo-cálcico sin tratar</td><td>Moderada</td><td>No acuosas parenterales · polvos parenterales (salvo liofilizados) · no parenterales</td></tr>
+</table>
+<div class="mnem"><b>Mnemo 1-2-3:</b> <b>I</b> inerte por composición · <b>II</b> tratado en superficie · <b>III</b> moderado.<br/><b>Reutilización:</b> salvo el tipo I, <span class="hl2">no</span>; envases de sangre y hemoderivados, <b>nunca</b>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔬 Vidrio: qué parte ataca cada ensayo</div>
+<div class="card-body">
+<p>Resistencia hidrolítica = <b>álcali</b> que el vidrio cede al agua tras un ciclo en <b>autoclave</b> <span class="exam">2024</span></p>
+<ul>
+<li><b>Ensayo A</b>: superficie interna del envase entero</li>
+<li><b>Ensayo B</b>: vidrio triturado en <b>granos</b> → expone la masa</li>
+<li><b>Ensayo C</b>: ataque con ácido fluorhídrico y clorhídrico + repetir A → álcali <span class="hl2">se multiplica</span> = tipo II · <span class="hl3">apenas cambia</span> = tipo I</li>
+</ul>
+<div class="mnem"><b>Lógica A frente a B:</b> el tipo II tiene buena superficie y masa corriente → <span class="hl3">bien en A</span>, <span class="hl2">peor en granos</span> · el tipo I, bien en ambos.</div>
+<p style="margin-top:8px"><b>Por el destino del envase:</b></p>
+<ul>
+<li><span class="hl">Arsénico</span>: envases de parenterales acuosas; no debe pasar al inyectable <span class="exam">2025</span></li>
+<li><span class="hl">Transmisión espectral</span>: obligatoria en <b>todo</b> vidrio coloreado (óxidos metálicos); mide la luz que atraviesa la pared, del ultravioleta al azul <span class="exam">2024</span></li>
+</ul>
+<div class="mnem"><b>Color del vidrio:</b> parenterales normalmente en <b>incoloro</b> (se inspecciona el contenido) · <b>coloreado</b> para sustancias fotosensibles. Trampa de examen: el coloreado <span class="hl2">no está exento</span> del ensayo.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">⚗️ El vidrio por dentro (anexo didáctico)</div>
+<div class="card-body">
+<p>Red de tetraedros de sílice unidos por <b>oxígenos puente</b>. El sodio <b>rompe puentes</b> y deja Na⁺ poco sujeto («sodio libre»).</p>
+<div class="kv"><span class="k">Ceder álcali</span><span class="v">el agua caliente intercambia H⁺ por Na⁺; el sodio forma NaOH y <b>sube el pH</b></span></div>
+<div class="duo">
+<div class="duo-box"><h4>Medio ácido o neutro</h4>Ataque por <b>intercambio iónico</b>: la capa tratada ya casi no tiene sodio → el tipo II <span class="hl3">resiste</span>.</div>
+<div class="duo-box"><h4>Medio alcalino</h4>El OH⁻ <b>disuelve la red de sílice</b>, arranca la capa tratada y expone la masa sódica → hace falta el <span class="hl2">tipo I</span>.</div>
+</div>
+<div class="mnem"><b>Por qué funciona el ensayo C («de corrosión» en la RFE):</b> el ácido fluorhídrico disuelve la sílice y retira una película de la pared; se repite el ensayo A sobre el vidrio de debajo.<br/><b>Tipo I</b>: superficie y masa iguales → valores <span class="hl3">muy próximos</span> a los del ensayo A · <b>tipo II</b>: aparece la masa sodo-cálcica → valores <span class="hl2">muy superiores</span>, parecidos a los del tipo III <b>sin superarlos</b>.<br/>Ampollas, cartuchos y jeringas de tubo de vidrio: normalmente sin tratamiento interno.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🧴 Plástico: tres riesgos</div>
+<div class="card-body">
+<p>Ligero, irrompible, moldeable; polímero + aditivos (plastificantes, estabilizantes, antioxidantes) → <b>interactúa con el producto</b> más que el vidrio.</p>
+<div class="kv"><span class="k">Cesión</span><span class="v">sus aditivos pueden pasar al producto → extracción + migración</span></div>
+<div class="kv"><span class="k">Sorción</span><span class="v">retiene principio activo o excipientes → interacción</span></div>
+<div class="kv"><span class="k">Permeabilidad</span><span class="v">deja pasar gases y humedad con más facilidad que el vidrio</span></div>
+<div class="mnem"><b>Polímeros:</b> polietileno · polipropileno · poli(cloruro de vinilo) (<b>PVC</b>) · tereftalato de polietileno (<b>PET</b>) · copolímeros de ciclo-olefina.<br/><b>Farmacopea:</b> capítulo de <span class="hl">elementos extraíbles</span> en plásticos de uso farmacéutico (Ph. Eur. 2.4.35). La documentación del expediente, en la tarjeta siguiente.<br/><b>El sustituyente lo cambia todo:</b> el cloro del PVC lo hace polar y necesitado de <span class="hl2">plastificantes, que pueden ser lixiviables</span>.</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">📄 Cuánta documentación pide el envase plástico <span class="exam">2023 ×2 y 2025</span></div>
+<div class="card-body">
+<p>Directriz de la <b>Agencia Europea de Medicamentos (EMA)</b> sobre materiales plásticos de acondicionamiento inmediato (<i>Guideline on plastic immediate packaging materials</i>), para <b>uso humano y veterinario</b>. Cinco bloques de información:</p>
+<div class="kv"><span class="k">Información general</span><span class="v">nombre químico del material y de sus monómeros</span></div>
+<div class="kv"><span class="k">Especificaciones</span><span class="v">con monografía: remite a ella y demuestra que la cumple · sin monografía: <span class="hl">monografía interna</span> + certificado de análisis de un lote</span></div>
+<div class="kv"><span class="k">Extracción</span><span class="v">material + disolvente en <b>condiciones forzadas</b> → qué aditivos <i>podría</i> ceder (extraíbles)</span></div>
+<div class="kv"><span class="k">Interacción</span><span class="v"><b>compatibilidad</b>: envase + <b>producto real</b> en condiciones de uso → <b>migración</b> (lo que <i>realmente</i> pasa: lixiviables) y <b>sorción</b> (lo que el plástico retiene)</span></div>
+<div class="kv"><span class="k">Toxicología</span><span class="v">valora extraíbles y lixiviables según cantidad y estructura</span></div>
+<div class="mnem"><b>Extracción ≠ interacción:</b> la extracción dice qué <span class="hl2">podría</span> salir forzando el material; la migración mide qué <span class="hl3">sale</span> con el producto real. Si la extracción encuentra extraíbles, la migración debe demostrar que no pasan en cantidad dañina.</div>
+<p style="margin-top:8px"><b>Equivalencia:</b> en oral y tópica, cumplir el <b>Reglamento (UE) 10/2011</b> (plásticos en contacto con alimentos) <span class="hl3">cuenta como monografía</span>; en inhalatoria, parenteral y oftálmica no la sustituye.</p>
+<table class="via-table">
+<tr><th>Caso</th><th>Bloques exigibles</th><th>Ejemplo</th></tr>
+<tr><td><b>Con monografía</b> · sólido</td><td>información general + especificaciones (sólidos para inhalación o parenteral, como liofilizados: + interacción si es necesaria)</td><td>cápsulas orales en blíster de PVC no plastificado <span class="exam">2025</span></td></tr>
+<tr><td><b>Con monografía</b> · no sólido</td><td>+ <b>interacción</b></td><td>—</td></tr>
+<tr><td><b>Sin monografía</b></td><td>+ <b>extracción</b> + <b>interacción</b> + <b>toxicología</b></td><td>colirio en plástico sin monografía, aunque cumpla la legislación alimentaria</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🥫 Metal y elastómeros</div>
+<div class="card-body">
+<div class="kv"><span class="k">Aluminio y hojalata</span><span class="v">impermeables y opacos → <b>tubos, blísteres, aerosoles</b></span></div>
+<div class="kv"><span class="k">Cierres de goma (Ph. Eur. 3.2.9)</span><span class="v">elastómeros vulcanizados: tapones de vial, émbolos de cartucho, protectores de aguja · para parenterales <b>acuosas</b>, <b>polvos</b> y <b>liofilizados</b></span></div>
+<div class="mnem"><b>Mismas exigencias que el plástico:</b> no ceder sustancias en cantidad dañina · no retener componentes · compatibles durante toda la validez.<br/><b>Ojo:</b> los elastómeros quedan <span class="hl2">fuera de la directriz de plásticos</span> de la EMA.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">✅ Del material al sistema</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricante del envase</span><span class="v">UNE-EN ISO 15378 = <b>ISO 9001</b> aplicada al fabricante de acondicionamiento primario, con referencia a las NCF</span></div>
+<div class="kv"><span class="k">Administraciones sanitarias</span><span class="v">controles periódicos de calidad del material de envasado en el mercado (TRLGURMPS)</span></div>
+<div class="mnem"><b>Frontera:</b> el muestreo del material de acondicionamiento en recepción se estudia con la fabricación; aquí basta con quién controla el envase.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🗃️ Dónde se documenta en el expediente</div>
+<div class="card-body">
+<div class="kv"><span class="k">Uso humano</span><span class="v">Documento Técnico Común (<b>CTD</b>), <b>Módulo 3</b>: envase-cierre de la sustancia activa en <span class="hl">3.2.S.6</span> · del producto terminado en <span class="hl">3.2.P.7</span></span></div>
+<div class="kv"><span class="k">Uso veterinario</span><span class="v">el envase, con su cierre y el dispositivo de dosificación suministrado, es <span class="hl3">material de partida</span> en la documentación de calidad del <b>Anexo II del Reglamento (UE) 2019/6</b></span></div>
+<div class="mnem"><b>Mnemo:</b> <b>S.6</b> sustancia · <b>P.7</b> producto.</div>
+</div>
+</div>
+<div class="section-divider">3 · Dispositivos para la administración (humano y veterinario)</div>
+<div class="card c-indigo full">
+<div class="card-header">💉 Regla general y tres configuraciones</div>
+<div class="card-body">
+<p><b>Regla del MDR:</b> todo producto destinado a administrar un medicamento se rige por el Reglamento de productos sanitarios, <span class="hl">sin perjuicio de la normativa del medicamento</span>. La guía de la EMA sobre documentación de calidad de medicamentos usados con un producto sanitario (<i>Guideline on quality documentation for medicinal products when used with a medical device</i>) distingue:</p>
+<div class="trio">
+<div class="trio-box"><h4>Integral</h4>Producto único integrado, de uso exclusivo como tal y <span class="hl2">no reutilizable</span> → legislación del medicamento: <b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos para uso humano, o <b>Reglamento (CE) 726/2004</b>, por el que se establecen procedimientos de la Unión para la autorización y el control de los medicamentos de uso humano y se crea la EMA. La parte dispositivo cumple los requisitos generales de seguridad y funcionamiento del <b>Anexo I del MDR</b>.<br/><i>Jeringas, plumas e inyectores precargados de un solo uso · inhaladores preensamblados · dispositivos intrauterinos e implantes liberadores de fármaco.</i></div>
+<div class="trio-box"><h4>Co-envasado (<i>co-packaged</i>)</h4>Dispositivo en el <b>mismo estuche</b> que el medicamento → su propio marco de productos sanitarios (<span class="hl3">marcado CE</span>).<br/><i>Jeringas o cucharas dosificadoras orales · agujas · plumas recargables.</i></div>
+<div class="trio-box"><h4>Referenciado (<i>referenced</i>)</h4>La <b>ficha técnica o el prospecto</b> remiten a un dispositivo concreto que el usuario obtiene <b>por separado</b> → <span class="hl3">marcado CE</span>.<br/><i>Nebulizadores · cámaras de inhalación.</i></div>
+</div>
+<div class="mnem"><b>I-C-R:</b> <b>I</b>ntegral → ley del medicamento + Anexo I del MDR · <b>C</b>o-envasado y <b>R</b>eferenciado → marcado CE propio.</div>
+</div>
+</div>
+<div class="card c-pink full">
+<div class="card-header">⚖️ Integral: quién acredita la parte dispositivo</div>
+<div class="card-body">
+<p>La parte dispositivo del integral <b>no suele llevar marcado CE propio</b> (no se comercializa por separado), pero debe cumplir el Anexo I del MDR. El MDR modificó el <b>Anexo I de la Directiva 2001/83/CE</b>: el expediente acredita esa conformidad por una de dos vías.</p>
+<div class="duo">
+<div class="duo-box"><h4>Con marcado CE</h4>Declaración UE de conformidad o certificado ya existente del <b>organismo notificado (ON)</b>.</div>
+<div class="duo-box"><h4>Sin marcado CE (caso habitual)</h4>Si por separado exigiría intervención de un ON → <span class="hl">dictamen de un ON</span> sobre la conformidad con el Anexo I (<b>NBOp</b>, <i>Notified Body Opinion</i>).</div>
+</div>
+<div class="mnem"><b>Ubicación:</b> acreditación en <b>3.2.R</b> · calidad del propio dispositivo en <b>3.2.P</b>.<br/><b>Reparto:</b> el medicamento lo autoriza la <b>Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</b> o la <b>EMA</b>; el ON responde <span class="hl2">solo de la parte dispositivo</span>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔄 El caso inverso: sustancia accesoria</div>
+<div class="card-body">
+<p>Producto sanitario que <b>incorpora una sustancia</b> que por separado sería medicamento, con <span class="hl3">acción accesoria</span> → <b>clase III</b>, autorizado por el MDR. Ejemplo típico: <b>stent liberador de fármaco</b>.</p>
+<ul>
+<li>El <b>ON certifica</b> el producto</li>
+<li>Antes pide <b>dictamen científico</b> sobre calidad y seguridad de la sustancia a la <span class="hl">AEMPS o la EMA</span></li>
+<li>Derivado de <b>sangre o plasma</b> humanos → consulta a la <span class="hl2">EMA obligatoria</span></li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📊 Clasificación por riesgo (MDR)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Activos que administran o retiran</span><span class="v"><span class="hl">IIa</span> · <b>IIb</b> si de forma potencialmente peligrosa</span></div>
+<div class="kv"><span class="k">Inhalación</span><span class="v"><span class="hl">IIa</span> · <b>IIb</b> si su modo de acción tiene impacto decisivo en eficacia y seguridad</span></div>
+<div class="kv"><span class="k">Sustancia accesoria</span><span class="v"><span class="hl2">III</span></span></div>
+<div class="mnem"><b>Mnemo:</b> «<b>A</b>dministrar IIa · <b>I</b>nhalar IIa · <b>I</b>ncorporar III».</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🧑 Ejemplos de uso humano</div>
+<div class="card-body">
+<div class="pill-row">
+<span class="tag teal">Jeringas</span><span class="tag teal">Plumas de insulina</span>
+<span class="tag teal">Inhalador presurizado (MDI, <i>metered-dose inhaler</i>)</span><span class="tag teal">Inhalador de polvo seco (DPI, <i>dry powder inhaler</i>)</span>
+<span class="tag teal">Nebulizadores</span><span class="tag teal">Bombas de infusión</span>
+<span class="tag teal">Parches transdérmicos</span><span class="tag teal">Sistemas oftálmicos</span>
+</div>
+<div class="mnem"><b>Misma familia, distinta configuración:</b> pluma precargada de un solo uso → integral · pluma recargable → co-envasada · nebulizador → referenciado.</div>
+</div>
+</div>
+<div class="card c-orange full">
+<div class="card-header">🐄 Veterinario: qué cambia</div>
+<div class="card-body">
+<p>El MDR se aplica <b>solo a uso humano</b> y la guía de la EMA sobre dispositivos excluye los veterinarios → <span class="hl2">no existe un régimen europeo de «productos sanitarios veterinarios»</span>.</p>
+<div class="duo">
+<div class="duo-box"><h4>Suministrado con el medicamento</h4>Parte del propio medicamento → <b>Reglamento (UE) 2019/6</b>: el expediente lo describe y, si dosifica, se demuestra la <span class="hl">exactitud de las dosis</span>.</div>
+<div class="duo-box"><h4>Comercializado por separado</h4>Queda <b>fuera del MDR</b>, que solo se aplica a uso humano.</div>
+</div>
+<div class="pill-row" style="margin-top:8px">
+<span class="tag orange">Bolos intrarruminales</span><span class="tag orange">Jeringas dosificadoras orales</span>
+<span class="tag orange">Aplicadores <i>pour-on</i> y <i>spot-on</i></span><span class="tag orange">Inyectores</span>
+</div>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">🧭 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>El <b>envase integra el medicamento</b>: cada control nace de una <b>propiedad del material y de su uso</b>.</li>
+<li><b>Vidrio I, II y III</b> por resistencia hidrolítica; <b>plástico</b> no inerte → extraíbles, compatibilidad y documentación según riesgo.</li>
+<li>Calidad sobre la <b>Farmacopea Europea</b>, común a uso humano y veterinario, y la legislación farmacéutica.</li>
+<li>Si el envase <b>administra</b>: el medicamento lo autoriza la <b>AEMPS o la EMA</b>; la parte dispositivo la evalúa un <b>ON</b>; en veterinario, sin régimen de productos sanitarios.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 49 · ETGOA · Tercer ejercicio — Esquema de repaso visual, ~60 min. Fuentes: modelo del tema y su trazabilidad (Farmacopea Europea, TRLGURMPS, RD 1345/2007, Reglamentos (UE) 2017/745 y 2019/6, NCF y directrices de la EMA).</p>
+</body></html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 43 ETGOA — Farmacopea Europea, ASMF, CEP, Plasma Master File</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body ol { padding-left: 18px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+</head>
+<body>
+<h1>💊 Tema 43 — Farmacopea Europea, ASMF, CEP y Plasma Master File</h1>
+<p class="subtitle">Farmacopea Europea · Aplicación al control de medicamentos y sustancias de uso farmacéutico · Otras Farmacopeas · Procedimiento ASMF · Certificado de Conformidad con las monografías de la Farmacopea Europea (CEP) · Plasma Master File</p>
+<div class="flow-bar">
+<span class="flow-step">Farmacopea Europea · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Aplicación al control · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Otras Farmacopeas · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">ASMF · 13'</span><span class="flow-arrow">→</span>
+<span class="flow-step">CEP · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Plasma Master File · 6'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_43.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">🎯 Introducción — estándar público y tres archivos de apoyo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Farmacopea Europea</span><span class="v">obra <span class="hl">única de referencia</span> para el control de calidad de los medicamentos en los Estados signatarios; da base legal y científica al control en desarrollo, producción y comercialización</span></div>
+<div class="kv"><span class="k">Base convencional</span><span class="v">Convenio del Consejo de Europa sobre la elaboración de una Farmacopea Europea (<span class="hl">ETS nº 50</span>): las partes se comprometen a que sus monografías sean las <b>normas oficiales</b> en su territorio</span></div>
+<div class="kv"><span class="k">Obligatoriedad</span><span class="v">para la autorización de comercialización la imponen la <span class="hl2">Directiva 2001/83/CE</span> (código comunitario de uso humano) y el <span class="hl2">Reglamento (UE) 2019/6</span> (medicamentos veterinarios)</span></div>
+<div class="kv"><span class="k">Aplicación en España</span><span class="v">a través de la <b>Real Farmacopea Española</b> (RFE), regulada en el <span class="hl2">Real Decreto Legislativo 1/2015</span> (texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios)</span></div>
+<div class="mnem"><b>Tres instrumentos documentan la calidad de la sustancia activa sin desvelar el saber hacer:</b> <b>ASMF</b> (Archivo Maestro de la Sustancia Activa), <b>CEP</b> (Certificado de Conformidad con las monografías) y <b>PMF</b> (Archivo Principal sobre Plasma).</div>
+</div>
+</div>
+<div class="section-divider">1 · Farmacopea Europea</div>
+<div class="card c-blue">
+<div class="card-header">🏛️ Comisión de la Farmacopea Europea</div>
+<div class="card-body">
+<ul>
+<li><b>Órgano decisorio</b>: adopta <span class="hl">por consenso</span> todos los textos.</li>
+<li><b>Composición</b>: delegaciones de las partes contratantes —<span class="hl">39 Estados miembros y la Unión Europea</span>—, con hasta 3 miembros por delegación.</li>
+<li><b>Reuniones</b>: 3 al año, en marzo, junio y noviembre.</li>
+<li><b>Sede y régimen</b>: instalaciones de la EDQM en Estrasburgo, en sesiones privadas.</li>
+</ul>
+<div class="kv" style="margin-top:8px"><span class="k">Cuatro funciones</span><span class="v">a) evaluar propuestas de inclusión, revisión o supresión de monografías y capítulos generales · b) asignar el trabajo consensuado a un Grupo de Expertos o de Trabajo · c) revisar anualmente el programa de trabajo · d) aprobar los términos de referencia de los Grupos y nombrar a expertos y especialistas</span></div>
+<div class="mnem"><b>Regla «39 + Unión, 3 al año, por consenso».</b> La Comisión adopta <b>monografías</b>; el certificado de conformidad lo gestiona la <b>División de Certificación de Sustancias</b> de la EDQM, ajena a la Comisión. Se pregunta a menudo por esta frontera.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏢 EDQM — secretaría y brazo ejecutor</div>
+<div class="card-body">
+<ul>
+<li><b>Naturaleza</b>: Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria, organismo del Consejo de Europa y <span class="hl">secretaría del Convenio</span>.</li>
+<li><b>Redacción de textos</b>: acoge los Grupos de Expertos y de Trabajo, donde un ponente redacta el proyecto de monografía o capítulo general que el grupo evalúa.</li>
+<li><b>Encuesta pública</b>: publica el proyecto en <i>Pharmeuropa</i> un <span class="hl3">mínimo de tres meses</span>; las autoridades nacionales de farmacopea reúnen los comentarios y los remiten a la secretaría técnica.</li>
+<li><b>Edición y certificación</b>: edita la obra, gestiona el procedimiento <span class="hl2">CEP</span> por su División de Certificación de Sustancias y coordina la red de Laboratorios Oficiales de Control de Medicamentos (<span class="hl">OMCL</span>).</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Aplicación al control de medicamentos y sustancias</div>
+<div class="card c-cyan">
+<div class="card-header">🔬 Contenido de la obra y fuerza de cada bloque</div>
+<div class="card-body">
+<p>El ámbito va del material de partida al producto terminado, y el contenido se ordena en tres bloques:</p>
+<ol>
+<li><b>Prescripciones generales</b>: definiciones, límites, redondeo y equivalencias; fijan cómo se lee toda la obra.</li>
+<li><b>Capítulos generales</b>: métodos analíticos, reactivos, materiales y envases.</li>
+<li><b>Monografías</b>, de tres clases: de <b>sustancias</b> (principios activos y excipientes); de <b>preparaciones farmacéuticas</b> (formas terminadas de la monografía general <b>2619</b> y de las monografías de formas farmacéuticas); de <b>categorías especiales</b> (vacunas, derivados de sangre y plasma, productos vegetales, radiofármacos y preparaciones homeopáticas).</li>
+</ol>
+<div class="kv" style="margin-top:8px"><span class="k">Qué fija cada monografía</span><span class="v"><span class="hl">identidad, pureza y riqueza</span> con sus métodos oficiales de ensayo; su cumplimiento es condición de calidad obligatoria para toda materia prima presentada bajo una denominación de la Farmacopea, <span class="hl3">a lo largo de todo su periodo de uso</span></span></div>
+<div class="kv"><span class="k">Impurezas</span><span class="v">la monografía general de <b>sustancias para uso farmacéutico</b> articula el control por el esquema de umbrales de <span class="hl2">notificación, identificación y cualificación</span> del Consejo Internacional para la Armonización (ICH), con marco propio para las mutágenas y las <b>nitrosaminas</b></span></div>
+<div class="mnem"><b>Fuerza jurídica de los dos últimos bloques.</b> Un <b>capítulo general</b> es metodológico y obliga <span class="hl">cuando una monografía remite a él</span>: la 2619 y las de formas farmacéuticas hacen vinculantes los capítulos de materiales y de envases.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">⚙️ Tres reglas de uso</div>
+<div class="card-body">
+<ul>
+<li><b>Métodos alternativos</b>: caben <span class="hl">con el acuerdo de la autoridad competente</span> si permiten decidir inequívocamente si se cumpliría la monografía por los métodos oficiales; en duda o litigio <span class="hl2">solo los oficiales son autoritativos</span>.</li>
+<li><b>Validación frente a verificación</b>: los procedimientos de una monografía <span class="hl3">se consideran validados</span> y lo que se hace es <b>verificar</b> su idoneidad en las condiciones reales de uso (patrones disponibles, idoneidad del sistema cumplida y, en producto terminado, excipientes que no interfieren). La validación formal se reserva al método propio y al farmacopeico modificado o usado fuera de su alcance.</li>
+<li><b>Ajustes permitidos</b>: el capítulo general de técnicas de separación cromatográfica (<b>2.2.46</b>) fija los márgenes en que cabe retocar las condiciones de un método de monografía para cumplir la idoneidad del sistema, y deja <span class="hl2">la longitud de onda del detector sin margen alguno</span>; fuera de esos márgenes el procedimiento exige validación propia. Cifras, en el Anexo I.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">📏 Patrones de referencia</div>
+<div class="card-body">
+<ul>
+<li><b>Qué suministra la EDQM</b>: sustancias químicas de referencia (<b>CRS</b>), patrones vegetales y preparaciones biológicas <span class="hl">para los ensayos que prescriben los métodos oficiales</span>, caracterizados según el capítulo general de patrones (<b>5.12</b>) y adoptados por la Comisión.</li>
+<li><b>Vigencia del lote</b>: se suministran <b>sin fecha de caducidad</b> y la validez se comprueba al usarlo en la <span class="hl2">declaración de validez</span> de la base de datos de la EDQM.</li>
+<li><b>Cambio de lote</b>: implantado uno nuevo, el anterior sigue válido <span class="hl3">6 meses</span>, salvo plazo menor o ninguno en esa declaración.</li>
+<li><b>Patrones secundarios</b>: quedan fuera del alcance de la Farmacopea; su trazabilidad y su cualificación las documenta el laboratorio.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🧮 Red OMCL — cuatro cometidos</div>
+<div class="card-body">
+<ul>
+<li><b>Vigilancia del mercado</b>.</li>
+<li><b>Liberación oficial de lotes</b> de biológicos humanos (OCABR: vacunas, sangre y derivados del plasma).</li>
+<li><b>Muestreo y ensayo</b> de los productos de autorización centralizada.</li>
+<li><b>Ensayo de falsificados</b> y de principios activos.</li>
+</ul>
+<div class="mnem"><b>Frontera que se pregunta.</b> Los cuatro cometidos son <span class="hl">control de calidad</span>; la <b>armonización técnica internacional</b> corresponde al <b>ICH</b>, no a la red OMCL.</div>
+</div>
+</div>
+<div class="section-divider">3 · Otras Farmacopeas</div>
+<div class="card c-purple full">
+<div class="card-header">📚 Real Farmacopea Española y referencias internacionales</div>
+<div class="card-body">
+<p>La <b>Real Farmacopea Española</b> (RFE) es el código que fija la calidad mínima de los principios activos y excipientes de los medicamentos de uso humano y veterinario, con los métodos analíticos oficiales y los textos generales para aplicar las monografías. Cuatro rasgos la definen:</p>
+<ul>
+<li><b>Composición</b>: las monografías de la Farmacopea Europea y, en casos justificados, monografías peculiares españolas.</li>
+<li><b>Fuerza</b>: sus especificaciones son <span class="hl3">exigencias mínimas de obligado cumplimiento</span>.</li>
+<li><b>Jerarquía en defecto de la Farmacopea Europea</b>: para sustancias fabricadas en la Unión rige la <span class="hl">del país fabricante</span> y, en su defecto, la de un <span class="hl">tercer país</span>.</li>
+<li><b>Entrada en vigor</b>: la fija y publica la <b>AEMPS</b> en el BOE; el Ministerio puede reconocer vigencia a monografías concretas de farmacopeas extranjeras.</li>
+</ul>
+<div class="kv" style="margin-top:8px"><span class="k">Cuatro referencias</span><span class="v">a) Farmacopea de los Estados Unidos (USP-NF) · b) Farmacopea Británica (BP) · c) Farmacopea Japonesa (JP) · d) Farmacopea Internacional de la OMS</span></div>
+<div class="kv"><span class="k">Armonización</span><span class="v">la de monografías y capítulos comunes la canaliza el <b>Grupo de Discusión de Farmacopeas</b> (<span class="hl">PDG</span>), con la europea, la estadounidense y la japonesa</span></div>
+</div>
+</div>
+<div class="section-divider">4 · Procedimiento ASMF</div>
+<div class="card c-amber full">
+<div class="card-header">🔑 Archivo Maestro de la Sustancia Activa (ASMF)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Quién interviene</span><span class="v">dos empresas: el <b>fabricante de la sustancia activa</b>, que la sintetiza y guarda un <span class="hl">saber hacer</span>, y el <b>solicitante o cliente</b>, que la compra, la incorpora a su medicamento y pide la autorización</span></div>
+<div class="kv"><span class="k">Finalidad</span><span class="v">vender el principio activo sin desvelar al cliente cómo se fabrica, mientras el solicitante o titular de la autorización asume la <span class="hl2">plena responsabilidad</span> sobre el medicamento y sobre la calidad y el control de la sustancia (antes <i>European Drug Master File</i>)</span></div>
+<div class="kv"><span class="k">Base legal</span><span class="v">anexo de requisitos del expediente de la <span class="hl2">Directiva 2001/83/CE</span> y, en veterinario, del <span class="hl2">Reglamento (UE) 2019/6</span></span></div>
+<div class="kv"><span class="k">Contenido y formato</span><span class="v">instrumento <span class="hl3">opcional</span> que recoge <b>solo la documentación de calidad de la sustancia activa</b> —la sección <b>3.2.S del Módulo 3</b>—, sin datos preclínicos ni clínicos; el <b>Documento Técnico Común</b> (CTD) sigue siendo el <b>formato</b> de todo expediente, incluido el propio archivo</span></div>
+<div class="duo">
+<div class="duo-box"><h4>Parte del Solicitante (AP, <i>Applicant’s Part</i>)</h4>Parte <b>abierta</b>: lo que el titular considera no confidencial frente al cliente. Llega a la <b>autoridad y al cliente</b>, a quien debe bastarle para responsabilizarse de la especificación. Conserva su carácter confidencial: el solicitante no puede cederla a terceros sin consentimiento escrito del titular.</div>
+<div class="duo-box"><h4>Parte Restringida (RP, <i>Restricted Part</i>)</h4>Parte <b>cerrada</b>: el saber hacer —etapas de síntesis, condiciones de reacción y sus controles—. Llega <b>solo a la autoridad</b>: secreta frente al cliente y transparente frente al regulador.</div>
+</div>
+<div class="kv" style="margin-top:6px"><span class="k">Acceso</span><span class="v">mediante <b>carta de acceso</b> (<i>Letter of Access</i>) el titular autoriza a la autoridad o a la <b>Agencia Europea de Medicamentos</b> (EMA) a examinar <span class="hl">ambas partes</span></span></div>
+<table class="via-table">
+<tr><th>Va en la Parte del Solicitante (abierta)</th><th>Va solo en la Parte Restringida (cerrada)</th></tr>
+<tr>
+<td>Nomenclatura, estructura y propiedades generales · fabricante · <b>diagrama de flujo y descripción breve</b> del proceso · elucidación de la estructura e información general de impurezas · <b>control de la sustancia activa</b> (especificación, procedimientos analíticos y su validación, análisis de lotes y justificación de la especificación) · patrones de referencia · envase y cierre · <span class="hl">estabilidad</span></td>
+<td><b>Descripción detallada</b> del proceso de fabricación · <b>validación o evaluación</b> del proceso · <b>desarrollo</b> del proceso · <b>justificación</b> de por qué determinadas impurezas no se controlan en la sustancia final</td>
+</tr>
+</table>
+<div class="kv" style="margin-top:6px"><span class="k">Especificación del cliente</span><span class="v">con <b>un único suministrador</b> debe coincidir con la del archivo salvo justificación; si el solicitante emplea otro método analítico, <span class="hl2">ambos han de estar validados</span>, cada uno por su titular</span></div>
+<div class="kv"><span class="k">Usos y límites</span><span class="v">documento de apoyo, sin autorización autónoma: se presenta <b>con una solicitud de autorización o con una variación</b>. Sirve para a) sustancias <b>nuevas</b>; b) <b>existentes</b> no incluidas en la Farmacopea Europea ni en la de un Estado miembro; c) <b>farmacopeicas</b>, incluidas las de origen vegetal</span></div>
+<div class="kv"><span class="k">Exclusión</span><span class="v">la <b>sustancia activa biológica</b>, cuya calidad exige conocer todo el proceso; la exclusión mira al <span class="hl2">carácter biológico</span> y no a la vía de obtención, de modo que una sustancia nueva obtenida por <b>fermentación</b> entra en el primer supuesto</span></div>
+<div class="kv"><span class="k">Medicamento en investigación</span><span class="v">la calidad de la sustancia activa en una solicitud de ensayo clínico puede avalarse remitiendo al <b>archivo maestro</b> o al <b>certificado de conformidad</b>, con el mismo procedimiento que describe la guía y <span class="hl3">sin distinguir por fase</span> del ensayo</span></div>
+<div class="kv"><span class="k">Archivo y certificado</span><span class="v">un mismo titular puede tener ambos para una sustancia; por regla general no se admite remitir a los dos en una misma solicitud, salvo que el certificado resulte insuficiente (por ejemplo, en estabilidad)</span></div>
+<div class="mnem"><b>«A-R-C»:</b> <b>A</b>bierta (Parte del Solicitante) / <b>R</b>estringida (saber hacer) / <b>C</b>arta de acceso. Usos: <b>nuevas, no farmacopeicas, farmacopeicas</b>; las <b>biológicas</b> quedan fuera. En la parte abierta entra la <b>estabilidad</b>; en la restringida, el <b>cómo se fabrica</b>.</div>
+</div>
+</div>
+<div class="section-divider">5 · Certificado de Conformidad (CEP)</div>
+<div class="card c-rose full">
+<div class="card-header">✅ Certificado de Conformidad con las monografías (CEP)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Quién lo emite</span><span class="v">la <span class="hl">División de Certificación de Sustancias de la EDQM</span>; acredita que la calidad de una sustancia queda <b>adecuadamente controlada por la monografía pertinente</b>, completada si es necesario con requisitos adicionales</span></div>
+<div class="kv"><span class="k">Cuatro categorías</span><span class="v">a) <span class="hl3">pureza química y calidad microbiológica</span> —forman una sola categoría— · b) reducción del <span class="hl3">riesgo de encefalopatías espongiformes transmisibles</span> (EET) · c) ambas a la vez · d) <span class="hl3">drogas vegetales y preparados vegetales</span></span></div>
+<div class="kv"><span class="k">Reconocimiento</span><span class="v">las partes del Convenio y la Unión Europea, y además <b>Canadá, Australia, Nueva Zelanda, Túnez y Marruecos</b></span></div>
+<div class="kv"><span class="k">Tres confusiones</span><span class="v">se distingue de a) el certificado de <b>Normas de Correcta Fabricación</b> (NCF) · b) el certificado de <b>análisis de cada lote</b> · c) el certificado de <b>liberación de lotes</b></span></div>
+<table class="via-table">
+<tr><th>Lo que el certificado sustituye</th><th>Lo que queda a cargo del solicitante</th></tr>
+<tr>
+<td>Los datos de los <b>apartados de la 3.2.S</b> que ampara la evaluación de la EDQM, <span class="hl">apartado por apartado</span> y no el capítulo entero. El solicitante aporta la <b>copia vigente con la carta de acceso</b> y hace constar en cada apartado la coincidencia con lo certificado, citando su número y revisión.</td>
+<td><b>Especificación propia</b>: los ensayos que exijan su ruta de síntesis o su producto, para los que recaba del titular información sobre impurezas reales y potenciales · <b>Conservación y recontrol</b>: los datos de estabilidad que sostienen el periodo de recontrol y las condiciones de conservación propuestas, cuando el certificado no los expresa · <b>Compromiso del fabricante</b>: confirmación escrita de que el proceso no ha cambiado desde la emisión</td>
+</tr>
+</table>
+<div class="kv" style="margin-top:6px"><span class="k">Inspecciones</span><span class="v">la EDQM ejecuta un <b>programa de inspecciones NCF</b> de los fabricantes de principios activos titulares de certificado</span></div>
+<div class="kv"><span class="k">Ciclo de vida</span><span class="v">se renueva <span class="hl">una sola vez, cinco años después</span> de la emisión del original, y esa renovación única mantiene su validez; la solicitud se presenta en torno a los <b>cuatro años y medio</b>. El formato vigente no expresa periodo de validez y la fecha de renovación debida se consulta en la <b>base de datos pública de certificación</b></span></div>
+<div class="kv"><span class="k">Suspensión o retirada</span><span class="v">cabe, por ejemplo a raíz de hallazgos de inspección al fabricante; su titular avisa de inmediato a los titulares de autorización afectados, que entonces evalúan el impacto sobre los lotes por fabricar y los ya comercializados, lo notifican a su autoridad como <span class="hl2">defecto de calidad</span> y presentan una modificación que suprima del expediente toda referencia al certificado</span></div>
+<div class="mnem"><b>Cuatro categorías, no tres:</b> química y microbiológica van juntas, EET, ambas, vegetales. <b>Renovación única a los cinco años</b>, no quinquenal indefinida. Certificado de conformidad ≠ certificado NCF ≠ certificado de análisis ≠ liberación de lotes.</div>
+</div>
+</div>
+<div class="section-divider">6 · Plasma Master File</div>
+<div class="card c-pink full">
+<div class="card-header">🩸 Archivo Principal sobre Plasma (PMF)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Qué es</span><span class="v">documentación <span class="hl">independiente del expediente</span> de autorización que reúne la información pormenorizada sobre el plasma humano empleado como material de partida de los hemoderivados; cada centro de fraccionamiento lo prepara y lo mantiene al día, y todo expediente con un componente derivado de plasma humano remite al archivo correspondiente</span></div>
+<div class="kv"><span class="k">Base legal y material</span><span class="v">anexo de requisitos del expediente de la <span class="hl2">Directiva 2001/83/CE</span>; el plasma descrito cumple la monografía <b>«plasma humano para fraccionamiento»</b> de la Farmacopea Europea</span></div>
+<p style="margin-top:6px">El archivo describe el sistema del que procede el plasma y el anexo ordena esa descripción en tres bloques:</p>
+<div class="trio">
+<div class="trio-box"><h4>1. Origen</h4>
+<ul>
+<li>centros de recogida y de análisis, con su inspección y aprobación;</li>
+<li>datos epidemiológicos de infecciones transmisibles;</li>
+<li>criterios de selección y exclusión de donantes;</li>
+<li>trazabilidad de cada donación hasta el producto terminado y a la inversa.</li>
+</ul>
+</div>
+<div class="trio-box"><h4>2. Calidad y seguridad</h4>
+<ul>
+<li>cumplimiento de la Farmacopea;</li>
+<li>análisis de donaciones y mezclas para detectar agentes infecciosos;</li>
+<li>bolsas y anticoagulantes;</li>
+<li>almacenamiento y transporte;</li>
+<li>retención en inventario o en cuarentena;</li>
+<li>caracterización de la mezcla.</li>
+</ul>
+</div>
+<div class="trio-box"><h4>3. Sistema acordado</h4>
+<ul>
+<li>contrato escrito entre el fraccionador y los centros de recogida y de ensayo;</li>
+<li>condiciones de su interacción y especificaciones pactadas;</li>
+<li>contenido mínimo fijado por las <b>Normas de Correcta Fabricación</b>.</li>
+</ul>
+</div>
+</div>
+<div class="kv" style="margin-top:8px"><span class="k">Además</span><span class="v">el archivo añade la <b>lista de medicamentos</b> para los que vale; la <b>retención</b> mantiene sin fraccionar las unidades no procesadas mientras se investiga la información posterior a la donación</span></div>
+<div class="kv"><span class="k">Datos epidemiológicos</span><span class="v">el anexo los exige sin enumerarlos y los acota la guía de la EMA: se refieren al <span class="hl2">virus de la inmunodeficiencia humana y a los virus de las hepatitis B y C</span>, con cribado obligatorio en cada donación por los marcadores anti-VIH 1+2, anti-VHC y antígeno de superficie de la hepatitis B. La <span class="hl3">hepatitis A queda fuera</span></span></div>
+<div class="kv"><span class="k">Cuatro parámetros</span><span class="v">a) prevalencia en donantes analizados por primera vez · b) incidencia en donantes de repetición · c) periodo ventana · d) tendencia de los <b>tres años</b> anteriores</span></div>
+<div class="duo">
+<div class="duo-box"><h4>Certificación centralizada (archivo aparte)</h4>El solicitante o titular lo presenta y la <b>EMA</b> lo evalúa; si es favorable expide un <b>certificado de cumplimiento de la legislación de la Unión</b> válido en todo su territorio, y el archivo se actualiza y certifica de nuevo <span class="hl">cada año</span>.</div>
+<div class="duo-box"><h4>Alternativa (dentro del dosier)</h4>La misma información va en la sección <b>3.2.S del Módulo 3</b>, con igual <span class="hl">actualización anual</span> sometida a aprobación. Los datos los evalúa la <b>autoridad competente de la propia autorización</b> al aprobar el medicamento.</div>
+</div>
+<div class="kv" style="margin-top:6px"><span class="k">Titulares distintos</span><span class="v">cabe referir a más de un archivo; cuando el titular del medicamento difiere del titular del archivo, este se pone a su disposición para presentarlo a la autoridad, y en todo caso la responsabilidad del medicamento es del solicitante o titular</span></div>
+<div class="mnem"><b>Frente al archivo maestro de la sustancia activa.</b> El concepto de <b>partes abierta y cerrada</b> rige solo en el ASMF: la legislación lo omite para el Archivo Principal sobre Plasma y para el <b>Archivo Maestro del Antígeno Vacunal</b> (VAMF). Epidemiología: <b>VIH, VHB y VHC</b>; los datos retratan a la <b>población donante</b> y los marcadores deciden <b>cada unidad</b>.</div>
+</div>
+</div>
+<div class="section-divider">Anexo I · Cómo se lee y se ajusta una monografía</div>
+<div class="card c-slate">
+<div class="card-header">🔍 Polimorfismo y quiralidad</div>
+<div class="card-body">
+<ul>
+<li><b>Alcance del polimorfismo</b>: cuando una monografía indica que una sustancia lo presenta, la mención abarca el <span class="hl">polimorfismo cristalino verdadero, los solvatos, la alotropía y la forma amorfa</span>.</li>
+<li><b>Sustancia quiral</b>: la monografía verifica que el enantiómero presente es el correcto, por un ensayo de <span class="hl3">pureza enantiomérica</span> o por el de <span class="hl3">rotación óptica específica</span>.</li>
+</ul>
+<div class="mnem"><b>Cuatro formas en una sola palabra.</b> Polimorfismo en la Farmacopea = <b>cristalino + solvatos + alotropía + amorfo</b>. Quiralidad: <b>pureza enantiomérica</b> o <b>rotación óptica</b>.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📊 Márgenes de ajuste en cromatografía líquida</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Condición</th><th>Margen</th></tr>
+<tr><td>Composición de la fase móvil</td><td><span class="hl">30 %</span> relativo o <span class="hl">2 %</span> absoluto, el mayor de los dos</td></tr>
+<tr><td>pH del componente acuoso</td><td><span class="hl">0,2 unidades</span></td></tr>
+<tr><td>Concentración de sales del tampón</td><td><span class="hl">10 %</span></td></tr>
+<tr><td>Columna</td><td>longitud <span class="hl">70 %</span>; diámetro interno <span class="hl">25 %</span>; tamaño de partícula, reducción máxima del <span class="hl">50 %</span> y ningún aumento</td></tr>
+<tr><td>Caudal</td><td><span class="hl">50 %</span></td></tr>
+<tr><td>Temperatura</td><td><span class="hl">10 %</span>, hasta un máximo de <span class="hl">60 ºC</span></td></tr>
+<tr><td>Longitud de onda del detector</td><td><span class="hl2">ningún ajuste permitido</span></td></tr>
+</table>
+<div class="mnem"><b>El dato que se pregunta.</b> La <b>longitud de onda del detector</b> es la única condición <b>sin margen</b>; el <b>tamaño de partícula</b> admite reducción y ningún aumento. Fuera de estos márgenes hace falta <b>validación propia</b>.</div>
+</div>
+</div>
+<div class="section-divider">Anexo II · Clasificación del contenido de la Farmacopea Europea</div>
+<div class="card c-blue full">
+<div class="card-header">📚 Tipos de contenido, con ejemplo y enlace con el temario</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Tipo de contenido</th><th>Qué incluye</th><th>Ejemplo (nº Ph. Eur.)</th><th>Enlace con el temario</th></tr>
+<tr><td colspan="4"><b>1. Prescripciones generales</b></td></tr>
+<tr><td><b>Reglas de interpretación</b></td><td>Definiciones, límites, redondeo y equivalencias: fijan cómo se lee toda la obra</td><td>Sin número de monografía</td><td>Fundamento del carácter obligatorio de las especificaciones</td></tr>
+<tr><td colspan="4"><b>2. Capítulos generales (numeración 2.x–5.x)</b></td></tr>
+<tr><td><b>Métodos de análisis (2.x)</b></td><td>Físico-químicos, biológicos, microbiológicos y de tecnología farmacéutica</td><td><b>2.6.1</b> Esterilidad; <b>2.9</b> disgregación y disolución</td><td>Control microbiológico y ensayos de formas farmacéuticas</td></tr>
+<tr><td><b>Materiales y envases (3.x)</b></td><td>Vidrio, plástico y caucho para envases y su ensayo</td><td><b>3.2.1</b> Envases de vidrio para uso farmacéutico</td><td>Material de acondicionamiento</td></tr>
+<tr><td><b>Textos generales (5.x)</b></td><td>Requisitos transversales de calidad y seguridad</td><td><b>5.1.4</b> Calidad microbiológica de preparaciones no estériles; <b>5.2.8</b> riesgo EET</td><td>Control microbiológico; certificado de riesgo EET</td></tr>
+<tr><td colspan="4"><b>3. Monografías</b></td></tr>
+<tr><td><b>Generales</b></td><td>Requisitos comunes a toda una clase de productos</td><td><b>2034</b> Sustancias para uso farmacéutico; <b>2619</b> Preparaciones farmacéuticas</td><td>Impurezas y nitrosaminas; formas farmacéuticas</td></tr>
+<tr><td><b>De formas farmacéuticas</b></td><td>Cada forma terminada y sus ensayos</td><td><b>0478</b> Comprimidos</td><td>Tecnología y formas farmacéuticas</td></tr>
+<tr><td><b>De sustancias</b></td><td>Identidad, pureza y riqueza de cada principio activo o excipiente</td><td><b>0049</b> Paracetamol; <b>0169</b> Agua para inyección</td><td>Control de principios activos y agua de uso farmacéutico</td></tr>
+<tr><td><b>Especial: vacunas</b></td><td>Vacunas de uso humano y veterinario</td><td><b>0153</b> Vacunas para uso humano</td><td>Medicamentos biológicos</td></tr>
+<tr><td><b>Especial: sangre y plasma</b></td><td>Hemoderivados y material de partida</td><td><b>0853</b> Plasma humano para fraccionamiento</td><td>Hemoderivados y Archivo Principal sobre Plasma</td></tr>
+<tr><td><b>Especial: productos vegetales</b></td><td>Drogas vegetales y sus preparaciones</td><td><b>1433</b> Drogas vegetales</td><td>Plantas medicinales</td></tr>
+<tr><td><b>Especial: radiofármacos</b></td><td>Preparaciones con radionucleidos</td><td><b>0125</b> Preparaciones radiofarmacéuticas</td><td>Radiofármacos</td></tr>
+<tr><td><b>Especial: riesgo EET</b></td><td>Productos de origen animal con riesgo de transmitir EET</td><td><b>1483</b> Productos con riesgo de transmitir EET</td><td>Categoría b) del certificado de conformidad</td></tr>
+</table>
+<div class="mnem"><b>Tres bloques, tres clases de monografía.</b> Prescripciones generales → capítulos generales (2.x–5.x) → monografías (generales, de formas, de sustancias, especiales). El <b>capítulo general</b> obliga cuando una monografía remite a él.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Farmacopea Europea</b>: estándar <span class="hl">obligatorio</span> que vertebra el control de medicamentos y materias primas (ETS nº 50; Comisión de 39 Estados y la Unión, 3 reuniones al año, por consenso; EDQM como secretaría).</li>
+<li><b>Real Farmacopea Española</b>: monografías europeas más las peculiares españolas; exigencias mínimas de obligado cumplimiento, con entrada en vigor fijada por la AEMPS.</li>
+<li><b>Archivo maestro de la sustancia activa</b>: parte abierta y parte restringida más carta de acceso; excluye las sustancias biológicas.</li>
+<li><b>Certificado de conformidad</b>: cuatro categorías, renovación única a los cinco años y sustitución apartado por apartado de la 3.2.S.</li>
+<li><b>Archivo principal sobre plasma</b>: certificación centralizada por la EMA o inclusión en el dosier, con actualización anual y sin partes abierta y cerrada.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 43 · ETGOA · Tercer Ejercicio — Esquema de repaso visual (~60 min). Las preguntas de exámenes oficiales están en el informe EJ1/EJ4 enlazado arriba.</p>
+</body>
+</html>

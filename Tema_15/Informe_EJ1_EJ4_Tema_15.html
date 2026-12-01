@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 15 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+  .card.s{border-top:4px solid var(--slate)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)} .tag.vet{background:var(--teal)}
+.tag.anul{background:#e53935}
+  .fund{margin-top:8px;padding:7px 10px;border-left:3px solid var(--slate);background:#f2f5f8;border-radius:0 6px 6px 0;font-size:.86rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+.src a{color:var(--blue);text-decoration:none}
+.src a:hover{text-decoration:underline}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 15 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Ensayos clínicos con medicamentos de uso humano y veterinarios: fases de la investigación clínica. Consideraciones estadísticas durante la realización del ensayo: ajuste del tamaño muestral; análisis intermedios; criterios de parada.»</div>
+<div class="meta">Informe de análisis + modelo de respuesta EJ4 · Áreas: Evaluación Clínica y Preclínica · Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe hace dos cosas. Primero, mapea <b>qué aspectos del tema caen en el EJ1</b> (test) y en el <b>EJ4</b> (caso práctico), separando el núcleo real del tema del ruido por palabra clave. Segundo, resuelve, con <b>modelo de respuesta fundamentado</b>, las sub-preguntas de los casos EJ4 2022–2024 que tocan el contenido del Tema 15: el <b>diseño del ensayo confirmatorio</b>, la <b>variable principal</b> y la <b>solicitud de ensayo clínico veterinario</b>.</p>
+
+<h2 class="sec">1 · Los seis ejes que el tema puede preguntar</h2>
+<p>Toda pregunta del tema —de test o de caso— cae en uno de estos seis ejes, que siguen los apartados del título. Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Concepto y tipos de ensayo clínico</h4>Qué es <b>ensayo clínico</b> en uso humano (las <span class="hl">tres condiciones</span> frente al estudio observacional) y en <b>veterinaria</b> (estudio en <b>condiciones de campo</b>, aprobación por la AEMPS en <span class="hl">60 días</span>, cadena alimentaria). Sujetos: <b>investigador, promotor, monitor</b>. Directrices: ICH E6 y el cuerpo <b>VICH</b> (GL9, GL43, GL44 y las de eficacia por categoría).</div>
+<div class="card t"><h4>② Fases de la investigación clínica (uso humano)</h4>Fases <span class="hl">1–4</span> según la ICH E8(R1); el concepto de fase es <b>descriptivo</b> y las fases pueden solaparse. F1 farmacología humana y <span class="hl2">tolerabilidad del intervalo de dosis</span> (dosis única y ascendente); F2 exploratoria, afina dosis, población y variable; F3 confirmatoria, aleatorizada y representativa; F4 posautorización.</div>
+<div class="card a"><h4>③ Veterinaria: preclínico → exploratorio → confirmatorio</h4>No hay fases 1–4, pero <b>sí hay progresión</b>. <b>Estudio preclínico</b> (fuera de condiciones de campo, seguridad en la especie de destino). Ensayo <span class="hl">exploratorio o piloto</span>: prueba de concepto, hipótesis no predefinidas, centro único admitido. Ensayo <span class="hl2">confirmatorio o pivotal</span>: determinación y confirmación de dosis, controlado, aleatorizado, conforme a VICH GL9.</div>
+<div class="card r"><h4>④ Ajuste del tamaño muestral</h4>Elementos del cálculo (variable principal, hipótesis, <span class="hl">α 5 %</span>, <span class="hl">β 10–20 %</span>, retiradas). El cálculo parte de <b>asunciones</b>; la <b>reestimación sobre datos ciegos</b> no infla el error de tipo I. Efecto del margen en no inferioridad sobre <i>n</i>.</div>
+<div class="card p"><h4>⑤ Análisis intermedios</h4><b>Confidencialidad</b> del proceso; planificación previa en el protocolo; <b>diseños secuenciales por grupos</b>, los más usados aunque no los únicos; fronteras de Pocock y O’Brien–Fleming y <b>funciones de gasto de α</b>; el <span class="hl2">IDMC</span> como único que ve los datos desenmascarados.</div>
+<div class="card g"><h4>⑥ Criterios de parada</h4>Parar por <b>eficacia</b>, <b>futilidad</b> o <b>seguridad</b>; las fronteras de eficacia son <span class="hl">más conservadoras</span> que las de seguridad; el ensayo debe completarse salvo razón ética o pérdida de potencia. Alcanzar un <i>n</i> fijado <b>no</b> es criterio de parada.</div>
+<div class="card s"><h4>◎ Fronteras: lo que NO entra</h4>Sesgo y control del <b>error aleatorio</b>, tipos de diseño y placebo → <b>Tema 16</b>. Intención de tratar, por protocolo y variables → <b>Tema 17</b>. Subgrupos, multiplicidad y datos faltantes → <b>Tema 18</b>. Elección del margen de no inferioridad y diseños adaptativos → <b>Tema 19</b>. Inspección de ensayos y desarrollo de la ICH E6 → <b>Tema 20</b>.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): qué se pregunta y qué es ruido</h2>
+<p>Clasificados uno a uno, <b>32 caen dentro</b> del título y el resto se reparte entre los temas vecinos.</p>
+<table>
+<thead><tr><th>Bloque de candidatas</th><th>De dónde vienen</th><th>Peso real para el Tema 15</th></tr></thead>
+<tbody>
+<tr><td><b>Fases del desarrollo clínico humano</b></td><td><code>FV</code> y <code>Insp</code> sobre objetivos de fase 1, 2 y 3; <code>Garantías</code> 2025</td><td><span class="tag prior">PRIORITARIA</span> Es el eje que más se pregunta y el que estaba peor cubierto por el extractor.</td></tr>
+<tr><td><b>Ensayo clínico veterinario, sujetos y VICH</b></td><td><code>MedVet</code> 2022–2024 y <code>Garantías</code> 2025</td></tr>
+<tr><td><b>Tamaño muestral, análisis intermedios y parada</b></td><td>Casi todas las <code>EvalCli</code> 2022–2024 y varias <code>FV</code></td><td><span class="tag prior">PRIORITARIA</span> Miden literalmente el apartado 3 del título.</td></tr>
+<tr><td><b>Metodología, evaluación de resultados y no inferioridad</b></td><td><code>EvalCli</code> sobre sesgo, ITT, por protocolo, subgrupos, multiplicidad, margen</td><td><span class="tag desc">A OTRO TEMA</span> Temas 16, 17, 18 y 19: ver la tabla de reparto.</td></tr>
+<tr><td><b>Comités de ética, inspección y BPC</b></td><td><span class="tag desc">A OTRO TEMA</span> Temas 13 y 20.</td></tr>
+<tr><td><b>Calidad, impurezas, biológicos, sustancias químicas</b></td><td><code>Quim</code>, <code>MedBio</code>, <code>EvalSust</code></td><td><span class="tag desc">DESCARTADA</span> Coinciden solo en «ensayo», «estudio» o «dosis». Especialidad de Sustancias con recorte MUY ALTO.</td></tr>
+</tbody>
+</table>
+<p class="legend">Criterio de calibración: las preguntas del <b>examen 2025</b> (especialidad ya fusionada) pesan más que las de 2022–2024.</p>
+<h3>① Concepto y tipos de ensayo clínico</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q82 <span class="tag core">EJE ① Concepto</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a las condiciones que debe cumplir un ensayo clínico de bajo nivel de intervención:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los medicamentos en investigación, excluidos los placebos deben estar autorizados</button>
+<button data-correct="1" onclick="qz(this)">B) Los medicamentos en investigación, excluidos los placebos no deben estar autorizados</button>
+<button onclick="qz(this)">C) Los medicamentos en investigación se deben utilizar de conformidad con los términos de la autorización o comercialización</button>
+<button onclick="qz(this)">D) El uso de los medicamentos en investigación se basa en pruebas y está respaldado por datos científicos publicados sobre la seguridad y eficacia de dichos medicamentos en investigación en alguno de los Estados miembros implicados</button>
+</div>
+<div class="qcov">Frontera: el modelo define el ensayo clínico por sus tres condiciones; el <b>ensayo de bajo nivel de intervención</b> no está desarrollado en él.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q120 <span class="tag core">EJE ① Concepto</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 957/2020, de 3 de noviembre, por el que se regulan los estudios observacionales con medicamentos de uso humano, un estudio observacional con medicamentos (EOm) es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Toda investigación que implique el análisis de fuentes de información secundaria en los que los datos registrados no corresponden a individuos</button>
+<button onclick="qz(this)">B) Toda investigación en la que la información sobre los sujetos participantes se recoge de forma ya agregada</button>
+<button data-correct="1" onclick="qz(this)">C) Toda investigación que implique la recogida de datos individuales relativos a la salud de personas, siempre que no cumpla cualquiera de las condiciones requeridas para ser considerado ensayo clínico</button>
+<button onclick="qz(this)">D) Toda investigación que implique el análisis de utilización de medicamentos a partir de los registros de recetas facturadas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q48 <span class="tag core">EJE ① BPC</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la Directriz de Buenas Práctica Clínicas ICH E6:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El cumplimiento de esta norma proporciona una garantía pública de la protección de los derechos, la seguridad y el bienestar de los sujetos del ensayo de acuerdo con los principios de la Declaración de Helsinki</button>
+<button onclick="qz(this)">B) Es una norma internacional de calidad ética y científica aplicable al diseño, realización, registro y comunicación de los ensayos clínicos en los que participen seres humanos</button>
+<button data-correct="1" onclick="qz(this)">C) El cumplimiento de esta norma no garantiza la credibilidad de los datos del ensayo clínico</button>
+<button onclick="qz(this)">D) Proporciona una norma única para la Unión Europea, Japón y Estados Unidos, facilitando la aceptación mutua de datos clínicos por parte de las autoridades reguladoras</button>
+</div>
+<div class="qcov">Frontera: el desarrollo de las buenas prácticas clínicas y sus inspecciones es del <b>Tema 20</b>; aquí solo se retiene qué son y para qué sirven.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q110 <span class="tag core">EJE ① Vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">En relación con los ensayos clínicos sobre los medicamentos veterinarios, señale cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La solicitud de aprobación de un ensayo clínico en España está regulada por el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente</button>
+<button onclick="qz(this)">B) Los ensayos clínicos se efectuarán teniendo en cuenta las directrices internacionales sobre buenas prácticas clínicas</button>
+<button data-correct="1" onclick="qz(this)">C) Los ensayos clínicos se pueden realizar únicamente con medicamentos en fase de investigación clínica</button>
+<button onclick="qz(this)">D) Los ensayos clínicos se realizarán en las especies a las que vaya destinado el medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q102 <span class="tag core">EJE ① Vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">La autorización de los ensayos clínicos se concede por:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Comisión Europea, si el ensayo clínico tiene lugar en varios estados miembros de la Unión Europea a la vez</button>
+<button data-correct="1" onclick="qz(this)">B) La AEMPS (Agencia Española de Medicamentos y Productos Sanitarios), si el ensayo clínico tiene lugar en España</button>
+<button onclick="qz(this)">C) La Comunidad Autónoma en la que se realice dicho ensayo clínico</button>
+<button onclick="qz(this)">D) El ayuntamiento de la población en la que tenga lugar dicho ensayos clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q105 <span class="tag core">EJE ① Sujetos vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">De acuerdo con las normas de Buenas Prácticas Clínicas aplicables en los ensayos clínicos veterinarios, la persona responsable de todos los aspectos relacionados con la realización del estudio, incluyendo la dispensación y administración de los productos utilizados, la implementación del protocolo del estudio, la recogida y la comunicación de los datos del estudio y la protección de la salud y bienestar de los animales y el personal participante, se denomina:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Investigador</button>
+<button onclick="qz(this)">B) Monitor</button>
+<button onclick="qz(this)">C) Promotor</button>
+<button onclick="qz(this)">D) Administrador</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q97 <span class="tag core">EJE ① Sujetos vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">Según la guía VICH GL9 de buenas prácticas clínicas, una de las responsabilidades del monitor de ensayos clínicos es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Asegurarse de que los datos recogidos son correctos y completos</button>
+<button onclick="qz(this)">B) Rellenar el cuaderno de recogida de datos</button>
+<button onclick="qz(this)">C) Administrar la medicación a los animales</button>
+<button onclick="qz(this)">D) Monitorizar a los animales tratados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q104 <span class="tag core">EJE ① Sujetos vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">Según la guía VICH GL9 de buenas prácticas clínicas, el responsable de obtener el consentimiento informado y de informar de todos los aspectos relevantes antes de la participación en un ensayo clínico veterinario, es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Promotor</button>
+<button onclick="qz(this)">B) Monitor</button>
+<button data-correct="1" onclick="qz(this)">C) Investigador</button>
+<button onclick="qz(this)">D) Clinical research organization (CRO)</button>
+</div>
+<div class="qcov">El modelo nombra al investigador, al promotor y al monitor, pero no el <b>consentimiento informado del propietario</b>: laguna anotada en el control de cobertura.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q54 <span class="tag core">EJE ① Vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">En el marco de un ensayo clínico veterinario, se considera medicamento en fase de investigación veterinario (MIV):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Al medicamento, calificado o no como tal por la AEMPS, para ser utilizado en el marco de un ensayo clínico veterinario</button>
+<button data-correct="1" onclick="qz(this)">B) Al medicamento calificado como tal por la AEMPS para ser utilizado en el marco de un ensayo clínico veterinario</button>
+<button onclick="qz(this)">C) Al medicamento o medicamentos autorizados, que se utilicen bajo las condiciones de uso indicadas en su ficha técnica, en un estudio pos-autorización</button>
+<button onclick="qz(this)">D) Al medicamento o medicamentos autorizados que se utilicen bajo las condiciones de uso indicadas en su ficha técnica, en un ensayo clínico</button>
+</div>
+<div class="qcov">Frontera: la figura del medicamento en fase de investigación veterinario pertenece al <b>Tema 14</b>.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q42 <span class="tag core">EJE ① Vet</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">De acuerdo con el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente, la persona responsable de supervisar un ensayo clínico y de asegurar que se realiza, documenta y se redactan los informes conforme al protocolo del estudio, procedimientos normalizados de trabajo, buenas prácticas clínicas y los requisitos legales exigidos por la normativa es el:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Monitor</button>
+<button onclick="qz(this)">B) Investigador</button>
+<button onclick="qz(this)">C) Promotor</button>
+<button onclick="qz(this)">D) Responsable de farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q111 <span class="tag core">EJE ①+②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a ensayos clínicos con medicamentos de uso humano, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La AEMPS es la autoridad competente para emitir una autorización de ensayo clínico</button>
+<button data-correct="1" onclick="qz(this)">B) La AEMPS es la autoridad competente para la revisión de los diferentes aspectos científico- éticos de un ensayo clínico</button>
+<button onclick="qz(this)">C) La Fase III de un ensayo clínico confirma la eficacia del fármaco en miles de participantes con el objetivo de obtener datos para una solicitud de autorización de comercialización</button>
+<button onclick="qz(this)">D) En la Fase II de un ensayo clínico comienzan los análisis de eficacia en una población que puede llegar a las 200-300 personas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q71 <span class="tag core">EJE ① Vet</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes es una característica necesaria para definir a un estudio clínico con medicamentos como un ensayo clínico, de acuerdo con la normativa vigente en España?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se realiza una asignación aleatoria de los pacientes al grupo de tratamiento</button>
+<button onclick="qz(this)">B) Los pacientes tienen que comprometerse a tener una alta adherencia al tratamiento</button>
+<button onclick="qz(this)">C) Que cumpla criterio de estudio observacional no intervencional y de seguridad</button>
+<button onclick="qz(this)">D) Que se controlen todos los valores de confusión para que salga una significación estadística positiva</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>② Fases de la investigación clínica (uso humano)</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q83 <span class="tag core">EJE ② Fase 1</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Son objetivos de los ensayos clínicos en fase I:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Determinar la dosis por debajo de la cual no se observan reacciones adversas en animales</button>
+<button data-correct="1" onclick="qz(this)">B) Determinar la dosis máxima tolerada y orientar la pauta de administración en las fases posteriores</button>
+<button onclick="qz(this)">C) Determinar la dosis y pauta de administración óptima</button>
+<button onclick="qz(this)">D) Evaluar la eficacia comparada frente a placebo o respecto a la terapia estándar en la práctica clínica habitual</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q43 <span class="tag core">EJE ② Fase 1</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">En relación con el diseño de un ensayo clínico de Fase I de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los estudios de Fase I se llevan a cabo siempre en voluntarios sanos</button>
+<button data-correct="1" onclick="qz(this)">B) Incluyen estudios de farmacocinética, farmacodinamia e interacciones con otros medicamentos</button>
+<button onclick="qz(this)">C) El objetivo principal de estos estudios es demostrar la eficacia del nuevo medicamento en una indicación concreta</button>
+<button onclick="qz(this)">D) El número mínimo de personas sobre las que se realizan estos estudios será de 100</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q99 <span class="tag core">EJE ② Fase 1</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">NO es un objetivo de los ensayos clínicos de fase I:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Evaluar la relación dosis-respuesta</button>
+<button onclick="qz(this)">B) Evaluar la tolerancia del medicamento</button>
+<button onclick="qz(this)">C) Caracterizar la farmacocinética del medicamento</button>
+<button onclick="qz(this)">D) Estudiar las interacciones con otros medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q108 <span class="tag core">EJE ② Fase 2</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En la fase II de un ensayo clínico se lleva a cabo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Únicamente la evaluación de la seguridad del fármaco</button>
+<button data-correct="1" onclick="qz(this)">B) La evaluación tanto de la eficacia como de la seguridad del fármaco en una población que puede llegar a las 200-300 personas</button>
+<button onclick="qz(this)">C) La confirmación de la eficacia del fármaco en miles de participantes con el objetivo de obtener datos para una solicitud de autorización de comercialización</button>
+<button onclick="qz(this)">D) El análisis de los efectos a largo plazo del fármaco comercializado</button>
+</div>
+<div class="qcov">El modelo describe el objetivo de la fase 2; el <b>orden de magnitud del número de sujetos</b> no lo fija la ICH E8(R1) y procede de la enseñanza clásica.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q95 <span class="tag core">EJE ② Fase 2</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a los ensayos clínicos fase II de titulación o dosis escalonadas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los individuos reciben dosis fijas que se mantienen durante todo el período de estudio</button>
+<button onclick="qz(this)">B) Se denominan también ensayos clínicos pragmáticos</button>
+<button onclick="qz(this)">C) Se realizan en animales</button>
+<button data-correct="1" onclick="qz(this)">D) Todos los individuos comienzan con dosis bajas que se va aumentando hasta obtener una respuesta óptima o hasta detectar un acontecimiento adverso</button>
+</div>
+<div class="qcov">No respondible con el modelo: la titulación o escalada de dosis se desarrolla en la ICH E4, que no está en la biblioteca local.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q52 <span class="tag core">EJE ② Fase 3</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a los ensayos clínicos en fase III:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No son eficientes en detectar reacciones adversas infrecuentes</button>
+<button onclick="qz(this)">B) No son eficientes para detectar reacciones adversas de inicio retardado</button>
+<button data-correct="1" onclick="qz(this)">C) Los criterios de inclusión de pacientes suelen ser amplios</button>
+<button onclick="qz(this)">D) Evalúan la eficacia de los tratamientos</button>
+</div>
+<div class="qcov">La clave oficial marca como falsa la opción de criterios de inclusión amplios; la ICH E8(R1) habla de relajarlos dentro de la indicación.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q130 <span class="tag core">EJE ② Fase 3</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los ensayos clínicos con medicamentos, la confirmación de la eficacia del fármaco en miles de participantes con el objetivo de obtener datos para una solicitud de autorización de comercialización se desarrolla en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fase I</button>
+<button onclick="qz(this)">B) Fase II</button>
+<button data-correct="1" onclick="qz(this)">C) Fase III</button>
+<button onclick="qz(this)">D) Fase IV</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q54 <span class="tag core">EJE ② Fases</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA con respecto a los diseños de ensayos clínicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los estudios Fase IV se realizan una vez que el medicamento está comercializado</button>
+<button onclick="qz(this)">B) En los estudios fase III la seguridad sigue siendo uno de los objetivos principales</button>
+<button data-correct="1" onclick="qz(this)">C) Los estudios fase I solo pueden realizarse en voluntarios sanos</button>
+<button onclick="qz(this)">D) Los estudios fase I constituyen una fase inicial de la investigación clínica del efecto del tratamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q54 <span class="tag core">EJE ② Fases</span> <span class="tag anul">ANULADA</span></div>
+<div class="quiz-q">La evaluación de la relación dosis/respuesta de un medicamento es un objetivo de los ensayos clínicos:</div>
+<div class="quiz-opts">
+<button disabled="" onclick="qz(this)">A) Fase I</button>
+<button disabled="" onclick="qz(this)">B) Fase II</button>
+<button disabled="" onclick="qz(this)">C) Fase III</button>
+<button disabled="" onclick="qz(this)">D) Fase IV</button>
+</div>
+<div class="qcov">Anulada en la plantilla oficial: la relación dosis-respuesta se explora en fase 2 y se establece también en fase 3.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q94 <span class="tag core">EJE ② Frontera</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Son objetivos de la investigación preclínica de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Determinar la dosis por debajo de la cual no se observan reacciones adversas en animales</button>
+<button onclick="qz(this)">B) Determinar la dosis máxima tolerada y orientar la pauta de administración en las fases posteriores</button>
+<button onclick="qz(this)">C) Determinar la dosis y pauta de administración óptima</button>
+<button onclick="qz(this)">D) Evaluar la seguridad comparada frente a placebo</button>
+</div>
+<div class="qcov">Frontera con la investigación preclínica; se incluye porque es el distractor gemelo de la pregunta de fase 1.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q57 <span class="tag core">EJE ② Fase 1</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a los ensayos clínicos con medicamentos, señale la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los ensayos clínicos en fase I se realizan siempre en voluntarios sanos para todos los tipos de medicamentos</button>
+<button onclick="qz(this)">B) Con los nuevos avances en el diseño de fármacos y la investigación farmacológica, cada vez es necesaria una menor participación de pacientes en los ensayos clínicos de fase III</button>
+<button onclick="qz(this)">C) El objetivo principal de los ensayos clínicos de fase III es la búsqueda de la relación dosis-respuesta</button>
+<button data-correct="1" onclick="qz(this)">D) Los ensayos clínicos en fase IV tienen lugar con el medicamento una vez comercializado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q73 <span class="tag core">EJE ② Fase 1</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿A qué tipo de ensayo clínico nos referimos cuando los criterios de inclusión se ajustan a las indicaciones, con criterios de exclusión menos restrictivos para incluir una amplia representación de la enfermedad en estudio y fundamentar así el registro de un medicamento?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio en fase l</button>
+<button onclick="qz(this)">B) Estudio en fase II</button>
+<button data-correct="1" onclick="qz(this)">C) Estudio en fase III</button>
+<button onclick="qz(this)">D) Estudio en fase IV</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>③ Veterinaria: del estudio preclínico al ensayo confirmatorio</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q102 <span class="tag core">EJE ③ Confirmatorio</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">En relación con la parte de eficacia en el expediente de registro de un medicamento veterinario, es de elección para justificar la seguridad y la eficacia del medicamento en condiciones de uso:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de determinación de dosis</button>
+<button onclick="qz(this)">B) Estudio de PK/PD</button>
+<button onclick="qz(this)">C) Estudio de tolerancia en la especie de destino</button>
+<button data-correct="1" onclick="qz(this)">D) Ensayo clínico pivotal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q108 <span class="tag core">EJE ③ Dosis</span> <span class="tag prior">PRIORITARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">De la documentación sobre la eficacia de los medicamentos veterinarios en su procedimiento de autorización, indique cuál de los siguientes estudios NO es un estudio preclínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Farmacodinamia</button>
+<button onclick="qz(this)">B) Determinación y confirmación de la dosis</button>
+<button onclick="qz(this)">C) Tolerancia en la especie animal de destino</button>
+<button data-correct="1" onclick="qz(this)">D) Estudio de los residuos</button>
+</div>
+<div class="qcov">Dos marcos distintos: el <b>expediente</b> veterinario coloca la determinación y confirmación de dosis entre los estudios preclínicos, mientras la guía del CVMP clasifica los <b>ensayos</b> por objetivo y sitúa esos estudios entre los confirmatorios.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q96 <span class="tag core">EJE ③ Preclínico</span> <span class="tag sec">SECUNDARIA</span> <span class="tag vet">VETERINARIO</span></div>
+<div class="quiz-q">Según la guía VICH GL43 sobre la evaluación de la seguridad en la especie de destino de medicamentos veterinarios, las dosis a utilizar en los estudios para establecer el margen de seguridad deben seguir las siguientes recomendaciones, a no ser que se justifique, debido a las propiedades fármaco-toxicológicas del principio activo y el uso propuesto del medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La dosis máxima recomendada (1X), y dos múltiplos de dicha dosis (en la mayoría de los casos 3X y 5X) por el período de tiempo de duración máxima recomendada</button>
+<button onclick="qz(this)">B) La dosis máxima recomendada (1X), y un múltiplo de dicha dosis (en la mayoría de los casos 5X) por el período de tiempo de duración máxima recomendada</button>
+<button onclick="qz(this)">C) Un control negativo, la dosis máxima recomendada (1X), y tres múltiplos de dicha dosis (en la mayoría de los casos 3X, 10X, 20X) por un período de tiempo que excede la duración máxima recomendada</button>
+<button data-correct="1" onclick="qz(this)">D) Un control negativo, la dosis máxima recomendada (1X), y dos múltiplos de dicha dosis (en la mayoría de los casos 3X y 5X) por un período de tiempo que excede la duración máxima recomendada</button>
+</div>
+<div class="qcov">El modelo nombra la VICH GL43 como la directriz de seguridad en la especie de destino; los múltiplos de dosis del margen de seguridad son contenido de esa guía.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>④ Ajuste del tamaño muestral</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q116 <span class="tag core">EJE ④ Tamaño muestral</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones describe mejor la importancia del tamaño de muestra?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un tamaño de muestra siempre debe ser grande para garantizar la representatividad de la muestra</button>
+<button onclick="qz(this)">B) En estudio descriptivos el tamaño de muestra es irrelevante y no afecta a la precisión de las estimaciones</button>
+<button data-correct="1" onclick="qz(this)">C) Un tamaño de muestra adecuado aumenta la probabilidad de detectar diferencias significativas si realmente existen</button>
+<button onclick="qz(this)">D) En estudios de cohortes el tamaño de muestra no influye en la potencia estadística</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q105 <span class="tag core">EJE ④ Tamaño muestral</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el p-valor:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Depende del tamaño muestral del estudio</button>
+<button onclick="qz(this)">B) Si es inferior a 0.05 se asume que es relevante desde un punto de vista clínico</button>
+<button onclick="qz(this)">C) Es estadísticamente significativo si es igual a 1</button>
+<button onclick="qz(this)">D) Permite calcular el intervalo de confianza</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q61 <span class="tag core">EJE ④ Margen y n</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre los ensayos de no-inferioridad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El objetivo de los ensayos de no inferioridad es demostrar que un nuevo tratamiento no es menos eficaz que el tratamiento estándar</button>
+<button onclick="qz(this)">B) Los ensayos de no inferioridad son útiles para medicamentos que no se espera que sean más eficaces que el tratamiento estándar, pero que presentan potenciales ventajas en seguridad, posología o coste</button>
+<button data-correct="1" onclick="qz(this)">C) Cuánto más amplio es el margen de no inferioridad, se requiere mayor tamaño muestral</button>
+<button onclick="qz(this)">D) La definición del margen de inferioridad se basa en una combinación entre el criterio clínico y el análisis estadístico de la mejor evidencia de eficacia disponible del tratamiento que se utiliza como comparador frente a placebo</button>
+</div>
+<div class="qcov">Frontera: la elección del margen de no inferioridad se desarrolla en el <b>Tema 19</b>; aquí solo su efecto sobre el tamaño muestral.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q61 <span class="tag core">EJE ④ Margen y n</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a los ensayos de no-inferioridad:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La selección del margen de no-inferioridad se basa en una combinación de razones estadísticas y juicio clínico</button>
+<button onclick="qz(this)">B) El análisis por intención de tratar tiene más importancia que el análisis por protocolo</button>
+<button onclick="qz(this)">C) Los ensayos de bioequivalencia son ensayos de no-inferioridad</button>
+<button onclick="qz(this)">D) Cuánto más amplio es el margen de no inferioridad, mayor debe ser el tamaño muestral del ensayo para concluir la no inferioridad</button>
+</div>
+<div class="qcov">Frontera: <b>Tema 19</b>. Respondible con el modelo por la regla margen ancho, menos sujetos.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q104 <span class="tag core">EJE ④ Tamaño muestral</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes factores NO influye en la potencia estadística de un estudio:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La hipótesis nula (H0)</button>
+<button onclick="qz(this)">B) El tamaño de la muestra a estudiar</button>
+<button onclick="qz(this)">C) El error tipo I o error alfa</button>
+<button onclick="qz(this)">D) La variabilidad de la respuesta estudiada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q63 <span class="tag core">EJE ④ Tamaño muestral</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA respecto a cuándo se puede hacer ajuste del tamaño muestral en un ensayo clínico:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Nunca se puede hacer un ajuste del tamaño muestral cuando ya se ha especificado previamente el tamaño de la muestra</button>
+<button onclick="qz(this)">B) Cuando en ensayos clínicos largos se observa en los análisis intermedios que los datos de respuesta revelan que no son los que se esperaban</button>
+<button onclick="qz(this)">C) En ensayos clínicos largos cuando las especificaciones se han realizado en base a información preliminar</button>
+<button onclick="qz(this)">D) Cuando las especificaciones de un ensayo clínico a largo plazo se han basado en supuestos inciertos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>⑤ Análisis intermedios</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q62 <span class="tag core">EJE ⑤ Análisis intermedios</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía ICH Topic E9 “Statistical Principles for Clinical Trials”, con respecto a los análisis intermedios en los ensayos clínicos, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La realización de un análisis intermedio debe ser un proceso completamente confidencial</button>
+<button data-correct="1" onclick="qz(this)">B) Los diseños secuenciales por grupos son el único tipo de diseño que permite realizar análisis intermedios</button>
+<button onclick="qz(this)">C) Se debe evitar que los investigadores y otro personal involucrado en la realización del ensayo tenga acceso a los resultados de los análisis intermedios</button>
+<button onclick="qz(this)">D) Los análisis intermedios deben estar descritos en el protocolo o en las enmiendas al protocolo ante del acceso no ciego a datos comparativos de los tratamientos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q108 <span class="tag core">EJE ⑤ Análisis intermedios</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA sobre los análisis intermedios:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La responsabilidad de monitorizar los resultados de los análisis intermedios de eficacia y seguridad puede ser del El Comité Independiente de Monitorización de Datos o del promotor</button>
+<button onclick="qz(this)">B) No podrán realizarse análisis intermedios si estos no estaban descritos en el protocolo antes de comenzar el ensayo clínico</button>
+<button onclick="qz(this)">C) El investigador debe tener acceso a todos los resultados del análisis intermedio</button>
+<button onclick="qz(this)">D) Los análisis intermedios no requieren ningún control sobre el error tipo I (α)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>⑥ Criterios de parada</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q62 <span class="tag core">EJE ⑥ Parada</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué opción NO corresponde a un criterio de parada en un análisis intermedio:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La superioridad del tratamiento experimental está claramente demostrada</button>
+<button data-correct="1" onclick="qz(this)">B) Las diferencias entre el tratamiento experimental y el comparador activo no son estadísticamente significativas</button>
+<button onclick="qz(this)">C) Evidencia de reacciones adversas inaceptables</button>
+<button onclick="qz(this)">D) Imposibilidad metodológica para demostrar diferencias entre los grupos del ensayo clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q62 <span class="tag core">EJE ⑥ Parada</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía ICH Topic E9 “Statistical Principles for Clinical Trials”, NO es un motivo para parar un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Que sea poco probable demostrar que el experimental sea mejor que el control</button>
+<button onclick="qz(this)">B) Que el análisis intermedio demuestre que uno de los tratamientos es claramente mejor que el otro</button>
+<button data-correct="1" onclick="qz(this)">C) Que se haya alcanzado un tamaño muestral determinado, independientemente de los resultados intermedios</button>
+<button onclick="qz(this)">D) Que se hayan observado reacciones graves y no esperadas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card" data-cod="2022·MedVet·110">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2022 · Med. Veterinarios · Q110</div>
+<div class="quiz-q">Señale la opción VERDADERA respecto a los ensayos clínicos con medicamentos veterinarios inmunológicos:</div>
+<div class="quiz-opts">
+<button data-correct="0" onclick="qz(this)">A) Como norma general, los ensayos de campo no son obligatorios si se han aportado estudios preclínicos</button>
+<button data-correct="1" onclick="qz(this)">B) Si los estudios preclínicos no pueden demostrar la eficacia, se aceptará que únicamente se realicen ensayos de campo</button>
+<button data-correct="0" onclick="qz(this)">C) La seguridad y la eficacia deben estudiarse en ensayos diferentes</button>
+<button data-correct="0" onclick="qz(this)">D) No podrá administrarse a los animales ningún otro medicamento veterinario durante el estudio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card" data-cod="2023·EvalCli·117">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2023 · Eval. Clínica y Preclínica · Q117</div>
+<div class="quiz-q">De acuerdo a la guía de la EMA ICH M3(R2) sobre los estudios de seguridad para la realización de ensayos clínicos en humanos para la autorización de comercialización de medicamentos, indique cuál de los siguientes estudios NO tiene que estar disponible necesariamente antes del inicio de los ensayos clínicos en población pediátrica:</div>
+<div class="quiz-opts">
+<button data-correct="0" onclick="qz(this)">A) Batería estándar de pruebas de genotoxicidad</button>
+<button data-correct="1" onclick="qz(this)">B) Estudios de carcinogenicidad</button>
+<button data-correct="0" onclick="qz(this)">C) El paquete de pruebas principales de farmacología de seguridad</button>
+<button data-correct="0" onclick="qz(this)">D) Estudios de toxicidad de dosis repetida en animales adultos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El EJ4 de Evaluación Clínica y Preclínica es siempre un <b>caso integrado</b>: un medicamento ficticio del que se pide recorrer todo el expediente (procedimiento de autorización, pediatría, preclínica, ensayo confirmatorio, farmacovigilancia, genéricos…). El Tema 15 <b>no ocupa el caso entero</b>: aparece, con un patrón que se repite cada año, en las sub-preguntas que piden <b>diseñar el ensayo confirmatorio de eficacia</b> (diseño, población, comparador, duración) y definir la <b>variable principal</b>. En el EJ4 veterinario, en las que piden la <b>solicitud del ensayo clínico</b>.</p>
+<div class="note"><b>Alcance de las respuestas EJ4.</b> De las sub-preguntas que el caso dedica al ensayo clínico, las de <b>diseño del ensayo confirmatorio</b> y las de <b>solicitud y aprobación del ensayo veterinario</b> son núcleo del Tema 15. Las de <b>variable principal y variables secundarias</b> se comparten con el <b>Tema 17</b>, que es su dueño: se resuelven aquí porque el caso las plantea junto a las anteriores, y el <b>endpoint concreto</b> de cada patología lo fija la guía de la EMA nombrada en el enunciado, no este tema.</div>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 15</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · Lipipex® (hipolipemiante oral, 1×/día)</td><td><b>P5</b> variable principal y métodos de evaluación de la eficacia · <b>P6</b> ensayo confirmatorio (diseño, comparador, duración)</td><td>②④</td></tr>
+<tr><td><b>2023</b> · opoglutida/Rybiko® (agonista GLP-1, ADNr; control de peso)</td><td><b>P5</b> ensayo clínico confirmatorio (diseño, población, comparador, duración) · <b>P6</b> variable principal y secundarias</td><td>②④</td></tr>
+<tr><td><b>2024</b> · Cognebi® (anticuerpo anti-β-amiloide; Alzheimer)</td><td><b>P5</b> ensayo clínico confirmatorio (diseño, población, comparador, duración) · <b>P6</b> variable principal y secundarias</td><td>②④</td></tr>
+<tr><td><b>2024</b> · X-CELL (terapia celular veterinaria, perros) <span class="tag vet">VET</span></td><td><b>P1</b> solicitud/es previa/s al ensayo clínico veterinario y autoridad competente · <b>P2</b> segundo ensayo clínico en otra especie (caballos)</td><td>①</td></tr>
+</tbody>
+</table>
+<p class="legend">El resto de sub-preguntas de cada caso (procedimiento de autorización, base legal, Plan de Investigación Pediátrica, batería preclínica de toxicidad, plan de gestión de riesgos, genéricos/biosimilares, protección de datos, farmacovigilancia) pertenecen a <b>otros temas</b> y se listan pero no se resuelven aquí.</p>
+<h3>Enfoque constante del EJ4 sobre el tema</h3>
+<div class="grid">
+<div class="card b"><h4>«Describa el ensayo confirmatorio»</h4>Pide construir la <b>fase III</b>: diseño (aleatorizado, controlado, doble ciego), población representativa, comparador (placebo y/o activo) y duración acorde a la indicación. Hay que <b>justificar</b> cada elección.</div>
+<div class="card r"><h4>«Indique la variable principal»</h4>Comprueba que el opositor sabe qué es una variable principal (<b>clínicamente relevante, prefijada, única</b>) y la diferencia de las secundarias y subrogadas. El endpoint concreto lo fija la <b>guía EMA de la patología</b>.</div>
+<div class="card t"><h4>Vertiente veterinaria</h4>La <b>solicitud de aprobación</b> del ensayo clínico ante la <b>AEMPS</b> (art. 9 Reg. 2019/6; arts. 68–70 RD 1157/2021), la calificación del <b>MIV</b> y el ensayo por <b>especie de destino</b>.</div>
+</div>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en la normativa y guías vigentes (fuentes locales verificadas; ver pie). El <b>diseño del ensayo confirmatorio</b> y los <b>conceptos estadísticos</b> se apoyan en ICH E8(R1) y E9; el <b>endpoint concreto</b> de cada patología pertenece a la guía EMA específica nombrada en el enunciado (fuera del alcance del Tema 15, se indica a qué nivel).</p>
+
+<div class="case-head">
+<h3>Caso 2022 — Lipipex® (hipolipemiante oral, 1 vez/día)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Lipipex®</b> (ficticio): nuevo principio activo de síntesis química, inhibidor de la <b>ATP-citrato liasa</b> que reduce el C-LDL, en cápsulas de gelatina blanda, para <b>monoterapia de la hipercolesterolemia primaria</b> (familiar heterocigótica y no familiar). Se administra <b>una vez al día</b>.</div>
+<div class="ans"><h4>P5 · Variable principal de eficacia de Lipipex: elección y análisis</h4>
+<p>La guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre los trastornos lipídicos acepta como <b>variable principal</b> la reducción relativa del colesterol de lipoproteínas de baja densidad (C-LDL) en la hipercolesterolemia primaria, siempre que la indicación se limite al efecto hipolipemiante. Es una variable subrogada; para reclamar un beneficio sobre la morbimortalidad cardiovascular, la variable preferida es una combinación de acontecimientos cardiovasculares mayores.</p>
+<p>Los métodos de evaluación son:</p>
+<ul>
+<li><b>Cambio pre y postratamiento.</b> El efecto se documenta como el cambio de los lípidos entre antes y después del tratamiento.</li>
+<li><b>Condiciones estandarizadas.</b> Todas las determinaciones en ayunas, tras un periodo de preinclusión dietética, con o sin lavado según la terapia previa.</li>
+<li><b>Variables secundarias.</b> La respuesta según criterios internacionales, como los de la Sociedad Europea de Aterosclerosis, los cambios de triglicéridos y colesterol HDL y, en ciertas condiciones, el colesterol no HDL.</li>
+</ul>
+<p><b>Análisis de la variable principal.</b></p>
+<p>La variable principal es la <b>reducción del colesterol de lipoproteínas de baja densidad respecto al valor basal</b>, una medida continua. Esa forma obliga a una decisión de análisis: tanto si se declara como variable principal el valor bruto al final del tratamiento como si se declara el cambio respecto al basal, <b>el valor basal entra en el modelo como covariable</b>. El cambio respecto al basal con ajuste es más preciso que sin ajuste, y con un modelo lineal ordinario la estimación del efecto es idéntica en ambas formulaciones, de modo que elegir entre una y otra pasa a ser solo una cuestión de interpretabilidad.</p>
+<p>Junto al valor basal entran en el análisis principal, y solo ellos, los <b>factores de estratificación</b> de la aleatorización que no sean puramente administrativos —en esta indicación, típicamente la presencia de hipercolesterolemia familiar heterocigótica y el tratamiento hipolipemiante de base— y las covariables preespecificadas con asociación fuerte o moderada con el resultado. Quedan fuera el cumplimiento y el uso de medicación de rescate, medidos después de aleatorizar.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (variable principal, morbimortalidad, medición de los lípidos y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables subrogadas) · <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013: el valor basal de una variable continua se incluye siempre como covariable; los factores de estratificación no administrativos se llevan al análisis principal; las covariables medidas después de aleatorizar quedan fuera) e <b>ICH E9</b> (identificar antes del ensayo las covariables con influencia importante y llevar al análisis los factores usados para estratificar).</div>
+</div>
+<div class="ans"><h4>P6 · Ensayo confirmatorio de Lipipex en monoterapia: diseño, comparador y duración</h4>
+<ul>
+<li><b>Diseño.</b> Aleatorizado, doble ciego, de grupos paralelos, con un periodo de preinclusión dietética obligatorio antes de aleatorizar.</li>
+<li><b>Comparador.</b> Un hipolipemiante aceptado, en la práctica una estatina, elegido por clase farmacológica, tipo de efecto sobre los lípidos e indicación. Los ensayos controlados con placebo en monoterapia ya no son aceptables en grandes grupos de pacientes ni en sujetos de alto riesgo; si se compara dentro de la misma clase, la dosis se ajusta a la potencia relativa.</li>
+<li><b>Objetivo.</b> Superioridad o no inferioridad, con una diferencia clínicamente relevante o un margen justificados. Un diseño de tres brazos con placebo a corto plazo puede ser valioso y acredita la sensibilidad del ensayo.</li>
+<li><b>Duración.</b> Al menos tres meses si el mecanismo de acción es conocido y preferiblemente hasta doce meses en los demás casos, según la titulación y el tiempo hasta la respuesta máxima.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (preinclusión dietética y ensayos confirmatorios en monoterapia) · Guía ICH E9 (aleatorización, enmascaramiento y grupos paralelos) · Guía ICH E10 sobre la elección del grupo control (tres brazos y sensibilidad del ensayo) · Guía EMEA/CPMP/EWP/2158/99 de la Agencia Europea de Medicamentos sobre la elección del margen de no inferioridad.</div></div>
+
+<div class="case-head">
+<h3>Caso 2023 — opoglutida/Rybiko® (agonista GLP-1, ADNr; control de peso)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Rybiko®</b> (ficticio), jeringa precargada <b>subcutánea, una vez a la semana durante ≥ 12 meses</b>, para el <b>control de peso</b> en adultos con obesidad/sobrepeso, complemento de dieta y ejercicio. Principio activo nuevo, <b>opoglutida</b>, <b>agonista del receptor GLP-1 producido por ADN recombinante</b>.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio de opoglutida: diseño y datos faltantes</h4>
+<p>La guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos para el control del peso fija los rasgos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Fase III aleatorizado, controlado con placebo y doble ciego, habitualmente en grupos paralelos, con objetivo de superioridad frente a placebo. Puede completarse con un diseño de retirada aleatorizada, que reasigna a quienes reciben el fármaco a continuar o pasar a placebo e informa sobre la duración del efecto.</li>
+<li><b>Población.</b> Adultos en los que al menos una dieta adecuada ha resultado insuficiente, con obesidad, definida por un índice de masa corporal de 30 kg/m² o más, o con un índice menor, por ejemplo de 27 kg/m² o más, si tienen factores de riesgo ligados al peso. El programa incluye muestras relevantes de obesidad de clase II (35 kg/m² o más) y III (40 kg/m² o más) y una proporción relevante de pacientes con factores de riesgo cardiovascular; el efecto en la diabetes de tipo 2 se documenta preferentemente por separado.</li>
+<li><b>Comparador.</b> Placebo, necesario porque el peso puede controlarse solo con dieta, ejercicio y modificación de la conducta: el ensayo demuestra que el fármaco añadido a esas medidas supera a las mismas medidas solas. Antes de aleatorizar, todos los pacientes reciben instrucciones y consejo similares sobre dieta y conducta, reforzados a intervalos frecuentes en los estudios largos. Con la llegada de nuevos fármacos, un control activo puede ser pertinente además del placebo.</li>
+<li><b>Duración.</b> Al menos doce meses en la mayoría de los ensayos confirmatorios, aunque la pérdida de peso suele estabilizarse a los cinco o seis meses, para documentar el efecto sobre el peso y las comorbilidades. Algunos desenlaces, como el retraso de la diabetes de tipo 2, pueden exigir más.</li>
+</ul>
+<p>Los ensayos largos controlados con placebo se asocian a muchos abandonos, que han complicado la evaluación de resultados. El promotor debe minimizarlos incluso cuando se interrumpe el tratamiento aleatorizado, y el análisis de eficacia incluye covariables como el peso basal y considera los fármacos concomitantes que modifican el peso.</p>
+<p><b>Datos faltantes.</b> Un ensayo de doce meses en obesidad reúne tres de los cuatro factores que la guía asocia a más pérdidas: duración larga, indicación con adherencia baja y variable que exige participación activa del paciente. El protocolo declara el método principal, que ha de ser conservador, y los análisis de sensibilidad con supuestos distintos; contar como no respondedor a quien abandona antes de los doce meses es la categorización habitual en esta indicación.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (selección de pacientes, estudios confirmatorios, abandonos, covariables y duración) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (diseño de grupos paralelos) · Guía ICH E10 sobre la elección del grupo control (retirada aleatorizada) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: duración, indicación y naturaleza de la variable como factores; método principal conservador y preespecificado; análisis de sensibilidad).</div>
+</div>
+<div class="ans"><h4>P6 · Variables de eficacia del ensayo de control de peso y multiplicidad</h4>
+<p>La <b>variable principal</b> es la reducción del peso corporal, documentada corregida por placebo como pérdida absoluta (kg) y relativa (%) frente al peso en la aleatorización y como análisis de respondedores:</p>
+<ul>
+<li><b>Criterio primario válido.</b> Pérdida de peso corregida por placebo, estadísticamente significativa, de al menos el 5 % del peso basal tras doce meses de tratamiento.</li>
+<li><b>Respondedores.</b> Pacientes con pérdidas de al menos el 5 % y el 10 % al final de doce meses. Quien abandona el ensayo antes cuenta como no respondedor, y se aportan análisis alternativos que tratan como falta de respuesta otros eventos posteriores a la aleatorización.</li>
+<li><b>Seguimiento.</b> El protocolo precisa cómo se mide el efecto ante la retirada del tratamiento y las pérdidas de seguimiento, y se intenta seguir a todos los pacientes durante todo el ensayo con independencia de su adherencia.</li>
+</ul>
+<p>Se documenta además el valor predictivo de la pérdida a corto plazo, por ejemplo tras doce semanas a la dosis objetivo, para identificar a la población con beneficio a largo plazo y fijar reglas de interrupción en los no respondedores.</p>
+<p>Las variables secundarias se agrupan en tres bloques:</p>
+<ul>
+<li><b>Relacionadas con el peso.</b> Adiposidad central, como el perímetro de cintura o el cociente cintura-cadera, y composición corporal por métodos validados (absorciometría de rayos X de doble energía, resonancia magnética o tomografía computarizada) para demostrar que se pierde grasa y no músculo o agua. También el mantenimiento del peso reducido tras una dieta muy baja en calorías.</li>
+<li><b>Riesgo cardiovascular.</b> Glucemia, presión arterial, frecuencia cardiaca y lípidos, presentables como respondedores. El efecto sobre el riesgo de desarrollar diabetes de tipo 2 es una secundaria importante, y de un fármaco nuevo se espera un efecto neutro o beneficioso sobre estos parámetros.</li>
+<li><b>Comorbilidades y calidad de vida.</b> Apnea del sueño, dolor articular, incontinencia urinaria, fertilidad, depresión, ansiedad y limitación funcional, con variables y escalas validadas, y calidad de vida medida con escalas validadas.</li>
+</ul>
+<p>Para reclamar en la indicación un efecto sobre una variable secundaria, el contraste confirmatorio sigue un orden jerárquico preespecificado una vez demostrado el objetivo principal.</p>
+<p><b>Multiplicidad.</b> La guía de control de peso plantea la eficacia con más de una medida —pérdida de peso corregida por placebo y proporción de respondedores por encima de umbrales predefinidos—. Si el protocolo exige significación en <b>todas</b> las variables principales, no hace falta ajuste formal del error de tipo I, porque no hay ocasión de elegir el resultado más favorable; lo que se infla es el error de tipo II, que en el peor caso es la suma de los individuales, y eso se tiene en cuenta al calcular el tamaño muestral. Si en cambio bastara con una de ellas, o si se quisiera reclamar en la indicación un efecto sobre una variable secundaria, haría falta una estrategia jerárquica preespecificada.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (variable principal, criterio del 5 %, respondedores, seguimiento, valor predictivo y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables categorizadas) · Documento CPMP/EWP/908/99 de la Agencia Europea de Medicamentos sobre la multiplicidad en los ensayos clínicos (orden jerárquico de las variables secundarias) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99: varias variables principales que deban ser todas significativas no exigen ajuste formal pero inflan el error de tipo II; procedimiento jerárquico para las secundarias; el análisis de respondedores establece la relevancia clínica).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2024 — Cognebi® (anticuerpo anti-β-amiloide; Alzheimer)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Cognebi®</b> (ficticio), <b>cognanemab</b>, anticuerpo monoclonal humanizado IgG1 (ADNr) que reconoce agregados de <b>beta-amiloide</b>; concentrado para perfusión IV, para <b>deterioro cognitivo leve y Alzheimer temprano</b>. Reduce las placas de β-amiloide y puede retrasar la progresión.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio en alzhéimer: diseño y plan de análisis</h4>
+<p>Cognanemab actúa sobre las placas de beta-amiloide para retrasar la progresión: es un candidato a <b>tratamiento modificador de la enfermedad</b>. La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para el tratamiento de la enfermedad de Alzheimer lo considera tal cuando el tratamiento enlentece el declive de los signos y síntomas clínicos y ese resultado se asocia a un efecto significativo sobre biomarcadores adecuadamente validados. De ahí salen los cuatro elementos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Ensayo de fase III aleatorizado, doble ciego, controlado con placebo y de grupos paralelos, con <b>estratificación en la aleatorización</b> por el uso de tratamiento sintomático (inhibidores de la colinesterasa o memantina). Los desenlaces clínicos se miden a intervalos regulares y el enlentecimiento del declive se establece con un análisis basado en un modelo que incorpore varios momentos de medida. El estudio se refuerza con una <b>fase de inicio diferido</b>, que muestre que la diferencia entre quienes empezaron tarde y quienes empezaron pronto se mantiene; la alternativa es el tiempo hasta un acontecimiento de clara importancia clínica, como el paso a demencia. Un comité independiente de monitorización de datos revisa a intervalos la seguridad y la eficacia.</li>
+<li><b>Población.</b> Adultos con deterioro cognitivo leve debido a enfermedad de Alzheimer (fase prodrómica) y con enfermedad de Alzheimer leve, que pueden estudiarse juntos como enfermedad temprana. El diagnóstico sigue criterios reconocidos y la patología amiloide se confirma con biomarcadores (tomografía por emisión de positrones o líquido cefalorraquídeo), cualificados para el enriquecimiento de la población. La estratificación preespecificada se basa en rasgos clínicos, biomarcadores y diagnóstico. La eficacia demostrada en la fase prodrómica difícilmente se extrapola a estadios avanzados, y lo ideal son dos ensayos en dos estadios distintos.</li>
+<li><b>Comparador.</b> Placebo, añadido al tratamiento sintomático de base. Los ensayos controlados con placebo son <b>obligatorios</b> mientras no haya ningún modificador de la enfermedad autorizado, y en la fase prodrómica el placebo es además el comparador de elección porque no hay productos aprobados. El estudio de tres brazos, con control activo y placebo para acreditar la sensibilidad del ensayo, es la opción preferida para los tratamientos sintomáticos y queda fuera de este caso.</li>
+<li><b>Duración.</b> Mínimo de <b>18 meses</b> en enfermedad de Alzheimer leve a moderada y en la fase prodrómica, y en algunos ensayos más, frente a los seis meses tradicionales de los ensayos de tratamientos sintomáticos. Durante todo el ensayo se vigilan por resonancia magnética las anomalías de imagen relacionadas con amiloide (ARIA), y tras la fase doble ciego se mantiene un seguimiento en tratamiento de al menos seis meses.</li>
+</ul>
+<p><b>Plan de análisis.</b></p>
+<ul>
+<li><b>Datos faltantes.</b> La condición se deteriora con el tiempo, de modo que el último valor arrastrado da resultados demasiado optimistas en ambos brazos y, si las retiradas del brazo activo son más tempranas por acontecimientos adversos, sesga a favor del producto en investigación. La guía es explícita: en Alzheimer ese método <b>no se considera apropiado</b>, y encontrar uno adecuado será difícil, con varios análisis de sensibilidad necesarios.</li>
+<li><b>Covariables.</b> El valor basal de la escala cognitiva entra como covariable, y los factores usados para estratificar la aleatorización —estadio de la enfermedad y, cuando se estratifica por él, genotipo de la apolipoproteína E— se llevan al análisis principal. Nada de incluir una covariable por un desequilibrio observado después de abrir el ciego.</li>
+<li><b>Subgrupos.</b> El análisis por estadio o por genotipo es <b>exploratorio</b>, se presenta en gráfico de bosque junto al subgrupo complementario y no se ajusta por multiplicidad; una restricción de la indicación solo procede si aparece heterogeneidad fuerte e inexplicada en una subpoblación importante.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: selección de la población y papel de los biomarcadores; tratamientos sintomáticos y tratamientos modificadores de la enfermedad, con placebo obligatorio, estratificación, análisis de la pendiente, inicio diferido, tiempo hasta el acontecimiento y duración mínima de 18 meses; evaluación de la seguridad por resonancia magnética) · ICH E8(R1) (estudios confirmatorios o de fase III) · ICH E9 (grupos paralelos, aleatorización estratificada y comité independiente de monitorización de datos) · ICH E10 (placebo cuando no hay tratamiento probado, ensayo de adición y sensibilidad del ensayo) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: el último valor arrastrado no es apropiado en enfermedades que se deterioran, con la enfermedad de Alzheimer como ejemplo); <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013) y <i>Guideline on the investigation of subgroups in confirmatory clinical trials</i> (EMA/CHMP/539146/2013).</div>
+</div>
+<div class="ans"><h4>P6 · Variables de eficacia en alzhéimer y multiplicidad</h4>
+<p>La guía evalúa la eficacia en <b>tres dominios</b>: cognición, medida con pruebas objetivas; función, a través de las actividades (instrumentales) de la vida diaria; e impresión clínica global. Ningún instrumento se ha impuesto como técnica de referencia, de modo que la elección de las escalas queda abierta siempre que se justifique. Sobre esa base:</p>
+<ul>
+<li><b>Variable principal.</b> En la enfermedad de Alzheimer leve a moderada, el efecto sobre la cognición debe ser clínicamente significativo y su relevancia se confirma con un efecto sobre la función o sobre la impresión clínica global, en un planteamiento de <b>variables coprimarias</b>. Como ambas deben ser significativas, el error de tipo I no se ajusta, pero sí se tienen en cuenta el error de tipo II y el tamaño de la muestra. En el deterioro cognitivo leve debido a Alzheimer las dos coprimarias pueden ser difíciles con los instrumentos disponibles, y la guía admite como variable principal única una <b>escala compuesta</b> que combine la cognición y su impacto en la vida diaria; si se usa, cada componente se cuantifica por separado. En los dos casos hay que demostrar la relevancia clínica del resultado.</li>
+<li><b>Variables secundarias.</b> Medidas de cognición, función, actividades instrumentales, funciones ejecutivas y calidad de vida relacionada con la salud; en la demencia establecida se añaden los síntomas conductuales y psiquiátricos.</li>
+<li><b>Biomarcadores.</b> El enlentecimiento del declive clínico debe acompañarse de un programa de biomarcadores que muestre el retraso de la neurodegeneración. Ninguno está validado todavía como variable de resultado, así que la elección del biomarcador y del análisis queda abierta. La reducción de las placas es un <b>biomarcador de apoyo</b>, no una variable subrogada validada: acompaña a la demostración del beneficio clínico y no la sustituye. En un anticuerpo antiamiloide muestra sobre todo que el fármaco alcanza su diana, y la guía da más peso a los biomarcadores que reflejan un efecto sobre los mecanismos posteriores de la enfermedad, como los de neurodegeneración.</li>
+</ul>
+<ul>
+<li><b>Multiplicidad.</b> Con un planteamiento coprimario cognitivo y funcional, en el que ambas variables deben alcanzar significación, <b>no hace falta ajustar el error de tipo I</b>; el precio es el error de tipo II y un tamaño muestral mayor. Cualquier reclamación adicional sobre variables secundarias exige orden jerárquico preespecificado.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: instrumentos de medida del desenlace; variables de eficacia en la demencia y en la fase prodrómica, con coprimarias, escala compuesta y variables secundarias; programa de biomarcadores en los tratamientos modificadores de la enfermedad) · ICH E9 (varias variables principales y variables subrogadas) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99, que cita la nota orientativa de Alzheimer como ejemplo del supuesto sin ajuste).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2024 — X-CELL (terapia celular veterinaria, perros) <span class="tag vet">VETERINARIO</span></h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Laboratorio con un producto innovador <b>X-CELL</b> (terapia celular para medicina regenerativa), principio activo no incluido en ningún medicamento veterinario autorizado, para una posible indicación de <b>regeneración de ligamentos en perros</b>. Quiere empezar un <b>ensayo clínico veterinario en España con perros</b> de varias clínicas.</div>
+<div class="ans"><h4>P1 · Solicitudes previas al ensayo clínico en perros y autoridad competente</h4>
+<p>El estudio se hace con perros atendidos en clínicas, es decir, en la <b>especie de destino</b> y como parte de <b>prácticas veterinarias normales</b>, para obtener una autorización de comercialización. Es un ensayo clínico en el sentido del Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, y queda fuera del Real Decreto 53/2013, que excluye de su ámbito los estudios veterinarios clínicos necesarios para obtener la autorización.</p>
+<p>Antes de empezar, el promotor presenta <b>dos solicitudes</b>:</p>
+<ul>
+<li><b>Calificación del medicamento.</b> Es la resolución de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) que reconoce a X-CELL como medicamento en fase de investigación clínica veterinaria, es decir, destinado a la investigación y el desarrollo, y fija su composición, las especies de destino y las indicaciones que se investigarán. Procede porque el principio activo de X-CELL no está incluido como tal en ningún medicamento veterinario registrado en España. Con la solicitud, el promotor aporta un resumen de los principales datos y pruebas y el plan de investigación clínica, y la presenta, como tarde, al mismo tiempo que la solicitud de autorización del ensayo.</li>
+<li><b>Autorización del ensayo.</b> Con el protocolo, el modelo de consentimiento informado de los dueños, el documento de aseguramiento del ensayo y, al ser un biológico, la declaración de cumplimiento del Protocolo de Nagoya.</li>
+</ul>
+<p>Los <b>estudios preliminares</b> del enunciado bastan para pedir la calificación si cubren lo esencial, porque la solicitud aporta un resumen de los datos disponibles y no un expediente completo. La extensión de la información depende de la novedad del medicamento, de los riesgos previsibles, de los conocimientos previos y de la indicación, de modo que en X-CELL, terapia celular con un principio activo nuevo, la exigencia es alta. Para un biológico no inmunológico, el resumen reúne:</p>
+<ul>
+<li>la calidad del producto: composición, método de fabricación, controles en proceso y del producto terminado disponibles y certificados de lotes, aunque sean piloto; los estudios de estabilidad no son obligatorios en esta fase;</li>
+<li>la información farmacológica y toxicológica disponible, la seguridad para el usuario y el riesgo medioambiental;</li>
+<li>datos de tolerancia en el perro;</li>
+<li>los datos preclínicos de eficacia y seguridad que avalen la pauta posológica propuesta.</li>
+</ul>
+<p>Lo que falte se completa antes con estudios preclínicos, cuya realización regula y autoriza el Real Decreto 53/2013. Si la AEMPS juzga insuficientes los datos, puede requerir documentación complementaria o aclaraciones, y la resolución desfavorable por esa insuficiencia se comunica antes al laboratorio para que alegue.</p>
+<p>La solicitud va a la autoridad competente del Estado miembro donde se realiza el ensayo. En España se presenta por la sede electrónica del Ministerio de Sanidad y se dirige a la AEMPS, cuyo Departamento de Medicamentos Veterinarios autoriza los ensayos y los productos en fase de investigación clínica. La Agencia admite a trámite en 15 días y resuelve en un máximo de 60 desde la solicitud válida, el mismo plazo que fija el Reglamento. Por tratarse de un biológico, el Ministerio de Agricultura, Pesca y Alimentación emite en 15 días un informe vinculante. La resolución del ensayo se comunica también a las comunidades autónomas donde se desarrolle.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre los medicamentos veterinarios (definición de ensayo clínico; solicitud ante la autoridad del Estado miembro donde se realiza; plazo de decisión) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (calificación del medicamento en fase de investigación clínica veterinaria, autorización del ensayo clínico, documentación, plazos, informe vinculante en biológicos, presentación electrónica) · Real Decreto 53/2013, por el que se establecen las normas básicas aplicables para la protección de los animales utilizados en experimentación y otros fines científicos (exclusión de los estudios veterinarios clínicos) · Real Decreto 1036/2026, por el que se aprueba el Estatuto de la AEMPS (funciones del Departamento de Medicamentos Veterinarios) · Documento de preguntas y respuestas de la AEMPS sobre medicamentos veterinarios en fase de investigación clínica, ensayos clínicos y estudios posautorización (documentación técnica de la calificación) · Guía de evaluación y autorización de estudios en animales del Ministerio de Agricultura, Pesca y Alimentación (estudios preclínicos).</div></div>
+<div class="ans"><h4>P2 · Segundo ensayo con el mismo medicamento en caballos</h4>
+<p>La resolución que califica X-CELL como medicamento en fase de investigación clínica veterinaria especifica las especies de destino, y se concedió para perros. El ensayo en caballos exige <b>dos solicitudes</b> a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS):</p>
+<ul>
+<li><b>Modificación de la calificación.</b> Incorporar el caballo supone la <b>inclusión de una nueva especie de destino</b>, que es una modificación de la calificación sujeta a autorización expresa de la AEMPS.</li>
+<li><b>Nueva solicitud de ensayo.</b> La autorización del ensayo fija las especies y categorías de animales de destino. Los cambios que afectan a las especies y categorías de animales de destino no se tratan como modificación del protocolo autorizado y se consideran objeto de una nueva solicitud de ensayo, de modo que el promotor presenta un expediente completo, con su protocolo, consentimiento informado, seguro y declaración de cumplimiento del Protocolo de Nagoya.</li>
+</ul>
+<p>Si los caballos del ensayo pueden destinarse al consumo humano, la autorización se condiciona a que ni ellos ni sus productos entren en la cadena alimentaria, salvo que la autoridad competente haya establecido un tiempo de espera adecuado. En caballos no destinados al consumo esa condición decae.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (contenido de la resolución de calificación; modificación de la calificación por inclusión de una nueva especie de destino; condiciones de autorización del ensayo; cambio de especie de destino como nueva solicitud de ensayo; documentación de la solicitud) · Reglamento (UE) 2019/6, sobre los medicamentos veterinarios (condición de la cadena alimentaria en la aprobación de los ensayos clínicos).</div></div>
+<div class="note"><b>Patrón que conviene fijar:</b> el Tema 15 en el EJ4 se reduce, casi siempre, a <b>«diseñe el ensayo confirmatorio»</b> (fase III aleatorizado, doble ciego, controlado; población representativa; comparador placebo/activo; duración según indicación; variable principal clínicamente relevante y análisis por ITT) y, en veterinaria, a la <b>solicitud del ensayo ante la AEMPS</b> (autorización del ensayo + calificación del MIV, 60 días, por especie de destino). El endpoint numérico exacto pertenece a la guía EMA de cada patología, no al tema.</div>
+<div class="src">
+<b>Fuentes.</b>
+<ul>
+<li><b>ICH E8(R1)</b> — General Considerations for Clinical Studies (fases; estudios confirmatorios): <a href="https://database.ich.org/sites/default/files/ICH_E8-R1_Guideline_Step4_2021_1006.pdf" rel="noopener" target="_blank">database.ich.org</a></li>
+<li><b>ICH E9</b> — Statistical Principles for Clinical Trials (sesgo, tamaño muestral, análisis intermedios, ITT/PP, parada): <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf" rel="noopener" target="_blank">database.ich.org</a></li>
+<li><b>ICH E6</b> — Good Clinical Practice (BPC de uso humano).</li>
+<li><b>Reglamento (UE) 2019/6</b> — medicamentos veterinarios (ensayo clínico y su aprobación): <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">eur-lex.europa.eu</a></li>
+<li><b>RD 1157/2021</b> — medicamentos veterinarios (arts. 68–70: autorización del ensayo, MIV, plazo 60 días): <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">boe.es</a></li>
+<li><b>VICH GL9</b> — Buenas Prácticas Clínicas veterinarias · <b>EMA/CVMP/EWP/81976/2010-Rev.1</b> — principios estadísticos para ensayos veterinarios (equivalente veterinario de ICH E9).</li>
+</ul>
+<b>Nota de alcance:</b> el <b>endpoint concreto</b> de cada caso (C-LDL, % de peso, escalas de Alzheimer) lo fija la <b>guía EMA de la patología</b> nombrada en cada enunciado; no forma parte del Tema 15 y aquí solo se indica el nivel esperado. Preguntas y respuestas correctas del EJ1 tomadas de la plantilla oficial (<code></code>); el año se muestra en cada tarjeta.
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P3:</b> diseño, variables, comparador y duración de los estudios pivotales según la guía de la EMA.
+</div>
+<div class="ans">
+<h4>P3 · Ensayos pivotales en artritis reumatoide: diseño, variables, comparador y duración</h4>
+<p>La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para la artritis reumatoide fija los elementos del programa confirmatorio:</p>
+<ul>
+<li><b>Número y población.</b> Al menos dos ensayos confirmatorios. Para una indicación general de artritis reumatoide de moderada a grave hacen falta datos en pacientes sin tratamiento previo con fármacos antirreumáticos modificadores de la enfermedad (FAME) y en pacientes con respuesta inadecuada a uno o más FAME, porque la población elegida delimita la indicación.</li>
+<li><b>Diseño.</b> Aleatorizado, doble ciego y de grupos paralelos, con placebo o comparador activo y medicación de rescate estandarizada. El placebo se mantiene poco tiempo por razones éticas, de 6 a 12 semanas en pacientes sin tratamiento previo y no más de 3 meses en pacientes con respuesta inadecuada, y después se cambia a tratamiento activo sin romper el ciego. En un ensayo de no inferioridad conviene incluir un brazo placebo para demostrar la sensibilidad del ensayo; si no se incluye, hay que justificarla.</li>
+<li><b>Comparador.</b> En pacientes sin tratamiento previo, el <b>metotrexato</b>, FAME de referencia: superioridad frente a él en monoterapia, o combinación con metotrexato frente a metotrexato con doble simulación. En pacientes con respuesta inadecuada, un comparador activo en al menos uno de los ensayos y el FAME convencional previo como tratamiento de base estable.</li>
+<li><b>Variable principal.</b> Un estado diana medido con un índice compuesto (DAS28-VSG o DAS28-PCR, SDAI o CDAI): la <b>remisión a los 3 a 6 meses</b> en pacientes sin tratamiento previo y la <b>baja actividad a los 3 o 6 meses</b> en pacientes con respuesta inadecuada. Los puntos de corte son DAS28 &lt; 2,6, SDAI ≤ 3,3 y CDAI ≤ 2,8 para la remisión, y DAS28 &lt; 3,2, SDAI ≤ 11 y CDAI ≤ 10 para la baja actividad. En pacientes que han fracasado con varios FAME biológicos de al menos dos clases puede aceptarse como variable principal la respuesta ACR20 en lugar de la baja actividad.</li>
+<li><b>Variables secundarias.</b> Las respuestas ACR20, ACR50 y ACR70; el daño estructural radiológico (puntuación de Sharp-van der Heijde); la función física (HAQ-DI); y la remisión o baja actividad con los otros índices. Como variables de apoyo, la proteína C reactiva, el dolor, la calidad de vida, la fatiga, la ecografía y la resonancia magnética.</li>
+<li><b>Duración.</b> Evaluaciones al inicio y como mínimo a 1, 3 y 6 meses. El mantenimiento de la eficacia se demuestra en un estudio aleatorizado de larga duración, con ciego y control activo durante 12 meses en total, y antes de la autorización debe haber datos de seguridad a 12 meses.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de la artritis reumatoide, CPMP/EWP/556/95 Rev. 2 (indicaciones, variables principales y secundarias, diseño de los ensayos confirmatorios, poblaciones, mantenimiento de la eficacia y seguridad a largo plazo) · ICH E10 (elección del grupo control).</div>
+</div>
+<h2 class="sec">5 · Control inverso: qué no responde todavía el modelo</h2>
+<p>Cada pregunta clasificada dentro del ámbito debe ser respondible con el modelo de examen del tema, anexo incluido. Tres no lo son:</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Qué pide</th><th>Propuesta</th></tr></thead>
+<tbody>
+<tr><td><code>2023·FV·95</code></td><td>Ensayos de fase 2 de <b>titulación o dosis escalonadas</b>: todos los sujetos empiezan con dosis bajas que se aumentan hasta la respuesta óptima o el acontecimiento adverso.</td><td>Falta la fuente: la ICH E4 sobre relación dosis-respuesta no está en la biblioteca local. Descargarla y añadir una línea en la fase 2, sustituyendo material.</td></tr>
+<tr><td><code>2024·MedVet·104</code></td><td><b>Consentimiento informado</b> del propietario en el ensayo clínico veterinario, responsabilidad del investigador.</td><td>La VICH GL9 está descargada. Cabe una cláusula en el apartado 1, junto a los sujetos del ensayo, sustituyendo texto.</td></tr>
+<tr><td><code>2022·FV·82</code></td><td><b>Ensayo clínico de bajo nivel de intervención</b> y sus condiciones.</td><td>La fuente local existe y está en la tabla del tema sin usar. Cabe una línea tras las tres condiciones del ensayo clínico.</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Cobertura del resto:</b> las otras 29 preguntas del ámbito son respondibles con el modelo vigente. Las ocho veterinarias nuevas y las de fases quedaron cubiertas por la ampliación de agosto de 2026 (progresión exploratorio-confirmatorio, dosis en fase 1 y cuerpo VICH en la introducción).</div>
+<h2 class="sec">6 · Reparto por tema: lo que sale del ámbito y quién lo cubre</h2>
+<p>Regla del dueño: cada pregunta descartada por pertenecer a otro tema se anota con su número y con el veredicto de si aquel modelo la cubre. <b>No se corrigen aquí.</b></p>
+<table>
+<thead><tr><th>Tema dueño</th><th>Preguntas</th><th>¿Lo cubre su modelo?</th></tr></thead>
+<tbody>
+<tr><td><b>16</b> — Metodología: diseños, error aleatorio, sesgos, placebo</td><td><code>2022·EvalCli·58</code>, <code>2023·EvalCli·57</code>, <code>2024·FV·83</code>, <code>2024·FV·84</code>, <code>2022A·FV·108</code>, <code>2024·EvalCli·61</code></td><td><span class="tag desc">LAGUNA</span> Sin modelo escrito. Hereda el contenido retirado del Tema 15.</td></tr>
+<tr><td><b>17</b> — Evaluación: variables, ITT, por protocolo, sensibilidad</td><td><code>2022·EvalCli·59</code>, <code>2023·EvalCli·58</code>, <code>2025·Garantías·45</code>, <code>2022·EvalCli·129</code>, <code>2024·EvalCli·59</code>, <code>2024·EvalCli·58</code></td><td><span class="tag desc">LAGUNA</span> Sin modelo escrito.</td></tr>
+<tr><td><b>18</b> — Subgrupos, multiplicidad, datos faltantes</td><td><code>2023·EvalCli·60</code>, <code>2024·EvalCli·60</code>, <code>2023·FV·113</code>, <code>2022A·EvalCli·106</code>, <code>2025·Garantías·46</code></td><td><span class="tag desc">LAGUNA</span> Sin modelo escrito.</td></tr>
+<tr><td><b>19</b> — Superioridad, no inferioridad, margen, adaptativos</td><td><code>2022·FV·85</code>, <code>2022A·EvalCli·107</code>, <code>2025·Garantías·47</code></td><td><span class="tag desc">LAGUNA</span> Sin modelo escrito. El Tema 15 conserva solo el enlace margen–tamaño muestral.</td></tr>
+<tr><td><b>20</b> — Inspecciones de ensayos clínicos e ICH E6</td><td><code>2022A·Insp·109</code>, <code>2023·Insp·113</code>, <code>2023·Insp·114</code>, <code>2023·Insp·116</code>, <code>2022·EvalCli·54</code></td><td><span class="tag prior">CUBIERTO</span> Tiene modelo escrito, con la ICH E6(R3) desarrollada.</td></tr>
+<tr><td><b>13 y 14</b> — Bases legales de la investigación (humana y veterinaria)</td><td><code>2022·EvalCli·57</code>, <code>2023·Insp·129</code>, <code>2024·Insp·111</code>, <code></code>, <code></code>, <code></code></td><td><span class="tag desc">LAGUNA</span> Sin modelo escrito. Aquí solo se retienen la resolución de la AEMPS y el dictamen del CEIm.</td></tr>
+<tr><td><b>35 y 51</b> — Preclínica humana; residuos veterinarios</td><td><code>2023·FV·94</code> (se incluye como frontera), <code>2023·MedVet·89</code></td><td><span class="tag sec">FUERA</span> Contenido de esos temas.</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Nota de revisión (agosto de 2026).</b> El informe se rehizo tras la ampliación del modelo.</div>
+<footer>
+Informe de examen · Tema 15 ETGOA · Ensayos clínicos: fases y consideraciones estadísticas · Análisis EJ1 (test) + modelo de respuesta EJ4 (caso práctico)
+</footer>
+</div>
+<script>
+function qz(b){var opts=b.parentNode;var correct=opts.querySelector('[data-correct]');
+if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(correct)correct.classList.add('revealed');}
+opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var card=b.parentNode;var opts=card.querySelector('.quiz-opts');
+opts.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body>
+</html>

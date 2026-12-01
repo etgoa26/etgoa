@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Diseños de solo casos: caso-cruzado y serie autocontrolada</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Tema 63 · ETGOA · Diseños de solo casos</span>
+<nav aria-label="Pasos" class="rail" id="rail"></nav>
+</header>
+<div class="titlerow"><span class="stepno num" id="stepno">00</span><h1 id="title">—</h1></div>
+<div class="card">
+<svg aria-label="Diseños de solo casos: caso-cruzado y serie autocontrolada" id="plot" role="img" viewbox="0 0 1000 360">
+<g class="lay" id="Lcco"><line stroke="#16283F" stroke-width="1.4" x1="160.0" x2="820.0" y1="300" y2="300"></line><line stroke="#16283F" x1="160.0" x2="160.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="160.0" y="322">-60</text><line stroke="#16283F" x1="270.0" x2="270.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="270.0" y="322">-50</text><line stroke="#16283F" x1="380.0" x2="380.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="380.0" y="322">-40</text><line stroke="#16283F" x1="490.0" x2="490.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="490.0" y="322">-30</text><line stroke="#16283F" x1="600.0" x2="600.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="600.0" y="322">-20</text><line stroke="#16283F" x1="710.0" x2="710.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="710.0" y="322">-10</text><line stroke="#16283F" x1="820.0" x2="820.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="820.0" y="322">0</text><text class="cap" text-anchor="middle" x="490.0" y="344">días antes del desenlace (día 0)</text><text font-size="13.5" x="60" y="77">caso 1</text><line stroke="#65788F" stroke-opacity=".6" stroke-width="3" x1="160.0" x2="820.0" y1="72" y2="72"></line><path d="M813.0,65 L827.0,79 M813.0,79 L827.0,65" stroke="#C0392B" stroke-width="3"></path><text font-size="13.5" x="60" y="123">caso 2</text><line stroke="#65788F" stroke-opacity=".6" stroke-width="3" x1="160.0" x2="820.0" y1="118" y2="118"></line><path d="M813.0,111 L827.0,125 M813.0,125 L827.0,111" stroke="#C0392B" stroke-width="3"></path><text font-size="13.5" x="60" y="169">caso 3</text><line stroke="#65788F" stroke-opacity=".6" stroke-width="3" x1="160.0" x2="820.0" y1="164" y2="164"></line><path d="M813.0,157 L827.0,171 M813.0,171 L827.0,157" stroke="#C0392B" stroke-width="3"></path><text font-size="13.5" x="60" y="215">caso 4</text><line stroke="#65788F" stroke-opacity=".6" stroke-width="3" x1="160.0" x2="820.0" y1="210" y2="210"></line><path d="M813.0,203 L827.0,217 M813.0,217 L827.0,203" stroke="#C0392B" stroke-width="3"></path><text font-size="13.5" x="60" y="261">caso 5</text><line stroke="#65788F" stroke-opacity=".6" stroke-width="3" x1="160.0" x2="820.0" y1="256" y2="256"></line><path d="M813.0,249 L827.0,263 M813.0,263 L827.0,249" stroke="#C0392B" stroke-width="3"></path><text fill="#C0392B" font-size="12.5" font-weight="600" style="fill:#C0392B" text-anchor="middle" x="820.0" y="40">desenlace</text></g>
+<g class="lay" id="Lvent"><rect fill="#B7791F" fill-opacity=".22" height="232" width="66.0" x="743.0" y="50"></rect><rect fill="#2B5FA8" fill-opacity=".16" height="232" width="66.0" x="413.0" y="50"></rect><text fill="#B7791F" font-size="12" font-weight="600" style="fill:#B7791F" text-anchor="middle" x="776.0" y="294">riesgo</text><text fill="#2B5FA8" font-size="12" font-weight="600" style="fill:#2B5FA8" text-anchor="middle" x="446.0" y="294">referencia</text></g>
+<g class="lay" id="Lexp"><rect fill="#6D4AA8" height="14" rx="7" width="18" x="767.0" y="65"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="756.0" y="111"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="437.0" y="111"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="426.0" y="203"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="778.0" y="249"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="261.0" y="249"></rect><rect fill="#6D4AA8" height="14" rx="7" width="18" x="182.0" y="28"></rect><text class="cap" x="208.0" y="40">toma del medicamento</text></g>
+<g class="lay" id="Lpares"><text fill="#0E7C66" font-size="13" font-weight="600" style="fill:#0E7C66" x="842.0" y="77">solo riesgo</text><text fill="#65788F" font-size="13" font-weight="600" style="fill:#65788F" x="842.0" y="123">las dos</text><text fill="#65788F" font-size="13" font-weight="600" style="fill:#65788F" x="842.0" y="169">ninguna</text><text fill="#2B5FA8" font-size="13" font-weight="600" style="fill:#2B5FA8" x="842.0" y="215">solo referencia</text><text fill="#0E7C66" font-size="13" font-weight="600" style="fill:#0E7C66" x="842.0" y="261">solo riesgo</text></g>
+<g class="lay" id="Lsccs"><line stroke="#16283F" stroke-width="1.4" x1="160.0" x2="817.0" y1="300" y2="300"></line><line stroke="#16283F" x1="160.0" x2="160.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="160.0" y="322">0</text><line stroke="#16283F" x1="268.0" x2="268.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="268.0" y="322">60</text><line stroke="#16283F" x1="376.0" x2="376.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="376.0" y="322">120</text><line stroke="#16283F" x1="484.0" x2="484.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="484.0" y="322">180</text><line stroke="#16283F" x1="592.0" x2="592.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="592.0" y="322">240</text><line stroke="#16283F" x1="700.0" x2="700.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="700.0" y="322">300</text><line stroke="#16283F" x1="808.0" x2="808.0" y1="300" y2="306"></line><text class="tick" text-anchor="middle" x="808.0" y="322">360</text><text class="cap" text-anchor="middle" x="487.6" y="344">días del periodo de observación de cada caso</text><text font-size="13.5" x="60" y="77">caso 1</text><rect fill="#2B5FA8" fill-opacity=".12" height="18" width="657.0" x="160.0" y="63"></rect><text font-size="13.5" x="60" y="123">caso 2</text><rect fill="#2B5FA8" fill-opacity=".12" height="18" width="657.0" x="160.0" y="109"></rect><text font-size="13.5" x="60" y="169">caso 3</text><rect fill="#2B5FA8" fill-opacity=".12" height="18" width="657.0" x="160.0" y="155"></rect><text font-size="13.5" x="60" y="215">caso 4</text><rect fill="#2B5FA8" fill-opacity=".12" height="18" width="657.0" x="160.0" y="201"></rect><text font-size="13.5" x="60" y="261">caso 5</text><rect fill="#2B5FA8" fill-opacity=".12" height="18" width="657.0" x="160.0" y="247"></rect></g>
+<g class="lay" id="Lsccsv"><rect fill="#B7791F" fill-opacity=".55" height="18" width="75.60000000000002" x="268.0" y="63"></rect><path d="M268.0,59 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><path d="M288.0,65 L302.0,79 M288.0,79 L302.0,65" stroke="#C0392B" stroke-width="3"></path><text fill="#B7791F" font-size="13" font-weight="600" style="fill:#B7791F" x="833.0" y="77">en riesgo</text><rect fill="#B7791F" fill-opacity=".55" height="18" width="75.60000000000002" x="376.0" y="109"></rect><path d="M376.0,105 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><path d="M693.0,111 L707.0,125 M693.0,125 L707.0,111" stroke="#C0392B" stroke-width="3"></path><text fill="#2B5FA8" font-size="13" font-weight="600" style="fill:#2B5FA8" x="833.0" y="123">en control</text><rect fill="#B7791F" fill-opacity=".55" height="18" width="75.60000000000002" x="520.0" y="155"></rect><path d="M520.0,151 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><path d="M540.0,157 L554.0,171 M540.0,171 L554.0,157" stroke="#C0392B" stroke-width="3"></path><text fill="#B7791F" font-size="13" font-weight="600" style="fill:#B7791F" x="833.0" y="169">en riesgo</text><rect fill="#B7791F" fill-opacity=".55" height="18" width="75.60000000000002" x="214.0" y="201"></rect><path d="M214.0,197 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><path d="M477.0,203 L491.0,217 M477.0,217 L491.0,203" stroke="#C0392B" stroke-width="3"></path><text fill="#2B5FA8" font-size="13" font-weight="600" style="fill:#2B5FA8" x="833.0" y="215">en control</text><rect fill="#B7791F" fill-opacity=".55" height="18" width="75.60000000000002" x="664.0" y="247"></rect><path d="M664.0,243 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><path d="M333.0,249 L347.0,263 M333.0,263 L347.0,249" stroke="#C0392B" stroke-width="3"></path><text fill="#2B5FA8" font-size="13" font-weight="600" style="fill:#2B5FA8" x="833.0" y="261">en control</text><path d="M610.0,33 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><text class="cap" x="622.0" y="34">vacunación</text><rect fill="#B7791F" fill-opacity=".55" height="12" width="22" x="718.0" y="25"></rect><text class="cap" x="746.0" y="35">42 días de riesgo</text></g>
+<g class="lay" id="Lpre"><rect fill="#65788F" fill-opacity=".55" height="18" width="25.19999999999999" x="242.8" y="63"></rect><rect fill="#65788F" fill-opacity=".55" height="18" width="25.19999999999999" x="350.8" y="109"></rect><rect fill="#65788F" fill-opacity=".55" height="18" width="25.19999999999999" x="494.8" y="155"></rect><rect fill="#65788F" fill-opacity=".55" height="18" width="25.19999999999999" x="188.8" y="201"></rect><rect fill="#65788F" fill-opacity=".55" height="18" width="25.200000000000045" x="638.8" y="247"></rect><rect fill="#65788F" fill-opacity=".55" height="12" width="22" x="214.0" y="25"></rect><text class="cap" x="242.0" y="35">ventana previa a la exposición</text></g>
+</svg>
+</div>
+<div class="grid">
+<div class="prose" id="prose"></div>
+<div class="side">
+<div class="chips" id="chips"></div>
+<div class="legend"><i>dato ilustrativo</i><i class="c">sale del cálculo</i></div>
+</div>
+</div>
+<footer>
+<button class="ctl" id="prev">← Anterior</button>
+<button class="ctl primary" id="next">Siguiente →</button>
+<button class="ctl" id="play">Reproducir</button>
+<button class="ctl" id="reset">Reiniciar</button>
+<button class="ctl fu" id="btnfu">Fuentes (8)</button>
+<span class="hint">← → · espacio · inicio/fin</span>
+</footer>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FICHA={"id": "solo-casos", "steps": [{"t": "Cada caso, su propio control", "p": "<p>En los diseños de solo casos no hay grupo de comparación: los únicos sujetos son los casos, y la historia de exposición de cada uno le sirve de propio control. La comparación se hace dentro de la misma persona, entre momentos distintos.</p><p>Así desaparece la confusión por todo lo que <b>no cambia en el tiempo</b>: sexo, factores genéticos o socioeconómicos, enfermedades crónicas. Encajan con <b>exposiciones transitorias</b> y <b>desenlaces agudos</b>.</p>", "on": ["Lcco"], "r": [1]}, {"t": "Caso-cruzado: anclado en el desenlace", "p": "<p>El caso-cruzado parte del desenlace y mira hacia atrás. Compara la exposición en una <b>ventana de riesgo</b> justo antes del acontecimiento con la de una o varias <b>ventanas de referencia</b> anteriores del mismo paciente.</p><p>Si el medicamento se tomó más a menudo justo antes del desenlace que en los periodos de referencia, la asociación queda apoyada.</p>", "on": ["Lcco", "Lvent", "Lexp"], "r": [2]}, {"t": "Solo informan los pares discordantes", "p": "<p>Cada caso aporta un par de ventanas. Los casos expuestos en las dos, o en ninguna, no dicen nada sobre el efecto; la información está en los <b>discordantes</b>.</p><p>Con 200 casos, 24 se expusieron solo en la ventana de riesgo y 9 solo en la de referencia: razón de ventajas apareada <b>24 / 9 = 2,7</b>. Es el análisis de un casos y controles emparejado, y se ajusta con regresión logística condicional.</p>", "on": ["Lcco", "Lvent", "Lexp", "Lpares"], "r": [2, 8]}, {"t": "Serie de casos autocontrolada: anclada en la exposición", "p": "<p>La serie de casos autocontrolada parte de la exposición. El periodo de observación de cada caso se divide en <b>ventanas de riesgo</b>, aquí los 42 días que siguen a una vacunación, y una <b>ventana de control</b> con el resto del tiempo.</p><p>Se desarrolló sobre todo para las vacunas. Su lógica es la de una cohorte, con tiempo-persona en el denominador, pero dentro de cada caso.</p>", "on": ["Lsccs", "Lsccsv"], "r": [3, 4]}, {"t": "La incidencia relativa", "p": "<p>La serie estima una <b>incidencia relativa</b>: la tasa de acontecimientos en las ventanas de riesgo dividida por la de las ventanas de control.</p><p>Con 100 casos seguidos un año, 25 acontecimientos caen en los 4.200 días-persona de riesgo y 75 en los 32.300 de control: <b>(25 / 4.200) / (75 / 32.300) = 2,6</b>. La tasa en las seis semanas posteriores a la vacuna es dos veces y media la del resto del año.</p>", "on": ["Lsccs", "Lsccsv"], "r": [4, 8]}, {"t": "Los supuestos y la ventana previa", "p": "<p>La serie descansa en tres supuestos:</p><ul><li><b>Independencia:</b> un acontecimiento no altera la aparición del siguiente.</li><li><b>Seguimiento intacto:</b> el acontecimiento no acorta la observación, como lo haría una muerte.</li><li><b>Exposición ajena al desenlace:</b> el acontecimiento no cambia la probabilidad de exponerse.</li></ul><p>El tercero es el que más limita, porque quien acaba de sufrir el acontecimiento puede aplazar la vacuna. Si el efecto es pasajero, se añade una <b>ventana previa a la exposición</b> que lo aísla.</p>", "on": ["Lsccs", "Lsccsv", "Lpre"], "r": [4]}, {"t": "Cuándo no sirven", "p": "<p>El autocontrol elimina lo constante, pero no lo que varía dentro de la misma persona. Quedan tres límites:</p><ul><li><b>Confusores cambiantes:</b> la propia indicación, como una infección que motiva el tratamiento y eleva por sí misma el riesgo, sigue exigiendo control.</li><li><b>Fecha del desenlace:</b> el diseño depende del orden temporal, y sin una fecha de inicio precisa no puede aplicarse.</li><li><b>Exposiciones crónicas:</b> sin periodos claros con y sin exposición, no hay ventanas que comparar.</li></ul>", "on": ["Lsccs", "Lsccsv", "Lpre"], "dim": ["Lsccs", "Lsccsv", "Lpre"], "r": [5, 6, 7, 2, 1], "ex": "Examen 2022A, pregunta 104: es falso que los diseños autocontrolados sean especialmente eficientes con eventos o exposiciones crónicos; las variables personales que no cambian quedan ajustadas por diseño, y el caso-cruzado se analiza con regresión logística condicional. Tema 63, apartado 2.4 del modelo."}], "chips": [["Controla", "lo constante en el tiempo", "dato", 0], ["Caso-cruzado", "anclado en el desenlace", "dato", 1], ["Pares discordantes", "24 frente a 9", "dato", 2], ["OR apareada", "2,7", "calc", 2], ["Serie autocontrolada", "anclada en la exposición", "dato", 3], ["Incidencia relativa", "2,6", "calc", 4]], "fuentes": [[1, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.1, diseños de solo casos)", "«Case-only designs are designs in which cases are the only subjects; they reduce confounding by using the exposure and outcome history of each case as its own control, thereby eliminating confounding by characteristics that are constant over time, such as sex, socio-economic factors, genetic factors or chronic diseases. They are also best suited to studying transient exposures in relation to acute outcomes. (…) These are split into outcome-anchored (case-crossover, case-time-control and case-case-time control) and exposure-anchored (self-controlled case series and self-controlled risk interval)»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.2, caso-cruzado)", "«The case-crossover (CCO) design compares the risk of exposure in a time period prior to an outcome, with that in an earlier reference time-period, or set of time periods, to examine the effect of transient exposures on acute events (…) the CCO design adequately performs in studies of acute outcomes with abrupt onsets and exposures characterised as transient with immediate effects.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3, origen de la serie autocontrolada)", "«The self-controlled case-series design (SCCS) and the self-controlled risk interval (SCRI) method were initially developed more specifically for vaccine studies»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [4, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, serie de casos autocontrolada)", "«SCCS estimate a relative incidence, that is, incidence rates within the risk window(s) after exposure relative to incidence rates within the control window(s). (…) Three assumptions of the SCCS are that 1) events arise independently within individuals (e.g., fractures do not affect the occurrence of a subsequent fracture), 2) events do not influence subsequent follow-up, and 3) the event itself does not affect the chance of being exposed. (…) The third assumption is generally the most limiting one, but where the event only temporarily affects the chance of exposure, additional ‘pre-exposure’ windows can be included»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [5, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, confusores que varían en el tiempo)", "«but potential confounders that vary over time e.g., confounding by indication, within the same persons still need to be controlled for.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [6, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, confusión por indicación dependiente del tiempo)", "«with roxithromycin, a macrolide antibiotic, as the comparator, and upper respiratory infection, a transient risk factor for VTE, representing time-dependent confounding by indication.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [7, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 5.2, fecha de inicio del desenlace)", "«The accurate date of onset is particularly important for studies relying upon timing of exposure and outcome such as in the self-controlled designs (see Chapter 4.2.3).»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [8, "Cálculo propio: caso-cruzado y serie de casos autocontrolada", "Caso-cruzado ilustrativo con 200 casos de un desenlace agudo, una ventana de riesgo de los 7 días previos y una ventana de referencia de 7 días un mes antes. Expuestos solo en la ventana de riesgo: 24; solo en la de referencia: 9; en las dos o en ninguna: 167. La razón de ventajas apareada se calcula con los pares discordantes: 24 / 9 = 2,67. Serie de casos autocontrolada ilustrativa con 100 casos observados 365 días, una vacunación por caso y una ventana de riesgo de 42 días tras ella. Acontecimientos: 25 en la ventana de riesgo (100 × 42 = 4.200 días-persona) y 75 en la de control (100 × 323 = 32.300 días-persona). Incidencia relativa = (25 / 4.200) / (75 / 32.300) = 0,005952 / 0,002322 = 2,56.", ""]]};</script>
+<script>
+(function{
+  "use strict";
+  var D=window.FICHA, $=function(id){return document.getElementById(id);};
+  var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
+  var LAYERS=[].slice.call(document.querySelectorAll('#plot g.lay')).map(function(g){return g.id;});
+  var i=0, timer=null;
+  // magnitudes
+  var chipsEl=$("chips");
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<div class="chip" data-kind="'+c[2]+'"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join("");
+  var chipNodes=chipsEl.querySelectorAll(".chip");
+  // fuentes
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=f[3]==="";
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrirFuentes(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
+  // raíl
+  var rail=$("rail");
+  rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
+  function render{
+    var s=STEPS[i];
+    $("stepno").textContent=String(i).padStart(2,"0");
+    $("title").textContent=s.t;
+    var h=(s.p.charAt(0)==="<"?s.p:"<p>"+s.p+"</p>");
+    if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
+    if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
+    $("prose").innerHTML=h;
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    LAYERS.forEach(function(id){
+      var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
+    });
+    chipNodes.forEach(function(el,k){ el.classList.toggle("on", i>=CHIPS[k][3]); });
+    rail.querySelectorAll("button").forEach(function(b,k){ b.setAttribute("aria-current",k===i?"true":"false"); b.classList.toggle("done",k<i); });
+    document.body.classList.toggle("dense", !!s.dense);
+    $("prev").disabled=(i===0); $("next").disabled=(i===STEPS.length-1);
+    // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
+    try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
+  }
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
+  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function{stop; go(i+1);});
+  $("prev").addEventListener("click",function{stop; go(i-1);});
+  $("play").addEventListener("click",play);
+  $("reset").addEventListener("click",function{stop; go(0);});
+  document.addEventListener("keydown",function(e){
+    if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
+    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+  });
+  var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
+  render;
+});
+</script>
+</body>
+</html>

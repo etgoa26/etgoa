@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema de repaso — Tema 69 ETGOA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 850px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .quiz-section { margin: 40px auto 0; max-width: 1100px; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+</style></head>
+<body>
+<h1>🏭 Tema 69 · Normas de Correcta Fabricación (NCF) en la UE</h1>
+<div class="subtitle">Medicamentos de uso humano y veterinarios · <b>requisitos básicos</b> · consideraciones específicas para <b>radiofármacos</b> y <b>medicamentos de uso humano en investigación</b> — Dir. (UE) 2017/1572, Reg. Delegado (UE) 2017/1569, Reg. (UE) 2019/6, Reg. Ejec. (UE) 2025/2091, EudraLex Vol. 4 (Partes I/II, Anexo 3) y Vol. 10</div>
+<div class="flow-bar">
+<span class="flow-step">I · NCF: concepto y arquitectura (~12')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II · Requisitos básicos (~22')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III · Radiofármacos (~11')</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV · En investigación (~9')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_69.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 40 preguntas reales, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">I · Las NCF: concepto, ámbito y arquitectura UE</div>
+<div class="card c-blue"><div class="card-header">🏭 ¿Qué son las NCF?</div><div class="card-body">
+<b>Normas de Correcta Fabricación (NCF / GMP)</b>: parte de la <b>garantía de calidad</b> que asegura que los medicamentos se <span class="hl">elaboran, importan y controlan sistemáticamente</span> conforme a las normas de calidad para su uso.
+    <ul>
+<li>La <b>exigencia jurídica</b> nace de la legislación; el <b>«cómo» técnico</b>, de la guía EudraLex.</li>
+<li>Presupuesto de la <b>autorización de fabricación</b> (Directiva 2001/83/CE).</li>
+</ul>
+</div></div>
+<div class="card c-blue"><div class="card-header">🌍 Ámbito de aplicación</div><div class="card-body">
+<ul>
+<li>Todas las operaciones <b>sujetas a autorización</b>, incluido lo destinado <b>solo a exportación</b>.</li>
+<li>Importados de terceros países: fabricados con normas <span class="hl2">al menos equivalentes</span> a las de la UE.</li>
+<li><b>Mismo estándar</b> humano y veterinario (ajustes en anexos veterinarios).</li>
+</ul>
+<div class="mnem"><b>Clave:</b> exportación pura ≠ excepción → <b>también</b> exige NCF.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">📚 Marco normativo por sector</div><div class="card-body">
+<div class="kv"><span class="k">Humano</span><span class="v"><b>Dir. (UE) 2017/1572</b> (deroga Dir. 2003/94/CE) sobre Dir. 2001/83/CE</span></div>
+<div class="kv"><span class="k">En investigación</span><span class="v"><b>Reg. Delegado (UE) 2017/1569</b> (complementa Reg. (UE) 536/2014)</span></div>
+<div class="kv"><span class="k">Veterinario</span><span class="v"><b>Reg. (UE) 2019/6</b> + <b>Reg. Ejec. (UE) 2025/2091</b> (aplicable 16-jul-2026) y 2025/2154 (API)</span></div>
+<div class="kv"><span class="k">España</span><span class="v"><b>RD 824/2010</b></span></div>
+<div class="kv"><span class="k">Técnico común</span><span class="v"><b>EudraLex Vol. 4</b> + <b>ICH</b></span></div>
+</div></div>
+<div class="card c-cyan"><div class="card-header">🧱 Arquitectura de EudraLex Vol. 4</div><div class="card-body">
+<ul>
+<li><b>Parte I</b> — requisitos básicos de fabricación de medicamentos (<b>9 capítulos</b>).</li>
+<li><b>Parte II</b> — NCF de <b>principios activos</b> (materiales de partida; base ICH Q7).</li>
+<li><b>Parte III</b> — documentos relacionados (ICH Q9/Q10…).</li>
+<li><b>Anexos</b> — áreas específicas: estériles (A1), <span class="hl3">radiofármacos (A3)</span>, biológicos (A2), <span class="hl3">en investigación (casilla A13 = directrices Comisión 2017)</span>…</li>
+</ul>
+<div class="mnem"><b>Varios anexos a la vez:</b> p. ej. radiofármaco estéril = Anexo 1 + Anexo 3.</div>
+</div></div>
+<div class="section-divider">II · Requisitos básicos (Parte I y II)</div>
+<div class="card c-purple full"><div class="card-header">🗂️ Los nueve capítulos de la Parte I</div><div class="card-body">
+    Cada capítulo se encabeza por un <b>principio</b> (objetivo de calidad) + su detalle. Comunes a <b>todo medicamento</b>.
+    <table class="via-table">
+<tr><th>#</th><th>Capítulo</th><th>Idea fuerza</th></tr>
+<tr><td>1</td><td><b>Sistema de Calidad Farmacéutica (SCF)</b></td><td>Vertebra todo; incorpora NCF + gestión de riesgos; modelo ICH Q10 (<i>opcional</i>)</td></tr>
+<tr><td>2</td><td>Personal</td><td>Suficiente y cualificado; funciones, organigrama, formación, higiene</td></tr>
+<tr><td>3</td><td>Locales y equipos</td><td>Diseño que evite error y contaminación cruzada; cualificación/validación</td></tr>
+<tr><td>4</td><td>Documentación</td><td>Integridad de datos; permite reconstruir cada lote</td></tr>
+<tr><td>5</td><td>Producción</td><td>Procedimientos preestablecidos; validación</td></tr>
+<tr><td>6</td><td>Control de calidad</td><td><b>Independiente</b> de producción; muestras de referencia</td></tr>
+<tr><td>7</td><td>Actividades externalizadas</td><td>Contrato escrito; no subcontratar sin permiso</td></tr>
+<tr><td>8</td><td>Reclamaciones y retirada</td><td>Retirada <b>rápida y permanente</b>; avisar a la autoridad</td></tr>
+<tr><td>9</td><td>Autoinspección</td><td>Parte del SCF; genera CAPA</td></tr>
+</table>
+<div class="mnem"><b>Mnemotecnia:</b> «<b>S</b>istema, <b>P</b>ersonal, <b>I</b>nstalaciones, <b>D</b>ocumentación, <b>P</b>roducción, <b>C</b>ontrol, <b>S</b>ubcontratación, <b>R</b>eclamaciones, <b>A</b>utoinspección» → <b>SP-IDP-CSRA</b>.</div>
+</div></div>
+<div class="card c-purple"><div class="card-header">⏳ Conservación (Parte I)</div><div class="card-body">
+<div class="kv"><span class="k">Doc. de lote</span><span class="v"><span class="hl2">1 año</span> tras caducidad <b>o</b> <span class="hl2">5 años</span> desde certificación QP — <b>el mayor</b></span></div>
+<div class="kv"><span class="k">Muestra producto</span><span class="v"><b>referencia y retención</b>: <span class="hl">1 año</span> tras caducidad</span></div>
+<div class="kv"><span class="k">Muestra mat. partida</span><span class="v">solo <b>referencia</b>: <span class="hl">2 años</span> desde liberación del medicamento</span></div>
+<div class="mnem"><b>1/5 · 1 · 2:</b> doc. lote (1 ó 5, el mayor) · producto terminado, <b>referencia y retención</b> (1) · materia partida, solo <b>referencia</b> (2).</div>
+</div></div>
+<div class="card c-purple"><div class="card-header">✅ Lo que no puede faltar de la Parte I</div><div class="card-body">
+<ul>
+<li><b>Revisión de la calidad del producto (cap. 1)</b>: <b>anual</b>; lotes fuera de especificación, desviaciones, cambios, variaciones, estabilidad, devoluciones/reclamaciones/retiradas, cualificación de equipos, contratos.</li>
+<li><b>Instalaciones dedicadas (cap. 3)</b>: riesgo no controlable, evaluación toxicológica (<b>betalactámicos</b>) o límites de residuos no determinables por método validado.</li>
+<li><b>Persona cualificada (QP)</b>: ningún lote se vende ni suministra antes de su certificación.</li>
+<li>Los <b>principios activos</b> tienen su propio cuerpo de requisitos en la <b>Parte II</b> → tema 74.</li>
+</ul>
+</div></div>
+<div class="card c-purple full"><div class="card-header">🔬 Muestra de <i>referencia</i> vs. muestra de <i>retención</i> (Anexo 19)</div><div class="card-body">
+<div class="kv"><span class="k">La clave</span><span class="v">Dos finalidades: <b>analizar</b> (referencia) frente a <b>identificar</b> (retención)</span></div>
+<div class="kv"><span class="k">Referencia</span><span class="v">De <b>material de partida, acondicionamiento y producto terminado</b>; tamaño para <span class="hl">2</span> tandas completas de controles; fuera del EEE solo si hay acuerdo de reconocimiento mutuo</span></div>
+<div class="kv"><span class="k">Retención</span><span class="v">Solo producto terminado, <b>unidad completamente acondicionada</b>; una por cada operación de acondicionamiento; <b>siempre dentro del EEE</b></span></div>
+<div class="kv"><span class="k">Plazos</span><span class="v">Producto terminado: <span class="hl">1 año</span> tras caducidad (<b>las dos igual</b>) · Materia prima: <span class="hl">2 años</span> desde la liberación del medicamento (salvo disolventes, gases y agua)</span></div>
+<div class="kv"><span class="k">Ojo</span><span class="v">En producto terminado suelen ser <b>intercambiables</b> (misma presentación), pero no son el mismo concepto. En <b>principio activo</b> solo hay retención: <span class="hl2">1 año</span> tras caducidad <b>o</b> <span class="hl2">3 años</span> tras distribución, el mayor</span></div>
+<div class="mnem"><b>Analizar / mirar:</b> si la duda es de <i>calidad</i> → referencia; si es de <i>presentación</i> → retención.</div>
+<div class="kv"><span class="k">Desarrollo</span><span class="v">Anexo didáctico del modelo de examen (con casos resueltos)</span></div>
+</div></div>
+<div class="section-divider">III · Consideraciones específicas para radiofármacos (Anexo 3)</div>
+<div class="card c-amber"><div class="card-header">☢️ Ámbito del Anexo 3</div><div class="card-body">
+    Se fabrican conforme a Partes I y II; el anexo añade lo <b>específico</b>.
+    <ul>
+<li><b>Sujetos</b>: fabricantes industriales, Centros/Institutos Nucleares y Centros PET.</li>
+<li><b>Productos</b>: radiofármacos, <b>PET</b>, precursores radiactivos, <b>generadores de radionucleidos</b>.</li>
+<li><span class="hl2">Actividad NO cubierta</span>: la <b>preparación</b> en radiofarmacias (hospital/ciertas farmacias) a partir de generadores y equipos reactivos <b>ya autorizados</b> — salvo requisito nacional.</li>
+<li>Regla: la frontera está en la <b>actividad</b>, no en el producto — <b>fabricar</b> el generador entra; <b>usarlo</b> para la dosis del paciente, no.</li>
+</ul>
+</div></div>
+<div class="card c-amber"><div class="card-header">🛡️ Doble protección + instalaciones</div><div class="card-body">
+    Proteger el <b>producto</b> (contaminación) <b>y</b> al operario/ambiente (radiación) → QA crucial.
+    <ul>
+<li>Personal con <b>competencia en protección radiológica</b>; QP responsable global de la liberación.</li>
+<li>Áreas controladas, instalaciones <b>autónomas dedicadas</b>.</li>
+<li><span class="hl">Presión de aire menor</span> donde el producto se expone (contener partículas) + barreras/esclusas como sumideros.</li>
+</ul>
+</div></div>
+<div class="card c-amber"><div class="card-header">🧫 Estériles, registros y liberación</div><div class="card-body">
+<div class="kv"><span class="k">Sistemas cerrados</span><span class="v">grado <span class="hl3">C</span> («hot-cell»)</span></div>
+<div class="kv"><span class="k">Aséptico</span><span class="v">grado <span class="hl3">A</span> (parenterales → Anexo 1)</span></div>
+<div class="kv"><span class="k">Registros</span><span class="v"><span class="hl2">≥3 años</span> (salvo norma nacional)</span></div>
+<div class="kv"><span class="k">Liberación</span><span class="v"><b>Liberación por etapas</b> (2 o más fases) por semivida corta: <b>persona designada</b> evalúa doc. de lote → transporte en cuarentena; la <b>QP certifica condicionalmente</b> antes del uso y <b>definitivamente</b> al obtener todos los resultados</span></div>
+<div class="kv"><span class="k">No confundir</span><span class="v">No es <b>RTRT</b> ni <b>liberación paramétrica</b> (Anexo 17): allí los datos del proceso <b>sustituyen</b> al ensayo; aquí el ensayo se hace igual y solo se adelanta el <b>uso</b></span></div>
+<div class="mnem"><b>C–A:</b> cerrado = grado C (hot-cell) · aséptico = grado A. Radiofármaco en EC → <b>+ directrices de medicamentos en investigación</b> (antiguo Anexo 13).</div>
+</div></div>
+<div class="section-divider">IV · Consideraciones específicas para medicamentos de uso humano en investigación</div>
+<div class="card c-green"><div class="card-header">🧪 Marco y ámbito</div><div class="card-body">
+<b>Reg. Delegado (UE) 2017/1569</b> (complementa Reg. (UE) 536/2014) + <b>directrices detalladas de la Comisión</b> (EudraLex Vol. 10, sustituyen al Anexo 13).
+    <div class="kv"><span class="k">SÍ aplican a</span><span class="v"><span class="hl3">fabricación o importación</span> de medicamentos en investigación de uso humano</span></div>
+<div class="kv"><span class="k">NO aplican a</span><span class="v">ATMP en investigación · <b>reconstitución</b> · procesos del art. 61.5 Reg. 536/2014</span></div>
+<div class="mnem"><b>Trampa de examen:</b> las directrices cubren la <b>importación</b>, <b>no</b> la reconstitución.</div>
+</div></div>
+<div class="card c-green"><div class="card-header">📑 Particularidades frente al medicamento autorizado</div><div class="card-body">
+<ul>
+<li>Referencia: <b>Expediente de Especificación del Medicamento</b> (PSF), no el de la AC; especificaciones/proceso pueden cambiar durante el desarrollo (con trazabilidad).</li>
+<li>Importados: control analítico en la UE <b>no obligatorio</b>; la <b>QP verifica</b> equivalencia y certifica cada lote.</li>
+<li><b>Enmascaramiento</b>: cuidado especial durante/después + desenmascaramiento de emergencia.</li>
+<li>Validación graduada según <b>fase de desarrollo</b>.</li>
+</ul>
+</div></div>
+<div class="card c-green"><div class="card-header">⏳ Conservación (en investigación)</div><div class="card-body">
+<div class="kv"><span class="k">PSF + doc. lote</span><span class="v"><span class="hl2">≥5 años</span> tras fin/interrupción del <b>último ensayo</b></span></div>
+<div class="kv"><span class="k">Muestras</span><span class="v"><span class="hl">≥2 años</span> tras fin del último ensayo (mat. partida: 2 años tras liberación)</span></div>
+<div class="kv"><span class="k">Certif. QP</span><span class="v">a disposición <span class="hl2">≥5 años</span> tras fin del ensayo</span></div>
+<div class="mnem"><b>5–2 (EC):</b> documentación 5 años · muestras 2 años — referidos al <b>último ensayo</b>.</div>
+</div></div>
+<div class="full card c-slate"><div class="card-header">🎯 Conclusión visual</div><div class="card-body">
+<ul>
+<li><b>Un sistema único:</b> requisitos básicos comunes (Parte I 9 capítulos + Parte II) idénticos para <b>humano y veterinario</b>.</li>
+<li>Las <b>consideraciones específicas</b> (radiofármacos, en investigación) <b>no derogan</b> la base: la adaptan.</li>
+<li><b>Radiofármacos:</b> doble protección, grados C/A, liberación en 2 fases (semivida corta).</li>
+<li><b>En investigación:</b> PSF en lugar de AC, plazos referidos al ensayo, enmascaramiento.</li>
+</ul>
+</div></div>
+</div>
+<p class="footer">Tema 69 · ETGOA · Tercer ejercicio — Esquema de repaso visual + autoevaluación EJ1/EJ4. Fuentes verificadas en Trazabilidad_Tema_69.html.</p>
+<script>
+function ans(btn){
+  var box = btn.parentElement;
+  if(box.dataset.done) return;
+  var correct = box.dataset.correct;
+  box.dataset.done = "1";
+  box.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
+  if(btn.dataset.opt === correct){ btn.classList.add('correct'); }
+  else {
+    btn.classList.add('wrong');
+    var ok = box.querySelector('button[data-opt="'+correct+'"]');
+    if(ok) ok.classList.add('revealed');
+  }
+}
+function rst(rb){
+  var box = rb.previousElementSibling;
+  delete box.dataset.done;
+  box.querySelectorAll('button').forEach(function(b){
+    b.disabled = false; b.classList.remove('correct','wrong','revealed');
+  });
+}
+</script>
+<script>
+/* RESCATE-JS */
+function qz(b){var o=b.parentNode;if(o.getAttribute('data-done'))return;o.setAttribute('data-done','1');
+var c=o.querySelector('[data-correct]');if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(c)c.classList.add('revealed');}o.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var o=b.parentNode.querySelector('.quiz-opts');o.removeAttribute('data-done');
+o.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body></html>

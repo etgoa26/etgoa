@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Frecuencia y asociación: del tiempo-persona a la razón de ventajas</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Tema 63 · ETGOA · Medidas de frecuencia y de asociación</span>
+<nav aria-label="Pasos" class="rail" id="rail"></nav>
+</header>
+<div class="titlerow"><span class="stepno num" id="stepno">00</span><h1 id="title">—</h1></div>
+<div class="card">
+<svg aria-label="Frecuencia y asociación: del tiempo-persona a la razón de ventajas" id="plot" role="img" viewbox="0 0 1000 440">
+<g class="lay" id="Leje"><line stroke="#16283F" stroke-width="1.4" x1="170" x2="820" y1="345" y2="345"></line><line stroke="#16283F" x1="170" x2="170" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="170" y="368">0</text><line stroke="#16283F" x1="300" x2="300" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="300" y="368">1</text><line stroke="#16283F" x1="430" x2="430" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="430" y="368">2</text><line stroke="#16283F" x1="560" x2="560" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="560" y="368">3</text><line stroke="#16283F" x1="690" x2="690" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="690" y="368">4</text><line stroke="#16283F" x1="820" x2="820" y1="345" y2="351"></line><text class="tick" text-anchor="middle" x="820" y="368">5</text><text class="cap" text-anchor="middle" x="495.0" y="392">años de seguimiento</text><text class="cap" x="60" y="40">persona</text><text class="cap" text-anchor="middle" x="890" y="40">años-persona</text></g>
+<g class="lay" id="Lper"><text font-size="15" font-weight="600" x="70" y="75">A</text><circle cx="170" cy="70" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="170" x2="820" y1="70" y2="70"></line><line stroke="#16283F" stroke-width="2" x1="820" x2="820" y1="62" y2="78"></line><text font-size="15" font-weight="600" x="70" y="121">B</text><circle cx="170" cy="116" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="170" x2="560" y1="116" y2="116"></line><path d="M553,109 L567,123 M553,123 L567,109" stroke="#C0392B" stroke-width="3"></path><text font-size="15" font-weight="600" x="70" y="167">C</text><circle cx="300" cy="162" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="300" x2="820" y1="162" y2="162"></line><line stroke="#16283F" stroke-width="2" x1="820" x2="820" y1="154" y2="170"></line><text font-size="15" font-weight="600" x="70" y="213">D</text><circle cx="170" cy="208" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="170" x2="430" y1="208" y2="208"></line><circle cx="430" cy="208" fill="#fff" r="7" stroke="#65788F" stroke-width="2"></circle><text class="cap" x="444" y="213">perdida</text><text font-size="15" font-weight="600" x="70" y="259">E</text><circle cx="170" cy="254" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="170" x2="690" y1="254" y2="254"></line><path d="M683,247 L697,261 M683,261 L697,247" stroke="#C0392B" stroke-width="3"></path><text font-size="15" font-weight="600" x="70" y="305">F</text><circle cx="430" cy="300" fill="#16283F" r="4"></circle><line stroke="#16283F" stroke-width="3" x1="430" x2="820" y1="300" y2="300"></line><line stroke="#16283F" stroke-width="2" x1="820" x2="820" y1="292" y2="308"></line></g>
+<g class="lay" id="Lpt"><text class="num" font-size="14" text-anchor="middle" x="890" y="75">5</text><text class="num" font-size="14" text-anchor="middle" x="890" y="121">3</text><text class="num" font-size="14" text-anchor="middle" x="890" y="167">4</text><text class="num" font-size="14" text-anchor="middle" x="890" y="213">2</text><text class="num" font-size="14" text-anchor="middle" x="890" y="259">4</text><text class="num" font-size="14" text-anchor="middle" x="890" y="305">3</text><line stroke="#16283F" x1="865" x2="915" y1="320" y2="320"></line><text class="num" fill="#6D4AA8" font-size="15" font-weight="700" style="fill:#6D4AA8" text-anchor="middle" x="890" y="340">21</text></g>
+<g class="lay" id="Lia"><rect fill="#65788F" fill-opacity=".16" height="34" rx="3" width="780" x="55" y="145"></rect><text class="cap" fill="#65788F" style="fill:#65788F" x="174" y="167">entra tarde</text><rect fill="#65788F" fill-opacity=".16" height="34" rx="3" width="780" x="55" y="283"></rect><text class="cap" fill="#65788F" style="fill:#65788F" x="174" y="305">entra tarde</text><text fill="#B7791F" font-size="13" font-weight="600" style="fill:#B7791F" x="510" y="213">¿enfermó después?</text><rect fill="#2B5FA8" fill-opacity=".18" height="220" width="12" x="164" y="52"></rect><text class="cap" fill="#2B5FA8" style="fill:#2B5FA8" text-anchor="middle" x="170" y="46">sanos al inicio</text></g>
+<g class="lay" id="Lprev"><line stroke="#C0392B" stroke-dasharray="6 5" stroke-width="3" x1="568" x2="820" y1="116" y2="116"></line><line stroke="#C0392B" stroke-dasharray="6 5" stroke-width="3" x1="698" x2="820" y1="254" y2="254"></line><line stroke="#2B5FA8" stroke-dasharray="4 3" stroke-width="2" x1="755.0" x2="755.0" y1="50" y2="345"></line><text fill="#2B5FA8" font-size="13" font-weight="600" style="fill:#2B5FA8" text-anchor="middle" x="755.0" y="42">corte en el año 4,5</text><circle cx="755.0" cy="70" fill="#2B5FA8" r="6"></circle><circle cx="755.0" cy="116" fill="#C0392B" r="6"></circle><circle cx="755.0" cy="162" fill="#2B5FA8" r="6"></circle><circle cx="755.0" cy="254" fill="#C0392B" r="6"></circle><circle cx="755.0" cy="300" fill="#2B5FA8" r="6"></circle><text class="cap" fill="#C0392B" style="fill:#C0392B" x="460" y="104">sigue enfermo</text></g>
+<g class="lay" id="Ltab"><rect fill="#fff" height="160" stroke="#16283F" stroke-opacity=".25" width="545" x="58" y="44"></rect><text class="cap" text-anchor="middle" x="260" y="70">enfermos</text><text class="cap" text-anchor="middle" x="370" y="70">no enfermos</text><text class="cap" text-anchor="middle" x="470" y="70">total</text><text class="cap" text-anchor="middle" x="555" y="70">riesgo</text><text font-size="14" x="70" y="108">expuestos</text><text class="num" font-size="14" text-anchor="middle" x="260" y="108">a = 100</text><text class="num" font-size="14" text-anchor="middle" x="370" y="108">b = 1.900</text><text class="num" font-size="14" text-anchor="middle" x="470" y="108">2.000</text><text class="num" font-size="14" text-anchor="middle" x="555" y="108">5,0 %</text><text font-size="14" x="70" y="146">no expuestos</text><text class="num" font-size="14" text-anchor="middle" x="260" y="146">c = 80</text><text class="num" font-size="14" text-anchor="middle" x="370" y="146">d = 7.920</text><text class="num" font-size="14" text-anchor="middle" x="470" y="146">8.000</text><text class="num" font-size="14" text-anchor="middle" x="555" y="146">1,0 %</text><text font-size="14" font-weight="700" x="70" y="184">total</text><text class="num" font-size="14" font-weight="700" text-anchor="middle" x="260" y="184">180</text><text class="num" font-size="14" font-weight="700" text-anchor="middle" x="370" y="184">9.820</text><text class="num" font-size="14" font-weight="700" text-anchor="middle" x="470" y="184">10.000</text><text class="num" font-size="14" font-weight="700" text-anchor="middle" x="555" y="184"></text></g>
+<g class="lay" id="Lor"><line stroke="#6D4AA8" stroke-width="2.2" x1="222" x2="414" y1="90" y2="154"></line><line stroke="#6D4AA8" stroke-dasharray="6 4" stroke-width="2.2" x1="414" x2="222" y1="90" y2="154"></line><text fill="#6D4AA8" font-size="15" font-weight="600" style="fill:#6D4AA8" x="70" y="252">OR = (a·d)/(b·c) = (100 × 7.920)/(1.900 × 80) = 5,2</text></g>
+<g class="lay" id="Lbar"><text class="cap" x="720" y="62">riesgo en cada grupo</text><rect fill="#C0392B" fill-opacity=".85" height="26" width="200.0" x="720" y="84"></rect><text class="num" font-size="14" x="928.0" y="102">5,0 %</text><text font-size="13" text-anchor="end" x="712" y="102">expuestos</text><rect fill="#2B5FA8" fill-opacity=".85" height="26" width="40.0" x="720" y="136"></rect><text class="num" font-size="14" x="768.0" y="154">1,0 %</text><text font-size="13" text-anchor="end" x="712" y="154">no expuestos</text><line stroke="#16283F" x1="720" x2="720" y1="78" y2="168"></line></g>
+<g class="lay" id="Lrr"><text fill="#0E7C66" font-size="15" font-weight="600" style="fill:#0E7C66" x="720" y="200">RR = 5,0 % / 1,0 % = 5,0</text><text class="cap" x="720" y="222">1 = igual · &gt; 1 = más riesgo · &lt; 1 = protector</text></g>
+<g class="lay" id="Lcc"><rect fill="#fff" height="152" stroke="#16283F" stroke-opacity=".25" width="560" x="58" y="270"></rect><text class="cap" text-anchor="middle" x="270" y="294">casos (todos)</text><text class="cap" text-anchor="middle" x="390" y="294">360 controles</text><text font-size="14" x="70" y="326">expuestos</text><text font-size="14" x="70" y="356">no expuestos</text><text fill="#6D4AA8" font-size="14" font-weight="600" style="fill:#6D4AA8" x="70" y="386">OR</text><text fill="#65788F" font-size="13" style="fill:#65788F" x="70" y="412">«riesgo» aparente</text><text class="num" font-size="14" text-anchor="middle" x="270" y="326">100</text><text class="num" font-size="14" text-anchor="middle" x="270" y="356">80</text><text class="num" font-size="14" text-anchor="middle" x="390" y="326">70</text><text class="num" font-size="14" text-anchor="middle" x="390" y="356">290</text><text class="num" fill="#6D4AA8" font-size="14" font-weight="700" style="fill:#6D4AA8" text-anchor="middle" x="390" y="386">5,2</text><text class="num" fill="#65788F" font-size="14" style="fill:#65788F" text-anchor="middle" x="390" y="412">59 %</text><line stroke="#C0392B" stroke-width="1.6" x1="364" x2="416" y1="407" y2="407"></line></g>
+<g class="lay" id="Lcc2"><text class="cap" text-anchor="middle" x="520" y="294">720 controles</text><text class="num" font-size="14" text-anchor="middle" x="520" y="326">140</text><text class="num" font-size="14" text-anchor="middle" x="520" y="356">580</text><text class="num" fill="#6D4AA8" font-size="14" font-weight="700" style="fill:#6D4AA8" text-anchor="middle" x="520" y="386">5,2</text><text class="num" fill="#65788F" font-size="14" style="fill:#65788F" text-anchor="middle" x="520" y="412">42 %</text><line stroke="#C0392B" stroke-width="1.6" x1="494" x2="546" y1="407" y2="407"></line></g>
+<g class="lay" id="Lcomun"><rect fill="#FFF8E6" height="150" stroke="#B7791F" stroke-opacity=".6" width="320" x="650" y="270"></rect><text fill="#B7791F" font-size="13" font-weight="600" style="fill:#B7791F" x="666" y="296">si el desenlace fuera frecuente</text><text font-size="13" x="666" y="324">expuestos: 1.000 de 2.000 (50 %)</text><text font-size="13" x="666" y="348">no expuestos: 800 de 8.000 (10 %)</text><text class="num" fill="#0E7C66" font-size="14" style="fill:#0E7C66" x="666" y="380">RR = 5,0</text><text class="num" fill="#6D4AA8" font-size="14" style="fill:#6D4AA8" x="800" y="380">OR = 9,0</text><text class="cap" x="666" y="406">la OR se aleja del RR</text></g>
+</svg>
+</div>
+<div class="grid">
+<div class="prose" id="prose"></div>
+<div class="side">
+<div class="chips" id="chips"></div>
+<div class="legend"><i>dato ilustrativo o de la tabla 3.15 del CDC</i><i class="c">sale del cálculo</i></div>
+</div>
+</div>
+<footer>
+<button class="ctl" id="prev">← Anterior</button>
+<button class="ctl primary" id="next">Siguiente →</button>
+<button class="ctl" id="play">Reproducir</button>
+<button class="ctl" id="reset">Reiniciar</button>
+<button class="ctl fu" id="btnfu">Fuentes (10)</button>
+<span class="hint">← → · espacio · inicio/fin</span>
+</footer>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FICHA={"id": "frecuencia-asociacion", "steps": [{"t": "El tiempo-persona", "p": "<p>Seis personas de una cohorte dinámica: cada una entra, se pierde o enferma en un momento distinto. La línea mide el tiempo que cada una estuvo <b>en riesgo y observada</b>.</p><p>Una persona seguida cinco años sin enfermar aporta cinco años-persona. Sumando lo que aporta cada una, el denominador es de <b>21 años-persona</b>.</p>", "on": ["Leje", "Lper", "Lpt"], "r": [1, 2, 10]}, {"t": "Incidencia acumulada: solo los que empiezan sanos", "p": "<p>La <b>incidencia acumulada</b> es la proporción de una población inicialmente sana que enferma en un periodo: el riesgo. Aquí el denominador son los cuatro sanos al inicio (A, B, D y E) y el numerador, los dos que enferman: <b>2 / 4 = 50 % en cinco años</b>.</p><p>La medida tropieza con la cohorte real:</p><ul><li><b>Entradas tardías:</b> C y F no estaban al inicio y quedan fuera.</li><li><b>Pérdidas:</b> de D no se sabe si enfermó, y el riesgo queda entre 2/4 y 3/4.</li></ul>", "on": ["Leje", "Lper", "Lpt", "Lia"], "r": [3, 10]}, {"t": "Tasa de incidencia: casos por tiempo en riesgo", "p": "<p>La <b>tasa o densidad de incidencia</b> mete el tiempo en el denominador: 2 casos nuevos entre 21 años-persona, <b>9,5 por 100 personas-año</b>. Aprovecha todo lo observado, incluidas las entradas tardías y la persona perdida hasta el día en que se perdió.</p><p>Por eso mide la <b>velocidad</b> a la que enferma la población, y es el denominador natural de la cohorte. Comparar dos tasas da la razón de tasas de incidencia.</p>", "on": ["Leje", "Lper", "Lpt"], "r": [1, 2, 10], "ex": "Examen 2022A, pregunta 128: 5.000 personas tratadas y seguidas 2 años con 10 acontecimientos adversos dan una densidad de 10 / 10.000 personas-año. En 2022, pregunta 109, la «velocidad a la que una población sana va enfermando» es la tasa de incidencia."}, {"t": "Prevalencia: una fotografía", "p": "<p>La <b>prevalencia</b> corta la cohorte en un instante y cuenta a todos los que tienen la enfermedad, nuevos y antiguos. En el año 4,5 hay cinco personas observadas y dos enfermas: <b>2 / 5 = 40 %</b>.</p><p>B enfermó en el año 3 y sigue contando. Por eso la prevalencia depende también de cuánto dura la enfermedad: un tratamiento que alarga la supervivencia sin curar la eleva aunque la incidencia no cambie.</p>", "on": ["Leje", "Lper", "Lpt", "Lprev"], "r": [4, 10], "ex": "Examen 2022, pregunta 108: la proporción de individuos con la enfermedad en un momento determinado es la prevalencia."}, {"t": "La tabla de dos por dos y el riesgo relativo", "p": "<p>Una población de 10.000 personas cruzada por exposición y enfermedad. En la cohorte se conoce cuántos había en riesgo en cada grupo, y el riesgo es directo: 5,0 % en los expuestos y 1,0 % en los no expuestos.</p><p>El <b>riesgo relativo</b> los divide: <b>RR = 5,0</b>. El valor 1 significa riesgo idéntico; por encima de 1, más riesgo en el expuesto; por debajo, efecto protector.</p>", "on": ["Ltab", "Lbar", "Lrr"], "r": [5, 6, 7], "ex": "Examen 2022A, pregunta 97: un incremento relativo del 60 % equivale a una medida de asociación de 1,6."}, {"t": "La razón de ventajas", "p": "<p>La <b>ventaja</b> es el cociente entre la probabilidad de que algo ocurra y la de que no ocurra. La <b>razón de ventajas</b> (OR, del inglés <i>odds ratio</i>) se calcula como producto cruzado de la tabla: <b>(100 × 7.920) / (1.900 × 80) = 5,2</b>.</p><p>Queda muy cerca del riesgo relativo porque la enfermedad es poco frecuente: con un 1-5 % de enfermos, b y d apenas difieren del total de cada fila.</p>", "on": ["Ltab", "Lbar", "Lrr", "Lor"], "r": [7, 10]}, {"t": "Casos y controles: los controles los fija el investigador", "p": "<p>El estudio de casos y controles parte de los 180 casos y toma una muestra de personas sin la enfermedad, aquí 360, dos por caso. Los controles estiman cómo se reparte la exposición en la población de origen, pero su número lo decide el investigador.</p><p>La razón de ventajas sale igual, <b>5,2</b>. El cociente 100 / 170, en cambio, parece un riesgo y es un artefacto del diseño.</p>", "on": ["Ltab", "Lbar", "Lrr", "Lcc"], "dim": ["Ltab", "Lbar", "Lrr"], "r": [8, 9, 10]}, {"t": "Con el doble de controles", "p": "<p>Si el investigador toma 720 controles en lugar de 360, el falso «riesgo» cae del 59 % al 42 %, mientras la razón de ventajas sigue en <b>5,2</b>.</p><p>El motivo es que el investigador fija cuántos controles toma, así que el estudio no conoce cuántas personas había en riesgo: no puede calcular riesgos ni tasas, solo <b>cuántas veces es mayor una que otra</b>. La razón de ventajas da justo eso y no cambia con el número de controles. Por eso es la medida que se usa en los estudios de casos y controles.</p>", "on": ["Ltab", "Lbar", "Lrr", "Lcc", "Lcc2"], "dim": ["Ltab", "Lbar", "Lrr"], "r": [8, 9, 10]}, {"t": "Cuándo la razón de ventajas aproxima el riesgo relativo", "p": "<p>Con un desenlace frecuente la aproximación se rompe: con un 50 % de enfermos entre los expuestos y un 10 % entre los no expuestos, el RR sigue siendo 5,0 y la OR sube a <b>9,0</b>.</p><p>La OR se lee como aproximación del riesgo relativo solo cuando el desenlace es <b>poco frecuente</b>, que es lo habitual con las reacciones adversas que estudia la farmacovigilancia.</p>", "on": ["Ltab", "Lbar", "Lrr", "Lcc", "Lcc2", "Lcomun"], "dim": ["Ltab", "Lbar", "Lrr", "Lcc", "Lcc2"], "r": [7, 10], "ex": "Tema 63, apartados 1.3 y 1.4 del modelo. En el cuarto ejercicio de 2022 (farmacitinib) se piden tasas de tromboembolismo por 100 personas-año y razones de riesgos instantáneos con su intervalo (informe EJ1/EJ4 del tema 63)."}], "chips": [["Tiempo-persona", "21 años-persona", "calc", 0], ["Incidencia acumulada", "2/4 = 50 % (D incierta)", "calc", 1], ["Tasa de incidencia", "9,5 / 100 personas-año", "calc", 2], ["Prevalencia en el año 4,5", "2/5 = 40 %", "calc", 3], ["Riesgo relativo", "5,0", "calc", 4], ["Razón de ventajas", "5,2", "calc", 5], ["OR con 360 o 720 controles", "5,2 y 5,2", "calc", 6], ["Desenlace frecuente", "RR 5,0 · OR 9,0", "calc", 8]], "fuentes": [[1, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.2, tasa de incidencia)", "«Incidence rate or person-time rate is a measure of incidence that incorporates time directly into the denominator. (…) Typically, each person is observed from an established starting time until one of four “end points” is reached: onset of disease, death, migration out of the study (“lost to follow-up”), or the end of the study. (…) One person followed for 5 years without developing disease is said to contribute 5 person-years of follow-up.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.1, cohortes)", "«The amount of follow-up of each subject in the cohorts is counted and the total person-time experience serves as the denominator for the calculation of the incidence rate of the outcome of interest. (…) The population of a cohort may also be called dynamic (or open) if it can gain and lose members who contribute to the person-time experience for the duration of their presence in the cohort.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.2, incidencia acumulada)", "«Incidence proportion is the proportion of an initially disease-free population that develops disease, becomes injured, or dies during a specified (usually limited) period of time. Synonyms include attack rate, risk, probability of getting disease, and cumulative incidence.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"], [4, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.2, prevalencia)", "«Prevalence, sometimes referred to as prevalence rate , is the proportion of persons in a population who have a particular disease or attribute at a specified point in time or over a specified period of time. Prevalence differs from incidence in that prevalence includes all cases, both new and preexisting, in the population at the specified time, whereas incidence is limited to new cases only.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"], [5, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.5, riesgo relativo)", "«A risk ratio (RR), also called relative risk, compares the risk of a health event (disease, injury, risk factor, or death) among one group with the risk among another group. It does so by dividing the risk (incidence proportion, attack rate) in group 1 by the risk (incidence proportion, attack rate) in group 2.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"], [6, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.5, razón de tasas)", "«A rate ratio compares the incidence rates, person-time rates, or mortality rates of two groups. (…) a rate ratio of 1.0 indicates equal rates in the two groups, a rate ratio greater than 1.0 indicates an increased risk for the group in the numerator, and a rate ratio less than 1.0 indicates a decreased risk for the group in the numerator.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"], [7, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.5, razón de ventajas y tabla 3.15)", "«Table 3.15 Exposure and Disease in a Hypothetical Population of 10,000 Persons Disease No Disease Total Risk Total 180 9,820 10,000 Exposed a = 100 b = 1,900 2,000 5.0% Not Exposed c = 80 d = 7,920 8,000 1.0% (…) Risk ratio 5.0 ⁄ 1.0 = 5.0 Odds ratio (100 × 7,920) ⁄ (1,900 × 80) = 5.2 Notice that the odds ratio of 5.2 is close to the risk ratio of 5.0. That is one of the attractive features of the odds ratio — when the health outcome is uncommon, the odds ratio provides a reasonable approximation of the risk ratio. Another attractive feature is that the odds ratio can be calculated with data from a case-control study, whereas neither a risk ratio nor a rate ratio can be calculated.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"], [8, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.2, casos y controles)", "«In a case-control study, the investigator first identifies cases of the outcome of interest and establishes their exposure status, but the denominators (person-time of observation) to calculate their incidence rates are not measured. A referent (traditionally called “control”) group without the outcome of interest is then sampled to estimate the relative distribution of the exposed and unexposed denominators in the source population from which the cases originate. Only the relative size of the incidence rates can therefore be calculated.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [9, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.5, medida de elección en casos y controles)", "«The odds ratio is the measure of choice in a case-control study (see Lesson 1). (…) The number of persons in the control group is usually decided by the investigator. Often, the size of the population from which the case-patients came is not known. As a result, risks, rates, risk ratios or rate ratios cannot be»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"], [10, "Cálculo propio: cohorte de seis personas y tablas de dos por dos", "Cohorte ilustrativa de seis personas seguidas cinco años. A: años 0 a 5, sin acontecimiento (5 años-persona). B: 0 a 3, acontecimiento en el año 3 (3). C: entra en el año 1 y llega al 5 (4). D: 0 a 2, perdida (2). E: 0 a 4, acontecimiento en el año 4 (4). F: entra en el año 2 y llega al 5 (3). Total 21 años-persona y 2 casos nuevos: tasa = 2 / 21 = 0,095 por persona-año, 9,5 por 100 personas-año. Incidencia acumulada sobre los cuatro sanos al inicio (A, B, D y E): 2 / 4 = 50 % en cinco años, con D sin desenlace conocido (entre 2/4 y 3/4). Prevalencia en el año 4,5, con B y E aún enfermos y cinco personas observadas (A, B, C, E y F): 2 / 5 = 40 %. Tabla 3.15 del CDC: riesgo 100 / 2.000 = 5,0 % y 80 / 8.000 = 1,0 %; RR = 5,0; OR = (100 × 7.920) / (1.900 × 80) = 792.000 / 152.000 = 5,21. Casos y controles sobre esa población: proporción de expuestos entre los no enfermos 1.900 / 9.820 = 19,3 %. Con 360 controles, 70 expuestos y 290 no expuestos (redondeado): OR = (100 × 290) / (70 × 80) = 29.000 / 5.600 = 5,18. Con 720 controles, 140 y 580: OR = 58.000 / 11.200 = 5,18. El cociente 100 / (100 + controles expuestos) pasa de 100 / 170 = 59 % a 100 / 240 = 42 %, y por eso no es un riesgo. Desenlace frecuente: 1.000 casos entre 2.000 expuestos (50 %) y 800 entre 8.000 no expuestos (10 %): RR = 5,0; OR = (1.000 × 7.200) / (1.000 × 800) = 9,0.", ""]]};</script>
+<script>
+(function{
+  "use strict";
+  var D=window.FICHA, $=function(id){return document.getElementById(id);};
+  var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
+  var LAYERS=[].slice.call(document.querySelectorAll('#plot g.lay')).map(function(g){return g.id;});
+  var i=0, timer=null;
+  // magnitudes
+  var chipsEl=$("chips");
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<div class="chip" data-kind="'+c[2]+'"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join("");
+  var chipNodes=chipsEl.querySelectorAll(".chip");
+  // fuentes
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=f[3]==="";
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrirFuentes(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
+  // raíl
+  var rail=$("rail");
+  rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
+  function render{
+    var s=STEPS[i];
+    $("stepno").textContent=String(i).padStart(2,"0");
+    $("title").textContent=s.t;
+    var h=(s.p.charAt(0)==="<"?s.p:"<p>"+s.p+"</p>");
+    if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
+    if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
+    $("prose").innerHTML=h;
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    LAYERS.forEach(function(id){
+      var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
+    });
+    chipNodes.forEach(function(el,k){ el.classList.toggle("on", i>=CHIPS[k][3]); });
+    rail.querySelectorAll("button").forEach(function(b,k){ b.setAttribute("aria-current",k===i?"true":"false"); b.classList.toggle("done",k<i); });
+    document.body.classList.toggle("dense", !!s.dense);
+    $("prev").disabled=(i===0); $("next").disabled=(i===STEPS.length-1);
+    // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
+    try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
+  }
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
+  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function{stop; go(i+1);});
+  $("prev").addEventListener("click",function{stop; go(i-1);});
+  $("play").addEventListener("click",play);
+  $("reset").addEventListener("click",function{stop; go(0);});
+  document.addEventListener("keydown",function(e){
+    if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
+    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+  });
+  var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
+  render;
+});
+</script>
+</body>
+</html>

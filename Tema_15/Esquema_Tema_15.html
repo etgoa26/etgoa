@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 15 ETGOA — Ensayos clínicos: fases y consideraciones estadísticas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body ol { padding-left: 18px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+</style></head><body>
+<h1>🧬 Tema 15 — Ensayos clínicos (humano y veterinario): fases y consideraciones estadísticas</h1>
+<p class="subtitle">Ensayos clínicos con medicamentos de uso humano y veterinarios: fases de la investigación clínica. Consideraciones estadísticas durante la realización del ensayo: ajuste del tamaño muestral; análisis intermedios; criterios de parada.</p>
+<div class="flow-bar">
+<span class="flow-step">Introducción · Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">1 · Concepto y tipos · 13'</span><span class="flow-arrow">→</span>
+<span class="flow-step">2 · Fases · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">3 · Consideraciones estadísticas · 25'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 3'</span>
+</div>
+<div style="text-align:center;margin:-8px 0 22px">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_15.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;
+     color:#1565c0;border:1.5px solid #1565c0;border-radius:20px;font-size:0.78rem;font-weight:700;
+     padding:7px 16px" target="_blank">🔍 Informe de examen (EJ1 + EJ4 resueltos)</a>
+<a class="access-btn" href="../Atlas_estadistica/Atlas_estadistica_ensayos.html#tamano-muestral" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;
+     color:#6d4aa8;border:1.5px solid #6d4aa8;border-radius:20px;font-size:0.78rem;font-weight:700;
+     padding:7px 16px;margin-left:8px" target="_blank">▶︎ Animación: el gráfico de las dos curvas</a>
+</div>
+<div class="grid">
+<div class="card c-slate">
+<div class="card-header">📚 Marco jurídico (lo vinculante)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Humano (Unión)</span><span class="v"><span class="hl">Reglamento (UE) 536/2014</span> sobre los ensayos clínicos de medicamentos de uso humano, de <b>aplicación directa</b></span></div>
+<div class="kv"><span class="k">Humano (España)</span><span class="v"><span class="hl">Real Decreto 1090/2015</span>, ensayos clínicos, Comités de Ética de la Investigación con medicamentos y Registro Español de estudios clínicos · texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (Real Decreto Legislativo 1/2015)</span></div>
+<div class="kv"><span class="k">Veterinario</span><span class="v"><span class="hl">Reglamento (UE) 2019/6</span> sobre medicamentos veterinarios · Real Decreto 1157/2021, de los medicamentos veterinarios</span></div>
+<div class="mnem"><b>Jerarquía:</b> la <b>obligación</b> nace de la legislación; el <b>cómo</b> técnico viene de las directrices armonizadas.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📝 Directrices armonizadas (el «cómo»)</div>
+<div class="card-body">
+      Del <b>Consejo Internacional para la Armonización (ICH)</b> en uso humano; de la <b>VICH</b> y del <b>Comité de Medicamentos de Uso Veterinario (CVMP)</b> en veterinaria.
+      <div class="kv" style="margin-top:6px"><span class="k">ICH E8(R1)</span><span class="v">consideraciones generales para los estudios clínicos · fases del desarrollo</span></div>
+<div class="kv"><span class="k">ICH E9</span><span class="v">principios estadísticos para los ensayos clínicos</span></div>
+<div class="kv"><span class="k">ICH E6</span><span class="v">buenas prácticas clínicas</span></div>
+<div class="kv"><span class="k">VICH GL9</span><span class="v">buenas prácticas clínicas veterinarias</span></div>
+<div class="kv"><span class="k">VICH GL43 y GL44</span><span class="v">seguridad en la especie de destino: farmacológicos y vacunas</span></div>
+<div class="kv"><span class="k">Guía del CVMP</span><span class="v">principios estadísticos de los ensayos veterinarios</span></div>
+<div class="pill-row">
+<span class="tag">ICH E8(R1)</span><span class="tag">ICH E9</span><span class="tag">ICH E6</span>
+<span class="tag green">VICH GL9</span><span class="tag green">VICH GL43</span><span class="tag green">VICH GL44</span><span class="tag teal">CVMP</span>
+</div>
+</div>
+</div>
+<div class="section-divider">1 · Concepto y tipos de ensayo clínico</div>
+<div class="card c-teal">
+<div class="card-header">🧑‍⚕ Humano: cuándo un estudio clínico es ensayo</div>
+<div class="card-body">
+      El Reglamento (UE) 536/2014 parte del concepto amplio de <b>estudio clínico</b>, dentro del cual el <b>ensayo clínico</b> es la categoría <span class="hl">intervencionista</span>. Un estudio es ensayo cuando cumple al menos <span class="hl">una</span> de tres condiciones:
+      <ul>
+<li><b>Asignación de antemano</b> del sujeto a una estrategia terapéutica que no forma parte de la práctica clínica habitual del Estado miembro</li>
+<li><b>Prescripción e inclusión</b> decididas conjuntamente</li>
+<li><b>Procedimientos añadidos</b> de diagnóstico o seguimiento que van más allá de la práctica clínica habitual</li>
+</ul>
+      Cuando no concurre ninguna, el estudio es <b>observacional</b>, y este no debe interferir con la práctica clínica habitual.
+      <div class="mnem"><b>Regla de la señal:</b> basta <b>una</b> de las tres condiciones; la línea divisoria es la <b>intervención</b> sobre el sujeto.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⚖️ Autorización, registro y buenas prácticas (humano)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Autoriza</span><span class="v">resolución de la <span class="hl">Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</span> + <b>dictamen único</b> del <span class="hl">Comité de Ética de la Investigación con medicamentos (CEIm)</span></span></div>
+<div class="kv"><span class="k">Registro</span><span class="v">todo ensayo se inscribe en el <span class="hl">Registro Español de estudios clínicos (REec)</span></span></div>
+<div class="kv"><span class="k">Conducción</span><span class="v"><b>buenas prácticas clínicas</b> de la <b>ICH E6</b>: norma internacional de calidad <b>ética y científica</b></span></div>
+<div class="mnem"><b>Doble función de las buenas prácticas clínicas:</b> conforme a la <b>Declaración de Helsinki</b>, protegen los <b>derechos, la seguridad y el bienestar</b> de los sujetos y dan <b>credibilidad</b> a los datos.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐾 Veterinario: el ensayo «de campo»</div>
+<div class="card-body">
+      El Reglamento (UE) 2019/6 define el <b>ensayo clínico veterinario</b> como el estudio que examina, <span class="hl3">en condiciones de campo</span>, la seguridad o la eficacia de un medicamento veterinario en condiciones normales de cría o dentro de prácticas veterinarias normales, para obtener o modificar una <b>autorización de comercialización</b>.
+      <ul>
+<li><b>Autoridad competente:</b> la del Estado miembro donde se realice; en España, la <b>AEMPS</b></li>
+<li><b>Plazo de decisión:</b> <span class="hl">60 días</span> desde la recepción de una solicitud válida</li>
+<li><b>Cadena alimentaria:</b> ni los animales productores de alimentos ni sus productos entran en ella, salvo <b>tiempo de espera</b> adecuado</li>
+<li><b>Buenas prácticas:</b> conforme a la <span class="hl3">VICH GL9</span>, exigencia que alcanza a los datos generados fuera de la Unión</li>
+</ul>
+<div class="mnem"><b>Tres papeles:</b> <b>investigador</b> (realización en su centro, incluido el bienestar animal) · <b>promotor</b> (inicia y financia) · <b>monitor</b> (supervisa la marcha).</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">📑 Las guías veterinarias del tema</div>
+<div class="card-body">
+<b>VICH</b> = <span class="hl3">Conferencia Internacional sobre Armonización de los Requisitos Técnicos para el Registro de Medicamentos Veterinarios</span>, equivalente veterinario del ICH humano.
+      <div class="trio" style="margin-top:8px">
+<div class="trio-box"><h4>VICH GL9 — buenas prácticas</h4>Orienta el <b>diseño y la realización</b> de todos los estudios clínicos de productos veterinarios en la <b>especie de destino</b>. Equivale a la <b>ICH E6</b> humana.</div>
+<div class="trio-box"><h4>VICH GL43 y GL44 — seguridad previa al campo</h4><span class="hl2">GL43</span>, seguridad en la especie de destino de los productos <b>farmacológicos</b>; <span class="hl2">GL44</span>, la de las <b>vacunas</b> vivas e inactivadas.</div>
+<div class="trio-box"><h4>Eficacia por categoría</h4>Directrices propias por <b>tipo de producto</b>, como la serie sobre <b>antihelmínticos</b>, que definen el diseño del estudio y los <b>criterios de eficacia</b>.</div>
+</div>
+<div class="kv" style="margin-top:8px"><span class="k">Estadística</span><span class="v">guía del <b>Comité de Medicamentos de Uso Veterinario (CVMP)</b> de la <b>Agencia Europea de Medicamentos</b> sobre principios estadísticos para los ensayos clínicos de medicamentos veterinarios; complementa la VICH GL9</span></div>
+<div class="mnem"><b>Pareja a pareja:</b> buenas prácticas clínicas → <b>ICH E6</b> en humano, <b>VICH GL9</b> en veterinaria · estadística → <b>ICH E9</b> en humano, <b>guía del CVMP</b> en veterinaria.</div>
+</div>
+</div>
+<div class="section-divider">2 · Fases de la investigación clínica</div>
+<div class="card c-indigo full">
+<div class="card-header">📊 Uso humano: las cuatro fases, ordenadas por objetivo</div>
+<div class="card-body">
+<div class="mnem" style="margin-top:0"><b>Clave de la ICH E8(R1):</b> el concepto de fase es una <span class="hl4">descripción, no un requisito</span>, y las fases pueden <b>solaparse o combinarse</b>; late en ellas una progresión de <b>poblaciones pequeñas</b> a <b>amplias y representativas</b>, y son la pregunta y el objetivo los que fijan tamaño y control.</div>
+<table class="via-table">
+<tr><th>Fase</th><th>Denominación por objetivo</th><th>Qué busca y con qué diseños</th></tr>
+<tr><td><b>1</b></td><td>Farmacología humana</td><td>Primera administración a seres humanos, en <b>voluntarios sanos</b> o en pacientes seleccionados: <b>seguridad y tolerabilidad</b> iniciales, <b>farmacocinética</b> (absorción, distribución, metabolismo y excreción) y primeras señales <b>farmacodinámicas</b>.<br/><i>Diseños:</i> tolerancia a la dosis · dosis ascendente <b>única y múltiple</b> · <b>interacción entre fármacos</b> · prolongación del <b>QTc</b></td></tr>
+<tr><td><b>2</b></td><td>Estudios <b>exploratorios</b></td><td>En una población seleccionada de pacientes: afina la <b>dosis y el régimen</b> eficaces, precisa la <b>población diana</b>, perfila la seguridad y evalúa las variables de los estudios posteriores.<br/><i>Diseños:</i> ensayos aleatorizados y controlados <b>cortos</b> en poblaciones <b>estrechas y bien definidas</b>, con variables <b>subrogadas</b>, farmacológicas o clínicas · <b>búsqueda de dosis</b> · biomarcadores · validación de resultados comunicados por el paciente · relación <b>dosis-respuesta</b></td></tr>
+<tr><td><b>3</b></td><td>Estudios <b>confirmatorios</b></td><td>Confirman seguridad y eficacia para la indicación y la población previstas en participantes que <b>representan a quienes lo recibirán</b>, con variables <b>clínicamente relevantes</b>: base de la <b>autorización</b> y de la información oficial del producto.<br/><i>Diseños:</i> aleatorizados y controlados en poblaciones <b>amplias y representativas</b> · <b>dosis-respuesta</b> · seguridad clínica · <b>morbimortalidad</b> · <b>poblaciones especiales</b> (pediátrica, edad avanzada)</td></tr>
+<tr><td><b>4</b></td><td>Estudios <b>posautorización</b></td><td>Comprenden mejor la seguridad y la eficacia en la indicación autorizada: <b>interacciones</b>, <b>dosis-respuesta</b>, <b>seguridad</b> y <b>morbimortalidad</b>. Optimizan el uso en condiciones próximas a la práctica real y pueden responder a una <b>exigencia regulatoria</b></td></tr>
+</table>
+<div class="mnem"><b>Mnemotécnico fase → objetivo:</b> «<b>F</b>armacología — <b>E</b>xplora — <b>C</b>onfirma — <b>P</b>osventa» (1-2-3-4).</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🐾 Veterinaria: del estudio preclínico al ensayo confirmatorio</div>
+<div class="card-body">
+      El desarrollo veterinario ordena sus ensayos en una progresión de <span class="hl3">objetivos crecientes</span>, hasta fijar una <b>dosis o intervalo de dosis</b> y una <b>pauta</b> con las que el producto se muestre a la vez <b>seguro y eficaz</b>, y definir la <b>población diana</b> y las <b>indicaciones</b>. El <b>plan de desarrollo</b> recoge los puntos de decisión y admite modificarse a medida que se acumula conocimiento.
+      <div class="trio" style="margin-top:8px">
+<div class="trio-box"><h4>Estudio preclínico</h4>Estudio ajeno a la definición de ensayo clínico que investiga seguridad o eficacia para obtener o modificar la autorización. La diferencia es de <b>escenario</b>: se realiza <b>fuera de condiciones de campo</b>. Ahí se sitúan la <span class="hl2">VICH GL43</span> y la <span class="hl2">VICH GL44</span>.</div>
+<div class="trio-box"><h4>Exploratorio (piloto)</h4>Precursor del confirmatorio, con objetivos claros y precisos aunque sus <b>hipótesis</b> puedan <b>no estar predefinidas</b>; permite explorar los datos y sugerir hipótesis; aporta <b>prueba de concepto</b> y no puede ser la <b>única base</b> de la prueba formal. A menudo queda <b>fuera de las buenas prácticas</b>, con exigencia de calidad, ética y planificación previa. Junto al preclínico, el único que suele hacerse en <b>un solo centro</b>.</div>
+<div class="trio-box"><h4>Confirmatorio (pivotal)</h4>Determinación y <b>confirmación de dosis</b> más ensayos clínicos controlados, conforme a la <span class="hl2">VICH GL9</span>. Es <b>controlado</b>, con <b>aleatorización y enmascaramiento</b>, <b>protocolo</b> escrito y firmado antes de comenzar, <b>hipótesis</b> enunciada de antemano y un número <b>limitado</b> de preguntas.</div>
+</div>
+<div class="kv" style="margin-top:8px"><span class="k">Qué demuestra</span><span class="v">la <b>eficacia</b> y la <span class="hl3">seguridad en uso</span> en la <b>especie de destino</b></span></div>
+<div class="kv"><span class="k">Umbrales</span><span class="v">cuando hay directriz por <b>categoría de producto</b> (antihelmínticos, ectoparasiticidas), sus <b>umbrales de eficacia</b> y sus <b>números de animales</b> se respetan en primer lugar</span></div>
+<div class="kv"><span class="k">Población</span><span class="v">de un subgrupo estrecho a la <b>población diana</b>; en el confirmatorio conviene <b>relajar</b> los criterios de inclusión y exclusión cuanto permita la indicación</span></div>
+<div class="mnem"><b>Peso de la evidencia:</b> basta <b>un solo</b> ensayo confirmatorio, salvo debilidades de <b>validez</b>, <b>relevancia clínica</b>, <b>significación estadística</b> o <b>calidad de los datos</b>, y entonces se realiza un <b>segundo</b>. Ningún ensayo representa del todo a la población diana: influyen la localización, el momento, el <b>manejo zootécnico</b> y las <b>prácticas veterinarias locales</b>.</div>
+</div>
+</div>
+<div class="section-divider">3 · Consideraciones estadísticas durante la realización del ensayo</div>
+<div class="card c-amber">
+<div class="card-header">📏 3.1 Ajuste del tamaño muestral</div>
+<div class="card-body">
+      El número de sujetos debe bastar para dar <b>respuesta fiable a la pregunta principal</b>. El protocolo especifica <span class="hl">cuatro</span> cosas:
+      <ul>
+<li><b>Variable y estadístico:</b> la variable principal y el estadístico de contraste</li>
+<li><b>Hipótesis:</b> la nula y la alternativa («de trabajo»), que pone la <b>cifra</b> de la diferencia a detectar</li>
+<li><b>Errores:</b> <span class="hl">tipo I ≤ 5%</span> (rechazar erróneamente la nula) · <span class="hl2">tipo II 10–20%</span> (no rechazarla erróneamente), o sea potencia del <b>80–90%</b></li>
+<li><b>Pérdidas:</b> el modo de tratar las <span class="hl3">retiradas</span> y las <span class="hl3">violaciones del protocolo</span></li>
+</ul>
+      El cálculo se refiere al número necesario <b>para el análisis principal</b>: cuando ese análisis se hace sobre el <b>conjunto de análisis completo</b>, la estimación del efecto debe <b>reducirse</b> respecto de la del conjunto por protocolo, porque los abandonos y el mal cumplimiento <b>diluyen</b> el efecto. El método empleado, las estimaciones y su base constan en el protocolo.
+      <div class="mnem" style="background:#f7f4fb"><b>Tres asunciones de partida:</b> <b>variabilidad</b> de la respuesta, <b>tasa de eventos</b> y <b>diferencia clínica a detectar</b>, fijadas de antemano y basadas en los confirmatorios en <b>datos publicados o estudios anteriores</b>. Inexactas, el tamaño queda <b>corto</b> —y pierde potencia— o <b>sobrado</b>.</div>
+<b>Ajuste durante el ensayo:</b> un control intermedio sobre <span class="hl3">datos ciegos</span> puede revelar que varianzas, tasas de eventos o supervivencia difieren de lo previsto y permite <b>recalcular</b> un tamaño revisado, justificado y documentado en una <b>enmienda</b>. Se hace <b>sin desenmascarar ni comparar tratamientos</b>, de modo que no infla el error de tipo I, y se prevé en el protocolo.
+      <div class="mnem"><b>No inferioridad:</b> el tamaño depende del <b>margen</b> elegido, y se busca un <b>intervalo de confianza</b> que muestre que los tratamientos difieren como mucho en una diferencia clínicamente aceptable. Margen más amplio → <b>menor</b> número de sujetos.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔎 3.2 Análisis intermedios</div>
+<div class="card-body">
+<b>Análisis intermedio</b> = cualquier análisis dirigido a comparar los brazos de tratamiento en eficacia o seguridad <b>antes</b> de la finalización formal del ensayo. <span class="hl">Todos</span> se planifican de antemano y se describen en el protocolo, o en enmiendas previas al primer análisis, con su <b>calendario</b> y sus <b>reglas</b>; uno no previsto exige <b>enmienda antes del acceso no ciego</b> a los datos comparativos.
+      <ul>
+<li><b>Confidencialidad:</b> proceso completamente confidencial; el personal del ensayo permanece <b>ciego</b> a los resultados y al investigador solo se le comunica la decisión de <b>continuar, interrumpir o modificar</b></li>
+<li><b>Diseño:</b> <span class="hl">secuencial por grupos</span>, planificado <b>por etapas</b>, el más usado entre los que permiten análisis intermedios aunque no el único</li>
+<li><b>Supervisión independiente:</b> grupo externo, el <span class="hl2">Comité Independiente de Monitorización de Datos (IDMC)</span>, <b>único</b> que ve los datos desenmascarados y que recomienda al promotor continuar, modificar o terminar</li>
+</ul>
+<div class="mnem"><b>Conjunto de análisis:</b> toda comparación intermedia se hace sobre el conjunto <b>fijado en el protocolo</b>, nunca sobre uno elegido tras ver los datos.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🛑 3.3 Criterios de parada</div>
+<div class="card-body">
+      La decisión de detener un ensayo antes de tiempo se adopta mediante <b>reglas estadísticas prefijadas</b> descritas en el protocolo. Tres supuestos justifican la parada precoz:
+      <div class="trio">
+<div class="trio-box"><h4>✓ Eficacia</h4>La <b>superioridad</b> del tratamiento queda claramente establecida</div>
+<div class="trio-box"><h4>✕ Futilidad</h4>La demostración de una diferencia relevante se ha vuelto <b>improbable</b></div>
+<div class="trio-box"><h4>⚠️ Seguridad</h4>Aparecen <b>efectos adversos inaceptables</b></div>
+</div>
+<div class="mnem"><b>Regla de calibración:</b> las fronteras de <b>eficacia</b> son <span class="hl">más conservadoras</span> —exigen más evidencia— que las de <b>seguridad</b>. La mayoría de los ensayos deben llegar a <b>completar</b> el tamaño previsto y solo se detienen antes por razones <b>éticas</b> o si la <b>potencia</b> ha dejado de ser aceptable; toda desviación se recoge en una <b>enmienda</b> que preserve el control global del error de tipo I.</div>
+<div class="kv" style="margin-top:8px"><span class="k">🐾 Veterinaria</span><span class="v">las tres consideraciones rigen por igual en los ensayos veterinarios: la <b>guía del CVMP</b> replica los principios de la <b>ICH E9</b> y añade los matices propios del ámbito</span></div>
+</div>
+</div>
+<div class="section-divider">Anexo · Un producto en investigación, etapa a etapa</div>
+<div class="card c-cyan full">
+<div class="card-header">💊 Un antiinflamatorio, en paralelo para persona y para bovino de carne</div>
+<div class="card-body">
+      Cada etapa responde a una <b>pregunta distinta</b>.
+      <div class="duo" style="margin-top:8px">
+<div class="duo-box"><h4>Uso humano</h4>
+<ol>
+<li><b>Fase 1.</b> Primera administración a personas, voluntarios sanos, en dosis única y después repetida y ascendente: mide el intervalo de dosis tolerado y cómo se absorbe, distribuye, metaboliza y excreta.</li>
+<li><b>Fase 2.</b> Grupo seleccionado de pacientes con <b>artrosis de rodilla</b>, comparando varias dosis frente a placebo sobre una escala de dolor: de ahí salen dosis, población y variable.</li>
+<li><b>Fase 3.</b> Aleatoriza <b>varios centenares</b> de pacientes representativos, hipertensos y diabéticos incluidos, frente al comparador habitual y con variable clínicamente relevante: ese resultado sostiene la <b>autorización</b>.</li>
+<li><b>Fase 4.</b> Ya autorizado, estudia sus <b>interacciones con anticoagulantes</b>.</li>
+</ol>
+</div>
+<div class="duo-box"><h4>Uso veterinario</h4>
+<ol>
+<li><b>Estudio preclínico.</b> Comprueba en <b>terneros estabulados</b> la seguridad a la dosis prevista y a múltiplos de ella, <b>fuera de condiciones de campo</b>.</li>
+<li><b>Ensayo exploratorio.</b> En una explotación, a pocos animales con <b>cojera</b>, para ver si la respuesta existe y estimar la dosis: aporta <b>prueba de concepto</b> y por sí solo no puede ser la base de la prueba formal de eficacia.</li>
+<li><b>Ensayo confirmatorio.</b> En <b>varias explotaciones</b>, con aleatorización y enmascaramiento, protocolo escrito y firmado antes de comenzar e hipótesis de antemano, sobre animales que reflejan de cerca la población diana: ese resultado sí sustenta la autorización de comercialización.</li>
+</ol>
+</div>
+</div>
+<div class="mnem"><b>Paralelo útil:</b> el <b>preclínico</b> veterinario ocupa el lugar de la <b>fase 1</b>, el <b>exploratorio</b> el de la <b>fase 2</b> y el <b>confirmatorio</b> el de la <b>fase 3</b>; la frontera veterinaria es el <b>escenario de campo</b>, no la cronología.</div>
+</div>
+</div>
+<div class="section-divider">Anexo didáctico · Las tres consideraciones estadísticas, en imágenes</div>
+<div class="card c-rose">
+<div class="card-header">🎯 A · Error aleatorio frente a sesgo</div>
+<div class="card-body">
+<div style="font-size:0.72rem;color:#64748b;margin-bottom:6px">Material de repaso: queda fuera de los 60 minutos del desarrollo escrito.</div>
+<div class="duo">
+<div class="duo-box"><h4>Error aleatorio</h4>Nube <b>dispersa</b> y centrada en el valor verdadero: se estrecha aumentando el <span class="hl">tamaño muestral</span></div>
+<div class="duo-box"><h4>Sesgo</h4>Nube <b>apretada y desplazada</b>: por muchos sujetos que se añadan sigue en el sitio equivocado</div>
+</div>
+<div class="mnem"><b>Armas distintas:</b> el sesgo se evita con <span class="hl2">diseño</span> —enmascaramiento y aleatorización—, y el error aleatorio con más sujetos.</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">📏 B · El mismo ensayo, seis veces: qué mueve el tamaño muestral</div>
+<div class="card-body">
+      Un ensayo compara un <b>antihipertensivo</b> nuevo con el tratamiento habitual en adultos con hipertensión esencial. Para comparar dos medias, el número por grupo sale de <b>cuatro entradas</b>: la <b>varianza</b> σ<sup>2</sup> (el ruido, estimado de estudios previos), la <b>diferencia a detectar</b> Δ (la señal, decidida en el protocolo) y los dos valores de la distribución normal que fijan el <b>error de tipo I</b> y la <b>potencia</b>. Cada fila cambia una sola decisión respecto de la base.
+      <table class="via-table">
+<tr><th>Escenario</th><th>Δ</th><th>Tipo I / potencia</th><th>n por grupo</th></tr>
+<tr><td>Base: medias, σ = 15 mmHg</td><td>5 mmHg</td><td>5% / 90%</td><td><span class="hl">≈190</span></td></tr>
+<tr><td>Variable binaria: control del 50 al 60% de pacientes</td><td>—</td><td>5% / 90%</td><td><span class="hl2">≈515</span></td></tr>
+<tr><td>Diferencia buscada mayor</td><td>10 mmHg</td><td>5% / 90%</td><td><span class="hl3">≈48</span></td></tr>
+<tr><td>Potencia menor</td><td>5 mmHg</td><td>5% / 80%</td><td><span class="hl3">≈142</span></td></tr>
+<tr><td>Error de tipo I más exigente</td><td>5 mmHg</td><td>1% / 90%</td><td><span class="hl">≈268</span></td></tr>
+<tr><td>Base con un 15% de retiradas</td><td>5 mmHg</td><td>5% / 90%</td><td><span class="hl">≈224</span></td></tr>
+</table>
+<div class="mnem"><b>Dos proporcionalidades:</b> n crece con la <b>varianza</b> —con σ = 20 mmHg en vez de 15, la base pasaría de ≈190 a <span class="hl4">≈337</span>— y cae con el <b>cuadrado</b> de la diferencia buscada, de modo que doblar Δ divide n por <b>cuatro</b>.</div>
+<div class="mnem" style="background:#f7f4fb"><b>El ruido, según la variable:</b> <b>continua</b> (descenso en mmHg) → se estima la <b>varianza</b> aparte · <b>binaria</b> (paciente controlado) → la varianza queda determinada por la propia proporción, y la asunción es la <b>tasa de respuesta o de eventos</b> del grupo control · <b>tiempo hasta el evento</b> → la potencia depende del <b>número de eventos</b>, y menos eventos de los previstos hacen perder potencia aunque se haya reclutado a todos.</div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">📈 B ter · El gráfico de las dos curvas, paso a paso</div>
+<div class="card-body">
+      El eje horizontal lleva la <b>diferencia entre las medias</b> que el ensayo llegará a observar; la anchura de las dos curvas es el <b>error estándar</b> de esa diferencia, idéntica en ambas porque depende del ruido y del número de pacientes.
+      <ol>
+<li><b>Variable y estadístico.</b> La diferencia de medias en mmHg fija qué cantidad se representa en el eje.</li>
+<li><b>Curva de la nula.</b> Se centra en una diferencia de <b>cero</b>.</li>
+<li><b>Diferencia a detectar.</b> Con Δ = 10 mmHg, la alternativa «de trabajo» centra ahí la segunda curva.</li>
+<li><b>Error de tipo I.</b> Con el 5% bilateral, la tabla de la normal estándar da <span class="hl">1,96</span> errores estándar entre el umbral y el centro de la nula; la cola simétrica recoge el otro 2,5%.</li>
+<li><b>Potencia.</b> Con el 90%, el centro de la alternativa queda <span class="hl">1,28</span> errores estándar por encima del umbral.</li>
+<li><b>Consecuencia geométrica.</b> La separación entre centros vale <span class="hl2">1,96 + 1,28 = 3,24</span> errores estándar, y esa misma separación vale Δ = 10 mmHg: un error estándar equivale a <b>≈3,1 mmHg</b>.</li>
+<li><b>Tamaño muestral.</b> De ahí, con σ = 15 mmHg, salen <span class="hl3">≈48</span> pacientes por grupo, el mismo resultado de la fórmula.</li>
+</ol>
+<div class="mnem"><b>Lectura del umbral:</b> cae en <b>≈6 mmHg</b>, por debajo de los 10 mmHg que se querían detectar. De ahí que un efecto verdadero de 10 mmHg se detecte el 90% de las veces, y que un resultado pueda salir <b>significativo</b> con una diferencia observada <b>menor que la clínicamente relevante</b>: por eso el contraste se acompaña del <b>intervalo de confianza</b>.</div>
+<div class="mnem" style="background:#eef7ee"><b>Marcha atrás:</b> cuando el número de pacientes está limitado por la prevalencia, el plazo o los recursos, se fijan n, Δ y el error de tipo I, y lo que se despeja es la <b>potencia</b> alcanzable; así un ensayo con potencia insuficiente se reconoce <b>antes</b> de empezarlo.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⚖️ C · No inferioridad: el margen manda</div>
+<div class="card-body">
+      La conclusión de no inferioridad exige que <b>todo</b> el intervalo de confianza de la diferencia quede por encima de <b>−Δ</b>, el margen clínicamente aceptable.
+      <ul>
+<li><b>Margen ancho:</b> el intervalo lo supera con facilidad aunque sea ancho, y bastan <b>pocos sujetos</b></li>
+<li><b>Margen estrecho:</b> hay que estrechar mucho el intervalo, y eso pide <b>más sujetos</b></li>
+</ul>
+<div class="mnem"><b>Contrapeso:</b> un margen demasiado ancho «aprueba» fármacos peores, y por eso se elige combinando <b>juicio clínico</b> y <b>estadística</b>.</div>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">❗ D · Por qué los análisis intermedios disparan el error α</div>
+<div class="card-body">
+      El error α es la probabilidad de un falso positivo <b>en una sola prueba</b> (5%). Repetir la prueba da <span class="hl">otra oportunidad de acertar por azar</span>: es el problema de la <span class="hl2">multiplicidad</span>, idéntico a repetir un test diagnóstico sobre una persona sana hasta que dé positivo.
+      <div class="duo" style="margin-top:8px">
+<div class="duo-box"><h4>Cuánto se dispara</h4>Con α = 5% en cada vistazo independiente, el riesgo global sería <b>1−(0,95)<sup>k</sup></b> tras k miradas:
+          <ul style="margin-top:4px">
+<li><b>1 mirada:</b> <span class="hl">5%</span></li>
+<li><b>2 miradas:</b> ~10%</li>
+<li><b>5 miradas:</b> ~23%</li>
+<li><b>10 miradas:</b> ~40%</li>
+</ul>
+<span style="font-size:0.72rem;color:#555">En la práctica algo menos, porque los datos de cada mirada se solapan con los anteriores; la inflación es real.</span>
+</div>
+<div class="duo-box"><h4>La solución: repartir el α</h4>Las <b>fronteras secuenciales</b> distribuyen el 5% total entre los sucesivos análisis, exigiendo en los tempranos una evidencia <b>muy fuerte</b> para parar; así el α <b>global</b> se mantiene en el 5%. El protocolo describe el <b>calendario</b> de análisis intermedios o, al menos, los <b>criterios</b> que gobernarán su generación.</div>
+</div>
+<div class="trio" style="margin-top:8px">
+<div class="trio-box"><h4>O'Brien–Fleming</h4>Frontera <b>decreciente</b>: muy exigente al principio y relajada al final, con casi todo el α <b>reservado</b> para el contraste final. Con dos intermedios y uno final: <span class="hl3">p &lt; 0,0005</span>, luego <span class="hl3">p &lt; 0,014</span> y al final <span class="hl3">≈0,045</span>. Es la <b>más usada</b>.</div>
+<div class="trio-box"><h4>Pocock</h4>Umbral <b>casi constante</b> en todas las miradas: reparte parejo y <b>gasta pronto</b>, de modo que el contraste final usa un umbral reducido. Con tres análisis, el nivel nominal es <span class="hl4">≈0,022</span> en cada uno.</div>
+<div class="trio-box"><h4>Funciones de gasto</h4>Definen una <b>función</b> que indica cuánto α puede haberse consumido con una <b>fracción de información</b> dada; el número y el momento de los análisis quedan <b>flexibles</b>, y la forma elegida imita a Pocock o a O'Brien–Fleming.</div>
+</div>
+<div class="mnem" style="background:#eef7ee"><b>Conexión con el apartado 3:</b> por eso <b>todos</b> los análisis intermedios se planifican en el protocolo —improvisar miradas gasta α sin control— y por eso reestimar el tamaño muestral sobre <b>datos ciegos</b> no gasta α: no compara tratamientos, y por tanto no es una prueba de hipótesis.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🧩 E · El diseño secuencial por grupos</div>
+<div class="card-body">
+      Diseño planificado con uno o más análisis intermedios previstos y con <b>reglas de parada</b> basadas en contrastes de significación repetidos.
+      <ul>
+<li><b>Secuencial:</b> el contraste se repite <b>por etapas</b> sobre los datos acumulados, y el desenlace puede producirse en cualquiera de ellas</li>
+<li><b>Por grupos:</b> se evalúa a los sujetos <b>agrupados</b> a intervalos periódicos, y cada mirada contrasta el <b>acumulado</b> de todos los grupos cerrados</li>
+</ul>
+<div class="mnem"><b>Dos consecuencias:</b> los métodos quedan completamente especificados <b>antes</b> de disponer de información por tratamiento y de la asignación de los sujetos; y el <b>tamaño muestral exacto</b> queda abierto —depende del azar, de la regla de parada y de la diferencia real—, de modo que la regla se calibra con el tamaño <b>esperado</b> y con el <b>máximo</b>.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">⚠️ G · Cuándo deja de ser aceptable la potencia</div>
+<div class="card-body">
+      La potencia se calcula al inicio a partir de <b>asunciones</b>: una varianza, una tasa de eventos y un efecto esperados. Tres desviaciones la erosionan durante la marcha:
+      <ul>
+<li><b>Menos eventos</b> de los previstos</li>
+<li><b>Más abandonos</b> de los contemplados</li>
+<li><b>Efecto real</b> menor de lo supuesto</li>
+</ul>
+<div class="mnem"><b>Umbral ético:</b> cuando la probabilidad de detectar la diferencia buscada cae muy por debajo del <b>80–90%</b>, continuar solo expondría a más sujetos <b>sin opción realista</b> de un resultado concluyente: eso es la <b>futilidad</b>, y justifica la parada.</div>
+</div>
+</div>
+<div class="full card c-slate">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Concepto:</b> ensayo <b>intervencionista</b> en humano, <b>de campo</b> en veterinaria</li>
+<li><b>Fases:</b> definidas por su <b>objetivo</b> más que por la cronología, y pueden combinarse</li>
+<li><b>Validez:</b> diseño que controla el <b>sesgo</b> (aleatorización y enmascaramiento) más reglas fijadas en el <b>protocolo</b></li>
+<li><b>Las tres consideraciones:</b> tamaño muestral (tipo I ≤ 5%, tipo II 10–20%) · análisis intermedios <b>confidenciales</b> · parada que exige <b>más evidencia para la eficacia</b> que para la seguridad</li>
+<li><b>Veterinaria en paralelo:</b> preclínico → exploratorio → confirmatorio, con <b>eficacia y seguridad en uso</b> en la especie de destino</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 15 ETGOA · Tercer ejercicio (desarrollo) · Esquema de repaso visual + informe EJ1/EJ4 · Fuentes: Reglamento (UE) 536/2014, Real Decreto 1090/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, Reglamento (UE) 2019/6, Real Decreto 1157/2021, ICH E8(R1), ICH E9, ICH E6, VICH GL9, GL43 y GL44, guía del CVMP sobre principios estadísticos.</p>
+</body></html>

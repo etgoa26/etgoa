@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 21 ETGOA — Medicamentos Veterinarios</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 850px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .tag.red    { background: #fee2e2; color: #991b1b; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 140px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>🐾 TEMA 21 — Regulación de los medicamentos veterinarios</h1>
+<p class="subtitle">Aspectos generales del <strong>Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo sobre medicamentos veterinarios</strong> · <strong>Real Decreto 1157/2021</strong>, por el que se regulan los medicamentos veterinarios fabricados industrialmente · <strong>Real Decreto 666/2023</strong>, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios</p>
+<div class="flow-bar">
+<span class="flow-step">Introducción (~4')</span><span class="flow-arrow">→</span>
+<span class="flow-step">1. Reglamento (UE) 2019/6 (~24')</span><span class="flow-arrow">→</span>
+<span class="flow-step">2. Real Decreto 1157/2021 (~13')</span><span class="flow-arrow">→</span>
+<span class="flow-step">3. Real Decreto 666/2023 (~15')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión (~4')</span>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">📚 Marco normativo — tríptico regulador</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>🇪🇺 Reglamento (UE) 2019/6</h4>
+<p>Aplicable desde el <span class="hl"><b>28 de enero de 2022</b></span>. Derogó la Directiva 2001/82/CE y armonizó en un solo instrumento autorización, fabricación, distribución, farmacovigilancia y uso.</p>
+<p style="margin-top:4px">Eje transversal: <span class="hl2"><b>lucha contra las resistencias</b></span></p>
+</div>
+<div class="trio-box">
+<h4>🇪🇸 Real Decreto 1157/2021</h4>
+<p>Medicamentos veterinarios fabricados industrialmente: autorización nacional, Registro de Medicamentos y farmacovigilancia veterinaria en España.</p>
+<p style="margin-top:4px">Autoridad competente: Agencia Española de Medicamentos y Productos Sanitarios (<span class="hl3"><b>AEMPS</b></span>)</p>
+</div>
+<div class="trio-box">
+<h4>🇪🇸 Real Decreto 666/2023</h4>
+<p>Distribución, prescripción, dispensación y uso. Crea el Sistema Informático Central de Control de Prescripciones Veterinarias de Antibióticos (<span class="hl4"><b>PRESVET</b></span>) y remite las buenas prácticas de distribución al Reglamento de Ejecución (UE) 2021/1248.</p>
+</div>
+</div>
+<div class="mnem" style="margin-top:10px"><b>Mnemotécnico «R-F-D»:</b> <b>R</b>eglamento 2019/6 (marco de la Unión) · <b>F</b>abricación (Real Decreto 1157/2021) · <b>D</b>istribución y prescripción (Real Decreto 666/2023)</div>
+</div>
+</div>
+<div class="section-divider">§ 1 — REGLAMENTO (UE) 2019/6</div>
+<div class="card c-green">
+<div class="card-header">🎯 Objeto y ámbito</div>
+<div class="card-body">
+<p><b>Materias reguladas</b> para los medicamentos veterinarios fabricados industrialmente:</p>
+<div class="pill-row">
+<span class="tag">Introducción en el mercado</span>
+<span class="tag">Fabricación</span>
+<span class="tag">Importación</span>
+<span class="tag">Exportación</span>
+<span class="tag">Suministro</span>
+<span class="tag">Distribución</span>
+<span class="tag">Farmacovigilancia</span>
+<span class="tag">Control</span>
+<span class="tag">Uso</span>
+</div>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>Materias excluidas:</b></p>
+<ul>
+<li><b>Piensos medicamentosos:</b> piensos medicamentosos y productos intermedios, regulados por el Reglamento (UE) 2019/4</li>
+<li><b>Investigación y desarrollo:</b> medicamentos destinados a esos fines</li>
+</ul>
+<div class="kv" style="margin-top:8px"><span class="k">Regla de entrada</span><span class="v">La introducción en el mercado de la Unión exige una autorización de comercialización válida</span></div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📖 Definiciones que se preguntan</div>
+<div class="card-body">
+<div class="kv"><span class="k">Medicamento veterinario</span><span class="v">Sustancia o combinación que trata o previene enfermedades en animales, restaura o modifica funciones fisiológicas, establece un diagnóstico o sirve para la eutanasia animal</span></div>
+<div class="kv"><span class="k">Metafilaxis</span><span class="v">Administración al <b>grupo</b> tras diagnosticar enfermedad clínica en parte de él: trata a los enfermos y controla la transmisión a los contactos en peligro que ya puedan estar infectados de forma subclínica</span></div>
+<div class="kv"><span class="k">Profilaxis</span><span class="v">Administración <b>antes</b> de existir signos clínicos, para evitar la aparición de la enfermedad</span></div>
+<div class="kv"><span class="k">Mercado limitado</span><span class="v">Enfermedades poco frecuentes o de zonas geográficas limitadas, o especies distintas de bovinos, ovinos de carne, porcinos, pollos, perros y gatos</span></div>
+<div class="mnem"><b>Metafilaxis frente a profilaxis:</b> <b>meta</b> = la enfermedad ya está en parte del grupo · <b>profi</b> = antes de cualquier signo clínico</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">✅ Autorización de comercialización</div>
+<div class="card-body">
+<p><b>Procedimientos:</b></p>
+<ul>
+<li><span class="tag purple">Centralizado</span> biotecnología, nuevas terapias y principios activos nuevos</li>
+<li><span class="tag">Nacional</span> <span class="tag">Descentralizado</span> <span class="tag">Reconocimiento mutuo</span></li>
+</ul>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>Causas de denegación:</b></p>
+<ul>
+<li>Relación beneficio-riesgo negativa</li>
+<li>Documentación insuficiente sobre calidad, seguridad o eficacia</li>
+<li><span class="tag red">PROHIBIDO</span> antimicrobiano presentado como <b>promotor del rendimiento o del crecimiento</b></li>
+</ul>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<div class="duo">
+<div class="duo-box">
+<h4>🔵 Mercado limitado</h4>
+<p>Documentación incompleta sobre seguridad y eficacia admisible cuando el beneficio de la disponibilidad supera el riesgo</p>
+</div>
+<div class="duo-box">
+<h4>🟠 Circunstancias excepcionales</h4>
+<p>Urgencia de salud pública o de sanidad animal. Validez de <span class="hl2"><b>un año</b></span>, prorrogable</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏷️ Clasificación y etiquetado</div>
+<div class="card-body">
+<p><b>Criterios de sujeción a prescripción veterinaria:</b></p>
+<div class="pill-row">
+<span class="tag rose">Estupefacientes o psicótropos</span>
+<span class="tag rose">Animales productores de alimentos</span>
+<span class="tag rose">Antimicrobianos</span>
+<span class="tag rose">Inmunológicos</span>
+<span class="tag rose">Principio activo autorizado hace menos de cinco años</span>
+<span class="tag rose">Diagnóstico previo preciso</span>
+</div>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>Acondicionamiento primario — contenido obligatorio:</b></p>
+<ul>
+<li>Denominación del medicamento</li>
+<li>Principios activos</li>
+<li>Número de lote</li>
+<li>Titular de la autorización</li>
+<li>Especies de destino</li>
+<li>Fecha de caducidad</li>
+<li>Vía de administración</li>
+<li>Tiempo de espera, cuando proceda</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔒 Protección de la documentación técnica</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Destino del medicamento</th><th>Período</th></tr>
+<tr><td>Bovinos, ovinos de carne, porcinos, pollos, perros y gatos</td><td><span class="hl"><b>diez años</b></span></td></tr>
+<tr><td>Antimicrobianos con principio activo nuevo para esas especies</td><td><span class="hl2"><b>catorce años</b></span></td></tr>
+<tr><td>Medicamentos para <b>abejas</b></td><td><span class="hl3"><b>dieciocho años</b></span></td></tr>
+</table>
+<div class="mnem"><b>Mnemotécnico «10-14-18»:</b> <b>diez</b>, especies mayores · <b>catorce</b>, antimicrobiano nuevo · <b>dieciocho</b>, abejas, las más protegidas</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">🔄 Uso al margen de la autorización — cascada</div>
+<div class="card-body">
+<p style="margin-bottom:8px">Cuando faltan medicamentos autorizados para la indicación en esa especie, el veterinario responsable recurre por orden de prelación:</p>
+<div class="duo">
+<div class="duo-box">
+<h4>🐾 Especies no productoras de alimentos</h4>
+<ol style="padding-left:16px;font-size:0.76rem;">
+<li>Medicamento veterinario autorizado en la Unión, para la misma u otra especie</li>
+<li>Medicamento de uso humano autorizado</li>
+<li>Medicamento veterinario de fabricación extemporánea</li>
+</ol>
+</div>
+<div class="duo-box">
+<h4>🐄 Especies terrestres productoras de alimentos</h4>
+<ol style="padding-left:16px;font-size:0.76rem;">
+<li>Medicamento veterinario autorizado para la misma u otra especie productora de alimentos</li>
+<li><b>Etapa intercalada:</b> medicamento veterinario autorizado para una especie no productora, misma indicación</li>
+<li>Medicamento de uso humano autorizado</li>
+<li>Medicamento veterinario de fabricación extemporánea</li>
+</ol>
+</div>
+</div>
+<hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>Tiempos de espera mínimos si el medicamento no está autorizado para animales productores de alimentos:</b></p>
+<table class="via-table">
+<tr><th>Producto</th><th>Mínimo</th></tr>
+<tr><td>Carne y vísceras de mamíferos, aves de corral y aves de caza de cría</td><td><span class="hl"><b>28 días</b></span></td></tr>
+<tr><td>Leche para consumo humano</td><td><span class="hl2"><b>7 días</b></span></td></tr>
+<tr><td>Huevos para consumo humano</td><td><span class="hl3"><b>10 días</b></span></td></tr>
+<tr><td>Especies acuáticas productoras de carne</td><td><span class="hl4"><b>500 días-grado</b></span></td></tr>
+</table>
+<div class="mnem" style="margin-top:8px"><b>Mnemotécnico «28-7-10-500»:</b> carne 28 · leche 7 · huevos 10 · peces 500 días-grado</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🦠 Antimicrobianos en el Reglamento (UE) 2019/6</div>
+<div class="card-body">
+<ul>
+<li><b>Promotores del crecimiento:</b> <span class="tag red">PROHIBIDOS</span> los antimicrobianos para fomentar el crecimiento o aumentar el rendimiento</li>
+<li><b>Profilaxis antibiótica:</b> solo para un animal determinado, en casos excepcionales y en condiciones estrictamente definidas</li>
+<li><b>Lista de la Comisión:</b> antimicrobianos que no pueden usarse en cascada, o que solo pueden usarse con condiciones, previo dictamen científico de la Agencia Europea de Medicamentos (EMA)</li>
+<li><b>Registro del propietario:</b> en animales productores de alimentos, denominación del medicamento, cantidad administrada, tiempo de espera, identificación del animal y datos del veterinario prescriptor</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📊 Farmacovigilancia en el Reglamento (UE) 2019/6</div>
+<div class="card-body">
+<div class="kv"><span class="k">Base de datos de la Unión</span><span class="v">Creada y mantenida por la Agencia Europea de Medicamentos (EMA) en colaboración con los Estados miembros, con acceso público a determinada información</span></div>
+<div class="kv"><span class="k">Persona cualificada</span><span class="v">Designada por el titular de la autorización: elabora y mantiene el archivo maestro del sistema de farmacovigilancia, supervisa el sistema y vela por la formación continua del personal</span></div>
+<div class="kv"><span class="k">Medidas de terceros países</span><span class="v">Toda medida reguladora adoptada por un tercer país se comunica a las autoridades en el plazo de <span class="hl"><b>21 días</b></span></span></div>
+</div>
+</div>
+<div class="section-divider">§ 2 — REAL DECRETO 1157/2021 (fabricación industrial)</div>
+<div class="card c-teal">
+<div class="card-header">🏛️ Autorización nacional ante la AEMPS</div>
+<div class="card-body">
+<div class="kv"><span class="k">Objeto</span><span class="v">Medicamentos veterinarios fabricados industrialmente o en cuya fabricación intervenga un proceso industrial: procedimientos de autorización de comercialización e inscripción en el Registro de Medicamentos</span></div>
+<div class="kv"><span class="k">Función</span><span class="v">Complementa el Reglamento (UE) 2019/6 en los aspectos que este reserva a los Estados miembros</span></div>
+<div class="kv"><span class="k">Solicitud</span><span class="v">Por vía electrónica, a través de la sede electrónica del Ministerio de Sanidad</span></div>
+<div class="kv"><span class="k">Objetivos del procedimiento</span><span class="v">Calidad; seguridad para el animal tratado, para las personas en contacto y para el medio ambiente; eficacia para las indicaciones aprobadas</span></div>
+<div class="kv"><span class="k">Comité de Medicamentos Veterinarios</span><span class="v">Dictamen sin carácter vinculante, salvo lo previsto en la Ley 8/2003, de sanidad animal</span></div>
+<div class="kv"><span class="k">Resolución</span><span class="v">Inscripción de la autorización en el Registro de Medicamentos: nombre, número de registro, forma farmacéutica, especies de destino, formatos y condiciones de prescripción y uso</span></div>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>Clasificación de las condiciones de prescripción:</b></p>
+<div class="trio">
+<div class="trio-box"><h4>Sujeto a prescripción — tres subcategorías</h4>
+<ul style="font-size:0.73rem">
+<li>Administrado exclusivamente por el veterinario</li>
+<li>Administrado bajo su control o supervisión</li>
+<li>Administrado por o bajo la supervisión de los servicios veterinarios oficiales</li>
+</ul>
+</div>
+<div class="trio-box"><h4>No sujeto a prescripción</h4>
+<p style="font-size:0.73rem">Conforme a los criterios de clasificación del Reglamento (UE) 2019/6</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🔬 Sistema Español de Farmacovigilancia de medicamentos veterinarios</div>
+<div class="card-body">
+<div class="kv"><span class="k">Función</span><span class="v">Reúne la información pertinente para la supervisión de los medicamentos veterinarios</span></div>
+<p style="margin-top:8px"><b>Evalúa científicamente las sospechas de:</b></p>
+<ul>
+<li>Reacciones adversas</li>
+<li>Falta de eficacia</li>
+<li>Problemas medioambientales</li>
+<li>Tiempos de espera inadecuados</li>
+<li>Transmisión de agentes infecciosos</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">§ 3 — REAL DECRETO 666/2023 (distribución, prescripción, dispensación y uso)</div>
+<div class="card c-rose">
+<div class="card-header">🚫 Actividades prohibidas e incompatibilidades</div>
+<div class="card-body">
+<p><b>Incompatibilidad principal:</b></p>
+<p style="margin:4px 0 8px; background:#fee2e2;padding:6px;border-radius:6px;">Prescripción y dispensación o venta de medicamentos veterinarios quedan prohibidas en la <span class="hl2"><b>misma dependencia, ubicación o sede</b></span></p>
+<p><b>Otras actividades prohibidas:</b></p>
+<ul>
+<li><b>Prescripción sin examen:</b> prescribir sin haber efectuado un examen clínico o una evaluación adecuada del estado de salud del animal</li>
+<li><b>Receta de cobertura:</b> firmar una receta para justificar una dispensación efectuada previamente</li>
+<li><b>Medicamentos devueltos:</b> comercializar, dispensar o vender cualquier medicamento devuelto o entregado por el público</li>
+<li><b>Venta a distancia:</b> vender a distancia medicamentos sujetos a prescripción veterinaria</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🚚 Distribución, dispensación y venta a distancia</div>
+<div class="card-body">
+<div class="kv"><span class="k">Objeto de la norma</span><span class="v">Distribución, prescripción, dispensación y uso, venta a distancia de los medicamentos no sujetos a prescripción y transmisión electrónica de los datos de las recetas de antibióticos</span></div>
+<div class="kv"><span class="k">Buenas prácticas</span><span class="v">Las del Reglamento de Ejecución (UE) 2021/1248 de la Comisión, de obligado cumplimiento</span></div>
+<div class="kv"><span class="k">Distribución mayorista</span><span class="v">Figuras autorizadas para la distribución al por mayor y obligaciones de cada una</span></div>
+<div class="kv"><span class="k">Dispensación minorista</span><span class="v">Requisitos y obligaciones para ejercer la actividad minorista de dispensación</span></div>
+<div class="kv"><span class="k">Venta a distancia</span><span class="v">Solo medicamentos no sujetos a prescripción, mediante servicios de la sociedad de la información en el sentido de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico</span></div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📋 Receta veterinaria y PRESVET</div>
+<div class="card-body">
+<div class="kv"><span class="k">Competencia</span><span class="v">Exclusiva del veterinario, que debe haber efectuado un examen clínico o una evaluación adecuada del estado de salud del animal</span></div>
+<p style="margin-top:8px"><b>Contenido mínimo de la receta:</b></p>
+<ul>
+<li>Identificación del animal o grupo de animales</li>
+<li>Datos del propietario</li>
+<li>Fecha de emisión</li>
+<li>Datos del veterinario</li>
+<li>Denominación del medicamento y forma farmacéutica</li>
+<li>Cantidad y pauta posológica</li>
+</ul>
+<hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0;"/>
+<p><b>PRESVET:</b></p>
+<ul>
+<li><b>Origen:</b> creado por el Real Decreto 666/2023</li>
+<li><b>Contenido:</b> datos de las recetas de medicamentos veterinarios antibióticos, transmitidos electrónicamente</li>
+<li><b>Finalidad:</b> monitorizar el consumo y contribuir a reducir las resistencias antimicrobianas</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">🦠 Categorización de antibióticos y restricciones de uso</div>
+<div class="card-body">
+<p style="margin-bottom:8px">Se aplica el documento <b>«Categorización de antibióticos en la Unión Europea»</b> de la Agencia Europea de Medicamentos (EMA/CVMP/CHMP/682198/2017), que ordena los antibióticos según el riesgo para la salud pública derivado de su uso en animales. Las restricciones de prescripción y uso se modulan en función de la categoría:</p>
+<table class="via-table">
+<tr><th>Categoría</th><th>Regla de uso</th></tr>
+<tr><td><span class="tag red"><b>A</b></span></td><td>Uso <span class="hl2">no permitido</span> en animales productores de alimentos, con empleo excepcional en animales de compañía</td></tr>
+<tr><td><span class="tag rose"><b>B</b></span></td><td>Uso <span class="hl2">restringido</span> en todos los animales</td></tr>
+<tr><td><span class="tag amber"><b>C</b></span></td><td>Uso con <span class="hl">cautela</span> en todos los animales</td></tr>
+<tr><td><span class="tag green"><b>D</b></span></td><td>Uso con <span class="hl3">prudencia</span> en todos los animales, como <b>primera elección</b></td></tr>
+</table>
+<div class="mnem"><b>Escalera A-B-C-D:</b> <b>A</b> apartada de los animales de producción · <b>B</b> bajo restricción · <b>C</b> con cautela · <b>D</b> de primera elección. La entrada del tratamiento está en la D</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión</div>
+<div class="card-body">
+<div class="pill-row">
+<span class="tag teal">Promotores del crecimiento: prohibidos</span>
+<span class="tag">Protección de la documentación: diez, catorce y dieciocho años</span>
+<span class="tag purple">Cascada con tiempos de espera mínimos</span>
+<span class="tag amber">PRESVET: recetas de antibióticos</span>
+<span class="tag rose">Prescripción y dispensación, sedes separadas</span>
+</div>
+</div>
+</div>
+</div>
+<p class="footer">Tema 21 · ETGOA · Tercer Ejercicio — Fuentes: Reglamento (UE) 2019/6 (CELEX 02019R0006-20220128) · Real Decreto 1157/2021 (BOE-A-2021-21662) · Real Decreto 666/2023 (BOE-A-2023-16727)</p>
+</body>
+</html>

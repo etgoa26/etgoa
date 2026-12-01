@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 27</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+.access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+.access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+  background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+  font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+  transition:transform .12s, box-shadow .12s; }
+.access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+.access-btn .ab-ico { font-size:1.05rem; }
+.access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+</head>
+<body>
+<h1>📝 Tema 27 · Información del medicamento: ficha técnica, etiquetado y prospecto</h1>
+<div class="subtitle">Información de medicamentos de uso humano y veterinarios: la <b>ficha técnica/RCP</b>, el <b>etiquetado</b> y el <b>prospecto</b> · Consideraciones específicas de uso humano: <b>test de legibilidad</b> y <b>excipientes de declaración obligatoria</b></div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Ficha técnica/RCP (15')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Etiquetado (16')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Prospecto (9')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Test de legibilidad (7')</div><div class="flow-arrow">→</div>
+<div class="flow-step">5 · Excipientes (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_27.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y cobertura del modelo
+      <span class="ab-sub"> · 26 preguntas del ámbito, tres sub-preguntas del cuarto ejercicio resueltas y control de cobertura</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · marco normativo</div>
+<div class="card c-blue">
+<div class="card-header">🏭 Tres documentos = garantías de información</div>
+<div class="card-body">
+<p>La <span class="hl">ficha técnica (resumen de las características, RCP)</span>, el <span class="hl">etiquetado</span> y el <span class="hl">prospecto</span> <b>forman parte de la autorización</b> y los aprueba <b>previamente la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</b>. Se elaboran <b>al menos en la lengua española oficial del Estado</b>.</p>
+<ul>
+<li><b>Ficha técnica</b> → profesional sanitario (documento matriz)</li>
+<li><b>Etiquetado</b> → identifica el medicamento</li>
+<li><b>Prospecto</b> → paciente o usuario (lenguaje claro)</li>
+</ul>
+<div class="mnem"><b>Jerarquía:</b> la ficha técnica es la <b>fuente</b>; etiquetado y prospecto deben ser <b>conformes</b> a ella. En el expediente, los tres van al <b>módulo 1.3</b> (1.3.1) y el test de legibilidad al <b>1.3.4</b>.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">⚖️ Normas por rango</div>
+<div class="card-body">
+<div class="kv"><div class="k">Humano</div><div class="v">RDL 1/2015 (TRLGURMPS) · <b>RD 1345/2007</b> · Dir. 2001/83/CE</div></div>
+<div class="kv"><div class="k">Veterinario</div><div class="v"><b>Reg. (UE) 2019/6</b> (aplicable desde 2022) · RD 1157/2021, que se remite al Reglamento</div></div>
+<div class="kv"><div class="k">Técnico (cómo)</div><div class="v">Plantillas <b>QRD</b> · guía de la Comisión sobre la ficha técnica · guía de legibilidad · guía de excipientes y su anexo</div></div>
+<p style="margin-top:6px">La <b>exigencia jurídica</b> nace de la legislación; las guías concretan el cómo.</p>
+</div>
+</div>
+<div class="section-divider">1 · Ficha técnica / RCP</div>
+<div class="card c-teal">
+<div class="card-header">📑 Ficha técnica humana — diez apartados en orden tasado</div>
+<div class="card-body">
+<ul>
+<li><b>1</b> Nombre · <b>2</b> Composición cualitativa y cuantitativa · <b>3</b> Forma farmacéutica</li>
+<li><b>4 Datos clínicos</b>: 4.1 Indicaciones · 4.2 Posología · 4.3 Contraindicaciones · <span class="hl2">4.4 Advertencias</span> · <span class="hl2">4.5 Interacciones</span> · 4.6 Embarazo y lactancia · 4.7 Conducción · <span class="hl2">4.8 Reacciones adversas</span> · 4.9 Sobredosis</li>
+<li><b>5 Propiedades farmacológicas</b>: <span class="hl2">5.1 Farmacodinámicas</span> · 5.2 Farmacocinéticas · <span class="hl2">5.3 Datos preclínicos</span></li>
+<li><b>6 Datos farmacéuticos</b>: <span class="hl2">6.1 Excipientes</span> · 6.2 Incompatibilidades · 6.3 Validez · 6.4 Conservación · <span class="hl2">6.5 Envase</span> · 6.6 Eliminación y otras manipulaciones</li>
+<li><b>7–10</b> Titular · n.º de autorización · fecha de autorización o renovación · fecha de revisión</li>
+</ul>
+<div class="mnem"><b>Números que pregunta el tribunal:</b> advertencias <span class="hl2">4.4</span> · interacciones <span class="hl2">4.5</span> · reacciones adversas <span class="hl2">4.8</span> · farmacodinámica <span class="hl2">5.1</span> · excipientes <span class="hl2">6.1</span> · envase <span class="hl2">6.5</span>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🔬 Datos preclínicos en dos niveles</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Sección 4.6</h4>Solo las <b>conclusiones</b> de toxicidad para la reproducción + recomendación de uso</div>
+<div class="duo-box"><h4>Sección 5.3</h4>El <b>detalle</b>, breve y cualitativo (estudio, especie, exposición)</div>
+</div>
+<p style="margin-top:6px">Efecto solo a exposiciones <b>suficientemente superiores</b> a la humana máxima → se declara su <b>escasa relevancia clínica</b>.</p>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐶 RCP veterinario (Reg. (UE) 2019/6)</div>
+<div class="card-body">
+<p>Mismo recorrido (denominación → composición → información clínica → información farmacológica → datos farmacéuticos → administrativos) con <b>dos señas propias</b>:</p>
+<ul>
+<li><span class="hl3">Especies de destino</span></li>
+<li><span class="hl3">Tiempo de espera</span> (en productores de alimentos)</li>
+<li>Código anatómico, terapéutico y químico veterinario (<b>ATC-VET</b>) en la información farmacológica</li>
+</ul>
+<div class="mnem"><b>Trampa frecuente:</b> el RCP, humano o veterinario, <b>no</b> tiene sección de <b>balance beneficio-riesgo</b>: va en el informe de evaluación.</div>
+</div>
+</div>
+<div class="section-divider">2 · Etiquetado</div>
+<div class="card c-amber full">
+<div class="card-header">🏷️ Etiquetado humano — los 22 datos del embalaje exterior (RD 1345/2007)</div>
+<div class="card-body">
+<p>Caracteres <b>legibles, comprensibles e indelebles</b>, conformes a la ficha técnica.</p>
+<div class="kv"><div class="k">Identificación y composición</div><div class="v">Nombre (denominación, dosificación, forma y destinatarios) · <span class="hl4">nombre en braille</span> · principios activos · excipientes de declaración obligatoria (<b>todos</b> en inyectables, tópicos y colirios)</div></div>
+<div class="kv"><div class="k">Presentación y uso</div><div class="v"><span class="hl">Forma farmacéutica y contenido</span> en peso, volumen o unidades · forma y vía de administración · indicación de uso si no requiere receta · recuadro para la posología</div></div>
+<div class="kv"><div class="k">Advertencias</div><div class="v"><span class="hl4">«Mantener fuera del alcance y de la vista de los niños»</span> · advertencias especiales · transporte de radiofármacos · especificaciones de gases medicinales</div></div>
+<div class="kv"><div class="k">Caducidad y conservación</div><div class="v">Caducidad (mes y año) y, si la estabilidad se reduce al abrir, reconstituir o diluir, validez con recuadro · <span class="hl">precauciones de conservación</span> · eliminación y símbolos de recogida</div></div>
+<div class="kv"><div class="k">Titular y trazabilidad</div><div class="v">Nombre y dirección del titular y, en su caso, <span class="hl">representante local</span> · <b>Código Nacional</b> · lote · <b>dispositivos de seguridad</b> (código bidimensional, código de producto y número de serie visibles)</div></div>
+<div class="kv"><div class="k">Prescripción y financiación</div><div class="v">Condiciones de prescripción y dispensación · símbolos, siglas y leyendas · cupón precinto, cuando proceda</div></div>
+<table class="via-table" style="margin-top:8px">
+<tr><th>Envase</th><th>Datos mínimos</th></tr>
+<tr><td><b>Acondicionamiento primario</b></td><td>Todo lo anterior salvo prescripción, recuadro de posología, cupón y leyendas; sin embalaje exterior, <b>todo</b></td></tr>
+<tr><td><b>Blíster y tiras</b></td><td>Nombre, caducidad, lote y <b>titular</b>; si se corta, nombre, caducidad y lote <b>en cada unidad</b></td></tr>
+<tr><td><b>Envase muy pequeño</b> (ampollas)</td><td>Nombre (y vía), caducidad, lote, forma de administración y <b>contenido</b>; los radiofármacos añaden bequerelios, símbolo y fabricante</td></tr>
+<tr><td><b>Ampolla de disolvente</b></td><td>Identificación y volumen del contenido, titular, lote y caducidad</td></tr>
+<tr><td colspan="2">En los tres últimos: <b>cualquier otra información necesaria para la conservación y uso seguro</b>. El braille no se exige en ellos.</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🔢 Siglas normalizadas</div>
+<div class="card-body">
+<div class="pill-row">
+<span class="tag rose">H = uso hospitalario</span>
+<span class="tag amber">DH = diagnóstico hospitalario</span>
+<span class="tag teal">TLD = dispensación renovable</span>
+<span class="tag green">MTP = tradicional a base de plantas</span>
+</div>
+<div class="mnem"><b>Mnemo siglas:</b> <b>H·DH·TLD·MTP</b> («Hospital, Diagnóstico Hospitalario, Larga Duración, Plantas»).</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐶 Etiquetado veterinario — diferencias con el humano</div>
+<div class="card-body">
+<ul>
+<li><b>Lista cerrada</b>: la etiqueta no lleva otra información; los datos nacionales solo si la AEMPS los admite a petición del solicitante</li>
+<li><b>Datos propios</b>: especies de destino · <span class="hl3">tiempo de espera, aunque sea cero</span> · <b>«para el tratamiento de animales»</b> · «medicamento veterinario homeopático»</li>
+<li><b>Formato</b>: <b>«Lot»</b> y <b>«Exp. mm/aaaa»</b> · abreviaturas y pictogramas comunes a la Unión</li>
+<li><b>Composición</b>: solo principios activos</li>
+<li><b>Titular</b>: nombre, razón social o logotipo; el representante va en el prospecto</li>
+<li><b>Identificación</b>: n.º de autorización, sustituible por un código autorizado por la AEMPS</li>
+<li><b>Braille</b>: <span class="hl3">potestativo</span>, en medicamentos para animales de compañía</li>
+<li><b>Unidades pequeñas</b>: denominación, cantidad de principio activo, lote y caducidad, sin titular</li>
+</ul>
+<div class="mnem"><b>Igual que en humano:</b> conservación desde el primario; <b>contenido</b>, advertencia de los niños y «leer el prospecto» en el exterior.</div>
+</div>
+</div>
+<div class="section-divider">3 · Prospecto</div>
+<div class="card c-purple">
+<div class="card-header">🧐 Prospecto humano (orden tasado)</div>
+<div class="card-body">
+<p>Dirigido al <b>paciente</b>: legible, claro, <b>mínimos términos técnicos</b>. Conforme a la ficha técnica.</p>
+<ul>
+<li>Identificación + grupo farmacoterapéutico</li>
+<li>Indicaciones · información previa (contraindicaciones, precauciones, interacciones, advertencias)</li>
+<li>Instrucciones de uso · efectos adversos (+ <b>notificar al Sistema Español de Farmacovigilancia</b>)</li>
+<li><b>Referencia a la caducidad que figura en el envase</b> y conservación · composición · titular y fabricante · fecha de revisión</li>
+</ul>
+<div class="mnem"><b>Inserción obligatoria</b> salvo que <b>todo</b> quepa en el envase. Disponible en <b>formatos para invidentes</b> a solicitud de las organizaciones de pacientes.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐶 Prospecto veterinario (Reg. (UE) 2019/6)</div>
+<div class="card-body">
+<ul>
+<li>Titular, fabricante y, en su caso, <b>representante</b> · denominación + concentración + forma</li>
+<li>Composición en principios activos · <b>especies, posología por especie</b>, vía</li>
+<li>Indicaciones · contraindicaciones y acontecimientos adversos</li>
+<li><span class="hl3">Tiempo de espera</span> (aunque sea 0) · conservación · seguridad · clasificación</li>
+<li><b>N.º de autorización</b> · sistemas de recogida · contacto para notificar</li>
+</ul>
+<div class="mnem"><b>Cierre del sistema:</b> etiquetado y prospecto <b>se ajustan al RCP</b>.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">⚖️ Ficha técnica frente a prospecto — un vistazo</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Rasgo</th><th>Ficha técnica (RCP)</th><th>Prospecto</th></tr>
+<tr><td>Destinatario</td><td>Profesional sanitario</td><td>Paciente o usuario</td></tr>
+<tr><td>Lenguaje</td><td>Técnico, científico</td><td>Claro, mínimos tecnicismos</td></tr>
+<tr><td>Función</td><td>Documento <b>matriz</b> (fuente)</td><td>Uso correcto por el paciente</td></tr>
+<tr><td>Excipientes</td><td>Sección 2: los de declaración obligatoria, cualitativa y cuantitativamente · 6.1: <b>todos</b>, solo cualitativamente</td><td>Composición completa + <b>advertencia explicativa</b></td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider">4 · Test de legibilidad (uso humano)</div>
+<div class="card c-indigo">
+<div class="card-header">🔎 Consulta a grupos diana de pacientes</div>
+<div class="card-body">
+<p>La comprensibilidad se <b>demuestra</b> con usuarios reales, que deben <b>encontrar, entender y actuar</b>. Base: Dir. 2001/83/CE + RD 1345/2007.</p>
+<div class="kv"><div class="k">Criterio de éxito</div><div class="v"><span class="hl">90 %</span> encuentran la información, de los cuales el <span class="hl">90 %</span> la entiende = <span class="hl2">16 de 20</span> participantes <b>por cada pregunta</b> (sin agregar)</div></div>
+<div class="kv"><div class="k">Cuestionario</div><div class="v"><b>12 a 15</b> preguntas sobre mensajes clave de seguridad</div></div>
+<div class="kv"><div class="k">Muestra</div><div class="v">Piloto 3–6 · rondas de 10 · <b>total 20</b> (excluido el piloto)</div></div>
+<div class="kv"><div class="k">Duración</div><div class="v">≤ <b>45 min</b></div></div>
+<div class="mnem"><b>Mnemo:</b> <b>«90/90 = 16 de 20, ≤45 min»</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📋 Cómo se presenta a la AEMPS</div>
+<div class="card-body">
+<ul>
+<li>Resultados en el <b>módulo 1.3.4 del CTD</b></li>
+<li>Se prueba con <b>maquetas reales del prospecto a color</b>: cuenta el <b>diseño</b> (contraste, tamaño de letra, pictogramas)</li>
+<li><b>Todos</b> los prospectos se someten al test, salvo exención justificada (p. ej. prospecto puente muy similar a uno ya probado)</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">5 · Excipientes de declaración obligatoria (uso humano)</div>
+<div class="card c-amber">
+<div class="card-header">🧪 Excipientes con acción o efecto conocidos</div>
+<div class="card-body">
+<p>Excipiente = componente distinto del principio activo. Los de <span class="hl4">declaración obligatoria</span> son los de <b>acción o efecto conocidos</b> de la <b>lista armonizada</b> de la Comisión (RD 1345/2007).</p>
+<div class="kv"><div class="k">Etiquetado</div><div class="v">Los de la lista; <span class="hl2">todos en inyectable · tópico · colirio</span></div></div>
+<div class="kv"><div class="k">Ficha técnica</div><div class="v">Sección <b>2</b> cualitativa y cuantitativamente · <b>6.1</b> todos, solo cualitativamente (incluso tintas de impresión)</div></div>
+<div class="kv"><div class="k">Prospecto</div><div class="v">Lista completa + <b>advertencia explicativa</b></div></div>
+<div class="mnem"><b>Mnemo (siempre todos):</b> <b>«I-T-C»</b> = <b>I</b>nyectable, <b>T</b>ópico, <b>C</b>olirio.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">💡 Ejemplos preguntados</div>
+<div class="card-body">
+<ul>
+<li><b>Lactosa</b> → intolerancia a azúcares</li>
+<li><b>Manitol</b> → efecto laxante leve por vía oral desde <span class="hl2">10 g</span></li>
+<li><b>Sorbitol</b> → fuente de fructosa (intolerancia hereditaria a la fructosa)</li>
+<li><b>Aspartamo</b> → fuente de fenilalanina (fenilcetonuria)</li>
+<li><b>Sodio</b> → dietas hiposódicas · <b>etanol</b> → embarazo, hepatopatía, niños</li>
+<li><b>Colorantes azoicos</b> → reacciones de tipo alérgico</li>
+</ul>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Ficha técnica → etiquetado → prospecto</b>: sistema jerárquico; la ficha técnica es la fuente.</li>
+<li><b>Humano</b>: 22 datos en el embalaje y contenido reducido por formato. <b>Veterinario</b>: lista cerrada con <b>especies</b> y <b>tiempo de espera</b>.</li>
+<li><b>Test de legibilidad</b> (90/90 = 16 de 20) y <b>excipientes de declaración obligatoria</b> = garantías específicas de uso humano.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer">Tema 27 · ETGOA · Tercer Ejercicio — Esquema de repaso visual (las preguntas de examen están en el informe EJ1/EJ4). Fuentes: RD 1345/2007, RDL 1/2015 (TRLGURMPS), Dir. 2001/83/CE, Reg. (UE) 2019/6, RD 1157/2021, guía europea de la ficha técnica, guía de legibilidad y anexo de excipientes, preguntas y respuestas de la AEMPS.</div>
+</body></html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 37</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .card-body p { margin-bottom: 6px; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 92px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style></head>
+<body>
+<h1>🧬 Tema 37 · Evaluación preclínica de la toxicidad sobre la reproducción</h1>
+<div class="subtitle">«Evaluación preclínica de la toxicidad de los medicamentos de uso humano sobre la <b>reproducción</b>. Estudios de <b>fertilidad</b>, <b>embriotoxicidad y teratogenia</b>. Estudios <b>peri-postnatales</b>.»<br/>Toxicidad para la reproducción y el desarrollo (DART) · estudios FEED · EFD · PPND — guía <b>ICH S5(R3)</b> con la cronología de <b>ICH M3(R2)</b></div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco y CTD (7')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Principios · especies y dosis (11')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · FEED · fertilidad (10')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · EFD · teratogenia (11')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · PPND · peri-postnatal (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">5 · Cronología clínica (9')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Anexo · tabla integrada (4')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_37.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test y casos prácticos</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · marco normativo y expediente</div>
+<div class="card c-blue">
+<div class="card-header">🧮 Qué es y para qué sirve (DART)</div>
+<div class="card-body">
+<p><span class="hl">DART</span> (<i>Developmental and Reproductive Toxicity</i>) = toxicidad para la <b>reproducción y el desarrollo</b>; componente esencial del programa preclínico de seguridad de todo medicamento de uso humano.</p>
+<p>Finalidad: <b>revelar cualquier efecto</b> del medicamento sobre la reproducción de los mamíferos relevante para el riesgo en humanos, tanto de efectos inmediatos como latentes.</p>
+<div class="mnem"><b>Cobertura ideal:</b> un <span class="hl">ciclo vital completo</span>, de la concepción de una generación a la concepción de la siguiente.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">⚖️ Jerarquía de fuentes</div>
+<div class="card-body">
+<p><b>La obligación nace de la ley</b>; el cómo, de las guías ICH:</p>
+<div class="kv"><span class="k">Obligación</span><span class="v">Directiva 2001/83/CE y su transposición, el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (Real Decreto Legislativo 1/2015) → expediente de registro.</span></div>
+<div class="kv"><span class="k">Ejecución</span><span class="v">guías del <b>Consejo Internacional para la Armonización</b> (ICH, <i>International Council for Harmonisation</i>), reconocidas por la Agencia Europea de Medicamentos (<b>EMA</b>).</span></div>
+<ul>
+<li><b>ICH S5(R3)</b> — detección de la toxicidad para la reproducción y el desarrollo; guía matriz del tema, sustituye a la S5(R2) (nomenclatura, dosis por margen de exposición, evaluación del riesgo).</li>
+<li><b>ICH M3(R2)</b> — cronología de los estudios de seguridad no clínicos respecto al desarrollo clínico y a la autorización.</li>
+<li><b>ICH S6(R1)</b> — evaluación de la seguridad preclínica de los medicamentos derivados de la biotecnología.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📄 Dónde va en el expediente (CTD)</div>
+<div class="card-body">
+<p>Conforme a la guía <b>ICH M4S</b>, los estudios se documentan en el <b>Documento Técnico Común</b> (CTD, <i>Common Technical Document</i>) — <b>Módulo 4</b> (informes no clínicos), apartado <span class="hl2">4.2.3.5</span> (toxicidad para la reproducción y el desarrollo):</p>
+<ul>
+<li><b>4.2.3.5.1</b> fertilidad y desarrollo embrionario temprano (FEED)</li>
+<li><b>4.2.3.5.2</b> desarrollo embriofetal (EFD)</li>
+<li><b>4.2.3.5.3</b> desarrollo prenatal y posnatal, incluida la función materna (PPND)</li>
+<li><b>4.2.3.5.4</b> estudios con administración a las crías</li>
+</ul>
+<div class="mnem">Resumen no clínico en el <b>Módulo 2</b> (apartado <b>2.6.6.6</b>).</div>
+</div>
+</div>
+<div class="section-divider">1 · Principios generales de la evaluación preclínica sobre la reproducción</div>
+<div class="card c-purple">
+<div class="card-header">🔢 Las seis etapas del ciclo reproductivo (A–F)</div>
+<div class="card-body">
+<div class="kv"><span class="k">A</span><span class="v">preapareamiento → concepción (gametos, apareamiento, fecundación)</span></div>
+<div class="kv"><span class="k">B</span><span class="v">concepción → implantación (desarrollo preimplantatorio)</span></div>
+<div class="kv"><span class="k">C</span><span class="v">implantación → cierre del paladar duro (<b>organogénesis</b>)</span></div>
+<div class="kv"><span class="k">D</span><span class="v">cierre del paladar → fin de la gestación (crecimiento fetal y de órganos)</span></div>
+<div class="kv"><span class="k">E</span><span class="v">nacimiento → destete (parto, lactación, adaptación del neonato)</span></div>
+<div class="kv"><span class="k">F</span><span class="v">destete → madurez sexual (pubertad, función sexual plena, 2.ª generación)</span></div>
+<p>El riesgo se evalúa en todas las etapas, salvo que una etapa carezca de relevancia para la población a la que se destina el medicamento.</p>
+<div class="mnem"><b>Mapa estudio→etapas:</b> FEED = <span class="hl">A–B</span> · EFD = <span class="hl2">C–D</span> · PPND = <span class="hl3">C–F</span> (sobre todo E–F).</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🧪 Estrategia de los tres estudios</div>
+<div class="card-body">
+<p>Diseño estándar = <b>tres estudios independientes</b> (FEED + EFD + PPND), apropiado para la mayoría de los medicamentos.</p>
+<p>La estrategia admite <b>combinar los estudios en menos protocolos</b> o ajustar su contenido según la población diana, la formulación y la vía clínica, los datos previos de toxicidad y farmacología, y la viabilidad técnica.</p>
+<p>Cuando la farmacología del compuesto ya se conoce incompatible con la fertilidad o con el desarrollo normal, cabe prescindir de confirmarlo en estudios definitivos.</p>
+<div class="mnem"><b>3 estudios ↔ 6 etapas:</b> cada estudio toma su tramo de A–F y entre los tres cubren el ciclo completo.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐧 Especies y vía de administración</div>
+<div class="card-body">
+<div class="kv"><span class="k">FEED / PPND</span><span class="v">roedor (rata o ratón).</span></div>
+<div class="kv"><span class="k">EFD</span><span class="v"><b>dos especies</b>: un roedor (rata) y un no roedor (típicamente el conejo).</span></div>
+<div class="kv"><span class="k">Regla</span><span class="v">al menos una especie debe mostrar la <b>respuesta farmacodinámica relevante</b>.</span></div>
+<div class="kv"><span class="k">Vía</span><span class="v">la <b>clínica</b>; otra vía solo cuando la exposición alcanzada resulta insuficiente o la clínica es inviable.</span></div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📊 Selección de niveles de dosis</div>
+<div class="card-body">
+<p><b>Dosis alta</b> = detectar el riesgo sin <span class="hl2">toxicidad materna excesiva que enmascare o confunda</span> los efectos sobre el embrión o el feto. Criterios alternativos:</p>
+<ul>
+<li><b>Toxicidad materna</b>: signos claros de daño en la madre (p. ej. pérdida de peso), sin llegar a la muerte.</li>
+<li><b>Saturación de la exposición</b>: aumentar la cantidad administrada ya no eleva la concentración en sangre.</li>
+<li><b>Margen de exposición</b>: exposición en la hembra gestante <span class="hl">&gt;25×</span> la del paciente a la dosis máxima recomendada en humanos (MRHD), fijado en un estudio preliminar de búsqueda de dosis conforme a Buenas Prácticas de Laboratorio (BPL).</li>
+<li><b>Máxima dosis factible</b> (MFD, <i>Maximum Feasible Dose</i>): la mayor administrable según solubilidad y volumen tolerable.</li>
+<li><b>Dosis límite</b>: <span class="hl">1 g/kg/día</span> cuando ninguno de los anteriores se alcanza.</li>
+</ul>
+<div class="mnem"><b>Dosis baja:</b> múltiplo bajo (<span class="hl3">1–5×</span> la exposición humana) → establecer el <b>NOAEL</b> (nivel sin efecto adverso observado). La <b>toxicocinética</b> confirma la exposición realmente alcanzada en cada nivel.</div>
+</div>
+</div>
+<div class="section-divider">2 · Estudios de fertilidad y desarrollo embrionario temprano (FEED — Segmento I)</div>
+<div class="card c-cyan">
+<div class="card-header">♂♀ Diseño FEED (etapas A–B)</div>
+<div class="card-body">
+<p>Evalúa maduración de gametos, apareamiento, fecundación, desarrollo preimplantatorio e implantación, en roedores. Con efectos no anticipados, ambos sexos se tratan y cohabitan; identificado un efecto, el sexo afectado se aparea con animales no tratados del sexo contrario para localizar su origen.</p>
+<div class="kv"><span class="k">Hembras</span><span class="v"><span class="hl">2 sem.</span> previas al apareamiento (maduración final del óvulo y apareamiento) → al menos hasta la implantación; eutanasia hacia los <span class="hl">días 13–15</span> de gestación, con opción de retrasarla al final de la gestación.</span></div>
+<div class="kv"><span class="k">Machos</span><span class="v"><span class="hl">2 sem.</span> previas cuando la histopatología testicular de la dosis repetida resultó limpia; ante sospecha de daño, un <b>ciclo espermatogénico</b> completo (<span class="hl">~10 sem.</span>) y eutanasia retrasada hasta conocer el apareamiento.</span></div>
+<div class="kv"><span class="k">Recuento</span><span class="v">a los días 13–15 se cuentan <b>implantaciones vivas</b> y <b>sitios de reabsorción</b>; así se detectan efectos sobre el ciclo estral, el transporte tubárico y el desarrollo preimplantatorio.</span></div>
+<div class="kv"><span class="k">3R</span><span class="v">la dosis repetida de al menos dos semanas en animales sexualmente maduros, con histopatología de los órganos reproductores, ya aporta los niveles de dosis del FEED y evita un estudio preliminar de búsqueda de dosis (principio de las <b>3R</b>: reemplazo, reducción y refinamiento).</span></div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🔬 Variables FEED</div>
+<div class="card-body">
+<ul>
+<li>Ciclos estrales; índices de apareamiento y de fertilidad</li>
+<li>Cuerpos lúteos; sitios de implantación</li>
+<li>Embriones vivos y muertos; reabsorciones</li>
+<li>Esperma, cuando procede: recuento, motilidad y morfología</li>
+</ul>
+<div class="mnem"><b>Razón de ser del FEED:</b> prolongar el tratamiento hasta la implantación revela los <b>efectos funcionales</b> sobre la fertilidad y la conducta de apareamiento que la histopatología de la dosis repetida deja pasar.</div>
+</div>
+</div>
+<div class="section-divider">3 · Estudios de embriotoxicidad y teratogenia (EFD — Segmento II)</div>
+<div class="card c-rose">
+<div class="card-header">🦵 Qué evalúa y evaluación fetal (etapas C–D)</div>
+<div class="card-body">
+<p>Toxicidad sobre el desarrollo del embrión y del feto tras tratar a la hembra gestante <b>durante la organogénesis</b>: supervivencia embriofetal, crecimiento intrauterino y desarrollo morfológico, con detección de <b>malformaciones</b> (teratogenia) y variaciones.</p>
+<div class="kv"><span class="k">Toxicidad materna</span><span class="v">se valora comparando con hembras no gestantes.</span></div>
+<div class="kv"><span class="k">Fetos</span><span class="v">todos se examinan para viabilidad y anomalías, identificados individualmente para correlacionar las observaciones de cada técnica: examen externo, de tejidos blandos y esquelético.</span></div>
+<div class="kv"><span class="k">Reparto</span><span class="v">preferible examinar todos los fetos de roedor por ambas técnicas; se admite asignar el <span class="hl"><b>50%</b></span> de los fetos de cada camada a cada tipo de examen.</span></div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🐧 Especies, período y cesáreas</div>
+<div class="card-body">
+<div class="kv"><span class="k">Especies</span><span class="v"><b>dos especies</b> para las moléculas pequeñas: roedor (rata) y no roedor (<b>conejo</b>); al menos una con la actividad farmacológica relevante, por las diferencias interespecie en sensibilidad teratógena.</span></div>
+<div class="kv"><span class="k">Primate</span><span class="v">reservado a los casos en que ni la rata ni el conejo resultan farmacológicamente relevantes, típicamente los biofármacos; el conejo conserva su puesto de no roedor de referencia.</span></div>
+<div class="kv"><span class="k">Período</span><span class="v">roedor y conejo: <b>implantación → cierre del paladar duro</b>. Primate: confirmación de la gestación (hacia el <span class="hl">día de gestación 20</span>) → al menos el <span class="hl">día 50</span>, fin de la organogénesis principal.</span></div>
+<div class="kv"><span class="k">Cesáreas</span><span class="v">roedor y conejo: aproximadamente <span class="hl3">un día antes del parto previsto</span>. Primate: hacia el <span class="hl3">día de gestación 100</span>.</span></div>
+<div class="mnem"><b>Misma lógica, fechas distintas:</b> dosificar toda la organogénesis; la gestación larga del primate desplaza la ventana.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚠️ Interpretación del riesgo</div>
+<div class="card-body">
+<p>Un resultado <b>claramente positivo de MEFL</b> (malformaciones o letalidad embriofetal) en <b>una sola especie</b>, a exposiciones similares a la prevista en humanos a la dosis máxima recomendada, puede bastar para la evaluación del riesgo.</p>
+<div class="mnem"><b>Escala de preocupación:</b> NOAEL por debajo de <span class="hl2">10×</span> la exposición humana → mayor preocupación; hallazgos que solo aparecen por encima de <span class="hl">25×</span>, sin toxicidad materna que confunda → menor relevancia clínica.</div>
+</div>
+</div>
+<div class="section-divider">4 · Estudios peri-postnatales (PPND — Segmento III)</div>
+<div class="card c-orange">
+<div class="card-header">👶 Diseño PPND (etapas C–F, sobre todo E–F)</div>
+<div class="card-body">
+<p>Examina la toxicidad sobre la hembra gestante y lactante, la viabilidad pre y posnatal de la descendencia, las alteraciones del crecimiento y del desarrollo y los <b>déficits funcionales</b>: maduración sexual, capacidad reproductiva en la madurez, funciones sensoriales, actividad motora, aprendizaje y memoria.</p>
+<div class="kv"><span class="k">F0</span><span class="v">tratada desde la <span class="hl">implantación (DG 6/7)</span> hasta el <span class="hl">destete (DPN 20)</span>: final de la gestación, parto, lactación y predestete.</span></div>
+<div class="kv"><span class="k">F1</span><span class="v">supervivencia pre y posdestete, peso corporal, hitos físicos (apertura ocular, despliegue del pabellón auricular, reflejos de enderezamiento, sobresalto auditivo) y, tras el destete, conducta, maduración sexual y función reproductiva.</span></div>
+<div class="kv"><span class="k">F2</span><span class="v">al menos 1 macho y 1 hembra por camada → criados hasta adultos y apareados → competencia reproductiva de la descendencia.</span></div>
+<div class="mnem"><b>Estudio preliminar:</b> en la mayoría de los casos, un PPND preliminar de búsqueda de dosis carece de justificación.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🧬 Biofármacos: ePPND</div>
+<div class="card-body">
+<p>Cuando la única especie relevante es el <b>primate no humano</b> (p. ej. anticuerpos monoclonales) se realiza un <span class="hl2">ePPND</span> (estudio combinado de desarrollo pre y posnatal ampliado, <i>enhanced Pre- and Postnatal Development</i>) en lugar de los estudios separados de EFD y PPND.</p>
+<p>A falta de especie relevante, la <b>histopatología de los tejidos reproductores</b> en los estudios de toxicidad a dosis repetida de al menos <span class="hl">3 meses</span> puede servir de sustituto de la evaluación de la fertilidad.</p>
+</div>
+</div>
+<div class="section-divider">5 · Cronología respecto al desarrollo clínico (ICH M3(R2))</div>
+<div class="card c-blue full">
+<div class="card-header">⏱️ Cada población abre su propia puerta</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Población clínica</th><th>Requisito preclínico</th></tr>
+<tr><td><b>Varones adultos</b></td><td>entran en fases I y II antes del estudio de fertilidad masculina, porque la dosis repetida ya evalúa los órganos reproductores; ese estudio se completa <b>antes de los ensayos a gran escala o de larga duración</b> (fase III).</td></tr>
+<tr><td><b>Mujeres no fértiles</b><br/>estériles permanentes o posmenopáusicas (<span class="hl">12 meses</span> sin menstruación sin otra causa médica)</td><td>participan sin estudios de reproducción, realizados los estudios de dosis repetida pertinentes.</td></tr>
+<tr><td><b>Fertilidad femenina</b><br/>WOCBP (<i>Women of Childbearing Potential</i>), mujeres en edad fértil</td><td>participan en los ensayos de dosis repetida de fases I y II antes del estudio de fertilidad femenina, por la misma razón que los varones; ese estudio se completa para incluirlas en los ensayos a gran escala o de larga duración.</td></tr>
+<tr><td><b>Ventana de las 150</b><br/>alto nivel de preocupación por la exposición no intencionada del embrión o feto</td><td>con datos preliminares de reproducción de <b>dos especies</b> y precauciones para evitar el embarazo, pueden incluirse <span class="hl">hasta 150 mujeres</span> durante <span class="hl">un máximo de 3 meses</span> antes de completar los estudios definitivos.</td></tr>
+<tr><td><b>Unión Europea y Japón</b></td><td>salvo esas situaciones, los estudios definitivos de toxicidad del desarrollo se completan <b>antes de exponer</b> a mujeres en edad fértil.</td></tr>
+<tr><td><b>Anticoncepción ausente</b><br/>o estado de embarazo desconocido</td><td>todos los estudios de toxicidad para la reproducción femenina y la <b>batería estándar de genotoxicidad</b> deben estar completos antes de incluirla en cualquier ensayo.</td></tr>
+<tr><td><b>Mujeres embarazadas</b></td><td>exigen los estudios de toxicidad para la reproducción femenina y la batería estándar de genotoxicidad, más la evaluación de los <b>datos de seguridad de la exposición humana previa</b>.</td></tr>
+<tr><td><b>Puerta del registro</b></td><td>en todas las regiones ICH, el <b>estudio prenatal y posnatal (PPND)</b> debe presentarse para la <b>autorización de comercialización</b>.</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-pink full">
+<div class="card-header">📌 La ventana de las 150 por dentro</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Datos preliminares de dos especies: estudio embriofetal preliminar (pEFD)</h4>
+<ul>
+<li>niveles de dosis adecuados</li>
+<li>evaluación de la supervivencia fetal</li>
+<li>peso corporal</li>
+<li>examen externo y visceral de los fetos</li>
+<li>mínimo de <span class="hl">seis hembras</span> por grupo</li>
+<li>tratamiento durante la organogénesis</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Precauciones para evitar el embarazo</h4>
+<ul>
+<li>prueba de embarazo</li>
+<li>anticoncepción altamente eficaz</li>
+<li>inicio del tratamiento tras menstruación confirmada</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Origen del límite:</b> la ventana pertenece al desarrollo temprano — la estimación que sostiene la cifra se calculó sobre ensayos de fase II, y la guía <b>ICH S5(R3)</b> la sitúa antes de los ensayos de fase III.</div>
+</div>
+</div>
+<div class="section-divider">Anexo · Esquema del desarrollo reproductivo y los estudios DART</div>
+<div class="card c-purple full">
+<div class="card-header">📋 Resumen integrado: etapas → estudios</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Estudio</th><th>Etapas</th><th>Qué evalúa</th><th>Especies</th><th>Período de administración</th><th>Variables clave</th></tr>
+<tr>
+<td><b>FEED</b><br/>Fertilidad y desarrollo embrionario temprano<br/>Segmento I</td><td>A–B</td>
+<td>Maduración de gametos, apareamiento, fecundación, desarrollo preimplantatorio e implantación</td>
+<td>Roedor (rata o ratón)</td>
+<td>2 sem. previas al apareamiento → al menos la implantación (machos: opción de un ciclo espermatogénico, ~10 sem.)</td>
+<td>Ciclos estrales, índices de apareamiento y fertilidad, cuerpos lúteos, sitios de implantación, esperma</td>
+</tr>
+<tr>
+<td><b>EFD</b><br/>Desarrollo embriofetal (embriotoxicidad y teratogenia)<br/>Segmento II</td><td>C–D</td>
+<td>Supervivencia embriofetal, crecimiento intrauterino, <b>malformaciones</b> (teratogenia) y variaciones</td>
+<td><b>Dos especies</b>: roedor (rata) y no roedor (conejo)</td>
+<td>Implantación → cierre del paladar duro (primate: confirmación de gestación → día 50)</td>
+<td>Toxicidad materna, viabilidad embriofetal, peso fetal, examen externo, de tejidos blandos y esquelético</td>
+</tr>
+<tr>
+<td><b>PPND</b><br/>Desarrollo prenatal y posnatal (peri-postnatal)<br/>Segmento III</td><td>C–F<br/>(sobre todo E–F)</td>
+<td>Viabilidad pre y posnatal, crecimiento y desarrollo, déficits funcionales y capacidad reproductiva de la descendencia</td>
+<td>Roedor (rata)</td>
+<td>Implantación (DG 6/7) → destete (DPN 20)</td>
+<td>Supervivencia, peso, hitos físicos, maduración sexual, conducta, función reproductiva (F1 → F2)</td>
+</tr>
+<tr>
+<td><b>ePPND</b><br/>biofármacos (p. ej. anticuerpos)</td><td>C–F</td>
+<td>Sustituye a EFD + PPND cuando la única especie relevante es el primate no humano</td>
+<td>Primate no humano</td>
+<td>Equivalente combinado de EFD y PPND</td>
+<td>Las de EFD y PPND en un único estudio</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🧬 Notas fisiológicas (diseño del estudio FEED)</div>
+<div class="card-body">
+<ul>
+<li><b>Ciclo estral:</b> ciclo reproductivo de la hembra, análogo al menstrual.</li>
+<li><b>Transporte tubárico:</b> paso del óvulo por el oviducto hasta el útero.</li>
+<li><b>Desarrollo preimplantatorio:</b> primeras divisiones del embrión antes de fijarse.</li>
+<li><b>Implantación en la rata:</b> fijación del embrión a la pared uterina hacia el <span class="hl">día de gestación 6–7</span>; por eso a los <span class="hl">días 13–15</span> ya se distinguen viables y reabsorciones.</li>
+<li><b>Sitios de reabsorción:</b> el embrión que muere tras implantarse se reabsorbe y deja una marca uterina; contar cuerpos lúteos, sitios de implantación, implantaciones vivas y reabsorciones mide la pérdida pre y posimplantatoria.</li>
+<li><b>Ventana espermatogénica:</b> <span class="hl3">2 sem.</span> exponen solo las fases finales de la espermatogénesis, que la histopatología testicular de la dosis repetida ya vigila; ante daño previo, el período se alarga a un ciclo completo (<span class="hl3">~10 sem.</span>).</li>
+</ul>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Tres estudios, seis etapas:</b> la guía ICH S5(R3) articula FEED, EFD y PPND, que cubren juntas las etapas A–F del ciclo reproductivo.</li>
+<li><b>Especies por estudio:</b> EFD en dos especies (rata y conejo); FEED y PPND en roedor; ePPND en primate no humano para los biofármacos.</li>
+<li><b>Dosis por exposición:</b> margen &gt;25× la humana, saturación, máxima dosis factible o límite de 1 g/kg/día; dosis baja de 1–5× para fijar el NOAEL.</li>
+<li><b>Puertas clínicas:</b> la guía ICH M3(R2) escalona el acceso de cada población, y el estudio prenatal y posnatal se presenta siempre para la autorización de comercialización.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 37 · ETGOA — Tercer ejercicio · Esquema de repaso visual (~60 min). Fuentes verificadas: ver Trazabilidad_Tema_37.html · Preguntas de examen: Informe_EJ1_EJ4_Tema_37.html</p>
+</body></html>

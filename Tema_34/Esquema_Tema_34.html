@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 34 ETGOA — Farmacología de la seguridad, inmunotoxicidad, fotoseguridad y buenas prácticas de laboratorio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .pill-row { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+</style></head>
+<body>
+<h1>🧪 Tema 34 · Farmacología de la seguridad, inmunotoxicidad y fotoseguridad. Buenas prácticas de laboratorio</h1>
+<div class="subtitle">Evaluación preclínica de la farmacología de la seguridad, la inmunotoxicidad y la fotoseguridad de los medicamentos de uso humano · Buenas prácticas de laboratorio de medicamentos de uso humano y veterinarios.</div>
+<div class="flow-bar">
+<div class="flow-step">Introducción · marco y expediente (5')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Farmacología de la seguridad (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Inmunotoxicidad (12')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Fotoseguridad (11')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Buenas prácticas de laboratorio (15')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (3')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_34.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test y casos prácticos</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate">
+<div class="card-header">📚 Marco general y guías del Consejo Internacional para la Armonización</div>
+<div class="card-body">
+      Programa de estudios <b>no clínicos (preclínicos)</b> que precede y acompaña al desarrollo clínico, articulado por la guía <span class="hl">ICH M3(R2)</span>, sobre estudios de seguridad no clínicos para la realización de ensayos clínicos en humanos y la autorización de comercialización.
+      <div class="kv"><span class="k">Farmacología de la seguridad</span><span class="v">ICH S7A y S7B</span></div>
+<div class="kv"><span class="k">Inmunotoxicidad</span><span class="v">ICH S8</span></div>
+<div class="kv"><span class="k">Fotoseguridad</span><span class="v">ICH S10</span></div>
+<div class="kv"><span class="k">Biotecnológicos</span><span class="v">ICH S6(R1)</span></div>
+<div class="mnem"><b>Tres categorías de estudios farmacológicos (S7A):</b> farmacodinamia <b>primaria</b> (efecto buscado sobre la diana terapéutica) · farmacodinamia <b>secundaria</b> (efectos sobre dianas distintas de la principal) · <b>farmacología de la seguridad</b> (efectos potencialmente indeseables sobre funciones fisiológicas, en el rango terapéutico y por encima de él). Todos se generan bajo <b>buenas prácticas de laboratorio</b>.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📄 Sitio en el Documento Técnico Común</div>
+<div class="card-body">
+      Formato armonizado de presentación del expediente, recogido en el anexo del <b>Real Decreto 1345/2007</b>, de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente. Se organiza en <b>cinco módulos</b>:
+      <div class="kv"><span class="k">Módulo 4</span><span class="v">informes <b>no clínicos</b></span></div>
+<div class="kv"><span class="k">Módulo 2</span><span class="v">resúmenes críticos de esos informes</span></div>
+<table class="via-table">
+<tr><th>Estudio</th><th>Ubicación dentro del Módulo 4</th></tr>
+<tr><td>Farmacología de la seguridad</td><td>Farmacología, junto a la farmacodinámica primaria, la secundaria y las interacciones</td></tr>
+<tr><td>Inmunotoxicidad</td><td>Toxicología → «otros estudios sobre toxicidad»</td></tr>
+<tr><td>Fotoseguridad</td><td>Toxicología → esa misma rúbrica «otros», al no nombrarla el Documento Técnico Común de forma expresa</td></tr>
+</table>
+<div class="mnem"><b>Del expediente a la ficha técnica:</b> los hallazgos relevantes para el prescriptor pasan al apartado <span class="hl">«Datos preclínicos sobre seguridad» (5.3)</span>, dentro de las propiedades farmacológicas.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐾 Principio de las 3R</div>
+<div class="card-body">
+      Criterio que gobierna el uso de animales en el programa preclínico, recogido por la propia ICH M3(R2) y por la Directiva 2010/63/UE, relativa a la protección de los animales utilizados para fines científicos, que precisa cada término:
+      <ul>
+<li><b>Reemplazo:</b> sustituir el procedimiento con animales vivos por un método científicamente satisfactorio que no los emplee.</li>
+<li><b>Reducción:</b> emplear el mínimo de animales sin comprometer los objetivos del proyecto.</li>
+<li><b>Refinamiento:</b> ajustar cría, alojamiento, cuidados y métodos para eliminar o reducir al mínimo dolor, sufrimiento, angustia o daño duradero.</li>
+</ul>
+<div class="mnem"><b>3R:</b> <span class="hl3">reemplazo · reducción · refinamiento</span>.</div>
+</div>
+</div>
+<div class="section-divider">1 · Farmacología de la seguridad</div>
+<div class="card c-blue">
+<div class="card-header">🎯 Definición y objetivos (S7A)</div>
+<div class="card-body">
+      Estudios dirigidos a investigar los <b>efectos farmacodinámicos no deseados</b> de una sustancia sobre las funciones fisiológicas, en el rango de dosis terapéuticas <b>y superiores</b>. La guía le asigna tres objetivos:
+      <ul>
+<li><b>Identificar</b> propiedades farmacodinámicas indeseables relevantes para la seguridad humana.</li>
+<li><b>Evaluar</b> los efectos adversos observados en estudios toxicológicos o clínicos.</li>
+<li><b>Investigar</b> el mecanismo de los efectos adversos observados o sospechados.</li>
+</ul>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">⚙️ Selección y diseño de los estudios</div>
+<div class="card-body">
+      Los estudios se eligen según las propiedades del producto, ponderando cuatro factores:
+      <ul>
+<li><b>Clase terapéutica:</b> efectos esperables por ella (proarritmia en los antiarrítmicos).</li>
+<li><b>Clase química:</b> efectos adversos ligados a la clase química o terapéutica aunque sean independientes de la acción primaria (antipsicóticos y prolongación del intervalo QT).</li>
+<li><b>Datos de cribado:</b> unión a ligando o ensayos enzimáticos que sugieran riesgo.</li>
+<li><b>Hallazgos previos:</b> de farmacología de seguridad, farmacodinamia secundaria, toxicología o uso humano que merezcan profundización.</li>
+</ul>
+<div class="mnem"><b>Jerarquía de órganos:</b> primero los sistemas <b>críticos para la vida</b> (cardiovascular, respiratorio y nervioso central); los de disrupción transitoria y reversible (renal, gastrointestinal) quedan en segundo plano, salvo que lo exija la población diana: función renal en la hipertensión renal, sistema inmune en el paciente inmunocomprometido.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">💉 Vía, dosis y exposición</div>
+<div class="card-body">
+<div class="kv"><span class="k">Vía</span><span class="v">la prevista en clínica</span></div>
+<div class="kv"><span class="k">Diseño</span><span class="v"><b>dosis única</b>, salvo que la farmacodinamia o la aparición de efectos justifiquen la dosis repetida</span></div>
+<div class="kv"><span class="k">Dosis</span><span class="v">cubrir y <b>superar</b> el rango farmacodinámico o terapéutico, para definir la <b>relación dosis-respuesta</b> del efecto adverso</span></div>
+<div class="kv"><span class="k">Sistemas</span><span class="v"><i>in vivo</i> e <i>in vitro</i>; en los <b>derivados de la biotecnología</b>, los índices funcionales van en estudios separados o dentro del diseño de los de toxicidad (<span class="hl">ICH S6(R1)</span>)</span></div>
+<div class="mnem"><b>Anclaje en la exposición:</b> el efecto se correlaciona con la <b>exposición sistémica realmente alcanzada</b> —concentraciones plasmáticas, concentración máxima (C<sub>máx</sub>) y área bajo la curva del fármaco y sus metabolitos principales—, y no con la dosis nominal. Ese anclaje permite <span class="hl">comparar entre especies</span> y asegurar que la exposición animal iguala o supera la humana.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">❤️ Batería esencial y estudios complementarios</div>
+<div class="card-body">
+      La guía concentra la evaluación en los tres aparatos críticos para la vida:
+      <div class="trio">
+<div class="trio-box"><h4>Nervioso central</h4>actividad motora, comportamiento, coordinación, respuestas sensitivomotoras y temperatura; batería de observación funcional o test de Irwin modificado</div>
+<div class="trio-box"><h4>Cardiovascular</h4>presión arterial, frecuencia cardíaca y electrocardiograma</div>
+<div class="trio-box"><h4>Respiratorio</h4>frecuencia respiratoria, volumen corriente o saturación de hemoglobina</div>
+</div>
+<div class="kv" style="margin-top:8px;"><span class="k">Seguimiento</span><span class="v">profundizan en el órgano afectado cuando existe una preocupación específica</span></div>
+<div class="kv"><span class="k">Suplementarios</span><span class="v">funciones no cubiertas por la batería esencial: renal, gastrointestinal, autónomo</span></div>
+<div class="mnem"><b>Cronología (M3(R2)):</b> la <b>batería esencial</b> se realiza, con carácter general, <span class="hl">antes de la primera exposición en humanos</span>, esto es, antes de la fase I; los estudios de <b>seguimiento y suplementarios</b> pueden efectuarse más tarde, durante el desarrollo clínico, cuando los hallazgos lo justifiquen.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚡ Riesgo de prolongación del intervalo QT (ICH S7B)</div>
+<div class="card-body">
+      La repolarización ventricular tiene guía propia por su gravedad potencial: la prolongación del intervalo QT puede desencadenar arritmias ventriculares, en particular la <i>torsade de pointes</i>. La evaluación no clínica combina dos ensayos complementarios:
+      <div class="duo">
+<div class="duo-box"><h4>Ensayo <i>in vitro</i></h4>corriente de potasio <span class="hl2">I<sub>Kr</sub></span>, mediada por el canal codificado por el gen <span class="hl2">hERG</span></div>
+<div class="duo-box"><h4>Ensayo <i>in vivo</i></h4>medida del intervalo QT en una especie animal apropiada; estima además los <b>márgenes de seguridad</b></div>
+</div>
+<div class="mnem"><b>Evaluación integrada del riesgo:</b> pondera la sensibilidad y especificidad de los ensayos · la potencia frente a los compuestos de referencia · la relación entre las exposiciones que afectan a la repolarización y las del efecto terapéutico previsto en el ser humano · la contribución de los metabolitos. De ella sale la evidencia de riesgo que orienta los estudios clínicos posteriores.</div>
+</div>
+</div>
+<div class="section-divider">2 · Inmunotoxicidad</div>
+<div class="card c-purple">
+<div class="card-header">🧫 Definición y alcance (S8)</div>
+<div class="card-body">
+      Inmunotoxicidad: <span class="hl2">inmunosupresión o inmunoestimulación no intencionadas</span> del sistema inmunitario del huésped.
+      <div class="duo">
+<div class="duo-box"><h4>Inmunosupresión</h4>depresión no buscada de la respuesta, que puede reducir la resistencia del huésped frente a infecciones y tumores</div>
+<div class="duo-box"><h4>Inmunoestimulación</h4>potenciación no intencionada, con el riesgo característico de <b>agravar</b> enfermedades autoinmunes o reacciones de hipersensibilidad ya existentes</div>
+</div>
+<div class="mnem"><b>Quedan fuera de la S8:</b> la <b>hipersensibilidad (alergia)</b> inducida por el propio fármaco · la <b>autoinmunidad</b> inducida por el propio fármaco, sin ensayo estándar exigido y regida por las guías de sensibilización propias · los <b>productos biotecnológicos</b>, cubiertos por la ICH S6.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔬 Cribado con los estudios estándar de toxicidad</div>
+<div class="card-body">
+      Todo nuevo medicamento se evalúa respecto a su potencial inmunotóxico. El cribado inicial usa los estudios de <b>toxicidad a dosis repetida</b> en roedor y no roedor, atendiendo a cinco signos:
+      <ul>
+<li><b>Hematología:</b> leucopenia o leucocitosis, linfopenia.</li>
+<li><b>Órganos linfoides:</b> alteraciones del peso o de la histología de timo, bazo, ganglios y médula ósea.</li>
+<li><b>Globulinas séricas:</b> variaciones inexplicadas.</li>
+<li><b>Infecciones:</b> aumento de su incidencia.</li>
+<li><b>Tumores:</b> aumento de su incidencia.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">⚖️ Peso de la evidencia</div>
+<div class="card-body">
+      La decisión de realizar estudios adicionales pondera seis elementos:
+      <div class="pill-row">
+<span class="tag amber">hallazgos de los estudios estándar</span><span class="tag amber">propiedades farmacológicas</span>
+<span class="tag amber">población diana, en especial inmunocomprometida</span><span class="tag amber">similitud estructural con inmunomoduladores</span>
+<span class="tag amber">retención en células inmunitarias a altas concentraciones</span><span class="tag amber">signos observados en clínica</span>
+</div>
+<div class="mnem"><b>Regla de decisión:</b> un hallazgo de magnitud suficiente en un solo factor, o la concurrencia de dos o más factores de menor entidad, justifica los estudios adicionales; cuando no se realizan, el solicitante debe <b>motivarlo</b>.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧪 Estudios adicionales</div>
+<div class="card-body">
+<div class="kv"><span class="k">Respuesta de anticuerpos dependiente de linfocitos T</span><span class="v">estudio <b>funcional de referencia</b>: mide la respuesta de anticuerpos frente a un antígeno T-dependiente (eritrocitos de carnero, hemocianina de lapa); indicador <b>global</b>, porque exige la cooperación de tres estirpes celulares</span></div>
+<div class="kv"><span class="k">Inmunofenotipado</span><span class="v">recuento de subpoblaciones leucocitarias (linfocitos T y B, células citolíticas naturales) por citometría de flujo o inmunohistoquímica; ensayo <b>no funcional</b>, señala qué células se alteran sin medir su capacidad</span></div>
+<div class="kv"><span class="k">Función de la estirpe afectada</span><span class="v">cuando los estudios estándar señalan un tipo celular que no participa en la respuesta de anticuerpos dependiente de linfocitos T: actividad citolítica natural y resistencia del huésped</span></div>
+<div class="mnem"><b>Diseño habitual en roedores:</b> estudio de <span class="hl">28 días</span> con administración diaria consecutiva · ambos sexos · vía y especie del estudio en que se detectó el efecto · dosis múltiples, para establecer la relación dosis-respuesta y la <b>dosis sin efecto inmunotóxico</b>.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🦠 Inmunogenicidad de los medicamentos biotecnológicos (S6(R1))</div>
+<div class="card-body">
+      Fenómeno propio de estos productos: la <b>formación de anticuerpos frente al medicamento</b>. Su medida se realiza en los estudios de toxicidad a dosis repetida, para poder interpretar sus resultados.
+      <div class="kv"><span class="k">Se caracteriza</span><span class="v">título · número de animales que responden · carácter neutralizante o no</span></div>
+<div class="kv"><span class="k">Se correlaciona</span><span class="v">con los cambios farmacológicos o toxicológicos observados</span></div>
+<div class="kv"><span class="k">Al interpretar</span><span class="v">efectos sobre los parámetros farmacocinéticos y farmacodinámicos · incidencia y gravedad de los efectos adversos · aparición de efectos tóxicos nuevos</span></div>
+<div class="mnem"><b>Deslinde:</b> la inmunotoxicidad de la <b>S8</b> excluye los productos biotecnológicos; su evaluación inmunitaria vive en la <b>S6(R1)</b>.</div>
+</div>
+</div>
+<div class="section-divider">3 · Fotoseguridad</div>
+<div class="card c-orange">
+<div class="card-header">☀️ Efectos y alcance (S10)</div>
+<div class="card-body">
+      Valoración del riesgo de reacciones cutáneas u oculares mediadas por la luz. La guía se lee en conjunción con la sección de fotoseguridad de la ICH M3(R2) y, de los cuatro efectos posibles, aborda dos:
+      <div class="duo">
+<div class="duo-box"><h4>Fototoxicidad</h4>(fotoirritación) respuesta tisular aguda inducida por la luz frente a un compuesto fotorreactivo</div>
+<div class="duo-box"><h4>Fotoalergia</h4>reacción de mecanismo inmunológico iniciada por la formación de fotoproductos</div>
+</div>
+<div class="mnem"><b>Fuera del programa:</b> la fotogenotoxicidad y la fotocarcinogenicidad se consideran hoy sin utilidad para los medicamentos de uso humano.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🧬 Tres condiciones y primer cribado</div>
+<div class="card-body">
+      La preocupación de fototoxicidad directa exige que concurran:
+      <ul>
+<li><b>Absorción de luz</b> en el rango de la radiación solar que alcanza la superficie terrestre, <span class="hl4">290–700 nm</span>.</li>
+<li><b>Especie reactiva</b> generada tras la absorción de esa luz.</li>
+<li><b>Distribución tisular</b> suficiente a los tejidos expuestos a la luz: piel y ojo.</li>
+</ul>
+<div class="mnem"><b>Umbral de cribado:</b> un <b>coeficiente de extinción molar</b> que no supere <span class="hl">1.000 L·mol<sup>-1</sup>·cm<sup>-1</sup></span> en ninguna longitud de onda entre 290 y 700 nm descarta que el compuesto sea suficientemente fotorreactivo. La distribución se evalúa con un <b>estudio de distribución de dosis única</b> a varios tiempos.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🔭 Ensayos no clínicos</div>
+<div class="card-body">
+<ul>
+<li><b>Especies reactivas de oxígeno:</b> ensayo de alta sensibilidad y baja especificidad, que explora la reactividad fotoquímica.</li>
+<li><b>Captación de rojo neutro en fibroblastos 3T3:</b> el ensayo <i>in vitro</i> de fototoxicidad más utilizado y validado, recogido en una directriz de la Organización para la Cooperación y el Desarrollo Económicos.</li>
+<li><b>Ensayos <i>in vivo</i>:</b> la irradiación se practica en torno a la <b>T<sub>máx</sub></b> del medicamento, para que la luz coincida con la máxima concentración en el tejido expuesto.</li>
+<li><b>Fotoestabilidad:</b> ensayo que por sí solo carece de valor decisorio sobre la necesidad de evaluación de la fotoseguridad.</li>
+</ul>
+<div class="mnem"><b>Lectura del 3T3:</b> un resultado <span class="hl3">negativo</span> hace muy improbable la fototoxicidad clínica; un resultado <span class="hl2">positivo</span> vale como señal para evaluación adicional.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">💡 Radiación UVA frente a UVB</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>UVB</h4>penetración limitada principalmente a la <b>epidermis</b></div>
+<div class="duo-box"><h4>UVA</h4>alcanza la <b>sangre capilar</b></div>
+</div>
+<div class="mnem"><b>Consecuencia práctica:</b> en los medicamentos <b>sistémicos</b> la relevancia clínica de la activación fotoquímica por UVB se considera menor que la de la activación por UVA; en las <b>formulaciones tópicas</b> aplicadas sobre tejidos expuestos a la luz, la activación por UVB sí resulta relevante.</div>
+</div>
+</div>
+<div class="section-divider">4 · Buenas prácticas de laboratorio</div>
+<div class="card c-teal">
+<div class="card-header">🏭 Concepto y origen</div>
+<div class="card-body">
+      Sistema de calidad referido a los procesos organizativos y a las condiciones bajo las cuales los estudios no clínicos de seguridad sanitaria y medioambiental se <b>planifican, realizan, controlan, registran, archivan y comunican</b>.
+      <div class="mnem"><b>Origen:</b> principios adoptados por el Consejo de la Organización para la Cooperación y el Desarrollo Económicos, anexos a la Decisión sobre <b>aceptación mutua de datos</b>: aceptar los datos generados en otro país conforme a las buenas prácticas de laboratorio evita repetir estudios y suprime obstáculos técnicos al comercio.</div>
+<div class="mnem"><b>Regla de aceptabilidad:</b> los estudios de farmacología de la seguridad, inmunotoxicidad y fotoseguridad solo son aceptables ante las autoridades reguladoras si se generan conforme a estos principios.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⚖️ Marco jurídico y ámbito</div>
+<div class="card-body">
+<div class="kv"><span class="k">Unión Europea</span><span class="v"><b>Directiva 2004/10/CE</b>, sobre la aplicación de los principios de buenas prácticas de laboratorio y el control de su aplicación en las pruebas sobre sustancias químicas · <b>Directiva 2004/9/CE</b>, relativa a su inspección y verificación</span></div>
+<div class="kv"><span class="k">España</span><span class="v"><b>Real Decreto 822/1993</b>, de principios de buenas prácticas de laboratorio y su aplicación en estudios no clínicos sobre sustancias y productos químicos · <b>Real Decreto 2043/1994</b>, sobre inspección y verificación de su cumplimiento</span></div>
+      Ámbito: ensayos no clínicos de seguridad de
+      <ul>
+<li>productos farmacéuticos y medicamentos veterinarios;</li>
+<li>plaguicidas;</li>
+<li>cosméticos;</li>
+<li>aditivos utilizados en la alimentación humana y animal;</li>
+<li>sustancias químicas industriales.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏛️ Autoridades competentes</div>
+<div class="card-body">
+      La inspección de los laboratorios y la verificación de los estudios corresponden a la Administración competente <b>por razón de la materia</b>. En medicamentos, cosméticos y productos sanitarios el reparto es doble:
+      <div class="kv"><span class="k">Cumplimiento</span><span class="v">Ministerio de Sanidad, a través de la <b>Agencia Española de Medicamentos y Productos Sanitarios</b></span></div>
+<div class="kv"><span class="k">Aplicación</span><span class="v"><b>comunidades autónomas</b>, que inspeccionan los laboratorios radicados en su territorio</span></div>
+<div class="kv"><span class="k">Órgano de la Agencia</span><span class="v"><b>Departamento de Inspección y Control de Medicamentos</b>: inspecciones de normas de correcta fabricación, buenas prácticas de laboratorio, buena práctica clínica y farmacovigilancia; dirige el <b>Programa nacional de cumplimiento</b></span></div>
+<div class="kv"><span class="k">Solicitud del laboratorio</span><span class="v">al organismo de control de su comunidad autónoma cuando esta haya asumido las competencias; en su defecto, a dicho Departamento</span></div>
+<div class="mnem"><b>Cumplimiento frente a aplicación:</b> control del <span class="hl">cumplimiento</span> en la Agencia Española de Medicamentos y Productos Sanitarios · control de la <span class="hl2">aplicación</span> en las comunidades autónomas. El grupo técnico de buenas prácticas de laboratorio del <b>Comité Técnico de Inspección</b> armoniza los criterios.</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">👥 Las diez áreas de los principios</div>
+<div class="card-body">
+<div class="kv"><span class="k">1 · Organización y personal</span><span class="v"><b>Dirección</b>, que responde de la organización y de los medios · <b>Director del estudio</b>, que centraliza el control y asume la responsabilidad global del estudio y de su informe final, que firma y fecha · <b>Investigador principal</b> en estudios repartidos entre varios centros, que actúa por el Director del estudio en las fases delegadas</span></div>
+<div class="kv"><span class="k">2 · Garantía de calidad</span><span class="v">unidad <b>independiente</b> de la realización del estudio, que verifica su conformidad con los principios</span></div>
+<div class="kv"><span class="k">3 a 7 · Medios y método</span><span class="v">instalaciones · aparatos, materiales y reactivos · sistemas experimentales · productos de ensayo y de referencia · procedimientos normalizados de trabajo</span></div>
+<div class="kv"><span class="k">8 · Realización</span><span class="v">se rige por el protocolo; la <b>modificación</b> es el cambio <b>intencionado</b> que el Director del estudio justifica, aprueba y fecha; la <b>desviación</b> es el cambio <b>no intencionado</b>, que se describe, justifica y fecha junto a los datos primarios</span></div>
+<div class="kv"><span class="k">9 · Información de resultados</span><span class="v">el informe final</span></div>
+<div class="kv"><span class="k">10 · Archivo</span><span class="v">conservación de registros y materiales</span></div>
+<div class="mnem"><b>Indelegables por el Director del estudio:</b> la responsabilidad global · la aprobación del protocolo y de sus modificaciones · la aprobación del informe final · el aseguramiento de las buenas prácticas de laboratorio.</div>
+<div class="mnem"><b>Fechas del estudio:</b> <span class="hl">inicio</span> = firma del protocolo por el Director del estudio; <span class="hl2">finalización</span> = firma del informe final por el Director del estudio.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔍 Inspección, certificación y plazos</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Inspección de laboratorios</h4>examen <i>in situ</i> de procedimientos y prácticas, de carácter periódico</div>
+<div class="duo-box"><h4>Verificación de estudios</h4>cotejo de los <b>datos primarios</b> con el informe final</div>
+</div>
+<div class="kv" style="margin-top:8px;"><span class="k">Clases de inspección</span><span class="v"><b>inicial</b> · <b>periódica</b>, de carácter <b>bienal</b> · por <b>cambios relevantes</b></span></div>
+<div class="kv"><span class="k">Verificación a petición</span><span class="v">una autoridad reguladora —la Agencia Española de Medicamentos y Productos Sanitarios, la Agencia Europea de Medicamentos u otra— puede pedirla cuando dude de los datos de un expediente de registro</span></div>
+<div class="kv"><span class="k">Certificado</span><span class="v">se emite por <b>razón social</b>, identifica las áreas certificadas según la Decisión de la Organización para la Cooperación y el Desarrollo Económicos C(89)87 y consigna su <b>periodo de validez</b>; el laboratorio pasa al <b>registro</b> publicado por la Agencia</span></div>
+<div class="mnem"><b>Dos plazos anuales:</b> las comunidades autónomas envían sus datos a la Administración General del Estado antes del <span class="hl">31 de enero</span>; España remite a la Comisión Europea, antes del <span class="hl2">31 de marzo</span>, el informe con los laboratorios inspeccionados y las conclusiones alcanzadas.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Tres piezas complementarias</b> del programa preclínico armonizado dentro del marco de la ICH M3(R2): farmacología de la seguridad (S7A y S7B), inmunotoxicidad (S8) y fotoseguridad (S10).</li>
+<li><b>Sitio en el expediente:</b> informes no clínicos en el Módulo 4 del Documento Técnico Común y resúmenes críticos en el Módulo 2.</li>
+<li><b>Valor regulatorio:</b> depende de que los estudios se generen bajo buenas prácticas de laboratorio.</li>
+<li><b>Aceptación mutua de datos:</b> garantiza la fiabilidad e intercambiabilidad de la evidencia de seguridad.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexo I · Farmacología de la seguridad frente a estudios de toxicidad</div>
+<div class="card c-slate full">
+<div class="card-header">🔀 Dos preguntas distintas</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Farmacología de la seguridad</h4>
+<ul>
+<li><b>Objeto:</b> efectos <i>funcionales</i> agudos sobre funciones fisiológicas vitales (cardiovascular, respiratorio, nervioso central).</li>
+<li><b>Medida:</b> cómo funciona el órgano: presión arterial, electrocardiograma, intervalo QT, frecuencia respiratoria.</li>
+<li><b>Diseño:</b> suele bastar la dosis única.</li>
+<li><b>Alcance:</b> efectos reversibles que aparecen ya a dosis próximas a las terapéuticas.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>Estudios de toxicidad</h4>
+<ul>
+<li><b>Objeto:</b> daño <i>estructural</i> acumulado.</li>
+<li><b>Medida:</b> lesión orgánica: histopatología, peso de órganos, bioquímica.</li>
+<li><b>Diseño:</b> administración repetida.</li>
+<li><b>Alcance:</b> dosis altas.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Ejemplo que fija el deslinde:</b> un antihistamínico que bloquea el canal hERG puede <span class="hl">prolongar el intervalo QT</span> —efecto funcional agudo que capta la farmacología de la seguridad (S7B)— sin producir lesión estructural detectable en el estudio de toxicidad de <span class="hl2">28 días</span>; a la inversa, una necrosis hepática por dosis repetida es un hallazgo toxicológico que la farmacología de la seguridad no persigue.</div>
+</div>
+</div>
+<div class="section-divider">Anexo II · Inmunotoxicidad: el ensayo de referencia y los de estirpe celular</div>
+<div class="card c-purple">
+<div class="card-header">🧩 Bases del ensayo de referencia</div>
+<div class="card-body">
+      La respuesta inmunitaria <b>adaptativa</b> frente a un antígeno proteico exige la cooperación de tres estirpes celulares:
+      <div class="trio">
+<div class="trio-box"><h4>Células presentadoras</h4>procesan el antígeno y lo exhiben mediante moléculas del complejo mayor de histocompatibilidad de clase II</div>
+<div class="trio-box"><h4>Linfocitos T colaboradores</h4>CD4<sup>+</sup>: lo reconocen y activan a los linfocitos B</div>
+<div class="trio-box"><h4>Linfocitos B</h4>se diferencian en células plasmáticas que secretan anticuerpos</div>
+</div>
+<div class="kv" style="margin-top:8px;"><span class="k">Antígeno T-dependiente</span><span class="v">el que necesita la ayuda de los linfocitos T para generar anticuerpos; los T-independientes prescinden de ella</span></div>
+<div class="kv"><span class="k">Antígenos clásicos</span><span class="v">eritrocitos de carnero · hemocianina de lapa</span></div>
+<div class="kv"><span class="k">Medida</span><span class="v">anticuerpos producidos (inmunoglobulina M y después inmunoglobulina G), por enzimoinmunoensayo o por ensayo de placas hemolíticas</span></div>
+<div class="mnem"><b>Valor del ensayo:</b> integra toda la cadena, de modo que un fallo en cualquier eslabón reduce la respuesta; una respuesta disminuida es señal sensible y global de <span class="hl">inmunosupresión funcional</span>.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧫 Ensayos de función de la estirpe afectada</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Actividad citolítica natural</h4>
+<ul>
+<li><b>Fundamento:</b> las células citolíticas naturales destruyen células infectadas y tumorales sin sensibilización previa, así que su función escapa a la respuesta de anticuerpos.</li>
+<li><b>Formato:</b> <i>ex vivo</i>, con bazo o sangre del animal tratado coincubados con células diana marcadas.</li>
+<li><b>Indicación:</b> cambio de su número en el inmunofenotipado, o más infecciones víricas en los estudios estándar.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>Resistencia del huésped</h4>
+<ul>
+<li><b>Formato:</b> reto de grupos de ratones o ratas tratados frente a concentraciones crecientes de un patógeno o de células tumorales.</li>
+<li><b>Lectura:</b> comparación de la infectividad o la carga tumoral con el grupo control.</li>
+<li><b>Utilidad:</b> cubre mecanismos de la inmunidad innata sin ensayo funcional específico.</li>
+<li><b>Cautela:</b> exige descartar el efecto directo sobre el microorganismo o la célula tumoral, porque un antiproliferativo puede aparentar que aumenta la resistencia.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">Anexo III · Fotoseguridad: fundamento fisicoquímico y ensayos</div>
+<div class="card c-orange">
+<div class="card-header">📐 Coeficiente de extinción molar</div>
+<div class="card-body">
+      La absorción de luz por una disolución sigue la <b>ley de Lambert-Beer</b>: <span class="hl">A = ε · c · l</span>, donde la absorbancia es adimensional, la concentración se expresa en moles por litro y el paso óptico en centímetros.
+      <div class="kv"><span class="k">Significado</span><span class="v">constante de proporcionalidad que mide cuánta luz absorbe la sustancia a una longitud de onda dada, esto es, su probabilidad de captar fotones</span></div>
+<div class="kv"><span class="k">Unidades</span><span class="v">L·mol<sup>-1</sup>·cm<sup>-1</sup>, consecuencia de que la absorbancia carezca de dimensiones</span></div>
+<div class="mnem"><b>Lectura del umbral:</b> por debajo de <span class="hl">1.000 L·mol<sup>-1</sup>·cm<sup>-1</sup></span> entre 290 y 700 nm, la molécula capta tan poca energía luminosa que no genera especies reactivas en cantidad relevante, y la fototoxicidad directa se descarta sin más ensayos.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🩸 Estudio de distribución de dosis única</div>
+<div class="card-body">
+      Administración de una <b>sola dosis</b> del fármaco y medida de su concentración en distintos tejidos a varios tiempos.
+      <ul>
+<li><b>Dato clave:</b> que la molécula llegue y se retenga en la piel o el ojo, más allá de que absorba luz.</li>
+<li><b>Ausencia de riesgo:</b> un fármaco que no se distribuya a esos tejidos, o que se elimine de ellos con rapidez, carece de fototoxicidad aunque sea fotorreactivo.</li>
+<li><b>Riesgo elevado:</b> la retención prolongada en piel u ojo.</li>
+</ul>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🧪 Captación de rojo neutro en fibroblastos 3T3</div>
+<div class="card-body">
+      Ensayo <i>in vitro</i> validado, recogido en la directriz de la Organización para la Cooperación y el Desarrollo Económicos TG 432, sobre <b>fibroblastos de ratón de la línea Balb/c 3T3</b>.
+      <div class="duo">
+<div class="duo-box"><h4>Brazo irradiado</h4>cultivo expuesto al compuesto y sometido a radiación UVA</div>
+<div class="duo-box"><h4>Brazo sin irradiar</h4>cultivo expuesto al compuesto y mantenido sin luz</div>
+</div>
+<div class="kv" style="margin-top:8px;"><span class="k">Medida</span><span class="v">viabilidad celular por captación de <b>rojo neutro</b>, colorante que solo se acumula en los lisosomas de las células vivas: a menor colorante retenido, mayor muerte celular</span></div>
+<div class="kv"><span class="k">Criterio</span><span class="v">comparación de la citotoxicidad con luz y sin ella, mediante el <b>factor de fotoirritación</b> o el efecto fototóxico medio</span></div>
+<div class="mnem"><b>Alta sensibilidad:</b> un resultado <span class="hl3">negativo</span> prácticamente descarta la fototoxicidad clínica; un resultado <span class="hl2">positivo</span> obliga solo a evaluación adicional.</div>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 34 · Tercer ejercicio (desarrollo escrito) · Esquema de repaso visual, ~60 min. Fuentes: ICH M3(R2), S7A, S7B, S8, S10 y S6(R1) · Real Decreto 1345/2007 · Real Decreto 822/1993 y Real Decreto 2043/1994 · Directiva 2004/10/CE y Directiva 2004/9/CE · Directiva 2010/63/UE · principios y decisiones de la Organización para la Cooperación y el Desarrollo Económicos.</p>
+</body></html>

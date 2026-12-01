@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 46 ETGOA — Esterilidad y calidad microbiológica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .duo-box, .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4, .trio-box h4 { font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .access-bar { text-align: center; margin: 0 auto 24px; max-width: 1100px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+    background: linear-gradient(135deg,#1565c0,#0d47a1); color: #fff; font-weight: 700;
+    font-size: 0.82rem; padding: 11px 20px; border-radius: 24px; box-shadow: 0 3px 10px rgba(13,71,161,.28);
+    transition: transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size: 1.05rem; }
+  .access-btn .ab-sub { font-weight: 500; font-size: 0.72rem; opacity: .85; }
+</style>
+</head>
+<body>
+<h1>🧫 Tema 46 · Control de la esterilidad y calidad microbiológica</h1>
+<p class="subtitle">Control de la esterilidad de los medicamentos de uso humano y veterinarios · Calidad microbiológica de los medicamentos no estériles · Métodos de control según Farmacopea Europea</p>
+<div class="flow-bar">
+<span class="flow-step">0 · Marco Ph. Eur. ~6'</span>
+<span class="flow-arrow">→</span>
+<span class="flow-step">1 · Esterilidad · método 2.6.1 ~20'</span>
+<span class="flow-arrow">→</span>
+<span class="flow-step">2 · No estériles · métodos 2.6.12 / 2.6.13 / 5.1.4 ~20'</span>
+<span class="flow-arrow">→</span>
+<span class="flow-step">3 · Quién los elabora y aplica ~12'</span>
+<span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión ~2'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_46.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">0 · Marco: la Farmacopea Europea fija los métodos</div>
+<div class="card c-purple">
+<div class="card-header">⚖️ La Farmacopea Europea manda</div>
+<div class="card-body">
+      La <b>Farmacopea Europea (Ph. Eur.)</b> fija los <span class="hl">métodos oficiales</span> de control, y su cumplimiento es <b>obligatorio para autorizar</b> la comercialización:
+      <div class="kv" style="margin-top:6px"><span class="k">Uso humano</span><span class="v"><span class="hl">Directiva 2001/83/CE</span></span></div>
+<div class="kv"><span class="k">Uso veterinario</span><span class="v"><span class="hl">Reglamento (UE) 2019/6</span></span></div>
+<div class="kv"><span class="k">Base jurídica</span><span class="v">Convenio del Consejo de Europa relativo a la elaboración de una Farmacopea Europea (<b>ETS n.º 50</b>) + Protocolo que permite ser Parte a la entonces Comunidad Económica Europea</span></div>
+<div class="kv"><span class="k">En España</span><span class="v"><b>Real Farmacopea Española (RFE)</b>: calidad física, química y biológica de sustancias medicinales y excipientes, y métodos analíticos para su control</span></div>
+<div class="mnem"><b>Estructura de la Ph. Eur.:</b> <span class="hl3">capítulos generales</span> —métodos analíticos con código numérico: 2.6.1, 5.1.4…— y <span class="hl3">monografías</span> de sustancias y de formas farmacéuticas. Los ensayos microbiológicos del tema son capítulos generales, obligatorios cuando una monografía los invoca.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🗺️ Dónde están los «métodos de control» del título</div>
+<div class="card-body">
+      El tercer epígrafe del título se responde <b>repartido por todo el tema</b>: los capítulos generales usados en los dos primeros apartados <b>son ya</b> los métodos de control de la Farmacopea.
+      <div class="kv" style="margin-top:6px"><span class="k">2.6.1</span><span class="v">ensayo de esterilidad → apartado 1</span></div>
+<div class="kv"><span class="k">5.1.9</span><span class="v">guía interpretativa de ese ensayo → apartado 1. Su revisión admite <b>métodos alternativos</b>, retira la clasificación de la <b>cabina de flujo laminar</b> y suprime que el ensayo sea el <span class="hl2">único método analítico</span> de que disponen las autoridades</span></div>
+<div class="kv"><span class="k">2.6.12</span><span class="v">recuento microbiano → apartado 2</span></div>
+<div class="kv"><span class="k">2.6.13</span><span class="v">microorganismos especificados → apartado 2</span></div>
+<div class="kv"><span class="k">5.1.4</span><span class="v">criterios de aceptación → apartado 2</span></div>
+<div class="kv"><span class="k">5.1.8</span><span class="v">plantas medicinales de uso oral → apartado 2</span></div>
+<div class="mnem"><b>Lo que no entra:</b> el sistema que elabora y aplica la Farmacopea —Comisión, EDQM, certificado de conformidad (CEP) y red de Laboratorios Oficiales de Control (OMCL)— es materia de los temas 9 y 43.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🧪 Dos regímenes según la forma farmacéutica</div>
+<div class="card-body">
+      La calidad microbiológica es un atributo crítico de seguridad, y la exigencia es doble:
+      <div class="duo">
+<div class="duo-box"><h4>🔴 Deben ser estériles</h4>Vías que eluden las barreras defensivas → <b>ensayo de esterilidad</b>: ausencia total de microorganismos viables.</div>
+<div class="duo-box"><h4>🟢 No estériles</h4>Orales, cutáneas, nasales… → <span class="hl3">biocarga baja</span> y controlada + ausencia de microorganismos peligrosos.</div>
+</div>
+<div class="mnem"><b>Dos planos que no se confunden:</b> la calidad se <b>construye</b> durante la fabricación bajo las <b>Normas de Correcta Fabricación (NCF)</b>, objeto de otros temas; los métodos de la Farmacopea son el <span class="hl">control analítico</span> que la <b>verifica</b>.</div>
+</div>
+</div>
+<div class="section-divider">1 · Control de la esterilidad · método Ph. Eur. 2.6.1</div>
+<div class="card c-blue">
+<div class="card-header">🔬 Qué debe ser estéril y qué prueba el ensayo</div>
+<div class="card-body">
+      La Farmacopea exige esterilidad a las formas cuya vía sortea o traspasa las defensas:
+      <ul>
+<li>preparaciones <b>parenterales</b> o inyectables;</li>
+<li>preparaciones <b>oftálmicas</b>;</li>
+<li>preparaciones para <b>irrigación</b> de cavidades, heridas y superficies corporales.</li>
+</ul>
+      El ensayo del capítulo general <b>2.6.1 «Esterilidad»</b> cubre productos de uso humano y veterinario, incluidos el <span class="hl">catgut</span> y otras suturas quirúrgicas de uso veterinario. La muestra se pone en contacto con un medio de cultivo y se incuba, todo en <b>condiciones asépticas</b>.
+      <div class="mnem"><b>Limitación estadística:</b> un resultado satisfactorio solo indica que <b>no se hallaron microorganismos en la muestra examinada</b> en las condiciones del ensayo. El ensayo examina pocas unidades y <span class="hl2">no prueba la esterilidad del lote</span>: la garantía nace de la <span class="hl3">validación del proceso de esterilización</span> y de las NCF, materia de otros temas.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🌡️ Los dos medios y sus propios controles</div>
+<div class="card-body">
+      Se usan <b>dos medios a la vez</b>, porque cada uno cubre una parte del espectro microbiano:
+      <div class="kv" style="margin-top:6px"><span class="k">Tioglicolato</span><span class="v">anaerobias (también aerobias) · <span class="hl">30-35 °C</span></span></div>
+<div class="kv"><span class="k">Soja-caseína</span><span class="v">hongos y bacterias aerobias · <span class="hl">20-25 °C</span></span></div>
+<div class="kv"><span class="k">Incubación</span><span class="v"><span class="hl2">no menos de 14 días</span></span></div>
+      Cada lote de medio pasa antes dos controles propios:
+      <ul>
+<li><b>Control de esterilidad</b> — confirma que el medio no viene ya contaminado.</li>
+<li><b>Ensayo de fertilidad</b> (<i>growth promotion</i>) — confirma con <b>cepas tipo</b>, de especie conocida, que el medio hace crecer los microorganismos.</li>
+</ul>
+<div class="mnem"><b>Regla de oro:</b> Tioglicolato → 30-35 °C · Soja-caseína → 20-25 °C · 14 días siempre.<br/><b>Cepas de referencia:</b> se conservan por <span class="hl3">sistema de lote de siembra</span> y los microorganismos que se inoculan no han experimentado más de <span class="hl">5 pases</span> a partir del lote de siembra primario original, para preservar su <b>tipicidad</b>. El mismo tope rige en el recuento (2.6.12).</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🧴 Las dos técnicas y la actividad antimicrobiana</div>
+<div class="card-body">
+      Muchos productos llevan conservante o antibiótico, y mezclados sin más con el medio impedirían crecer a un contaminante: <span class="hl2">falso negativo</span>. La Farmacopea admite <b>tres vías</b> para anular esa actividad:
+      <ul>
+<li><b>Neutralización química</b> — sustancia neutralizante o inactivante, como el <span class="hl3">polisorbato 80 a 10 g/L</span>, o inactivadores específicos para antibióticos.</li>
+<li><b>Dilución</b> — en una cantidad de medio suficiente.</li>
+<li><b>Enjuagado de la membrana</b> — con diluyente estéril, que arrastra el residuo antimicrobiano.</li>
+</ul>
+<div class="duo">
+<div class="duo-box"><h4>Filtración por membrana</h4><b>Preferente</b>, siempre que la naturaleza del producto lo permita. <b>Separa físicamente</b> el microorganismo del producto; poro nominal <span class="hl">no superior a 0,45 µm</span>. Acuosas filtrables, alcohólicas u oleosas.</div>
+<div class="duo-box"><h4>Inoculación directa</h4>Cuando el producto <b>no es filtrable</b>: su volumen no supera el <span class="hl">10 %</span> del volumen del medio. Aquí actúa la <b>dilución</b>, que mantiene el conservante por debajo de la concentración inhibitoria.</div>
+</div>
+<div class="mnem"><b>Fertilidad ≠ idoneidad</b> (par preguntado, mismas cepas): el <b>ensayo de fertilidad</b> valida el <span class="hl">medio</span>; el <b>ensayo de idoneidad del método</b> valida el <span class="hl">método aplicado a ese producto</span> —inóculo de no más de <span class="hl3">100 UFC</span> (unidades formadoras de colonias) que debe crecer de forma comparable al control sin producto—. Obligatorio ante <b>producto nuevo</b> y ante <b>cambio de las condiciones experimentales</b>.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">✅ Lectura, interpretación e invalidez</div>
+<div class="card-body">
+      El crecimiento se busca por indicios macroscópicos: en un caldo, <b>enturbiamiento</b>. Sin evidencia de crecimiento → <span class="hl3">cumple</span>; con ella → <span class="hl2">no cumple</span>, salvo ensayo <b>inválido</b> por causa ajena al producto:
+      <ul>
+<li>fallo en el monitorizado microbiológico de la instalación;</li>
+<li>fallo del procedimiento de ensayo;</li>
+<li>crecimiento en los controles negativos;</li>
+<li>microorganismos atribuibles inequívocamente a fallos del material o de la técnica.</li>
+</ul>
+      Un ensayo inválido se <b>repite con el mismo número de unidades</b>.
+      <div class="mnem"><b>Producto que enturbia el medio:</b> se transfiere una porción a medio fresco y se prolonga la incubación.<br/><b>Tablas del capítulo:</b> el número mínimo de unidades depende del <span class="hl">tamaño de lote</span> y la cantidad mínima por medio, del <span class="hl">volumen del envase</span>. Guía interpretativa: capítulo <b>5.1.9</b>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚙️ El límite del ensayo final: liberación paramétrica</div>
+<div class="card-body">
+      El ensayo solo detecta <b>fallos groseros</b>, y en los productos esterilizados en su envase final la garantía puede apoyarse en el propio proceso. De ahí la <b>liberación paramétrica</b>, que sustituye el ensayo de esterilidad del producto terminado por la <span class="hl">revisión de los parámetros críticos de control del proceso</span>, previa aprobación de la autoridad reguladora.
+      <div class="mnem"><b>Dónde vive:</b> la regulan las <b>NCF</b>, y su régimen se estudia con la certificación por la persona cualificada y la liberación de lotes. <b>Preguntado en 2025</b>: qué sustituye y a qué productos alcanza.</div>
+</div>
+</div>
+<div class="section-divider">2 · Calidad microbiológica de los no estériles · métodos 2.6.12, 2.6.13, 5.1.4 y 5.1.8</div>
+<div class="card c-green">
+<div class="card-header">🧮 Recuento microbiano (2.6.12)</div>
+<div class="card-body">
+      Sirve para <b>contar</b> la biocarga: recuento cuantitativo de bacterias y hongos mesófilos capaces de crecer en condiciones aerobias. Cuantifica dos parámetros:
+      <div class="kv" style="margin-top:6px"><span class="k">TAMC</span><span class="v">recuento total de microorganismos aerobios · agar soja-caseína · <span class="hl">30-35 °C, 3-5 días</span></span></div>
+<div class="kv"><span class="k">TYMC</span><span class="v">recuento combinado de levaduras y mohos · agar Sabouraud-dextrosa · <span class="hl">20-25 °C, 5-7 días</span></span></div>
+<div class="kv"><span class="k">Cantidad</span><span class="v">10 g o 10 mL de producto, salvo prescripción</span></div>
+      Ofrece <b>tres técnicas alternativas</b>, según la biocarga esperada:
+      <ul>
+<li><b>Filtración por membrana</b> — se cuentan las colonias que crecen sobre la membrana; útil con líquidos o con pocos microorganismos.</li>
+<li><b>Recuento en placa</b> — siembra de una cantidad conocida en agar, por vertido o extensión.</li>
+<li><b>Número más probable (NMP)</b> — estimación estadística, generalmente la menos exacta, adecuada con biocarga muy baja.</li>
+</ul>
+<div class="mnem"><b>Cada parámetro se define por el medio:</b> los hongos que crecen en el agar de soja-caseína cuentan dentro del <span class="hl">TAMC</span>, y las bacterias que crecen en el de Sabouraud-dextrosa cuentan dentro del <span class="hl">TYMC</span>.<br/><b>Ojo:</b> 2.6.12 <b>no</b> se aplica a productos que contienen microorganismos viables como principio activo.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🦠 Microorganismos especificados (2.6.13)</div>
+<div class="card-body">
+      Además del recuento, se buscan uno a uno ciertos microorganismos patógenos u objetables. Intervienen dos textos:
+      <div class="kv" style="margin-top:6px"><span class="k">5.1.4</span><span class="v"><b>cuáles y con qué criterio</b>: la Tabla 5.1.4.-1 los fija por vía (columna «Especificados» de la tabla de criterios), casi siempre como <span class="hl">ausencia en 1 g o 1 mL</span>. La lista no es exhaustiva.</span></div>
+<div class="kv"><span class="k">2.6.13</span><span class="v"><b>cómo se buscan</b>: el método determina la ausencia o presencia limitada con <span class="hl">medios selectivos y diferenciales</span>; las muestras se preparan como en 2.6.12.</span></div>
+      Ensayos del capítulo 2.6.13:
+      <div class="pill-row">
+<span class="tag slate">gramnegativas biliotolerantes</span>
+<span class="tag teal">E. coli</span>
+<span class="tag amber">Salmonella</span>
+<span class="tag green">P. aeruginosa</span>
+<span class="tag rose">S. aureus</span>
+<span class="tag purple">clostridios</span>
+<span class="tag cyan">C. albicans</span>
+</div>
+<div class="mnem"><b>Medio característico:</b> el <span class="hl3">agar cetrimida</span> es el medio selectivo de <i>P. aeruginosa</i> (preguntado).<br/><b>Métodos abiertos:</b> caben procedimientos microbiológicos alternativos, incluidos los automatizados, con <b>equivalencia demostrada</b> frente al método de la Farmacopea.</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">📋 Criterios de aceptación por vía (5.1.4)</div>
+<div class="card-body">
+      Los criterios se fijan <b>por vía de administración</b>, porque el riesgo depende de cómo y a quién se administra: la <b>Tabla 5.1.4.-1</b> para las formas farmacéuticas y la <b>Tabla 5.1.4.-2</b> para las sustancias.
+      <table class="via-table">
+<tr><th>Vía / producto</th><th>TAMC</th><th>TYMC</th><th>Especificados: ausencia de (en 1 g o 1 mL)</th></tr>
+<tr><td>Acuosas, uso oral</td><td>10²</td><td>10¹</td><td><i>E. coli</i></td></tr>
+<tr><td>No acuosas, uso oral</td><td>10³</td><td>10²</td><td><i>E. coli</i></td></tr>
+<tr><td>Uso rectal</td><td>10³</td><td>10²</td><td>—</td></tr>
+<tr><td>Bucofaríngea, gingival, cutánea, nasal, ótica</td><td>10²</td><td>10¹</td><td><i>S. aureus</i>, <i>P. aeruginosa</i></td></tr>
+<tr><td>Uso vaginal</td><td>10²</td><td>10¹</td><td><i>P. aeruginosa</i>, <i>S. aureus</i>, <i>C. albicans</i></td></tr>
+<tr><td>Parches transdérmicos</td><td>10²</td><td>10¹</td><td><i>S. aureus</i>, <i>P. aeruginosa</i></td></tr>
+<tr><td>Uso inhalatorio</td><td>10²</td><td>10¹</td><td><i>S. aureus</i>, <i>P. aeruginosa</i>, gramnegativas biliotolerantes</td></tr>
+<tr><td><b>Sustancias para uso farmacéutico</b> (Tabla 5.1.4.-2)</td><td>10³</td><td>10²</td><td>—</td></tr>
+</table>
+<div class="mnem"><b>El límite es un redondeo</b> (UFC por g o mL): <span class="hl">10¹ → máximo 20</span> · <span class="hl">10² → máximo 200</span> · <span class="hl">10³ → máximo 2000</span>.<br/><b>Mnemotécnico de vías:</b> las vías «húmedas o sensibles» van a 10²/10¹ —acuosa oral, cutánea y mucosas, vaginal, transdérmica, inhalatoria—; las orales «secas» y la rectal, a 10³/10².</div>
+<div class="mnem"><b>Otro microorganismo en el análisis:</b> su significancia se evalúa según el <b>uso del producto</b>, con más riesgo en las vías oftálmica, nasal y respiratoria; la <b>naturaleza del producto</b>; el <b>método de aplicación</b>; el <b>destinatario</b>, como neonatos, lactantes o pacientes debilitados; el <b>uso de inmunosupresores o corticoides</b>; y la <b>presencia de enfermedad</b>, heridas o daño orgánico.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🌿 Plantas medicinales de uso oral (5.1.8)</div>
+<div class="card-body">
+      Los medicamentos a base de plantas de uso oral tienen criterios propios en el capítulo general <b>5.1.8</b>, y no en 5.1.4, con <b>tres categorías</b> según el procesamiento. El examen se realiza por 2.6.12, 2.6.13 y 2.6.31.
+      <table class="via-table">
+<tr><th>Categoría</th><th>TAMC</th></tr>
+<tr><td><b>A</b> — drogas para infusiones y decocciones con agua hirviendo</td><td>10⁷</td></tr>
+<tr><td><b>B</b> — extractos o drogas cuyo procesamiento reduce la carga</td><td>10⁴</td></tr>
+<tr><td><b>C</b> — procesamiento que no la reduce suficientemente</td><td>10⁵</td></tr>
+</table>
+<div class="mnem"><b>Por qué A es la más laxa:</b> el <span class="hl3">agua hirviendo</span> de la propia preparación reduce la carga en el momento de usarla. <b>Preguntado</b>: una droga o preparado vegetal de uso oral se juzga por 5.1.8, no por 5.1.4.</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">🧾 Anexo de repaso · los medios de cultivo del tema</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Medio</th><th>Diana / uso</th><th>Clave (por qué)</th></tr>
+<tr><td>Tioglicolato fluido (30-35 °C)</td><td>anaerobias y aerobias · esterilidad</td><td>lleva un <b>agente reductor</b> que consume el oxígeno.</td></tr>
+<tr><td>Soja-caseína (20-25 °C)</td><td>hongos y aerobias · esterilidad</td><td>medio rico y no selectivo; la temperatura baja favorece a los hongos.</td></tr>
+<tr><td>Agar soja-caseína (30-35 °C, 3-5 d)</td><td>TAMC (2.6.12)</td><td>medio general de crecimiento para bacterias aerobias.</td></tr>
+<tr><td>Agar Sabouraud-dextrosa (20-25 °C, 5-7 d)</td><td>TYMC (2.6.12) · <i>C. albicans</i> (2.6.13)</td><td>pH ácido y alta glucosa favorecen hongos y frenan bacterias.</td></tr>
+<tr><td>MacConkey (42-44 °C)</td><td><i>E. coli</i> (2.6.13)</td><td>sales biliares y cristal violeta inhiben grampositivas; la lactosa diferencia.</td></tr>
+<tr><td>Rojo violeta bilis glucosa</td><td>gramnegativas biliotolerantes (2.6.13)</td><td>las sales biliares seleccionan enterobacterias.</td></tr>
+<tr><td>Agar cetrimida</td><td><i>P. aeruginosa</i> (2.6.13)</td><td>la cetrimida, un amonio cuaternario, inhibe la flora acompañante.</td></tr>
+<tr><td>Agar sal-manitol</td><td><i>S. aureus</i> (2.6.13)</td><td>el 7,5 % de cloruro sódico selecciona estafilococos; el manitol diferencia.</td></tr>
+<tr><td>Medio reforzado para clostridios</td><td>clostridios (2.6.13)</td><td>anaerobiosis; el choque térmico a 80 °C selecciona esporas.</td></tr>
+</table>
+<div class="mnem"><b>Principio común:</b> los medios <b>selectivos</b> llevan inhibidores —sales biliares, cetrimida, alta sal— que suprimen la flora no buscada; los <b>diferenciales</b> revelan una reacción de color característica del microorganismo diana.</div>
+</div>
+</div>
+<div class="card c-cyan full">
+<div class="card-header">🔬 Anexo de repaso · filtros que retienen microorganismos (común a los temas 45, 46, 53, 69 y 70)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Esterilizante</span><span class="v">Hasta <span class="hl">0,22 µm</span>: filtrado estéril, llenado aséptico (Ph. Eur. 5.1.1, Anexo 1, guía EMA).</span></div>
+<div class="kv"><span class="k">Ensayo y recuento</span><span class="v">Membrana hasta <span class="hl">0,45 µm</span>: retiene bacterias para cultivarlas o contarlas (Ph. Eur. 2.6.1 esterilidad y 2.6.12 recuento microbiano).</span></div>
+<div class="kv"><span class="k">Nanofiltro vírico</span><span class="v"><span class="hl">15–20 nm</span>: retira virus por tamaño en hemoderivados (guía EMA de derivados del plasma).</span></div>
+<div class="mnem"><b>Mnemotecnia «22 esteriliza · 45 cuenta · 20 nm quita virus»</b>: la filtración tamiza y retiene; el poro fija el corte. Lo propio del tema 46 es la fila de 0,45 µm.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Estériles</b> → ensayo 2.6.1: dos medios, filtración preferente o inoculación directa, 14 días.</li>
+<li><b>No estériles</b> → criterios 5.1.4 verificados por recuento (2.6.12) y especificados (2.6.13); plantas orales, 5.1.8.</li>
+<li><b>Métodos de control</b> → son esos capítulos generales, repartidos por los dos apartados anteriores.</li>
+<li><b>Sustancias</b> → el requisito depende del destino: no estéril (TAMC 10³, TYMC 10²), estéril con esterilización posterior (biocarga y endotoxinas) o estéril sin ella (esterilidad).</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 46 ETGOA · Tercer ejercicio — Esquema de repaso visual. Métodos Ph. Eur. 2.6.1 / 2.6.12 / 2.6.13 / 5.1.4 / 5.1.8 / 5.1.9. Preguntas EJ1/EJ4 (2022-2025) en el informe del tema.</p>
+</body>
+</html>

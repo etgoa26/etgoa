@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 98</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🧴 Tema 98 · Biocidas</h1>
+<div class="subtitle">Legislación europea sobre biocidas y evaluación de la eficacia de los destinados a aplicarse sobre el cuerpo humano y en el área sanitaria · Reglamentación española · Tipos de productos y proceso de autorización de los de higiene personal y los desinfectantes de ambientes clínicos y quirúrgicos · Principales competencias de las Administraciones Públicas</div>
+<div class="flow-bar">
+<div class="flow-step">Introducción · concepto y tipos (10')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Legislación europea (18')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Evaluación de la eficacia (16')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Reglamentación española y competencias (13')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (3')</div>
+</div>
+<div style="text-align:center;margin:-10px 0 24px">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_98.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;color:#c2185b;border:1.5px solid #c2185b;border-radius:20px;font-size:0.8rem;font-weight:700;padding:7px 16px;" target="_blank">🔍 Informe EJ1/EJ4 del tema — preguntas del primer y del cuarto ejercicio</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · concepto, tipos de producto y fronteras</div>
+<div class="card c-blue">
+<div class="card-header">📦 Qué es un biocida</div>
+<div class="card-body">
+<p><b>Definición:</b> toda sustancia o mezcla, en la forma en que se suministra al usuario, compuesta por o que genera una o más <b>sustancias activas</b>, con la finalidad de destruir, contrarrestar o neutralizar cualquier <b>organismo nocivo</b>, impedir su acción o ejercer sobre él un efecto de control de otro tipo, por cualquier medio que no sea una mera <span class="hl">acción física o mecánica</span>. El <b>artículo tratado</b> con <b>función biocida primaria</b> se considera biocida.</p>
+<p>El instrumento de referencia es el <b>Reglamento (UE) 528/2012 relativo a la comercialización y el uso de los biocidas</b>, directamente aplicable. Quedan fuera de su ámbito, entre otros, los productos cubiertos por la normativa de:</p>
+<ul>
+<li>medicamentos de uso humano y veterinario;</li>
+<li>productos sanitarios;</li>
+<li>cosméticos;</li>
+<li>productos fitosanitarios;</li>
+<li>piensos y alimentos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🇪🇸 Las cuatro normas españolas que conviven con él</div>
+<div class="card-body">
+<ul>
+<li><b>Real Decreto 1054/2002</b>, sobre registro, autorización y comercialización de biocidas, y <b>Real Decreto 3349/1983</b>, de plaguicidas: rigen el <span class="hl">régimen transitorio</span>.</li>
+<li><b>Orden SCO/3269/2006</b>, del Registro Oficial de Establecimientos y Servicios Biocidas, y <b>Real Decreto 830/2010</b>, de capacitación: regulan los establecimientos, los servicios y la capacitación del personal.</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🗂️ Veintidós tipos de producto en cuatro grupos</div>
+<div class="card-body">
+<p>Los cuatro grupos principales: <b>desinfectantes</b> —que excluyen los productos de limpieza sin efecto biocida, incluidos los detergentes—, <b>conservantes</b>, <b>plaguicidas</b> y <b>otros biocidas</b>. Tres tipos se aplican sobre el cuerpo humano o en el área sanitaria:</p>
+<ul>
+<li><b>Tipo 1, higiene humana:</b> biocidas aplicados sobre la piel o el cuero cabelludo, o en contacto con ellos, con la finalidad principal de <b>desinfectarlos</b>.</li>
+<li><b>Tipo 2, superficies:</b> desinfectantes y alguicidas no destinados a la aplicación directa a personas o animales, empleados, entre otros ámbitos, en superficies, equipos y mobiliario sin contacto con alimentos, y en el aire, el agua no destinada al consumo, las aguas residuales y los desechos de hospitales.</li>
+<li><b>Tipo 19, repelentes y atrayentes:</b> control por repulsión o atracción, incluido el de higiene veterinaria o humana, sobre la piel o en el entorno.</li>
+</ul>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🚧 Dos límites acotan el tipo 1</div>
+<div class="card-body">
+<ul>
+<li><b>Composición:</b> el biocida destinado a aplicarse en las partes superficiales del cuerpo, en los dientes o en las mucosas bucales no puede contener <b>sustancias no activas vedadas a los productos cosméticos</b>.</li>
+<li><b>Frontera con el medicamento:</b> la <b>Agencia Española de Medicamentos y Productos Sanitarios</b> (AEMPS) ha fijado por resolución que son <span class="hl2">medicamento de uso humano</span> los antisépticos de piel destinados a la limpieza higiénica y la desinfección del área previa a un tratamiento quirúrgico y los de la zona de inyección —campo quirúrgico preoperatorio y punto de inyección—.</li>
+</ul>
+<div class="mnem"><b>Lo que sigue siendo biocida:</b> los productos del <b>lavado o el frotado quirúrgico de manos</b>.</div>
+</div>
+</div>
+<div class="section-divider">1 · Legislación europea: aprobación de la sustancia y autorización del biocida</div>
+<div class="card c-teal">
+<div class="card-header">🔗 Modelo legislativo · dos decisiones encadenadas</div>
+<div class="card-body">
+<ul>
+<li><b>Aprobación</b> europea de la <b>sustancia activa</b> para tipos de producto determinados;</li>
+<li><b>autorización</b> del <b>producto formulado</b> que la contiene.</li>
+</ul>
+<p>Ningún biocida se comercializa sin autorización, que se otorga a un producto o a una <b>familia de biocidas</b> por <span class="hl">diez años</span> como máximo.</p>
+<div class="kv"><div class="k">Sustancia activa</div><div class="v">solicitud ante la <b>Agencia Europea de Sustancias y Mezclas Químicas</b> (ECHA)</div></div>
+<div class="kv"><div class="k">Producto</div><div class="v">solicitud de autorización nacional ante la <b>autoridad competente receptora</b> del Estado miembro</div></div>
+<div class="kv"><div class="k">Tramitación</div><div class="v">todas por el sistema de información de la ECHA denominado <b>Registro de Biocidas</b></div></div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">⏱️ Aprobación de la sustancia activa · tres pasos</div>
+<div class="card-body">
+<p>La solicitud contiene un expediente sobre la sustancia activa y otro sobre al menos un <b>biocida representativo</b> que la contenga. El solicitante propone como evaluadora la autoridad competente de un Estado miembro, aportando su <b>conformidad por escrito</b>.</p>
+<ul>
+<li><b>Validación:</b> la autoridad evaluadora comprueba, en <span class="hl">30 días</span> desde que la ECHA acepta la solicitud, que los datos exigidos están, sin juzgar aún su calidad.</li>
+<li><b>Evaluación:</b> esa misma autoridad evalúa el expediente en <span class="hl">365 días</span> desde la validación y remite su informe a la ECHA, tras abrir al solicitante <b>30 días</b> de observaciones escritas; el plazo se suspende mientras se pide información adicional, con un tope acumulado de <span class="hl">180 días</span>.</li>
+<li><b>Dictamen:</b> la ECHA dispone de <span class="hl">270 días</span> para dar a la Comisión su dictamen, y la Comisión aprueba o deniega la sustancia y suma la aprobada a la <b>lista de la Unión</b>.</li>
+</ul>
+<div class="mnem"><b>Reloj de la sustancia: 30 · 365 · 270</b>, con suspensión de hasta <b>180</b>. El trabajo científico es de la <b>autoridad competente evaluadora</b>, no de la ECHA.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🚫 Criterios de exclusión y candidatas a sustitución</div>
+<div class="card-body">
+<p>La aprobación dura <span class="hl">diez años</span> como máximo, y <span class="hl2">cinco</span> si concurre un <b>criterio de exclusión</b>:</p>
+<ul>
+<li>carcinógena de categoría 1A o 1B;</li>
+<li>mutágena de esas mismas categorías;</li>
+<li>tóxica para la reproducción de ellas;</li>
+<li>con propiedades de alteración endocrina con efectos adversos;</li>
+<li>persistente, bioacumulable y tóxica, o muy persistente y muy bioacumulable.</li>
+</ul>
+<p>Es <b>candidata a la sustitución</b> la sustancia que, aun aprobable, presenta una propiedad preocupante:</p>
+<ul>
+<li>cumplir un criterio de exclusión;</li>
+<li>ser sensibilizante respiratoria;</li>
+<li>reunir dos de los criterios de persistente, bioacumulable y tóxica.</li>
+</ul>
+<div class="mnem"><b>Consecuencias de la candidatura:</b> aprobación de <span class="hl">siete años</span> como máximo, <b>evaluación comparativa</b> de los productos que la contienen al autorizarse o renovarse, y autorización del producto de <span class="hl">cinco años</span>.</div>
+</div>
+</div>
+<div class="card full c-amber">
+<div class="card-header">🛤️ Autorización del biocida · las cuatro vías</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Vía</th><th>Ante quién</th><th>Plazos y condiciones</th></tr>
+<tr><td><b>Autorización nacional</b></td><td>autoridad competente receptora</td><td>valida en <b>30 días</b> sin juzgar la calidad de los datos y decide en <b>365 días</b> desde esa validación, suspendibles hasta <b>180 días</b> si pide información adicional</td></tr>
+<tr><td><b>Reconocimiento mutuo</b></td><td>Estado de referencia y Estados interesados</td><td>extiende a otros Estados miembros una autorización nacional, ya concedida por el Estado de referencia o solicitada a la vez ante él y ante los interesados</td></tr>
+<tr><td><b>Autorización de la Unión</b></td><td>ECHA</td><td>para biocidas con condiciones de uso similares en toda la Unión; la autoridad evaluadora evalúa en <b>365 días</b> desde la validación, la ECHA dictamina en <b>180 días</b> y la Comisión concede por reglamento de ejecución</td></tr>
+<tr><td><b>Procedimiento simplificado</b></td><td>autoridad evaluadora</td><td>autoriza a los <b>90 días</b> de la aceptación y el producto se comercializa en toda la Unión <b>sin reconocimiento mutuo</b></td></tr>
+</table>
+<div class="duo">
+<div class="duo-box">
+<h4>Excluidos de la Autorización de la Unión</h4>
+<ul>
+<li>los que lleven sustancias sujetas a <b>criterios de exclusión</b>;</li>
+<li>los tipos <b>14, 15, 17, 20 y 21</b>.</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Requisitos del procedimiento simplificado</h4>
+<ul>
+<li>todas las sustancias activas figuran en el <b>anexo de sustancias admitidas</b> para esta vía y respetan sus restricciones;</li>
+<li>el producto carece de <b>sustancias de posible riesgo</b> y de <b>nanomateriales</b>;</li>
+<li>es <b>suficientemente eficaz</b>;</li>
+<li>su uso no requiere <b>equipo de protección individual</b>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🕰️ Sustancias existentes y Programa de Revisión</div>
+<div class="card-body">
+<p>Las <b>sustancias activas existentes</b>, comercializadas como tales el <b>14 de mayo de 2000</b>, se evalúan en el <b>Programa de Revisión</b>, desarrollado por el <b>Reglamento Delegado (UE) 1062/2014</b>.</p>
+<p>Cada Estado miembro puede seguir aplicando su <b>sistema nacional</b> a los biocidas que contienen sustancias existentes en evaluación, solas o combinadas con otras ya aprobadas, hasta <span class="hl">tres años</span> después de la aprobación de la última sustancia activa del producto. Ese sistema nacional es, en España, el del <b>Real Decreto 1054/2002</b> y los registros del <b>Real Decreto 3349/1983</b>.</p>
+</div>
+</div>
+<div class="section-divider">2 · Evaluación de la eficacia sobre el cuerpo humano y en el área sanitaria</div>
+<div class="card full c-green">
+<div class="card-header">🧪 El enfoque escalonado</div>
+<div class="card-body">
+<p>Entre las condiciones para autorizar un biocida está que sea <span class="hl3">suficientemente eficaz</span> sin producir efectos inaceptables en los organismos a los que se destina. Lo que cambia de un escalón a otro es dónde coloca el ensayo al microorganismo: destruirlo <b>disperso en el líquido</b> es más fácil que destruirlo cuando se ha <b>secado antes sobre una superficie</b>, que es uno de los factores del uso real. La norma <b>UNE-EN 14885</b> fija cuáles obligan en cada uso.</p>
+<table class="via-table">
+<tr><th>Escalón</th><th>Qué reproduce</th><th>Qué aporta</th></tr>
+<tr><td><b>Fase 1</b> · suspensión</td><td>el microorganismo se dispersa en el producto diluido, sin ninguna condición de uso</td><td>se cuenta cuántos sobreviven</td></tr>
+<tr><td><b>Fase 2, etapa 1</b> · en suspensión</td><td>el mismo ensayo con las condiciones del uso previsto: temperatura, tiempo de contacto y sustancias interferentes —sangre, en el uso hospitalario sucio—</td><td>determina a qué <b>concentración</b> el producto alcanza la reducción exigida</td></tr>
+<tr><td><b>Fase 2, etapa 2</b> · sobre superficie</td><td>el microorganismo se seca antes sobre un portador de acero, vidrio o plástico, o sobre tejido vivo, que en manos son las de voluntarios</td><td>confirma sobre el organismo seco la concentración hallada en la etapa 1; es el <b>ensayo de uso simulado</b></td></tr>
+<tr><td><b>Fase 3</b> · campo</td><td>el producto se aplica en el lugar real</td><td>—</td></tr>
+</table>
+<div class="mnem"><b>El expediente del producto se sostiene sobre la fase 2:</b> la etapa 1 reproduce las condiciones del uso; la etapa 2 reproduce además la situación del organismo, y se hace después de aquella.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📐 Dos reglas deciden qué ensayos son exigibles</div>
+<div class="card-body">
+<ul>
+<li><b>Etapa 2 exigible:</b> frente a los organismos con ensayo normalizado para ese uso, y frente a los demás cuando su norma se publique.</li>
+<li><b>Etapa 2 innecesaria:</b> si en el uso real el organismo ya está disperso en un líquido, o queda disperso durante el proceso por acción mecánica, la etapa 1 reproduce ese uso.</li>
+</ul>
+<p>Toda desviación de esas reglas se justifica.</p>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📏 De los ensayos a las normas</div>
+<div class="card-body">
+<p>La norma concreta depende del uso, del organismo y de las condiciones de aplicación. Los <b>antisépticos de piel sana</b> y los <b>desinfectantes de ámbito sanitario</b> ensayan obligatoriamente <span class="hl">tres</span>:</p>
+<ul>
+<li><b>Dos de etapa 1:</b> una bactericida y otra levuricida, <b>EN 13727</b> y <b>EN 13624</b> entre las admitidas;</li>
+<li><b>Una de etapa 2:</b> la del uso previsto, porque el ensayo de uso simulado ha de reproducirlo.</li>
+</ul>
+<div class="mnem"><b>Micobacterias y virus:</b> sus normas se añaden solo si se <b>reivindica</b> esa actividad.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🖐️ Sobre el cuerpo humano: manos</div>
+<div class="card-body">
+<p>La desinfección de manos, del <b>tipo 1</b>, tiene <b>cuatro usos</b> y <b>tres normas de etapa 2</b>, porque el lavado y la fricción quirúrgicos comparten la suya:</p>
+<ul>
+<li>lavado higiénico, con agua: <b>EN 1499</b>;</li>
+<li>fricción higiénica, sin agua: <b>EN 1500</b>;</li>
+<li>lavado y fricción quirúrgicos: <b>EN 12791</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🏥 En el área sanitaria: tipo 2</div>
+<div class="card-body">
+<p>El desinfectante de ámbito sanitario ensaya en la <b>etapa 1</b> las normas específicas de área médica, y en la <b>etapa 2</b> la de superficies no porosas que corresponda al uso:</p>
+<ul>
+<li><b>EN 17387</b>, en área médica sin acción mecánica;</li>
+<li><b>EN 16615</b>, en área médica con acción mecánica mediante toallitas;</li>
+<li><b>EN 13697</b>, fuera del área médica.</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🦠 Reivindicación virucida · tres niveles</div>
+<div class="card-body">
+<p>En los tipos 1 y 2:</p>
+<ul>
+<li><b>Actividad virucida:</b> Poliovirus, Adenovirus y Norovirus murino;</li>
+<li><b>De espectro limitado:</b> Adenovirus y Norovirus murino;</li>
+<li><b>Frente a virus con envoltura:</b> Vaccinia.</li>
+</ul>
+<div class="mnem"><b>Sin extrapolación al alza:</b> quien acredita uno de los dos últimos reivindica ese nivel, y no la actividad virucida plena.</div>
+</div>
+</div>
+<div class="section-divider">3 · Reglamentación española y competencias de las Administraciones</div>
+<div class="card full c-blue">
+<div class="card-header">🔄 Del procedimiento único a los dos regímenes</div>
+<div class="card-body">
+<p>El <b>Real Decreto 1054/2002</b> incorporó al derecho interno la <b>Directiva 98/8/CE</b> relativa a la comercialización de biocidas y diseñó un <b>procedimiento único</b> ante la <b>Dirección General de Salud Pública y Equidad en Salud</b> del Ministerio de Sanidad, autoridad competente para todo lo dispuesto en la norma: autoriza o registra el biocida y lo inscribe en el <b>Registro Oficial de Biocidas</b>, con resolución dictada y notificada en <span class="hl">seis meses</span> y con tres informes previos.</p>
+<ul>
+<li><b>Favorable de la AEMPS:</b> para los biocidas destinados a aplicarse sobre el cuerpo humano y en el área sanitaria.</li>
+<li><b>Favorable ambiental:</b> de la <b>Dirección General de Calidad y Evaluación Ambiental</b>, autoridad competente para los aspectos medioambientales.</li>
+<li><b>Preceptivo y vinculante ganadero:</b> de la <b>Dirección General de Ganadería</b> del Ministerio de Agricultura, cuando entre los usos del producto figura el ganadero; es la autoridad competente en seguridad animal.</li>
+</ul>
+<p>El Reglamento sustituyó ese procedimiento por sus vías de autorización, y hoy conviven <b>dos regímenes</b>, cada uno con su registro:</p>
+<div class="duo">
+<div class="duo-box">
+<h4>🇪🇺 Régimen europeo</h4>
+<p>Para el biocida cuyas sustancias activas <b>ya están aprobadas</b>. La Dirección General de Salud Pública es la autoridad competente para <b>todos los tipos de producto</b> y el Ministerio de Sanidad coordina y gestiona el registro, que es el <b>Registro Oficial de Biocidas</b>, registro europeo conforme al Reglamento.</p>
+</div>
+<div class="duo-box">
+<h4>🇪🇸 Régimen transitorio</h4>
+<p>Para el biocida con alguna sustancia activa existente todavía en el <b>Programa de Revisión</b>. Se comercializa conforme a la normativa nacional, autorizado por el <b>Real Decreto 3349/1983</b> o notificado según el <b>Real Decreto 1054/2002</b>, que mantiene mientras dura el periodo transitorio los registros anteriores.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card full c-rose">
+<div class="card-header">🏛️ Tres autoridades en los dos regímenes</div>
+<div class="card-body">
+<p>Tres productos son <b>competencia de la AEMPS</b>: los <b>antisépticos de piel sana del tipo 1</b>, los <b>desinfectantes de ámbito sanitario del tipo 2</b> y los <b>repelentes de insectos de uso humano del tipo 19</b>.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>Bajo el Reglamento</h4>
+<ul>
+<li>La <b>AEMPS</b> determina su eficacia como <b>organismo evaluador</b>, sin ser autoridad competente.</li>
+<li>El <b>Ministerio de Agricultura, Pesca y Alimentación</b> determina la eficacia y la seguridad animal de los tipos <b>3, 18 y 19</b> en el entorno ganadero.</li>
+</ul>
+<p>Aprobada la sustancia activa, el titular presenta el expediente europeo ante la <b>Dirección General de Salud Pública</b> antes de la fecha de aprobación de la última sustancia activa del producto, y el biocida queda adscrito al <b>Registro Oficial de Biocidas</b>.</p>
+</div>
+<div class="duo-box">
+<h4>En el régimen transitorio, cada una con su registro</h4>
+<ul>
+<li><b>AEMPS:</b> los de su competencia; lleva el registro que el Real Decreto 3349/1983 atribuía a la antigua Dirección General de Farmacia y Productos Sanitarios —allí llamados plaguicidas de uso en higiene personal y desinfectantes de material clínico y farmacéutico y de ambientes clínicos y quirúrgicos—. Autoriza y registra productos e <b>instalaciones</b>, porque fabricar, almacenar e importar esos biocidas exige autorización suya; la autorización dura <span class="hl">cinco años</span> y su revalidación se pide en el <b>último semestre</b> de vigencia.</li>
+<li><b>Ministerio de Agricultura, Pesca y Alimentación:</b> la higiene veterinaria y los tipos 18 y 19 en el entorno ganadero, en el registro de los de uso ganadero, hoy de la <b>Dirección General de Sanidad de la Producción Agraria</b>.</li>
+<li><b>Dirección General de Salud Pública:</b> todos los demás; lleva el <b>Registro de Plaguicidas</b>, con los de uso en la industria alimentaria y los de uso ambiental, que es el registro nacional del transitorio. Los biocidas de su competencia no sujetos a él se limitan a <b>notificarse</b>, enviando la composición química, la etiqueta y, en su caso, el folleto al ponerlos en el mercado.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🏭 Establecimientos y servicios biocidas</div>
+<div class="card-body">
+<p>Los locales de fabricación o formulación, los de almacenamiento o venta de biocidas profesionales y las empresas de servicios biocidas se inscriben en el <b>Registro Oficial de Establecimientos y Servicios Biocidas</b> autonómico. La inscripción precede al inicio de la actividad y distingue <b>seis actividades</b>: fabricación, envasado, almacenamiento, comercialización, servicios de aplicación corporativos o a terceros, y servicios en instalaciones fijas.</p>
+<p>Dos clases de establecimiento quedan fuera de ese registro:</p>
+<ul>
+<li><b>Venta al público:</b> los que solo comercializan biocidas inscritos para el público en general o para higiene humana;</li>
+<li><b>Ámbito de la AEMPS:</b> los que fabrican, manipulan, almacenan o comercializan los biocidas de su competencia.</li>
+</ul>
+<div class="mnem"><b>Tipos que obligan a inscribirse:</b> <b>2 y 4</b> de los desinfectantes, <b>8 y 11</b> de los conservantes, y <b>14, 18 y 19</b> de los plaguicidas.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🎓 Capacitación y libro de movimientos</div>
+<div class="card-body">
+<p>El personal que aplica biocidas necesita una <b>capacitación mínima</b>, exigida para los mismos tipos del anexo de la Orden y además para el <b>tipo 3</b>, de higiene veterinaria:</p>
+<ul>
+<li><b>Títulos de formación profesional o certificados de profesionalidad</b> para los tipos 2, 3, 4, 11, 14, 18 y 19;</li>
+<li><b>certificado de aprovechamiento</b> de formación específica para el tipo 8.</li>
+</ul>
+<p>Cada servicio cuenta con un <b>responsable técnico</b>, que responde:</p>
+<ul>
+<li>del diagnóstico de situación;</li>
+<li>de la planificación, la realización y la evaluación de los tratamientos;</li>
+<li>de supervisar sus riesgos y definir las medidas de protección personal y del medio;</li>
+<li>de fijar las condiciones de la aplicación;</li>
+<li>de firmar el certificado del servicio.</li>
+</ul>
+<div class="mnem"><b>Libro Oficial de Movimientos:</b> quien comercializa o aplica biocidas <b>tóxicos y muy tóxicos</b> anota cada operación, con el lote y el número de registro del establecimiento, bajo supervisión de su Comunidad Autónoma.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🗺️ Las Comunidades Autónomas cierran el reparto</div>
+<div class="card-body">
+<ul>
+<li><b>Registro:</b> gestionan el Registro Oficial de Establecimientos y Servicios Biocidas;</li>
+<li><b>Supervisión:</b> del Libro Oficial de Movimientos;</li>
+<li><b>Control:</b> vigilan, inspeccionan y controlan el cumplimiento en su territorio;</li>
+<li><b>Sanción:</b> ejercen la potestad sancionadora.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexos · material de apoyo para el supuesto práctico</div>
+<div class="card c-indigo">
+<div class="card-header">🆘 Excepciones y lista de proveedores</div>
+<div class="card-body">
+<ul>
+<li><b>Peligro para la salud pública:</b> una autoridad competente puede autorizar, por un plazo no superior a <span class="hl">180 días</span>, la comercialización o el uso de biocidas que no cumplan las condiciones de autorización, para un uso controlado y limitado bajo su supervisión, si la medida es necesaria por un peligro que no pueda controlarse por otros medios; informa de inmediato a las demás autoridades y a la Comisión, que previa solicitud motivada decide si amplía la medida hasta <span class="hl">550 días</span>.</li>
+<li><b>Autorización provisional con sustancia activa nueva:</b> hasta que se apruebe la sustancia, las autoridades competentes y la Comisión pueden autorizar un biocida que la contenga por un plazo no superior a <b>tres años</b>, solo si la autoridad evaluadora ha recomendado la aprobación; si la Comisión no ha decidido al expirar, cabe ampliarla <b>un año</b> más.</li>
+<li><b>Lista de proveedores:</b> la ECHA publica y actualiza la lista de las sustancias activas con expediente completo presentado y aceptado, con quienes lo presentaron y los tipos de producto afectados; desde el <b>1 de septiembre de 2015</b> un biocida compuesto por una de esas sustancias no puede comercializarse si su proveedor no figura en la lista para el tipo de producto correspondiente.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🧴 El escalonado sobre un gel hidroalcohólico de manos</div>
+<div class="card-body">
+<p>Expediente de un gel de <b>fricción higiénica de manos</b>, del tipo 1, cuya sustancia activa ya está aprobada.</p>
+<ul>
+<li><b>Fase 1, fuera de este expediente:</b> gel diluido y microorganismo en un tubo, con contacto total y sin temperatura, tiempo ni suciedad; ese dato pertenece al desarrollo del producto y al expediente de la sustancia activa.</li>
+<li><b>Fase 2, etapa 1:</b> la misma suspensión con la temperatura, el tiempo de contacto y las sustancias interferentes del uso; se ensaya <b>EN 13727</b> frente a bacterias y <b>EN 13624</b> frente a levaduras, y sale la <b>concentración eficaz</b>.</li>
+<li><b>Fase 2, etapa 2:</b> el microorganismo se deposita y se seca antes sobre las manos, protegido por una película; la norma del uso es <b>EN 1500</b> y comprueba si aquella concentración sigue sirviendo.</li>
+<li><b>Qué se exige:</b> la etapa 2 obliga frente a bacterias porque hay norma para este uso y este organismo; frente a micobacterias o virus, sin norma de etapa 2 en manos, la reivindicación se sostiene con etapa 1 —<b>EN 14348</b> y <b>EN 14476</b>— hasta que aparezca.</li>
+</ul>
+<div class="mnem"><b>La diferencia entre las dos etapas:</b> la primera busca la concentración, la segunda la somete a la condición difícil.</div>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>El Reglamento de biocidas encadena <b>aprobación de la sustancia activa</b> y <b>autorización del producto</b>.</li>
+<li>España mantiene su <b>régimen propio</b> mientras dura el Programa de Revisión, con dos registros conviviendo.</li>
+<li>Los <b>tipos 1 y 2</b> concentran la exigencia de eficacia acreditada con normas europeas, en enfoque escalonado.</li>
+<li>El reparto entre el <b>Estado</b> y las <b>Comunidades Autónomas</b> cierra el sistema.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 98 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (UE) 528/2012 · Reglamento Delegado (UE) 1062/2014 · Directiva 98/8/CE · Real Decreto 1054/2002 · Real Decreto 3349/1983 · Orden SCO/3269/2006 · Real Decreto 830/2010 · UNE-EN 14885 y normas EN de eficacia.</p>
+</body></html>

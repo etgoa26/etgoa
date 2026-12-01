@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 36</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style></head>
+<body>
+<h1>🧬 Tema 36 · Evaluación preclínica del potencial genotóxico y carcinogénico</h1>
+<div class="subtitle">Evaluación preclínica del <b>potencial genotóxico</b> de los medicamentos de uso humano · Evaluación preclínica del <b>potencial carcinogénico</b> de los medicamentos de uso humano</div>
+<div class="flow-bar">
+<div class="flow-step">Intro · conceptos (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Tipos de daño (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Batería S2(R1) (18')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Carcinogenicidad: decisión (24')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (4')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_36.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test y casos prácticos</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · conceptos clave</div>
+<div class="card c-blue">
+<div class="card-header">🧭 Marco preclínico</div>
+<div class="card-body">
+<ul>
+<li><span class="hl">ICH M3(R2)</span> articula la naturaleza y el <b>momento</b> de los estudios no clínicos; se aplica en la UE a través de la EMA.</li>
+<li>Genotoxicidad y carcinogenicidad responden a una <b>misma preocupación</b> (daño al material genético / inducción de tumores), con guías propias.</li>
+<li>Expediente de registro (Directiva 2001/83/CE; en España, <b>RD 1345/2007</b>) en formato <b>CTD</b>: según la <b>ICH M4S</b>, genotoxicidad en el <span class="hl">Módulo 4.2.3.3</span> y carcinogenicidad en el <span class="hl">Módulo 4.2.3.4</span>.</li>
+</ul>
+<div class="mnem"><b>Clave:</b> la genotoxicidad es el <span class="hl">primer cribado</span> del riesgo carcinogénico.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔑 Tres conceptos que no hay que confundir</div>
+<div class="card-body">
+<div class="kv"><span class="k">Mutagénesis</span><span class="v">cambio <b>permanente y transmisible</b> en la cantidad/estructura del material genético.</span></div>
+<div class="kv"><span class="k">Genotoxicidad</span><span class="v">más amplio: incluye también daños al ADN <b>no heredables</b> (roturas, aductos).</span></div>
+<div class="kv"><span class="k">Carcinogénesis</span><span class="v">inducción de tumores; el daño genotóxico es <b>uno</b> de los mecanismos (hay no genotóxicos).</span></div>
+<div class="mnem"><b>Regla:</b> genotóxico inequívoco ⇒ <span class="hl2">carcinógeno presunto transespecie</span> (no precisa bioensayo para esa conclusión).</div>
+</div>
+</div>
+<div class="section-divider">1 · Potencial genotóxico: tipos de daño</div>
+<div class="card c-teal">
+<div class="card-header">🧬 Tres tipos de daño genético</div>
+<div class="card-body">
+<p><span class="tag teal">Mutación génica</span> cambios en la secuencia de bases de un gen.</p>
+<p><span class="tag amber">Clastogenia</span> aberraciones cromosómicas <b>estructurales</b> (roturas, reordenamientos).</p>
+<p><span class="tag rose">Aneugenia</span> aberraciones <b>numéricas</b> (ganancia/pérdida de cromosomas por fallo del aparato mitótico).</p>
+<div class="mnem"><b>Por qué una batería:</b> <span class="hl">ningún ensayo aislado</span> detecta los tres tipos → se combinan sistemas complementarios.</div>
+</div>
+</div>
+<div class="section-divider">2 · Batería estándar de genotoxicidad (ICH S2(R1))</div>
+<div class="card c-indigo full">
+<div class="card-header">🔬 Fundamento de cada ensayo (en qué consiste y qué detecta)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Ensayo</th><th>En qué consiste</th><th>Detecta</th></tr>
+<tr><td><b>Ames</b> (mutación reversa, bacterias)</td><td>Bacterias <b>auxótrofas</b> que no crecen sin histidina; un mutágeno produce la <b>mutación reversa</b> que les devuelve la capacidad de fabricarla → se cuentan las colonias revertientes. ±S9.</td><td>Mutación génica; el más predictivo de carcinógenos genotóxicos.</td></tr>
+<tr><td><b>Aberraciones en metafase</b> (in vitro)</td><td>Se detiene la célula en <b>metafase</b> (cromosomas visibles) y se buscan roturas/reordenamientos al microscopio.</td><td>Clastogenia.</td></tr>
+<tr><td><b>Micronúcleos</b> (in vitro / in vivo)</td><td>Un fragmento sin centrómero o un cromosoma <b>rezagado</b> queda fuera de los núcleos hijos como “núcleo en miniatura”. In vivo: en <b>reticulocitos</b>.</td><td>Clastogenia <b>y</b> aneugenia.</td></tr>
+<tr><td><b>MLA</b> (linfoma ratón, locus <i>tk</i>)</td><td>Células <i>tk</i><sup>+/−</sup>; se seleccionan las que pierden la timidina-cinasa. Colonias grandes = mutación puntual; pequeñas = daño cromosómico.</td><td>Mutación génica + daño cromosómico (en un solo ensayo).</td></tr>
+<tr><td><b>Cometa</b> (in vivo)</td><td>Electroforesis de <b>una sola célula</b>: el ADN roto migra y forma una “<b>cola de cometa</b>”; a más cola, más daño.</td><td>Roturas de cadena (daño primario), típicamente en <b>hígado</b>.</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🅰️ Opción 1 vs Opción 2 (igualmente adecuadas)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Opción 1 <span class="tag green">clásica</span></h4>Ames + <b>1 ensayo in vitro</b> de mamífero (aberraciones, micronúcleos o MLA) + <b>1 ensayo in vivo</b>.</div>
+<div class="duo-box"><h4>Opción 2 <span class="tag teal">in vivo</span></h4>Ames + <b>2 ensayos in vivo</b> en tejidos distintos (micronúcleos + cometa en hígado). <b>Sin</b> in vitro de mamífero.</div>
+</div>
+<div class="mnem"><b>Por qué dos:</b> 2 in vivo negativos ya bastarían para descartar un positivo in vitro → la Opción 2 <span class="hl">equivale al seguimiento</span>. El in vitro de mamífero tiene <span class="hl2">baja especificidad</span>. <br/><b>Cuándo:</b> exposición ≤ clínica → Opción 1; metabolitos reactivos hepáticos → Opción 2.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">⚙️ Activación metabólica e interpretación</div>
+<div class="card-body">
+<ul>
+<li>In vitro <b>±S9</b> (fracción hepática): muchas sustancias son genotóxicas solo vía <b>metabolitos</b>.</li>
+<li><b>Negativo</b> en batería completa → descarta preocupación relevante.</li>
+<li><b>Positivo in vitro</b> → no concluyente: seguimiento in vivo / valoración de umbral (aneugenia).</li>
+<li>Genotóxico <b>in vivo</b> inequívoco → condiciona decisivamente el desarrollo.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">3 · Carcinogenicidad: secuencia de decisión</div>
+<div class="card c-orange full">
+<div class="card-header">📆 Paso 1 — ¿Procede evaluar el potencial carcinogénico? (ICH S1A)</div>
+<div class="card-body">
+<p><b>Dos criterios obligan</b> a realizar los estudios y <b>una lista tasada de supuestos exime</b> de ellos.</p>
+<div class="duo">
+<div class="duo-box"><h4>① Criterios que los exigen</h4>
+<ul>
+<li><b>Duración y exposición</b>: uso clínico continuado ≥ <span class="hl">6 meses</span>; uso intermitente repetido en afecciones crónicas o recurrentes (rinitis alérgica, depresión, ansiedad); sistemas que prolonguen la exposición. Administración infrecuente o exposición breve (anestésicos, agentes de imagen radiomarcados) → fuera, salvo causa de preocupación.</li>
+<li><b>Causas de preocupación</b> —<span class="hl2">la razón más importante</span> en la mayoría de categorías, y valen aunque la duración se quede corta—: (i) potencial carcinogénico demostrado en la clase; (ii) relaciones estructura-actividad sugestivas; (iii) lesiones preneoplásicas en dosis repetida; (iv) retención tisular prolongada.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>② Supuestos de exención</h4>
+<ul>
+<li><b>Genotoxicidad inequívoca</b>: carcinógeno presunto transespecie → sin bioensayo a largo plazo. Si el uso humano va a ser crónico, estudio de toxicidad crónica de hasta <b>un año</b>.</li>
+<li><b>Esperanza de vida corta</b> (menos de <b>dos o tres años</b>; oncolíticos de enfermedad avanzada). Vuelven a exigirse en adyuvancia sobre paciente libre de tumor o uso prolongado en indicación no oncológica.</li>
+<li><b>Exposición sistémica escasa</b>: dérmicos y oculares quedan fuera mientras no haya exposición significativa ni causa de preocupación.</li>
+<li><b>Péptidos y proteínas endógenos</b> en terapia sustitutiva a niveles fisiológicos (insulinas animales, hormona de crecimiento de origen hipofisario, calcitonina). Sí procede si difieren del homólogo natural o elevan mucho la concentración.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>La vía de administración NO decide:</b> ordena el <b>diseño</b> del estudio (paso 3). La <b>decisión</b> descansa en la duración, las causas de preocupación y la <span class="hl">exposición sistémica</span>. <i>(2022A·EvalCli·90.)</i><br/><b>Mnemo «6»:</b> uso continuado ≥ 6 meses → estudios de carcinogenicidad; por debajo, solo si hay causa de preocupación.</div>
+<p style="margin-top:6px;font-size:0.75rem;color:#64748b;">El aplazamiento a <b>después de la autorización</b> en ciertas enfermedades graves es cuestión de <b>momento</b>, no de exención → paso 2.</p>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🗓️ Paso 2 — ¿En qué momento se aporta? (ICH M3(R2))</div>
+<div class="card-body">
+<ul>
+<li>Se estudia para <b>sustentar la solicitud de comercialización</b>: requisito propio del <span class="hl">registro</span>.</li>
+<li>Solo se aporta en apoyo de los ensayos clínicos si hay <b>preocupación significativa</b>; una duración clínica larga, por sí sola, <span class="hl2">no lo es</span>.</li>
+<li>Los estudios completados tampoco se exigen antes de <b>ensayos a gran escala</b>, salvo preocupación especial por la población tratada.</li>
+<li><b>Enfermedades graves</b> → pueden concluirse <b>tras</b> la autorización.</li>
+</ul>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🐀 Paso 3 — ¿Qué estudios componen el plan? (ICH S1B(R1))</div>
+<div class="card-body">
+<p><b>Vía y número de estudios:</b> el animal se expone por la <b>vía clínica prevista</b> siempre que sea factible; basta un solo estudio por una vía si se demuestran metabolismo y exposición sistémica similares por vías distintas. Ante preocupación por <b>fotocarcinogenicidad</b>, estudio por aplicación dérmica, generalmente en ratón.</p>
+<p><b>Esquema clásico:</b> bioensayo a <span class="hl">2 años</span> en una especie de roedor (habitualmente la rata) <b>+</b> un segundo estudio in vivo: modelo de roedor transgénico de medio plazo (<span class="hl">rasH2-Tg</span>, <span class="hl">p53<sup>+/−</sup></span>) o segundo estudio a largo plazo en una segunda especie (ratón).</p>
+<div class="mnem"><b>Peso de la evidencia:</b> valoración integrada de los datos <i>ya disponibles</i> con la que el promotor decide, <b>antes de emprenderlo</b>, si el estudio de 2 años en rata añadiría algo al juicio sobre el riesgo humano. Decide solo sobre la <span class="hl2">rata</span>.</div>
+<div class="duo">
+<div class="duo-box"><h4>Los seis factores</h4>① biología de la diana y farmacología primaria · ② farmacología secundaria y selectividad · ③ histopatología de dosis repetida (estudio de <b>6 meses</b> en rata) · ④ perturbación hormonal · ⑤ genotoxicidad con criterios S2(R1) · ⑥ inmunomodulación.</div>
+<div class="duo-box"><h4>Las tres conclusiones</h4><span class="tag rose">probable</span> no añade valor (riesgo ya identificado) · <span class="tag green">improbable</span> tampoco añade valor · <span class="tag amber">incierto</span> sí añade valor → esquema clásico.</div>
+</div>
+<ul>
+<li><b>Documento de evaluación de la carcinogenicidad (CAD):</b> se somete a <b>consulta de la agencia</b> cuando se concluye que el estudio de 2 años en rata no aportaría valor; si se decide realizarlo, <span class="hl2">no hay consulta previa obligatoria</span>.</li>
+<li><b>Estudio en ratón</b> (2 años o transgénico): sigue siendo componente <b>recomendado</b> del plan, incluso cuando el peso de la evidencia desaconseja el de rata; el transgénico se prioriza por reducción, refinamiento y reemplazo. Inapropiado en dos casos: riesgo humano descartado con niveles solo subterapéuticos alcanzables en ratón, y compuesto señalado como probable carcinógeno humano.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🧫 Selección de especie/cepa</div>
+<div class="card-body">
+<ul>
+<li>Atiende a farmacología, farmacocinética y, sobre todo, <b>metabolismo</b> representativo del humano.</li>
+<li>Tumores frecuentes en roedores (p. ej. <b>hepáticos</b>) a menudo son específicos de especie y <span class="hl2">no siempre</span> relevantes en humanos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">💊 Paso 4 — ¿A qué dosis se ensaya? (ICH S1C(R2))</div>
+<div class="card-body">
+<ul>
+<li>Dosis alta por: <b>MTD</b>; múltiplo de exposición (<span class="hl">≈25× AUC</span> clínica); saturación de la absorción; criterio farmacodinámico; dosis máxima factible; o <b>dosis límite 1500 mg/kg/día</b>.</li>
+<li><b>Toxicocinética</b> (ICH S3A): exposición mejor estimada por <span class="hl">concentración sanguínea</span> que por dosis administrada.</li>
+<li>En el modelo <b>rasH2-Tg</b> el criterio de exposición es <span class="hl2">50 veces</span>, no 25.</li>
+</ul>
+<div class="mnem"><b>Mnemo «25 · 50 · 1500»:</b> 25× AUC en roedor estándar · 50× en rasH2-Tg · dosis límite 1500 mg/kg/día.</div>
+</div>
+</div>
+<div class="section-divider">Momento de los estudios (ICH M3(R2))</div>
+<div class="card c-indigo full">
+<div class="card-header">🚦 Genotoxicidad: qué debe estar listo antes de cada fase (M3(R2) §5)</div>
+<div class="card-body">
+<p>La <span class="hl">ICH M3(R2)</span> escalona los ensayos de genotoxicidad según la fase clínica: no se exige todo desde el principio, sino un paquete creciente.</p>
+<table class="via-table">
+<tr><th>Fase clínica</th><th>Genotoxicidad exigida antes de iniciar</th></tr>
+<tr><td><b>Dosis única</b> (primera administración en humano)</td><td><span class="tag green">Ames</span> Ensayo de <b>mutación génica</b>: suficiente para todos los ensayos de dosis única.</td></tr>
+<tr><td><b>Dosis repetidas</b> (Fase I multidosis)</td><td>Ames <b>+</b> un ensayo capaz de detectar <b>daño cromosómico en sistema de mamífero</b> (aberraciones, micronúcleos o MLA; puede ser <b>in vitro</b>). El componente <b>in vivo</b> aún no es obligatorio aquí.</td></tr>
+<tr><td><b>Fase II</b> y posteriores</td><td><span class="tag teal">Batería completa</span> Batería estándar de genotoxicidad S2(R1) <b>completa</b>, incluido el ensayo <b>in vivo</b>.</td></tr>
+<tr><td><b>Autorización de comercialización</b></td><td>La batería completa ya está cerrada mucho antes (desde Fase II); no es el hito que la condiciona.</td></tr>
+</table>
+<div class="mnem"><b>Mnemo escalera:</b> dosis única → <span class="hl">Ames</span>; dosis repetidas → Ames + <span class="hl2">daño cromosómico (mamífero)</span>; Fase II → <span class="hl3">batería completa (con in vivo)</span>. <i>(ICH M3(R2) §5.)</i></div>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">📅 ¿Qué estudios deben estar disponibles y cuándo? (regla pediátrica)</div>
+<div class="card-body">
+<p>La <span class="hl">ICH M3(R2)</span> fija qué estudios no clínicos deben preceder a cada fase clínica. Caso típico de examen: ensayos en <b>población pediátrica</b>.</p>
+<p><b>Deben estar disponibles antes</b> de iniciar ensayos pediátricos:</p>
+<ul>
+<li><span class="tag green">Sí</span> Toxicidad de <b>dosis repetida</b> en animales adultos (duración adecuada).</li>
+<li><span class="tag green">Sí</span> Paquete <b>principal de farmacología de seguridad</b> (su guía se estudia en el Tema 34).</li>
+<li><span class="tag green">Sí</span> <b>Batería estándar de genotoxicidad</b>.</li>
+<li><span class="tag rose">No necesariamente</span> <b>Estudios de carcinogenicidad</b>: no se exigen para iniciar ensayos pediátricos, <b>salvo causa significativa de preocupación</b> (genotoxicidad en múltiples ensayos, o riesgo pro-carcinogénico por mecanismo/hallazgos de toxicidad general). Su pertinencia se valora antes de la exposición pediátrica <b>de larga duración</b>.</li>
+</ul>
+<div class="mnem"><b>Clave:</b> la <span class="hl2">carcinogenicidad</span> es siempre el estudio más tardío y condicional → es lo que «no tiene que estar necesariamente antes». <i>(Esta regla es de M3(R2) §12; enlaza con la evaluación preclínica general del Tema 35.)</i></div>
+</div>
+</div>
+<div class="section-divider">Marco normativo (guías ICH)</div>
+<div class="card c-slate full">
+<div class="card-header">📚 Guías de referencia</div>
+<div class="card-body">
+<div class="kv"><span class="k">ICH M3(R2)</span><span class="v">Estudios de seguridad no clínicos: naturaleza y momento de los estudios.</span></div>
+<div class="kv"><span class="k">ICH S2(R1)</span><span class="v">Genotoxicidad: batería estándar de ensayos e interpretación de resultados.</span></div>
+<div class="kv"><span class="k">ICH S1A</span><span class="v">Necesidad de realizar estudios de carcinogenicidad.</span></div>
+<div class="kv"><span class="k">ICH S1B(R1)</span><span class="v">Ensayos de carcinogenicidad: peso de la evidencia y modelos transgénicos.</span></div>
+<div class="kv"><span class="k">ICH S1C(R2)</span><span class="v">Selección de dosis para los estudios de carcinogenicidad.</span></div>
+<div class="kv"><span class="k">ICH S3A</span><span class="v">Toxicocinética: evaluación de la exposición sistémica.</span></div>
+<div class="kv"><span class="k">ICH M4S</span><span class="v">Documento Técnico Común: organización del Módulo 4 (seguridad).</span></div>
+<div class="kv"><span class="k">Frontera</span><span class="v">Las <b>impurezas mutágenas</b> (clasificación en cinco clases, umbral de preocupación toxicológica, cohorte de preocupación) se estudian en el <b>Tema 51</b>, de impurezas.</span></div>
+</div>
+</div>
+<div class="section-divider">Conclusión</div>
+<div class="card c-green full">
+<div class="card-header">✅ Síntesis</div>
+<div class="card-body">
+<ul>
+<li>Genotoxicidad (<b>S2(R1)</b>) y carcinogenicidad (<b>S1A</b>, <b>S1B(R1)</b>, <b>S1C(R2)</b>) en el marco temporal de <b>M3(R2)</b>.</li>
+<li>Batería de ensayos complementarios; <b>dos opciones</b> equivalentes según exposición/metabolismo.</li>
+<li>El cribado genotóxico <b>orienta</b> la necesidad e interpretación de unos bioensayos largos y costosos.</li>
+<li>El valor final depende de la <b>relevancia humana</b> de los hallazgos.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 36 · ETGOA · Tercer Ejercicio — Esquema de repaso visual + quiz EJ1/EJ4. Fuentes: ICH M3(R2), S2(R1), S1A, S1B(R1), S1C(R2), S3A, M4S.</p>
+<script>
+document.querySelectorAll('.quiz-card').forEach(function(card){
+  var correct = card.getAttribute('data-correct');
+  var btns = card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function{
+      if (b.disabled) return;
+      var chosen = b.getAttribute('data-opt');
+      btns.forEach(function(x){ x.disabled = true; });
+      if (chosen === correct) { b.classList.add('correct'); b.textContent = b.textContent + '  \u2713 Correcto'; }
+      else {
+        b.classList.add('wrong');
+        btns.forEach(function(x){ if (x.getAttribute('data-opt') === correct) x.classList.add('revealed'); });
+      }
+    });
+  });
+  var rb = card.querySelector('.quiz-reset');
+  if (rb) rb.addEventListener('click', function{
+    btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed');
+      x.textContent = x.textContent.replace('  \u2713 Correcto',''); });
+  });
+});
+</script>
+</body></html>

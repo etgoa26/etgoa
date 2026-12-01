@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 30 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 30 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Farmacocinética. Definición de los parámetros farmacocinéticos básicos. Factores intrínsecos y extrínsecos que afectan la biodisponibilidad de los medicamentos de uso humano y veterinarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Áreas de origen: Evaluación Clínica y Preclínica · Medicamentos Veterinarios
+    <a class="pdf-btn" href="Tema_30_Modelo_Examen.pdf" target="_blank"><span class="pi">📄</span> Modelo (PDF)</a>
+<a class="pdf-btn" href="Esquema_Tema_30.html" target="_blank"><span class="pi">📊</span> Esquema</a>
+</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separando el núcleo del ruido de arrastre. Segundo, analiza el <b>EJ4</b> (caso práctico) y resuelve con <b>modelo de respuesta fundamentado</b> la sub-pregunta que de verdad pertenece al Tema 30. Tercero, <b>comprueba si el modelo de examen permite responder</b> a esas preguntas: las cuatro lagunas detectadas <b>ya se han incorporado</b> al modelo, y las de los temas vecinos quedan reportadas. Se recogen únicamente preguntas que caen <b>dentro del título</b>; las de títulos vecinos se listan con el número de su tema y el veredicto de si aquel modelo las cubre.</p>
+
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados. El tercero —«factores intrínsecos y extrínsecos»— nombra dos familias que el examen pregunta por separado, así que se desdobla en los ejes ③ y ④. Toda pregunta del tema cae en uno de estos cuatro, más los conceptos transversales.</p>
+<div class="grid">
+<div class="card b"><h4>① Farmacocinética y procesos LADME</h4>Qué hace el organismo al fármaco frente a qué hace el fármaco al organismo (frontera con la farmacodinamia); liberación, absorción, distribución, metabolismo y excreción; <span class="hl">efecto de primer paso</span>; <span class="hl">unión a proteínas plasmáticas</span> y fracción libre; fases I y II y el papel del <span class="hl">citocromo P450</span>; clasificación de una interacción como <b>farmacocinética</b> o <b>farmacodinámica</b>, que es la pregunta más repetida del eje.</div>
+<div class="card t"><h4>② Parámetros farmacocinéticos básicos</h4>Definición y unidades del <b>área bajo la curva</b> de concentración frente al tiempo (<span class="hl">AUC</span>, <i>area under the curve</i>), que mide la magnitud de la exposición, y de la <b>concentración máxima</b> (<span class="hl">Cmax</span>) con el <b>tiempo en alcanzarla</b> (<span class="hl">tmax</span>), influidos por la velocidad de absorción; <b>biodisponibilidad absoluta y relativa</b>; <span class="hl2">volumen de distribución</span> y dosis de carga; <span class="hl2">aclaramiento</span> y dosis de mantenimiento; <span class="hl3">semivida</span> (t½ = 0,693/k<sub>e</sub>) y estado estacionario; cinética lineal frente a saturable.</div>
+<div class="card a"><h4>③ Factores intrínsecos (del organismo)</h4><span class="hl">Especie animal</span> —el factor intrínseco por excelencia en veterinaria y la respuesta del examen de 2025—; <b>edad</b> (anciano: menos agua corporal y masa muscular, menos filtración glomerular y menos flujo hepático; neonato: inmadurez enzimática y renal); sexo y composición corporal; <span class="hl2">farmacogenética</span> (metabolizadores lentos y ultrarrápidos de la isoenzima <b>CYP2D6</b> del citocromo P450); estado fisiopatológico; fisiología gastrointestinal.</div>
+<div class="card r"><h4>④ Factores extrínsecos (externos)</h4><b>Formulación</b>: excipientes, tamaño de partícula, polimorfismo y tipo de liberación gobiernan la disolución; <b>vía de administración</b> y primer paso (la intravenosa como referencia); <span class="hl3">alimentos</span> (ayunas como condición más sensible; comida rica en grasa de 800–1000 kcal); <b>interacciones</b> por inducción o inhibición enzimática, quelación, pH y motilidad.</div>
+<div class="card g"><h4>Conceptos transversales</h4>La palabra <b>«intrínseco» tiene dos sentidos</b> en el examen: propiedad del <i>organismo</i> (especie, edad, genética) y propiedad del <i>principio activo</i> (solubilidad, velocidad de disolución). Ambos se han preguntado. Además: la biodisponibilidad como puente hacia la bioequivalencia —que es el <b>Tema 31</b>, no este—; y la distinción entre <b>farmacocinética</b> y <b>toxicocinética</b>, esta última propia de los temas de sustancias químicas.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 30, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible, para detectar normativa cambiada después.</p>
+
+<h3>Eje ① · Farmacocinética, LADME y naturaleza de las interacciones</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q73 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la unión de principios activos a proteínas plasmáticas, señale la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los principios activos con un alto grado de unión a proteínas plasmáticas suelen tener volúmenes aparentes de distribución elevados</button>
+<button onclick="qz(this)">B) La interacción entre los principios activos y la albúmina sérica es inespecífica</button>
+<button data-correct="1" onclick="qz(this)">C) La unión de los principios activos a las proteínas plasmáticas es un proceso saturable</button>
+<button onclick="qz(this)">D) La unión de los principios activos a las proteínas plasmáticas no modifica la velocidad de distribución del principio activo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> apartado de distribución, unión a proteínas plasmáticas y fracción libre. El apartado de distribución dice ahora que la unión a la albúmina es <b>inespecífica</b> y <b>saturable</b>, que otro fármaco puede desplazarla y elevar la fracción libre, y que un alto grado de unión se asocia a volúmenes de distribución <b>bajos</b>. Las cuatro opciones quedan decidibles.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q53 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La interacción entre fluconazol y warfarina por medio de la inhibición del CYP2C9, que puede conducir a un mayor riesgo de sangrado por aumento del efecto anticoagulante, es un ejemplo de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Interacción farmacocinética</button>
+<button onclick="qz(this)">B) Interacción farmacodinámica</button>
+<button onclick="qz(this)">C) Interacción por biotransformación</button>
+<button onclick="qz(this)">D) Interacción por alimentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> metabolismo, inducción e inhibición enzimáticas como base de numerosas interacciones. La trampa está en la opción C: «por biotransformación» describe el mecanismo, pero la categoría que pide el enunciado es la general.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q54 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La interacción entre brivudina y capecitabina por medio de la inhibición irreversible de la dihidropirimidina deshidrogenasa es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Farmacocinética de biotransformación</button>
+<button onclick="qz(this)">B) Farmacocinética de absorción</button>
+<button onclick="qz(this)">C) Farmacodinámica</button>
+<button onclick="qz(this)">D) No existe interacción entre brivudina y capecitabina</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Par con la anterior:</b> el año siguiente el tribunal repitió el molde y esta vez la opción que nombra el mecanismo («de biotransformación») <b>sí</b> es la correcta, porque va precedida de la categoría. Conviene leer el par completo: lo que se mide es la clasificación, no el fármaco.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q53 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes es un mecanismo de interacción farmacodinámica entre medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Desplazamiento de la unión a proteínas plasmáticas</button>
+<button onclick="qz(this)">B) Inhibición enzimática</button>
+<button data-correct="1" onclick="qz(this)">C) Alteración del balance electrolítico</button>
+<button onclick="qz(this)">D) Alteración de la flora intestinal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Se responde por exclusión desde este tema:</b> las tres opciones descartadas son mecanismos <b>farmacocinéticos</b> que el modelo desarrolla (unión a proteínas, inhibición enzimática, microbiota). El lado farmacodinámico pertenece al Tema 29, que no lo desarrolla: <b>laguna del Tema 29</b>, reportada al final.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q88 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Un paciente desarrolla síndrome serotoninérgico durante la administración concomitante de rasagilina (inhibidor de la monoaminooxidasa) y fluoxetina (inhibidor selectivo de la recaptación de serotonina). ¿Cuál es el tipo de interacción más probable en este caso?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Farmacocinética en la absorción</button>
+<button onclick="qz(this)">B) Farmacocinética en el metabolismo</button>
+<button onclick="qz(this)">C) Farmacodinámica por desensibilización de receptores</button>
+<button data-correct="1" onclick="qz(this)">D) Farmacodinámica por sinergia funcional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Frontera con el Tema 29.</b> Entra aquí porque el descarte de las dos opciones farmacocinéticas se hace con el modelo de este tema; la sinergia funcional es materia del Tema 29, que tampoco la nombra.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q85 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes fármacos es un inductor del CYP3A4?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ritonavir</button>
+<button onclick="qz(this)">B) Fluconazol</button>
+<button onclick="qz(this)">C) Claritromicina</button>
+<button data-correct="1" onclick="qz(this)">D) Rifampicina</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q117 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes fármacos NO es inductor del CYP3A4?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Carbamazepina</button>
+<button onclick="qz(this)">B) Fenobarbital</button>
+<button onclick="qz(this)">C) Rifampicina</button>
+<button data-correct="1" onclick="qz(this)">D) Infliximab</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Parámetros farmacocinéticos básicos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q89 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los criterios biofarmacéuticos aplicables durante el desarrollo de medicamentos veterinarios no biológicos y la clasificación biofarmacéutica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La biodisponibilidad siempre se considera del 100 % cuando un medicamento se administra por vía intramuscular</button>
+<button data-correct="1" onclick="qz(this)">B) Los parámetros cinéticos de absorción se definen por la velocidad y la cantidad de la absorción, que se estima por lo general mediante Cmax (concentración máxima) y AUC (la exposición total a través del tiempo) en el plasma</button>
+<button onclick="qz(this)">C) Los límites aceptables para AUC son 80–125 %, aunque para sustancias que exhiben una alta variabilidad intra-individual podría ser aceptable 70–143 % en casos excepcionales</button>
+<button onclick="qz(this)">D) Al sistema de clasificación biofarmacéutica pueden acogerse productos farmacéuticos sólidos y semi-sólidos de liberación inmediata, administración parenteral y acción sistémica que tengan la misma forma farmacéutica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Nota de frontera:</b> la opción correcta es pura definición de parámetros y se responde con este tema; las opciones C y D miden el intervalo de aceptación y el ámbito del sistema de clasificación biofarmacéutica, que son del <b>Tema 31</b> y que tras la depuración de ago-2026 ya no se desarrollan en el modelo del 30. La pregunta está triada como PRIORITARIA en los dos temas.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q117 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se administran 300 mg de un fármaco a un paciente, determinándose un nivel plasmático de 1 μg/mL. ¿Cuál es el volumen aparente de distribución?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 0,03 L</button>
+<button data-correct="1" onclick="qz(this)">B) 300 L</button>
+<button onclick="qz(this)">C) 3 L</button>
+<button onclick="qz(this)">D) 300 mL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q112 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA con respecto a la administración sublingual:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Permite la administración de grandes dosis</button>
+<button onclick="qz(this)">B) Se utiliza para la administración de fármacos de elevado peso molecular</button>
+<button onclick="qz(this)">C) El mecanismo de absorción es por transporte activo</button>
+<button data-correct="1" onclick="qz(this)">D) Se evita el efecto de primer paso hepático</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Factores intrínsecos: especie, edad y genética</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q58 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Cuál de los siguientes factores intrínsecos influye en la biodisponibilidad de un medicamento veterinario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Formulación farmacéutica</button>
+<button onclick="qz(this)">B) Interacciones con otros principios activos</button>
+<button data-correct="1" onclick="qz(this)">C) Especie animal</button>
+<button onclick="qz(this)">D) Condiciones de almacenamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>La pregunta del examen vigente, y calca el título.</b> El modelo abre los factores intrínsecos con la especie animal y explica por qué: la anatomía y la fisiología digestivas difieren radicalmente entre especies. Las otras tres opciones son <b>extrínsecas</b>, y están las tres en el eje ④ del modelo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q89 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las características que alteran la respuesta a los medicamentos en el paciente de edad avanzada por afectar a la farmacocinética:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El agua total y la masa muscular corporal están disminuidos</button>
+<button data-correct="1" onclick="qz(this)">B) Hay un aumento de la filtración glomerular</button>
+<button onclick="qz(this)">C) Hay una disminución del número de glomérulos renales</button>
+<button onclick="qz(this)">D) La masa y el flujo sanguíneo hepático están disminuidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> factores intrínsecos, viñeta de la edad, que recoge los cuatro cambios del anciano en el mismo orden. El envejecimiento <b>reduce</b> la filtración glomerular; de ahí la caída del aclaramiento.</div>
+</div>
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q119 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA respecto a las consideraciones que se deben de tener en cuenta en los pacientes geriátricos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Hay que tener precaución con los fármacos que actúan a nivel del sistema nervioso central, ya que la barrera hematoencefálica es menos permeable</button>
+<button data-correct="1" onclick="qz(this)">B) Se debe de prestar mayor atención en los medicamentos que se excretan por vía renal, ya que se eliminarán más lentamente y tendrán mayor riesgo de toxicidad</button>
+<button onclick="qz(this)">C) En el metabolismo de los fármacos, la actividad de la fase oxidativa aumenta en los pacientes geriátricos</button>
+<button onclick="qz(this)">D) En el anciano con respecto al individuo joven, están aumentados tanto el agua como la masa corporal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q110 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Entre los cambios farmacocinéticos característicos de la población anciana, NO se encuentra:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La disminución del agua corporal total</button>
+<button onclick="qz(this)">B) La disminución de la albúmina plasmática</button>
+<button data-correct="1" onclick="qz(this)">C) El aumento del metabolismo de fase I</button>
+<button onclick="qz(this)">D) La disminución de la filtración glomerular</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q84 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el metabolismo de fármacos señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las reacciones mediadas por el CYP450 tienen lugar exclusivamente en el hígado</button>
+<button onclick="qz(this)">B) Las reacciones de fase I producen siempre moléculas farmacológicamente inactivas</button>
+<button onclick="qz(this)">C) Los conjugados con ácido glucurónico son normalmente menos solubles en agua y menos polares que los productos de partida</button>
+<button data-correct="1" onclick="qz(this)">D) Las reacciones de fase I más frecuentes son las reacciones de oxidación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Factores extrínsecos: formulación, vía y alimentos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Eval. Clínica y Preclínica · Q83 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes propiedades NO se considera un factor intrínseco de un medicamento?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Inhibición enzimática</button>
+<button onclick="qz(this)">B) Solubilidad</button>
+<button onclick="qz(this)">C) Velocidad de disolución</button>
+<button data-correct="1" onclick="qz(this)">D) Concentración del fármaco</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>El doble sentido de «intrínseco», y conviene tenerlo claro antes del examen.</b> Aquí el enunciado dice <i>intrínseco <b>de un medicamento</b></i>: propiedad inherente al principio activo, no al organismo. Solubilidad y velocidad de disolución lo son, y el modelo las trata como determinantes de la etapa limitante de la absorción. La concentración depende de la dosis administrada, de modo que es una condición de uso. En 2025 el tribunal usó la misma palabra en el otro sentido, el del organismo (la especie animal).</div>
+</div>
+
+<h3>Reparto por tema de las candidatas que quedan fuera</h3>
+<p>Los aciertos del barrido que no miden este título se agrupan por su tema dueño. Cada grupo se anota con <b>el número del tema que sí es su dueño</b> y con el veredicto de si el modelo de aquel tema la cubre (regla del dueño).</p>
+<p class="legend">La <b>A</b> tras el año (2022A) marca la convocatoria adicional; la <b>E</b>, la extraordinaria.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th><th>Por qué las arrastra el barrido</th></tr></thead>
+<tbody>
+<tr><td>2022 EvalCli·86 · 2022A EvalCli·76 y ·81 · 2023 EvalCli·86 y ·87 · 2024 EvalCli·86 · 2022 MedVet·92 · 2022A Insp·80 y ·86</td><td><b>31</b> (genéricos y bioequivalencia)</td><td><b>Sí</b>, y ya están en su informe</td><td>Comparten AUC, Cmax, biodisponibilidad y «parámetros farmacocinéticos» con este título</td></tr>
+<tr><td>2023 Insp·115 (características a investigar en un estudio de bioequivalencia: impurezas <i>no</i>; enantiómeros y sustancias endógenas <i>sí</i>)</td><td><b>31</b></td><td><span class="tag gap">NO</span> el modelo del 31 no menciona enantiómeros ni sustancias endógenas</td><td>Estaba triada como PRIORITARIA del 30 por la palabra «parámetros farmacocinéticos»</td></tr>
+<tr><td>2023 EvalCli·89 (guía pediátrica: medidas para facilitar los estudios de farmacocinética en niños)</td><td><b>28</b> (medicamentos pediátricos)</td><td><span class="tag gap">NO</span> el modelo del 28 solo fija el momento de presentar el plan de investigación pediátrico</td><td>Habla de estudios de farmacocinética, pero lo que mide es el diseño del desarrollo pediátrico</td></tr>
+<tr><td>2022 EvalCli·119 · 2024 EvalCli·126 (farmacocinética preclínica de la terapia génica: persistencia, diseminación del vector, transmisión a la línea germinal; el metabolismo no aplica)</td><td><b>66</b> (terapias avanzadas)</td><td><span class="tag gap">NO</span> el modelo del 66 no desarrolla la biodistribución ni el <i>shedding</i></td><td>La palabra «farmacocinética» con un contenido distinto del clásico</td></tr>
+<tr><td>2023 Insp·82 (documento de gestión del ciclo de vida del producto)</td><td><b>24</b> (modificaciones)</td><td><span class="tag gap">NO</span> el modelo del 24 no trata esa guía</td><td>Arrastre por «cambios que influyen sobre la calidad»</td></tr>
+<tr><td>2023 EvalCli·84 · 2022A EvalCli·72 (agonistas parciales, actividad intrínseca, agonistas inversos)</td><td><b>29</b> (mecanismos de acción)</td><td><b>Sí</b>, apartado de agonistas y antagonistas</td><td>Comparten el marco de la farmacología general</td></tr>
+<tr><td>2022 EvalCli·96 (qué cambios son extensión de la autorización)</td><td><b>24</b></td><td><b>Sí</b>, categorías IA, IB, II y extensión</td><td>Una de las opciones nombra la biodisponibilidad</td></tr>
+<tr><td>2025 Garantías·127 (momento de presentar el plan de investigación pediátrico)</td><td><b>28</b></td><td><b>Sí</b>, al finalizar los estudios de farmacocinética humana en adultos</td><td>La referencia temporal es precisamente «estudios de farmacocinética»</td></tr>
+<tr><td>2022 Quim·65 · 2024 Quim·65 (polimorfismo, alotropía, formas amorfas)</td><td><b>43</b> (Farmacopea)</td><td><b>En parte</b>: el 43 fija el alcance de la mención de polimorfismo en una monografía</td><td>Una opción de cada una afirma que los polimorfos tienen siempre la misma biodisponibilidad —falsa, y es materia de este tema—</td></tr>
+<tr><td>2024 FV·80 (finalidad de los estudios posautorización)</td><td><b>62</b> (farmacovigilancia)</td><td><b>En parte</b>: define el estudio posautorización de seguridad, no el catálogo de finalidades</td><td>Una opción propone «evaluar aspectos farmacocinéticos»</td></tr>
+<tr><td>2022A Insp·104 (test de Ames)</td><td><b>36</b> (genotoxicidad)</td><td><b>Sí</b></td><td>Arrastre por «ensayo preclínico»</td></tr>
+<tr><td>2023 MedVet·107 (eficacia de antimicrobianos veterinarios) · 2022 MedVet·103 y ·111 (documentación preclínica del expediente veterinario)</td><td><b>33</b> y <b>22</b></td><td>El 22 <b>sí</b> (partes del expediente); el <b>33 aún no tiene modelo</b></td><td>Listan la farmacocinética como uno de los datos exigidos</td></tr>
+<tr><td>2022A EvalCli·99 · 2025 Garantías·43 (objetivos y diseño de la fase I) · 2022 Insp·105 · 2022 EvalCli·68 (eficacia frente a efectividad) · 2024 EvalCli·110 (ensayo en canasta)</td><td><b>15</b> a <b>19</b> (ensayos clínicos)</td><td>El 15 <b>en parte</b>; los <b>temas 16 a 19 aún no tienen modelo</b></td><td>La fase I incluye estudios de farmacocinética, que es lo que dispara el barrido</td></tr>
+<tr><td>2022A EvalSust·85 y ·108 · 2023 EvalSust·84 · 2024 EvalSust·68 y ·108 · 2024 EvalSust·72 (toxicocinética de xenobióticos, fitosanitarios, control del cumplimiento del reglamento de sustancias químicas)</td><td><b>97</b> y <b>98</b></td><td>Fuera del dominio del título</td><td>El título dice «medicamentos»: la <b>toxicocinética de un xenobiótico no entra</b>, y la especialidad de origen sufrió un recorte muy alto</td></tr>
+<tr><td>2022 Quim·97 · 2023 Quim·95 (calibración de equipos según la norma de competencia de laboratorios) · 2022A Quim·85 (soluciones micelares) · 2024 Insp·87 (formación del personal en terapias avanzadas)</td><td><b>48</b>, <b>53</b>, <b>54</b>, <b>69</b></td><td>No verificado: fuera de toda relación con el título</td><td>Ruido puro del término «disolución», «vida media» o «validez»</td></tr>
+<tr><td>2022 EvalCli·69 · 2022A FV·59, ·82 y ·92 · 2023 EvalCli·106 y ·107, 2025·103 y ·111</td><td>Farmacoterapia y ficha técnica de fármacos concretos</td><td>Sin tema propio en este temario</td><td>El dato farmacocinético (unión a proteínas, citocromo, semivida) aparece como distractor de una pregunta de terapéutica</td></tr>
+<tr><td>2022A MedBio·109 · 2023 MedBio·72 · 2023 MedBio·66 · 2022A EvalCli·118</td><td><b>55</b>, <b>64</b> a <b>66</b> y estadística</td><td>No verificado: materia ajena</td><td>«Vida media» de factores de coagulación pegilados, «área bajo la curva» de la distribución normal</td></tr>
+</tbody>
+</table>
+<p class="legend">Calibración: las preguntas del examen de <b>2025</b> (especialidad ya fusionada) pesan más que las de 2022–2024. El triaje completo, con la marca de cada pregunta, vive en <code></code>.</p>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4): dónde aparece el tema</h2>
+<p>Los casos prácticos son <b>supuestos integrados</b>: un medicamento ficticio recorre autorización, preclínica, ensayos y farmacovigilancia, y el Tema 30 ocupa <b>una sola sub-pregunta</b> en las ocho convocatorias de sus dos áreas. La razón es estructural: cuando el caso entra en farmacocinética, casi siempre lo hace por la puerta del genérico, y eso pertenece al Tema 31.</p>
+<table>
+<thead><tr><th>Caso (año · área)</th><th>Medicamento</th><th>Sub-preguntas del Tema 30</th><th>Sub-preguntas de otros temas</th></tr></thead>
+<tbody>
+<tr><td><b>2022 adicional · Eval. Clínica</b></td><td>avantina de liberación prolongada (humano, dolor neuropático)</td><td><b>P2</b> — qué estudios de farmacocinética aportar. <i>Se resuelve abajo.</i></td><td>P1, P3–P10 (base legal, ensayos clínicos, plan pediátrico, farmacovigilancia, reprotoxicidad, riesgo ambiental, variación, anulación)</td></tr>
+<tr><td><b>2022 · Eval. Clínica</b></td><td>Lipipex® (humano, hipercolesterolemia)</td><td><b>P4</b>, solo su lectura farmacocinética: comparar la Cmax clínica con la concentración activa in vitro. <i>Se resuelve abajo esa parte.</i></td><td>P1–P3, P5–P8, P10. La <b>P9</b> (qué estudio farmacocinético se pide al genérico) es del <b>Tema 31</b> y su informe ya la resuelve</td></tr>
+<tr><td>2023 y 2024 · Eval. Clínica</td><td>Rybiko (control de peso) · Cognebi® (Alzheimer)</td><td>Ninguna</td><td>Todas: procedimiento, preclínica, pediátrico, ensayo confirmatorio, gestión de riesgos, biosimilar</td></tr>
+<tr><td>2022, 2023 y 2024 · Med. Veterinarios</td><td>SYNTRALEUTIN · INTESTIVET · genérico de Ricamed</td><td>Ninguna</td><td>2023 P3 (bioexención de formulaciones idénticas) y 2024 P6 (alternativa al estudio in vivo) son del <b>Tema 31</b>; el resto, autorización, expediente y farmacovigilancia veterinarias</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del Tema 30</h2>
+<div class="case-head">
+<h3>2022 adicional · Evaluación Clínica y Preclínica — avantina de liberación prolongada</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado general (resumen)</div>
+<b>Avantina</b> es un principio activo que se une a la subunidad alfa-2-delta de los canales de calcio dependientes de voltaje. Está comercializado en la Unión <b>desde el año 2000</b> por el laboratorio Avantix como forma de <b>liberación inmediata</b>, para el dolor neuropático periférico en adultos. Otro laboratorio, <b>Progrentix</b>, quiere autorizar una <b>nueva formulación de liberación prolongada</b> de <b>300 y 600 mg</b> con la indicación de neuralgia post-herpética en adultos; el objetivo declarado es mejorar la adhesión al tratamiento y <b>evitar fluctuaciones en la exposición</b>.
+</div>
+<div class="ans">
+<h4>P2. Justificar qué estudios de farmacocinética (biodisponibilidad o bioequivalencia, entre otros) deberían aportarse</h4>
+<p>El punto de partida decide todo lo demás: se trata de una <b>nueva forma de liberación prolongada de un principio activo ya autorizado con otra velocidad de liberación</b>. Las formas de liberación modificada <b>no son bioequivalentes</b> a su forma de liberación inmediata, de manera que el ensayo de bioequivalencia queda descartado como estrategia. Lo que procede es <b>caracterizar la nueva formulación</b> mediante estudios de <b>biodisponibilidad comparativa</b> frente al producto de liberación inmediata comercializado, que actúa como referencia. El objetivo perseguido es alcanzar una <b>exposición total (AUC) similar</b>, lo que no obliga a que las dosis nominales coincidan.</p>
+<p>Los estudios que hay que aportar son los siguientes.</p>
+<ul>
+<li><b>Biodisponibilidad comparativa en dosis única.</b> Frente a la forma de liberación inmediata, en ayunas, para medir velocidad y magnitud de absorción. Parámetros: AUC hasta la última concentración medible y extrapolada a infinito, <b>área residual</b>, Cmax, tmax, semivida y tiempo de latencia. Debe demostrarse además que la formulación <b>tiene las características de liberación que reivindica</b>, para lo que se recomienda deconvolucionar la curva concentración-tiempo frente a la forma de liberación inmediata y obtener el perfil de absorción acumulada.</li>
+<li><b>Estudio en dosis repetidas hasta el estado estacionario.</b> Es el estudio que sostiene el objetivo declarado por el solicitante. Mide AUC del intervalo de dosificación, Cmax y Cmin en estado estacionario y, sobre todo, la <b>fluctuación</b>, que debe ser <b>similar o menor</b> que la de la forma de liberación inmediata. Se comprueba que el estado estacionario se ha alcanzado comparando al menos tres concentraciones previas a la dosis. Si no hay acumulación, este estudio no se exige.</li>
+<li><b>Estudio del efecto de los alimentos, en dosis única.</b> Es obligatorio en las formas orales de liberación modificada. La condición que maximiza el efecto es una comida <b>rica en grasa y calorías</b> —en torno a <b>800–1000 kcal</b>, con aproximadamente la mitad de las calorías procedentes de la grasa—, empezada treinta minutos antes de la toma. El diseño depende de la referencia: si la forma de liberación inmediata no presenta efecto de alimentos clínicamente relevante, basta un cruzado de <b>dos vías</b> que compare la forma prolongada en ayunas y con alimento; si lo presenta, conviene un cruzado de <b>cuatro vías</b> que cuantifique el efecto sobre cada formulación.</li>
+<li><b>Proporcionalidad de dosis entre las dos concentraciones.</b> Al solicitarse 300 y 600 mg, hay que comparar los parámetros de ambas tras ajustar por dosis, en dosis única y, si hay acumulación, en dosis repetidas. No se aplica aquí el criterio de proporcionalidad basado solo en el AUC con un rango de aceptación del 25 %, que sirve únicamente para elegir concentración en un estudio de bioequivalencia.</li>
+<li><b>Variabilidad interindividual.</b> Se determina en esos mismos estudios y se compara entre las dos formulaciones: la de la forma prolongada no debería superar la de la inmediata, salvo justificación en términos de consecuencias clínicas.</li>
+<li><b>Riesgo de liberación inesperada.</b> Hay que excluir el vaciado brusco de la dosis; si se observa o se sospecha, la conducta exigida es <b>reformular</b> el producto, no justificarlo. Cuando el principio activo o los excipientes son más solubles en soluciones etanólicas, se añaden ensayos in vitro de liberación en alcohol.</li>
+</ul>
+<p>Dos precisiones de diseño cierran la respuesta. Si el principio activo y la formulación muestran <b>cinética lineal</b>, basta comparar la forma prolongada y la inmediata a <b>un solo nivel de dosis</b>; con cinética no lineal en el intervalo de concentraciones terapéuticas hay que comparar al menos la dosis más alta y la más baja. Y los estudios se realizan con la <b>formulación final de comercialización</b>, en voluntarios sanos o en pacientes si existen problemas de seguridad.</p>
+<p>La conclusión que el tribunal espera es que los datos farmacocinéticos, por sí solos, <b>no bastan</b>: al no haber bioequivalencia con la forma de referencia, no puede presumirse que el balance entre beneficio y riesgo sea comparable, de modo que se exigirán además datos clínicos, salvo justificación. Como la concentración de 300 mg no coincide con las autorizadas para la forma inmediata, esa diferencia y el régimen de dosificación resultante deben destacarse en la ficha técnica, el prospecto y el etiquetado como medida de minimización del riesgo de error de medicación.</p>
+<div class="fund"><b>Fundamento:</b> Guía sobre la evaluación farmacocinética y clínica de las formas de liberación modificada, de la Agencia Europea de Medicamentos (apartado de solicitudes de una forma de liberación modificada de un principio activo autorizado con otra velocidad de liberación). Para el uso del AUC y la Cmax como parámetros de exposición y velocidad, guía sobre la investigación de la bioequivalencia de la misma agencia.</div>
+</div>
+<div class="case-head">
+<h3>2022 · Evaluación Clínica y Preclínica — Lipipex® (lectura farmacocinética de la P4)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado general (resumen)</div>
+<b>Lipipex®</b> contiene un nuevo principio activo de síntesis química en cápsulas de gelatina blanda, inhibidor de la adenosina trifosfato-citrato liasa, para el tratamiento en monoterapia de la hipercolesterolemia primaria. En la P4 se aporta un estudio in vitro de inhibición de los canales de potasio hERG; el control positivo (terfenadina, 60 nM) inhibió los canales en un 80 %, y la <b>Cmax en humanos</b> del principio activo es de <b>20 µM</b>.
+</div>
+<div class="ans">
+<h4>P4 · Lectura del ensayo hERG frente a una Cmax de 20 µM y estudios que lo completan</h4>
+<p>El canal codificado por el gen hERG conduce la corriente IKr, que repolariza el ventrículo; su bloqueo prolonga el intervalo QT y aumenta el riesgo de taquiarritmia ventricular, incluida la torsade de pointes. El ensayo in vitro identifica el peligro, y el riesgo se juzga por el <b>margen de exposición</b>:</p>
+<ul>
+<li><b>Control positivo.</b> La inhibición del 80 % con terfenadina acredita que el sistema responde; no mide el riesgo del producto.</li>
+<li><b>Lectura de la gráfica.</b> Las concentraciones ensayadas, de 10 a 1000 µM, cubren y superan la Cmax de 20 µM. La inhibición no pasa del 2-3 % hasta 300 µM (15 veces la Cmax) y apenas llega al 5 % a 1000 µM (50 veces). La concentración inhibitoria del 50 % (CI50) no se alcanza, de modo que el margen respecto a la Cmax es de al menos 50 veces; en ausencia de efecto, el intervalo de concentraciones elegido debe justificarse. Si la Cmax del enunciado es total, el margen calculado con la concentración libre, como recomienda la ICH, sería aún mayor.</li>
+<li><b>Conclusión.</b> El estudio no indica un riesgo potencial relevante de bloqueo de la corriente IKr a concentraciones terapéuticas. Por sí solo no descarta la prolongación del QT, porque los ensayos in vitro e in vivo son complementarios y deben hacerse ambos.</li>
+<li><b>Limitaciones.</b> Las preparaciones cardiacas in vitro tienen escasa capacidad metabólica, de modo que el efecto de los metabolitos debe valorarse aparte. Además, la solubilidad limitada o la adsorción al vidrio, al plástico o a la matriz de ensayo pueden rebajar la concentración real en el medio. La curva concentración-respuesta no llega a caracterizarse: hay que justificar que la concentración máxima la limitaron las propiedades fisicoquímicas, por ejemplo la solubilidad.</li>
+</ul>
+<p>Completan la evaluación:</p>
+<ul>
+<li><b>Ensayo in vivo del QT.</b> En una especie adecuada, con medida de la repolarización ventricular y de la exposición alcanzada, con dosis que incluyan y superen la exposición humana prevista.</li>
+<li><b>Batería esencial.</b> El resto de la farmacología de la seguridad cardiovascular, respiratoria y del sistema nervioso central, antes de la primera administración en humanos.</li>
+<li><b>Evaluación integrada del riesgo.</b> Pondera los resultados in vitro e in vivo y la relación entre las exposiciones asociadas al efecto y la terapéutica, y orienta el estudio clínico del QT.</li>
+<li><b>Estudios de seguimiento.</b> Si la señal preocupa, para caracterizar el efecto.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH S7B sobre la evaluación no clínica del potencial de retraso de la repolarización ventricular (ensayo in vitro de IKr, ensayo in vivo del QT, concentraciones ensayadas, controles positivos y evaluación integrada del riesgo) · Guía ICH S7A sobre farmacología de la seguridad (batería esencial y estudios de seguimiento) · Guía ICH M3(R2) (momento de los estudios).</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Se comprueba una a una si la respuesta correcta de las quince tarjetas es deducible del texto del modelo. Once lo eran ya sin reservas; las <b>cuatro restantes se han incorporado al modelo</b> en esta misma tarea, de modo que hoy las quince quedan cubiertas.</p>
+<div class="note">
+<h4 style="color:var(--amber);margin-top:0">Las cuatro lagunas, resueltas</h4>
+<ul>
+<li><b>Unión a proteínas plasmáticas.</b> El apartado de distribución dice ahora que la unión a la albúmina es <b>inespecífica</b> y <b>saturable</b>, que otro fármaco con afinidad por el mismo punto puede desplazarla y elevar bruscamente la fracción libre, y que un alto grado de unión se asocia a volúmenes de distribución <b>bajos</b> (2022 EvalCli·73).</li>
+<li><b>Determinantes de Cmax y tmax.</b> Los parámetros de disposición cierran con la lectura de la curva tras administración extravascular, incluida la independencia del tmax respecto de la dosis.</li>
+<li><b>Farmacogenética con nombre propio.</b> La viñeta de genética desarrolla el caso del <b>CYP2D6</b> con la <b>codeína</b>, con su fuente propia descargada para esta tarea.</li>
+<li><b>Principios activos peptídicos.</b> La viñeta de vía de administración recoge que las peptidasas digestivas los hidrolizan antes de la absorción, lo que cierra la vía oral.</li>
+</ul>
+<p>En la misma pasada se encajó en una caja de definición la <b>biodisponibilidad</b>, que es el concepto vertebrador del título y estaba diluida en la prosa, y se dieron fuente propia a la definición de medicamento genérico de la introducción y al carácter accesorio del tmax. El cuerpo pasa de <b>1.713 a 1.773 palabras</b> sobre un techo de 3.000, y la densidad de cobertura de la trazabilidad sube del <b>45 % al 70 %</b>, por encima del umbral del 60 %.</p>
+</div>
+
+<h2 class="sec">6 · Solapamiento con temas vecinos</h2>
+<p>La comprobación se hizo buscando en los <code>.tex</code> de los temas vecinos los datos que el modelo del 30 afirmaba, no de memoria. El diagnóstico fue positivo y <b>se ha corregido</b>.</p>
+<div class="note">
+<h4 style="color:var(--amber);margin-top:0">El tema 30 invadía el tema 31 en 323 palabras, el 19 % de su cuerpo</h4>
+<p>Dos pasajes del modelo del 30 desarrollaban materia que el título del <b>Tema 31</b> nombra expresamente, con las mismas cifras y casi las mismas palabras que el modelo del 31.</p>
+<table>
+<thead><tr><th>Pasaje retirado</th><th>Palabras</th><th>Dónde vive</th><th>Qué queda en su lugar</th></tr></thead>
+<tbody>
+<tr><td>Subapartado <b>«Control regulatorio de la variabilidad: la bioequivalencia»</b> — aceptación <span class="hl">80,00–125,00 %</span>, estrecho margen terapéutico <span class="hl">90,00–111,11 %</span>, altamente variables <span class="hl">69,84–143,19 %</span>, dosis etiquetada más alta y máximo de tres veces, rumiantes sin ayuno, ocho horas en perros y gatos</td><td><b>207</b></td><td>Apartados 1 y 2 del modelo del 31</td><td>Un <b>engarce de dos frases</b>: la variabilidad tiene un control regulatorio propio, la bioequivalencia, que compara AUC y Cmax dentro de un intervalo de aceptación predefinido, con su equivalente veterinario</td></tr>
+<tr><td>Criterios numéricos del <b>Sistema de Clasificación Biofarmacéutica</b> dentro de la viñeta de formulación: cuatro clases, <span class="hl">250 ml</span>, <span class="hl">pH 1,2–6,8</span>, <span class="hl">85 %</span></td><td><b>116</b></td><td>Apartado 3 (bioexenciones) del modelo del 31</td><td>La <b>solubilidad</b> y la <b>permeabilidad</b> nombradas como las dos propiedades que mandan sobre la disolución, sin sus criterios numéricos</td></tr>
+</tbody>
+</table>
+<p>Se retiraron además, del mismo tramo, el desarrollo de la bioequivalencia veterinaria por especie mayor y la extrapolación a especie menor, el diseño prandial del estudio de bioequivalencia y la mención de la guía ICH M9 en la introducción, que es la guía de bioexenciones y pertenece al 31.</p>
+<p><b>El esquema de repaso se depuró en paralelo</b>, porque arrastraba las mismas cifras que el modelo ya no desarrolla. Perdió la tabla del sistema de clasificación biofarmacéutica y la de umbrales de bioequivalencia, ganó las cuatro incorporaciones, y el cotejo automático contra el modelo queda <b>limpio</b>.</p>
+<p><b>Efecto sobre la trazabilidad.</b> Antes tenía trece citas apoyadas en <b>solo tres fuentes</b>, las tres núcleo del tema 31. Ahora tiene <b>once</b>, repartidas entre cinco fuentes, y entre ellas hay fuente propia del tema 30: la nota informativa de la Agencia Española de Medicamentos y Productos Sanitarios sobre la codeína, descargada y registrada en el índice de normativa para esta tarea, y el glosario de la guía <b>GL52</b> de la Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de los Medicamentos Veterinarios (VICH), que define la biodisponibilidad.</p>
+</div>
+<div class="note">
+<b>Frontera con los demás vecinos: sin invasión.</b> El <b>Tema 29</b> (mecanismos de acción e interacción fármaco-receptor) y el 30 se reparten limpiamente el terreno de las interacciones: el 29 desarrolla el lado farmacodinámico y el 30 el farmacocinético, y ninguno repite al otro. El <b>Tema 20</b> comparte las cifras de bioequivalencia porque su propio título nombra la inspección de los ensayos de fase I de bioequivalencia. Los <b>temas 97 y 98</b> tratan la toxicocinética de sustancias químicas, que el título del 30 excluye al decir «medicamentos».
+</div>
+
+<h2 class="sec">7 · Lagunas detectadas en otros temas</h2>
+<p>Aparecidas al aplicar la regla del dueño. Se <b>reportan y no se corrigen</b>: cada tema tiene su encargo.</p>
+<table>
+<thead><tr><th>Tema</th><th>Qué falta</th><th>Pregunta que lo sostiene</th></tr></thead>
+<tbody>
+<tr><td><b>29</b></td><td>El modelo desarrolla agonistas, antagonistas y regulación de receptores, pero <b>no clasifica las interacciones farmacodinámicas</b> (sinergia funcional, antagonismo funcional, alteración del balance electrolítico), que es lo que el examen pregunta como contrapunto de la interacción farmacocinética</td><td>2024 FV·53 · 2023 EvalCli·88</td></tr>
+<tr><td><b>31</b></td><td>El apartado de liberación inmediata no menciona las <b>características a investigar</b> en un estudio de bioequivalencia distintas de los parámetros farmacocinéticos: <b>enantiómeros</b> y <b>sustancias endógenas</b> sí se investigan, las impurezas no</td><td>2023 Insp·115</td></tr>
+<tr><td><b>28</b></td><td>El modelo fija el momento de presentar el plan de investigación pediátrico, pero no recoge las <b>medidas que facilitan los estudios de farmacocinética en niños</b>: muestreo escaso, análisis poblacional con puntos derivados del modelo de adultos, coincidencia de las extracciones con la práctica clínica, catéteres permanentes</td><td>2023 EvalCli·89</td></tr>
+<tr><td><b>66</b></td><td>No desarrolla la <b>farmacocinética preclínica de la terapia génica</b>, que sustituye absorción-distribución-metabolismo-excreción por biodistribución, persistencia, aclaramiento, movilización, diseminación del vector y riesgo de transmisión a la línea germinal</td><td>2022 EvalCli·119 · 2024 EvalCli·126</td></tr>
+<tr><td><b>24</b></td><td>No trata el <b>documento de gestión del ciclo de vida del producto</b> de la guía armonizada de gestión de cambios posautorización</td><td>2023 Insp·82</td></tr>
+</tbody>
+</table>
+<p class="legend">Sin modelo todavía, y por tanto sin dueño efectivo para varias candidatas: temas <b>16 a 19</b> (metodología y evaluación de ensayos clínicos) y <b>33</b> (eficacia y margen de seguridad en veterinaria).</p>
+<div class="src">Las respuestas del cuarto ejercicio se fundamentan en el modelo verificado del tema y en estas fuentes.<br/>
+<b>Preguntas EJ1/EJ4:</b> <code>ETGOA/Exa</code> (convocatorias 2022, 2022 adicional, 2023, 2024 y 2025, plantillas definitivas oficiales) y <code>Examenes_</code>, por medio de <code> 30</code> y de <code> --corpus ambos</code>.<br/>
+<b>Enunciados generales del cuarto ejercicio:</b> extraídos de los PDF de <code>ETGOA/Examenes/2022A/</code> y <code>ETGOA/Examenes/2022/</code>, que la base de datos no guarda.</div>
+<div class="note"><b>Nota de elaboración (ago-2026).</b> Este informe es el primero del Tema 30. Recoge las <b>nueve</b> preguntas que vivían en el fichero <code>Preguntas_Tema_30.html</code> del quiz retirado y las juzga una a una contra el título: <b>cinco se conservan</b> (2025 Garantías·58, 2024 EvalCli·89, 2024 MedVet·89, 2022 FV·53 y 2023 FV·54) y <b>cuatro pasan a su tema dueño</b> con el motivo anotado en el triaje: 2022 EvalCli·86 y 2023 Insp·115 al Tema 31, 2023 EvalCli·89 al Tema 28 y 2022 EvalCli·119 al Tema 66. Total: <b>quince tarjetas</b>.</div>
+<footer>Tema 30 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

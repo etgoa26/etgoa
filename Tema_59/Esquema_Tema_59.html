@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 59 — IPS y Planes de Gestión de Riesgos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .access-bar { text-align: center; margin: 0 auto 24px; max-width: 1100px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+    background: linear-gradient(135deg,#1565c0,#0d47a1); color: #fff; font-weight: 700;
+    font-size: 0.82rem; padding: 11px 20px; border-radius: 24px; box-shadow: 0 3px 10px rgba(13,71,161,.28);
+    transition: transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size: 1.05rem; }
+  .access-btn .ab-sub { font-weight: 500; font-size: 0.72rem; opacity: .85; }
+</style>
+</head>
+<body>
+<h1>📑 Tema 59 — Informes Periódicos de Seguridad y Planes de Gestión de Riesgos</h1>
+<p class="subtitle">Informes periódicos de seguridad de medicamentos de uso humano. Planes de gestión de riesgos: concepto, contenido y procedimiento de evaluación. · <i>ETGOA · Tercer Ejercicio</i></p>
+<div class="flow-bar">
+<span class="flow-step">I · Marco FV (~6′)</span><span class="flow-arrow">→</span>
+<span class="flow-step">II · IPS concepto/contenido (~12′)</span><span class="flow-arrow">→</span>
+<span class="flow-step">III · IPS frecuencia/envío (~10′)</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV · PSUSA (~8′)</span><span class="flow-arrow">→</span>
+<span class="flow-step">V · PGR concepto/contenido (~14′)</span><span class="flow-arrow">→</span>
+<span class="flow-step">VI · PGR evaluación + cierre (~10′)</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_59.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+
+<div class="card c-slate full">
+<div class="card-header">⚖️ Marco normativo</div>
+<div class="card-body">
+      Reforma europea de FV: <span class="hl">Directiva 2010/84/UE</span> (modifica la <b>Directiva 2001/83/CE</b>, código comunitario) + <span class="hl">Reglamento (UE) 1235/2010</span> (modifica el <b>Reglamento (CE) 726/2004</b> y crea el PRAC) → desarrollo en el <span class="hl">Reglamento de Ejecución (UE) 520/2012</span> y las <b>GVP</b> (Módulo VII = IPS; Módulo V = PGR).
+      Transposición en España: <span class="hl2">Ley 10/2013</span> y <span class="hl2">RD 577/2013</span> de farmacovigilancia de medicamentos de uso humano; la definición legal de FV está en el <span class="hl2">TRLGURMPS (RDL 1/2015)</span>.
+      <div class="mnem"><b>Idea eje:</b> el <b>IPS</b> mira al pasado (reevalúa el balance B/R ya conocido); el <b>PGR</b> mira al futuro (planifica la gestión proactiva del riesgo). Ambos confluyen en el <b>PRAC</b>.</div>
+</div>
+</div>
+<div class="section-divider">1 · Informes periódicos de seguridad (IPS / PSUR)</div>
+<div class="card c-blue">
+<div class="card-header">🔹 Concepto y finalidad</div>
+<div class="card-body">
+      Documento que el <span class="hl">titular de la AC (TAC)</span> elabora periódicamente para una <b>evaluación científica del balance beneficio-riesgo</b> en el periodo de referencia.
+      <ul>
+<li>Foco en <b>información resumida</b> y análisis integrado, <b>no</b> en listados sistemáticos de casos individuales.</li>
+<li>Documento <span class="hl2">posautorización</span>: NO se presenta con la solicitud de AC.</li>
+<li>Envío <b>telemático</b> al <span class="hl">repositorio único europeo (PSUR Repository)</span> de la EMA — obligatorio sea cual sea el procedimiento de autorización.</li>
+</ul>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📦 Contenido (formato UE)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Balance B/R</span><span class="v">resúmenes de beneficios y riesgos + evaluación científica</span></div>
+<div class="kv"><span class="k">Estudios</span><span class="v">resultados de todos los estudios y su impacto en la AC</span></div>
+<div class="kv"><span class="k">Exposición</span><span class="v">volumen de ventas + nº de prescripciones + <b>estimación de personas expuestas</b></span></div>
+<div class="mnem"><b>Modular (GVP VII):</b> secciones reutilizables con el PGR y el DSUR para evitar duplicidades. Se cierra en una <b>fecha de cierre de datos (DLP)</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📅 Frecuencia y fechas</div>
+<div class="card-body">
+      Se calcula <span class="hl">desde la fecha de autorización</span>. Régimen general (salvo otra condición):
+      <ul>
+<li><span class="hl">Semestral</span> desde autorización hasta comercialización.</li>
+<li><span class="hl">Semestral</span> los 2 primeros años tras 1ª comercialización en la UE.</li>
+<li><span class="hl">Anual</span> los 2 años siguientes.</li>
+<li>Después, <span class="hl">cada 3 años</span> (trienal).</li>
+</ul>
+<div class="mnem"><b>Mnemónico “S–S–A–3”:</b> Semestral (pre-comerc.) → Semestral 2 años → Anual 2 años → cada 3 años. La AEMPS puede pedirlo en cualquier momento.</div>
+<div class="mnem"><b>Exentos de IPS (RD 577/2013):</b> <b>genéricos</b>, homeopáticos de registro simplificado, tradicionales a base de plantas y uso médico bien establecido. <b>Ojo:</b> la exención depende de la <b>base jurídica de la autorización</b>, no del mercado → un medicamento con <b>expediente completo sigue obligado</b> aunque existan genéricos suyos; y el genérico exento <b>recupera</b> la obligación si ya no se dispone de IPS para ese principio activo, si se impone como condición de la AC o si lo pide la AEMPS.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🌍 EURD y plazos de envío</div>
+<div class="card-body">
+<span class="hl">Lista EURD</span> = fecha de referencia de la UE para armonizar frecuencias de un mismo principio activo; publicada en el portal de la AEMPS y en el portal europeo. <b>Doble función:</b> fija <i>cuándo</i> se presenta el IPS y, además, es lo que somete ese IPS a <b>evaluación única</b>.
+      <div class="mnem"><b>Plazo desde el DLP (GVP VII):</b> <span class="hl3">≤ 12 meses → 70 días naturales</span>; <span class="hl3">&gt; 12 meses → 90 días naturales</span>. <i>Regla “12 → 70 / +12 → 90”.</i></div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🚫 Exenciones de presentar IPS</div>
+<div class="card-body">
+<span class="tag amber">Genéricos</span><span class="tag amber">Homeopáticos (registro simplificado)</span><span class="tag amber">Tradicionales a base de plantas</span><span class="tag amber">Uso médico bien establecido</span>
+<p style="margin-top:6px;">Salvo que se imponga como <b>condición de la AC</b> o lo solicite la <b>AEMPS</b> por motivos de farmacovigilancia.</p>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🔄 Evaluación única europea (PSUSA)</div>
+<div class="card-body">
+<b>Criterio de reparto:</b> lo que activa la evaluación <b>única y armonizada</b> es la <span class="hl">fecha de referencia de la UE</span> del principio activo. Con ella fijada entran los medicamentos autorizados en <b>varios EEMM</b> y también los de un <b>solo Estado</b> que compartan ese principio activo. Sin ella, el medicamento <b>puramente nacional</b> lo evalúa la <span class="hl2">AEMPS</span>, que decide después mantener, modificar, suspender o revocar la AC.
+      <div class="mnem"><b>No confundir:</b> el PRAC no interviene en el IPS de un medicamento puramente nacional, igual que tampoco evalúa su PGR.</div>
+<ul>
+<li><b>Evaluador:</b> <b>ponente del PRAC</b> si hay al menos un medicamento centralizado; <b>Estado miembro</b> designado por el CMDh en los demás casos.</li>
+<li>Elabora el <b>informe de evaluación</b> en <span class="hl">sesenta días</span> desde la recepción del IPS → EMA y EEMM; la EMA lo envía al TAC.</li>
+<li>El TAC dispone de <span class="hl">treinta días naturales</span> desde ese informe para observaciones; el ponente lo actualiza en <span class="hl">15 días</span> y lo eleva al comité.</li>
+<li>La evaluación final se adopta en el <span class="hl">PRAC</span>, que emite <b>recomendación</b>.</li>
+<li><b>Dictamen:</b> <span class="hl2">CHMP</span> si hay algún centralizado; <span class="hl2">CMDh</span> en el resto.</li>
+<li><b>¿Qué vincula?</b> No el dictamen científico: vía CHMP → <b>decisión de la Comisión Europea</b>. Vía CMDh → si hay <b>consenso</b>, los EEMM ejecutan el acuerdo sin decisión de la Comisión; si <b>no</b> lo hay, la posición mayoritaria va a la Comisión, que decide.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Planes de gestión de riesgos (PGR / RMP)</div>
+<div class="card c-purple">
+<div class="card-header">🔹 Concepto</div>
+<div class="card-body">
+<b>Sistema de gestión de riesgos</b> = actividades de FV para identificar, caracterizar, prevenir o minimizar riesgos y evaluar su eficacia. El <b>PGR</b> es el documento que lo describe.
+      <ul>
+<li>Obligatorio para <span class="hl">cada medicamento cuya AC se solicite</span>.</li>
+<li>Medicamentos ya autorizados: la AEMPS puede exigirlo ante nuevos riesgos → TAC con <span class="hl">treinta días naturales</span> de alegaciones.</li>
+<li>Se presenta a la AEMPS con un <span class="hl2">resumen en castellano</span>.</li>
+</ul>
+<div class="mnem"><b>PGR habitual en:</b> nuevos principios activos, <b>biosimilares</b>, pediátricos y cambios significativos de la AC.<br/><b>Fuera:</b> el <b>registro simplificado</b> — la solicitud del tradicional a base de plantas no lleva PGR.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧩 Contenido: 7 partes (GVP V)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Parte I</span><span class="v">presentación general del producto</span></div>
+<div class="kv"><span class="k">Parte II</span><span class="v"><b>Especificación de seguridad</b> — 8 módulos: epidemiología de la indicación · parte no clínica · exposición en ensayos · poblaciones no estudiadas · experiencia posautorización · requisitos adicionales UE · riesgos identificados y potenciales · resumen de <i>safety concerns</i></span></div>
+<div class="kv"><span class="k">Parte III</span><span class="v"><b>Plan de farmacovigilancia</b> (incl. PASS)</span></div>
+<div class="kv"><span class="k">Parte IV</span><span class="v">estudios de eficacia posautorización</span></div>
+<div class="kv"><span class="k">Parte V</span><span class="v"><b>Medidas de minimización de riesgos</b></span></div>
+<div class="kv"><span class="k">Parte VI</span><span class="v">resumen del PGR</span></div>
+<div class="kv"><span class="k">Parte VII</span><span class="v">anexos</span></div>
+<div class="mnem"><b>3 elementos nucleares:</b> Especificación de seguridad · Plan de FV · Plan de minimización.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚠️ Lista de <i>safety concerns</i></div>
+<div class="card-body">
+      La especificación de seguridad define las preocupaciones de seguridad en <b>3 categorías</b>:
+      <ul>
+<li><span class="hl">Riesgos importantes identificados</span></li>
+<li><span class="hl">Riesgos importantes potenciales</span></li>
+<li><span class="hl">Información faltante</span></li>
+</ul>
+<div class="mnem"><b>Mnemónico “2I + F”:</b> Importantes Identificados · Importantes Potenciales · Información faltante. <b>OJO examen:</b> NO incluye los “riesgos no importantes”.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🛡️ Minimización de riesgos</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Rutinarias (todo medicamento)</h4>
+          Ficha técnica · etiquetado · prospecto · tamaño de envase · estatus legal de dispensación.
+        </div>
+<div class="duo-box"><h4>Adicionales</h4>
+          Materiales educativos · programas de acceso controlado · programas de prevención de embarazos.
+        </div>
+</div>
+<div class="mnem"><b>Las adicionales pasan por DOS planos (no confundir):</b><br/>
+      ① <b>QUÉ medida se impone</b> → evaluación del PGR: en centralizados, recomendadas por el <b>PRAC</b> y acordadas por el <b>CHMP</b>; en nacionales, la autoridad competente (CMDh si el procedimiento es europeo). Quedan como <b>condiciones de la AC</b>.<br/>
+      ② <b>CÓMO se materializa y difunde en España</b> → <b>AEMPS</b>: el TAC acuerda previamente el texto y la estrategia de comunicación (RD 577/2013, art. 13, extendido al material de minimización del PGR). <b>Instrucción 1/2020</b>: ningún material se distribuye sin acuerdo previo con la AEMPS.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔎 Evaluación del PGR</div>
+<div class="card-body">
+<ul>
+<li>Se presenta y evalúa <b>con la solicitud de AC</b> y se actualiza durante el ciclo de vida.</li>
+<li><b>Quién evalúa (registro):</b> <span class="hl">centralizados</span> → PRAC, que nombra <b>ponente</b>. <span class="hl">Nacionales</span> → <b>autoridad nacional competente</b> (AEMPS).</li>
+<li><b>¿Con quién se coordina el ponente del PRAC?</b> Con quien lleva el expediente: el <b>(co)ponente del CHMP</b> (+ <b>CAT</b> si es terapia avanzada) en el <b>centralizado</b>, o el <b>Estado miembro de referencia</b> en <b>reconocimiento mutuo / descentralizado</b> —ahí no hay ponente del CHMP, el RMS es quien prepara el informe de evaluación—.</li>
+<li>Decisión final: <span class="hl">CHMP</span> (centralizado) o <span class="hl">CMDh</span> (Grupo de Coordinación).</li>
+<li>El TAC supervisa, actualiza y ejecuta en España las medidas, incl. las del propio plan.</li>
+</ul>
+<div class="mnem"><b>¿El PRAC también en los nacionales?</b> Sus recomendaciones sobre los sistemas de gestión de riesgos y el seguimiento de su eficacia se dirigen <b>al CHMP <i>y</i> al CMDh</b>, y el <b>CMDh se basa en ellas</b> para aprobar esos sistemas. Pero el PGR de un medicamento <b>puramente nacional</b> lo evalúa la <b>AEMPS</b>: no pasa por el PRAC.</div>
+</div>
+</div>
+<div class="section-divider">3 · Órganos de evaluación</div>
+<div class="card c-teal">
+<div class="card-header">🇪🇺 PRAC — qué hace en este tema</div>
+<div class="card-body">
+      Comité científico de la EMA creado por el <span class="hl">Reglamento (UE) 1235/2010</span>. Su papel aquí es <b>evaluar el riesgo y recomendar</b>.
+      <div class="kv"><span class="k">IPS</span><span class="v">adopta el informe de la evaluación única y emite <b>recomendación</b></span></div>
+<div class="kv"><span class="k">PGR</span><span class="v">nombra ponente en centralizados; recomienda las medidas adicionales</span></div>
+<div class="kv"><span class="k">Lo que NO hace</span><span class="v"><b>elaborar</b> el PGR (es del TAC) ni emitir el <b>dictamen final</b> B/R (CHMP/CMDh)</span></div>
+<div class="mnem"><b>Composición del comité → tema 57.</b> Aquí basta con su función: recomienda, no dictamina.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🇪🇸 Plano nacional (AEMPS)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Asesoramiento</span><span class="v"><b>Comité de Seguridad de Medicamentos de Uso Humano</b> (CSMH)</span></div>
+<div class="kv"><span class="k">SEFV-H</span><span class="v">Sistema Español de FV, descentralizado y coordinado por la AEMPS (centros autonómicos → FEDRA)</span></div>
+<div class="kv"><span class="k">Persona contacto</span><span class="v">FV local del TAC en España, permanente y continua</span></div>
+</div>
+</div>
+
+<div class="card c-orange full">
+<div class="card-header">📊 IPS vs PGR — de un vistazo</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th></th><th>IPS (PSUR) — GVP VII</th><th>PGR (RMP) — GVP V</th></tr>
+<tr><td><b>Enfoque</b></td><td>Reactivo: reevalúa el balance B/R conocido</td><td>Proactivo: planifica la gestión del riesgo</td></tr>
+<tr><td><b>Quién</b></td><td>Elabora el TAC; presenta al PSUR Repository</td><td>Elabora el TAC; presenta a AEMPS + resumen en castellano</td></tr>
+<tr><td><b>Cuándo</b></td><td>Posautorización (S–S–A–3; EURD)</td><td>Con la solicitud de AC; actualización continua</td></tr>
+<tr><td><b>Núcleo</b></td><td>Análisis integrado beneficio-riesgo</td><td>Especif. seguridad + plan FV + minimización</td></tr>
+<tr><td><b>Evalúa</b></td><td>PRAC (PSUSA) → CHMP/CMDh</td><td>PRAC → CHMP/CMDh</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card c-blue full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>IPS</b> = reevaluación periódica del balance B/R; envío telemático al PSUR Repository.</li>
+<li>Frecuencia <b>S–S–A–3</b>; envío <b>70/90 días</b> desde el DLP; armonización por <b>EURD</b>.</li>
+<li><b>PGR</b> = 7 partes; <i>safety concerns</i> = <b>2I + F</b>; minimización rutinaria vs adicional.</li>
+<li>Evaluación europea en el <b>PRAC</b>; dictamen final en <b>CHMP/CMDh</b>; asesoramiento nacional del <b>CSMH</b>.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 59 · ETGOA — Garantías de calidad, seguridad, eficacia e información · Tercer ejercicio · Esquema de repaso visual</p>
+<script>
+function ans(btn){
+  var opts = btn.parentElement.querySelectorAll('button');
+  var correct = btn.getAttribute('data-correct');
+  opts.forEach(function(b){ b.disabled = true; });
+  if(btn.getAttribute('data-opt') === correct){
+    btn.classList.add('correct');
+    btn.innerHTML = btn.innerHTML + '  ✓ Correcto';
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(function(b){ if(b.getAttribute('data-opt') === correct) b.classList.add('revealed'); });
+  }
+}
+function rst(link){
+  var opts = link.previousElementSibling.querySelectorAll('button');
+  opts.forEach(function(b){
+    b.disabled = false;
+    b.classList.remove('correct','wrong','revealed');
+    b.innerHTML = b.innerHTML.replace('  ✓ Correcto','');
+  });
+}
+</script>
+<script>
+/* RESCATE-JS */
+function qz(b){var o=b.parentNode;if(o.getAttribute('data-done'))return;o.setAttribute('data-done','1');
+var c=o.querySelector('[data-correct]');if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(c)c.classList.add('revealed');}o.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var o=b.parentNode.querySelector('.quiz-opts');o.removeAttribute('data-done');
+o.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body>
+</html>

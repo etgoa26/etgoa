@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 26 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 26 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Procedimientos específicos de los medicamentos veterinarios: autorizaciones de comercialización para mercados limitados y en circunstancias excepcionales; registro simplificado especial, comercio paralelo y permisos de uso según el art 110.2 del Reglamento (UE) 2019/6 sobre medicamentos veterinarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separando el núcleo del ruido por palabra clave. Después mapea el <b>cuarto ejercicio</b> (caso práctico), resuelve con <b>modelo de respuesta fundamentado</b> la parte que el tema 26 aporta a cada sub-pregunta y <b>comprueba si el modelo de examen permite responderla</b>. Solo se recogen preguntas que caen <b>dentro del título</b>; las de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título enuncia cinco apartados y el modelo les dedica cinco secciones, una por apartado. Los dos primeros son <b>clases de solicitud</b> que rebajan el expediente y, a cambio, acortan la vida de la autorización; el tercero es una <b>vía de registro distinta</b> de la autorización de comercialización; el cuarto es un <b>régimen de distribución</b>; el quinto, una <b>excepción de uso</b> que decide la autoridad. Toda pregunta del informe lleva la etiqueta del apartado que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Mercados limitados</h4>El <span class="hl">mercado limitado</span> se define en el propio Reglamento por dos supuestos alternativos: medicamentos para enfermedades <b>poco frecuentes o de zonas geográficas limitadas</b>, y medicamentos para <b>especies distintas de bovinos, ovinos de carne, porcinos, pollos, perros y gatos</b>. La solicitud queda dispensada de la documentación exhaustiva sobre <span class="hl2">seguridad o eficacia</span> —nunca sobre calidad— si el beneficio de la disponibilidad supera el riesgo de los datos que faltan. La autorización vale <span class="hl3">cinco años</span>, se reexamina a solicitud del titular presentada al menos <b>seis meses</b> antes de expirar, se prorroga por períodos de cinco años mientras la relación beneficio-riesgo siga siendo positiva y puede pasar a duración ilimitada si el titular aporta lo que faltaba. El resumen de las características advierte de la evaluación limitada. La guía de la Agencia Europea de Medicamentos sobre datos de seguridad y residuos para estas solicitudes admite requisitos reducidos y extrapolaciones, con una excepción: en <b>miel</b> no hay reducción y el tiempo de espera es <span class="hl2">cero</span>.</div>
+<div class="card t"><h4>② Circunstancias excepcionales</h4>Solicitud que no cumple todos los requisitos del expediente cuando el beneficio de la <span class="hl">disponibilidad inmediata</span> supera el riesgo, y el solicitante demuestra que por <b>razones objetivas y verificables</b> no puede aportar determinada documentación. Aquí la dispensa alcanza también a la <span class="hl2">calidad</span>, y esa es la diferencia con el mercado limitado. La autorización se condiciona a uno o varios requisitos: introducir condiciones o restricciones de seguridad, informar de todo acontecimiento adverso y realizar estudios posautorización. Validez de <span class="hl3">un año</span>, reexamen a solicitud presentada al menos <b>tres meses</b> antes de expirar demostrando que las circunstancias siguen vigentes, prórrogas anuales y posible paso a duración ilimitada. El resumen de las características advierte de la evaluación limitada de calidad, seguridad o eficacia.</div>
+<div class="card p"><h4>③ Registro simplificado especial</h4>Vía distinta de la autorización de comercialización. En el Reglamento la ocupan los <span class="hl">medicamentos veterinarios homeopáticos</span> que cumplen tres condiciones acumulativas: vía descrita en la Farmacopea Europea, dilución de al menos <span class="hl2">una parte por diez mil</span> de tintura madre y <b>ausencia de indicación terapéutica</b>. Los que no las cumplen van por la autorización ordinaria. El Real Decreto de medicamentos veterinarios fabricados industrialmente amplía la vía a tres grupos más dentro de su capítulo de disposiciones particulares: medicamentos para <b>especies que solo se poseen como animales de compañía</b> y no sujetos a prescripción, medicamentos <b>tradicionales a base de plantas medicinales</b>, y medicamentos a base de <b>alérgenos</b> y sus graneles. Los <b>gases medicinales</b> comparten capítulo y son la trampa recurrente del examen: se autorizan por la vía ordinaria con especificidades de farmacopea. Plazo de resolución: <span class="hl3">noventa días</span>. El titular del registro asume las mismas obligaciones que un titular de autorización.</div>
+<div class="card a"><h4>④ Comercio paralelo</h4>Un distribuidor mayorista obtiene el medicamento en un <span class="hl">Estado miembro de origen</span> y lo distribuye en el de destino, donde ya hay uno autorizado con el que comparte <span class="hl2">origen común</span>: misma composición cualitativa y cuantitativa de principios activos y excipientes, misma forma farmacéutica, misma información clínica y, en su caso, mismo tiempo de espera, y mismo fabricante o fabricante bajo licencia con la misma formulación. El etiquetado y la lengua son los del Estado de destino. Queda <span class="hl3">excluido el procedimiento centralizado</span>. Obligaciones del distribuidor: notificar al titular del Estado de origen y a su autoridad, avisar al titular del Estado de destino <b>un mes antes</b> de solicitar, declarar por escrito esa notificación, no comerciar con lo retirado por calidad, seguridad o eficacia, y recoger y trasladar las sospechas de acontecimientos adversos. En España la autoriza la Agencia Española de Medicamentos y Productos Sanitarios, la solicitud es electrónica, la autorización es <b>intransferible</b> y el etiquetado y el prospecto se ajustan a los del medicamento autorizado en España.</div>
+<div class="card r"><h4>⑤ Permisos de uso</h4>El precepto citado por el título permite a la autoridad competente autorizar el uso de un <span class="hl">medicamento veterinario inmunológico no autorizado en la Unión</span> ante el <b>brote</b> de una enfermedad de la lista o de una enfermedad emergente de la normativa de sanidad animal, y solo a falta de los medicamentos que permite el precepto sobre situación sanitaria. Su vecino inmediato permite usar en el territorio propio medicamentos <b>autorizados en otro Estado miembro</b> cuando lo exija la salud pública o la sanidad animal. La Comisión ha de ser informada sin demora de las condiciones impuestas. En España ambas vías se ejercen mediante <span class="hl2">autorizaciones excepcionales de uso por razones sanitarias</span>, previo informe del departamento competente en agricultura: provisionales para lo autorizado en otro Estado miembro, y excepcionales, con importación en su caso, para lo no autorizado en la Unión.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Los cinco ejes comparten un mismo eje de decisión: <b>qué se rebaja y qué se paga por rebajarlo</b>. La regla general es que la autorización de comercialización tiene <span class="hl">validez ilimitada</span>; los dos primeros ejes la acortan a cambio de un expediente incompleto, y solo ellos llevan reexamen periódico. Ninguno rebaja la calidad salvo el segundo. El tercero no es una autorización de comercialización, sino un registro. El cuarto no evalúa un medicamento, sino a un distribuidor y su reacondicionamiento. El quinto no crea autorización alguna: habilita un uso. La frontera con los temas vecinos: el <b>21</b> lleva los aspectos generales del Reglamento y de los reales decretos veterinarios, incluido el uso en cascada y las competencias de la Agencia; el <b>22</b>, el contenido del expediente; el <b>23</b>, los procedimientos centralizado, nacional, descentralizado y de reconocimiento mutuo; el <b>25</b>, las modificaciones; el <b>27</b>, el etiquetado y el prospecto.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (test): qué mide y con qué preguntas</h2>
+<p>Las veintidós preguntas que caen dentro del título vienen todas del cuestionario de <b>Medicamentos Veterinarios</b>, salvo una de <b>Garantías</b> de 2025. El reparto por eje es muy desigual: mercados limitados y comercio paralelo se llevan trece de las veintidós, y el permiso de uso solo aparece de forma indirecta, dentro de una pregunta sobre desabastecimiento. Dos rasgos se repiten en el enunciado: la pregunta suele ser de <b>respuesta falsa</b>, y el distractor caro es siempre el mismo, <b>confundir la validez de cinco años del mercado limitado con la de un año de las circunstancias excepcionales</b>, o al revés.</p>
+<p class="legend">Haga clic en la opción que crea correcta: verde acierto, rojo fallo con la correcta revelada. Las etiquetas indican el eje del título y el peso de la pregunta.</p>
+<h3>Eje ① · Autorizaciones de comercialización para mercados limitados</h3>
+<p>Siete preguntas, el bloque más repetido del tema. Tres piden la <b>definición</b> —qué es un mercado limitado y a qué especies alcanza—, dos la <b>validez y el alcance de la dispensa</b>, y dos vienen de la guía de la Agencia Europea de Medicamentos sobre datos de seguridad y residuos, con la miel como respuesta.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q54 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6, del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, cuál de las siguientes afirmaciones describe correctamente una característica específica de la autorización de comercialización para mercados limitados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está destinado a medicamentos para especies exclusivamente de producción, para facilitar la disponibilidad de medicamentos en este sector</button>
+<button data-correct="1" onclick="qz(this)">B) Está destinada a medicamentos para especies menores o afecciones raras, y permite un dosier reducido, siempre que el solicitante demuestre que presentar un expediente completo es inviable desde el punto de vista científico o económico</button>
+<button onclick="qz(this)">C) La autorización es válida únicamente durante dos años y debe renovarse automáticamente sin evaluación</button>
+<button onclick="qz(this)">D) Solo se aplica a medicamentos inmunológicos y exclusivamente para uso en animales destinados al consumo humano</button>
+</div>
+<div class="qcov">Los dos supuestos de la definición y el sentido de la dispensa. Es la única pregunta de 2026 hacia atrás que plantea el tema desde el cuestionario de Garantías.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q83 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las autorizaciones de comercialización para mercados limitados, indique cuál de estos enunciados es VERDADERO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los mercados limitados se regulan de acuerdo con los artículos 25 y 26 del Reglamento 2019/6, del Parlamento Europeo y del Consejo, de 11 de diciembre</button>
+<button onclick="qz(this)">B) La validez de la autorización es de un año, prorrogable si la evaluación beneficio-riesgo sigue siendo positiva</button>
+<button onclick="qz(this)">C) El expediente de autorización puede no cumplir todos los requisitos de calidad, seguridad y eficacia</button>
+<button data-correct="1" onclick="qz(this)">D) Se otorgan a medicamentos destinados a especies distintas de los bovinos, ovinos destinados a la producción de carne, porcinos, pollos, perros y gatos</button>
+</div>
+<div class="qcov">Los tres distractores son las tres confusiones típicas con las circunstancias excepcionales: el precepto, la validez y el alcance de la dispensa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q75 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con los establecido en el Reglamento (UE) 2019/6, del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de las siguientes opciones es FALSA en relación con la autorización de comercialización en mercados limitados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La autorización de comercialización tiene una validez de 5 años</button>
+<button data-correct="1" onclick="qz(this)">B) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la calidad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button onclick="qz(this)">C) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la eficacia exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button onclick="qz(this)">D) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la seguridad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+</div>
+<div class="qcov">Qué documentación alcanza la dispensa. La misma pregunta con el mismo formato aparece en 2022 adicional para las circunstancias excepcionales, y ahí la respuesta cambia.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q113 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En base al Reglamento (UE) 2019/6, de 11 de diciembre, artículo 24, la validez de una autorización de comercialización para un mercado limitado será:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ilimitada</button>
+<button data-correct="1" onclick="qz(this)">B) De 5 años</button>
+<button onclick="qz(this)">C) De 1 año</button>
+<button onclick="qz(this)">D) De 3 años</button>
+</div>
+<div class="qcov">El dato más preguntado del eje, y el que se cruza con el del eje ②.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q92 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Atendiendo a la evaluación de la seguridad y los residuos en medicamentos veterinarios farmacológicos destinados a mercados limitados, a cuál de los siguientes productos de consumo NO es aplicable una reducción de los requisitos o datos a aportar por el solicitante para establecer un adecuado tiempo de espera:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Leche</button>
+<button onclick="qz(this)">B) Carne</button>
+<button data-correct="1" onclick="qz(this)">C) Miel</button>
+<button onclick="qz(this)">D) Huevos</button>
+</div>
+<div class="qcov">Sale de la guía de la Agencia Europea de Medicamentos sobre datos de seguridad y residuos, no del Reglamento. Su gemela de 2024 pregunta lo mismo por el otro lado.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q96 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la evaluación de la seguridad y los residuos en medicamentos veterinarios no biológicos destinados a mercados limitados, el tiempo de espera debe ser cero en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Huevos</button>
+<button onclick="qz(this)">B) Carne</button>
+<button data-correct="1" onclick="qz(this)">C) Miel</button>
+<button onclick="qz(this)">D) Leche</button>
+</div>
+<div class="qcov">Dos convocatorias seguidas con la miel como respuesta: el motivo es que los residuos en miel no se deplecionan con el tiempo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q90 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6, de 11 de diciembre, una solicitud para la cual el solicitante no tenga la obligación de proporcionar la documentación sobre seguridad y eficacia si los principios activos del medicamento han tenido un uso bien establecido en la Unión durante al menos 10 años, se denomina:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solicitud para medicamentos veterinarios híbridos</button>
+<button onclick="qz(this)">B) Solicitud para mercados limitados</button>
+<button data-correct="1" onclick="qz(this)">C) Solicitud basada en datos bibliográficos</button>
+<button onclick="qz(this)">D) Solicitud basada en el consentimiento informado</button>
+</div>
+<div class="qcov">Frontera con el tema 22: la clase de solicitud correcta pertenece al expediente, pero el distractor caro es el mercado limitado, que también dispensa de seguridad y eficacia por una razón distinta.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q80 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la legislación en vigor, y en relación con las especies menores y usos menores, indicar cuál de las siguientes afirmaciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La autorización de comercialización tiene una validez menor que el resto de autorizaciones de comercialización</button>
+<button onclick="qz(this)">B) La autorización de comercialización tiene que renovarse cada 5 años no pudiendo nunca alcanzar una autorización indefinida</button>
+<button data-correct="1" onclick="qz(this)">C) La autorización de comercialización una vez renovada tiene una validez indefinida, salvo que por razones de farmacovigilancia se someta a un segundo procedimiento de renovación</button>
+<button onclick="qz(this)">D) La parte IV del expediente de registro es idéntica en contenido a la de los expedientes correspondientes a medicamentos destinados a animales de compañía</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Autorizaciones de comercialización en circunstancias excepcionales</h3>
+<p>Tres preguntas, y las tres giran sobre la misma pareja de datos: la dispensa alcanza también a la <b>calidad</b> y la validez es de <b>un año</b>. La tercera enumera las clases de solicitud del Reglamento con un nombre inventado como respuesta.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q61 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de las siguientes opciones es FALSA en relación con la autorización de comercialización en circunstancias excepcionales:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La validez de la autorización de comercialización será por un periodo de 5 años</button>
+<button onclick="qz(this)">B) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la calidad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button onclick="qz(this)">C) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la eficacia exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button onclick="qz(this)">D) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la seguridad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+</div>
+<div class="qcov">Es la imagen especular de la pregunta Q75 del mismo examen sobre mercados limitados: allí la falsa era la calidad, aquí lo es la validez.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q119 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Para poder conceder una autorización de comercialización en circunstancias excepcionales de acuerdo con el artículo 25 del Reglamento (UE) 2019/6 sobre medicamentos veterinarios, el TAC deberá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Introducir condiciones o restricciones, en particular relativas a la seguridad del medicamento veterinario</button>
+<button onclick="qz(this)">B) Informar a las autoridades competentes o a la Agencia, según corresponda, de todo acontecimiento adverso relacionado con la utilización del medicamento veterinario</button>
+<button onclick="qz(this)">C) Realizar estudios posautorización</button>
+<button data-correct="1" onclick="qz(this)">D) Indicar claramente en el resumen de las características del medicamento que la duración de la autorización queda limitada a la duración de las circunstancias excepcionales relacionadas con la sanidad animal o la salud pública que motivaron su autorización</button>
+</div>
+<div class="qcov">Los tres requisitos son literales; la falsa cambia el contenido de la advertencia del resumen de las características, que se refiere a la evaluación limitada, no a la duración.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q63 <span class="tag core">EJE ① + ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de las siguientes NO es una solicitud de autorización de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solicitud en circunstancias excepcionales</button>
+<button onclick="qz(this)">B) Solicitud de medicamento veterinario genérico</button>
+<button data-correct="1" onclick="qz(this)">C) Solicitud de comercio limitado</button>
+<button onclick="qz(this)">D) Solicitud basada en datos bibliográficos</button>
+</div>
+<div class="qcov">La opción falsa mezcla los nombres de dos ejes del título. Conocer la lista cerrada de clases de solicitud basta para responderla.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Registro simplificado especial</h3>
+<p>Cinco preguntas. Dos son la <b>misma pregunta repetida</b> en 2022 y 2024, con distractores distintos y la misma respuesta: los medicamentos homeopáticos sin indicación terapéutica. Las otras tres piden la naturaleza de la vía, el régimen de los homeopáticos y su relación con la prescripción.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q68 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1157/2021, de 28 de diciembre, el registro simplificado especial es de aplicación a:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los medicamentos homeopáticos sin indicación terapéutica</button>
+<button onclick="qz(this)">B) Los gases medicinales</button>
+<button onclick="qz(this)">C) Los medicamentos destinados a investigación y desarrollo</button>
+<button onclick="qz(this)">D) Los piensos medicamentosos</button>
+</div>
+<div class="qcov">Ojo al distractor de los gases medicinales: el real decreto los sitúa en el mismo capítulo, pero los autoriza por la vía ordinaria con especificidades.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q68 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1157/2021, de 28 de diciembre, el registro simplificado especial es de aplicación a:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los medicamentos homeopáticos sin indicación terapéutica</button>
+<button onclick="qz(this)">B) Las nuevas terapias</button>
+<button onclick="qz(this)">C) Los medicamentos destinados a ensayos clínicos</button>
+<button onclick="qz(this)">D) Las premezclas medicamentosas</button>
+</div>
+<div class="qcov">Pregunta repetida con el mismo número en dos convocatorias: es el dato del eje que hay que llevar cerrado.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q127 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El registro simplificado es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La fase nacional de la autorización de comercialización de procedimientos europeos</button>
+<button onclick="qz(this)">B) La autorización de comercialización por vía nacional</button>
+<button data-correct="1" onclick="qz(this)">C) Un procedimiento alternativo a la autorización de comercialización aplicable a medicamentos veterinarios específicos</button>
+<button onclick="qz(this)">D) La autorización de comercialización para toda la UE</button>
+</div>
+<div class="qcov">Lo que se mide es que el registro no es una autorización de comercialización, sino una vía distinta.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q70 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los medicamentos homeopáticos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se considera medicamento homeopático, el obtenido a partir de sustancias denominadas cepas homeopáticas con arreglo a un procedimiento de fabricación homeopático descrito en la Farmacopea Europea o en la Real Farmacopea Española</button>
+<button onclick="qz(this)">B) Se establecerán los requisitos de autorización de medicamentos homeopáticos atendiendo a sus condiciones especiales. En particular se establecerá un procedimiento simplificado para aquellos productos cuyas garantías de calidad y seguridad lo permita</button>
+<button onclick="qz(this)">C) El Ministerio de Sanidad establecerá un código nacional que facilite su pronta identificación</button>
+<button data-correct="1" onclick="qz(this)">D) El Ministerio de Agricultura, Pesca y Alimentación podrá autorizar la comercialización y distribución de medicamentos homeopáticos en determinadas situaciones</button>
+</div>
+<div class="qcov">La autoridad competente para autorizar y registrar es siempre la Agencia Española de Medicamentos y Productos Sanitarios; el departamento de agricultura interviene por informe en otras vías del tema.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q72 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6, de 11 de diciembre, en relación con la prescripción y la receta veterinaria, indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El veterinario deberá poder justificar la prescripción veterinaria de medicamentos antimicrobianos con fines metafilácticos</button>
+<button onclick="qz(this)">B) La cantidad prescrita de medicamentos se limitará a la necesaria para el tratamiento o terapia de que se trate</button>
+<button data-correct="1" onclick="qz(this)">C) Los medicamentos autorizados mediante el registro simplificado especial están obligatoriamente sujetos a prescripción veterinaria</button>
+<button onclick="qz(this)">D) Las prescripciones veterinarias expedidas tras un examen clínico del estado de salud de un animal serán válidas en toda la Unión</button>
+</div>
+<div class="qcov">Frontera con el tema 21: el enunciado es de prescripción, pero la opción falsa se resuelve desde este eje, porque la autoridad determina las condiciones en que el registrado se pone a disposición.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q65 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes criterios NO es exigible para que un medicamento veterinario homeopático se registre por el procedimiento simplificado especial:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ausencia de indicación terapéutica especial en la etiqueta o en cualquier información relativa al medicamento veterinario</button>
+<button onclick="qz(this)">B) Vía de administración descrita en la Real Farmacopea Española, en la Farmacopea Europea o, en su defecto, en una farmacopea utilizada de forma oficial en un Estado miembro de la Unión Europea</button>
+<button onclick="qz(this)">C) Grado de dilución que garantice la inocuidad del medicamento, en particular, el medicamento no deberá contener más de una parte por 10.000 de tintura madre</button>
+<button data-correct="1" onclick="qz(this)">D) Que las cepas madre no se hayan empleado en un medicamento homeopático no apto para su registro por el procedimiento simplificado especial</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Comercio paralelo</h3>
+<p>Seis preguntas, el segundo bloque del tema. Tres piden el <b>régimen europeo</b> —origen común, exclusión de los centralizados, lista pública—, dos el <b>procedimiento español</b> y una separa el comercio paralelo del desabastecimiento.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q69 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA acerca del comercio paralelo de medicamentos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Afecta a medicamentos comercializados desde un Estado miembro a otro y es distinto de las importaciones</button>
+<button onclick="qz(this)">B) La autorización de una licencia para comercio paralelo debe basarse en un procedimiento simplificado</button>
+<button data-correct="1" onclick="qz(this)">C) El medicamento veterinario obtenido en un Estado miembro de origen será idéntico al del Estado miembro de destino a excepción del etiquetado y los criterios lingüísticos</button>
+<button onclick="qz(this)">D) Las autoridades competentes del Estado miembro de destino pondrán a disposición pública, la lista de medicamentos veterinarios que sean objeto de comercio paralelo en ese Estado miembro</button>
+</div>
+<div class="qcov">La exigencia legal es de origen común, que se define por cuatro condiciones acumulativas, no de identidad.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q127 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el comercio paralelo de los medicamentos veterinarios, señale el enunciado VERDADERO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El comercio paralelo se aplica a los medicamentos autorizados por procedimiento nacional, de reconocimiento mutuo, descentralizado y centralizado</button>
+<button onclick="qz(this)">B) En España está regulado por el Real Decreto 109/1995, de 27 de enero, sobre medicamentos veterinarios</button>
+<button onclick="qz(this)">C) El resumen de las características del medicamento objeto del comercio paralelo deberá ajustarse al existente para el medicamento veterinario autorizado en España</button>
+<button data-correct="1" onclick="qz(this)">D) Las solicitudes de autorización para comercio paralelo requieren de la autorización de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+</div>
+<div class="qcov">Tres distractores en una: la exclusión de los centralizados, la norma española vigente y qué documentos se ajustan al medicamento autorizado en España.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q70 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1157/2021, de 28 de diciembre, en relación con el comercio paralelo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El etiquetado y el prospecto del medicamento objeto del comercio paralelo deberán ajustarse al existente en el Estado miembro de origen</button>
+<button onclick="qz(this)">B) Las solicitudes de autorización de comercio paralelo se presentarán de forma presencial en la AEMPS</button>
+<button onclick="qz(this)">C) El distribuidor mayorista no está obligado a comunicar a la Agencia Española de Medicamentos y Productos Sanitarios el cese de su actividad de comercio paralelo</button>
+<button data-correct="1" onclick="qz(this)">D) El distribuidor paralelo deberá adjuntar una muestra de cada uno de los formatos del medicamento tal como será puesto en el mercado</button>
+</div>
+<div class="qcov">Detalle procedimental español: la muestra se adjunta una vez autorizada la solicitud.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q84 <span class="tag core">EJE ④ + ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el desabastecimiento de los medicamentos veterinarios indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La comunicación de una sospecha de desabastecimiento es responsabilidad del titular de la autorización de comercialización</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización tiene la obligación de tener adecuadamente abastecido el mercado de todas las presentaciones autorizadas</button>
+<button onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios publica la información relativa a los desabastecimientos de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) El comercio paralelo tiene como objetivo la subsanación del desabastecimiento de medicamentos veterinarios</button>
+</div>
+<div class="qcov">Separa las dos figuras que el tema podría confundir: el comercio paralelo es una vía de distribución, y lo que atiende el desabastecimiento es el permiso de uso del eje ⑤.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q57 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes opciones acerca del procedimiento centralizado, indique cuál es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las autorizaciones de comercialización de los medicamentos centralizados las otorga la Comisión Europea</button>
+<button onclick="qz(this)">B) El procedimiento centralizado es obligatorio para los medicamentos veterinarios para nuevas terapias</button>
+<button data-correct="1" onclick="qz(this)">C) Las autorizaciones por procedimiento centralizado para comercio paralelo tienen una validez de 5 años prorrogables</button>
+<button onclick="qz(this)">D) Las autorizaciones de comercialización centralizadas son válidas en toda la Unión</button>
+</div>
+<div class="qcov">Frontera con el tema 23: el enunciado es del procedimiento centralizado, pero la opción falsa se resuelve desde este eje, porque el comercio paralelo no alcanza a los centralizados.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q52 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes asuntos NO es objeto del Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La investigación clínica con medicamentos veterinarios</button>
+<button onclick="qz(this)">B) La publicidad de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) El comercio paralelo de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) La prescripción veterinaria</button>
+</div>
+<div class="qcov">Sitúa el comercio paralelo en su norma española y separa la prescripción, que vive en el real decreto de distribución, prescripción, dispensación y uso.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Permisos de uso</h3>
+<p>Una sola pregunta, y llega por el desabastecimiento. El eje se pregunta poco en el test y en cambio aparece en el cuarto ejercicio, donde la vacuna no autorizada frente a un brote es un supuesto recurrente.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q117 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro de las acciones permitidas en una situación de desabastecimiento de un medicamento veterinario, la AEMPS NO puede:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Otorgar autorizaciones de comercialización excepcional, que supone la puesta en el mercado de un medicamento igual al autorizado en España, pero que esté acondicionado para otros países y, por ello, etiquetado en otro idioma</button>
+<button onclick="qz(this)">B) Otorgar autorizaciones de comercialización excepcional de medicamentos con caducidad inferior a seis meses en el momento de la distribución o bien con especificaciones ligeramente distintas a las registradas</button>
+<button onclick="qz(this)">C) Permitir la importación y gestión de medicamentos extranjeros no autorizados en España, pero legalmente autorizados en otros países</button>
+<button data-correct="1" onclick="qz(this)">D) Permitir la comercialización de medicamentos en fase de investigación todavía no autorizados</button>
+</div>
+<div class="qcov">El límite del eje: la excepción alcanza a medicamentos autorizados en otro Estado o fuera de la Unión, nunca a los que están en investigación. Frontera con el tema 77, que lleva las garantías de abastecimiento y los problemas de suministro; aquí se recoge por ser el ejercicio veterinario de la autorización excepcional de uso.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto por tema: las preguntas del barrido que quedan fuera</h3>
+<p>De los 54 aciertos del barrido, 22 caen dentro del título y quedan arriba. El resto se reparte así. Cada pregunta descartada por pertenecer a otro tema lleva el número de su dueño y el veredicto de si el modelo de aquel tema la cubre (regla del dueño).</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Materia</th><th>Tema dueño</th><th>¿La cubre su modelo?</th></tr></thead>
+<tbody>
+<tr><td>2022A MedVet·76</td><td>Principio de continuidad en la prestación del servicio ante el desabastecimiento</td><td>77</td><td>Sí — apartado II y anexo sobre obligaciones de las entidades de distribución</td></tr>
+<tr><td>2022 MedVet·53 · 2022A MedVet·54 · 2022 MedVet·54</td><td>Competencias del Departamento y del Comité de Medicamentos Veterinarios de la Agencia</td><td>21</td><td><span class="tag gap">LAGUNA</span> Parcial — el modelo nombra el Comité, no las competencias del Departamento</td></tr>
+<tr><td>2024 MedVet·57</td><td>Inscripción en el Registro de Medicamentos y código nacional</td><td>21</td><td>Sí — apartado sobre el procedimiento de autorización</td></tr>
+<tr><td>2024 MedVet·65</td><td>Base de datos de la Unión sobre medicamentos veterinarios</td><td>11</td><td>Sí — apartado de bases de datos de la Agencia Europea de Medicamentos</td></tr>
+<tr><td>2022A MedVet·56</td><td>Comités de la Agencia Europea de Medicamentos</td><td>11</td><td>Sí — apartado de comités y grupos de trabajo</td></tr>
+<tr><td>2022 MedVet·79 · 2023 MedVet·79 · 2024 MedVet·81</td><td>Farmacovigilancia veterinaria: funciones de la Agencia Europea, gestión de señales</td><td>60 · 61</td><td><span class="tag gap">LAGUNA</span> Sin modelo</td></tr>
+<tr><td>2024 MedVet·52</td><td>Calificación de medicamento en fase de investigación clínica veterinaria</td><td>14</td><td><span class="tag gap">LAGUNA</span> Sin modelo</td></tr>
+<tr><td>2024 MedVet·113 · 2022A MedVet·120 · 2024 MedVet·115</td><td>Antimicrobianos veterinarios, categorización, proyecto ESVAC y comunicación de ventas</td><td>12 · 21</td><td>Parcial — el 21 recoge la prohibición como promotores del crecimiento y PRESVET; la categorización y ESVAC quedan en el 12, sin modelo</td></tr>
+<tr><td>2024 MedVet·73 · 2024 MedVet·126</td><td>Receta veterinaria sin examen clínico previo; ordenación de explotaciones cunícolas</td><td>21 · fuera del temario ETGOA</td><td>Ruido léxico de «animales de compañía»</td></tr>
+<tr><td>2023 EvalSust·107 · 2024 EvalSust·112 · 2023 EvalSust·91 · 2022A EvalSust·95 · 2023 ProdSan·116</td><td>Comercio paralelo y procedimiento simplificado de fitosanitarios y biocidas</td><td>Bloque de biocidas y fitosanitarios</td><td>Ruido léxico: el mismo nombre para figuras de otra rama</td></tr>
+<tr><td>2022A EvalSust·117 · 2022 ProdSan·112 · 2022A ProdSan·105 · 2024 ProdSan·105 · 2023 EvalCli·99 · 2024 MedBio·112 · 2023 Insp·86</td><td>Residuos de plaguicidas, alérgenos en cosméticos y medicamentos de alérgenos de uso humano</td><td>Bloque de cosméticos · 94 · otros</td><td>Ruido léxico de «alérgenos»</td></tr>
+<tr><td>2022 Insp·58 · 2022A Insp·57 · 2023 Insp·58 · 2024 Insp·58 · 2022 Quim·89 · 2022 Quim·91 · 2024 Quim·90</td><td>Fabricación de gases medicinales y plantas medicinales de uso humano</td><td>69-70 · bloque de uso humano</td><td>Ruido léxico: el registro simplificado veterinario no alcanza a los gases</td></tr>
+<tr><td>2022 Insp·115 · 2022 Insp·117 · 2023 EvalCli·82 · 2022A FV·66</td><td>Exenciones de archivo maestro, plan de gestión de riesgos e informes periódicos en el homeopático humano</td><td>57 · 62</td><td>Fuera del ámbito: régimen humano, no veterinario</td></tr>
+<tr><td>2024 Insp·81 · 2022A Insp·78 · 2023 Insp·84 · 2024 Insp·83 · 2024 EvalCli·77 · 2022A Insp·73</td><td>Validez de la autorización humana, medicamento falsificado, uso fuera de ficha técnica, situaciones especiales, fórmulas magistrales</td><td>28 · 76 · 77 · otros</td><td>Fuera del título del 26: régimen de uso humano</td></tr>
+
+</tbody>
+</table>
+<div class="note"><b>Lo que enseña el reparto.</b> El tema es <b>monoárea</b>: fuera del cuestionario de Medicamentos Veterinarios solo lo pregunta Garantías, y una sola vez. El ruido del barrido viene de dos sitios y conviene reconocerlo antes del examen: los <b>biocidas y los fitosanitarios</b> usan «comercio paralelo» y «procedimiento simplificado» con otro contenido, y los <b>gases medicinales</b> y las <b>plantas medicinales</b> arrastran «registro simplificado» desde el régimen humano. En veterinaria, el registro simplificado especial se aplica a cuatro grupos y los gases no son uno de ellos.</div>
+
+<h2 class="sec">3 · Cuarto ejercicio (caso práctico): dónde aparece el tema</h2>
+<p>Los cuatro casos disponibles del área de Medicamentos Veterinarios son <b>casos integrados</b> que recorren la vida de uno o dos medicamentos ficticios, desde la elección del procedimiento hasta la farmacovigilancia. El tema 26 entra de forma <b>frontal</b> en el caso de 2022, con dos sub-preguntas que citan por su número los preceptos de mercados limitados y de circunstancias excepcionales, y de forma <b>lateral</b> en el resto, dentro de la clase de solicitud o del uso de un medicamento no autorizado. El patrón que hay que esperar: una vacuna para una especie menor frente a una enfermedad poco frecuente, y la pregunta de si cabe autorizarla por una u otra vía, con qué validez y si es renovable.</p>
+<div class="case-head"><h3>Caso 2022 — SYNTRAMINK D y SYNTRALEUTIN (vacunas para perro, visón y hurón)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado, en lo que toca al tema</div>El moquillo canino es endémico en Europa y afecta a perros y visones. En el sur de Europa se ha declarado un <b>brote de la enfermedad aleutiana del visón</b>, enfermedad poco frecuente que afecta a hurones y visones, por una importación de visones americanos a una granja italiana. El titular SYNTRA, domiciliado en Países Bajos, quiere autorizar a la vez en España, Italia y Portugal: <b>SYNTRAMINK D</b>, vacuna contra el moquillo canino para perro y visón, ya autorizada en Países Bajos en 2017 y en Bélgica en 2021; y <b>SYNTRALEUTIN</b>, vacuna contra la enfermedad aleutiana del visón, especie de destino visón, <b>no autorizada en ningún país de la Unión</b>, aunque su principio activo sí lo está en otra vacuna. Un veterinario necesita emplear SYNTRALEUTIN <b>en hurones</b>, por un primer diagnóstico en una granja próxima a las de visones infectadas.</div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Procedimiento para autorizar cada medicamento en tres Estados miembros</td><td>23</td></tr>
+<tr><td>P2</td><td>Clase o clases de solicitud posibles para SYNTRAMINK D, medicamento inmunológico</td><td>22 · frontera con el <b>26</b> por la clase de solicitud</td></tr>
+<tr><td><b>P3</b></td><td>Si SYNTRALEUTIN puede autorizarse para <b>mercado limitado</b>, con qué validez y si es renovable</td><td><b>26 · eje ①</b></td></tr>
+<tr><td><b>P4</b></td><td>Si SYNTRALEUTIN puede autorizarse en <b>circunstancias excepcionales</b>, con qué validez y si es renovable</td><td><b>26 · eje ②</b></td></tr>
+<tr><td>P5</td><td>Período de protección de la documentación técnica en cada Estado según las especies</td><td>21</td></tr>
+<tr><td>P6 · P7</td><td>Modificación para añadir el hurón como especie de destino y su efecto sobre la protección de datos</td><td>25 · 21</td></tr>
+<tr><td><b>P8</b></td><td>Si un veterinario español puede prescribir SYNTRALEUTIN en hurones sin estar autorizado para esa especie, con su base legal</td><td>21 (cascada) · frontera con el <b>26 · eje ⑤</b> por tratarse de un inmunológico no autorizado en la Unión ante un brote</td></tr>
+<tr><td>P9 · P10</td><td>Farmacovigilancia de los abscesos en el punto de inyección y medidas de oficio de la Agencia</td><td>60 · 61</td></tr>
+</tbody>
+</table>
+<div class="case-head"><h3>Caso 2022 adicional — FLOXPRIM (enrofloxacino inyectable para bovino y porcino)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 adicional (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Estado miembro de referencia y procedimientos aplicables</td><td>23</td></tr>
+<tr><td>P2</td><td>Clase o clases de solicitud por las que pudo autorizarse</td><td>22 · frontera con el <b>26</b></td></tr>
+<tr><td>P3 y siguientes</td><td>Calidad del punto de inyección, uso en ovino y caprino, farmacovigilancia y reacción en el ganadero</td><td>21 · 56 · 60 · 61</td></tr>
+</tbody>
+</table>
+<p>Ninguna sub-pregunta cae de lleno en el tema 26: el caso es de procedimientos, cascada y farmacovigilancia.</p>
+<div class="case-head"><h3>Caso 2023 — INTESTIVET (genérico de tetraciclina) y FAGIVET</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1 · P5</td><td>Tipo de solicitud y base legal del genérico; procedimiento de remisión ante el desacuerdo</td><td>22 · 23</td></tr>
+<tr><td>P2 · P3 · P4</td><td>Certificado de idoneidad del principio activo, bioexención de formulaciones idénticas y seguridad</td><td>43 · 31</td></tr>
+<tr><td>P6 · P7</td><td>Procedimiento de autorización y partes del expediente de FAGIVET</td><td>23 · 22 · frontera con el <b>26</b> si se plantea la vía de mercado limitado</td></tr>
+<tr><td>P8 · P9 · P10</td><td>Uso en cascada en ovino con tiempo de espera, notificación de falta de eficacia y nueva especie</td><td>21 · 60 · 25</td></tr>
+</tbody>
+</table>
+<div class="case-head"><h3>Caso 2024 — X-CELL (terapia celular para perro) y genérico de Ricamed</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1 · P2</td><td>Solicitudes previas al ensayo clínico veterinario en perros y en caballos</td><td>14 · 15</td></tr>
+<tr><td>P3</td><td>Procedimiento de autorización para tres Estados miembros según el tipo de medicamento</td><td>23</td></tr>
+<tr><td>P4</td><td>Apartados que faltan en la tabla del expediente de una terapia celular</td><td>22 · 66</td></tr>
+<tr><td>P5</td><td>Notificación de una reacción alérgica: quién, plazo y cómo</td><td>60</td></tr>
+<tr><td>P6 · P7 · P8</td><td>Alternativas al estudio de bioequivalencia, estabilidad de la premezcla y ecotoxicidad</td><td>31 · 44 · 42</td></tr>
+</tbody>
+</table>
+<p>El caso de 2024 no toca el tema 26: recorre la investigación clínica, el expediente y la bioequivalencia.</p>
+
+<h2 class="sec">4 · Modelo de respuesta del cuarto ejercicio</h2>
+<p>El único caso que pregunta el tema de frente es el de 2022. Se resuelven aquí sus dos sub-preguntas propias y la parte del eje ⑤ de la octava; el resto del caso pertenece a los temas 21, 22, 23, 25, 60 y 61 y queda mapeado en el apartado anterior.</p>
+<div class="case-head"><h3>Caso 2022 — SYNTRALEUTIN, vacuna frente a la enfermedad aleutiana del visón</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Datos del enunciado que se usan</div>Brote declarado en el sur de Europa de la <b>enfermedad aleutiana del visón</b>, descrita en el propio enunciado como <b>enfermedad poco frecuente</b> que afecta a hurones y visones. <b>SYNTRALEUTIN</b> es una vacuna con especie de destino <b>visón</b>, <b>no autorizada en ningún país de la Unión</b>, cuyo principio activo sí está autorizado en otra vacuna de la Unión. El titular es un fabricante de vacunas domiciliado en Países Bajos que quiere autorizar simultáneamente en España, Italia y Portugal.</div>
+<div class="ans">
+<h4>P3 · ¿Podría SYNTRALEUTIN autorizarse para un mercado limitado? Validez y renovación</h4>
+<p><b>Sí.</b> Los dos supuestos de la definición concurren y basta con uno: la enfermedad aleutiana es una <b>enfermedad que se produce con poca frecuencia</b>, y el <b>visón</b> queda fuera de la lista cerrada de especies mayores —bovinos, ovinos destinados a la producción de carne, porcinos, pollos, perros y gatos—, de modo que es especie menor a estos efectos. La concesión exige además que el <b>beneficio de la disponibilidad</b> del medicamento para la sanidad animal o la salud pública supere el riesgo derivado de la documentación que falta, extremo que el brote declarado sostiene.</p>
+<p><b>Qué se rebaja.</b> La dispensa alcanza a la documentación exhaustiva sobre <b>seguridad o eficacia</b>. El solicitante presenta completas las partes administrativa y de calidad del expediente veterinario, y solo en las de seguridad y eficacia puede omitir datos, con arreglo a las directrices de la Agencia Europea de Medicamentos. El resumen de las características advertirá de que la evaluación ha sido limitada, con la mención literal prevista para estos casos.</p>
+<p><b>Validez y renovación.</b> <span class="hl">Cinco años</span>. No es una renovación automática: la autorización se somete a <b>reexamen</b> a solicitud del titular, presentada como mínimo <b>seis meses</b> antes de que expire, limitada a demostrar que las condiciones siguen cumpliéndose y acompañada de una evaluación actualizada de la relación beneficio-riesgo. Presentada la solicitud, la autorización sigue válida hasta que se resuelva; si la relación beneficio-riesgo sigue siendo positiva, se prorroga por <b>períodos adicionales de cinco años</b>. En cualquier momento puede pasar a duración ilimitada si el titular aporta la documentación de seguridad o eficacia que faltaba.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios —definición de mercado limitado, solicitudes para mercados limitados, validez y procedimiento de reexamen, menciones del resumen de las características— y su anexo de requisitos del expediente.</div>
+</div>
+<div class="ans">
+<h4>P4 · ¿Podría autorizarse en circunstancias excepcionales? Validez y renovación</h4>
+<p><b>Sí, por una vía distinta y con otro presupuesto.</b> Cabe cuando el beneficio de la <b>disponibilidad inmediata</b> supera el riesgo de que no se haya facilitado determinada documentación, y el solicitante demuestra que <b>por razones objetivas y verificables</b> no puede aportarla. El brote declarado es la circunstancia excepcional relacionada con la sanidad animal que abre la vía; la especie menor y la baja frecuencia de la enfermedad, en cambio, son características estables que encajan mejor en el mercado limitado.</p>
+<p><b>Qué se rebaja.</b> Aquí la omisión alcanza también a la <b>calidad</b>: se presenta la parte administrativa con una justificación, y en las partes de calidad, seguridad y eficacia pueden omitirse datos que no puedan facilitarse en ese momento. La autorización se condiciona a uno o varios requisitos: introducir condiciones o restricciones de seguridad, informar de todo acontecimiento adverso y realizar estudios posautorización. El resumen de las características advierte de la evaluación limitada de calidad, seguridad o eficacia.</p>
+<p><b>Validez y renovación.</b> <span class="hl2">Un año</span>. Reexamen a solicitud del titular presentada como mínimo <b>tres meses</b> antes de expirar, demostrando que las circunstancias excepcionales <b>siguen vigentes</b>; la autorización permanece válida hasta la decisión y se prorroga <b>por un año</b> cada vez que la relación beneficio-riesgo siga siendo positiva. También aquí cabe pasar a duración ilimitada al completar la documentación.</p>
+<p><b>Cuál elegir.</b> Con datos de seguridad y eficacia generables y una situación que se mantendrá en el tiempo, el mercado limitado da cinco años frente a uno y conserva la exigencia completa de calidad, que es lo que interesa a una vacuna nueva. Las circunstancias excepcionales sirven cuando la urgencia impide aportar incluso parte de la calidad.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios —solicitudes en circunstancias excepcionales, términos de la autorización, validez y procedimiento de reexamen— y su anexo de requisitos del expediente.</div>
+</div>
+<div class="ans">
+<h4>P8 · Uso de SYNTRALEUTIN en hurones: la parte del eje ⑤</h4>
+<p>La respuesta se bifurca según el estado de la vacuna, y solo una de las dos ramas es de este tema.</p>
+<ul>
+<li><b>Vacuna aún no autorizada en la Unión.</b> La vía es el <b>permiso de uso de inmunológicos</b>: a falta de los medicamentos amparados por el precepto de situación sanitaria, y en caso de <b>brote</b> de una enfermedad de la lista o de una enfermedad emergente de la normativa de sanidad animal, la autoridad competente puede permitir el uso de un medicamento veterinario inmunológico <b>no autorizado dentro de la Unión</b>. Que la enfermedad aleutiana esté en la lista o se califique como emergente es el extremo que hay que comprobar antes de afirmarlo. En España se instrumenta como <b>autorización excepcional de uso</b> de la Agencia Española de Medicamentos y Productos Sanitarios, previa importación en su caso y previo informe y requerimiento del Ministerio de Agricultura, Pesca y Alimentación.</li>
+<li><b>Vacuna ya autorizada para el visón.</b> El empleo en una especie no incluida en la autorización es <b>uso al margen de los términos de la autorización de comercialización</b>, materia del tema 21, con sus condiciones y tiempos de espera.</li>
+</ul>
+<p>El permiso vecino completa el cuadro: cuando lo exija la situación de la salud pública o la sanidad animal, la autoridad puede permitir en su territorio el uso de medicamentos veterinarios <b>autorizados en otro Estado miembro</b>, que en España toma la forma de autorización provisional bajo responsabilidad del titular y previo informe del mismo ministerio. En todos estos casos la autoridad lo comunica a la Comisión sin demora, con información sobre las condiciones impuestas.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios —uso de medicamentos veterinarios inmunológicos y situación sanitaria— y Real Decreto 1157/2021 por el que se regulan los medicamentos veterinarios fabricados industrialmente, autorizaciones excepcionales de uso por razones sanitarias.</div>
+</div>
+
+<h2 class="sec">5 · Control inverso de cobertura del modelo</h2>
+<p>Veredicto por pregunta sobre las 22 del ámbito, comprobado contra el modelo ya verificado. Ninguna exigió añadir contenido: el modelo cubre 21 y la restante se descarta con motivo escrito.</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Eje</th><th>Veredicto</th><th>Dónde responde el modelo</th></tr></thead>
+<tbody>
+<tr><td>2025 Garantías·54</td><td>①</td><td>Cubierta</td><td>Definición de mercado limitado y apartado 1.1</td></tr>
+<tr><td>2022 MedVet·83</td><td>①</td><td>Cubierta</td><td>Definición: lista cerrada de especies mayores; 1.1 y 1.2 desmienten los otros tres enunciados</td></tr>
+<tr><td>2022A MedVet·75</td><td>①</td><td>Cubierta</td><td>1.1: la calidad se aporta íntegra</td></tr>
+<tr><td>2023 MedVet·113</td><td>①</td><td>Cubierta</td><td>1.2: cinco años</td></tr>
+<tr><td>2023 MedVet·92</td><td>①</td><td>Cubierta</td><td>1.3: la miel no admite datos reducidos</td></tr>
+<tr><td>2024 MedVet·96</td><td>①</td><td>Cubierta</td><td>1.3: tiempo de espera cero en miel</td></tr>
+<tr><td>2022A MedVet·90</td><td>①</td><td><span class="tag desc">Se descarta</span></td><td>Motivo: la opción correcta y dos distractores son clases de solicitud del <b>tema 22</b>; el modelo solo desmiente el distractor de mercado limitado</td></tr>
+<tr><td>2022A MedVet·61</td><td>②</td><td>Cubierta</td><td>Apartado 2: validez de un año y omisión que alcanza a la calidad</td></tr>
+<tr><td>2024 MedVet·119</td><td>②</td><td>Cubierta</td><td>Apartado 2: los tres requisitos y el contenido de la mención del resumen de las características</td></tr>
+<tr><td>2023 MedVet·63</td><td>① + ②</td><td>Cubierta</td><td>Introducción y apartados 1 y 4: las clases de solicitud del tema y el comercio paralelo como régimen distinto</td></tr>
+<tr><td>2022 MedVet·68</td><td>③</td><td>Cubierta</td><td>3.2 y el cierre sobre los gases medicinales</td></tr>
+<tr><td>2024 MedVet·68</td><td>③</td><td>Cubierta</td><td>3.2 y el cierre sobre los gases medicinales</td></tr>
+<tr><td>2023 MedVet·127</td><td>③</td><td>Cubierta</td><td>3.1: el registro es vía distinta de la autorización</td></tr>
+<tr><td>2024 MedVet·70</td><td>③</td><td>Cubierta</td><td>Definición de homeopático y 5.2: autoriza la Agencia, el ministerio de agricultura informa</td></tr>
+<tr><td>2022 MedVet·72</td><td>③</td><td>Cubierta</td><td>3.1: la autoridad determina las condiciones de puesta a disposición</td></tr>
+<tr><td>2024 MedVet·69</td><td>④</td><td>Cubierta</td><td>Definición de origen común: cuatro condiciones, no identidad</td></tr>
+<tr><td>2022 MedVet·127</td><td>④</td><td>Cubierta</td><td>4.2: autoriza la Agencia, exclusión de centralizados, etiquetado y prospecto de España</td></tr>
+<tr><td>2023 MedVet·70</td><td>④</td><td>Cubierta</td><td>4.2: muestra de cada formato, sede electrónica, comunicación del cese</td></tr>
+<tr><td>2022 MedVet·84</td><td>④ + ⑤</td><td>Cubierta</td><td>Introducción y 4.1: el comercio paralelo es régimen de distribución, no remedio del desabastecimiento</td></tr>
+<tr><td>2022 MedVet·57</td><td>④</td><td>Cubierta</td><td>4.1 y 4.2: el régimen no alcanza a los centralizados</td></tr>
+<tr><td>2022A MedVet·52</td><td>④</td><td>Cubierta</td><td>4.2 y 3.2: el comercio paralelo está en el Real Decreto 1157/2021 y la prescripción en el Real Decreto 666/2023</td></tr>
+<tr><td>2023 MedVet·117</td><td>⑤</td><td>Cubierta</td><td>5.2: la excepción no alcanza a los medicamentos en investigación</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Cobertura del cuarto ejercicio.</b> Las tres respuestas de la parte 4 se apoyan en contenido que ya está en el modelo, y el anexo comparativo entre mercado limitado y circunstancias excepcionales es el apoyo directo de P3 y P4. No hizo falta añadir material nuevo al modelo por el cuarto ejercicio.</div>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox">
+<h4>Cinco lagunas</h4>
+<ul>
+<li><b>Tema 21 · parcial.</b> Las competencias del <b>Departamento de Medicamentos Veterinarios</b> de la Agencia se preguntan en 2022 MedVet·53 y 2022A MedVet·54, y el modelo del 21 nombra el Comité pero no el Departamento.</li>
+<li><b>Temas 60 y 61 · sin modelo.</b> Farmacovigilancia veterinaria: 2022 MedVet·79, 2023 MedVet·79 y 2024 MedVet·81, más las sub-preguntas P9 y P10 del caso de 2022.</li>
+<li><b>Tema 25 · sin modelo.</b> Modificaciones de la autorización veterinaria: sub-preguntas P6 y P7 del caso de 2022 y P10 del de 2023.</li>
+<li><b>Tema 14 · sin modelo.</b> Investigación clínica veterinaria: 2024 MedVet·52 y las dos primeras sub-preguntas del caso de 2024.</li>
+<li><b>Tema 12 · sin modelo.</b> Antimicrobianos y proyecto ESVAC: 2024 MedVet·113 y 2022A MedVet·120.</li>
+</ul>
+</div>
+<div class="src"><b>Fuentes locales verificadas</b>: <i>Reglamento (UE) 2019/6 sobre medicamentos veterinarios</i>, texto consolidado (<code></code>) — definición de mercado limitado, solicitudes para mercados limitados y en circunstancias excepcionales y su validez y reexamen, autorizaciones de comercialización, medicamentos veterinarios homeopáticos, comercio paralelo, uso de medicamentos veterinarios inmunológicos y situación sanitaria; <i>Real Decreto 1157/2021 por el que se regulan los medicamentos veterinarios fabricados industrialmente</i>, consolidado con la reforma del <i>Real Decreto 767/2025</i> (<code></code>) — autorizaciones excepcionales de uso por razones sanitarias, mantenimiento en el mercado, capítulo de disposiciones particulares con las cuatro vías de registro simplificado y los gases medicinales, y capítulo de comercio paralelo; <i>Guideline on safety and residue data requirements for applications for non-immunological veterinary medicinal products intended for limited markets submitted under Article 23 of Regulation (EU) 2019/6</i>, revisión 1 de la Agencia Europea de Medicamentos (<code>UE/EMA_CVMP_345237_2020_Rev1_seguridad_residuos_mercados_limitados_art23.pdf</code> y <code>.txt</code>), que sustituye a la guía anterior de usos y especies menores — requisitos reducidos, extrapolación y tiempo de espera cero en miel. Claves del primer ejercicio: plantillas definitivas oficiales de cada convocatoria (<code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

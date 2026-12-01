@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 32 ETGOA — Medicamentos biosimilares de uso humano</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 106px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .defbox { background: #eff6ff; border-left: 3px solid #1d4ed8; border-radius: 6px; padding: 8px 12px; margin: 4px 0 8px; font-size: 0.76rem; }
+  .defbox .def-t { display: block; font-size: 0.64rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 3px; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style></head><body>
+<h1>🧬 Tema 32 — Medicamentos biosimilares de uso humano</h1>
+<p class="subtitle">Medicamentos de uso humano biosimilares: concepto y requisitos para su autorización.</p>
+<div class="flow-bar">
+<span class="flow-step">Introducción + marco · 6'</span><span class="flow-arrow">→</span>
+<span class="flow-step">1 · Concepto de biosimilar · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">2 · Requisitos de autorización · 38'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 4'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_32.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-blue"><div class="card-header">🔬 Del biológico al biosimilar</div><div class="card-body">
+<div class="kv"><span class="k">Biológico</span><span class="v">principio activo <b>producido o extraído de una fuente biológica</b>; su caracterización completa combina ensayos fisicoquímico-biológicos con el conocimiento del proceso de fabricación (<i>el proceso es el producto</i>)</span></div>
+<div class="kv"><span class="k">Barrera</span><span class="v">la complejidad molecular y la sensibilidad al proceso impiden <b>copiar</b> un biológico de forma idéntica, a diferencia de las moléculas químicas pequeñas</span></div>
+<div class="kv"><span class="k">Biosimilar</span><span class="v">versión de un biológico <span class="hl">ya autorizado</span> (medicamento de referencia), <b>altamente similar</b> a él</span></div>
+<div class="mnem">La similitud se acredita con un <b>ejercicio de comparabilidad</b> integral, exigencia propia de esta vía de solicitud.</div>
+</div></div>
+<div class="card c-slate"><div class="card-header">⚖️ Marco normativo por rango</div><div class="card-body">
+<b>Obligado cumplimiento</b>
+<ul>
+<li><b>Directiva 2001/83/CE</b>, por la que se establece un código comunitario sobre medicamentos para uso humano: base de la solicitud biosimilar</li>
+<li><b>Reglamento (CE) 726/2004</b>, por el que se establecen procedimientos de la Unión para la autorización y el control de los medicamentos y se crea la Agencia Europea de Medicamentos (EMA): procedimiento centralizado</li>
+<li><b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS): traslado al ordenamiento interno</li>
+<li><b>Real Decreto 1345/2007</b>, de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente: desarrolla el TRLGURMPS y sitúa al biológico similar entre las <b>solicitudes específicas</b></li>
+</ul>
+<b>Ejecución técnica — guías armonizadas de la EMA, en tres niveles</b>
+<ul>
+<li><b>Guía marco</b>: principios generales del enfoque biosimilar</li>
+<li><b>Guías generales</b>: una de <span class="hl">calidad</span> y otra de <span class="hl">aspectos no clínicos y clínicos</span></li>
+<li><b>Guías por clase</b>: propias de cada producto, como la de <b>anticuerpos monoclonales</b></li>
+</ul>
+<div class="mnem">Todas remiten al <b>Consejo Internacional para la Armonización (ICH)</b>. La guía de calidad manda consultar tres directrices sobre productos biotecnológicos: <span class="hl">Q5E</span> comparabilidad ante cambios de proceso · <span class="hl">Q5C</span> estabilidad · <span class="hl">Q6B</span> especificaciones.</div>
+</div></div>
+<div class="section-divider">1 · Concepto de medicamento biosimilar</div>
+<div class="card c-purple"><div class="card-header">📝 Definición — guía marco de la EMA</div><div class="card-body">
+<div class="defbox"><span class="def-t">Definición · medicamento biosimilar</span>
+    Medicamento biológico que contiene una <b>versión del principio activo</b> de un medicamento biológico original ya autorizado —el <b>medicamento de referencia</b>—, y cuya <span class="hl">similitud</span> con este en calidad, actividad biológica, seguridad y eficacia debe establecerse mediante un <b>ejercicio de comparabilidad</b> integral.</div>
+  El producto resultante es <b>altamente similar</b> a la referencia, y sus diferencias frente a ella deben <span class="hl3">carecer de impacto clínico relevante</span>.
+  <div class="mnem"><b>CASE</b> — <b>C</b>alidad · <b>A</b>ctividad biológica · <b>S</b>eguridad · <b>E</b>ficacia: los cuatro planos de la similitud.</div>
+</div></div>
+<div class="card c-teal"><div class="card-header">↔️ Diferencia con el medicamento genérico</div><div class="card-body">
+<div class="defbox"><span class="def-t">Definición · bioequivalencia</span>
+    Equivalencia de una molécula química pequeña con su producto de referencia, demostrada mediante <b>estudios de biodisponibilidad</b>.</div>
+<ul>
+<li><b>Molécula pequeña</b>: la bioequivalencia con la referencia basta para sostener la solicitud</li>
+<li><b>Producto biológico</b>: la complejidad hace insuficiente el enfoque genérico; rige en su lugar el <b>enfoque biosimilar</b>, basado en el ejercicio de comparabilidad integral</li>
+<li><b>Anclaje europeo</b>: la Directiva 2001/83/CE ordena aportar los ensayos preclínicos o clínicos adecuados cuando el biológico similar no cumple las condiciones de la definición de genérico, por diferencias en las <b>materias primas</b> o en el <b>proceso de fabricación</b></li>
+<li><b>Anclaje español</b>: el Real Decreto 1345/2007 precisa el expediente; si la información exigida al genérico no basta para demostrar la naturaleza análoga de los dos biológicos, se aportan <b>datos suplementarios</b>, en particular el <span class="hl2">perfil toxicológico y clínico</span>, según las directrices de la EMA</li>
+</ul>
+</div></div>
+<div class="card c-green"><div class="card-header">🧩 Atributos del principio activo</div><div class="card-body">
+<ul>
+<li><b>Similitud molecular</b>: en proteínas, se espera la <span class="hl">misma secuencia de aminoácidos</span></li>
+<li><b>Posología y vía</b>: las mismas que las del medicamento de referencia</li>
+<li><b>Desviaciones justificadas</b>: dosis, forma farmacéutica, formulación, excipientes o presentación requieren justificación y no deben comprometer la seguridad</li>
+<li><b>Mejora deliberada</b>: los cambios para aumentar la eficacia, como la glicooptimización, son <span class="hl2">incompatibles</span> con la biosimilitud</li>
+<li><b>Ventaja en seguridad</b>: menos impurezas o menor inmunogenicidad se analizan y <b>no impiden</b> la biosimilitud</li>
+</ul>
+</div></div>
+<div class="section-divider">2 · Requisitos para su autorización</div>
+<div class="full card c-rose"><div class="card-header">⚖️ Tres expedientes abreviados: genérico, híbrido y biosimilar</div><div class="card-body">
+  Los tres se apoyan en el expediente de un <b>medicamento de referencia</b>. La dispensa de ensayos alcanza a cada uno de distinto modo.
+  <table class="via-table">
+<tr><th>Vía</th><th>Cuándo</th><th>Ensayos preclínicos y clínicos</th></tr>
+<tr><td><b>Genérico</b></td><td>molécula química idéntica; <b>bioequivalencia</b> por estudios de biodisponibilidad</td><td><span class="hl3">Exento</span> de aportar resultados</td></tr>
+<tr><td><b>Híbrido</b></td><td>no encaja en la definición de genérico o la bioequivalencia no puede demostrarse por estudios de biodisponibilidad</td><td>Aporta los <b>adecuados</b></td></tr>
+<tr><td><b>Biosimilar</b><br/><span class="tag purple">Anexo I · Parte II · Sección 4</span></td><td>biológico similar que no cumple las condiciones de genérico por diferencias en materias primas o proceso</td><td>Aporta los adecuados, <span class="hl">comparativos</span> frente a la referencia</td></tr>
+</table>
+<div class="mnem">Lo que el biosimilar se ahorra <b>no son los ensayos</b>, sino <span class="hl2">reconstruir desde cero</span> la seguridad y la eficacia ya probadas de la referencia.</div>
+</div></div>
+<div class="card c-indigo"><div class="card-header">📋 Base legal y procedimiento</div><div class="card-body">
+<div class="kv"><span class="k">Base legal</span><span class="v">Reglamento (CE) 726/2004 y Directiva 2001/83/CE; requisitos del expediente en el <b>Anexo I, Parte II, Sección 4</b> de la directiva</span></div>
+<div class="kv"><span class="k">Centralizado</span><span class="v"><b>obligatorio</b> para los biotecnológicos: ADN recombinante, expresión controlada de genes que codifican proteínas biológicamente activas y métodos del hibridoma y del anticuerpo monoclonal</span></div>
+<div class="kv"><span class="k">Evalúa</span><span class="v">la EMA, por su <b>Comité de Medicamentos de Uso Humano (CHMP)</b></span></div>
+<div class="kv"><span class="k">Autoriza</span><span class="v">la <b>Comisión Europea</b>, con validez en toda la Unión</span></div>
+<div class="mnem"><b>Biosimilar no equivale a biotecnológico</b>: el biosimilar es un <span class="hl">biológico</span>, categoría más amplia. Si la referencia es un biológico no biotecnológico —una <b>heparina de bajo peso molecular</b>—, cabe la vía <span class="hl3">descentralizada o nacional</span>. Concedida la autorización, la biosimilitud <b>no se vuelve a demostrar</b> ante un cambio de proceso.</div>
+</div></div>
+<div class="card c-amber"><div class="card-header">🎯 Elección del medicamento de referencia</div><div class="card-body">
+<ul>
+<li><b>Origen europeo</b>: autorizado en el <b>Espacio Económico Europeo (EEE)</b> sobre la base de un expediente completo</li>
+<li><b>Unicidad</b>: uno solo a lo largo de todo el programa de comparabilidad</li>
+<li><b>Comparador extra-EEE</b>: autorizado por una autoridad de normas equivalentes, países del ICH, admisible en ciertos estudios clínicos y no clínicos <i>in vivo</i></li>
+<li><b>Carga de la prueba</b>: el solicitante demuestra que ese comparador es <span class="hl">representativo</span> de la referencia del EEE</li>
+<li><b>Calidad sin sustitución</b>: el análisis se hace <span class="hl3">en paralelo</span> con la referencia autorizada en el EEE</li>
+</ul>
+<div class="mnem"><b>Regla de oro</b>: la referencia es <span class="hl">una y europea</span>; el comparador es el material que se ensaya en su lugar, nunca una segunda referencia.</div>
+</div></div>
+<div class="card c-cyan"><div class="card-header">🧭 El ejercicio de comparabilidad</div><div class="card-body">
+<div class="defbox"><span class="def-t">Definición · ejercicio de comparabilidad</span>
+    Establecer la similitud entre el biosimilar y su referencia por los mejores medios posibles, de modo que la <b>seguridad y la eficacia ya probadas</b> de la referencia se apliquen al biosimilar.</div>
+<ul>
+<li><b>Principios prestados</b>: los mismos que rigen el estudio de comparabilidad de un cambio en el proceso de fabricación de un biológico, recogidos en la directriz <b>ICH Q5E</b></li>
+<li><b>Umbral exigible</b>: similitud alta sin impacto clínico relevante, sin exigencia de identidad</li>
+<li><b>Lógica escalonada</b>: la caracterización fisicoquímica y biológica exhaustiva abre el ejercicio, y la extensión de los estudios no clínicos <i>in vivo</i> y clínicos posteriores depende de la evidencia ya obtenida</li>
+</ul>
+<div class="mnem">Cuanto más completa es la <b>prueba analítica</b>, menor es la <b>carga clínica</b>.</div>
+</div></div>
+<div class="full card c-cyan"><div class="card-header">🧪 Primer escalón — comparabilidad analítica (calidad)</div><div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Expediente ordinario</h4>
+<b>Módulo 3</b> del documento técnico común (CTD), exigencias de la <b>Farmacopea Europea</b> y guías del ICH y del CHMP: especificación según <b>ICH Q6B</b> y estabilidad según <b>ICH Q5C</b>, con datos propios <span class="hl2">no extrapolables</span> de la referencia.
+    </div>
+<div class="duo-box"><h4>Ejercicio propio</h4>
+      Elemento <b>adicional</b> al expediente ordinario, presentado en la sección <span class="hl">3.2.R</span> del Módulo 3: comparación atributo por atributo, en paralelo, con métodos capaces de detectar diferencias pequeñas y cualificados para el fin de comparabilidad.
+    </div>
+</div>
+<b>Cuatro ejes analíticos de la guía de calidad</b>
+<ul>
+<li><b>Fisicoquímica</b>: composición, propiedades físicas y estructura primaria y de orden superior, extremos N y C, grupos SH libres y puentes disulfuro, y <b>modificaciones postraduccionales</b> —glicosilación, oxidación, desamidación, truncamiento—, comparando el perfil global de glicanos, los patrones sitio-específicos y la ocupación de sitios; las estructuras de glicosilación ausentes en la referencia exigen justificación, con atención a las <span class="hl2">no humanas</span></li>
+<li><b>Actividad biológica</b>: ensayos de formatos distintos y complementarios —unión a ligando o receptor, enzimáticos, en cultivo celular, funcionales—, <b>sensibles, específicos y discriminatorios</b></li>
+<li><b>Inmunoquímica</b>: decisiva en anticuerpos monoclonales, con la afinidad por la diana, la unión del <b>Fc</b> a sus receptores y las <b>funciones efectoras</b> Fab y Fc</li>
+<li><b>Pureza e impurezas</b>: comparación cualitativa y cuantitativa con métodos <b>ortogonales</b>, atendiendo a las vías de degradación —oxidación, desamidación, agregación—</li>
+</ul>
+<div class="mnem"><b>Asimetría de la pureza</b>: el producto deseado y las <b>sustancias relacionadas con el producto</b> deben ser similares a los de la referencia; las <b>impurezas del proceso</b> —proteínas y ADN de la célula huésped, reactivos— <span class="hl3">pueden diferir</span>, si bien deben minimizarse.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">📐 Nivel de exigencia: estructura y rangos de similitud</div><div class="card-body">
+  El documento de reflexión de la EMA sobre el <b>enfoque clínico adaptado</b>, adoptado por el CHMP, gradúa la exigencia.
+  <ul>
+<li><b>Secuencia de aminoácidos</b>: debe ser <span class="hl">la misma</span>; una diferencia contradice la biosimilitud</li>
+<li><b>Estructura de orden superior</b>: <b>altamente similar</b>, caracterizada con métodos ortogonales muy sensibles y confirmada de forma indirecta por los ensayos funcionales, que actúan como subrogado</li>
+<li><b>Criterio cuantitativo</b>: los atributos se sitúan dentro de <b>rangos de similitud</b> preestablecidos a partir de la variabilidad lote a lote de la referencia</li>
+</ul>
+<div class="mnem">Material necesario: <span class="hl">6 lotes</span> o más del biosimilar procedentes de <b>lotes de sustancia activa independientes</b> y al menos <span class="hl">10 lotes</span> de la referencia.</div>
+</div></div>
+<div class="card c-green"><div class="card-header">🐁 Segundo escalón — no clínico</div><div class="card-body">
+<ul>
+<li><b>Estudios in vitro</b>: unión a las dianas —receptores, antígenos, enzimas— y transducción de señal y actividad o viabilidad de las células relevantes, comparando la relación concentración-actividad en el rango de mayor sensibilidad; son el <span class="hl">núcleo</span> del escalón por ser más específicos y sensibles que los estudios en animales</li>
+<li><b>Cobertura exigida</b>: en conjunto deben abarcar todos los aspectos farmacológicos y toxicológicos de relevancia clínica conocidos para la referencia y para su clase de producto</li>
+<li><b>Decisión sobre in vivo</b>: se valoran atributos de calidad relevantes no detectados en la referencia, diferencias cuantitativas relevantes y diferencias de <b>formulación</b>, como excipientes poco usados en proteínas biotecnológicas</li>
+<li><b>Estudios en animales</b>: no suelen ser necesarios si la comparabilidad fisicoquímica y biológica y los estudios in vitro resultan satisfactorios</li>
+<li><b>Programa exento</b>: farmacología de seguridad, toxicidad de la reproducción y carcinogenicidad <span class="hl3">no se exigen</span>, por conocerse ya en la referencia</li>
+</ul>
+<div class="mnem">Parte de los datos in vitro procede del expediente de calidad. No cambia la técnica; cambia la <b>finalidad</b>.</div>
+</div></div>
+<div class="card c-pink"><div class="card-header">💉 Tercer escalón — clínico</div><div class="card-body">
+<ul>
+<li><b>Farmacocinética comparativa</b>: elemento esencial; compara el perfil concentración-tiempo —<b>Cmax</b> y <b>área bajo la curva (AUC)</b>— para demostrar <span class="hl">exposición equivalente</span>, con el alcance que precisa el anexo</li>
+<li><b>Eficacia confirmatoria</b>: la guía marco ya admitía prescindir del ensayo cuando la eficacia y la seguridad similares se deducen de la similitud fisicoquímica, la actividad biológica y los perfiles farmacocinéticos o farmacodinámicos</li>
+<li><b>Estudios comparativos de eficacia clínica (CES)</b>: el documento de reflexión los da por no esperados, con carácter general, en biosimilares caracterizables exhaustivamente con métodos analíticos de vanguardia y con similitud fisicoquímica y funcional demostrada</li>
+<li><b>Requisitos para prescindir del CES</b>: mecanismo de acción conocido, métodos ortogonales de vanguardia, ensayos funcionales disponibles, proceso de fabricación y estrategia de control validados y plan de evaluación de similitud preestablecido</li>
+<li><b>Márgenes de comparabilidad</b>: cuando el ensayo se realiza, se preespecifican y justifican en términos estadísticos y clínicos con los datos de la referencia, conforme a <b>ICH E9</b></li>
+<li><b>Inmunogenicidad comparada</b>: <span class="hl2">no se abrevia</span>; las diferencias en variantes del producto y en impurezas afectan al potencial inmunógeno y a la capacidad de causar <b>hipersensibilidad</b></li>
+</ul>
+<div class="mnem">La respuesta inmune va más allá de la hipersensibilidad: los <b>anticuerpos neutralizantes</b> hacen <span class="hl2">perder eficacia</span> al medicamento y condicionan el análisis de eficacia del ensayo.</div>
+</div></div>
+<div class="card c-orange"><div class="card-header">🔁 Extrapolación de indicaciones</div><div class="card-body">
+  Demostrada la biosimilitud en una indicación, la guía marco admite <b>extrapolarla</b> a otras indicaciones del medicamento de referencia con <span class="hl">justificación científica adecuada</span>.
+  <ul>
+<li><b>Carga argumental</b>: procede razonar que el mecanismo de acción y los factores implicados son comunes a las indicaciones extrapoladas</li>
+<li><b>Anclaje español</b>: el Real Decreto 1345/2007 exige que, cuando el medicamento original tiene más de una indicación, la eficacia y la seguridad del que se afirma similar se justifiquen o demuestren <span class="hl2">por separado para cada indicación</span> declarada</li>
+</ul>
+<div class="mnem">La extrapolación se concede caso por caso y con justificación; su concesión nunca es automática.</div>
+</div></div>
+<div class="card c-slate"><div class="card-header">✅ Fabricación y farmacovigilancia</div><div class="card-body">
+<div class="kv"><span class="k">Fabricación</span><span class="v">cumplimiento de las <b>Normas de Correcta Fabricación (NCF)</b>; el <span class="hl">Anexo 2</span> de EudraLex recoge las disposiciones propias de las sustancias activas biológicas y los medicamentos biológicos de uso humano</span></div>
+<div class="kv"><span class="k">Farmacovig.</span><span class="v">identificar con claridad el medicamento biológico objeto de una notificación de sospecha de reacción adversa por su <b>nombre comercial</b> y su <b>número de lote</b></span></div>
+</div></div>
+<div class="full card c-rose"><div class="card-header">🔄 Intercambiabilidad, intercambio y sustitución</div><div class="card-body">
+  La <b>intercambiabilidad</b> es la posibilidad de reemplazar un medicamento por otro de igual efecto clínico esperado: la referencia por el biosimilar, a la inversa, o un biosimilar por otro equivalente. La guía informativa de la EMA para profesionales sanitarios distingue sus dos formas.
+  <table class="via-table">
+<tr><th>Forma</th><th>Qué es</th><th>Quién decide</th></tr>
+<tr><td><b>Intercambio</b></td><td>cambio de un medicamento por el otro a lo largo del tratamiento</td><td><span class="hl">Prescriptor</span></td></tr>
+<tr><td><b>Sustitución</b></td><td>cambio automático en el acto de dispensación, sin consultar al prescriptor</td><td><span class="hl2">Farmacia</span></td></tr>
+</table>
+<ul>
+<li><b>Plano europeo</b>: la declaración conjunta de la EMA y los <b>Jefes de Agencias de Medicamentos (HMA)</b> reconoce que los biosimilares autorizados en la Unión son intercambiables con su referencia o con un biosimilar equivalente</li>
+<li><b>Alcance de la evaluación</b>: la EMA <b>no</b> emite recomendaciones de intercambiabilidad producto a producto; aplicar el intercambio o la sustitución compete a cada <span class="hl">Estado miembro</span></li>
+<li><b>Plano español</b>: el TRLGURMPS remite a las normas de sustitución e intercambiabilidad, concretadas en la <b>Orden SCO/2874/2007</b>, que declara no sustituibles sin autorización expresa del médico prescriptor a insulinas, hemoderivados, vacunas y medicamentos biotecnológicos</li>
+</ul>
+<div class="mnem">En España <span class="hl2">no hay sustitución automática</span> en la farmacia: el cambio entre referencia y biosimilar es decisión del <b>médico</b>, nunca del farmacéutico.</div>
+</div></div>
+<div class="full card c-purple"><div class="card-header">🎯 Conclusión visual</div><div class="card-body">
+<ul>
+<li>El <b>biosimilar</b> es un biológico altamente similar a uno de referencia ya autorizado en el <span class="hl">EEE</span>.</li>
+<li>Su equivalencia se prueba por un <b>ejercicio de comparabilidad escalonado</b>, no por bioequivalencia.</li>
+<li>La autorización, habitualmente <b>centralizada</b>, descansa en la referencia única, el peso de la caracterización analítica y un papel clínico <span class="hl">confirmatorio</span>.</li>
+<li>La <b>sustitución</b> queda reservada a los Estados miembros; en España exige autorización del prescriptor.</li>
+</ul>
+</div></div>
+<div class="section-divider">Anexo · Referencia frente a comparador</div>
+<div class="full card c-slate"><div class="card-header">📋 Una referencia y, en su caso, un comparador</div><div class="card-body">
+  Duda frecuente: si un ensayo se hace contra un producto de fuera del EEE, ¿hay dos medicamentos de referencia? <b>Hay una sola referencia</b> y, en algunos ensayos, un comparador distinto que debe acreditarse.
+  <table class="via-table">
+<tr><th>Papel</th><th>Qué es</th><th>Dónde se usa</th></tr>
+<tr><td>Medicamento de <b>referencia</b></td><td>uno solo; autorizado en el <b>EEE</b> con expediente completo</td><td>todo el programa de comparabilidad; <span class="hl">obligatorio</span> en calidad, con análisis en paralelo</td></tr>
+<tr><td><b>Comparador</b> extra-EEE</td><td>autorizado en un país del <b>ICH</b>, de normas equivalentes</td><td>solo <b>ciertos</b> estudios clínicos y no clínicos <i>in vivo</i></td></tr>
+</table>
+<div class="mnem">La <b>calidad</b> nunca se compara contra el comparador extra-EEE.</div>
+</div></div>
+<div class="full card c-indigo"><div class="card-header">📐 Farmacocinética del biosimilar frente a bioequivalencia del genérico</div><div class="card-body">
+  Ambos estudios se miden igual —Cmax y AUC, intervalo de confianza del <span class="hl">90 %</span> frente a un margen preestablecido— y por eso se confunden. La diferencia está en lo que el resultado permite concluir, y nace de una premisa distinta sobre la molécula.
+  <table class="via-table">
+<tr><th></th><th>Genérico</th><th>Biosimilar</th></tr>
+<tr><td><b>Molécula</b></td><td><span class="hl3">idéntica</span> a la referencia</td><td><b>no</b> idéntica: altamente similar</td></tr>
+<tr><td><b>Qué prueba</b></td><td>que la <b>exposición</b> es equivalente</td><td>si las diferencias de estructura alteran el <b>perfil de exposición</b>: absorción, distribución, aclaramiento</td></tr>
+<tr><td><b>Qué se infiere</b></td><td>exposición equivalente → <span class="hl">mismo efecto</span></td><td>nada por sí sola: es <span class="hl2">un dato más</span> del ejercicio de comparabilidad</td></tr>
+</table>
+<div class="mnem">En el genérico, pasar el margen <b>cierra</b> el expediente clínico. En el biosimilar <b>no basta</b>: una diferencia estructural relevante no queda salvada porque el intervalo caiga dentro del margen.</div>
+</div></div>
+</div>
+<p class="footer">Tema 32 ETGOA · Tercer ejercicio · Medicamentos biosimilares de uso humano: concepto y requisitos para su autorización · Esquema de repaso, ~60 min.</p>
+</body></html>

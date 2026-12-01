@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 1 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 1 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«La configuración constitucional de la sanidad en España: el derecho a la protección de la salud. Las competencias sanitarias del Estado y de las Comunidades Autónomas. Las transferencias sanitarias. Coordinación general sanitaria. El Consejo Interterritorial del Sistema Nacional de Salud.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + control de cobertura del modelo · Área: parte común del cuestionario</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título. Después analiza el <b>cuarto ejercicio</b> y comprueba si el modelo de examen permite responder a las preguntas del ámbito. Las preguntas de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+<div class="note"><b>Decisión de ámbito que conviene conocer.</b> El temario no tiene tema propio para la <b>organización sanitaria del Estado</b> —estructura del Ministerio de Sanidad y organismos que tiene adscritos—, y el triaje del tema 4 dejó expresamente aquí esas preguntas. Se asumen en este tema, porque el título nombra «las competencias sanitarias del Estado» y esos órganos son el aparato con el que se ejercen; el desarrollo va al <b>anexo</b>, que no consume el techo de palabras del cuerpo pero sí entra en la trazabilidad.</div>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene cinco apartados y de cada uno sale un eje; se añade una tarjeta de conceptos transversales. Toda pregunta del informe lleva la etiqueta del eje que toca, y el control de proporción del modelo exige que ningún eje baje del 15 % del cuerpo.</p>
+<div class="grid">
+<div class="card b"><h4>① El derecho a la protección de la salud</h4>La Constitución lo reconoce en el <b>capítulo de los principios rectores de la política social y económica</b>, no entre los derechos fundamentales: por eso <span class="hl">informa la legislación positiva, la práctica judicial y la actuación de los poderes públicos</span> y solo puede alegarse ante la jurisdicción ordinaria <span class="hl2">de acuerdo con las leyes que lo desarrollen</span>. Compete a los poderes públicos <span class="hl">organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios</span>, y la ley establece los derechos y deberes de todos. Lo que el examen pide es el texto literal de esa fórmula.</div>
+<div class="card t"><h4>② Competencias del Estado y de las comunidades autónomas</h4>El eje más preguntado. Al Estado le corresponden en exclusiva <span class="hl">sanidad exterior, bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos</span>, además de la legislación básica y el régimen económico de la Seguridad Social. Las comunidades autónomas pueden asumir <span class="hl2">sanidad e higiene</span>, y la herramienta que reparte es el <b>Estatuto de Autonomía</b>: lo no asumido queda en el Estado, cuyas normas prevalecen y son supletorias. Se suman las <b>leyes marco, orgánicas de transferencia y de armonización</b>. Aquí entra también el aparato estatal: Ministerio de Sanidad, <b>AEMPS</b>, <b>ONT</b> e <b>INGESA</b>.</div>
+<div class="card p"><h4>③ Las transferencias sanitarias</h4>El Estatuto fija <span class="hl">las bases para el traspaso de los servicios</span> y una <b>Comisión Mixta de Transferencias</b> paritaria adopta el Acuerdo, que el Gobierno aprueba por real decreto. El Acuerdo tiene una estructura constante: funciones que asume la comunidad, <span class="hl2">competencias que se reserva el Estado</span> —alta inspección, coordinación general sanitaria, relaciones sanitarias internacionales—, funciones concurrentes, valoración de cargas, bienes, personal y fecha de efectividad. Los diez traspasos del antiguo <b>INSALUD</b> surtieron efecto el <span class="hl">1 de enero de 2002</span>; el organismo residual pasó a llamarse <b>Instituto Nacional de Gestión Sanitaria</b>. Sin pregunta directa en el corpus.</div>
+<div class="card a"><h4>④ Coordinación general sanitaria</h4>La ejerce el Estado <span class="hl">fijando medios y sistemas de relación</span> para la información recíproca, la homogeneidad técnica y la acción conjunta, de modo que los actos parciales se integren en el Sistema Nacional de Salud. Su instrumento es el <b>Plan Integrado de Salud</b>, documento único que reúne planes estatales, autonómicos y conjuntos: el Consejo Interterritorial <span class="hl2">lo conoce y puede hacer observaciones</span>, y quien lo aprueba definitivamente es el <b>Gobierno</b>. La <b>Alta Inspección</b> garantiza y verifica el cumplimiento. Detrás está el régimen general de la <b>Ley 40/2015</b>: órganos de cooperación, Conferencia de Presidentes y Conferencias Sectoriales.</div>
+<div class="card r"><h4>⑤ El Consejo Interterritorial del SNS</h4>Creado por la <b>Ley General de Sanidad</b> y regulado hoy por la <b>Ley 16/2003</b>. Órgano permanente de <span class="hl">coordinación, cooperación, comunicación e información</span>. Lo forman el Ministro de Sanidad, que lo preside, y los <span class="hl2">consejeros autonómicos de sanidad</span>; la vicepresidencia la elige un consejero entre ellos y la Secretaría, órgano de soporte permanente, la propone el Ministro y la ratifica el Consejo. Sus acuerdos son <span class="hl">recomendaciones aprobadas por consenso</span>, sus funciones se agrupan en cuatro bloques y eleva <span class="hl2">memoria anual al Senado</span>. Cada dato de esta tarjeta ha sido ya un distractor.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Frontera con el <b>tema 2</b> (estructura y fundamentos de la Ley General de Sanidad y de la Ley de cohesión y calidad, derechos y deberes, ámbitos de cohesión), con el <b>tema 3</b> (Ley General de Salud Pública y profesiones sanitarias), con el <b>tema 4</b> (definición y organización territorial del Sistema Nacional de Salud, financiación, aseguramiento, cartera y niveles asistenciales) y con el <b>tema 10</b> (Componente 18 del Plan de Recuperación). De ellos se toma solo lo que este título nombra. La <b>Alta Inspección</b> se comparte con el tema 2: aquí se trata como garantía estatal del reparto competencial.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible. El tema pertenece a la <b>parte común</b>, así que la misma pregunta de ETGOA aparece en los ocho cuestionarios de área de 2022 a 2024: la cabecera lo indica y la tarjeta es única.</p>
+<h3>Eje ① · El derecho a la protección de la salud</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Q1 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a lo establecido en el Titulo I. Derechos y deberes fundamentales de la Constitución Española de 1978, compete a los poderes públicos organizar y tutelar la salud pública a través de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Instituciones privadas que recogen, analizan y evalúan la información epidemiológica</button>
+<button onclick="qz(this)">B) La creación de centros sanitarios públicos y concertados</button>
+<button data-correct="1" onclick="qz(this)">C) Medidas preventivas y de las prestaciones y servicios necesarios</button>
+<button onclick="qz(this)">D) La red estatal de vigilancia que de manera rotatoria es liderada por una Comunidad Autónoma</button>
+</div>
+<div class="qcov">Fórmula literal del mandato a los poderes públicos: medidas preventivas y prestaciones y servicios necesarios.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ② · Competencias del Estado y de las comunidades autónomas</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Q124 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La Constitución Española de 1978 establece las competencias asumibles por las Comunidades Autónomas (CC.AA.) y las exclusivas del Estado. ¿Cuáles son las competencias exclusivas del Estado en el ámbito sanitario?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Coordinación general de la sanidad y legislación farmacéutica exclusivamente</button>
+<button onclick="qz(this)">B) Todas aquellas competencias que le otorgue el Consejo Interterritorial del Sistema de Salud de manera ordinaria</button>
+<button data-correct="1" onclick="qz(this)">C) Sanidad Exterior, Bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos</button>
+<button onclick="qz(this)">D) Sanidad Exterior, Coordinación del INGESA y legislación sobre productos farmacéuticos</button>
+</div>
+<div class="qcov">Las tres materias sanitarias reservadas en exclusiva al Estado, con el INGESA como distractor.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Q9 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Conforme al artículo 148.1 de la Constitución Española, las Comunidades Autónomas podrán asumir competencias en las siguientes materias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Control del espacio aéreo, tránsito y transporte aéreo</button>
+<button onclick="qz(this)">B) Marina mercante y abanderamiento de buques</button>
+<button onclick="qz(this)">C) Sanidad Exterior</button>
+<button data-correct="1" onclick="qz(this)">D) Ordenación del territorio, urbanismo y vivienda</button>
+</div>
+<div class="qcov">Materias que las comunidades autónomas pueden asumir frente a las exclusivas del Estado.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Q8 · Garantías <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según el artículo 148 de la Constitución Española de 1978 las comunidades autónomas podrán asumir competencias en las siguientes materias:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Sanidad e higiene</button>
+<button onclick="qz(this)">B) Sanidad exterior</button>
+<button onclick="qz(this)">C) Legislación sobre productos farmacéuticos</button>
+<button onclick="qz(this)">D) Bases y coordinación general de la sanidad</button>
+</div>
+<div class="qcov">Misma lista, ahora con tres distractores tomados de la competencia exclusiva estatal en sanidad.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Q7 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la distribución de competencias entre el Estado y cada Comunidad Autónoma:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La herramienta fundamental de distribución de competencias entre el Estado y cada Comunidad Autónoma es el correspondiente Estatuto de Autonomía</button>
+<button onclick="qz(this)">B) Las competencias concurrentes son aquellas cuya titularidad vetaría a los otros sujetos para su ejercicio</button>
+<button onclick="qz(this)">C) Las Comunidades Autónomas tienen competencia exclusiva sobre el fomento y coordinación general de la investigación científica y técnica</button>
+<button onclick="qz(this)">D) Las Comunidades Autónomas no son competentes en la inspección de oficinas de farmacia y servicios de farmacia hospitalaria</button>
+</div>
+<div class="qcov">El Estatuto de Autonomía como herramienta de reparto; competencias concurrentes y compartidas.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Q31 · Garantías <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según la Constitución Española de 1978:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Estado tiene competencia en el control sanitario de los cementerios municipales</button>
+<button data-correct="1" onclick="qz(this)">B) Las comunidades autónomas tienen competencia en la gestión en materia de protección del medio ambiente</button>
+<button onclick="qz(this)">C) El Estado tiene competencia exclusiva en promoción del deporte y de la adecuada utilización del ocio</button>
+<button onclick="qz(this)">D) Las comunidades autónomas tienen las competencias en legislación básica y régimen económico de la Seguridad Social</button>
+</div>
+<div class="qcov">Reparto material más allá de la sanidad: medio ambiente, deporte, Seguridad Social y cementerios.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Q38 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De la Subsecretaria de Sanidad depende:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Dirección General de Cartera Común de Servicios del Sistema Nacional de Salud y Farmacia</button>
+<button data-correct="1" onclick="qz(this)">B) La Secretaria General Técnica</button>
+<button onclick="qz(this)">C) La Organización Nacional de Trasplantes</button>
+<button onclick="qz(this)">D) La Secretaria General de Salud Digital, Información e Innovación del SNS</button>
+</div>
+<div class="qcov">Órgano directivo que depende de la Subsecretaría de Sanidad.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Q40 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 718/2024, de 23 de julio, por el que se desarrolla la estructura orgánica básica del Ministerio de Sanidad, la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) se adscribe a la:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Secretaría de Estado de Sanidad</button>
+<button onclick="qz(this)">B) Subsecretaría de Sanidad</button>
+<button onclick="qz(this)">C) Secretaría General Técnica</button>
+<button onclick="qz(this)">D) Dirección General de Salud Pública y Equidad en Salud</button>
+</div>
+<div class="qcov">Adscripción de la Agencia Española de Medicamentos y Productos Sanitarios en la estructura vigente.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Q40 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se creó en el año 1997 como organismo autónomo adscrito al Ministerio de Sanidad</button>
+<button onclick="qz(this)">B) Se convierte en agencia estatal con el Real Decreto 1275/2011, de 16 de septiembre, por el que se crea la Agencia estatal AEMPS y se aprueba su Estatuto</button>
+<button data-correct="1" onclick="qz(this)">C) Se encuentra adscrita al Ministerio de Sanidad a través de la Dirección General de Salud Pública</button>
+<button onclick="qz(this)">D) Es responsable de garantizar, desde la perspectiva de servicio público, la calidad, seguridad, eficacia y correcta información de los medicamentos y productos sanitarios, desde su investigación hasta su utilización, en interés de la protección y promoción de la salud de las personas, de la sanidad animal y el medio ambiente</button>
+</div>
+<div class="qcov">Naturaleza, creación y adscripción de la Agencia; la falsa la sitúa bajo una dirección general.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Q38 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La organización Nacional de Trasplantes es un órgano adscrito a:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La Secretaría de Estado de Sanidad</button>
+<button onclick="qz(this)">B) La Dirección General de Salud Pública</button>
+<button onclick="qz(this)">C) El Consejo Interterritorial del Sistema Nacional de Salud</button>
+<button onclick="qz(this)">D) La Subsecretaría de Sanidad</button>
+</div>
+<div class="qcov">Órgano al que se adscribe la Organización Nacional de Trasplantes.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Q39 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Conforme al artículo 5 del Real Decreto 1825/2009, de 27 de noviembre, por el que se aprueba el Estatuto de la Organización Nacional de Trasplantes, NO es función de la Organización Nacional de Trasplantes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La actualización y gestión de las listas de espera de ámbito nacional para trasplantes de órganos tejidos y células</button>
+<button onclick="qz(this)">B) La coordinación de la obtención, distribución nacional e intercambio internacional de órganos, tejidos y células para su trasplante</button>
+<button onclick="qz(this)">C) La coordinación de la logística y transporte de equipos de profesionales de extracción y trasplante, y la de órganos, tejidos y células para trasplante</button>
+<button data-correct="1" onclick="qz(this)">D) La coordinación del control fronterizo de cadáveres para su inhumación</button>
+</div>
+<div class="qcov">Funciones de la Organización Nacional de Trasplantes; el control fronterizo de cadáveres es de sanidad exterior.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Q41 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1825/2009, de 27 de noviembre, por el que se aprueba el estatuto de la Organización Nacional de Trasplantes, NO es una función encomendada a esta organización:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La actualización y gestión de las listas de espera de ámbito tanto nacional como internacional para trasplantes de órganos, tejidos y células</button>
+<button onclick="qz(this)">B) El desarrollo y mantenimiento de los registros estatales de centros autorizados para la extracción, procesamiento e implante de órganos, tejidos y células de origen humano, para utilización en seres humanos, así como el seguimiento de dichas actividades</button>
+<button onclick="qz(this)">C) La coordinación de la información recogida en los registros de últimas voluntades de las comunidades autónomas en relación con la donación de órganos, tejidos y células para su utilización en seres humanos</button>
+<button onclick="qz(this)">D) La coordinación de la logística y transporte de equipos de profesionales de extracción y trasplante, y la de órganos, tejidos y células para trasplante</button>
+</div>
+<div class="qcov">La trampa recurrente: las listas de espera que gestiona son de ámbito nacional.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Q22 · Garantías <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según el Real Decreto 1825/2009 de 27 de noviembre, por el que se aprueba el Estatuto de la Organización Nacional de Trasplantes (ONT), NO es una función de la ONT:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La coordinación de la información recogida en los registros de últimas voluntades de las comunidades autónomas en relación con la donación de órganos, tejidos y células para su utilización en seres humanos</button>
+<button data-correct="1" onclick="qz(this)">B) La actualización y gestión de las listas de espera de ámbito nacional e internacional para trasplantes de órganos tejidos y células</button>
+<button onclick="qz(this)">C) La coordinación de la obtención, distribución nacional e intercambio internacional de órganos, tejidos y células para su trasplante</button>
+<button onclick="qz(this)">D) La coordinación de la logística y transporte de equipos de profesionales de extracción y trasplante, y la de órganos, tejidos y células para trasplante</button>
+</div>
+<div class="qcov">La misma trampa, repetida en la convocatoria siguiente.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Q40 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo al Real Decreto 1825/2009, de 27 de noviembre, por el que se aprueba el Estatuto de la Organización Nacional de Trasplantes (ONT), la confección de las memorias anuales de gestión le corresponde al:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Presidente</button>
+<button onclick="qz(this)">B) Secretario general</button>
+<button onclick="qz(this)">C) Consejo Asesor</button>
+<button data-correct="1" onclick="qz(this)">D) Director</button>
+</div>
+<div class="qcov">Reparto interno de tareas entre Presidente, Director y Consejo Asesor.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Q38 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿De quién depende la Dirección General de Salud Pública del Ministerio de Sanidad?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Del Gabinete del Ministro</button>
+<button data-correct="1" onclick="qz(this)">B) De la Secretaría de Estado de Sanidad</button>
+<button onclick="qz(this)">C) De la Subsecretaría de Sanidad</button>
+<button onclick="qz(this)">D) De la Secretaría General de Salud digital, información e innovación del SNS</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Q7 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes competencias en el ámbito sanitario NO es exclusiva del Estado:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El establecimiento de normas que fijen las condiciones y requisitos mínimos en materia sanitaria</button>
+<button onclick="qz(this)">B) Aquellas que se realicen en materia de vigilancia y control de los posibles riesgos para la salud derivados de la importación, exportación o tránsito de mercancías y del tráfico internacional de viajeros</button>
+<button data-correct="1" onclick="qz(this)">C) La ejecución de la legislación en materia de productos farmacéuticos</button>
+<button onclick="qz(this)">D) Las relaciones y acuerdos sanitarios internacionales, en materia de control epidemiológico; lucha contra las enfermedades transmisibles; conservación de un medio ambiente saludable; elaboración y puesta en práctica de normativas internacionales e investigación biomédica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q38 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Qué órgano directivo NO depende de la Secretaría de Estado de Sanidad?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Dirección General de Salud Pública</button>
+<button data-correct="1" onclick="qz(this)">B) La Dirección General de Salud Digital y Sistema de Información del SNS</button>
+<button onclick="qz(this)">C) La Delegación del Gobierno para el Plan Nacional sobre Drogas</button>
+<button onclick="qz(this)">D) La Dirección General de Ordenación Profesional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q2 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Conforme a la Constitución Española de 1978, el Estado NO tiene competencia exclusiva en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sanidad exterior</button>
+<button onclick="qz(this)">B) Bases y coordinación general de la sanidad</button>
+<button onclick="qz(this)">C) Legislación sobre productos sanitarios</button>
+<button data-correct="1" onclick="qz(this)">D) Distribución de medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Las transferencias sanitarias</h3>
+<p class="legend">Sin pregunta directa en el corpus de ETGOA. Las transferencias aparecen dentro de otras preguntas: la cláusula de transferencia o delegación por ley orgánica y la responsabilidad financiera «de conformidad con los acuerdos de transferencias», que pertenece al tema 4. Es un eje que el tercer ejercicio puede pedir y el primero todavía no ha preguntado.</p>
+<h3>Eje ④ · Coordinación general sanitaria</h3>
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Q15 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El artículo 148 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, prevé que las Conferencias Sectoriales pueden ejercer funciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De consulta a las Comunidades Autónomas sobre su ejecución, en su ámbito territorial, de lo exigido por una ley ordinaria</button>
+<button onclick="qz(this)">B) De cooperación entre Administraciones Públicas entre sí o con entidades sujetas a derecho privado</button>
+<button data-correct="1" onclick="qz(this)">C) Consultivas, decisorias o de coordinación orientadas a alcanzar acuerdos sobre materias comunes</button>
+<button onclick="qz(this)">D) De colaboración con los Municipios y Diputaciones Provinciales cuando se encuentren en una situación de emergencia</button>
+</div>
+<div class="qcov">Funciones de las Conferencias Sectoriales como órgano tipo de cooperación entre administraciones.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Q18 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Qué órgano NO está incluido en las “Técnicas orgánicas de cooperación” según la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Conferencia de Presidentes</button>
+<button onclick="qz(this)">B) Las Conferencias Sectoriales</button>
+<button onclick="qz(this)">C) Las Comisiones Bilaterales de Cooperación</button>
+<button data-correct="1" onclick="qz(this)">D) Los Consorcios</button>
+</div>
+<div class="qcov">Catálogo de técnicas orgánicas de cooperación; el consorcio es una técnica de colaboración, no un órgano de cooperación.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<h3>Eje ⑤ · El Consejo Interterritorial del Sistema Nacional de Salud</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Q31 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el Consejo Interterritorial del Sistema Nacional de Salud, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fue creado por la Ley 14/1986, de 25 de abril, General de Sanidad</button>
+<button onclick="qz(this)">B) Se regula en la Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud</button>
+<button onclick="qz(this)">C) Es un órgano permanente de coordinación de los servicios de salud y la Administración del Estado</button>
+<button data-correct="1" onclick="qz(this)">D) Está constituido por el Ministro de Sanidad y por los Presidentes autonómicos</button>
+</div>
+<div class="qcov">Norma que lo creó, norma que lo regula, naturaleza y composición.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Q31 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA. La Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud establece, en su artículo 71, que el Consejo Interterritorial del Sistema Nacional de Salud (SNS) conocerá, debatirá y, en su caso, emitirá recomendaciones sobre materias en relación con funciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De cooperación entre el Estado y las comunidades autónomas</button>
+<button onclick="qz(this)">B) De asesoramiento, planificación y evaluación en el SNS</button>
+<button onclick="qz(this)">C) Esenciales en la configuración del SNS</button>
+<button data-correct="1" onclick="qz(this)">D) De supervisión de la adecuación entre los planes y programas sanitarios de las Comunidades Autónomas y los objetivos de carácter general establecidos por el Estado</button>
+</div>
+<div class="qcov">Los cuatro bloques de funciones; la opción falsa describe una función de la Alta Inspección.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Q31 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según la Ley 16/2003, de 28 de mayo, de Cohesión y Calidad del Sistema nacional de salud, en lo referente al Consejo interterritorial del Sistema nacional de salud (CISNS):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los acuerdos del Consejo se plasmarán a través de recomendaciones que se aprobarán, en su caso, por consenso</button>
+<button onclick="qz(this)">B) Contará con una Secretaría, órgano de soporte permanente del Consejo</button>
+<button data-correct="1" onclick="qz(this)">C) La vicepresidencia la desempeñará un titular propuesto por la Ministra de Sanidad y será ratificado por el mismo Consejo</button>
+<button onclick="qz(this)">D) El CISNS elevará anualmente una memoria de las actividades desarrolladas al Senado</button>
+</div>
+<div class="qcov">Acuerdos por consenso, Secretaría, vicepresidencia y memoria anual al Senado.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Q32 · Garantías <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según la Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El capítulo I desarrolla el objeto, composición y funciones del Consejo Interterritorial del Sistema Nacional de Salud (CISNS)</button>
+<button data-correct="1" onclick="qz(this)">B) Corresponde a la Alta Inspección supervisar la adecuación entre los planes y programas sanitarios de las comunidades autónomas</button>
+<button onclick="qz(this)">C) El CISNS está constituido por el Ministro de Sanidad y Consumo, que ostentará su presidencia, y por los Delegados de Gobierno de las comunidades autónomas</button>
+<button onclick="qz(this)">D) El CISNS elaborará una memoria anual sobre el funcionamiento del sistema que deberá ser aprobada por la Alta Inspección del SNS</button>
+</div>
+<div class="qcov">Alta Inspección y Consejo Interterritorial en la misma pregunta: quién supervisa y quién debate la memoria.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q31 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto al Consejo Interterritorial del Sistema Nacional de Salud:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fue creado por la Ley 14/1986, de 25 de abril, General de Sanidad, como órgano coordinador entre las comunidades autónomas y la Administración General del Estado</button>
+<button data-correct="1" onclick="qz(this)">B) Autoriza la cartera común suplementaria del Sistema Nacional de Salud</button>
+<button onclick="qz(this)">C) Elevará una memoria anual de actividades al Senado</button>
+<button onclick="qz(this)">D) De él depende el Comité Consultivo, a través del que se hace efectiva la participación social en el Sistema Nacional de Salud</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Calibración y tabla de reparto por tema (regla del dueño)</h3>
+<p>Las preguntas del barrido que no miden este título se listan con el tema que las posee y con el veredicto de si aquel modelo las cubre. No se resuelven aquí. La calibración es sencilla en este tema: al ser de <b>parte común</b>, sus preguntas están en las posiciones bajas del cuestionario (1 a 15) y en la treintena de sanidad, y el ruido procede de los enunciados técnicos que nombran a las comunidades autónomas como autoridad competente.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td>2022 · Q34 · 2024 · Q32 · 2024 · Q35 (ocho áreas cada una) · 2022A · Q31 · 2025 Garantías · Q34</td><td><b>4</b> (Sistema Nacional de Salud: organización, aseguramiento, cartera)</td><td><span class="tag core">CUBIERTA</span></td><td>Composición del SNS, Áreas de Salud, reconocimiento del derecho a la asistencia, modalidades de la cartera común y participación autonómica en su actualización. Aquí el Consejo Interterritorial aparece solo como órgano que acuerda la cartera</td></tr>
+<tr><td>2022 · Q32 · 2023 · Q32 (ocho áreas cada una)</td><td><b>2</b> (Ley General de Sanidad: estructura y fundamentos)</td><td><span class="tag core">CUBIERTA</span></td><td>Deberes de los ciudadanos y facultades del personal inspector; el ámbito de cohesión y la definición del Consejo se tratan allí desde la ley, no desde el reparto competencial</td></tr>
+<tr><td>2022 · Q33 · 2024 · Q33 (ocho áreas cada una) · 2025 Garantías · Q33</td><td><b>3</b> (Ley General de Salud Pública y profesiones sanitarias)</td><td><span class="tag core">CUBIERTA</span></td><td>Actuaciones de salud pública, calendario único y Agencia Estatal de Salud Pública</td></tr>
+<tr><td>2022A · Q46 (ocho áreas)</td><td><b>10</b> (Componente 18 del Plan de Recuperación)</td><td><span class="tag core">CUBIERTA</span></td><td>Reformas del Componente 18; el barrido la trae por «Consejo Interterritorial» y «cohesión»</td></tr>
+<tr><td>2022 · Q37 (ocho áreas)</td><td><b>6</b> (defensa de consumidores y usuarios)</td><td><span class="tag gap">SIN MODELO</span></td><td>Competencias de las administraciones públicas en materia de consumo: reparto competencial, pero de otro título</td></tr>
+<tr><td>2023 · Q41 (ocho áreas)</td><td>Sin tema propio en el temario (Estatuto de la AEMPS)</td><td><span class="tag gap">NO LA CUBRE</span></td><td>Catálogo de competencias de la Agencia. Este tema asume su <b>adscripción</b> orgánica, no su elenco de funciones; los temas 54, 60, 78 y 90 citan el estatuto para materias concretas</td></tr>
+<tr><td>2022 · Q104 · 2022A · Q83 · 2024 · Q104 (ocho áreas cada una)</td><td><b>64</b> (vacunas de los calendarios)</td><td><span class="tag core">EN SU TRIAJE</span> como prioritarias</td><td>Calendario común de vacunación: el barrido las trae por «Consejo Interterritorial»</td></tr>
+<tr><td>2024 · Q16 (ocho áreas)</td><td>Parte común sin tema propio (organización territorial del Estado y Unión Europea)</td><td>—</td><td>Delegados del Gobierno en las comunidades autónomas y competencias exclusivas de la Unión: reparto competencial ajeno a la sanidad</td></tr>
+<tr><td>2022 · Q1, Q6, Q8, Q121 · 2022A · Q6, Q16 · 2023 · Q1, Q2, Q7, Q8, Q9, Q10 · 2024 · Q1, Q3, Q7, Q8, Q14, Q17 · 2025 Garantías · Q1 a Q5, Q9, Q122, Q123 a 3, 2023·14, 2024·1 a 4, 2024·7, 2024·14, 2024E·1, 2024E·3, 2024E·4, 2024E·10, 2024E·15, 2025·1, 2025·6, 2025·13, 2025·16, 2025·17</td><td>Parte común sin tema propio (Constitución no sanitaria, Gobierno, presupuestos, régimen jurídico)</td><td>—</td><td>Corona, Cortes, Poder Judicial, decretos-leyes y decretos legislativos, función pública, transparencia, estabilidad presupuestaria, violencia de género: el barrido los trae por «Constitución Española» y «Consejo de Ministros»</td></tr>
+<tr><td>2022 · Q59, Q60, Q75, Q85, Q94, Q99, Q103, Q106, Q117, Q119 · 2022A · Q54, Q56, Q68, Q83, Q102, Q106, Q110, Q116, Q118 · 2023 · Q42, Q52, Q53, Q56, Q66, Q86, Q116, Q117 · 2024 · Q42, Q51, Q56, Q67, Q76, Q79, Q91, Q94, Q97, Q103, Q111, Q117, Q118 · 2025 Garantías · Q21, Q86, Q101, Q126</td><td>Sus áreas propias (farmacovigilancia, biocidas, cosméticos, productos sanitarios, medicamentos veterinarios, laboratorios, terapia génica)</td><td>—</td><td>Falsos amigos del barrido: «comunidades autónomas» como autoridad competente en un procedimiento técnico, «transferencia» de genes o de un método analítico, «protección de la salud» como finalidad de un reglamento europeo, «sanidad exterior» en una red de alerta</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Los treinta casos cargados en la base del cuarto ejercicio se recorrieron con los términos competencia, Constitución, Interterritorial, comunidad autónoma, coordinación, alta inspección, transferencia, traspaso y Estatuto de Autonomía. Hay <b>un único acierto</b>: en Evaluación de Sustancias de 2024, una pregunta plantea que la autoridad competente de una comunidad autónoma se dirija al Ministerio de Sanidad para pedir un uso excepcional de un biocida ante un problema de salud pública. El reparto competencial es ahí el telón de fondo del supuesto, y la respuesta se resuelve con la normativa de biocidas, que pertenece a otro tema.</p>
+<div class="note"><b>Veredicto.</b> El tema <b>no plantea sub-preguntas propias en el cuarto ejercicio</b>. Es coherente con su naturaleza de tema de <b>parte común</b>, que se examina en el primer ejercicio y, como tema del programa, en el tercero. Lo que sí conviene tener disponible para cualquier caso práctico es el reparto competencial: qué decide el Estado, qué ejecuta la comunidad autónoma y por qué cauce se coordinan.</div>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<div class="note"><b>Sin materia.</b> El mapa de la parte 3 no encontró sub-preguntas del cuarto ejercicio sobre configuración constitucional, reparto competencial, transferencias, coordinación general o Consejo Interterritorial, de modo que esta parte queda sin contenido por la naturaleza del tema y no por omisión. El control de cobertura del cuarto ejercicio decae por el mismo motivo. Si una convocatoria futura planteara, por ejemplo, que una comunidad autónoma pidiera al Ministerio de Sanidad una medida excepcional ante un riesgo sanitario, el fundamento estaría en el reparto competencial de la Constitución, en las actuaciones que la Ley General de Sanidad reserva al Estado y en la declaración de actuaciones coordinadas a través del Consejo Interterritorial, todos desarrollados en el modelo.</div>
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo verificado (2.992 palabras de cuerpo y un anexo de 297).</p>
+<table>
+<thead><tr><th>Eje</th><th>Pregunta</th><th>Veredicto</th><th>Dónde se responde en el modelo</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022A · Q1 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Caja de definición del derecho a la protección de la salud, con la fórmula literal de las medidas preventivas y las prestaciones y servicios necesarios</td></tr>
+<tr><td>②</td><td>2022A · Q124 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 2.1, «título sanitario»: sanidad exterior, bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos</td></tr>
+<tr><td>②</td><td>2022A · Q9 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span> · se añadió</td><td>Lista de materias asumibles del apartado 2.1. La opción correcta —ordenación del territorio, urbanismo y vivienda— no figuraba y <b>se incorporó a esa lista</b>, comprimiendo el párrafo siguiente para no crecer</td></tr>
+<tr><td>②</td><td>2025 Garantías · Q8 <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>Misma lista: sanidad e higiene es asumible; sanidad exterior, bases y coordinación general y legislación farmacéutica son estatales</td></tr>
+<tr><td>②</td><td>2022 · Q7 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Caja de definición del Estatuto de Autonomía como norma de reparto, y regla de cierre de la cláusula residual</td></tr>
+<tr><td>②</td><td>2025 Garantías · Q31 <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>Materias asumibles (medio ambiente, deporte y ocio) en el apartado 2.1, título de Seguridad Social en el mismo apartado y cementerios entre las responsabilidades municipales del 2.2</td></tr>
+<tr><td>②</td><td>  <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>Triple regla de cierre y leyes orgánicas de transferencia o delegación del apartado 2.1, que desmienten la opción sobre las materias atribuidas expresamente al Estado</td></tr>
+<tr><td>②</td><td>2022 · Q38 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: de la Subsecretaría de Sanidad depende la Secretaría General Técnica</td></tr>
+<tr><td>②</td><td>2024 · Q40 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la Agencia se adscribe a la Secretaría de Estado de Sanidad</td></tr>
+<tr><td>②</td><td>2022 · Q40 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la adscripción a la Secretaría de Estado desmiente la opción que la sitúa bajo una dirección general</td></tr>
+<tr><td>②</td><td>2022A · Q38 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la Organización Nacional de Trasplantes se adscribe a la Secretaría de Estado de Sanidad</td></tr>
+<tr><td>②</td><td>2022 · Q39 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la lista de funciones incluye los tres distractores y excluye el control fronterizo de cadáveres</td></tr>
+<tr><td>②</td><td>2024 · Q41 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: las listas de espera que gestiona son de ámbito nacional</td></tr>
+<tr><td>②</td><td>2025 Garantías · Q22 <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>Mismo pasaje del anexo</td></tr>
+<tr><td>②</td><td>2023 · Q40 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la confección de las memorias anuales de gestión corresponde al Director</td></tr>
+<tr><td>②</td><td> </td><td><span class="tag core">CUBIERTA</span></td><td>Anexo: la Dirección General de Cartera Común de Servicios del Sistema Nacional de Salud y Farmacia dirige la política farmacéutica</td></tr>
+<tr><td>④</td><td> </td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4.1: el Consejo conoce el Plan Integrado y hace observaciones; la aprobación definitiva corresponde al Gobierno</td></tr>
+<tr><td>④</td><td>2023 · Q15 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4.3: las Conferencias Sectoriales ejercen funciones consultivas, decisorias o de coordinación</td></tr>
+<tr><td>④</td><td>2024 · Q18 (ocho áreas) <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4.3: la lista de órganos de cooperación es cerrada y el consorcio no figura en ella</td></tr>
+<tr><td>④</td><td> </td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4.3: la composición de la Conferencia de Presidentes y la de las Conferencias Sectoriales aparecen separadas, que es lo que la opción falsa mezcla</td></tr>
+<tr><td>⑤</td><td>2023 · Q31 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartados 5 y 5.1: creación por la Ley General de Sanidad, regulación por la Ley de cohesión y calidad y composición con los consejeros autonómicos</td></tr>
+<tr><td>④⑤</td><td>2022 · Q31 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 5.2 (los cuatro bloques de funciones) frente al 4.2, donde supervisar la adecuación de los planes figura como función de la Alta Inspección</td></tr>
+<tr><td>⑤</td><td>2024 · Q31 (ocho áreas) <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartados 5.1 y 5.3: la vicepresidencia la eligen los consejeros y es la Secretaría la que propone el Ministro y ratifica el Consejo</td></tr>
+<tr><td>④⑤</td><td>2025 Garantías · Q32 <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>Apartado 4.2, primera función de la Alta Inspección, y 5.1, que desmiente la composición con Delegados del Gobierno</td></tr>
+<tr><td>⑤</td><td> </td><td><span class="tag core">CUBIERTA</span></td><td>Apartados 5.1 y 5.3: acuerdos por consenso, memoria anual al Senado e incorporación de otros representantes</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 25 preguntas del ámbito, 25 cubiertas. Una obligó a añadir contenido —la lista de materias asumibles del apartado 2.1—, y el añadido se compensó comprimiendo el párrafo siguiente, de modo que el cuerpo no creció. Ninguna se descarta y ningún veredicto es «cubierta por eliminación».</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente fuera de este tema</h4>
+<ul>
+<li><b>Sin tema dueño en el temario</b>: el <b>catálogo de competencias de la Agencia Española de Medicamentos y Productos Sanitarios</b> (2023·Q41, ocho áreas). Este tema asume la adscripción orgánica de la Agencia, no su elenco de funciones; los temas 54, 60, 78 y 90 citan su estatuto solo para materias concretas. Conviene decidir un dueño.</li>
+<li><b>Tema 6</b> (sin modelo): competencias de las administraciones públicas en materia de consumo (2022·Q37, ocho áreas).</li>
+<li><b>Parte común sin tema propio</b>: la organización periférica del Estado —Delegados del Gobierno en las comunidades autónomas (2024·Q16, ocho áreas)— y el bloque constitucional no sanitario (Corona, Cortes, Poder Judicial, decretos-leyes, función pública), que suman más de treinta preguntas entre las dos oposiciones y no caen bajo ningún título del temario.</li>
+<li><b>Temas 2, 3, 4 y 10</b>: sus modelos cubren lo que la tabla de reparto les atribuye, comprobado apartado por apartado. No se detecta laguna en ellos.</li>
+</ul></div>
+<div class="note"><b>Deslinde con los temas 2, 3 y 4.</b> Este tema desarrolla el reparto del poder sanitario: el derecho constitucional y su régimen de garantía, los títulos competenciales, el procedimiento de traspaso, la coordinación general con sus planes y su Alta Inspección, y el Consejo Interterritorial como órgano. La estructura y los fundamentos de la Ley General de Sanidad y de la Ley de cohesión y calidad, con los derechos y deberes de los ciudadanos y los ámbitos de cohesión, quedan para el tema 2; la Ley General de Salud Pública y las profesiones sanitarias, para el 3; y la definición del Sistema Nacional de Salud, su organización territorial, la financiación, el aseguramiento, la cartera y los niveles asistenciales, para el 4. La <b>Alta Inspección</b> aparece en los temas 1 y 2: allí como pieza de la Ley de cohesión, aquí como garantía estatal del reparto competencial.</div>
+<div class="note"><b>Nota de verificación.</b> <code> 1</code> cierra con un único aviso: el cotejo automático PDF ↔ <code>.tex</code> da una desviación del 6,3 %. Procede de los rótulos de las ocho cajas de definición, del encabezado repetido en las cinco páginas y del bloque de título, que el PDF cuenta y el <code>.tex</code> no. El PDF se revisó página a página: no hay líneas cortadas ni cajas sin compilar.</div>
+<div class="src">Ley 14/1986, General de Sanidad; Ley 16/2003, de cohesión y calidad del Sistema Nacional de Salud; Ley 40/2015, de Régimen Jurídico del Sector Público; Real Decreto 1473/2001, de traspaso a La Rioja de las funciones y servicios del Instituto Nacional de la Salud; Real Decreto 840/2002, de estructura del Ministerio de Sanidad y Consumo; Real Decreto 718/2024, de estructura orgánica básica del Ministerio de Sanidad; Real Decreto 1825/2009, Estatuto de la Organización Nacional de Trasplantes.</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

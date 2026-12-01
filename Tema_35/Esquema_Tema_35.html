@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema — Tema 35</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .card-body p { margin-bottom: 6px; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+</head>
+<body>
+<h1>🧪 Tema 35 — Toxicidad a dosis única y a dosis repetida</h1>
+<p class="subtitle">Evaluación de la toxicidad a dosis única y repetida de medicamentos de uso humano · Diseño de los estudios y duración de estos para la autorización y el registro de medicamentos de uso humano · Margen de seguridad</p>
+<div class="flow-bar">
+<span class="flow-step">Marco y encuadre · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Dosis única · 10'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Diseño de la dosis repetida · 15'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Duración · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Margen de seguridad · 13'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 3'</span>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_35.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 y EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test y casos prácticos</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate">
+<div class="card-header">🎯 Marco normativo, finalidad y encuadre documental</div>
+<div class="card-body">
+<div class="kv"><span class="k">España</span><span class="v"><span class="hl">Real Decreto Legislativo 1/2015</span>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS): exige toxicidad aguda y crónica, bajo Buenas Prácticas de Laboratorio (BPL) y proporcionadas a la duración prevista del tratamiento</span></div>
+<div class="kv"><span class="k">Unión Europea</span><span class="v"><span class="hl">Directiva 2001/83/CE</span>, código comunitario sobre medicamentos para uso humano: pruebas preclínicas del expediente · <span class="hl">Reglamento (UE) 536/2014</span>, sobre ensayos clínicos: las mismas en el expediente del medicamento en investigación (IMPD)</span></div>
+<div class="kv"><span class="k">Guía rectora</span><span class="v"><span class="hl2">ICH M3(R2)</span>, del Consejo Internacional de Armonización (ICH), adoptada por la Agencia Europea de Medicamentos (EMA): estudios de seguridad no clínicos para ensayos clínicos y autorización</span></div>
+<div class="kv"><span class="k">Complementarias</span><span class="v">ICH S4 (duración de la toxicidad crónica) · ICH S6(R1) (medicamentos biotecnológicos) · ICH S3A (evaluación de la exposición sistémica) · guía EMA de toxicidad a dosis repetida (diseño)</span></div>
+<div class="kv"><span class="k">Dónde se documenta</span><span class="v">Módulo 4 del Documento Técnico Común (DTC/CTD), apartado 4.2.3 Toxicología: <b>4.2.3.1</b> dosis única · <b>4.2.3.2</b> dosis repetida con su toxicocinética · <b>4.2.3.7</b> otros estudios. Visión de conjunto y resúmenes en el Módulo 2 (2.4 y 2.6); en el ensayo clínico, el IMPD sigue ese mismo formato</span></div>
+<div class="kv"><span class="k">Calidad y 3R</span><span class="v">Estudios pivotales bajo <span class="hl3">BPL</span>; principio de las <span class="hl3">3R</span>: reemplazo, reducción y refinamiento</span></div>
+<p style="margin-top:6px">Finalidad cuádruple de la evaluación toxicológica no clínica:</p>
+<ul>
+<li><b>Perfil de seguridad:</b> caracterizar el del candidato.</li>
+<li><b>Órganos diana:</b> identificar los que resultan afectados.</li>
+<li><b>Relaciones dosis-respuesta:</b> definirlas junto con las de exposición-respuesta.</li>
+<li><b>Margen de seguridad:</b> establecerlo frente a la exposición clínica prevista.</li>
+</ul>
+<div class="mnem"><b>Jerarquía de fuentes:</b> la <b>obligación</b> nace de la ley (TRLGURMPS, Directiva 2001/83/CE, Reglamento 536/2014); el <b>cómo</b> técnico lo fija el marco armonizado (guías ICH adoptadas por la EMA).</div>
+</div>
+</div>
+<div class="section-divider">1 · Toxicidad a dosis única (aguda)</div>
+<div class="card c-blue">
+<div class="card-header">💉 Concepto y fuente actual del dato</div>
+<div class="card-body">
+<ul>
+<li><b>Definición:</b> efectos adversos de <span class="hl">una sola exposición</span> —una administración, o varias dentro de <span class="hl">24 h</span>—, seguida de un período de observación.</li>
+<li><b>Sentido de «única»:</b> cada animal recibe el fármaco una sola vez; siempre se comparan varios niveles de dosis en grupos distintos.</li>
+<li><b>Qué se busca:</b> órganos diana, signos clínicos y <b>dosis tolerada</b>.</li>
+<li><b>Origen histórico:</b> un estudio dedicado, en dos especies de mamífero y por dos vías, la clínica y una parenteral.</li>
+<li><b>Enfoque actual:</b> ICH M3(R2) suprime ese estudio y rescata el dato de los <span class="hl2">estudios de selección de dosis</span> —escalada hasta la dosis máxima tolerada (MTD) y búsqueda del rango de dosis—, que ya administran dosis altas.</li>
+</ul>
+<p style="margin-top:6px">Tres consecuencias de ese cambio de fuente:</p>
+<ul>
+<li><b>Especies:</b> las del programa general de toxicidad, <span class="hl">un roedor y un no roedor</span>.</li>
+<li><b>Vía de administración:</b> basta la prevista en humanos, oral o intravenosa, sin repetir por una segunda vía parenteral.</li>
+<li><b>Régimen de calidad:</b> admite ser <span class="hl2">no-BPL</span> siempre que los estudios formales o pivotales de dosis repetida que respaldan la administración clínica sí cumplan BPL.</li>
+</ul>
+<div class="mnem"><b>Regla:</b> el dato agudo de hoy sale de la <b>escalada</b> y del <b>rango</b>, en <b>roedor y no roedor</b>, por la <b>vía clínica</b> y sin exigencia de BPL.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">☠ Letalidad, sobredosis y momento de disponer del dato</div>
+<div class="card-body">
+<div class="kv"><span class="k">Criterio clásico</span><span class="v"><b>DL<sub>50</sub></b>, dosis letal 50: la que causa la muerte del <span class="hl2">50 %</span> de los animales, con sacrificio de un gran número de ellos</span></div>
+<div class="kv"><span class="k">Criterio actual</span><span class="v">La letalidad queda fuera de los objetivos previstos del estudio, en coherencia con las <span class="hl3">3R</span></span></div>
+<div class="kv"><span class="k">Utilidad que se mantiene</span><span class="v">Predecir las consecuencias de una <span class="hl">sobredosis humana</span></span></div>
+<div class="kv"><span class="k">Momento</span><span class="v">Disponible para apoyar la <b>fase III</b>; evaluación temprana en indicaciones con mayor riesgo de sobredosis</span></div>
+<div class="pill-row">
+<span class="tag rose">depresión</span><span class="tag rose">dolor</span><span class="tag rose">demencia</span><span class="tag">ensayos ambulatorios</span>
+</div>
+<div class="mnem"><b>Lo que desaparece es el objetivo de matar animales, no el dato agudo:</b> se conserva la información de dosis alta, y con ella la predicción de la sobredosis y el apoyo a la fase III.</div>
+</div>
+</div>
+<div class="section-divider">2 · Diseño de los estudios de toxicidad a dosis repetida</div>
+<div class="card c-teal">
+<div class="card-header">🧬 Especies, vía, frecuencia y niveles de dosis</div>
+<div class="card-body">
+<p>Cuatro objetivos: toxicidad acumulativa, órganos diana, reversibilidad de los efectos y relación con la exposición sistémica. El diseño sigue la guía EMA de toxicidad a dosis repetida, coherente con ICH M3(R2).</p>
+<div class="kv"><span class="k">Especies</span><span class="v"><span class="hl">Dos mamíferos, uno de ellos no roedor</span> (rata; perro o primate no humano); una sola especie cuando se justifica adecuadamente</span></div>
+<div class="kv"><span class="k">Criterio de elección</span><span class="v">Sensible al efecto farmacodinámico y metabólicamente representativa del humano</span></div>
+<div class="kv"><span class="k">Vía</span><span class="v">La misma prevista para humanos, con otras vías admisibles si se justifican</span></div>
+<div class="kv"><span class="k">Frecuencia</span><span class="v">Caso por caso según el régimen posológico clínico previsto, de modo que se reproduzca la pauta clínica; <span class="hl2">la administración diaria no es obligada</span></span></div>
+<div class="kv"><span class="k">Sexos</span><span class="v">Ambos</span></div>
+<div class="kv"><span class="k">Toxicocinética</span><span class="v">Integrada (<b>ICH S3A</b>) para relacionar dosis y exposición: AUC y Cmax</span></div>
+<p style="margin-top:6px">Un grupo control y, típicamente, tres niveles de dosis, fijados de antemano a partir de los estudios de selección de dosis:</p>
+<ul>
+<li><b>Dosis baja:</b> suficiente para producir un efecto farmacodinámico o una exposición comparable a la clínica.</li>
+<li><b>Dosis intermedia:</b> normalmente la <span class="hl3">media geométrica</span> entre las otras dos.</li>
+<li><b>Dosis alta:</b> la que permite identificar la toxicidad en el órgano diana.</li>
+</ul>
+<div class="mnem"><b>«C-B-I-A»:</b> <b>C</b>ontrol, dosis <b>b</b>aja, <b>i</b>ntermedia y <b>a</b>lta. La intermedia se sitúa en la <b>media geométrica</b> entre la baja y la alta.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🩺 Qué se mide y en quién</div>
+<div class="card-body">
+<ul>
+<li><b>Vigilancia durante el estudio:</b> consumo de alimento, comportamiento, peso corporal, hematología, bioquímica clínica, análisis de orina y oftalmología; el registro electrocardiográfico se obtiene en las <span class="hl2">especies no roedoras</span>.</li>
+<li><b>A cuántos animales:</b> en las especies con pocos animales, a todos ellos y a todas las dosis; en roedores, a un <span class="hl">subgrupo por nivel de dosis</span>.</li>
+<li><b>Grupo control:</b> mismas exploraciones, con análisis de muestras de su sangre para comprobar que no ha habido contaminación con el producto en estudio.</li>
+<li><b>Examen terminal:</b> autopsia a todos los animales. La histopatología de los órganos y tejidos de la lista alcanza, en <span class="hl">no roedores</span>, a todos los animales y a todos los niveles de dosis; en <span class="hl">roedores</span>, al grupo de dosis alta y al control, y a los grupos inferiores solo en los órganos con hallazgos macroscópicos o con cambios ya detectados en la dosis alta.</li>
+</ul>
+<div class="mnem"><b>Asimetría roedor / no roedor:</b> el <b>no roedor</b> se explora entero porque hay pocos animales; en <b>roedor</b> se muestrea, y la histopatología completa se reserva a <b>dosis alta y control</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🛑 Hasta dónde subir la dosis alta</div>
+<div class="card-body">
+<p>La dosis alta se decide antes del estudio, en los estudios de selección de dosis. ICH M3(R2) aporta el criterio de parada: basta alcanzar <b>cualquiera</b> de estos techos.</p>
+<ul>
+<li><b>Dosis máxima tolerada:</b> la <span class="hl">MTD</span> que determina el estudio de escalada.</li>
+<li><b>Saturación de la exposición:</b> subir la dosis ya no aumenta proporcionalmente el AUC.</li>
+<li><b>Dosis máxima factible:</b> la <span class="hl">MFD</span>, cuando el techo lo pone la propia formulación.</li>
+<li><b>Dosis límite:</b> <span class="hl2">1000 mg/kg/día</span>, en toxicidad aguda, subcrónica y crónica.</li>
+<li><b>Margen de exposición:</b> <span class="hl2">50 veces</span> el AUC medio frente a la exposición sistémica clínica.</li>
+</ul>
+<p style="margin-top:6px">Todos ellos son criterios de <b>diseño</b>, pues fijan hasta dónde se dosifica; el margen de seguridad se calcula después, sobre el resultado.</p>
+<div class="mnem"><b>«M-M-M-1000-50»:</b> <b>M</b>TD, <b>M</b>FD, saturación (<b>m</b>eseta del AUC), límite de <b>1000</b> mg/kg/día y margen de <b>50</b> veces.<br/><b>Matiz de las 50 veces:</b> presupone una exposición clínica de referencia. Antes de la primera administración en humanos esa cifra es una <b>predicción</b> por modelización; desde la fase I se sustituye por la <b>exposición humana medida</b>.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📌 NOAEL y período de recuperación</div>
+<div class="card-body">
+<div class="kv"><span class="k">De dónde sale</span><span class="v">De comparar los hallazgos de los niveles ensayados: control, dosis baja, intermedia y alta</span></div>
+<div class="kv"><span class="k">Qué es</span><span class="v"><b>NOAEL</b> (nivel sin efecto adverso observado): la <span class="hl3">dosis más alta sin efecto adverso observable</span>, determinada en la especie animal más apropiada</span></div>
+<div class="kv"><span class="k">Para qué sirve</span><span class="v">Es el dato más relevante de estos estudios y el <span class="hl2">ancla del margen de seguridad</span></span></div>
+<div class="kv"><span class="k">Grupos satélite</span><span class="v">Animales adicionales a los que se suspende el tratamiento al terminar la dosificación y se mantienen en observación unas semanas más</span></div>
+<p style="margin-top:6px">Comparando su estado con el del final del tratamiento se valoran tres desenlaces:</p>
+<div class="trio">
+<div class="trio-box"><h4>Reversibilidad</h4>Los efectos <b>revierten</b> tras suspender la administración.</div>
+<div class="trio-box"><h4>Persistencia</h4>Los efectos <b>persisten o se agravan</b>.</div>
+<div class="trio-box"><h4>Toxicidad retardada</h4>Aparece un efecto que <b>no se había manifestado</b> durante la administración.</div>
+</div>
+<div class="mnem"><b>El NOAEL es una dosis, no una exposición.</b> El puente hacia el humano se tiende después, sobre el AUC que esa dosis produce.</div>
+</div>
+</div>
+<div class="section-divider">3 · Duración de los estudios</div>
+<div class="card c-purple full">
+<div class="card-header">⏳ Duración recomendada de los estudios de dosis repetida (ICH M3(R2))</div>
+<div class="card-body">
+<p><b>Principio general:</b> la duración de los estudios de toxicidad animal en dos especies de mamíferos, una de ellas no roedora, iguala o supera la duración de los ensayos clínicos en humanos, hasta la duración máxima recomendada.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>Tabla 1 — para apoyar ensayos clínicos</h4>
+<table class="via-table">
+<tr><th>Duración del ensayo clínico</th><th>Roedor</th><th>No roedor</th></tr>
+<tr><td>Hasta 2 semanas</td><td>2 semanas</td><td>2 semanas</td></tr>
+<tr><td>2 semanas – 6 meses</td><td>Igual al ensayo</td><td>Igual al ensayo</td></tr>
+<tr><td>Más de 6 meses</td><td><span class="hl">6 meses</span></td><td><span class="hl">9 meses</span></td></tr>
+</table>
+</div>
+<div class="duo-box">
+<h4>Tabla 2 — para autorización y registro</h4>
+<table class="via-table">
+<tr><th>Tratamiento indicado</th><th>Roedor</th><th>No roedor</th></tr>
+<tr><td>Hasta 2 semanas</td><td>1 mes</td><td>1 mes</td></tr>
+<tr><td>Más de 2 semanas y hasta 1 mes</td><td>3 meses</td><td>3 meses</td></tr>
+<tr><td>Más de 1 y hasta 3 meses</td><td>6 meses</td><td>6 meses</td></tr>
+<tr><td>Más de 3 meses</td><td><span class="hl">6 meses</span></td><td><span class="hl">9 meses</span></td></tr>
+</table>
+</div>
+</div>
+<div class="kv" style="margin-top:8px"><span class="k">Matiz de la UE</span><span class="v">Se aceptan <span class="hl2">6 meses en no roedor</span> para respaldar la administración clínica prolongada</span></div>
+<div class="kv"><span class="k">Armonización ICH S4</span><span class="v">La toxicidad crónica se fijó en <span class="hl">6 meses en roedor</span> y <span class="hl">9 meses en no roedor</span>; los estudios de 12 meses no suelen ser necesarios y pueden bastar duraciones inferiores a 9 meses, evitando los estudios de 12 meses previamente duplicativos</span></div>
+<div class="mnem"><b>«6 y 9, roedor y no roedor»:</b> es el techo tanto de la tabla de ensayos clínicos (tratamiento de más de 6 meses) como de la tabla de registro (indicación de más de 3 meses) y el valor armonizado de la crónica en la ICH S4.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🦠 Medicamentos biotecnológicos (ICH S6(R1))</div>
+<div class="card-body">
+<p>La duración depende de la indicación:</p>
+<ul>
+<li><b>Uso general:</b> <span class="hl">1 a 3 meses</span> para la mayoría de los productos biotecnológicos.</li>
+<li><b>Uso corto o agudo:</b> <span class="hl">2 semanas</span>.</li>
+<li><b>Indicaciones crónicas:</b> <span class="hl">6 meses</span>.</li>
+</ul>
+<p style="margin-top:6px">La elección de especie sigue tres reglas:</p>
+<ul>
+<li><b>Estudios cortos:</b> se realizan en las dos especies relevantes.</li>
+<li><b>Estudios largos:</b> basta una sola cuando los hallazgos son similares, preferentemente la roedora.</li>
+<li><b>Dos no roedoras:</b> resulta inapropiado realizar estudios en dos especies no roedoras.</li>
+</ul>
+<div class="kv" style="margin-top:6px"><span class="k">Especie relevante</span><span class="v">Aquella en la que el producto es farmacológicamente activo por expresar el <span class="hl2">epítopo</span> o receptor diana y presentar un <span class="hl2">perfil de reactividad cruzada tisular</span> similar al humano</span></div>
+<div class="kv"><span class="k">Caso intermedio</span><span class="v">Una especie que no expresa el epítopo deseado conserva cierta relevancia si su reactividad cruzada tisular no intencional es comparable a la humana</span></div>
+<div class="kv"><span class="k">Sin especie relevante</span><span class="v">Animales <span class="hl3">transgénicos</span> o <span class="hl3">proteínas homólogas</span></span></div>
+<div class="mnem"><b>En biofármacos manda la especie relevante, no el dúo fijo:</b> «<b>2</b> especies en corto, <b>1</b> en largo, <b>0</b> parejas de no roedores».</div>
+</div>
+</div>
+<div class="section-divider">4 · Margen de seguridad</div>
+<div class="card c-amber">
+<div class="card-header">📐 Qué es y cómo se expresa</div>
+<div class="card-body">
+<div class="kv"><span class="k">Concepto</span><span class="v"><span class="hl3">Distancia</span> entre la exposición a la que aparecen efectos adversos en el animal y la exposición terapéutica humana prevista: cuántas veces por encima de la dosis clínica se ha llegado sin observar daño</span></div>
+<div class="kv"><span class="k">Origen del dato</span><span class="v">Se calcula a partir de los estudios de toxicidad ya descritos, sin ensayo propio</span></div>
+<div class="kv"><span class="k">Ancla</span><span class="v">El <b>NOAEL</b>, dosis más alta sin efecto adverso, determinado en esos estudios</span></div>
+<div class="kv"><span class="k">Unidad de medida</span><span class="v"><span class="hl">Múltiplos de exposición</span>: cociente entre el AUC —y en su caso la Cmax— alcanzado en el NOAEL animal y la exposición clínica prevista</span></div>
+<div class="kv"><span class="k">Lectura</span><span class="v">Cuanto mayor es el margen, más holgura hay entre la dosis terapéutica y la que produce daño</span></div>
+<div class="kv"><span class="k">Enlace con el diseño</span><span class="v">La misma lógica permite detener la dosis alta al lograr un margen de <span class="hl2">50 veces</span> sobre el AUC clínico: asegurado un margen amplio, dosis superiores no mejoran la predicción de seguridad</span></div>
+<div class="mnem"><b>El margen es un cálculo sobre el NOAEL</b>, expresado en <b>múltiplos de AUC</b>. Los techos MTD, MFD, saturación, 1000 mg/kg/día y 50 veces pertenecen al <b>diseño</b>.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">💉 Estimación de la primera dosis en humanos (guía EMA)</div>
+<div class="card-body">
+<p>Aplicación esencial del margen: traducir los datos animales en una dosis inicial segura. La guía EMA de primera dosis en humanos articula dos enfoques complementarios.</p>
+<div class="duo">
+<div class="duo-box">
+<h4>Anclaje en el NOAEL → MRSD</h4>
+<ul>
+<li><b>Punto de partida:</b> el NOAEL de la especie <span class="hl">más relevante</span>, que no es necesariamente la más sensible.</li>
+<li><b>Magnitud que viaja:</b> la <b>exposición</b>, es decir el AUC medido por toxicocinética.</li>
+<li><b>Traslación:</b> exposición equivalente en el humano por modelización farmacocinética-farmacodinámica (PK/PD) o de base fisiológica (PBPK) y factores alométricos, y de ahí la dosis humana que la produciría.</li>
+<li><b>Resultado:</b> aplicado un factor de seguridad, la <span class="hl2">MRSD</span>, dosis máxima recomendada de inicio.</li>
+</ul>
+<p style="margin-top:4px">El factor de seguridad se gradúa según cinco elementos: novedad de la sustancia; características farmacodinámicas, con los efectos irreversibles o duraderos y la pendiente de la curva dosis-respuesta; relevancia del modelo animal; naturaleza de los hallazgos de toxicidad; incertidumbre de las estimaciones.</p>
+</div>
+<div class="duo-box">
+<h4>Anclaje en el MABEL</h4>
+<ul>
+<li><b>Cuándo se impone:</b> cuando el riesgo deriva del <span class="hl">mecanismo de acción</span>, típicamente en biológicos de alto riesgo.</li>
+<li><b>Qué se calcula:</b> el <span class="hl2">MABEL</span>, nivel mínimo previsto de efecto biológico, junto con la dosis farmacológicamente activa (PAD) y el intervalo de dosis terapéutica previsto.</li>
+<li><b>Base experimental:</b> estudios de unión y ocupación del receptor y exposiciones a dosis farmacológicas.</li>
+<li><b>Regla de cierre:</b> la dosis de inicio queda <span class="hl3">por debajo de la PAD</span>; es el criterio más conservador, y se impone cuanto mayor es la incertidumbre sobre la traslación del animal al humano.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>NOAEL → MRSD</b> por defecto; <b>MABEL / PAD</b> cuando el riesgo nace del mecanismo. La dosis de inicio siempre queda <b>por debajo de la PAD</b>.</div>
+</div>
+</div>
+<div class="section-divider">Anexo · Estudios de selección de dosis: escalada y búsqueda del rango</div>
+<div class="card c-rose full">
+<div class="card-header">📊 Escalada de dosis frente a búsqueda del rango</div>
+<div class="card-body">
+<p>Ambos son estudios <b>exploratorios</b>, no pivotales, de corta duración y con pocos animales, que preceden a los estudios formales de dosis repetida y sirven para dimensionarlos. Responden a preguntas distintas, y por eso su diseño difiere.</p>
+<table class="via-table">
+<tr><th> </th><th>Escalada de dosis (estudio de MTD)</th><th>Búsqueda del rango de dosis</th></tr>
+<tr><td><b>Pregunta</b></td><td>¿Hasta dónde subir la dosis sin toxicidad inaceptable?</td><td>¿Qué dosis baja, intermedia y alta se ponen en el estudio pivotal?</td></tr>
+<tr><td><b>Diseño</b></td><td>Secuencial: cohortes que suben escalón a escalón, evaluando la tolerancia antes de autorizar el siguiente</td><td>Paralelo: un control y varios grupos simultáneos a dosis fijas, con la pauta repetida prevista</td></tr>
+<tr><td><b>Qué fija</b></td><td>Un punto: la <span class="hl">MTD</span>, techo de tolerancia</td><td>Un intervalo: la <span class="hl">relación dosis-respuesta</span> y su pendiente</td></tr>
+<tr><td><b>Duración</b></td><td>Muy corta, de días</td><td>Corta, del orden de 1 a 2 semanas, ya con pauta repetida</td></tr>
+<tr><td><b>Aporte al pivotal</b></td><td>El límite superior de dosis</td><td>Los tres niveles: baja, intermedia y alta</td></tr>
+<tr><td><b>Ejemplo</b></td><td>En rata se ensaya 10, 30, 100 y <span class="hl2">300 mg/kg/día</span>; a la dosis superior aparecen vómitos y pérdida de peso limitantes, luego la MTD se fija en <span class="hl2">100 mg/kg/día</span></td><td>Grupos de rata a 0, 15, 50 y <span class="hl2">150 mg/kg/día</span> durante <span class="hl2">14 días</span>; a la dosis superior hay toxicidad hepática y a la inferior no hay efecto: el pivotal de 3 meses se diseña con 15, 50 y 150</td></tr>
+</table>
+<p style="margin-top:8px">Ambos son complementarios y responden a preguntas sucesivas:</p>
+<ul>
+<li><b>Orden habitual:</b> la escalada precede, porque primero se busca el techo y con él ya conocido se reparten grupos por debajo de la MTD.</li>
+<li><b>Encadenamiento:</b> escalada → rango → estudio pivotal, y a menudo ambas fases se integran en un mismo estudio exploratorio, sin dos protocolos separados.</li>
+<li><b>Fuentes alternativas:</b> ICH M3(R2) acepta la información aguda de estudios de escalada <b>o</b> de estudios breves de rango, de modo que basta el que en cada programa defina la MTD y aporte los datos agudos.</li>
+</ul>
+<div class="mnem"><b>Escalada = un punto (MTD) en el tiempo; rango = un intervalo (curva dosis-respuesta) en paralelo.</b> Se hacen los dos cuando hace falta primero el techo y luego el reparto; uno solo cuando un único estudio cumple las dos funciones.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🔄 Enfoque clásico (DL<sub>50</sub>) frente a enfoque actual</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Eje</th><th>Clásico (DL<sub>50</sub>)</th><th>Actual (ICH M3(R2), 3R)</th></tr>
+<tr><td><b>Estudio</b></td><td>Dedicado y separado, solo para toxicidad aguda</td><td>Ninguno separado: el dato se rescata de la escalada y del rango</td></tr>
+<tr><td><b>Especies</b></td><td>Dos: una roedora y una no roedora</td><td>Las del programa general, las mismas</td></tr>
+<tr><td><b>Vías</b></td><td>Dos: la clínica y además una parenteral</td><td><span class="hl">Solo la clínica</span></td></tr>
+<tr><td><b>Objetivo</b></td><td>La <span class="hl2">DL<sub>50</sub></span>, con grupos a dosis crecientes hasta provocar mortalidad</td><td>Dosis tolerada y órganos diana, con la letalidad fuera de los objetivos</td></tr>
+<tr><td><b>Observación</b></td><td>Período posterior, del orden de 2 semanas, para mortalidad diferida y signos</td><td>Período de observación tras la exposición, sin criterio de letalidad</td></tr>
+<tr><td><b>Calidad</b></td><td>BPL requerido</td><td><span class="hl3">No-BPL</span> admisible si el pivotal cumple BPL</td></tr>
+<tr><td><b>Animales</b></td><td>Muchos</td><td>Pocos, por el principio de reducción</td></tr>
+</table>
+<div class="mnem"><b>El giro de la M3(R2) suprime el estudio separado y conserva el dato:</b> la información aguda que apoya la fase III y predice la sobredosis sale de la escalada y del rango.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">📌 Precisión terminológica: «dosis única» y «pivotal»</div>
+<div class="card-body">
+<ul>
+<li><b>Nombre del dato:</b> «toxicidad a dosis única» designa los efectos de una exposición única y alta, y el apartado <b>4.2.3.1</b> del CTD que debe rellenarse.</li>
+<li><b>Nombre del estudio clásico:</b> el estudio dedicado que obtenía ese dato se llamaba igual y desaparece.</li>
+<li><b>Escalada y rango:</b> se nombran por su objetivo, hallar la MTD y seleccionar dosis. La búsqueda de rango es de <span class="hl2">dosis repetida</span>, con varios días de dosificación, y la escalada da dosis crecientes.</li>
+</ul>
+<p style="margin-top:6px">Segundo deslinde, sobre el adjetivo «pivotal»:</p>
+<ul>
+<li><b>Preclínico:</b> el estudio formal o definitivo, de dosis repetida y larga duración, realizado bajo <span class="hl">BPL</span>, que sustenta jurídicamente la solicitud de ensayo clínico o de registro.</li>
+<li><b>Exploratorio:</b> la escalada y la búsqueda de rango, que lo preparan y admiten ser no-BPL.</li>
+<li><b>Clínico:</b> el ensayo confirmatorio de eficacia y seguridad, habitualmente de <span class="hl2">fase III</span>, realizado en humanos y muy posterior.</li>
+</ul>
+<div class="mnem"><b>Regla en una frase:</b> «dosis única» es el <b>dato</b> agudo; «escalada» y «rango» son los <b>estudios</b> de los que ese dato se obtiene; «pivotal» preclínico es el estudio <b>BPL</b> en animales, anterior a la primera administración a personas.</div>
+</div>
+</div>
+<div class="section-divider">Anexo · De dónde sale la exposición clínica prevista</div>
+<div class="card c-cyan full">
+<div class="card-header">📈 Las dos exposiciones del cociente y la cadena hasta la MRSD</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>Exposición animal</h4>La miden los propios estudios: la <b>toxicocinética</b> integrada (ICH S3A) determina el AUC y la Cmáx alcanzados en cada nivel y, en particular, en el <b>NOAEL</b>. Es el numerador del margen.</div>
+<div class="trio-box"><h4>Exposición clínica antes de la fase I</h4>Se <b>predice</b>: la guía EMA de primera dosis en humanos parte del NOAEL de la especie más relevante y estima la exposición humana equivalente por PK/PD, PBPK o alometría. En paralelo, la farmacología —incluidos los estudios <i>ex vivo</i> e <i>in vitro</i> sobre tejido humano— da el MABEL, la PAD y el intervalo terapéutico previsto (ATD).</div>
+<div class="trio-box"><h4>Exposición clínica desde la fase I</h4>Se <b>mide</b>: con sujetos expuestos, la estimación se sustituye por AUC y Cmáx humanos reales y los márgenes se recalculan sobre ellos. Es la referencia de los estudios que sustentan las fases posteriores y el registro, y la que hace manejable el techo de las <span class="hl2">50 veces</span>.</div>
+</div>
+<p style="margin-top:8px"><b>Cadena de cálculo</b> del animal al humano, alternando dosis y exposición:</p>
+<ul>
+<li><b>Dosis en el animal:</b> el <span class="hl">NOAEL</span> en mg/kg/día, identificado en los estudios de dosis repetida.</li>
+<li><b>Exposición en el animal:</b> la toxicocinética mide el <span class="hl">AUC</span> alcanzado en ese nivel; el NOAEL deja de ser un mg/kg y pasa a expresarse como AUC.</li>
+<li><b>Exposición equivalente humana:</b> se estima por modelización PK/PD y PBPK o por factores alométricos.</li>
+<li><b>Dosis humana correspondiente:</b> con la farmacocinética humana prevista se calcula la dosis que produciría esa exposición diana.</li>
+<li><b>Factor de seguridad:</b> aplicado sobre esa dosis, da la <span class="hl2">MRSD</span> del primer ensayo en humanos.</li>
+</ul>
+<p style="margin-top:6px"><b>Por qué el puente es la exposición.</b> En cinética lineal el AUC es proporcional a la dosis, según la relación AUC = F · D / CL, donde F es la fracción biodisponible y CL el aclaramiento:</p>
+<ul>
+<li><b>Dentro de una especie:</b> doblar la dosis dobla el AUC, y la proporcionalidad permite escalar la exposición conociendo la dosis.</li>
+<li><b>Entre especies:</b> la misma dosis en mg/kg produce AUC distintos, porque F y sobre todo CL difieren entre rata, perro y humano.</li>
+<li><b>Cinética no lineal:</b> saturada la eliminación, el AUC crece más que proporcionalmente; saturada la absorción, crece menos. Esa <span class="hl3">saturación de la exposición</span> es uno de los techos que detienen la dosis alta en el diseño.</li>
+</ul>
+<div class="mnem"><b>La guía lo dice así:</b> la exposición esperada en humanos a una dosis dada, comparada con la exposición a la que se observaron los efectos en animales, es <b>más relevante</b> que la relación entre los niveles de dosis. Por eso el margen se expresa en múltiplos de AUC.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Dosis única:</b> sin estudio separado, el dato sale de la escalada y del rango, en roedor y no roedor, por la vía clínica y con la letalidad fuera de los objetivos; sirve para predecir la sobredosis y apoya la fase III.</li>
+<li><b>Dosis repetida:</b> dos especies, una no roedora, vía clínica, control y tres niveles de dosis, ambos sexos, toxicocinética integrada y grupos satélite de recuperación.</li>
+<li><b>Techos de la dosis alta:</b> MTD, saturación de la exposición, MFD, <span class="hl">1000 mg/kg/día</span> y margen de <span class="hl">50 veces</span>; todos son criterios de diseño.</li>
+<li><b>Duración:</b> proporcional al uso clínico previsto, con techo de <span class="hl">6 meses en roedor</span> y <span class="hl">9 meses en no roedor</span>.</li>
+<li><b>Margen de seguridad:</b> se calcula sobre el NOAEL en múltiplos de AUC y culmina en la primera dosis humana, MRSD por la vía del NOAEL o MABEL y PAD en biológicos de alto riesgo.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 35 · ETGOA · Tercer ejercicio (desarrollo escrito) — Esquema de repaso visual. Fuentes: ICH M3(R2), ICH S4, ICH S6(R1), ICH S3A y guías EMA de toxicidad a dosis repetida y de primera dosis en humanos.</p>
+</body>
+</html>

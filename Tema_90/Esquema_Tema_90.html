@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Esquema Tema 90 — ETGOA — Cosméticos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+</head>
+<body>
+<h1>💄 Tema 90 — Los productos cosméticos en la Unión Europea y en España</h1>
+<div class="subtitle">La regulación de los productos cosméticos en la Unión Europea · Reglamento europeo sobre productos cosméticos · La regulación de los productos cosméticos en España · Aspectos adicionales contemplados en la regulación española · Competencias de las administraciones públicas</div>
+<div class="flow-bar">
+<div class="flow-step">I · Unión Europea (6 min)</div><div class="flow-arrow">→</div>
+<div class="flow-step">II · Reglamento 1223/2009 (24 min)</div><div class="flow-arrow">→</div>
+<div class="flow-step">III · España (10 min)</div><div class="flow-arrow">→</div>
+<div class="flow-step">IV · Aspectos adicionales (12 min)</div><div class="flow-arrow">→</div>
+<div class="flow-step">V · Competencias (8 min)</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_90.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">I · La regulación de los productos cosméticos en la Unión Europea</div>
+<div class="card c-blue">
+<div class="card-header">🇪🇺 Marco europeo y evolución</div>
+<div class="card-body">
+<div class="kv"><span class="k">Norma superada</span><span class="v">Directiva 76/768/CEE relativa a los productos cosméticos</span></div>
+<div class="kv"><span class="k">Norma vigente</span><span class="v">Reglamento (CE) <b>1223/2009</b> sobre los productos cosméticos</span></div>
+<div class="kv"><span class="k">Plena aplicabilidad</span><span class="v"><span class="hl">11 de julio de 2013</span></span></div>
+<div class="mnem">🔑 Directiva → <b>Reglamento</b> = aplicabilidad directa y uniforme, sin transposición; desaparecen las divergencias interpretativas.</div>
+<p style="margin-top:8px;">Doble objetivo: <span class="hl">protección elevada de la salud del consumidor</span> y <span class="hl3">libre circulación</span> en el mercado interior.</p>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🧩 Márgenes de desarrollo nacional</div>
+<div class="card-body">
+<p>Materias que el Reglamento reserva a los Estados miembros, ejercidas en España por el <b>Real Decreto 85/2018</b>:</p>
+<ul>
+<li><b>Autoridades competentes</b> en materia de productos cosméticos</li>
+<li><b>Lengua</b> del etiquetado y del expediente de información</li>
+<li><b>Comunicación de riesgos</b> para la salud humana y de efectos graves no deseados, y su transmisión entre autoridades</li>
+<li><b>Control del mercado</b>, facultades de inspección y red de alerta nacional</li>
+<li><b>Fabricación e importación</b> y control sanitario en frontera</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🏛️ Tres pilares del Reglamento</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>Responsabilidad</h4>Concentrada en la <b>Persona Responsable</b> establecida en la Unión.</div>
+<div class="trio-box"><h4>Notificación</h4>Previa y centralizada en el portal europeo de notificación de productos cosméticos (<b>CPNP</b>).</div>
+<div class="trio-box"><h4>Listas armonizadas</h4>Sustancias prohibidas, restringidas y positivas en los anexos; las modifica la Comisión previa consulta al <b>CCSC</b>.</div>
+</div>
+<div class="mnem">🧠 <b>R·N·L</b>: <b>R</b>esponsable única · <b>N</b>otificación centralizada · <b>L</b>istas de sustancias.</div>
+</div>
+</div>
+<div class="section-divider">II · Reglamento europeo sobre productos cosméticos</div>
+<div class="card c-teal">
+<div class="card-header">📖 Definición de producto cosmético</div>
+<div class="card-body">
+<p>Sustancia o mezcla destinada a ser puesta en contacto con las <b>partes superficiales del cuerpo humano</b> —epidermis, sistema piloso y capilar, uñas, labios y órganos genitales externos— o con los dientes y las mucosas bucales.</p>
+<p style="margin-top:6px;"><b>Finalidad exclusiva o principal:</b> limpiar · perfumar · modificar el aspecto · proteger · mantener en buen estado · corregir los olores corporales.</p>
+<div class="mnem">❌ Quedan fuera lo <b>ingerido, inhalado, inyectado o implantado</b>. La definición es acumulativa (contacto + finalidad) y resuelve los <b>productos frontera</b> con medicamento, producto sanitario y biocida.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">👤 Persona Responsable</div>
+<div class="card-body">
+<p>Persona física o jurídica <b>establecida en la Unión</b> que garantiza el cumplimiento del Reglamento durante todo el ciclo de vida del producto.</p>
+<p style="margin-top:6px;"><b>Quién lo es:</b></p>
+<ul>
+<li><b>Fabricación en la Unión</b>: por defecto el fabricante establecido en ella</li>
+<li><b>Importación</b>: cada importador</li>
+<li><b>Designación</b>: otra persona establecida en la Unión, por mandato escrito</li>
+</ul>
+<p style="margin-top:6px;"><b>Obligaciones:</b> garantizar la seguridad · buenas prácticas de fabricación <span class="tag">ISO 22716</span> · elaborar y custodiar el expediente de información · notificar en el portal europeo.</p>
+<div class="mnem">📁 <b>Expediente de información del producto</b>: a disposición de las autoridades <span class="hl2">10 años</span> desde que el último lote se introdujo en el mercado.</div>
+<div class="mnem">🧠 Contenido del expediente: <b>D</b>escripción · informe de <b>S</b>eguridad · declaración de conformidad con <b>BPF</b> · <b>P</b>ruebas de los efectos reivindicados · datos de experimentación <b>A</b>nimal.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🚚 Distribuidor</div>
+<div class="card-body">
+<p>Persona de la cadena distinta del fabricante y del importador.</p>
+<p style="margin-top:6px;"><b>Verifica antes de comercializar:</b> información obligatoria del etiquetado · lengua exigida por el Estado miembro · fecha de duración mínima no expirada.</p>
+<p style="margin-top:6px;"><b>Trazabilidad —</b> <span class="hl2">3 años</span> desde que el lote se puso a disposición del distribuidor:</p>
+<div class="duo">
+<div class="duo-box"><h4>Persona Responsable</h4>Identifica a los distribuidores a los que suministra el producto.</div>
+<div class="duo-box"><h4>Distribuidor</h4>Identifica a quién se lo suministró y a los distribuidores a los que lo entregó.</div>
+</div>
+<div class="mnem">⚠️ Pasa a ser <b>Persona Responsable</b> si comercializa bajo su propio nombre o marca, o si modifica el producto de forma que pueda afectar a su conformidad.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📤 Notificación centralizada</div>
+<div class="card-body">
+<p>La Persona Responsable notifica <b>electrónicamente a la Comisión</b> antes de introducir el producto en el mercado. El portal europeo sustituye a cualquier registro nacional previo.</p>
+<table class="via-table">
+<tr><th>Bloque</th><th>Contenido</th></tr>
+<tr><td>Administrativos</td><td>Categoría y nombre · dirección de custodia del expediente · país de origen (importados) · Estado miembro de comercialización · persona de contacto</td></tr>
+<tr><td>Seguridad</td><td>Sustancias carcinógenas, mutágenas o tóxicas para la reproducción (<b>CMR</b>) de categorías 1A o 1B · nanomateriales · <b>fórmula marco</b> para urgencias toxicológicas</td></tr>
+<tr><td>Visuales</td><td>Texto del etiquetado y fotografía del envase</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔬 Nanomateriales</div>
+<div class="card-body">
+<p><span class="hl2">Notificación adicional a la Comisión 6 meses antes</span> de la introducción en el mercado.</p>
+<p style="margin-top:6px;"><b>Quedan fuera:</b> los regulados como colorantes, conservantes o filtros ultravioleta y los conformes con los requisitos del anexo III.</p>
+<p style="margin-top:6px;"><b>Datos:</b> identificación química según la nomenclatura de la Unión Internacional de Química Pura y Aplicada · especificaciones fisicoquímicas · cantidad anual comercializada · perfil toxicológico.</p>
+<div class="mnem">El plazo permite a la Comisión pedir evaluación al <b>Comité Científico de Seguridad de los Consumidores</b> cuando existan dudas sobre la inocuidad.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🛡️ Seguridad: anexos y sustancias clasificadas</div>
+<div class="card-body">
+<p>Los productos comercializados han de ser <b>seguros para la salud humana</b> en condiciones de uso normales o razonablemente previsibles. El Reglamento lo materializa en sus anexos.</p>
+<div class="duo">
+<div class="duo-box">
+<table class="via-table">
+<tr><th>Anexo</th><th>Contenido</th></tr>
+<tr><td>II</td><td>Sustancias <b>prohibidas</b></td></tr>
+<tr><td>III</td><td>Sustancias <b>restringidas</b></td></tr>
+<tr><td>IV</td><td>Lista positiva de <b>colorantes</b></td></tr>
+<tr><td>V</td><td>Lista positiva de <b>conservantes</b></td></tr>
+<tr><td>VI</td><td>Lista positiva de <b>filtros ultravioleta</b></td></tr>
+</table>
+<div class="mnem">🧠 «<b>PR</b>ohíbe – <b>R</b>estringe – <b>C</b>olorea – <b>C</b>onserva – <b>F</b>iltra»</div>
+</div>
+<div class="duo-box">
+<h4>Sustancias CMR</h4>
+<p>La clasificación como <b>carcinógena, mutágena o tóxica para la reproducción</b> conforme al Reglamento (CE) 1272/2008 sobre clasificación, etiquetado y envasado de sustancias y mezclas <b>cierra la entrada</b> al producto cosmético. La prohibición alcanza a las tres categorías y admite excepción por dos vías.</p>
+<p style="margin-top:6px;"><span class="tag amber">Categoría 2</span> Basta con que el <b>CCSC</b> la haya evaluado y considerado segura para su uso en cosméticos.</p>
+<p style="margin-top:6px;"><span class="tag rose">Categorías 1A y 1B</span> Excepción más estrecha: exige <b>todas</b> estas condiciones:</p>
+<ul>
+<li>Cumplir los requisitos de <b>seguridad alimentaria</b></li>
+<li><b>Sin alternativas</b> adecuadas, según análisis de alternativas</li>
+<li><b>Uso particular</b> en una categoría de productos con exposición conocida</li>
+<li><b>Evaluación favorable</b> del CCSC, atendiendo a la exposición global de otras fuentes y a los grupos de población vulnerables</li>
+</ul>
+<div class="mnem">La sustancia admitida lleva <b>etiquetado específico</b> que evita el uso indebido. El CCSC la <b>reevalúa</b> en cuanto surgen dudas y, a más tardar, cada <span class="hl3">cinco años</span>; la modificación de los anexos se adopta dentro de los <span class="hl3">quince meses</span> siguientes a la clasificación.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🐰 Experimentación animal</div>
+<div class="card-body">
+<p><b>Prohibición total</b> en la Unión, con dos alcances:</p>
+<ul>
+<li>Ensayo con <b>productos acabados</b> o con <b>ingredientes</b></li>
+<li><b>Comercialización</b> de productos ensayados en animales</li>
+</ul>
+<p style="margin-top:6px;">Los <b>métodos alternativos validados</b> sustituyen al ensayo.</p>
+<div class="mnem">⚠️ Excepción motivada y previa consulta al <b>CCSC</b>: dudas fundadas sobre un <b>ingrediente existente</b> sin alternativa.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🏷️ Etiquetado</div>
+<div class="card-body">
+<p>En el recipiente y en el embalaje, con caracteres <b>indelebles, fácilmente legibles y visibles</b>:</p>
+<ul>
+<li><b>Persona Responsable</b>: nombre o razón social y dirección</li>
+<li><b>País de origen</b> de los productos importados</li>
+<li><b>Contenido nominal</b> en peso o volumen en el acondicionamiento</li>
+<li><b>Duración mínima</b> o, si supera los <span class="hl2">30 meses</span>, el plazo después de la apertura con el símbolo del tarro abierto</li>
+<li><b>Precauciones</b> particulares de empleo</li>
+<li><b>Número de lote</b></li>
+<li><b>Función</b> del producto cuando no sea evidente</li>
+<li><b>Ingredientes</b>, precedidos del término <i>ingredients</i> y en nomenclatura <b>INCI</b></li>
+</ul>
+<div class="mnem">⚠️ Figura únicamente la <b>Persona Responsable</b>: ni el fabricante físico ni el distribuidor.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">📣 Reivindicaciones</div>
+<div class="card-body">
+<p>El Reglamento (UE) <b>655/2013</b>, por el que se establecen los criterios comunes de las reivindicaciones relativas a los productos cosméticos, fija <b>seis criterios</b> que toda alegación debe cumplir:</p>
+<div class="pill-row" style="margin-top:6px;">
+<span class="tag">Cumplimiento de la legislación</span>
+<span class="tag green">Veracidad</span>
+<span class="tag purple">Datos que la sustenten</span>
+<span class="tag teal">Honradez</span>
+<span class="tag amber">Imparcialidad</span>
+<span class="tag rose">Decisión con conocimiento de causa</span>
+</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🗻 Cláusula de salvaguardia</div>
+<div class="card-body">
+<p>La autoridad competente de un Estado miembro adopta <b>medidas provisionales</b> —retirada, restricción o sujeción a condiciones especiales— sobre un producto que, <b>aun cumpliendo formalmente el Reglamento</b>, plantee o pueda plantear un <span class="hl2">riesgo grave</span> para la salud humana.</p>
+<p style="margin-top:6px;">Comunicación inmediata a la <b>Comisión</b> y a los demás Estados miembros. La Comisión determina si la medida está justificada y, en su caso, propone la modificación de los anexos.</p>
+</div>
+</div>
+<div class="section-divider">III · La regulación de los productos cosméticos en España</div>
+<div class="card c-indigo">
+<div class="card-header">📚 Marco normativo español</div>
+<div class="card-body">
+<div class="kv"><span class="k">Real Decreto Legislativo 1/2015</span><span class="v">Texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios: <b>título IX</b> (régimen sancionador) y <b>disposición adicional tercera</b> (declaración responsable)</span></div>
+<div class="kv"><span class="k">Real Decreto 85/2018</span><span class="v">Productos cosméticos — norma de desarrollo principal</span></div>
+<div class="kv"><span class="k">Real Decreto 1599/1997</span><span class="v">Sustituido, salvo en productos de cuidado personal</span></div>
+<div class="kv"><span class="k">Orden SPI/2136/2011</span><span class="v">Control sanitario en frontera y sistema informático de inspección farmacéutica de sanidad exterior</span></div>
+<div class="kv"><span class="k">Real Decreto 1275/2011</span><span class="v">Creación y Estatuto de la <b>AEMPS</b></span></div>
+<div class="mnem">🔑 El <b>Real Decreto 85/2018</b> concreta lo que el Reglamento 1223/2009 reserva a los Estados miembros: lengua, declaración responsable, cosmetovigilancia, control del mercado y frontera.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🗣️ Régimen lingüístico</div>
+<div class="card-body">
+<p>Menciones del etiquetado que figuran <b>en español</b>:</p>
+<ul>
+<li><b>Contenido nominal</b></li>
+<li><b>Fecha de duración mínima</b></li>
+<li><b>Precauciones</b> particulares de empleo</li>
+<li><b>Función</b> del producto cuando no sea evidente</li>
+</ul>
+<div class="mnem">El <b>expediente de información</b> custodiado en España se redacta en español. Se acepta documentación científica especializada en francés o inglés y, ante dudas para evaluarla, puede exigirse en español.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🚨 Riesgo para la salud humana: comunicación y transmisión</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>1. Operador → AEMPS</h4>La Persona Responsable o el distribuidor informan <b>inmediatamente</b> a la AEMPS y detallan la no conformidad y las medidas correctoras adoptadas.</div>
+<div class="trio-box"><h4>2. AEMPS → Comisión</h4>Informa de las medidas exigidas a la Persona Responsable cuando el riesgo grave deriva de un <b>incumplimiento</b> no limitado al territorio español, y de las medidas adoptadas y su justificación cuando el producto, <b>cumpliendo</b> los requisitos, presenta riesgo grave.</div>
+<div class="trio-box"><h4>3. Alerta rápida</h4>La AEMPS traslada la información a la Agencia Española de Consumo, Seguridad Alimentaria y Nutrición, que la transmite por el <b>sistema europeo de intercambio rápido</b> a la Comisión y a los demás Estados miembros, y devuelve a la AEMPS las alertas recibidas.</div>
+</div>
+<div class="mnem">🔄 Ese sistema se denomina hoy <b>Safety Gate</b>, por el Reglamento sobre seguridad general de los productos; el punto de contacto nacional corresponde a la <b>Dirección General de Consumo</b> tras la reorganización que suprimió aquella Agencia.</div>
+<p style="margin-top:8px;"><b>Red de alerta nacional de productos cosméticos.</b> Sistema de información en red entre la AEMPS y las autoridades sanitarias de las comunidades autónomas:</p>
+<ul>
+<li><b>AEMPS</b>: órgano coordinador; transmite a las autoridades autonómicas y al <b>Instituto Nacional de Toxicología y Ciencias Forenses</b></li>
+<li><b>Comunidades autónomas</b>: difusión en su ámbito territorial</li>
+<li><b>Difusión externa</b>: la AEMPS la hace llegar a colectivos profesionales, entidades afectadas y público en general cuando resulta apropiado</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">IV · Aspectos adicionales contemplados en la regulación española</div>
+<div class="card c-amber">
+<div class="card-header">📝 Declaración responsable de fabricación e importación</div>
+<div class="card-body">
+<p>La <b>disposición adicional tercera</b> del texto refundido de la Ley de garantías somete estas actividades al régimen de declaración responsable. La presentan ante la <b>AEMPS</b>, <span class="hl">antes del inicio de la actividad</span>:</p>
+<ul>
+<li>Quien realiza materialmente la <b>fabricación</b>, el acondicionado, el envasado o el etiquetado en territorio nacional</li>
+<li>Quien <b>importa</b> de terceros países</li>
+</ul>
+<p style="margin-top:6px;">Su presentación <span class="hl3">habilita para ejercer la actividad</span>, sin perjuicio de la comprobación posterior por la AEMPS mediante verificación documental y, en su caso, inspección. Queda al margen de renovación periódica.</p>
+<p style="margin-top:6px;"><b>Modificación sustancial</b> que obliga a presentar una nueva: traslado de las instalaciones · nuevas plantas o ampliación · nuevas formas cosméticas.</p>
+<p style="margin-top:6px;"><b>Exentos:</b></p>
+<ul>
+<li><b>Distribuidores</b> de productos ya introducidos en el mercado de la Unión que solo traducen el etiquetado o lo modifican para consignarse como Persona Responsable</li>
+<li><b>Subcontratas</b> de almacenamiento o control</li>
+<li><b>Oficinas de farmacia</b> que elaboran cosméticos solo para su venta en la propia oficina</li>
+<li><b>Fraccionadores</b> de productos a granel destinados por el fabricante a ese fraccionamiento, como colonias y jabones sólidos</li>
+</ul>
+<div class="mnem">⚠️ La inexactitud, falsedad u omisión esencial impide continuar con la actividad; falsear la declaración es <b>infracción muy grave</b> del texto refundido de la Ley de garantías.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">👀 Sistema Español de Cosmetovigilancia</div>
+<div class="card-body">
+<p>Coordinado por la <b>AEMPS</b>: recoge, evalúa y sigue los <b>efectos no deseados</b> derivados del uso normal o razonablemente previsible.</p>
+<p style="margin-top:8px;"><b>Efectos graves no deseados — doble vía:</b></p>
+<div class="duo">
+<div class="duo-box"><h4>Persona Responsable y distribuidores</h4>Notificación <b>directa</b> a la AEMPS.</div>
+<div class="duo-box"><h4>Profesionales sanitarios</h4>A la autoridad sanitaria de su <b>comunidad autónoma</b>, que la traslada inmediatamente a la AEMPS.</div>
+</div>
+<div class="mnem">Participan también <b>consumidores</b> y profesionales que utilizan o aplican cosméticos, como los de <b>peluquería y estética</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🛣 Control sanitario en frontera</div>
+<div class="card-body">
+<p>En la importación desde terceros países, la <b>Orden SPI/2136/2011</b> atribuye la competencia a la <b>Inspección Farmacéutica</b> de las Áreas de Sanidad de las Delegaciones y Subdelegaciones del Gobierno.</p>
+<p style="margin-top:6px;"><b>Verifica:</b></p>
+<ul>
+<li><b>Declaración responsable</b> presentada por la empresa importadora</li>
+<li><b>Persona Responsable</b> establecida en la Unión Europea</li>
+<li><b>Transporte y almacenamiento</b> en condiciones adecuadas</li>
+<li><b>Graneles, intermedios y materias primas vegetales</b> destinados a empresa con declaración responsable</li>
+</ul>
+<div class="mnem">⚠️ El incumplimiento de estas condiciones lleva al <b>rechazo de la mercancía</b>.</div>
+</div>
+</div>
+<div class="section-divider">V · Competencias de las administraciones públicas</div>
+<div class="card c-purple full">
+<div class="card-header">🏛️ Reparto competencial en cuatro planos</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Plano</th><th>Órgano</th><th>Función</th></tr>
+<tr><td><b>Europeo</b></td><td>Comisión Europea · Comité Permanente de Productos Cosméticos · <b>CCSC</b> · <b>PEMSAC</b></td><td>Gestión de la regulación · evaluación científica de los ingredientes · cooperación de las autoridades de vigilancia del mercado · sistema <b>Safety Gate</b></td></tr>
+<tr><td><b>Nacional</b></td><td><b>AEMPS</b></td><td>Autoridad competente: recepción y verificación de declaraciones responsables · registro de fabricantes e importadores · clasificación de productos frontera · coordinación de cosmetovigilancia y de la red de alerta nacional · <b>Comité Técnico de Inspección</b> · medidas cautelares de restricción, prohibición o suspensión</td></tr>
+<tr><td><b>Periférico estatal</b></td><td>Inspección Farmacéutica de las Áreas de Sanidad (Delegaciones y Subdelegaciones del Gobierno)</td><td>Control sanitario en frontera de las importaciones de terceros países · verificación de las declaraciones responsables</td></tr>
+<tr><td><b>Autonómico y local</b></td><td>Comunidades autónomas y entidades locales</td><td>Vigilancia del mercado en su territorio: inspección de productos ya comercializados en puntos de venta y establecimientos distribuidores · incoación de expedientes sancionadores</td></tr>
+</table>
+<div class="mnem">🧠 La <b>Comisión</b> regula, el <b>CCSC</b> evalúa, la <b>AEMPS</b> gestiona, la <b>Inspección Farmacéutica</b> controla la frontera y las <b>comunidades autónomas</b> vigilan el mercado.</div>
+<div class="duo">
+<div class="duo-box">
+<h4>Comités científicos tras la Decisión (UE) 2024/1514</h4>
+<p>Por la que se establecen Comités científicos en el ámbito de la salud pública, la seguridad de los consumidores y el medio ambiente. Reestructuró la estructura consultiva y dejó <b>dos comités</b>:</p>
+<ul>
+<li><b>CCSC</b>, competente en productos cosméticos y sus ingredientes</li>
+<li><b>Comité Científico de los Riesgos Sanitarios, Medioambientales y Emergentes</b>, que sustituye a los comités de riesgos sanitarios y medioambientales y de riesgos sanitarios emergentes y recientemente identificados</li>
+</ul>
+</div>
+<div class="duo-box">
+<h4>Comité Técnico de Inspección</h4>
+<p>Órgano coordinador entre la AEMPS y las comunidades autónomas que garantiza la <b>homogeneidad de criterios y actuaciones</b> de los servicios de inspección. Presidencia y vicepresidencia se eligen entre representantes de ambas administraciones por <b>dos años</b>.</p>
+<h4 style="margin-top:8px;">Régimen sancionador</h4>
+<p>El texto refundido de la Ley de garantías clasifica las infracciones en <b>leves, graves y muy graves</b>, atendiendo al riesgo para la salud, al beneficio ilícito obtenido, a la alarma social y a la reincidencia.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Reglamento 1223/2009</b>: directamente aplicable; armoniza definición, responsabilidades, seguridad, notificación centralizada y etiquetado.</li>
+<li><b>Real Decreto 85/2018</b>: desarrolla en España lengua, declaración responsable, cosmetovigilancia, red de alerta y control en frontera.</li>
+<li><b>Cifras clave</b>: expediente <span class="hl">10 años</span> · nanomateriales <span class="hl2">6 meses</span> · trazabilidad <span class="hl3">3 años</span> · apertura <span class="hl4">30 meses</span>.</li>
+<li><b>Competencias</b>: Comisión y comités científicos · AEMPS · Inspección Farmacéutica · comunidades autónomas.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer">Tema 90 — ETGOA · Tercer ejercicio · esquema de repaso visual (~60 min)</div>
+</body>
+</html>

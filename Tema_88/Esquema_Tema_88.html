@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 88</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .access-row { text-align:center; margin:-8px 0 22px; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🏷️ Tema 88 · Etiquetado, IFU y símbolos · Trazabilidad · UDI · EUDAMED</h1>
+<div class="subtitle">Etiquetado, instrucciones de uso y <b>símbolos</b> de los productos sanitarios · La <b>trazabilidad</b> de los productos sanitarios · Sistema de <b>identificación única (UDI)</b> · Base de Datos Europea de Productos Sanitarios (<b>EUDAMED</b>)</div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Etiqueta · IFU · símbolos (19')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Trazabilidad (9')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Sistema UDI (16')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · EUDAMED (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div class="access-row">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_88.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 17 preguntas del ámbito y 4 casos prácticos resueltos</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card full c-slate">
+<div class="card-header">🧭 Marco normativo (por rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Reg. (UE) 2017/745 — MDR</span><span class="v">Norma matriz, aplicación directa. Anexo I §23 (etiqueta e IFU); art. 18 (tarjeta de implante); art. 25 (trazabilidad); arts. 27-31 (UDI, base UDI, registros); art. 33 (EUDAMED).</span></div>
+<div class="kv"><span class="k">RD 192/2023</span><span class="v">Desarrollo nacional: AEMPS como autoridad competente, <span class="hl">régimen lingüístico (castellano)</span> y Registro de comercialización.</span></div>
+<div class="kv"><span class="k">Reg. (UE) 2021/2226</span><span class="v">Condiciones de las <b>instrucciones de uso en formato electrónico</b> (modif. por Reg. 2025/1234).</span></div>
+<div class="kv"><span class="k">EN ISO 15223-1</span><span class="v">Norma armonizada de <b>símbolos</b> (soft law, no vinculante).</span></div>
+</div>
+</div>
+<div class="section-divider">1 · Etiquetado, instrucciones de uso y símbolos</div>
+<div class="card c-blue">
+<div class="card-header">🏷️ Etiqueta — datos (Anexo I §23.2)</div>
+<div class="card-body">
+<p><span class="tag green">NÚCLEO</span> — letras <b>sin condicionante</b>: están en <u>toda</u> etiqueta:</p>
+<ul>
+<li>Denominación / nombre comercial</li>
+<li><b>Identificación</b> del producto y del contenido del embalaje (+ finalidad prevista <i>si no es evidente</i>)</li>
+<li><b>Fabricante</b>: nombre o marca registrada + domicilio social</li>
+<li><b>Nº de lote o de serie</b>, precedido de su mención</li>
+<li><span class="hl">Soporte del UDI</span></li>
+<li>Fecha límite de uso seguro <span class="hl2">≥ año y mes</span>; si no figura, fecha de fabricación (<b>una de las dos, siempre</b>)</li>
+<li>Indicación de que es un <b>producto sanitario</b></li>
+</ul>
+<p><span class="tag amber">SEGÚN EL PRODUCTO</span> — llevan «en su caso», «cuando proceda» o un supuesto:</p>
+<ul>
+<li><b>Representante autorizado</b> (si el fabricante está fuera de la UE)</li>
+<li>Si contiene sustancia medicinal / sangre o plasma / tejidos humanos o animales</li>
+<li>Si contiene <b>CMR</b> o <b>alteradores endocrinos</b> &gt; <span class="hl2">0,1 %</span> en peso: lista de sustancias</li>
+<li>Condiciones de almacenamiento o manipulación <i>aplicables</i></li>
+<li>Si se suministra <b>estéril</b>: estado estéril + método</li>
+<li>Advertencias o precauciones inmediatas</li>
+<li><b>Un solo uso</b>; si reprocesado: nº de ciclos y límites</li>
+<li>«Producto a medida» / «exclusivamente para investigaciones clínicas»</li>
+<li>Absorbibles (orificio/piel): composición cualitativa y cuantitativa</li>
+<li>Implantables: nº de serie (activos) o serie/lote (resto)</li>
+</ul>
+<div class="mnem"><b>Criterio de reparto:</b> lo que <u>identifica</u> el producto va siempre; lo que describe una <u>propiedad</u> del producto (estéril, implantable, un solo uso, absorbible) solo si la tiene.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">📄 Instrucciones de uso (IFU)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Contenido</span><span class="v">Finalidad prevista, indicaciones/contraindicaciones, características de funcionamiento, riesgos residuales, preparación/esterilización/calibración.</span></div>
+<div class="kv"><span class="k">Excepción</span><span class="v">Clases <span class="hl">I y IIa</span> pueden no requerir IFU si se usan con seguridad sin ellas.</span></div>
+<div class="kv"><span class="k">Lengua (ES)</span><span class="v">Info del §23 <span class="hl">al menos en castellano</span> al ponerse en servicio.</span></div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">💻 IFU electrónicas (Reg. 2021/2226)</div>
+<div class="card-body">
+<div class="kv"><span class="k">¿Qué productos?</span><span class="v">Implantables, <b>instalados fijos</b> y con <b>sistema integrado</b> que muestre las IFU.</span></div>
+<div class="kv"><span class="k">Condiciones</span><span class="v"><span class="hl">Uso exclusivo profesional</span> + no previsible uso por otras personas.</span></div>
+<div class="kv"><span class="k">Garantía papel</span><span class="v">Evaluación del riesgo + IFU en papel gratis a petición en <span class="hl2">≤ 7 días naturales</span>.</span></div>
+<div class="kv"><span class="k">Etiqueta</span><span class="v">Debe indicar que las IFU se dan en formato electrónico.</span></div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🔣 Símbolos + 🪪 Tarjeta de implante</div>
+<div class="card-body">
+<div class="kv"><span class="k">Símbolos</span><span class="v">Internacionalmente reconocidos, conforme a <b>normas armonizadas</b> / especificaciones comunes (ref.: <span class="hl">EN ISO 15223-1</span>). Si no existen, se describen en la documentación.</span></div>
+<table class="via-table">
+<tr><th>Pictograma</th><th>Significado</th></tr>
+<tr><td>🏭 fábrica</td><td>Fabricante</td></tr>
+<tr><td>⏳ reloj de arena</td><td>Fecha límite de uso (caducidad)</td></tr>
+<tr><td><b>LOT</b> / <b>SN</b></td><td>Nº de lote / de serie</td></tr>
+<tr><td><b>REF</b></td><td>Nº de catálogo</td></tr>
+<tr><td>②⃠ «2» tachado</td><td>No reutilizar (un solo uso)</td></tr>
+<tr><td><b>STERILE</b> (+R/EO…)</td><td>Estéril (y método)</td></tr>
+<tr><td>📖 libro abierto</td><td>Consultar las instrucciones de uso</td></tr>
+</table>
+<div class="kv"><span class="k">Tarjeta implante</span><span class="v">Art. 18: identificación del producto + advertencias + vida útil + <b>tarjeta de implante</b>; el centro la cumplimenta con la identidad del paciente.</span></div>
+<div class="kv"><span class="k">Exentos</span><span class="v">Suturas, grapas, obturaciones, ortodoncia, tornillos, placas, clips…</span></div>
+<div class="mnem"><b>ES (art. 36 RD 192):</b> tarjeta e información <b>en castellano</b>; los <b>centros y profesionales sanitarios</b> conservan además el UDI de implantables <span class="hl3">IIa y IIb</span> (la UE solo exige clase III).</div>
+</div>
+</div>
+<div class="section-divider">2 · La trazabilidad de los productos sanitarios</div>
+<div class="card c-green">
+<div class="card-header">🔗 Identificación en la cadena (art. 25)</div>
+<div class="card-body">
+<p>Todo agente económico debe poder identificar ante la autoridad competente:</p>
+<ul>
+<li>a quién <b>ha suministrado</b> directamente un producto;</li>
+<li>quién <b>se lo ha suministrado</b> a él;</li>
+<li>el <b>centro sanitario o profesional</b> al que lo suministró.</li>
+</ul>
+<div class="mnem"><b>Conservación:</b> <span class="hl2">10 años</span> general · <span class="hl2">15 años</span> implantables (art. 10.8).</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🇪🇸 Registros nacionales (RD 192/2023)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Registro documentado (art. 19)</span><span class="v">Nombre comercial, modelo, <b>UDI-DI</b>, nº serie/lote, fecha, proveedor y receptor. Implantables III: UDI completo.</span></div>
+<div class="kv"><span class="k">Farmacias (art. 19.2)</span><span class="v">Versión <b>simplificada</b>: solo nombre comercial, fecha de suministro e identificación del <b>proveedor</b> (sin UDI-DI, modelo, serie/lote ni receptor).</span></div>
+<div class="kv"><span class="k">Registro comercialización (art. 18)</span><span class="v">Ante la <b>AEMPS</b>, previo a comercializar: agente, nombre comercial, <b>UDI-DI</b>, etiquetado e IFU, fecha de inicio; reprocesadores de un solo uso declaran que reprocesan <b>en la UE</b>. Se comunican modificaciones y cese; <span class="hl">actualización anual</span> (si no, baja del producto y del agente). Farmacias y venta al público <b>exentas</b>.</span></div>
+</div>
+</div>
+<div class="section-divider">3 · Sistema de identificación única (UDI)</div>
+<div class="card full c-purple">
+<div class="card-header">🔢 Anatomía del UDI (art. 27 + Anexo VI parte C)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Componente</th><th>Qué identifica</th><th>Notas</th></tr>
+<tr><td><b>UDI-DI</b> (identificador de producto)</td><td>El modelo <b>en un nivel de embalaje</b>: uno por presentación</td><td><span class="hl">«Clave de acceso»</span>: con él se consulta la ficha. Va en la etiqueta</td></tr>
+<tr><td><b>UDI-PI</b> (identificador de producción)</td><td>La unidad de producción</td><td>Nº serie, nº lote, fecha fabricación/caducidad, ID del programa informático</td></tr>
+<tr><td><b>UDI</b></td><td>La unidad concreta en el mercado</td><td>= <b>UDI-DI + UDI-PI</b></td></tr>
+<tr><td><b>UDI-DI básico</b></td><td>El <b>modelo</b>, a nivel de unidad de uso; no varía con el envase</td><td><span class="hl2">«Clave principal de registro»</span> en la base UDI; figura en <b>certificados</b> y <b>declaración UE de conformidad</b> — <u>no</u> en la etiqueta</td></tr>
+<tr><td><b>DI en unidades de uso</b></td><td>La unidad suelta cuando el UDI no va en el producto a ese nivel</td><td>Sirve para <b>asociar el uso a un paciente</b></td></tr>
+</table>
+<div class="duo">
+<div class="duo-box"><h4>¿Por qué dos identificadores de producto?</h4>Porque el <b>UDI-DI es único en cada nivel de embalaje</b> y cambia con cada configuración: un mismo modelo genera tantos UDI-DI como presentaciones. Hace falta un identificador <b>estable del modelo</b>, independiente del envase y del lote: ése es el <b>UDI-DI básico</b>, al que se enganchan la declaración de conformidad y los certificados.</div>
+<div class="duo-box"><h4>Las dos «claves», por su función</h4><b>Acceso</b> (UDI-DI): por dónde <u>entras</u> a la ficha desde el envase que tienes en la mano.<br/><b>Registro</b> (UDI-DI básico): bajo qué nombre está <u>archivada</u> la ficha del modelo, que agrupa la cantidad por configuración de embalaje y todos los UDI-DI adicionales.</div>
+</div>
+<div class="mnem">UDI = <b>UDI-DI</b> (qué producto) + <b>UDI-PI</b> (qué unidad). El <b>básico</b> es documental: no viaja en el soporte.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">📍 Soporte y colocación</div>
+<div class="card-body">
+<div class="mnem"><b>UDI ≠ soporte:</b> el <b>UDI</b> es el <u>código</u> (UDI-DI + UDI-PI); el <b>soporte</b> es el <u>medio físico</u> que lo porta sobre el producto.</div>
+<div class="kv"><span class="k">Soporte UDI</span><span class="v"><b>ICAD</b> (cód. barras, RFID) + <b>HRI</b> (lectura humana).</span></div>
+<div class="kv"><span class="k">Dónde</span><span class="v">En la <span class="hl">etiqueta</span> y en <b>todos los niveles superiores de embalaje</b>. Los contenedores de transporte <u>no</u> cuentan.</span></div>
+<div class="kv"><span class="k">Reutilizables</span><span class="v">Soporte en el <b>propio producto</b>, permanente y legible tras cada proceso.</span></div>
+<div class="kv"><span class="k">Nuevo UDI-DI</span><span class="v">Cuando un cambio pueda provocar identificación errónea o ambigüedad en la trazabilidad; <b>en particular</b>, si cambia:</span></div>
+<ul>
+<li>nombre comercial o marca</li>
+<li>versión o modelo</li>
+<li>etiquetado como <b>un solo uso</b></li>
+<li>envasado <b>estéril</b> o necesidad de esterilización previa</li>
+<li><b>cantidad</b> de productos por embalaje</li>
+<li>advertencias o contraindicaciones críticas (látex, DEHP)</li>
+</ul>
+<div class="mnem"><b>Mnemotécnico — «MARCA · VERSIÓN · USO · ESTÉRIL · CANTIDAD · AVISO»:</b> seis disparadores de UDI-DI nuevo. Ninguno cambia el <b>UDI-DI básico</b>, salvo que cambie el modelo.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🗂️ Asignación y registro</div>
+<div class="card-body">
+<div class="kv"><span class="k">Entidad emisora</span><span class="v">Designada por la Comisión (GS1, HIBCC, ICCBBA, IFA); mantiene el sistema ≥ 10 años.</span></div>
+<div class="kv"><span class="k">Conservar UDI</span><span class="v">Agentes económicos y centros sanitarios: <span class="hl3">implantables clase III</span> (obligatorio; para el resto solo se fomenta). En <b>España</b>, los centros y profesionales sanitarios añaden los implantables <span class="hl3">IIa y IIb</span>.</span></div>
+<div class="kv"><span class="k">Excluidos</span><span class="v">Productos a medida y en investigación.</span></div>
+</div>
+</div>
+<div class="section-divider">4 · Base de Datos Europea (EUDAMED)</div>
+<div class="card full c-indigo">
+<div class="card-header">🇪🇺 EUDAMED — siete sistemas electrónicos (art. 33)</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>① Registro de productos</h4>UDI-DI básico + datos fundamentales (art. 29)</div>
+<div class="trio-box"><h4>② Base de datos UDI</h4>Pública y gratuita; sin UDI-PI ni info confidencial (art. 28)</div>
+<div class="trio-box"><h4>③ Agentes económicos</h4>Registro + <b>SRN</b>; confirmar cada 2 años (art. 31)</div>
+<div class="trio-box"><h4>④ Organismos notificados y certificados</h4></div>
+<div class="trio-box"><h4>⑤ Investigaciones clínicas</h4></div>
+<div class="trio-box"><h4>⑥ Vigilancia y seguimiento poscomercialización</h4></div>
+<div class="trio-box"><h4>⑦ Control del mercado</h4></div>
+</div>
+<div class="mnem"><b>Nota:</b> legalmente <b>siete</b> sistemas (art. 33.2); en la práctica se habla de <b>seis módulos</b> (① y ② se presentan juntos como productos/UDI). <b>Objetivos:</b> informar al público · identificación única y trazabilidad · soporte a obligaciones. Gestiona la Comisión (consulta al MDCG).</div>
+</div>
+</div>
+<div class="section-divider">Anexo · los identificadores, uno a uno</div>
+<div class="card full c-orange">
+<div class="card-header">🧪 Un caso para distinguirlos (códigos ficticios)</div>
+<div class="card-body">
+<p><b>El caso.</b> Catéter estéril de un solo uso, modelo <b>K-100</b>, en tres presentaciones: bolsa individual, caja de 10 y caja de 50. Al hospital llega una caja de 10 del lote <b>L2607</b>, caducidad 06/2029.</p>
+<table class="via-table">
+<tr><th>Pieza</th><th>Dónde aparece</th><th>En el ejemplo</th></tr>
+<tr><td><b>UDI-DI básico</b></td><td>Ficha de la base UDI, certificados, declaración UE de conformidad</td><td><code>BASIC-K100</code> — uno para todo el modelo</td></tr>
+<tr><td><b>UDI-DI</b></td><td>Etiqueta de cada envase y de cada nivel superior</td><td><code>DI-K100-B1</code> (bolsa) · <code>DI-K100-C10</code> · <code>DI-K100-C50</code></td></tr>
+<tr><td><b>UDI-PI</b></td><td>Etiqueta, junto al UDI-DI</td><td>lote <code>L2607</code>; caducidad 06/2029</td></tr>
+<tr><td><b>UDI</b></td><td>Etiqueta</td><td><code>DI-K100-C10</code> + <code>L2607</code></td></tr>
+<tr><td><b>Soporte del UDI</b></td><td>Etiqueta y niveles superiores; en reutilizables, el propio producto</td><td>código de barras 2D + lectura en claro (HRI)</td></tr>
+<tr><td><b>DI en unidades de uso</b></td><td>Base de datos UDI</td><td><code>UoU-K100</code>, si las bolsas van sin código</td></tr>
+</table>
+<div class="mnem"><b>Cómo se lee:</b> al escanear la caja el soporte devuelve <code>DI-K100-C10 + L2607</code> — el UDI-DI abre la ficha (<b>acceso</b>) y el UDI-PI dice de qué lote es. La ficha está archivada bajo <code>BASIC-K100</code> (<b>registro</b>), que agrupa las tres presentaciones. Si se añade una caja de 20 → <b>nuevo UDI-DI</b>; el básico no cambia.</div>
+</div>
+</div>
+<div class="card full c-rose">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Información del fabricante</b> → etiqueta + IFU + símbolos (al menos en castellano).</li>
+<li><b>Trazabilidad</b> = poder seguir el producto; sostenida por registros (10/15 años).</li>
+<li><b>UDI</b> = UDI-DI + UDI-PI (el que se etiqueta); el <b>UDI-DI básico</b> identifica el modelo y es la clave de registro en la base UDI.</li>
+<li><b>EUDAMED</b> = base europea pública que integra los siete sistemas (seis módulos).</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 88 · ETGOA · Tercer Ejercicio — Esquema de repaso visual + quiz EJ1/EJ4. Fuentes: Reg. (UE) 2017/745 (MDR), RD 192/2023, Reg. (UE) 2021/2226, EN ISO 15223-1.</p>
+<script>
+document.querySelectorAll('.quiz-card').forEach(function(card){
+  var correct = card.getAttribute('data-correct');
+  var btns = card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function{
+      if (b.disabled) return;
+      var chosen = b.getAttribute('data-opt');
+      btns.forEach(function(x){ x.disabled = true; });
+      if (chosen === correct) { b.classList.add('correct'); b.textContent = b.textContent + '  \u2713 Correcto'; }
+      else {
+        b.classList.add('wrong');
+        btns.forEach(function(x){ if (x.getAttribute('data-opt') === correct) x.classList.add('revealed'); });
+      }
+    });
+  });
+  var rb = card.querySelector('.quiz-reset');
+  if (rb) rb.addEventListener('click', function{
+    btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed');
+      x.textContent = x.textContent.replace('  \u2713 Correcto',''); });
+  });
+});
+</script>
+</body></html>

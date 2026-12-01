@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 78 — Esquema Visual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+</style>
+</head>
+<body>
+<h1>🛂 TEMA 78 — Inspección y control de medicamentos, estupefacientes y psicótropos</h1>
+<p class="subtitle">Inspección y control de medicamentos, sustancias estupefacientes y psicotrópicas · Condiciones de prescripción y dispensación · Organismos nacionales e internacionales de control y fiscalización · El Plan Nacional sobre Drogas y el Sistema Español de Alerta Temprana</p>
+<div class="flow-bar">
+<span class="flow-step">1. Inspección, control y organismos (~22')</span><span class="flow-arrow">→</span>
+<span class="flow-step">2. Prescripción y dispensación (~16')</span><span class="flow-arrow">→</span>
+<span class="flow-step">3. PNSD y SEAT (~12')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Anexos A · B · C (~8')</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión (~2')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_78.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+
+<div class="card c-slate">
+<div class="card-header">📚 Marco normativo — pilares</div>
+<div class="card-body">
+<ul>
+<li><span class="tag teal">Convenios ONU</span> Convención Única de 1961 · Convenio de 1971 · Convención de 1988 (tráfico ilícito y precursores)</li>
+<li><span class="tag purple">RDL 1/2015 — TRLGURMPS</span> somete las sustancias de las listas anexas a los convenios, y los medicamentos que las contienen, a esa ley <b>y a su normativa específica</b></li>
+<li><span class="tag">Ley 17/1967 + RD 1194/2011</span> — estupefacientes</li>
+<li><span class="tag">RD 2829/1977</span> — psicótropos</li>
+<li><span class="tag">Ley 4/2009 + RD 129/2017</span> — precursores (Reglamentos (CE) 273/2004 y 111/2005)</li>
+<li><span class="tag purple">RD 1675/2012</span> — recetas oficiales de estupefacientes</li>
+<li><span class="tag">RD 1275/2011</span> — Estatuto de la AEMPS</li>
+<li><span class="tag slate">Devolución y destrucción</span> Real Decreto de devolución y destrucción por oficinas y servicios de farmacia</li>
+<li><span class="tag slate">Drogas aprehendidas</span> Acuerdo Marco de aprehensión, análisis, custodia y destrucción · Segunda Guía Práctica de Actuación</li>
+</ul>
+<div class="mnem"><b>Doble sujeción:</b> la sustancia fiscalizada obedece a la <b>ley general del medicamento</b> y, encima, a su <b>normativa específica</b>. De ahí que todo el tema se lea en tres planos: convenio, ley española, acto concreto.</div>
+</div>
+</div>
+<div class="section-divider">1 · Inspección, control y organismos [apdos. 1 y 3]</div>
+
+<div class="card c-teal">
+<div class="card-header">🌍 Marco internacional — órganos de Naciones Unidas</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>UNODC (ONUDD)</h4>secretaría operativa que <b>ejecuta</b>; drogas y prevención del delito; asistencia técnica y legislativa; World Drug Report; depende de la CND</div>
+<div class="trio-box"><h4>CND</h4>órgano <b>decisor</b>; comisión orgánica del ECOSOC; 53 Estados; órgano rector de la UNODC desde 1991; decide las altas y bajas de las listas</div>
+<div class="trio-box"><h4>JIFE</h4>órgano independiente y <b>cuasi-judicial</b>; vigila el cumplimiento de los tratados; 13 miembros a título personal, 3 de una lista propuesta por la OMS</div>
+</div>
+<p style="margin-top:6px"><b>OMS:</b> evalúa científicamente la sustancia y recomienda su clasificación. <b>Plano europeo:</b> <span class="hl">EUDA</span>, sucesora del OEDT.</p>
+<div class="mnem"><b>«Comisión Decide, Junta Vigila»:</b> CND = listas y política · JIFE = cumplimiento · UNODC = ejecución · OMS = evaluación. Las listas <b>vigentes</b> se consultan en dos repertorios que la Junta reedita: la <span class="hl2">Lista Amarilla</span> (estupefacientes, Convención de 1961) y la <span class="hl2">Lista Verde</span> (psicótropos, Convenio de 1971). El cannabis y su resina <b>salieron de la Lista IV</b>.</div>
+</div>
+</div>
+
+<div class="card c-amber">
+<div class="card-header">📋 Las cuatro listas de cada convenio</div>
+<div class="card-body">
+<p><b>Convención de 1961:</b> control decreciente. Estupefaciente = sustancia de las <span class="hl4">Listas I y II</span>.</p>
+<ul>
+<li><b>Lista I:</b> régimen pleno (licencia, receta, control de existencias y movimientos) → morfina, metadona, oxicodona, fentanilo, cocaína, cannabis y su resina</li>
+<li><b>Lista II:</b> las mismas medidas salvo el comercio al por menor → codeína</li>
+<li><b>Lista III:</b> preparados en baja concentración; en previsiones y estadísticas basta informar del estupefaciente empleado en la fabricación, no de cada preparado</li>
+<li><b>Lista IV:</b> figuran también en la Lista I y soportan medidas <span class="hl2">adicionales</span>, hasta la prohibición → heroína</li>
+</ul>
+<p><b>Convenio de 1971:</b> doble criterio de la OMS, <span class="hl">riesgo de uso indebido ↔ utilidad terapéutica</span>. Las Listas II a IV comparten un mismo suelo: licencia para fabricar, comerciar y distribuir, receta médica para uso de particulares, advertencias en el envase y prohibición de la publicidad al público. La Lista I queda aparte: prohíbe todo uso salvo fines científicos y médicos muy limitados en establecimientos fiscalizados.</p>
+<ul>
+<li><b>Lista I:</b> alucinógenos — LSD, MDMA</li>
+<li><b>Lista II:</b> estimulantes — anfetaminas</li>
+<li><b>Lista III:</b> buprenorfina</li>
+<li><b>Lista IV:</b> benzodiacepinas (diazepam) y barbitúricos (fenobarbital)</li>
+</ul>
+<div class="mnem"><b>Lista IV de 1961 ≠ Lista IV de 1971:</b> en la Convención de 1961 la Lista IV es la <b>más peligrosa</b>, sin ventajas terapéuticas que compensen el uso indebido; en el Convenio de 1971 la más restringida es la <b>Lista I</b>.</div>
+</div>
+</div>
+
+<div class="card c-rose">
+<div class="card-header">💊 Estupefacientes — Ley 17/1967 + RD 1194/2011</div>
+<div class="card-body">
+<p>El Estado se reserva el derecho de intervenir sobre las primeras materias y productos estupefacientes:</p>
+<ul>
+<li><b>Obtención:</b> cultivo, producción y fabricación</li>
+<li><b>Circulación interior:</b> almacenamiento, transporte y distribución</li>
+<li><b>Tráfico exterior:</b> importación, exportación y tránsito</li>
+<li><b>Uso final:</b> prescripción, posesión, uso y consumo</li>
+</ul>
+<div class="kv"><span class="k">RD 1194/2011</span><span class="v">procedimiento para declarar una sustancia estupefaciente en el ámbito nacional</span></div>
+<div class="mnem"><b>Flujo de declaración:</b> la AEMPS evalúa → <b>informe favorable de la DGPNSD</b> → propuesta → <b>orden ministerial</b> de Sanidad. Así se fiscalizaron el <span class="hl2">tapentadol</span> y el <span class="hl2">isotonitaceno</span>.</div>
+</div>
+</div>
+
+<div class="card c-purple">
+<div class="card-header">🧠 Psicótropos — RD 2829/1977</div>
+<div class="card-body">
+<p>Fiscaliza las sustancias de dos anexos y los preparados que las contienen: el <b>anexo uno</b> (Listas I a IV, las del Convenio de 1971) y el <b>anexo dos</b> (relación nacional de sustancias no incluidas en esas listas, exenta del Real Decreto salvo el <b>símbolo</b> y la <b>receta médica</b>).</p>
+<p><b>Sustancias del anexo uno:</b> España <span class="hl">endurece la Lista I y unifica las otras tres</span>.</p>
+<ul>
+<li><b>Lista I:</b> prohibición completa —uso, fabricación, comercio, distribución, tenencia, tráfico exterior e inclusión en preparados—, sin el uso médico limitado que el Convenio consiente; solo cabe el empleo con fines científicos autorizado por la Agencia, permiso que la Orden de desarrollo extiende a la investigación con las Listas II, III y IV</li>
+<li><b>Listas II, III y IV:</b> un mismo régimen, sin la gradación del Convenio. Fabricante y distribuidor de la <b>sustancia</b>: autorización e inscripción con director técnico, vales y libro de contabilidad. Almacén que distribuye <b>especialidades</b>: basta su autorización de almacén (hoy, de la comunidad autónoma), con vales y archivo por especialidad, sin libro</li>
+</ul>
+<p><b>Medicamentos:</b> siguen a la sustancia que contienen; si asocian sustancias de varias de las Listas II a IV, rige la <b>más rigurosa</b>.</p>
+<div class="mnem"><b>Dos trampas:</b> los fabricantes de las Listas II a IV <b>necesitan autorización</b>, no basta la inscripción; y la <b>importación y exportación exigen autorización previa en las tres listas</b>, mientras el Convenio la pide solo para las Listas I y II. Por orden ministerial entró la <span class="hl2">ketamina</span> en la Lista IV.</div>
+</div>
+</div>
+
+<div class="card c-orange">
+<div class="card-header">⚗️ Precursores — Ley 4/2009 + RD 129/2017</div>
+<div class="card-body">
+<p>Sustancias químicas desviables a la fabricación ilícita de drogas. La ley fija el régimen de <span class="hl">licencias y sanciones</span>, en aplicación del Reglamento (CE) 273/2004 (comercio intracomunitario) y del Reglamento (CE) 111/2005 (comercio con terceros países).</p>
+<div class="duo">
+<div class="duo-box"><h4>Registro General de Operadores</h4><span class="tag orange">Ministerio del Interior</span> comercio intracomunitario · competencias en el <b>CITCO</b></div>
+<div class="duo-box"><h4>Registro de Comercio Exterior</h4><span class="tag orange">Hacienda</span> comercio exterior · competencias en el <b>Departamento de Aduanas</b></div>
+</div>
+<p style="margin-top:6px">El reglamento de desarrollo clasifica las sustancias en <span class="hl2">categorías 1, 2 y 3</span>.</p>
+</div>
+</div>
+
+<div class="card c-indigo">
+<div class="card-header">🇪🇸 Inspección farmacéutica y organismos nacionales</div>
+<div class="card-body">
+<p><b>Alcance:</b> comprueba sobre el terreno el cumplimiento de la ley en los establecimientos y actividades sujetos a ella —laboratorios, distribución, farmacias e importadores—. Corresponde a las <span class="hl">Administraciones sanitarias</span>; la Administración General del Estado la ejerce en comercio exterior, en autorizaciones o registros estatales y en productos que puedan afectar a la seguridad pública.</p>
+<p><b>Facultades del inspector</b>, acreditando su identidad: entrada libre y <span class="hl3">sin previa notificación</span> · pruebas, investigaciones y exámenes · <span class="hl3">toma de muestras</span>.</p>
+<p><b>AEMPS:</b> establece con las comunidades autónomas los programas de inspección y control, y desarrolla las funciones estatales sobre el <span class="hl">tráfico y uso lícitos</span> de estupefacientes y psicótropos por su <b>DICM</b>. La coordinación tiene tres niveles:</p>
+<ul>
+<li><b>Comité Técnico de Inspección:</b> órgano coordinador; garantiza la homogeneidad de criterios y actuaciones entre la Agencia y las comunidades autónomas</li>
+<li><b>Comité de Coordinación de Servicios Farmacéuticos Periféricos:</b> coordina los servicios periféricos en comercio exterior y tráfico ilícito; conoce y analiza los documentos e informes de los organismos internacionales</li>
+<li><b>Servicios de Inspección Farmacéutica y Control de Drogas:</b> en las Áreas y Dependencias de Sanidad, con dependencia funcional de la Agencia; controles de sanidad exterior sobre lo que se importa o exporta y, en tráfico ilícito, las actuaciones técnico-analíticas —control en frontera del comercio lícito y análisis de las drogas aprehendidas en su red de laboratorios—</li>
+</ul>
+</div>
+</div>
+
+<div class="card c-blue">
+<div class="card-header">🌱 El ciclo lícito — cultivo, fabricación, comercio exterior, existencias</div>
+<div class="card-body">
+<p><b>Cultivo:</b> nadie puede cultivar ni producir estupefacientes, ni siquiera para experimentación, sin autorización específica para personas, terrenos, tiempos, plantas y productos concretos, y sin derecho a disponer de ellos. La Agencia concede tres modalidades: investigación · fines médicos · lotes de validación. El cannabis <b>industrial</b>, sin principio activo estupefaciente, queda al margen.</p>
+<p><b>Sistema de la adormidera</b>, que la Convención Única aplica también al cannabis. El organismo:</p>
+<ul>
+<li><b>Designa</b> las parcelas</li>
+<li><b>Licencia</b> a los cultivadores</li>
+<li><b>Compra</b> la cosecha entera</li>
+<li><b>Monopoliza</b> importación, exportación y comercio al por mayor</li>
+</ul>
+<p><b>Fabricación:</b> solo fabricantes autorizados obtienen, purifican o transforman; la autoridad fija cantidades y clases de cada periodo y aprueba las propuestas de adquisición de materia prima y los precios interiores. La concesión de sustancias activas se solicita por la aplicación <span class="hl">LABOFAR</span>.</p>
+<p><b>Comercio exterior:</b> toda importación y exportación exige autorización; las materias primas —opio, adormidera, hojas de coca— solo las importan las fábricas autorizadas para transformarlas, con permiso sanitario. El permiso de exportación requiere <span class="hl2">certificado de importación previo</span> del país destinatario. Los psicótropos de las Listas II a IV siguen el mismo esquema.</p>
+<div class="mnem"><b>Existencias:</b> registros, partes periódicos e inspecciones impiden acumulaciones innecesarias. Los fabricantes de psicótropos remiten <b>cada año un parte por duplicado</b> con entradas, salidas y existencias a <span class="hl2">31 de diciembre</span>. Las previsiones anuales de necesidades y las estadísticas de movimientos se comunican a la <b>JIFE</b>.</div>
+</div>
+</div>
+
+<div class="card c-slate">
+<div class="card-header">🔬 Drogas aprehendidas — análisis, custodia y destrucción</div>
+<div class="card-body">
+<p><b>Prelación de los análisis</b> según el Acuerdo Marco:</p>
+<ul>
+<li>Juicios rápidos</li>
+<li>Causas con preso, con duda sobre el tipo o la pureza</li>
+<li>Causas con preso, pendientes de cuantía y pureza</li>
+<li>Causas sin preso</li>
+</ul>
+<div class="kv"><span class="k">Alijo</span><span class="v">conjunto de sustancias incautadas que refleja un acta de aprehensión</span></div>
+<div class="kv"><span class="k">Muestra suficiente</span><span class="v">cantidad mínima que garantiza el contraanálisis</span></div>
+<p><b>Alícuota mínima:</b> <span class="hl2">50 mililitros</span> por encima de <span class="hl2">100 mililitros</span> · de <span class="hl2">10 a 50 gramos</span> por encima de <span class="hl2">100 gramos</span>. El muestreo sigue las directrices europeas: informe detallado de la incautación, técnica hipergeométrica o bayesiana y garantía de la <span class="hl">cadena de custodia</span>.</p>
+<p><b>Dictamen pericial al Juzgado:</b> el peso · la riqueza en principio activo · la calificación legal.</p>
+<div class="mnem"><b>Dos detalles de examen:</b> los manuales de la ONUDD sitúan el <b>muestreo arbitrario fuera</b> de los procedimientos de fundamento estadístico; el cannabis se identifica de forma presuntiva por las pruebas colorimétricas de <span class="hl2">Duquenois-Levine</span> y de la <span class="hl2">sal de azul sólido B</span>. La destrucción es inmediata si pasa <b>un mes</b> sin resolución judicial motivada que ordene la conservación íntegra.</div>
+</div>
+</div>
+<div class="section-divider">2 · Prescripción y dispensación</div>
+
+<div class="card c-rose">
+<div class="card-header">📝 Estupefacientes — RD 1675/2012</div>
+<div class="card-body">
+<p>Dos documentos que operan en <span class="hl">planos distintos</span>:</p>
+<div class="duo">
+<div class="duo-box"><h4>Vale — abastecimiento</h4>documento sanitario normalizado y obligatorio con el que farmacias, servicios de farmacia, almacenes y laboratorios <b>adquieren</b> para su actividad autorizada; lo entrega gratuitamente la comunidad autónoma</div>
+<div class="duo-box"><h4>ROE — prescripción</h4>la extienden médicos, odontólogos y veterinarios legalmente facultados; obligatoria <b>solo</b> para medicamentos con sustancias de la <b>Lista I</b> de la Convención de 1961; talonarios numerados de <b>50 recetas</b> + hoja de información al paciente</div>
+</div>
+<p style="margin-top:6px">Los estupefacientes de las <b>Listas II y III se prescriben en receta ordinaria</b>, médica o veterinaria, sin ROE.</p>
+<p><b>Al dispensar:</b> el farmacéutico comprueba la identidad de quien retira el medicamento y anota en la receta su documento identificativo; la receta queda en su poder, invalidada para una nueva dispensación, y se anota en el <b>Libro de Contabilidad de Estupefacientes</b>, obligatorio para toda entidad que fabrique, distribuya o dispense estupefacientes de las Listas I y II. En el hospital, la solicitud para pacientes ingresados se hace por <b>orden de dispensación intrahospitalaria</b>.</p>
+<div class="mnem"><b>Plazos «10·3·4·1·5»:</b> validez <span class="hl2">10 días</span> naturales desde la prescripción · tratamiento ≤ <span class="hl2">3 meses</span> · ≤ <span class="hl2">4 envases</span> · <span class="hl2">1 medicamento</span> por receta · conservación <span class="hl2">5 años</span> a disposición de la autoridad sanitaria.</div>
+<div class="mnem"><b>Cadencia de notificación:</b> las entidades de <b>distribución</b> remiten los movimientos <span class="hl2">mensualmente</span> a la Agencia por vía telemática; las oficinas y servicios de farmacia envían <b>durante enero</b> la declaración anual a su comunidad autónoma.</div>
+</div>
+</div>
+
+<div class="card c-amber">
+<div class="card-header">🐄 Receta veterinaria de estupefacientes</div>
+<div class="card-body">
+<p>Un solo medicamento y un <span class="hl">único animal</span> por receta, y la prescripción ampara como máximo <span class="hl2">un mes</span> de tratamiento. El veterinario:</p>
+<ul>
+<li><b>Consigna</b> el número de unidades posológicas del tratamiento diario</li>
+<li><b>Anota en letra</b> el número total de envases</li>
+<li><b>Firma y fecha</b> la receta</li>
+<li><b>Conserva su copia</b> cinco años a disposición de las autoridades competentes</li>
+</ul>
+</div>
+</div>
+
+<div class="card c-purple">
+<div class="card-header">📄 Psicótropos — prescripción y dispensación</div>
+<div class="card-body">
+<p>Los preparados de las Listas II, III y IV se prescriben en <span class="hl">receta médica</span> ordinaria, con tres reglas propias:</p>
+<ul>
+<li><b>Receta exclusiva:</b> no se prescriben en la misma receta otros preparados junto a los que contienen psicótropos</li>
+<li><b>Fórmulas magistrales:</b> la prescripción no supera un tratamiento de <span class="hl2">10 días</span>, salvo ratificación expresa del facultativo en la propia receta</li>
+<li><b>Especialidades farmacéuticas:</b> solo se dispensa <span class="hl2">un envase</span> por receta</li>
+</ul>
+<p>En la farmacia el régimen depende de lo que entra:</p>
+<ul>
+<li><b>Sustancias a granel (Listas II a IV):</b> se adquieren mediante vales o permisos de importación, se dispensan como fórmula magistral prescrita en receta y se contabilizan en el <b>libro de estupefacientes</b></li>
+<li><b>Especialidades (Listas II a IV):</b> llegan también mediante vales y se dispensan contra receta médica, sin libro de contabilidad; basta la anotación en el <b>libro recetario</b> y el archivo de las recetas por grupos, que permanecen <span class="hl2">2 años</span> en la farmacia</li>
+<li><b>Anexo dos (sustancias y especialidades):</b> sin vales ni libro de contabilidad; anotación en el libro recetario y receta médica. Símbolo: <span class="hl2">círculo atravesado por un diámetro vertical</span></li>
+</ul>
+<div class="mnem"><b>Dos señas de identidad:</b> el envase las identifica con un <span class="hl2">disco mitad negro mitad blanco</span> en cartonaje y prospecto; y la <span class="hl">buprenorfina</span>, psicótropo de la Lista III, sigue en España el régimen de estupefacientes y exige ROE.</div>
+</div>
+</div>
+
+<div class="card c-cyan">
+<div class="card-header">♻️ Final del ciclo lícito — devolución y destrucción</div>
+<div class="card-body">
+<p><b>Devolución:</b> se hace con vale de estupefacientes, y de psicótropos para las Listas II a IV, y se anota como <span class="hl">salida</span> en el libro de contabilidad. La declaración anual de movimientos se envía <b>durante enero</b> a la comunidad autónoma.</p>
+<p><b>Destrucción de lo caducado</b> por laboratorios fabricantes y titulares de la autorización de comercialización, bajo control de los Servicios de Inspección Farmacéutica de las Áreas y Dependencias de Sanidad, con <span class="hl2">acta en tres ejemplares</span>:</p>
+<ul>
+<li><b>Inspección</b></li>
+<li><b>Empresa</b></li>
+<li><b>Área de Estupefacientes y Psicótropos</b> de la AEMPS</li>
+</ul>
+<div class="mnem"><b>Regla de cierre:</b> en los demás supuestos destruye la <b>farmacia</b> mediante gestor de residuos sanitarios autorizado. Los registros se conservan <span class="hl2">5 años</span>.</div>
+</div>
+</div>
+<div class="section-divider">3 · PNSD y SEAT</div>
+
+<div class="card c-green">
+<div class="card-header">🏛️ Plan Nacional sobre Drogas (1985)</div>
+<div class="card-body">
+<p>Iniciativa gubernamental que <b>coordina y potencia</b> las políticas sobre drogas de las Administraciones Públicas y las entidades sociales. Se articula en un órgano directivo y dos de coordinación.</p>
+<div class="kv"><span class="k">DGPNSD</span><span class="v">órgano directivo con rango de dirección general, dependiente de la Secretaría de Estado de Sanidad: elabora y propone las Estrategias y los Planes de acción, ejerce la <b>Secretaría de la Conferencia Sectorial</b>, gestiona el <b>Fondo de Bienes Decomisados</b> y dirige el OEDA</span></div>
+<div class="kv"><span class="k">OEDA</span><span class="v">Observatorio; gestiona las encuestas <b>EDADES</b> (población general) y <b>ESTUDES</b> (estudiantes)</span></div>
+<div class="duo">
+<div class="duo-box"><h4>Conferencia Sectorial</h4>decisión <b>política</b>; preside el titular de Sanidad, con la Administración General del Estado y los Consejeros autonómicos; aprueba prioridades, estrategias y criterios de distribución de créditos</div>
+<div class="duo-box"><h4>Comisión Sectorial</h4>(Interautonómica) órgano <b>técnico</b>; preside el Delegado del Gobierno; responsables de los Planes Autonómicos de las <b>17 comunidades autónomas</b> más Ceuta y Melilla; eleva propuestas y ejecuta directrices</div>
+</div>
+<div class="mnem"><b>Estrategia y Plan de Acción:</b> la Estrategia fija los objetivos y el Plan de Acción sobre Adicciones los despliega, por <span class="hl2">4 años</span>.</div>
+</div>
+</div>
+
+<div class="card c-orange">
+<div class="card-header">🚨 Sistema Español de Alerta Temprana (2012)</div>
+<div class="card-body">
+<p>Sistema de intercambio de información para la <span class="hl">detección, evaluación y respuesta</span> frente a la aparición de nuevas sustancias psicoactivas y a los eventos de consumo que puedan generar un problema de salud pública. Funciona como una <b>red de nodos</b> —centros sanitarios, forenses, policiales y de adicciones— que comparten información electrónica, <span class="hl3">sin sede física</span>; cobertura estatal, integrada en el sistema de alerta de la Unión Europea y dependiente de la DGPNSD a través del OEDA.</p>
+<p>Recibida una señal, el OEDA la analiza y emite un <b>informe final</b>: vigilancia o medidas de respuesta.</p>
+<div class="mnem"><b>OEDA, doble papel:</b> <span class="hl2">punto focal nacional</span> del Sistema Europeo de Alerta Temprana, interlocutor con la EUDA · <span class="hl2">punto nodal</span> de la Red SEAT, que centraliza recogida, análisis y difusión. El <b>CITCO</b> aporta la información sobre incautaciones y precursores, de modo que ambos forman el punto nodal.</div>
+</div>
+</div>
+
+<div class="card c-slate full">
+<div class="card-header">🎯 Síntesis para recordar</div>
+<div class="card-body">
+<ul>
+<li>Sistema <b>escalonado</b>: convenios de 1961, 1971 y 1988 → Ley 17/1967, RD 2829/1977 y Ley 4/2009 → inspección de la AEMPS y acto de dispensación.</li>
+<li><b>CND decide</b>, <b>JIFE vigila</b>, <b>UNODC ejecuta</b>, <b>OMS evalúa</b>; cuatro listas por intensidad de control, con la Lista IV invertida entre los dos convenios.</li>
+<li>ROE solo para la <b>Lista I</b> de 1961, con los plazos <b>10·3·4·1·5</b>; psicótropos en receta médica, libro recetario y recetas archivadas 2 años.</li>
+<li>El ciclo lícito se cierra por los dos extremos: <b>autorización</b> del cultivo y la fabricación, <b>acta en tres ejemplares</b> en la destrucción.</li>
+<li><b>DGPNSD y OEDA</b> coordinan; el OEDA es punto focal en Europa y, con el <b>CITCO</b>, punto nodal del <b>SEAT</b>.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 78 · ETGOA — Tercer ejercicio · Esquema de repaso visual. Fuentes verificadas: ver Trazabilidad_Tema_78.html · Preguntas de examen: Informe_EJ1_EJ4_Tema_78.html</p>
+</body>
+</html>

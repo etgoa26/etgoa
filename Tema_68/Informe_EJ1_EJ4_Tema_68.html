@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 68 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 68 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Laboratorios farmacéuticos y fabricantes de principios activos; su autorización o registro, inspecciones y certificación, procedimientos y formatos de la Unión Europea.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + control de cobertura del modelo · Área: Inspección y Control de Medicamentos (y parte común)</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título. Después recorre los <b>cuatro casos del cuarto ejercicio</b> de Inspección y Control, resuelve las sub-preguntas que pertenecen al tema con su fundamento y comprueba si el modelo de examen permite responderlas. Las preguntas de títulos vecinos quedan en la tabla de reparto con su tema dueño.</p>
+
+<div class="note"><b>Cambios en el modelo derivados de este informe.</b> El control de cobertura obligó a cuatro retoques, aplicados en el borrador y regenerados con su trazabilidad:
+<ul>
+<li>anexo nuevo (221 palabras) con la suspensión y revocación de la autorización, las medidas cautelares, la designación del director técnico, el registro de laboratorios y la naturaleza y adhesión del PIC/S;</li>
+<li>restituida la precisión de que el sistema de calidad de los servicios de inspección «se actualiza cuando es necesario», que la auditoría de estilo había recortado y que es la clave de 2024·Insp·51;</li>
+<li>contenido de la confirmación escrita que acompaña a los principios activos importados;</li>
+<li>la inspección previa a la autorización la realiza la AEMPS.</li>
+</ul>
+El cuerpo queda en 2.900 palabras (techo 3.000).</div>
+
+<h2 class="sec">0 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene dos sujetos —laboratorios y fabricantes de principios activos— y cuatro materias —autorización o registro, inspecciones, certificación y procedimientos y formatos de la Unión—. El reparto en cinco ejes sigue las secciones del modelo. Toda pregunta del informe lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Laboratorios farmacéuticos: autorización</h4>Tres figuras del <b>RD 824/2010</b>: <span class="hl">fabricante</span>, <span class="hl">importador</span> (análisis de lo que llega de terceros países) y <span class="hl">LTAC</span> (titular con almacén propio o por contrato en España). Una sola autorización para el fabricante que además es titular. Autorización previa de la AEMPS, también si se fabrica solo para exportar; requisitos del solicitante tasados; admisión en <span class="hl2">10 días</span> y resolución en <span class="hl2">90 días</span>, previa inspección de la AEMPS. <b>Director técnico</b>: uno por planta, suplente, titulación de 4 años, experiencia de 2, registro de lotes <span class="hl2">5 años</span>, sustitución máxima <span class="hl2">4 meses</span>; designación notificada a la AEMPS. Suspensión y revocación por la AEMPS, de oficio o a instancia de parte; medidas cautelares ante riesgo inminente y grave.</div>
+<div class="card t"><h4>② Fabricantes de principios activos: autorización o registro</h4>Exentos de autorización salvo principios activos <span class="hl">estériles o biológicos</span>. Registro en el <b>RUESA</b>, notificación <span class="hl2">60 días</span> antes y declaración anual antes del <span class="hl2">31 de enero</span>; datos en EudraGMDP (API REG). Deberes del laboratorio que los usa: auditar a proveedores al menos cada <span class="hl2">3 años</span>, documentar la cadena de suministro, comprobar su registro y declaración del director técnico por cada principio activo. Reglamento Delegado (UE) 1252/2014 y directrices de distribución de 2015.</div>
+<div class="card a"><h4>③ Inspecciones</h4>AEMPS y comunidades autónomas; <b>Plan de Inspección</b> anual por riesgo; laboratorios cada <span class="hl2">3 años</span>, fabricantes de principios activos según riesgo; con o sin aviso. Acta, informe en formato europeo con comentarios, <b>medidas correctoras y plazos</b>. Clasificación de deficiencias en <span class="hl">crítica, mayor y otra</span> (guía PI 040-1 del PIC/S), el gran clásico del EJ4. Sistema de calidad de los inspectorados, actualizado cuando es necesario. Toma de muestras por <b>triplicado</b>, análisis inicial, contradictorio y dirimente. PIC/S: cooperación <b>no vinculante</b>, unanimidad, preadhesión voluntaria.</div>
+<div class="card p"><h4>④ Certificación</h4><b>Certificado de NCF</b> en los <span class="hl2">90 días</span> siguientes a la inspección conforme, representativo <span class="hl2">3 años</span>, consignado en EudraGMDP por la autoridad nacional. <b>CPP</b> para el comercio exterior (formato OMS). <b>CEP</b> de la EDQM: acredita el control por la monografía, no el cumplimiento de NCF; tres tipos; puede conllevar inspección y suspenderse o retirarse.</div>
+<div class="card r"><h4>⑤ Procedimientos y formatos de la Unión</h4><b>EudraGMDP</b> (EMA): autorizaciones, certificados y conclusiones de incumplimiento. <b>CoUP</b>: procedimientos y plantillas de los inspectorados de <span class="hl">NCF y de distribución</span> —no de buena práctica clínica ni de farmacovigilancia—, publicados por la EMA. Formatos: MIA, certificado y declaración de incumplimiento, informe de inspección. Importación de principios activos: NCF equivalentes y <b>confirmación escrita</b> (controles periódicos, estrictos y transparentes, inspecciones sin aviso), salvo lista blanca.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Tres cadenas atraviesan el tema y enlazan con sus vecinos: <b>quién autoriza y quién inspecciona</b> (AEMPS frente a comunidades autónomas), <b>qué documento sale de cada acto</b> (autorización, certificado, declaración de incumplimiento, registro público) y <b>qué consecuencia tiene una deficiencia</b> (medidas correctoras, cautelares, suspensión, retirada). Las NCF como contenido técnico son de los temas 69-74; la distribución, del 75; las retiradas y el abastecimiento, del 77; los estupefacientes, del 78; el comercio exterior, del 100.</div>
+</div>
+
+<h2 class="sec">1 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible.</p>
+
+<h3>Eje ① · Laboratorios farmacéuticos: autorización</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q51 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Para obtener la autorización de laboratorio titular de la autorización de comercialización, el solicitante NO deberá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificar los medicamentos de los que sea titular</button>
+<button onclick="qz(this)">B) Especificar los medicamentos que vaya a almacenar</button>
+<button onclick="qz(this)">C) Disponer de locales y medios apropiados para el correcto almacenamiento y distribución de sus medicamentos</button>
+<button data-correct="1" onclick="qz(this)">D) Disponer de forma permanente y continuada de un director técnico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Qué acredita el solicitante de la autorización de LTAC: la figura que se le exige es el técnico responsable.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q93 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según el artículo 6 del Real Decreto 824/2010, de 25 de junio, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación, para obtener la autorización de laboratorio farmacéutico importador, el solicitante deberá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificar los medicamentos y las formas farmacéuticas que vaya a fabricar</button>
+<button onclick="qz(this)">B) Disponer de autorización como entidad de distribución</button>
+<button data-correct="1" onclick="qz(this)">C) Disponer de locales, equipos técnicos y de control, adecuados y suficientes, para la actividad que pretende desarrollar</button>
+<button onclick="qz(this)">D) Disponer de un técnico responsable</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Requisitos del solicitante de fabricante o importador. Los distractores vienen del LTAC y de la distribución.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q51 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al procedimiento de suspensión o revocación de la autorización de laboratorio farmacéutico establecido en el Real Decreto 824/2010, de 25 de junio:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Comunidad autónoma supervisora podrá suspender o revocar de oficio la autorización de un laboratorio farmacéutico ubicado en su territorio</button>
+<button onclick="qz(this)">B) La Comunidad autónoma supervisora podrá suspender o revocar a instancia de parte la autorización de laboratorio farmacéutico ubicado en su territorio</button>
+<button data-correct="1" onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios podrá suspender o revocar de oficio o a instancia de parte la autorización de un laboratorio farmacéutico</button>
+<button onclick="qz(this)">D) La Agencia Española de Medicamentos y Productos Sanitarios podrá suspender o revocar a instancia de parte pero nunca de oficio, la autorización de un laboratorio farmacéutico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Quién suspende o revoca la autorización y cómo se inicia el procedimiento. Heredada del informe del tema 5; el anexo del modelo la recoge desde este informe.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q119 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la adopción de medidas cautelares, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una autoridad sanitaria podrá adoptar medidas cautelares siempre que exista o se sospeche razonablemente la existencia de un riesgo inminente y grave para la salud</button>
+<button data-correct="1" onclick="qz(this)">B) La adopción de medidas cautelares en los laboratorios farmacéuticos corresponde exclusivamente a la AEMPS</button>
+<button onclick="qz(this)">C) La duración de las medidas cautelares no excederá de lo que exija la situación de riesgo inminente y grave</button>
+<button onclick="qz(this)">D) La AEMPS deberá acordar la iniciación del procedimiento de suspensión o del procedimiento de revocación, pronunciándose sobre la confirmación, modificación o levantamiento de las mismas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Medidas cautelares del real decreto de laboratorios. Compartida con los temas 5 y 77, que la tienen como prioritaria.</div>
+</div>
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q79 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a los medicamentos no registrados en España:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Pueden comercializarse en España, siempre y cuando sean medicamentos no sujetos a receta médica</button>
+<button data-correct="1" onclick="qz(this)">B) Su fabricación en España está sujeta a la obtención de autorización de fabricación de medicamentos para exportar o envío a otros estados miembros</button>
+<button onclick="qz(this)">C) Pueden adquirirse en una farmacia de otro estado miembro a través de la venta a distancia de medicamentos</button>
+<button onclick="qz(this)">D) Su fabricación en España no requiere del cumplimiento de normas de correcta fabricación de la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q51 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La autorización correspondiente a las actividades de fabricación de medicamentos irá precedida por una evaluación, que incluirá una inspección realizada por:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</button>
+<button onclick="qz(this)">B) La comunidad autónoma donde esté ubicada la instalación</button>
+<button onclick="qz(this)">C) La comunidad autónoma donde esté ubicada la instalación, si esta tiene transferidas las competencias en materia de normas de correcta fabricación</button>
+<button onclick="qz(this)">D) La comunidad autónoma donde esté ubicada la instalación y la AEMPS, de manera conjunta</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ② · Fabricantes de principios activos: autorización o registro</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q129 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a las obligaciones que deberán cumplir los laboratorios farmacéuticos fabricantes o importadores:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Utilizar sólo principios activos que cuenten con certificado de cumplimiento de las normas de correcta fabricación y buenas prácticas de distribución de la UE</button>
+<button onclick="qz(this)">B) Auditar a intervalos regulares, a los fabricantes y distribuidores de principios activos, para confirmar que cumplen los requisitos de las normas de correcta fabricación y buenas prácticas de distribución de principios activos</button>
+<button onclick="qz(this)">C) Documentar la cadena de suministro de cada material de partida</button>
+<button onclick="qz(this)">D) El director técnico deberá emitir, para cada principio activo, una declaración de que éste se fabrica y distribuye de acuerdo con los principios de las normas de correcta fabricación y buenas prácticas de distribución de principios activos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Deberes del laboratorio sobre los principios activos que emplea: auditoría, cadena de suministro y declaración del director técnico.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q126 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al Registro unificado de empresas fabricantes, importadoras o distribuidoras de principios activos (RUESA), es FALSO que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las empresas fabricantes, importadoras o distribuidoras de principios activos deberán estar inscritas en el registro establecido a tal efecto en cada comunidad autónoma</button>
+<button onclick="qz(this)">B) Las empresas deberán notificar el inicio de su actividad al menos sesenta días antes de la fecha prevista para el comienzo de la misma</button>
+<button onclick="qz(this)">C) Las empresas están obligadas a efectuar, antes del 31 de enero de cada año, una declaración de sus actividades</button>
+<button onclick="qz(this)">D) Se podrá llevar a cabo una inspección de las empresas inscritas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q52 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La fabricación de los siguientes productos NO precisa de autorización previa como laboratorio farmacéutico fabricante de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamentos veterinarios</button>
+<button onclick="qz(this)">B) Medicamentos en investigación</button>
+<button onclick="qz(this)">C) Principios activos de origen biológicos y/o estériles</button>
+<button data-correct="1" onclick="qz(this)">D) Principios activos, que no sean de origen biológico y/o estériles</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Inspecciones</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q51 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 824/2010, de 25 de junio, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación, la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) y las autoridades sanitarias de las comunidades autónomas establecerán e implementarán un sistema de calidad de obligado cumplimiento para el personal y la dirección de los servicios de inspección que se actualizará:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Con una periodicidad anual</button>
+<button data-correct="1" onclick="qz(this)">B) Cuando sea necesario</button>
+<button onclick="qz(this)">C) En base a un análisis de riesgo</button>
+<button onclick="qz(this)">D) Con una periodicidad de tres años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cuándo se actualiza el sistema de calidad de los servicios de inspección.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q107 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La toma de muestras de medicamentos por las autoridades sanitarias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se realizará por duplicado, dejando una muestra precintada en el establecimiento inspeccionado</button>
+<button data-correct="1" onclick="qz(this)">B) Se realizará por triplicado, dejando un ejemplar en poder del inspeccionado, y los otros dos ejemplares retirados por el inspector</button>
+<button onclick="qz(this)">C) Será siempre de medicamentos, acompañados de las muestras de los principios activos que formen parte de su composición</button>
+<button onclick="qz(this)">D) La recogida de principios activos se realizará siempre en envases opacos y sin identificación de contenido</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Formalidades de la toma de muestras. Dueño principal: tema 77, que la tiene como prioritaria.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q69 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el Convenio de Cooperación de Inspección Farmacéutica (PIC/S):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las decisiones se toman por unanimidad</button>
+<button onclick="qz(this)">B) El Comité está asistido por ocho subcomités</button>
+<button onclick="qz(this)">C) Fue creado en el año 2001 como una extensión de la Convención de Inspección Farmacéutica (PIC) de 1970</button>
+<button onclick="qz(this)">D) Es un acuerdo de cooperación vinculante entre autoridades reguladoras en el ámbito de las NCF de medicamentos de uso humano y veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Naturaleza y funcionamiento del PIC/S. Laguna atribuida a este tema por el informe del tema 78; el anexo del modelo la cubre.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q100 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación al Convenio de Cooperación de Inspección Farmacéutica (PIC/S), señale la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los miembros de la Unión Europea están obligados a anexionarse para establecer acuerdos de reconocimiento mutuo</button>
+<button onclick="qz(this)">B) Se trata de un tipo de acuerdo de reconocimiento mutuo entre autoridades supervisoras</button>
+<button onclick="qz(this)">C) Los documentos desarrollados y aprobados por los grupos de trabajo son de obligado cumplimiento en todos los miembros de la organización</button>
+<button data-correct="1" onclick="qz(this)">D) El proceso de adhesión está dividido en dos fases distintas: pre-adhesión, realizado de forma voluntaria y adhesión con un tiempo predeterminado de evaluación de la solicitud</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Naturaleza del PIC/S y fases de la adhesión. Laguna atribuida por los informes de los temas 8 y 78.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q129 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a las inspecciones y certificación del cumplimiento de normas de correcta fabricación ¿cuál de las siguientes afirmaciones es FALSA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Agencia Española de Medicamentos y Productos Sanitarios realizará las inspecciones oportunas, previas a la autorización de las nuevas instalaciones o a las modificaciones de las mismas</button>
+<button onclick="qz(this)">B) Las inspecciones serán periódicas y como máximo cada tres años</button>
+<button onclick="qz(this)">C) Se podrán realizar inspecciones a los fabricantes, importadores y distribuidores de principios activos</button>
+<button data-correct="1" onclick="qz(this)">D) La Agencia Española de Medicamentos y Productos Sanitarios no podrá solicitar a un fabricante de medicamentos establecido en un tercer país que se someta a inspección</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ④ · Certificación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección y Control · Q74 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA sobre los certificados de cumplimiento de NCF, de acuerdo con el “Compilation of Union procedures on inspections and exchange of information:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los certificados emitidos por las autoridades competentes de los Estados Miembros deben introducirse en la base de datos europea EudraGMDP</button>
+<button onclick="qz(this)">B) La validez de un certificado emitido tras un procedimiento de evaluación a distancia (distant assessment) no debería extenderse más allá de los 3 años</button>
+<button onclick="qz(this)">C) Su emisión debe hacerse en un plazo de 90 días desde la finalización de la inspección</button>
+<button data-correct="1" onclick="qz(this)">D) La Agencia Europea de Medicamentos (EMA) es la responsable de introducir estos certificados en la base de datos europea EudraGMDP</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Certificados de NCF según la CoUP: plazo, validez y quién los consigna en EudraGMDP.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q88 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La "Certificación de idoneidad para las monografías de la Farmacopea Europea":</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se restringe a productos de síntesis química</button>
+<button onclick="qz(this)">B) Es obligatorio en la presentación de un nuevo registro de medicamento por procedimiento centralizado</button>
+<button onclick="qz(this)">C) Va ligado siempre a una inspección del fabricante del principio activo</button>
+<button data-correct="1" onclick="qz(this)">D) Puede retirarse, como consecuencia de hallazgos detectados en inspecciones realizadas al fabricante del principio activo por las autoridades de los estados miembros</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Qué ocurre con el CEP ante hallazgos de inspección.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q86 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El Certificado de conformidad con la Farmacopea Europea:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Puede conllevar la necesidad de realizar una inspección a la planta de fabricación</button>
+<button onclick="qz(this)">B) Es obligatorio en la presentación de cualquier registro de medicamentos por procedimiento centralizado</button>
+<button onclick="qz(this)">C) Es obligatorio en la presentación de cualquier registro de medicamentos</button>
+<button onclick="qz(this)">D) Se restringe a principios activos fabricados en un tercer país</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Relación entre el CEP y la inspección de la planta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farmacéutica · Q59 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La obtención del Certificado de Conformidad con las monografías de la Farmacopea Europea (CEP), para una sustancia activa, acredita que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La calidad de la sustancia activa está adecuadamente controlada por la monografía pertinente de la Farmacopea Europea</button>
+<button onclick="qz(this)">B) Los excipientes utilizados en la elaboración del medicamento tienen monografía en la Farmacopea Europea</button>
+<button onclick="qz(this)">C) Que la sustancia activa cumple las especificaciones declaradas</button>
+<button onclick="qz(this)">D) Que el fabricante cumple NCF (Normas de Correcta Fabricación) y está autorizado por EDQM para fabricar principios activos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Qué acredita el CEP. Dueño principal: tema 43.</div>
+</div>
+
+<h3>Eje ⑤ · Procedimientos y formatos de la Unión Europea</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección y Control · Q128 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información NO son aplicables a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Inspecciones de NCF de medicamentos en investigación</button>
+<button data-correct="1" onclick="qz(this)">B) Inspecciones de Normas de Buena Práctica de Farmacovigilancia</button>
+<button onclick="qz(this)">C) Inspecciones de Buenas Prácticas de Distribución de medicamentos de uso humano</button>
+<button onclick="qz(this)">D) Inspecciones de NCF de medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Ámbito de la CoUP: inspecciones de NCF y de distribución.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q72 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información NO son aplicables al procedimiento relativo a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Inspecciones de Normas de Correcta Fabricación de medicamentos en investigación</button>
+<button data-correct="1" onclick="qz(this)">B) Inspecciones de Buenas Práctica Clínica de medicamentos en investigación</button>
+<button onclick="qz(this)">C) Inspecciones de Buena Práctica de Distribución de medicamentos</button>
+<button onclick="qz(this)">D) Coordinación de inspecciones de Normas de Correcta Fabricación de medicamentos autorizados a nivel centralizado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Ámbito de la CoUP, con la buena práctica clínica como distractor.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q74 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es una herramienta para facilitar la cooperación entre los sistemas de inspección y un medio para lograr la armonización</button>
+<button onclick="qz(this)">B) En julio de 2010 comenzaron a agregarse a los procedimientos comunitarios documentos relacionados con las inspecciones de Buenas Prácticas de Distribución</button>
+<button data-correct="1" onclick="qz(this)">C) Aplican a las inspecciones de Buenas Práctica Clínica de medicamentos en investigación</button>
+<button onclick="qz(this)">D) Son publicados por la Agencia Europea de Medicamentos en nombre de la Comisión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Naturaleza y ámbito de la CoUP.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección y Control · Q76 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La confirmación escrita emitida por la autoridad del país exportador que acompaña a los principios activos importados certifica que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La instalación de fabricación está sometida a controles periódicos, estrictos y transparentes según las normas de correcta fabricación (NCF), que incluyen inspecciones repetidas y sin previo aviso</button>
+<button onclick="qz(this)">B) La instalación de fabricación no ha incumplido nunca las NCF</button>
+<button onclick="qz(this)">C) Es equivalente al certificado de NCF emitido por autoridades de la Unión Europea (UE)</button>
+<button onclick="qz(this)">D) Ha sido inspeccionado por una autoridad con acuerdo de reconocimiento mutuo (ARM)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Qué certifica la confirmación escrita que acompaña a los principios activos importados.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q99 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La Unión Europea NO tiene firmado un Acuerdo de Reconocimiento Mutuo en materia de normas de correcta fabricación de medicamentos con:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Israel</button>
+<button data-correct="1" onclick="qz(this)">B) Rusia</button>
+<button onclick="qz(this)">C) Estados Unidos</button>
+<button onclick="qz(this)">D) Japón</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q75 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Los procedimientos comunitarios publicados por la Comisión Europea en materia de inspecciones e intercambio de información NO incluyen:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Procedimientos relacionados a alertas rápidas</button>
+<button data-correct="1" onclick="qz(this)">B) Procedimientos relacionados a las inspecciones de Buenas Prácticas de Laboratorio</button>
+<button onclick="qz(this)">C) Procedimientos relacionados a las inspecciones de Buenas Prácticas de Distribución</button>
+<button onclick="qz(this)">D) Formatos comunitarios para el registro de fabricantes, importadores o distribuidores de sustancias activas usadas en medicamentos de uso humano</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Tabla de reparto: preguntas del barrido que pertenecen a otros temas</h3>
+<p>Solo se listan las que el barrido trae con un término fuerte del título; el ruido léxico evidente (farmacología clínica, biocidas, parte común ajena) queda fuera. «Cubierta» remite al informe del tema dueño cuando ya la ha clasificado, o a la comprobación por palabra clave en su modelo.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Pregunta</th><th>Materia</th><th>Tema dueño</th><th>¿La cubre aquel modelo?</th></tr></thead>
+<tbody>
+<tr><td>2022·Insp·127 <span class="tag desc">antiguo quiz</span></td><td>Datos obligatorios según las NCF de principios activos</td><td>74</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2022A·Insp·70-61</td><td>NCF de principios activos (parte II de la guía)</td><td>74</td><td>Cubiertas por palabra clave (estabilidad, muestras de retención, parte II)</td></tr>
+<tr><td> <span class="tag anul">ANULADA</span></td><td>Intermediarios y distribuidores de sustancias activas</td><td>74-75</td><td>Anulada</td></tr>
+<tr><td>2024·Insp·73</td><td>Evaluación formalizada del riesgo de los excipientes</td><td>47</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2024·Insp·72 <span class="tag desc">antiguo quiz</span> · 2023·Insp·72 · 2022·Insp·71</td><td>Directrices de 2015 de distribución de principios activos</td><td>75</td><td>Cubiertas por palabra clave (existencias vendibles, persona responsable)</td></tr>
+<tr><td>2024·Insp·76 <span class="tag desc">antiguo quiz</span></td><td>Real Decreto 782/2013 de distribución</td><td>75</td><td>Cubiertas por palabra clave (intermediación)</td></tr>
+<tr><td>2023·Insp·78 <span class="tag desc">antiguo quiz</span></td><td>Importación de medicamentos autorizados</td><td>100</td><td>Cubierta (apartado de importación)</td></tr>
+<tr><td>2022·Insp·76 · 2022·MedVet·85</td><td>Exportación y garantías del comercio exterior</td><td>100</td><td>Cubiertas por palabra clave</td></tr>
+<tr><td>2024·Insp·66</td><td>Anexo 21 de las NCF: importación de medicamentos</td><td>73</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2024·Quim·60</td><td>Contenido del CEP: periodo de recontrol</td><td>43</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2024·Insp·107</td><td>Red de alerta rápida de defectos de calidad</td><td>77</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2022·Insp·103 · 2023·Insp·83 · 2025·Garantías·101 · 2022A·Insp·102</td><td>Retiradas por problemas de calidad</td><td>77</td><td>Cubiertas (prioritarias en su informe)</td></tr>
+<tr><td>2022·Insp·119 <span class="tag desc">antiguo quiz</span></td><td>Obligaciones de farmacovigilancia del titular</td><td>57 y 62</td><td>Cubierta por palabra clave (archivo maestro, plan de gestión de riesgos)</td></tr>
+<tr><td>2023·Insp·113 <span class="tag desc">antiguo quiz</span></td><td>Buena práctica clínica E6(R2)</td><td>20</td><td>Cubierta (prioritaria en su informe)</td></tr>
+<tr><td>2022·Insp·26 <span class="tag desc">antiguo quiz</span></td><td>Naturaleza de la EDQM (parte común)</td><td>9</td><td>Cubierta por palabra clave</td></tr>
+<tr><td>2022·Insp·46 <span class="tag desc">antiguo quiz</span></td><td>Funciones de la EMA</td><td>11</td><td>Cubierta (título del tema)</td></tr>
+<tr><td>2022·Insp·52 <span class="tag desc">antiguo quiz</span></td><td>Documentación según las NCF</td><td>69</td><td>Cubierta por palabra clave; secundaria en el informe del tema 71</td></tr>
+<tr><td>2023·Insp·86</td><td>Orden SND/778/2023 de medicamentos a base de alérgenos</td><td>55</td><td><span class="tag gap">LAGUNA</span> el modelo menciona los alérgenos pero no la orden</td></tr>
+<tr><td>2023·Insp·106</td><td>Servicios de Inspección Farmacéutica y Control de Drogas</td><td>78</td><td>Cubierta por palabra clave</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="sec">2 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>Los cuatro casos cargados de Inspección y Control (2022, 2022A, 2023 y 2024; el de 2025 aún no se ha publicado) son casos integrados. El tema aparece en <b>todos</b>, casi siempre con dos patrones: <b>clasificar las deficiencias de una inspección de NCF y proponer acciones correctoras</b>, y <b>trámites o documentos del régimen de laboratorios y fabricantes de principios activos</b>.</p>
+<div class="case-head"><h3>2022 · Inspección y Control · inyectable estéril de un estupefaciente con partículas</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>Tema dueño</th></tr></thead><tbody>
+<tr><td>P1-P2</td><td>Afectación de los lotes españoles y retirada</td><td>77</td></tr>
+<tr><td><b>P3</b></td><td>Clasificación de las deficiencias de NCF</td><td><b>68</b> ③ (contenido técnico, 70)</td></tr>
+<tr><td><b>P4</b></td><td>Acciones correctoras del fabricante</td><td><b>68</b> ③ (69-70)</td></tr>
+<tr><td><b>P5</b></td><td>Trámites del fabricante del principio activo ante la AEMPS</td><td><b>68</b> ② (estupefacientes, 78)</td></tr>
+<tr><td>P6 y P10</td><td>Adquisición, notificaciones y destrucción de estupefacientes</td><td>78</td></tr>
+<tr><td>P7</td><td>Envío intracomunitario</td><td>75 y 100</td></tr>
+<tr><td><b>P8</b></td><td>Qué verifica el titular sobre el fabricante</td><td><b>68</b> ① ④ (y 73, 77)</td></tr>
+<tr><td>P9</td><td>Notificación de reacciones adversas</td><td>57-58</td></tr>
+</tbody></table>
+<div class="case-head"><h3>2022A · Inspección y Control · cannabidiol: cultivo, extracción e importación</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>Tema dueño</th></tr></thead><tbody>
+<tr><td>P1</td><td>Autorización de cultivo de cannabis</td><td>78</td></tr>
+<tr><td><b>P2</b></td><td>Trámites para fabricar el principio activo</td><td><b>68</b> ② (estupefacientes, 78)</td></tr>
+<tr><td><b>P3-P4</b></td><td>Clasificación de las deficiencias de NCF (parte II) y acciones correctivas</td><td><b>68</b> ③ (74 y 71)</td></tr>
+<tr><td>P5-P6</td><td>Deficiencias de buenas prácticas de farmacovigilancia</td><td>62</td></tr>
+<tr><td>P7</td><td>Exportación del principio activo</td><td>100 y 78</td></tr>
+<tr><td><b>P8</b></td><td>Comprobaciones sobre el fabricante de la sustancia activa</td><td><b>68</b> ② (74)</td></tr>
+<tr><td>P9</td><td>Alerta rápida: retirada e investigación</td><td>77</td></tr>
+<tr><td><b>P10</b></td><td>Responsabilidades del importador</td><td><b>68</b> ① (73)</td></tr>
+</tbody></table>
+<div class="case-head"><h3>2023 · Inspección y Control · CRO de bioequivalencia con planta de sólidos orales</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>Tema dueño</th></tr></thead><tbody>
+<tr><td>P1-P5</td><td>Inspección de buena práctica clínica: clasificación, repercusión y acciones</td><td>20</td></tr>
+<tr><td><b>P6-P7</b></td><td>Clasificación de las deficiencias de NCF y acciones correctoras</td><td><b>68</b> ③ (69)</td></tr>
+<tr><td><b>P8</b></td><td>Acciones de la autoridad tras la inspección de NCF</td><td><b>68</b> ③ ⑤</td></tr>
+<tr><td><b>P9</b></td><td>Disconformidad con el análisis de las muestras</td><td><b>68</b> ③ (y 77)</td></tr>
+<tr><td>P10</td><td>Actuaciones de mercado y regulatorias por no conformidades</td><td>77</td></tr>
+</tbody></table>
+<div class="case-head"><h3>2024 · Inspección y Control · fallo de simulación aséptica y problema de suministro</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<table><thead><tr><th>Sub-pregunta</th><th>Materia</th><th>Tema dueño</th></tr></thead><tbody>
+<tr><td>P1-P2</td><td>Acciones inmediatas y causa raíz del fallo de la simulación aséptica</td><td>70</td></tr>
+<tr><td>P3-P5 y P7</td><td>Clasificación de la retirada, problema de suministro y mecanismo europeo</td><td>77</td></tr>
+<tr><td>P6</td><td>Medicamento extranjero</td><td>100</td></tr>
+<tr><td><b>P8</b></td><td>Quién inspecciona la nueva planta y qué documentos se emiten</td><td><b>68</b> ① ③ ④</td></tr>
+<tr><td><b>P9</b></td><td>Intercambio de información y transparencia de esos documentos</td><td><b>68</b> ⑤</td></tr>
+<tr><td><b>P10</b></td><td>Clasificación de la deficiencia sobre psicótropos</td><td><b>68</b> ③ (contenido del procedimiento, 78)</td></tr>
+</tbody></table>
+
+<h2 class="sec">3 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Se resuelven solo las sub-preguntas del tema 68. La parte técnica de las NCF (qué exige cada capítulo o anexo) se cita como fundamento, pero su desarrollo pertenece a los temas 69-74.</p>
+<div class="case-head"><h3>2022 · inyectable estéril con partículas</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Solución inyectable de un principio activo estupefaciente, único medicamento con ese principio activo en solución inyectable en España. Alerta de calidad en Francia por <b>partículas visibles</b> (500-700 µm) en viales del mismo granel que los dos lotes distribuidos en España. Fabricante único para Europa, situado en España y autorizado como <b>laboratorio fabricante e importador</b>, con certificado de NCF para estériles de preparación aséptica; el fabricante del principio activo también está en España. Deficiencias de la inspección de NCF: <b>(1)</b> inspección visual sin procedimiento de muestreo ni límites de rechazo por categorías de defectos, sin programa de formación y cualificación de los operarios y sin registro de la actividad; <b>(2)</b> viales liberados por identificación visual y certificado de análisis del proveedor, y materias primas de los tampones analizadas solo en apariencia e identificación. Titular de la autorización de comercialización en Bélgica.</div>
+<div class="ans"><h4>P3 · Clasificación de las deficiencias de NCF</h4>
+<p>La clasificación sigue la guía del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S) sobre clasificación de deficiencias de normas de correcta fabricación (NCF). Sus tres niveles corresponden a los del enunciado:</p>
+<ul>
+<li><b>Crítica:</b> la que ha producido, o entraña un riesgo significativo de producir, un producto nocivo para el paciente; también el fraude o la falsificación de productos o datos.</li>
+<li><b>Importante (mayor):</b> la no crítica que ha producido o puede producir un producto que no cumple su autorización, su especificación, la farmacopea o el expediente, o que no asegura la implantación efectiva de las medidas de control exigidas por las NCF.</li>
+<li><b>Otra:</b> la que indica una desviación de las NCF sin alcanzar los niveles anteriores, o sobre la que falta información para clasificarla como tal.</li>
+</ul>
+<p>La guía ordena el juicio con un <b>árbol de decisión</b>, que es su apéndice 1, en cuatro fases:</p>
+<ol>
+<li><b>Crítica evidente:</b> si la práctica entraña un riesgo significativo de producir un producto nocivo para el paciente, o hay fraude o falsificación, la deficiencia es crítica.</li>
+<li><b>Evaluación detallada:</b> si no lo es, cuatro pasos de preguntas dan la clasificación inicial. Los dos primeros buscan la crítica (contaminación, equipos, personal, sistema de calidad, integridad de datos y procesos estériles); el tercero, la mayor (incumplimiento de la autorización, la especificación, la farmacopea o el expediente; medidas de control de NCF no implantadas; desviación de la autorización de fabricación); el cuarto, la mayor u otra (liberación de lotes, funciones de garantía y control de calidad, integridad de datos).</li>
+<li><b>Factores de riesgo:</b> la clasificación inicial sube un nivel por deficiencias repetidas, por agrupación de deficiencias ligadas a un mismo núcleo, por riesgo alto del producto o por inacción de la dirección, y baja un nivel por reducción del riesgo del producto o del daño, por un sistema secundario que mitigue el riesgo o por acciones correctoras eficaces. Al bajar una crítica se tiene en cuenta el producto ya distribuido.</li>
+<li><b>Contraste con los ejemplos:</b> el apéndice 3 confirma el resultado con una lista ilustrativa, ni exhaustiva ni vinculante, cuyos ejemplos valen en ausencia de factores que reduzcan el riesgo.</li>
+</ol>
+<p><b>Deficiencia 1, inspección visual de parenterales: crítica.</b></p>
+<ul>
+<li><b>Crítica evidente:</b> el anexo de estériles exige inspeccionar individualmente todos los envases llenos de parenterales, con la clasificación y la criticidad de los defectos definidas y con operarios cualificados. Ese es el control que debe apartar los viales con partículas de un inyectable de preparación aséptica, y su fallo ya ha llevado al mercado viales con partículas visibles, con reacciones adversas comunicadas. La práctica entraña un riesgo significativo de producto nocivo, y el árbol la clasifica como crítica en su primera pregunta.</li>
+<li><b>Contraste por apartados:</b> aislado, cada apartado sería mayor. La falta de procedimiento de muestreo y de límites de rechazo no asegura la implantación efectiva de una medida de control exigida por las NCF, que es pregunta del tercer paso; la ausencia de programa documentado de formación y cualificación es un ejemplo expreso de deficiencia mayor, la formación inicial y continua inadecuada o sin registros; y la falta de registro de la actividad impide reconstruir lo hecho con cada lote.</li>
+<li><b>Factores de riesgo:</b> los tres apartados se agrupan en un mismo núcleo, el control de partículas no funciona, y el producto es de riesgo alto por su susceptibilidad a la contaminación. Agrupación y riesgo del producto suben un nivel la clasificación mayor de cada apartado, porque se cumple la definición de crítica. Ningún factor la rebaja: falta un sistema secundario que mitigue el fallo y el producto ya está distribuido.</li>
+</ul>
+<p><b>Deficiencia 2, control de materiales de partida y de acondicionamiento: importante (mayor).</b></p>
+<ul>
+<li><b>Crítica no evidente:</b> con los datos del caso no consta que los viales, los tapones o las soluciones tampón hayan originado las partículas ni otro riesgo para el paciente.</li>
+<li><b>Evaluación detallada:</b> el fabricante responde de los ensayos de los materiales de partida descritos en el expediente. Puede apoyarse en los resultados del fabricante aprobado del material, pero realiza como mínimo el ensayo de identificación de cada lote, y la externalización del resto exige, entre otras condiciones, auditar la instalación que ensaya y hacer análisis completos periódicos que comprueben la fiabilidad del certificado. A los materiales de acondicionamiento se les aplica un enfoque similar, y sus proveedores reciben una atención similar a la de los materiales de partida. Los dos apartados fallan por motivos distintos:
+<ul>
+<li>los viales, material de acondicionamiento primario, se liberan con una identificación visual y el certificado del proveedor, sin que consten la cualificación del proveedor ni un plan de muestreo que justifiquen confiar en ese certificado;</li>
+<li>las materias primas de las soluciones tampón pasan el ensayo de identificación que exige el mínimo, pero quedan sin comprobar los demás parámetros de la monografía de la Farmacopea Europea, sin que consten las condiciones que permitirían apoyarse en el certificado del proveedor.</li>
+</ul>
+Ambos apartados pueden producir un producto que no cumple la farmacopea o el expediente, pregunta del tercer paso: clasificación inicial mayor.</li>
+<li><b>Contraste con los ejemplos:</b> la guía da como mayores el ensayo inadecuado de los materiales de acondicionamiento, que corresponde a los viales, y el ensayo incompleto de materias primas y la reducción de ensayos sin datos que certifiquen al proveedor, que corresponden a las soluciones tampón.</li>
+<li><b>Factores de riesgo:</b> el riesgo alto del producto permite subirla a crítica solo cuando las circunstancias cumplen la definición de crítica. Ocurriría si la investigación vincula las partículas a los viales o a los tapones recibidos, o si se acredita que el fallo ha comprometido la calidad o la identidad de las materias primas, que es ejemplo expreso de deficiencia crítica.</li>
+</ul>
+<p><b>Repercusión.</b> Una deficiencia crítica es una situación grave que puede llevar a considerar una acción regulatoria, y cuando el hallazgo está ligado a la seguridad del paciente hay que actuar de inmediato. El impacto clínico en grupos de riesgo se valora aparte y alimenta la decisión sobre el defecto de calidad y la retirada. La empresa comunica sus medidas correctoras y sus plazos de implantación. La autoridad puede, según la gravedad:</p>
+<ul>
+<li>enviar carta de advertencia o reinspeccionar;</li>
+<li>actuar sobre la autorización del establecimiento o su certificado de NCF;</li>
+<li>consignar la conclusión de incumplimiento en la base de datos de la Unión;</li>
+<li>adoptar medidas cautelares y promover la suspensión total o parcial de la autorización del laboratorio;</li>
+<li>adoptar o exigir acciones de mercado como la retirada.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> guía del PIC/S sobre clasificación de deficiencias de NCF, código PI 040-1 (definiciones; apéndice 1, árbol de decisión de las figuras 1 a 5; apéndice 2, factores que suben o bajan la clasificación; apéndice 3, ejemplos de deficiencias críticas y mayores; acciones de la inspección); Guía de Normas de Correcta Fabricación, Anexo 1 (inspección de envases de parenterales) y Parte I, capítulos 2, 4 y 5 (formación, registros y materiales de partida y de acondicionamiento); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (informe de inspección y medidas correctoras, medidas cautelares, suspensión y revocación, base de datos de la Unión).</div></div>
+<div class="ans"><h4>P4 · Acciones correctoras del fabricante</h4>
+<p><b>Sobre la inspección visual</b></p>
+<ul>
+<li>Procedimiento escrito de inspección visual con <b>plan de muestreo</b> justificado por gestión de riesgos, catálogo de defectos por categorías (críticos, importantes y menores) y <b>límites de rechazo</b> definidos para cada una.</li>
+<li>Inspección manual en condiciones controladas de iluminación y fondo, con velocidad controlada y cualificada.</li>
+<li>Programa documentado de <b>formación y cualificación</b> de los inspectores: contenido descrito, formación inicial y continuada, evaluación de su eficacia práctica, cualificación al menos anual con muestras de la biblioteca de defectos y <b>registros de formación</b> conservados.</li>
+<li><b>Registro</b> de la inspección de cada lote en su expediente, con identificación del operario, unidades inspeccionadas, rechazadas y motivo, y análisis de tendencias de los defectos.</li>
+</ul>
+<p><b>Sobre los materiales de partida y de acondicionamiento</b></p>
+<ul>
+<li><b>Viales y tapones:</b> plan de muestreo que tenga en cuenta la calidad exigida, su naturaleza de material de acondicionamiento primario y el conocimiento del sistema de calidad del proveedor basado en auditorías; ensayo frente a la especificación del expediente en lugar de la sola identificación visual; y cualificación del proveedor con una atención similar a la de los materiales de partida.</li>
+<li><b>Materias primas de los tampones:</b> ensayo frente a <b>todos los parámetros de la monografía</b> aplicable de la Farmacopea Europea, además de la identificación que ya se hace, tratando cada lote de una misma entrega por separado a efectos de muestreo, ensayo y liberación.</li>
+<li><b>Uso del certificado del proveedor:</b> si se mantiene para algún material, justificación documentada, <b>auditoría</b> periódica basada en riesgo de la instalación que ensaya y <b>análisis completos periódicos</b> que comprueben la fiabilidad del certificado.</li>
+<li><b>Liberación de los materiales:</b> uso exclusivo de materiales <b>liberados por control de calidad</b> y dentro de su período de reanálisis.</li>
+</ul>
+<p><b>Transversales</b></p>
+<ul>
+<li>Investigación de la <b>causa raíz</b> de las partículas y de su impacto sobre los lotes liberados, extendida a los fabricados con el mismo granel, con plan de <b>acciones correctoras y preventivas</b> y evaluación posterior de su eficacia.</li>
+<li>Comunicación a la autoridad de las medidas y de sus plazos de implantación.</li>
+<li>Incorporación del caso a la <b>revisión periódica de la calidad del producto</b> y a la siguiente <b>autoinspección</b>.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Anexo 1 (inspección de envases de parenterales, cualificación de los operarios y registro y tendencias de defectos), Anexo 8 (toma de muestras de materiales de partida y de acondicionamiento) y Parte I, capítulos 1 (revisión de la calidad del producto), 2 (formación), 4 (registros de lote), 5 (materiales de partida y proveedores de acondicionamiento), 8 (causa raíz y acciones correctoras y preventivas) y 9 (autoinspección); Directiva por la que se establecen los principios y directrices de las prácticas correctas de fabricación de los medicamentos de uso humano (personal competente y cualificado); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (la entidad inspeccionada informa de las medidas y de sus plazos).</div></div>
+<div class="ans"><h4>P5 · Trámites del fabricante del principio activo ante la AEMPS</h4>
+<p>El fabricante cumple dos regímenes a la vez. Como fabricante de un <b>principio activo</b>, le basta la <b>inscripción en un registro</b>. Solo necesitaría autorización como laboratorio farmacéutico si el principio activo fuera estéril o de origen biológico. Como fabricante de un <b>estupefaciente</b>, necesita además una <b>autorización específica</b> de fabricación, y la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) interviene toda su producción.</p>
+<p><b>Régimen general: inscripción en el registro de principios activos</b></p>
+<ol>
+<li><b>Inscripción:</b> se inscribe en el Registro Unificado de Empresas de Sustancias Activas (RUESA) de la AEMPS. Para ello notifica por vía telemática el inicio de la actividad, con el cuestionario oficial, al menos sesenta días antes de la fecha prevista.</li>
+<li><b>Posible inspección previa:</b> la AEMPS, según una evaluación de riesgos, puede decidir inspeccionar. Si lo comunica dentro de esos sesenta días, la empresa espera a la visita y al certificado. Si no lo comunica, puede empezar.</li>
+<li><b>Declaración anual y cambios:</b> antes del 31 de enero de cada año declara por vía telemática las actividades del año anterior. Notifica de inmediato cualquier cambio que pueda repercutir en la calidad o la seguridad. La AEMPS consigna el registro en la base de datos de la Unión.</li>
+<li><b>Normas de correcta fabricación:</b> cumple las normas de correcta fabricación de principios activos. La AEMPS lo comprueba con inspecciones de frecuencia adecuada al riesgo. Si es conforme, expide el certificado en los noventa días siguientes a la visita. Ese certificado no exime al fabricante del medicamento de asegurarse por sí mismo del cumplimiento de su proveedor.</li>
+</ol>
+<p><b>Régimen específico: fabricante de estupefacientes</b></p>
+<ol>
+<li><b>Autorización de fabricación:</b> necesita autorización de fabricación de sustancias activas estupefacientes. En España solo pueden fabricar estupefacientes los fabricantes autorizados, como exige la Convención Única de 1961 sobre Estupefacientes.</li>
+<li><b>Cantidades por período:</b> el Área de Estupefacientes y Psicótropos de la AEMPS le fija las cantidades y clases de productos que puede obtener en cada período. También fiscaliza los locales y todas las fases de la fabricación.</li>
+<li><b>Materia prima:</b> el Área estudia y aprueba sus compras de materia prima a los países productores. Si la importa, necesita además autorización de importación.</li>
+<li><b>Entrega de la producción:</b> entrega al Área las cantidades que esta le fija, y el Área las comercializa en exclusiva.</li>
+<li><b>Libro de contabilidad de estupefacientes:</b> lo lleva autorizado por la administración sanitaria competente y al día, con folios propios para cada sustancia.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (exención de autorización, registro, notificación previa, declaración anual, inspecciones y certificado, obligación del laboratorio respecto de sus proveedores); página de la AEMPS sobre el Registro Unificado de Empresas de Sustancias Activas; Reglamento Delegado sobre los principios y directrices de las prácticas correctas de fabricación de principios activos y Parte II de la Guía de Normas de Correcta Fabricación; página del Plan Nacional sobre Drogas sobre la regulación del cannabis en España (autorización de fabricación de sustancias activas estupefacientes); Ley por la que se actualizan las normas vigentes sobre estupefacientes (fabricantes autorizados, cantidades, materia prima, importación, entrega de la producción y fiscalización); Convención Única de 1961 sobre Estupefacientes; página de la AEMPS sobre estupefacientes y psicótropos (funciones del Área); Real Decreto por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario (libro de contabilidad).</div></div>
+<div class="ans"><h4>P8 · Requisitos que el TAC debe verificar respecto del fabricante</h4>
+<p>El titular de la autorización de comercialización (TAC), establecido en Bélgica, tiene la <b>responsabilidad última</b> sobre el comportamiento del medicamento durante su vida útil, su seguridad, su calidad y su eficacia. La persona cualificada del fabricante español responde de cada lote. Como el TAC no fabrica, las normas de correcta fabricación (NCF) le tratan como <b>contratante</b>, y sus verificaciones se ordenan en tres momentos.</p>
+<p><b>1. Antes de contratar: legalidad, idoneidad y competencia del fabricante</b></p>
+<ul>
+<li><b>Autorización del fabricante:</b> autorización vigente como laboratorio farmacéutico fabricante e importador, que figura en el registro público de laboratorios de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), con un alcance que cubra los estériles de preparación aséptica.</li>
+<li><b>Certificado de NCF:</b> certificado de cumplimiento en vigor, expedido tras la inspección y consignado en la base de datos de la Unión (EudraGMDP), donde constaría también una conclusión de incumplimiento. Las inspecciones son periódicas cada tres años, plazo que se ajusta por riesgo.</li>
+<li><b>Fabricante en el expediente:</b> la planta figura en la autorización de comercialización. El expediente incluye además el documento que acredita que el fabricante del medicamento ha verificado mediante auditorías, con su fecha, el cumplimiento de las NCF por el fabricante del principio activo.</li>
+<li><b>Estupefacientes:</b> autorizaciones específicas del fabricante para esas sustancias.</li>
+</ul>
+<p><b>2. En el contrato</b></p>
+<ul>
+<li><b>Reparto de responsabilidades:</b> contrato escrito entre titular y fabricante que reparta las responsabilidades de cada etapa, como la cadena de suministro, la compra y la liberación de materiales, la producción y los controles de calidad.</li>
+<li><b>NCF y autorización:</b> por contrato, el titular asegura que se siguen las NCF y que todas las operaciones se llevan a cabo conforme a la autorización de comercialización.</li>
+<li><b>Subcontratación:</b> el fabricante no subcontrata ninguna parte del trabajo sin que el titular la haya evaluado y aprobado antes.</li>
+<li><b>Registros, muestras y auditoría:</b> el titular conserva o tiene a su disposición los registros de producción, análisis y distribución y las muestras de referencia, y puede auditar al fabricante. El fabricante permite además a las autoridades el acceso a locales, archivos y documentos.</li>
+<li><b>Defectos y retiradas:</b> el contrato fija el papel de cada parte ante un defecto y cómo contactar con los responsables. El fabricante mantiene un sistema de registro y examen de reclamaciones y sistema eficaz de retirada rápida, y avisa a tiempo al titular de cualquier defecto que pueda llevar a una retirada, para que este informe a la AEMPS con indicación de los países de destino.</li>
+</ul>
+<p><b>3. Durante la vida del producto</b></p>
+<ul>
+<li><b>Supervisión del desempeño:</b> el titular facilita al fabricante la información de la autorización y de los riesgos del producto, controla su desempeño y revisa sus registros y resultados.</li>
+<li><b>Conformidad de cada lote:</b> se asegura, por sí mismo o con la confirmación de la persona cualificada del fabricante, de que lo entregado se ha fabricado conforme a las NCF y a la autorización. La persona cualificada certifica cada lote antes de su liberación y lo deja registrado. Las desviaciones inesperadas solo permiten certificar si se cumplen las especificaciones registradas.</li>
+<li><b>Revisión de la calidad del producto:</b> titular y fabricante evalúan juntos la revisión periódica y deciden las medidas correctoras, según un acuerdo técnico que reparta sus responsabilidades. La revisión incluye la cadena de suministro de los principios activos y el programa de estabilidad en curso.</li>
+<li><b>Expediente al día:</b> el titular mantiene los métodos de fabricación y control al día con los avances científicos y técnicos, mediante las modificaciones que procedan, y comunica de inmediato a la AEMPS cualquier información nueva que afecte al expediente.</li>
+</ul>
+<p>En el caso, esa supervisión habría debido detectar las dos deficiencias de la inspección: un control visual de parenterales sin procedimiento ni cualificación y una liberación de materiales basada solo en el certificado del proveedor.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 7 (acuerdos entre titular y fabricante, obligaciones del contratante, contrato, subcontratación, registros y auditoría), capítulo 1 (revisión de la calidad del producto y acuerdo técnico) y capítulo 8 (contrato ante defectos y aviso al titular), y Anexo 16 (responsabilidad última del titular, certificación y desviaciones); Real Decreto por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (responsabilidad del titular, documento de auditoría del fabricante del principio activo y actualización de los métodos); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (registro de laboratorios, inspecciones, certificados y base de datos de la Unión, reclamaciones y retiradas, acceso de la inspección); Directiva por la que se establecen los principios y directrices de las prácticas correctas de fabricación de los medicamentos de uso humano (fabricación conforme a la autorización); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (certificación de cada lote por la persona cualificada).</div></div>
+<div class="case-head"><h3>2022A · cannabidiol</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div><b>MOGARCO</b> es titular de CATIVA (cannabidiol) y está autorizado como LTAC y como <b>laboratorio fabricante e importador</b>; importa el producto terminado, fabricado por contrato en Estados Unidos, y certifica y libera los lotes en la Unión. <b>COMODIOL</b> obtiene el cannabidiol por extracción, evaporación y destilación a partir de biomasa de cannabis. Deficiencias de la inspección de NCF (parte II) a COMODIOL: <b>(a)</b> el procedimiento de reclamaciones no prevé el seguimiento ni la evaluación de las acciones correctivas y preventivas; <b>(b)</b> no hay procedimiento de cualificación de clientes ni registros de sus autorizaciones; <b>(c)</b> sin procedimiento general de integridad y registro de datos críticos, y pesadas de biomasa y parámetros críticos sin verificación por una segunda persona.</div>
+<div class="ans"><h4>P2 · Trámites para fabricar el principio activo</h4>
+<p>Como regla, el fabricante de principios activos queda exento de autorización como laboratorio farmacéutico; solo la necesitaría si fabricara principios activos estériles o de origen biológico. En el régimen general, COMODIOL debe cumplir estos trámites: inscripción en el RUESA, notificación del inicio con sesenta días de antelación, declaración anual antes del 31 de enero y cumplimiento de las NCF de principios activos. El régimen de estupefacientes se estudia en el tema 78.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010 (régimen de los fabricantes de principios activos); Reglamento Delegado (UE) 1252/2014.</div></div>
+<div class="ans"><h4>P3 · Clasificación de las deficiencias de NCF de COMODIOL</h4>
+<p>Se clasifican con la guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S), que distingue tres niveles:</p>
+<ul>
+<li><b>Crítica.</b> La que ha producido, o supone un riesgo significativo de producir, un producto nocivo, y la que revela fraude, tergiversación o falsificación de productos o datos.</li>
+<li><b>Mayor.</b> La que puede producir un producto no conforme con su autorización o su especificación, o no asegura la implantación efectiva de las medidas de control exigidas; también varias deficiencias «otras» relacionadas que en conjunto representan un fallo del sistema.</li>
+<li><b>Otra.</b> El apartamiento de las normas que no alcanza los niveles anteriores.</li>
+</ul>
+<p>La recurrencia y la agrupación de deficiencias relacionadas permiten subir un nivel. Aplicado a COMODIOL:</p>
+<ul>
+<li><b>a) Reclamaciones.</b> Otra, elevable a mayor por recurrencia. El sistema existe y falla el seguimiento de las acciones correctivas y preventivas, que los registros de varios años confirman; la guía reserva el ejemplo de mayor para la ausencia de sistema de reclamaciones.</li>
+<li><b>b) Clientes sin cualificar.</b> Mayor. Sin procedimiento ni registro de las autorizaciones de los clientes no se asegura que el principio activo se entregue solo a destinatarios legítimos, como exigen las prácticas correctas de distribución de principios activos; falla una medida de control exigida.</li>
+<li><b>c) Integridad de datos.</b> Mayor, elevable a crítica. Faltan el procedimiento general de datos críticos y la comprobación por una segunda persona de las pesadas y de los parámetros críticos, que las normas exigen para las operaciones críticas y para la entrada manual de datos críticos. Los tres fallos afectan al mismo control y pueden agruparse; sería crítica si hubiera falsificación o ausencia de registros de fabricación.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía PI 040-1 de la PIC/S sobre la clasificación de las deficiencias de normas de correcta fabricación (definiciones, factores de agravación y ejemplos) · Guía PI 041-1 de la PIC/S sobre gestión e integridad de datos · Guía de normas de correcta fabricación, parte II (operaciones críticas, validación y reclamaciones) y anexo 11 (comprobación de la entrada de datos críticos) · Directrices 2015/C 95/01 sobre prácticas correctas de distribución de principios activos para medicamentos de uso humano (destinatarios legítimos).</div></div>
+<div class="ans"><h4>P4 · Acciones correctivas que puede implantar COMODIOL</h4>
+<ul>
+<li><b>Reclamaciones.</b> Revisar el procedimiento para que toda reclamación se registre e investigue con seguimiento y evaluación de la eficacia de las acciones correctivas y preventivas; revisar las reclamaciones de los últimos años y analizar sus tendencias.</li>
+<li><b>Clientes.</b> Implantar un procedimiento de cualificación que compruebe y archive, antes de suministrar, la autorización o el registro de cada cliente.</li>
+<li><b>Datos críticos.</b> Aprobar un procedimiento general de registro de datos críticos e integridad que cubra el papel y el soporte informático, con anotaciones hechas en el momento e identificando a quien las realiza.</li>
+<li><b>Comprobación secundaria.</b> Supervisar las pesadas y los parámetros críticos por una segunda persona o por medios electrónicos validados.</li>
+<li><b>Validación.</b> Revisar la política, el protocolo y el informe de validación, aprobados por la unidad de calidad con los puntos críticos y los criterios de aceptación definidos, y decidir en la evaluación periódica si procede revalidar.</li>
+<li><b>Desviaciones.</b> Documentar e investigar la desviación y evaluar su efecto sobre los lotes fabricados con esos registros.</li>
+<li><b>Plan y plazos.</b> Comunicar a la Agencia Española de Medicamentos y Productos Sanitarios las medidas adoptadas o previstas y sus plazos de implantación.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía de normas de correcta fabricación, parte II (documentación, operaciones críticas, validación y reclamaciones) y anexo 11 (comprobación de la entrada de datos críticos) · Reglamento Delegado (UE) n.º 1252/2014 de la Comisión, sobre los principios y directrices de las prácticas correctas de fabricación de principios activos (documentación y desviaciones) · Directrices 2015/C 95/01 sobre prácticas correctas de distribución de principios activos (sistema de calidad, clientes y reclamaciones) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (medidas y plazos tras la inspección).</div></div>
+<div class="ans"><h4>P8 · Comprobaciones del titular sobre el fabricante de la sustancia activa</h4>
+<p>MOGARCO, como laboratorio fabricante e importador que utiliza el principio activo de COMODIOL, debe:</p>
+<ul>
+<li><b>Registro.</b> Comprobar que COMODIOL está registrada ante la autoridad competente del Estado donde está establecida, en España en el registro de empresas de principios activos de la Agencia.</li>
+<li><b>Auditoría.</b> Verificar, mediante auditorías en sus instalaciones, que fabrica conforme a las normas de correcta fabricación de principios activos y que la distribución sigue las prácticas correctas de distribución. Las auditorías se hacen al menos una vez cada tres años, salvo que un análisis de riesgos justifique un periodo mayor.</li>
+<li><b>Cadena de suministro.</b> Documentarla para cada material de partida y evaluar formalmente sus riesgos, desde los materiales de partida de la sustancia activa hasta el medicamento.</li>
+<li><b>Autenticidad y calidad.</b> Verificarlas en los principios activos y en los excipientes.</li>
+<li><b>Declaraciones.</b> El director técnico emite para cada principio activo una declaración de que se fabrica y distribuye conforme a esas normas, y el expediente incluye la confirmación escrita de la auditoría, con su fecha y la declaración de que la fabricación se atiene a las normas de correcta fabricación.</li>
+<li><b>Seguimiento.</b> El informe de auditoría identifica claramente las deficiencias, y las acciones correctivas deben implantarse; las halladas por la Agencia en COMODIOL obligan a revisar su cualificación como proveedor.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE del Parlamento Europeo y del Consejo (auditoría de fabricantes y distribuidores de principios activos, confirmación escrita y registro) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (obligaciones del laboratorio sobre los principios activos) · Guía de normas de correcta fabricación, parte I, capítulo 5 (aprobación y mantenimiento de proveedores de sustancias activas).</div></div>
+<div class="ans"><h4>P10 · Responsabilidades de MOGARCO como importador de CATIVA</h4>
+<ul>
+<li><b>Autorización de laboratorio importador.</b> Con locales, equipos técnicos y de control adecuados y suficientes, director técnico, responsable de fabricación y responsable de control de calidad.</li>
+<li><b>Autorización de importación.</b> Toda importación está sujeta a autorización previa de la Agencia; para un medicamento registrado se solicita al Departamento de Medicamentos de Uso Humano con la carta de compromiso de control y vale un año, con varios despachos. El titular de la autorización tramita la importación en la aduana.</li>
+<li><b>Control en frontera.</b> La partida procedente de un tercer país se presenta con el documento DOIFE-IMPORT; el control documental es sistemático, y los de identidad y físicos siguen el riesgo sanitario.</li>
+<li><b>Importación física.</b> Tras el despacho a libre práctica, el medicamento va a las instalaciones del laboratorio autorizado.</li>
+<li><b>Análisis de cada lote.</b> Análisis cualitativo completo y cuantitativo de al menos todos los principios activos en un Estado miembro, con las demás pruebas necesarias. Si la Unión tiene con ese tercer país disposiciones que garanticen normas de fabricación al menos equivalentes, el director técnico puede quedar dispensado de esos análisis.</li>
+<li><b>Certificación del lote.</b> El director técnico certifica cada lote antes de liberarlo, comprobando que se fabricó y controló conforme a normas al menos equivalentes a las de la Unión y que el transporte y el almacenamiento desde el tercer país fueron los exigidos; el registro se conserva al menos cinco años.</li>
+<li><b>Conformidad.</b> Asegurar que el producto lo elaboró un fabricante debidamente autorizado y conforme a la autorización de comercialización.</li>
+<li><b>Problemas de calidad.</b> Notificar de inmediato a la Agencia cualquier problema de calidad que pueda llevar a la retirada, con la información de distribución de los lotes.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010 (autorización de laboratorio importador, análisis de importación, certificación de lotes, normas de correcta fabricación y notificación de problemas de calidad) · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (garantías del comercio exterior) · Circular 1/2025 de la Agencia Española de Medicamentos y Productos Sanitarios sobre comercio exterior de medicamentos (autorización previa e importación física) · Orden SPI/2136/2011 (control sanitario en frontera) · Guía de normas de correcta fabricación, anexo 16 (certificación por la persona cualificada).</div></div>
+<div class="case-head"><h3>2023 · planta de sólidos orales</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Tras una inspección de buena práctica clínica con indicios de <b>perfiles analíticos duplicados</b>, la AEMPS inspecciona la planta de sólidos orales de la misma empresa, con sistema de calidad único. Deficiencias de NCF: <b>(1)</b> procesos de comprimidos no controlados, con retrabajos y reprocesos habituales que no se corresponden con el proceso autorizado; <b>(2)</b> mantenimiento y limpieza inadecuados; <b>(3)</b> laboratorio de control con análisis fuera del sistema informático (hoja de cálculo parcial), sin documentar resultados fuera de especificación ni tendencias y con equipos de control en proceso sin cuaderno ni registro. Muestras reglamentarias de amoxicilina 500 mg: valoración 90 % (95-105 %), disolución media 64,8 % (Q ≥ 70 % a 120 min) e impureza desconocida 0,56 % (≤ 0,2 %). El inspeccionado discrepa.</div>
+<div class="ans"><h4>P6 · Clasificación y repercusión de las deficiencias de normas de correcta fabricación</h4>
+<p>La guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S) define tres niveles:</p>
+<ul>
+<li><b>Crítica.</b> Ha producido, o conlleva un riesgo significativo de producir, un medicamento nocivo para el paciente. También lo es el fraude o la falsificación de productos o datos, y el conjunto de deficiencias relacionadas que representa un fallo de sistema con riesgo de daño identificado.</li>
+<li><b>Mayor.</b> Sin ser crítica, ha producido o puede producir un medicamento no conforme con su autorización o especificación, no asegura la implantación efectiva de las medidas de control exigidas o revela una desviación importante de los términos de la autorización de fabricación.</li>
+<li><b>Otra.</b> Supone un apartamiento de las normas de correcta fabricación sin alcanzar los niveles anteriores.</li>
+</ul>
+<p>Una deficiencia sube un nivel cuando un factor de aumento del riesgo, como la agrupación de deficiencias relacionadas, permite alcanzar la definición del nivel superior. Con ese criterio, la clasificación es:</p>
+<ul>
+<li><b>Procesos fuera de control: mayor.</b> El producto retrabajado sin la aprobación adecuada y las desviaciones de las instrucciones no aprobadas son ejemplos expresos de deficiencia mayor. Aquí la práctica es habitual y se aparta del proceso autorizado, de modo que el producto no es conforme con su autorización. La Guía de normas de correcta fabricación solo admite el reproceso como medida excepcional, con procedimiento definido y autorizado tras evaluar el riesgo.</li>
+<li><b>Mantenimiento y limpieza: mayor.</b> Los procedimientos de limpieza no documentados o sin registros y el diseño que impide una limpieza eficaz son ejemplos de mayor. Subiría a crítica con contaminación cruzada real, o con riesgo significativo de ella, por encima del límite de exposición basado en la salud, algo que el enunciado no acredita.</li>
+<li><b>Laboratorio de control de calidad: mayor de partida.</b> Análisis registrados en una hoja de cálculo al margen del sistema, resultados fuera de especificación y de tendencia sin documentar ni investigar, y equipos de control en proceso sin cuaderno de uso ni registro del ensayo. Las medidas de control analítico no están implantadas de forma efectiva.</li>
+</ul>
+<p>Las deficiencias primera y tercera están relacionadas: el sistema de calidad farmacéutico no detecta los apartamientos del proceso y el laboratorio no registra los resultados que los revelarían. Agrupadas, configuran un <b>fallo de sistema con riesgo de daño identificado</b>, que se comunica como crítica, porque el lote de amoxicilina pendiente de liberación incumple valoración, disolución e impurezas. Si se acreditara la falsificación de resultados analíticos, la deficiencia del laboratorio sería crítica por sí sola. Agrava el cuadro que el sistema de gestión de calidad, único para todas las actividades, ya falló en la inspección de buena práctica clínica.</p>
+<p>La repercusión se concreta en tres planos:</p>
+<ul>
+<li><b>Actuación de la autoridad.</b> Una deficiencia crítica puede motivar medidas reguladoras, y si los hallazgos afectan a la seguridad del paciente se actúa de inmediato. Las medidas van desde la advertencia y la reinspección hasta la suspensión de la autorización del establecimiento, la retirada del mercado, la prohibición del suministro y la suspensión o revocación de autorizaciones de comercialización.</li>
+<li><b>Lotes pendientes de liberación.</b> Ningún lote sale al mercado sin la certificación de la persona cualificada, y hasta entonces permanece en cuarentena con garantías que impidan su paso a existencias vendibles. El lote de amoxicilina no es certificable porque incumple las especificaciones registradas. Un retrabajo habitual tampoco es una desviación inesperada certificable: es un proceso distinto del autorizado, y fabricar así de forma continuada puede requerir una variación de la autorización de comercialización.</li>
+<li><b>Lotes ya liberados.</b> La persona cualificada certifica confiando en el sistema de calidad farmacéutico y debe tener seguridad continua en que esa confianza está fundada. Un sistema que no registra los resultados fuera de especificación pone en duda las certificaciones anteriores y obliga a revisar los lotes fabricados con retrabajo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía PI 040-1 del PIC/S sobre la clasificación de las deficiencias de normas de correcta fabricación (definiciones, factores de aumento del riesgo, ejemplos de deficiencias críticas y mayores, medidas de la inspección) · Guía de normas de correcta fabricación de la Unión Europea, parte I, capítulos 1, 3, 4, 5 y 6, y anexo 16, certificación por la persona cualificada y liberación de lotes · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (certificación de cada lote por el director técnico).</div></div>
+<div class="ans"><h4>P7 · Acciones correctoras del fabricante tras la inspección de normas de correcta fabricación</h4>
+<p>En respuesta al informe de inspección, el fabricante comunica las medidas adoptadas o previstas y sus plazos de implantación. Se ordenan por deficiencia:</p>
+<ul>
+<li><b>Sistema de calidad farmacéutico.</b> Revisión periódica de su funcionamiento con implicación de la alta dirección y manual de calidad con las responsabilidades de la dirección. El sistema único debe demostrar que controla de forma efectiva las actividades clínicas y las de fabricación, o separarse.</li>
+<li><b>Proceso y reproceso.</b> Fabricar solo conforme al proceso autorizado; el reproceso queda como medida excepcional, con procedimiento definido y autorizado tras evaluar el riesgo y registro de cada operación. Actualizar el plan maestro de validación con el estado real de instalaciones, equipos, sistemas y procesos, revalidar el proceso con un protocolo que fije atributos de calidad críticos y parámetros críticos del proceso, y mantener la verificación en curso con evaluación de tendencias.</li>
+<li><b>Lotes afectados.</b> Investigar la causa raíz, revisar los lotes fabricados con retrabajo o reproceso y documentar la decisión sobre cada uno. Considerar su inclusión en el estudio de estabilidad en curso e informar a tiempo del defecto al titular de la autorización de comercialización y a las autoridades competentes cuando pueda conllevar una retirada o una restricción anormal del suministro.</li>
+<li><b>Mantenimiento y limpieza.</b> Programa de mantenimiento y procedimientos escritos de limpieza con sus registros. La limpieza se valida sobre el peor caso de producto, con tiempos de espera de equipo sucio y limpio, muestreo por torunda o aclarado con recuperación demostrada y límites de arrastre basados en una evaluación toxicológica. Equipos e instalaciones se reevalúan con una frecuencia apropiada.</li>
+<li><b>Laboratorio de control de calidad.</b> Registrar todos los análisis en el sistema informatizado validado, con acceso restringido a personas autorizadas y registro de auditoría revisado regularmente, aplicando los mismos requisitos a todos los soportes y controlando el tramo híbrido mientras dure la transición. Implantar el procedimiento de investigación de resultados fuera de especificación y de tendencia, registrar los datos de modo que permitan evaluar tendencias y habilitar cuadernos de uso para los equipos de control en proceso.</li>
+<li><b>Control de cambios y desviaciones.</b> Evaluar con gestión de riesgos el impacto de todo cambio planificado sobre el estado validado y registrar como desviación cualquier resultado fuera de los criterios de aceptación.</li>
+<li><b>Verificación de la eficacia.</b> Autoinspección del área de fabricación y del laboratorio con propuesta de medidas correctoras, y evaluación posterior de la eficacia de las acciones.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía de normas de correcta fabricación de la Unión Europea, parte I, capítulos 1 (sistema de calidad farmacéutico), 3 (locales y equipos), 4 (documentación), 5 (producción), 6 (control de calidad), 8 (defectos de calidad) y 9 (autoinspección); anexo 11, sistemas informatizados, y anexo 15, cualificación y validación · Guía PI 041-1 del PIC/S sobre buenas prácticas de gestión e integridad de datos (sistemas híbridos) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (medidas correctoras y plazos tras la inspección).</div></div>
+<div class="ans"><h4>P8 · Acciones de la autoridad tras la inspección de NCF</h4>
+<ul>
+<li><b>Informe y respuesta:</b> informe de NCF en formato europeo con trámite de comentarios; la empresa informa de las medidas adoptadas o previstas y de sus plazos, que la autoridad evalúa.</li>
+<li><b>Medidas cautelares:</b> ante un riesgo inminente y grave, cuarentena y retirada de medicamentos o suspensión de actividades, comunicadas a la AEMPS.</li>
+<li><b>Autorización:</b> la AEMPS inicia la suspensión o revocación, total o parcial, y confirma, modifica o levanta las medidas cautelares.</li>
+<li><b>Unión Europea:</b> si el incumplimiento es grave, la AEMPS prepara la declaración de incumplimiento de NCF con el formato de la Unión, acompañada de una evaluación supervisora del riesgo que recomienda las medidas proporcionadas, como la retirada de lotes, la prohibición de importación o suministro o la actuación sobre la autorización; la consigna en EudraGMDP y la comunica a las demás autoridades.</li>
+<li><b>Seguimiento:</b> reinspección para verificar la corrección.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010 (informe de inspección, medidas cautelares, suspensión y revocación, cooperación con los Estados miembros y base de datos de la Unión); Compilación de Procedimientos de la Unión, procedimiento para el incumplimiento grave de NCF que requiere medidas coordinadas (declaración de incumplimiento y evaluación supervisora del riesgo); guía PI 040-1 del PIC/S (medidas de la inspección).</div></div>
+<div class="ans"><h4>P9 · Disconformidad con el análisis de las muestras</h4>
+<ol>
+<li>Uno de los tres ejemplares quedó en poder del laboratorio con copia del acta, para la prueba contradictoria.</li>
+<li>Si no acepta el resultado inicial, pide al instructor del expediente el análisis contradictorio, sin perjuicio de otros medios de prueba.</li>
+<li>El contradictorio se hace en el laboratorio oficial de control o en el que hizo el análisis inicial, con las instrucciones del perito que designe el laboratorio y ante el técnico que certificó el inicial; se le comunica fecha y hora.</li>
+<li>Si renuncia o no aporta su muestra, se levanta acta y vale el primer análisis.</li>
+<li>Si los dictámenes discrepan, otro laboratorio oficial u oficialmente acreditado hace con urgencia un tercer análisis con la tercera muestra, dirimente y definitivo.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010 (toma de muestras y análisis de las muestras).</div></div>
+<div class="ans"><h4>P10 · Actuaciones de mercado y regulatorias por las no conformidades de las muestras</h4>
+<p>Los resultados del laboratorio oficial, con una valoración del 90 % frente a 95-105 %, una disolución media del 64,8 % frente a Q ≥ 70 % y una impureza desconocida del 0,56 % frente a ≤ 0,2 %, revelan un <b>defecto de calidad</b>: el lote no tiene la composición declarada ni cumple las especificaciones del expediente. Las actuaciones son:</p>
+<ul>
+<li><b>Clasificación del riesgo.</b> La autoridad evalúa el defecto con expertos cualificados y lo clasifica como de riesgo alto, moderado o bajo. Una subdosificación y un fallo de disolución en un antibiótico, con una impureza desconocida casi triple de su límite, comprometen la eficacia y la seguridad del tratamiento.</li>
+<li><b>Lote analizado.</b> Está pendiente de liberación, no puede certificarse y permanece en cuarentena.</li>
+<li><b>Lotes comercializados.</b> Se evalúan los demás lotes del medicamento y de otros que puedan sufrir la misma causa. Los lotes afectados se retiran mediante una alerta farmacéutica de la AEMPS dirigida a la distribución y la dispensación, con la colaboración de las comunidades autónomas; la prohibición de dispensación y la retirada pueden limitarse a los lotes en discusión.</li>
+<li><b>Medidas cautelares.</b> Ante un riesgo inminente y grave, cuarentena, retirada del mercado y prohibición de utilización, o suspensión de actividades, con información inmediata a la AEMPS.</li>
+<li><b>Alerta rápida.</b> Si el riesgo es grave y el medicamento se distribuye en otros Estados, se transmite una alerta rápida a todos los Estados miembros y a la cadena de suministro; si ha llegado a los pacientes, se publican anuncios urgentes en 24 horas.</li>
+<li><b>Suministro.</b> Las medidas se ajustan al nivel de riesgo y tienen en cuenta el posible desabastecimiento y el contexto clínico.</li>
+<li><b>Actuaciones regulatorias.</b> Prohibición de dispensación y retirada cuando el medicamento no tiene la composición declarada o no se han efectuado los controles exigidos; suspensión o revocación de la autorización de fabricación según la gravedad; y procedimiento sancionador, en el que el laboratorio puede pedir el análisis contradictorio. No realizar los controles de calidad exigidos o incumplir las normas de correcta fabricación es infracción grave.</li>
+<li><b>Causa raíz.</b> Se exige al fabricante investigar la causa e implantar acciones correctivas y preventivas eficaces, informando a la autoridad.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Compilación de Procedimientos de la Unión, procedimiento de gestión y clasificación de los defectos de calidad (clasificación del riesgo y acciones) · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (prohibición de dispensación y retirada; sistema de retiradas y alerta rápida) · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (medidas cautelares e infracciones graves) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (análisis contradictorio, suspensión y revocación) · Agencia Española de Medicamentos y Productos Sanitarios, alertas farmacéuticas y retiradas por defectos de calidad · Guía de normas de correcta fabricación de la Unión Europea, anexo 16 (cuarentena hasta la certificación).</div></div>
+<div class="case-head"><h3>2024 · nueva planta de un inyectable psicótropo</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span>PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>El titular de un inyectable <b>psicótropo</b> autorizado por reconocimiento mutuo solicita incluir como fabricante alternativo a <b>Pharmavanta</b>, <b>nueva planta pendiente de autorización en Cataluña</b>. En la inspección se detecta la ausencia de un procedimiento sobre sus obligaciones de control y registro de existencias y los trámites ante la autoridad sanitaria según el Real Decreto 2829/1977.</div>
+<div class="ans"><h4>P8 · Quién inspecciona y qué documentos se emiten</h4>
+<ul>
+<li><b>Inspección:</b> la AEMPS, que realiza las inspecciones previas a la autorización de nuevas instalaciones, aunque la planta esté en Cataluña.</li>
+<li><b>Autorización de laboratorio farmacéutico fabricante:</b> la emite la AEMPS, en el formato armonizado de autorización de fabricación e importación, en un máximo de noventa días desde la solicitud.</li>
+<li><b>Certificado de cumplimiento de NCF:</b> lo expiden las autoridades sanitarias actuantes, aquí la AEMPS, en los noventa días siguientes a la inspección conforme.</li>
+<li><b>Inscripción como fabricante de psicótropos:</b> antes de empezar a fabricar, Pharmavanta y su director técnico deben estar autorizados e inscritos en el registro de los servicios de control de estupefacientes y psicótropos, que lleva la AEMPS.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (inspección previa a la autorización, resolución y contenido de la autorización, certificado de NCF) · Real Decreto 2829/1977, por el que se regulan las sustancias y preparados medicinales psicotrópicos (autorización e inscripción registral de los fabricantes).</div></div>
+<div class="ans"><h4>P9 · Intercambio de información y transparencia</h4>
+<ul>
+<li><b>Comunidades autónomas:</b> comunicación inmediata de la resolución favorable.</li>
+<li><b>Estados miembros:</b> envío a la EMA de la información de la autorización para EudraGMDP, donde se consigna también el certificado de NCF.</li>
+<li><b>Transparencia:</b> inscripción de la autorización en el registro de laboratorios farmacéuticos, público y accesible desde la web de la AEMPS.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010 (comunicación de la resolución, cooperación con la Unión y registro de laboratorios farmacéuticos); Compilación de Procedimientos de la Unión (formatos de autorización y certificado).</div></div>
+<div class="ans"><h4>P10 · Clasificación de la deficiencia y contenido del procedimiento exigible</h4>
+<p><b>Clasificación: deficiencia mayor.</b> No alcanza la categoría de crítica, porque la ausencia del procedimiento no ha producido ni hace probable un producto nocivo para el paciente, ni revela fraude o falsificación. Supera la de otra deficiencia porque no asegura la aplicación efectiva de una medida de control obligatoria sobre una sustancia fiscalizada: sin procedimiento no puede demostrarse la trazabilidad de las existencias. Al tratarse de una planta pendiente de autorización, debe quedar corregida, con un plan de acciones correctoras y plazos, antes de resolver la autorización y emitir el certificado de NCF.</p>
+<p>Contenido que el procedimiento debe recoger:</p>
+<ul>
+<li><b>Autorización e inscripción registral.</b> Quien fabrique sustancias de las listas II, III y IV debe estar autorizado e inscrito, junto con su director técnico, en el registro de los servicios de control de estupefacientes y psicótropos antes de comenzar a fabricar.</li>
+<li><b>Libro de contabilidad.</b> Libro de entradas, salidas y existencias de todas las sustancias que elabore, importe o exporte, con folios numerados correlativamente y los epígrafes del modelo oficial. Se presenta a la inspección farmacéutica antes de usarse, para su diligencia en la contraportada y el sellado de todos los folios.</li>
+<li><b>Doble libro en laboratorio.</b> Un libro de las sustancias y otro de las especialidades que se elaboran con ellas, salvo las declaradas exentas.</li>
+<li><b>Vales de entrega.</b> Solo se entrega a personas o entidades autorizadas, contra vale fechado, uno por sustancia. Los vales se archivan dos años, agrupados por sustancia, de modo que cada asiento de salida case con el vale que lo ampara.</li>
+<li><b>Parte anual.</b> Por duplicado y por conducto de la inspección farmacéutica, con los totales de entradas y salidas del año y las existencias a 31 de diciembre de cada sustancia, dentro del mes de enero siguiente.</li>
+<li><b>Identificación del producto.</b> El símbolo identificativo en la parte superior derecha de cada cara principal del cartonaje y en el prospecto.</li>
+<li><b>Importación y exportación.</b> Las autorizaciones de importación o exportación se archivan con el mismo criterio que los vales. La exportación al Reino Unido del enunciado queda, además, sujeta a control sanitario sistemático a la salida.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S), de clasificación de deficiencias de NCF (deficiencia crítica, mayor y otra) · Real Decreto 824/2010 (la inspección previa comprueba que las instalaciones cumplen las prescripciones legales) · Real Decreto 2829/1977, por el que se regulan las sustancias y preparados medicinales psicotrópicos, así como la fiscalización e inspección de su fabricación, distribución, prescripción y dispensación (autorización y registro de fabricantes, libro de contabilidad y su diligencia, doble libro, vales, parte anual y símbolo) · Orden SPI/2136/2011 (control sanitario sistemático de los psicótropos a la salida).</div></div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P1:</b> trámites con el Departamento de Inspección y Control de Medicamentos (DICM) para fabricar la vacuna en investigación y después comercializarla.
+</div>
+<div class="ans">
+<h4>P1 · Trámites ante el Departamento de Inspección y Control para fabricar la vacuna</h4>
+<p>ESMACO ya es laboratorio farmacéutico fabricante, pero de medicamentos veterinarios, y su autorización no cubre los medicamentos de uso humano ni los medicamentos en investigación. Su fabricación de sustancias activas de origen biológico debe figurar ya en esa autorización, porque esa actividad exige autorización como laboratorio fabricante y no basta la inscripción en el registro de principios activos. Lo que falta es ampliar el alcance al nuevo principio activo y al medicamento de la vacuna. Los trámites son estos:</p>
+<ol>
+<li><b>Modificación de la autorización.</b> Cambiar los requisitos de su autorización exige autorización previa de la AEMPS, que se solicita por la aplicación informática de la Agencia. La solicitud debe especificar:
+  <ul>
+<li>la fabricación de medicamentos de uso humano y de medicamentos en investigación;</li>
+<li>el nuevo principio activo biológico y el producto inmunológico;</li>
+<li>la preparación aséptica, el acondicionamiento, el control de calidad y la certificación de lotes estériles;</li>
+<li>los responsables de fabricación y de control de calidad, que se acreditan en la memoria técnica, y el director técnico (persona cualificada), que figura en la autorización.</li>
+</ul></li>
+<li><b>Evaluación e inspección.</b> La modificación va precedida de una evaluación que puede incluir inspección, para verificar los medios personales y materiales de cada operación. La fabricación de medicamentos en investigación sigue las NCF del Reglamento Delegado (UE) 2017/1569.</li>
+<li><b>Resolución.</b> Se notifica en 30 días desde la solicitud, prorrogables excepcionalmente hasta 90.</li>
+<li><b>Certificado de NCF.</b> Si la inspección es conforme, la AEMPS lo expide en los 90 días siguientes a la visita y lo consigna en la base de datos de la Unión.</li>
+<li><b>Ensayo clínico.</b> La fabricación de medicamentos en investigación está sometida a autorización en toda la Unión, de modo que la vacuna del ensayo solo puede fabricarse una vez modificada la autorización del laboratorio.</li>
+<li><b>Comercialización.</b> El expediente de autorización identifica a ESMACO como fabricante de la sustancia activa y del producto terminado y como responsable de la liberación de lotes. Cualquier cambio posterior de instalaciones u operaciones exige nueva modificación de la autorización de laboratorio.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (autorización de fabricación de medicamentos y medicamentos en investigación, autorización como laboratorio para principios activos biológicos, procedimiento de modificación, certificado de NCF) · Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano (autorización de fabricación de medicamentos en investigación) · Reglamento Delegado (UE) 2017/1569 (NCF de medicamentos en investigación).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P2:</b> deficiencias de la inspección de NCF: (1) última simulación del proceso aséptico sin todas las intervenciones manuales del protocolo y sin identificar a todos los operarios; (2) inspección visual de parenterales sin procedimiento de muestreo ni límites de rechazo por categorías y sin formación ni cualificación documentada de los inspectores; (3) viales liberados por identificación visual y certificado del proveedor, y excipientes de los tampones (sacarosa, L-arginina, L-histidina) analizados solo en aspecto e identificación.
+</div>
+<div class="ans">
+<h4>P2 · Clasificación de las deficiencias de NCF, repercusión y acciones correctoras</h4>
+<p>La guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S) define tres niveles:</p>
+<ul>
+<li><b>Crítica.</b> Ha producido, o conlleva un riesgo significativo de producir, un medicamento nocivo para el paciente.</li>
+<li><b>Mayor.</b> Puede producir un medicamento no conforme con su autorización o especificación, o no asegura la implantación efectiva de las medidas de control.</li>
+<li><b>Otra.</b> Supone un apartamiento de las NCF que no alcanza esos niveles.</li>
+</ul>
+<p>Las tres deficiencias son <b>mayores</b>:</p>
+<ol>
+<li><b>Simulación del proceso aséptico incompleta.</b> La simulación debe incluir las intervenciones inherentes y correctivas de la producción normal y los peores casos, y registrar cada intervención y la persona que la hace. Cada operario debe participar en al menos una simulación satisfactoria al año. Sin ello no está demostrado que el llenado aséptico, tal como se hace y por quien lo hace, mantenga la esterilidad. Es falta de validación de un proceso crítico, que la guía califica de mayor y que puede ser crítica en los procesos de esterilización. Subiría a crítica si se hubiera seguido llenando lotes con resultados insatisfactorios de la simulación.</li>
+<li><b>Inspección visual sin sistema.</b> Todos los envases de parenterales deben inspeccionarse uno a uno. La clasificación y criticidad de los defectos se fija en la cualificación, y los resultados se registran y se siguen en tendencia. Los operarios se cualifican al menos una vez al año con la biblioteca de defectos. La falta de límites de rechazo, de muestreo posterior y de formación documentada es mayor.</li>
+<li><b>Control de materiales de partida insuficiente.</b> Reducir los ensayos sin datos que certifiquen al proveedor y analizar los materiales de forma incompleta son ejemplos expresos de deficiencia mayor. Solo pueden usarse los resultados del fabricante del material si el proveedor está aprobado y la fiabilidad de su certificado se comprueba con análisis completos periódicos. El material de acondicionamiento primario exige la misma atención. En un estéril pesa más. Los viales listos para su uso entran directamente en el llenado aséptico, de modo que su limpieza, esterilización y despirogenización las ha hecho el proveedor. Su especificación debe incluir límites de partículas, carga biológica y endotoxinas, y su control debe asegurar que son adecuados al uso. La aprobación de ese proveedor y de su esterilización forma parte de la estrategia de control de la contaminación. Nada de eso consta en el caso.</li>
+</ol>
+<p><b>Repercusión.</b> Las deficiencias mayores impiden por ahora concluir que el proceso de la vacuna cumple las NCF. La autorización y el certificado quedan pendientes de que la AEMPS acepte las medidas que ESMACO comunique con sus plazos, con posible reinspección. Hay que evaluar la esterilidad y la calidad de los lotes de investigación ya fabricados y, si procede, informar al promotor y a las autoridades.</p>
+<p><b>Acciones correctoras.</b></p>
+<ul>
+<li><b>Simulación aséptica.</b> Rediseñarla con las intervenciones y los peores casos según el riesgo y repetir al menos tres simulaciones consecutivas satisfactorias. Registrar cada intervención con su hora y su operario, y cualificar a todo el personal de llenado.</li>
+<li><b>Inspección visual.</b> Procedimiento con categorías de defectos (críticos, mayores y menores) y límites de rechazo. Muestreo de aceptación posterior, sin defectos críticos admisibles, y análisis de tendencias. Biblioteca de defectos y programa de cualificación anual documentado de los inspectores.</li>
+<li><b>Materiales de partida.</b> Cualificar con auditoría a los proveedores de viales, tapones y excipientes, incluida la limpieza, esterilización y despirogenización de los viales listos para su uso. Incluir en la especificación de los viales límites de partículas, carga biológica y endotoxinas, y verificarlos con el certificado y con análisis periódicos propios. Analizar los excipientes según su monografía completa de la Farmacopea Europea, o con un análisis reducido justificado y análisis completos periódicos. Identificar cada envase de cada lote de excipiente y muestrear los viales con un plan estadístico.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía PI 040-1 del PIC/S sobre la clasificación de las deficiencias de NCF (definiciones y ejemplos de deficiencias críticas y mayores) · Guía de NCF, anexo 1, fabricación de medicamentos estériles (inspección visual y simulación del proceso aséptico) · Guía de NCF, parte I, capítulo 5 (materiales de partida y de acondicionamiento) y anexo 8 (muestreo) · Real Decreto 824/2010 (informe de inspección, medidas correctoras y plazos).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P5:</b> subcontratar la fabricación de la sustancia activa a una empresa del Reino Unido.
+</div>
+<div class="ans">
+<h4>P5 · Subcontratar la sustancia activa en Reino Unido: verificaciones del titular</h4>
+<p>Tras su salida de la Unión, el Reino Unido es un <b>tercer país</b>, y la sustancia activa pasa a ser importada. Al ser <b>biológica</b>, tiene reglas propias en las NCF, en la confirmación escrita y en la modificación de la autorización. El titular, con el fabricante del medicamento, debe verificar:</p>
+<ul>
+<li><b>NCF del fabricante británico.</b> Comprobarlas mediante auditorías en sus instalaciones, con informe que identifique las deficiencias y acciones correctoras aplicadas. Para una sustancia activa biológica, la guía de referencia es la parte II de las NCF hasta el paso inmediatamente anterior a su esterilización, junto con el anexo 2.</li>
+<li><b>Declaración de la persona cualificada.</b> La firma la persona cualificada de cada fabricante o importador del EEE que use la sustancia activa o certifique el lote de vacuna, aquí la de ESMACO: confirma, con base en la auditoría, que la fabricación de la sustancia activa cumple las NCF. El expediente recoge la confirmación escrita de la auditoría con su fecha.</li>
+<li><b>Reconocimiento de inspecciones.</b> El Reino Unido no figura entre los países con los que la UE tiene acuerdo de reconocimiento mutuo en NCF. Lo que existe es el Acuerdo de Comercio y Cooperación, que reconoce las inspecciones de NCF de la otra parte y sus documentos oficiales de NCF, también para principios activos. Permite apoyarse en el certificado de NCF británico, pero no sustituye la auditoría del fabricante del medicamento.</li>
+<li><b>Condiciones de importación.</b> La sustancia activa solo se importa si se fabrica con NCF al menos equivalentes a las de la Unión. Debe ir acompañada de la confirmación escrita de la autoridad competente del país exportador, salvo que este figure en la lista de países con marco regulador equivalente, y el Reino Unido no figura. La exigencia alcanza también a la sustancia activa biológica: la norma de la UE se aplica a todo principio activo de uso humano y no exceptúa a los biológicos. La particularidad está en el Reino Unido: su autoridad no emite confirmación escrita para sustancias activas biológicas y remite a su certificado de NCF, porque esa fabricación consta en la autorización de fabricación del fabricante británico. Conviene acordar con la AEMPS cómo se acredita el requisito en la importación.</li>
+<li><b>Registro del importador.</b> El fabricante de la vacuna que importa la sustancia activa, aquí ESMACO, se inscribe en el Registro Unificado de Empresas de Sustancias Activas (RUESA) de la AEMPS, también cuando ya es laboratorio farmacéutico autorizado. Notifica el inicio de la importación al menos 60 días antes; si en ese plazo la AEMPS no anuncia una inspección, puede empezar. Después comunica de inmediato cualquier cambio que pueda repercutir en la calidad o la seguridad del principio activo y presenta la declaración anual de actividades antes del 31 de enero.</li>
+<li><b>Cadena de suministro.</b> Trazabilidad documentada y evaluada desde los materiales de partida hasta la vacuna, contrato o acuerdo técnico con reparto de responsabilidades y condiciones de transporte.</li>
+<li><b>Modificación de la autorización.</b> Añadir un centro de fabricación de una sustancia activa biológica es una modificación de importancia mayor de <b>tipo II</b>. Se presenta a la EMA, con datos de comparabilidad, y se aprueba antes de usar el nuevo centro.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE (auditoría de los fabricantes de principios activos, confirmación escrita en el expediente, condiciones de importación de principios activos, registro de importadores) · Real Decreto 824/2010 y AEMPS, Registro Unificado de Empresas de Sustancias Activas (inscripción del importador, también si es laboratorio) · Guía de NCF, parte I, capítulo 5 (aprobación y mantenimiento de proveedores de sustancias activas), y anexo 2 (sustancias activas biológicas) · EMA/196292/2014 (declaración de la persona cualificada) · EMA, acuerdos de reconocimiento mutuo de la UE en NCF · Acuerdo de Comercio y Cooperación UE-Reino Unido, anexo 12 (reconocimiento de inspecciones de NCF) · Comisión Europea, lista de terceros países exentos de confirmación escrita y preguntas y respuestas sobre la importación de principios activos · MHRA (confirmaciones escritas de sustancias activas fabricadas en Gran Bretaña) · Comisión Europea, directrices sobre las categorías de modificaciones, C/2025/5045 (centro de fabricación de un principio activo biológico, tipo II).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 8: en una inspección de normas de correcta fabricación (NCF) se observan deficiencias críticas que comprometen la calidad de varios medicamentos estratégicos fabricados en la misma planta.</div>
+<div class="ans"><h4>P8.b · Consideraciones para adoptar medidas cautelares</h4>
+<p>La decisión pondera dos riesgos: el de calidad que crean las deficiencias y el de desabastecimiento que puede crear retirar o dejar de liberar medicamentos estratégicos. Se resuelve en cuatro pasos.</p>
+<p><b>1. Si hay base para una medida cautelar.</b> Las medidas cautelares caben cuando existe o se sospecha razonablemente un riesgo inminente y grave para la salud. Para valorarlo, la inspección analiza cada medicamento fabricado en la planta:</p>
+<ul>
+<li><b>Deficiencias.</b> La evaluación de riesgos de la inspección valora las deficiencias críticas y mayores y el riesgo global para la calidad y para el suministro de cada medicamento afectado.</li>
+<li><b>Lotes en circulación.</b> Se evalúa el impacto en la calidad y la seguridad de los lotes ya en el mercado o pendientes de liberación, para decidir si se retiran o se prohíbe su distribución.</li>
+<li><b>Alcance retrospectivo.</b> Se comprueba si esos riesgos alcanzan también a lotes anteriores a la declaración de incumplimiento.</li>
+</ul>
+<p><b>2. Qué supondría retirar cada medicamento.</b> Retirar un producto o no liberarlo puede hacer más daño al paciente que mantenerlo en el mercado. Por eso cada medicamento se clasifica como crítico o no crítico, y un medicamento es crítico por su uso terapéutico y por la falta de alternativas: otro lugar de fabricación, otras dosis o formulaciones, otra pauta o la restricción a los pacientes de mayor riesgo. Los estratégicos de la AEMPS entran de lleno en esta valoración. Para cada uno se compara el riesgo de dejar sin tratamiento con el de usar el producto afectado, según la probabilidad de exposición a un producto defectuoso y la gravedad de sus consecuencias clínicas, y se valoran las alternativas terapéuticas.</p>
+<p><b>3. Si el suministro puede cubrirse desde otra fuente.</b> Antes de retirar un medicamento estratégico se estudia con el titular cómo reponer las unidades:</p>
+<ul>
+<li><b>Unidades de otro Estado miembro.</b> Se valora si pueden traerse unidades comercializadas en otro Estado miembro, reacondicionadas y reetiquetadas, a los países con escasez. Es comercio intracomunitario, porque la importación, en sentido legal, es la entrada de medicamentos procedentes de terceros países. En España se instrumenta como en la P8.a, con la comercialización excepcional de un medicamento igual al autorizado pero acondicionado para otros países. Esta vía solo sirve si esas unidades se fabrican en otro lugar: las que salen de la misma planta arrastran las mismas deficiencias.</li>
+<li><b>Medicamento extranjero.</b> Si no hay unidades del mismo medicamento, ante un desabastecimiento la AEMPS puede autorizar la importación de un medicamento no autorizado en España, a través de la aplicación de Medicamentos en Situaciones Especiales.</li>
+<li><b>Otros fabricantes y otras presentaciones.</b> Se estudian el uso de fabricantes alternativos, las existencias de otras dosis o formulaciones, las reservas en distribuidores y hospitales y la rotación de existencias entre Estados miembros.</li>
+</ul>
+<p><b>4. Qué medida se adopta.</b> Con las tres valoraciones anteriores se elige la medida y su alcance:</p>
+<ul>
+<li><b>Medida según el riesgo.</b> La evaluación recomienda la medida que corresponde al riesgo: retirada de lotes, prohibición de importación o de suministro, o actuación sobre la autorización de fabricación o de comercialización; en el plano nacional, cuarentena, retirada del mercado, prohibición de uso o suspensión de actividades.</li>
+<li><b>Mantener lo crítico.</b> Si, valorando el riesgo, se decide seguir liberando y distribuyendo lotes de medicamentos críticos de esa planta, puede emitirse junto con la declaración de incumplimiento un certificado de normas de correcta fabricación restringido; si el incumplimiento es parcial, el certificado se limita a lo que sigue conforme. Si se mantiene el suministro del producto afectado, se valora reforzar la farmacovigilancia.</li>
+<li><b>Medidas de acompañamiento.</b> Pueden acompañar a la medida una inspección, variaciones aceleradas, como un nuevo lugar de fabricación o un cambio del periodo de validez de lo disponible, análisis adicionales en la red de laboratorios oficiales de control, la retirada con una estrategia de reposición y la diversificación del suministro.</li>
+<li><b>Duración y comunicación.</b> La duración no excede de lo que exija la situación de riesgo, y la AEMPS da conocimiento de las medidas cautelares a los servicios sanitarios, entidades responsables o público en general, según proceda.</li>
+<li><b>Coordinación europea.</b> El incumplimiento grave se registra en EudraGMDP, y en las autorizaciones por reconocimiento mutuo o descentralizadas el Estado de referencia lidera las medidas sobre la autorización. Según la criticidad del medicamento en cada Estado miembro, pueden ser necesarias actuaciones distintas. Si las medidas fueran a causar escasez en el conjunto de la Unión, se valora elevar la evaluación al nivel europeo para acordar una estrategia armonizada.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (medidas cautelares) · Compilación de procedimientos de la Unión, procedimiento ante incumplimientos graves de las NCF que exigen medidas coordinadas, con los criterios de medicamento crítico · Agencia Europea de Medicamentos, puntos a considerar para evaluar una escasez debida a incumplimientos de las NCF o defectos de calidad (incluidas las preguntas al titular sobre unidades de otros Estados miembros y fuentes alternativas) · Agencia Española de Medicamentos y Productos Sanitarios, problemas de suministro de medicamentos (comercialización excepcional y medicamentos extranjeros) · Real Decreto 1015/2009, por el que se regula la disponibilidad de medicamentos en situaciones especiales · Real Decreto 824/2010, de laboratorios farmacéuticos (definición de importación).</div>
+</div>
+
+<h2 class="sec">Cierre · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo vigente (2.900 palabras de cuerpo y un anexo de 221), ya con los cuatro retoques de este informe.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Eje</th><th>Pregunta</th><th>Veredicto</th><th>Dónde se responde en el modelo</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022 Insp · Q51 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>«Requisitos propios del LTAC»: técnico responsable</td></tr>
+<tr><td>①</td><td>2025 Garantías · Q93 <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></td><td><span class="tag core">CUBIERTA</span></td><td>«Solicitud y requisitos»: locales y equipos adecuados y suficientes</td></tr>
+<tr><td>①</td><td>2023 Insp · Q51 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo, «Suspensión o revocación»: la AEMPS, de oficio o a instancia de parte.</td></tr>
+<tr><td>①</td><td>2022A Insp · Q119 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo, «Medidas cautelares»: las adoptan las autoridades sanitarias, no solo la AEMPS</td></tr>
+<tr><td>①</td><td><span class="tag gap">SE AÑADE</span></td><td>Cuerpo (director técnico por planta, licencia de supervisor) y anexo («Designación del director técnico»: se notifica a la AEMPS)</td></tr>
+<tr><td>①</td><td><span class="tag core">CUBIERTA</span></td><td>Liberación de lotes: registro al menos cinco años</td></tr>
+<tr><td>①</td><td><span class="tag core">CUBIERTA</span></td><td>Sección II: los fabricantes de principios activos quedan exentos de autorización y se registran</td></tr>
+<tr><td>②</td><td>2022A Insp · Q129 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Lista del control de la cadena de suministro</td></tr>
+<tr><td>③</td><td>2024 Insp · Q51 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag gap">SE RESTITUYE</span></td><td>Sección III: sistema de calidad «que se actualiza cuando es necesario»</td></tr>
+<tr><td>③</td><td><span class="tag core">CUBIERTA</span></td><td>Plan anual de toma de muestras</td></tr>
+<tr><td>③</td><td><span class="tag core">CUBIERTA</span></td><td>Las muestras se remiten al laboratorio oficial de control</td></tr>
+<tr><td>③</td><td>2023 Insp · Q107 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Toma por triplicado, un ejemplar para el laboratorio y dos al laboratorio oficial</td></tr>
+<tr><td>③</td><td>2024 Insp · Q69 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo, «Naturaleza del PIC/S»: el Comité decide por unanimidad</td></tr>
+<tr><td>③</td><td>2022A Insp · Q100 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo: adhesión en dos fases, preadhesión voluntaria y adhesión. Descarga nueva de la web del PIC/S</td></tr>
+<tr><td>③</td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo: acuerdo no vinculante</td></tr>
+<tr><td>④</td><td>2024 Insp · Q74 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Sección IV (90 días, tres años) y sección V (la AEMPS consigna los certificados en EudraGMDP)</td></tr>
+<tr><td>④</td><td>2023 Insp · Q88 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>El procedimiento del CEP puede conllevar su suspensión o retirada</td></tr>
+<tr><td>④</td><td>2022 Insp · Q86 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>El procedimiento del CEP puede conllevar la inspección de la planta</td></tr>
+<tr><td>④</td><td>2022 Quim · Q59 <span class="tag sec">SECUNDARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>El CEP acredita el control de la calidad por las monografías</td></tr>
+<tr><td>④</td><td><span class="tag core">CUBIERTA</span></td><td>Ídem; la inspección de NCF de la EDQM es un programa aparte, no lo que certifica el CEP</td></tr>
+<tr><td>⑤</td><td>2022 Insp · Q128 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>La CoUP recoge los procedimientos de los inspectorados de NCF y de distribución</td></tr>
+<tr><td>⑤</td><td>2022A Insp · Q72 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Ídem</td></tr>
+<tr><td>⑤</td><td>2023 Insp · Q74 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag core">CUBIERTA</span></td><td>Ídem, y la CoUP la mantiene la EMA</td></tr>
+<tr><td>⑤</td><td>2022A Insp · Q76 <span class="tag prior">PRIORITARIA</span></td><td><span class="tag gap">SE AÑADE</span></td><td>Sección V: la confirmación escrita acredita controles periódicos, estrictos y transparentes, con inspecciones repetidas y sin previo aviso (sustituye a la mención escueta)</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Cuarto ejercicio</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Caso</th><th>Sub-pregunta</th><th>Veredicto</th><th>Apoyo en el modelo</th></tr></thead>
+<tbody>
+<tr><td>2022</td><td>P3 · 2022A P3 · 2023 P6 · 2024 P10 (clasificación)</td><td><span class="tag core">CUBIERTA</span></td><td>Sección III: tres niveles de la guía PI 040-1 con su definición. Los ejemplos y los factores que elevan un nivel se razonan con la guía; no se añaden al modelo</td></tr>
+<tr><td>2022</td><td>P4 · 2022A P4 · 2023 P7 (acciones correctoras)</td><td><span class="tag core">CUBIERTA</span> en parte</td><td>El modelo fija la obligación de comunicar medidas y plazos; el contenido de cada medida sale de las NCF, que pertenecen a los temas 69-74</td></tr>
+<tr><td>2022 · 2022A</td><td>P5 · P2 (trámites del fabricante de principio activo)</td><td><span class="tag core">CUBIERTA</span></td><td>Sección II: exención, RUESA, sesenta días, declaración anual</td></tr>
+<tr><td>2022 · 2022A</td><td>P8 · P8 (verificaciones sobre fabricantes)</td><td><span class="tag core">CUBIERTA</span></td><td>Autorización única, certificado de NCF, control de la cadena de suministro; registro público en el anexo</td></tr>
+<tr><td>2022A</td><td>P10 (importador)</td><td><span class="tag core">CUBIERTA</span></td><td>Figuras, director técnico y análisis en la Unión de los lotes importados</td></tr>
+<tr><td>2023</td><td>P8 (acciones de la autoridad)</td><td><span class="tag gap">SE AÑADE</span></td><td>Anexo: medidas cautelares y suspensión o revocación; sección V: EudraGMDP y declaración de incumplimiento</td></tr>
+<tr><td>2023</td><td>P9 (disconformidad con el análisis)</td><td><span class="tag core">CUBIERTA</span></td><td>Sección III: triplicado, contradictorio y tercer análisis dirimente</td></tr>
+<tr><td>2024</td><td>P8 (inspección y documentos)</td><td><span class="tag gap">SE AÑADE</span></td><td>Sección I: la inspección previa la hace la AEMPS; formato armonizado y certificado de NCF en 90 días</td></tr>
+<tr><td>2024</td><td>P9 (intercambio y transparencia)</td><td><span class="tag core">CUBIERTA</span></td><td>Comunicación a las comunidades autónomas y EudraGMDP en el cuerpo; registro público en el anexo</td></tr>
+</tbody>
+</table>
+</div>
+<div class="gapbox"><h4>Lagunas detectadas en otros temas (regla del dueño: se reportan, no se corrigen aquí)</h4>
+<ul>
+<li><b>Tema 55</b> — 2023·Insp·86: la Orden SND/778/2023 sobre medicamentos a base de alérgenos de producción industrial (fabricación en instalaciones autorizadas, publicidad, plazo de comunicación) no aparece en el modelo, que solo nombra los alérgenos.</li>
+</ul></div>
+<div class="note"><b>Deslinde con los temas vecinos.</b> Con el <b>tema 77</b>: allí las retiradas, la red de alerta rápida y el plan de toma de muestras como campaña de control; aquí la toma y el análisis de muestras dentro de la inspección. Con los <b>temas 69-74</b>: allí el contenido de las NCF; aquí la autorización, la inspección que las verifica, la clasificación de deficiencias y la certificación. Con el <b>tema 43</b>: allí el CEP como procedimiento de la Farmacopea; aquí su vertiente de certificación e inspección. Con el <b>tema 75</b>: allí las directrices de distribución de principios activos; aquí los deberes del laboratorio que los adquiere. Con el <b>tema 100</b>: allí la importación y exportación de medicamentos; aquí la importación de principios activos y el laboratorio importador.</div>
+<div class="src">Directiva (UE) 2017/1572 sobre prácticas correctas de fabricación de medicamentos de uso humano (<code></code>); Reglamento Delegado (UE) 1252/2014 (<code></code>); directrices de 2015 sobre prácticas correctas de distribución de principios activos (<code></code>); guía de NCF de la Unión, parte I, capítulos 2 a 6 (<code>UE/NCF_P1_Ch*.txt</code>); guía PI 040-1 del PIC/S sobre clasificación de deficiencias de NCF (<code></code>); web oficial del PIC/S, naturaleza y adhesión (<code></code>, <code></code>); preguntas frecuentes de la AEMPS sobre laboratorios farmacéuticos (<code></code>); modelo verificado y trazabilidad del tema 68. Claves del primer ejercicio: plantillas definitivas oficiales (<code></code>, <code></code>). Casos del cuarto ejercicio: PDF y texto de <code>Examenes/AÑO/AÑ</code>.</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

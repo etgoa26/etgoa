@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 53</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🧴 Tema 53 · Formas semisólidas y líquidas — desarrollo, especificaciones y control</h1>
+<div class="subtitle">Formas semisólidas y líquidas para medicamentos de uso humano y veterinario · Desarrollo y tecnologías de elaboración · Especificaciones · Métodos de control</div>
+<div class="flow-bar">
+<div class="flow-step">1 · Formas semisólidas y líquidas (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Desarrollo y tecnologías (18')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Especificaciones y métodos de control (26')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div style="text-align:center;margin:-8px 0 20px">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_53.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;color:#1565c0;border:1.5px solid #1565c0;border-radius:20px;font-size:.82rem;font-weight:700;padding:7px 16px" target="_blank">🔍 Informe EJ1/EJ4 &amp; modelo de respuesta</a>
+</div>
+<div class="grid">
+<div class="section-divider">1 · Formas semisólidas y líquidas</div>
+<div class="card c-blue">
+<div class="card-header">🧴 Formas semisólidas</div>
+<div class="card-body">
+      Consistencia intermedia; vía cutánea, oromucosa, rectal, vaginal, oftálmica (efecto local o transdérmico).
+      <div class="kv"><div class="k">Pomadas</div><div class="v">base en <b>una sola fase</b> (hidrófoba / que emulsiona agua / hidrófila)</div></div>
+<div class="kv"><div class="k">Cremas</div><div class="v"><b>multifásicas</b>: fase lipófila + fase acuosa (L/A o A/L)</div></div>
+<div class="kv"><div class="k">Geles</div><div class="v">líquido gelificado (carbómeros, celulosas)</div></div>
+<div class="kv"><div class="k">Pastas</div><div class="v"><b>alta proporción de sólidos</b> finamente dispersados en la base</div></div>
+<div class="mnem"><b>Mnemo «Po-Cre-Gel-Pas»:</b> <span class="hl">Po</span>mada una fase · <span class="hl2">Cre</span>ma multifásica (emulsión) · <span class="hl3">Gel</span> gelificado · <span class="hl4">Pas</span>ta = mucho sólido. <b>RFE 0132</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">💧 Formas líquidas</div>
+<div class="card-body">
+      Por estado de dispersión:
+      <ul>
+<li><span class="hl">Solución</span> — dispersión <b>molecular</b>, monofásica transparente</li>
+<li><span class="hl2">Suspensión</span> — sólido disperso; <b>sedimenta</b> → redispersar</li>
+<li><span class="hl3">Emulsión</span> — 2 líquidos inmiscibles + emulgente</li>
+</ul>
+<div class="kv"><div class="k">Por vía</div><div class="v">oral (jarabes, gotas) · cutánea · oftálmica/ótica · nasal · rectal/vaginal · parenteral</div></div>
+<div class="mnem"><b>Mnemo «So-Su-E»:</b> grado de dispersión creciente. Oftálmicas y parenterales = <span class="hl3">estériles</span> (+ partículas, isotonía, endotoxinas). <b>RFE 0672</b>.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🐄 Particularidades veterinarias</div>
+<div class="card-body">
+<ul>
+<li><b>Intramamarias (0945)</b> — <span class="hl3">estériles</span> y unidosis, por el canal del pezón; animales lactantes o no lactantes. Ensayos: <b>masa o volumen extraíble</b> y <b>esterilidad (2.6.1)</b></li>
+<li><b>Intrauterinas (1806)</b> — líquidas, semisólidas o sólidas, efecto local</li>
+<li><b>Líquidas cutáneas (1808)</b> — <i>pour-on</i> (unción dorsal continua), <i>spot-on</i> (puntual), concentrados para baño, baños y pulverizaciones para pezones</li>
+<li><b>Soluciones/suspensiones orales</b> — individual o en el agua de bebida</li>
+</ul>
+<div class="mnem"><b>¿Qué es la «masa o volumen extraíble»?</b> Comprueba que el envase <b>entrega</b> la dosis declarada, no la que contiene: al vaciarlo por la cánula queda producto pegado a las paredes. Por eso la etiqueta declara el principio activo <span class="hl2">extraíble</span>. Método: se extrae el máximo posible de <span class="hl">10 envases</span> y la media no difiere &gt;<span class="hl">10 %</span> del valor nominal. Es el equivalente veterinario de la retirada del contenido nominal exigida en producción (P).</div>
+<div class="mnem"><b>Clave:</b> respetar <span class="hl">tiempos de espera</span> y seguridad del consumidor de alimentos — <span class="hl">Reg. (UE) 2019/6</span>.</div>
+</div>
+</div>
+<div class="section-divider">2 · Desarrollo y tecnologías de elaboración</div>
+<div class="card c-purple">
+<div class="card-header">🎯 Desarrollo por calidad por diseño (<i>Quality by Design</i>, ICH Q8)</div>
+<div class="card-body">
+<div class="kv"><div class="k">Preformulación</div><div class="v">solubilidad, pH de máxima estabilidad, compatibilidad con excipientes, tamaño de partícula</div></div>
+<div class="kv"><div class="k">QTPP</div><div class="v">perfil objetivo de calidad del producto — qué debe lograr en calidad, seguridad y eficacia</div></div>
+<div class="kv"><div class="k">CQA</div><div class="v">atributos críticos de calidad — del producto <b>y de los materiales de partida</b>: principio activo, excipientes e intermedios</div></div>
+<div class="kv"><div class="k">Evaluación de riesgos</div><div class="v">enlaza <b>atributos de los materiales</b> y <b>parámetros del proceso</b> con los CQA y los jerarquiza (ICH Q9)</div></div>
+<div class="kv"><div class="k">CPP</div><div class="v">parámetros críticos del proceso que resultan de esa criba</div></div>
+<div class="kv"><div class="k">Espacio de diseño</div><div class="v">moverse dentro ≠ cambio; salir = cambio</div></div>
+<div class="kv"><div class="k">Estrategia de control</div><div class="v">controles en proceso + especificaciones</div></div>
+<div class="kv"><div class="k">Ciclo de vida</div><div class="v">gestión y mejora continua (ICH Q10)</div></div>
+<div class="mnem"><b>Cadena QbD:</b> QTPP → CQA (producto <b>+ materiales de partida</b>) → <span class="hl">evaluación de riesgos</span> → CPP → <span class="hl">espacio de diseño</span> → estrategia de control → ciclo de vida. Se documenta en el <b>Módulo 3</b> (3.2.P.2) / <b>Parte 2</b> del expediente veterinario (II.2A2).</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🏭 Tecnologías de semisólidos y líquidos</div>
+<div class="card-body">
+<div class="kv"><div class="k">Semisólidos</div><div class="v">fusión de grasas → dispersión → <b>emulsificación</b> (fases a igual T) → refinado/homogeneización</div></div>
+<div class="kv"><div class="k">Soluciones</div><div class="v">disolución con agitación, control de T y orden de adición</div></div>
+<div class="kv"><div class="k">Suspensiones</div><div class="v">mojar sólido micronizado + viscosizante</div></div>
+<div class="kv"><div class="k">Emulsiones</div><div class="v">energía mecánica + emulgente</div></div>
+<div class="mnem"><b>Equipos:</b> <span class="hl">molinos de rodillos</span> (refinado por cizalla) · <span class="hl">homogeneizadores</span> (alta cizalla rotor-estátor / alta presión) · <span class="hl">reactor al vacío</span> (calienta + agita + homogeneiza, evita aire). Anexo 9 NCF.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔥 Esterilización (formas estériles)</div>
+<div class="card-body">
+<span class="hl3">Esterilización terminal = método de elección</span> siempre que sea posible.
+      <ul>
+<li>Calor húmedo: <span class="hl">F0 ≥ 8 min</span></li>
+<li>Ref. Ph. Eur. 5.1.1: <span class="hl">≥121 °C / ≥15 min</span> en todas las unidades</li>
+<li>Garantía: <span class="hl2">SAL ≤ 10⁻⁶</span></li>
+<li>Termolábil: <b>filtración esterilizante</b> poro ≤0,22 µm + proc. aséptico</li>
+</ul>
+<div class="mnem"><b>Mnemo «8 · 121 · 15 · 6»:</b> F0 ≥ 8 min · ≥121 °C · ≥15 min · SAL 10⁻<b>6</b>.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📆 Modos de fallo <i>físico</i> (lo propio de estas formas)</div>
+<div class="card-body">
+      El desarrollo debe anticiparlos; el programa de estabilidad (<b>ICH Q1A</b>) los vigila junto a los atributos de la dispersión.
+      <ul>
+<li><b>Separación de fases</b> (emulsiones)</li>
+<li><b>Crecimiento de cristales</b></li>
+<li><b>Sinéresis</b> — expulsión de líquido del semisólido</li>
+<li><b>Engrosamiento por cizalla</b></li>
+</ul>
+<div class="mnem"><b>Clave:</b> en estas formas el fallo típico no es químico sino <span class="hl">físico</span>: la materia se redistribuye. Por eso se vigilan aspecto, pH, redispersibilidad y reología, y no solo valoración e impurezas. <i>(Las condiciones y el diseño del estudio de estabilidad son materia del tema propio.)</i></div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🏗️ PRODUCCIÓN (P) vs ENSAYOS (L) — el eje que ordena el control</div>
+<div class="card-body">
+      Toda monografía de forma separa los dos apartados. <b>(P)</b> = se demuestra una vez en el <b>desarrollo</b> o se asegura sobre el <b>proceso</b>. <b>(L)</b> = lo que <b>cada lote</b> supera para ser <b>liberado</b>. Un mismo capítulo puede servir a los dos planos, así que la pregunta correcta no es «¿dónde sale?» sino «¿a qué plano responde?».
+      <table class="via-table">
+<tr><th>Requisito / capítulo</th><th>Plano</th><th>Por qué</th></tr>
+<tr><td>Métodos de preparación de estériles (5.1.1)</td><td><b>P</b></td><td>Requisito de proceso, no ensayo</td></tr>
+<tr><td>Retirada del <b>contenido nominal</b> en unidosis</td><td><b>P</b></td><td>«Durante el desarrollo, debe demostrarse…»</td></tr>
+<tr><td><b>Propiedades reológicas</b> definidas</td><td><b>P</b></td><td>Medidas durante la fabricación</td></tr>
+<tr><td>Penetrometría (2.9.9), viscosidad aparente (2.2.10), liberación del p.a.</td><td><b>P</b></td><td>La monografía los declara <b>no obligatorios</b>: por eso no llegan a criterio de lote</td></tr>
+<tr><td><b>Eficacia</b> del conservante (5.1.3)</td><td><b>P</b></td><td><i>Challenge test</i> de desarrollo</td></tr>
+<tr><td><b>Contenido</b> de conservante</td><td><b>L</b></td><td>Valoración química, especificación ICH Q6A</td></tr>
+<tr><td>Calidad microbiológica (5.1.4)</td><td><b>P y L</b></td><td>Medidas en fabricación + límites que verifica el recuento del lote</td></tr>
+<tr><td>Tamaño de partícula</td><td><b>P y L</b></td><td>Control en producción + especificación de suspensiones</td></tr>
+<tr><td>Uniformidad unidosis, pH, redispersibilidad, esterilidad (2.6.1), masa/volumen extraíble</td><td><b>L</b></td><td>«Satisface el ensayo…»</td></tr>
+</table>
+<div class="mnem"><b>Regla de oro:</b> «<i>durante el desarrollo</i>» o «<i>durante la fabricación</i>» → <span class="hl">(P)</span>. «<i>satisface el ensayo</i>» → <span class="hl2">(L)</span>. Ojo al par del conservante: <b>eficacia (P)</b> ≠ <b>contenido (L)</b>.</div>
+</div>
+</div>
+<div class="section-divider">3 · Especificaciones y métodos de control</div>
+<div class="card c-green full">
+<div class="card-header">📋 Especificación = criterio (ICH Q6A) + su método de control (RFE) · liberación de lote</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<h4>Ensayos universales</h4>
+<span class="tag">Descripción</span><span class="tag">Identificación</span><span class="tag">Valoración (riqueza)</span><span class="tag">Impurezas</span>
+</div>
+<div class="duo-box">
+<h4>Específicos — líquidos/semisólidos</h4>
+<span class="tag teal">Uniformidad de unidades de dosificación</span><span class="tag teal">pH</span><span class="tag teal">Límites microbianos</span><span class="tag teal">Conservante antimicrob.</span><span class="tag teal">Antioxidante</span><span class="tag teal">Disolución</span><span class="tag teal">Tamaño de partícula (susp.)</span><span class="tag teal">Redispersibilidad</span><span class="tag teal">Propiedades reológicas</span><span class="tag teal">T. reconstitución</span>
+</div>
+</div>
+<div class="mnem"><b>Parenterales/oftálmicas (+):</b> <span class="hl3">esterilidad</span> · <span class="hl3">endotoxinas/pirógenos</span> · <span class="hl3">partículas</span> visibles y subvisibles. Cada límite se justifica con datos de desarrollo, estabilidad y seguridad.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">⚖️ Uniformidad de las unidades de dosificación</div>
+<div class="card-body">
+      Solo en presentaciones <b>unidosis</b> (el envase contiene una sola dosis): ahí el reparto se decide en fábrica. Detecta <b>dos fallos</b>: que la <b>media</b> se aleje del contenido declarado y que las unidades <b>difieran entre sí</b>.
+      <div class="mnem"><b>Ensayo armonizado vigente — 2.9.40:</b> integra ambos fallos en un <b>valor de aceptación (AV)</b>; 10 unidades, cumple si <span class="hl">AV ≤ 15,0</span>; si no, 20 más. Dentro de su ámbito, dos vías de medida: <b>variación de masa</b> (solo <b>pesa</b>; soluciones en envase unidosis, donde la masa refleja el contenido) y <b>uniformidad de contenido</b> (<b>valora</b> químicamente; el resto, como las semisólidas cutáneas de acción sistémica o las suspensiones y emulsiones unidosis). <span class="hl3">La uniformidad de contenido vale siempre</span>; la variación de masa, solo en las formas que el propio capítulo enumera.</div>
+<div class="mnem"><b>Ensayos propios de las monografías — sustituyen al capítulo 2.9.40 entero, justificados y autorizados:</b> decide el estado del principio activo. <span class="hl">Solución → uniformidad de masa</span>: en líquidas orales (0672) y gotas nasales (0676) se pesa el contenido envase a envase, y no más de <b>2</b> masas se apartan de la media más del <b>10 %</b> ni ninguna más del <b>20 %</b>. <span class="hl2">Suspensión o emulsión → uniformidad de contenido</span>, ensayo B de <b>2.9.6</b>: tolera <b>un</b> contenido fuera del <b>85–115 %</b> de la media y <b>ninguno</b> fuera del <b>75–125 %</b>. Las semisólidas cutáneas (0132) solo admiten la uniformidad de contenido. Los capítulos <b>2.9.5</b> (masa) y <b>2.9.6</b> (contenido) son la versión previa, no armonizada, de esas dos vías.</div>
+<b>Dos precisiones sobre la regla:</b>
+<ul>
+<li><b>Semisólidas cutáneas (0132)</b> — solo alcanza a las de <b>envase unidosis o con dosificador</b> destinadas a <b>acción sistémica transdérmica</b>. <span class="hl3">2.9.40 excluye</span> soluciones, suspensiones, emulsiones y geles unidosis cutáneos: la dosis la fija el paciente al extender.</li>
+<li><b>Multidosis</b> — el reparto no ocurre en fábrica, sino cada vez que se mide una dosis. El control se desplaza al <b>dispositivo dosificador</b>. Orales con dispositivo: <b>2.9.27</b>, uniformidad de masa de las dosis liberadas. <b>Gotas orales: exentas de 2.9.27</b>, con ensayo propio de dosis y uniformidad de dosis. Pulverizadores nasales y bucales de suspensiones o emulsiones: <b>uniformidad de la dosis emitida</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🦠 Control microbiológico (5.1.4)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Vía</th><th>TAMC / TYMC</th><th>Ausencia</th></tr>
+<tr><td>Oral acuosa</td><td>10² / 10¹</td><td><i>E. coli</i></td></tr>
+<tr><td>Oral no acuosa</td><td>10³ / 10²</td><td><i>E. coli</i></td></tr>
+<tr><td>Cutánea/nasal/oromucosa</td><td>10² / 10¹</td><td><i>S. aureus</i>, <i>P. aeruginosa</i></td></tr>
+<tr><td>Vaginal</td><td>10² / 10¹</td><td><i>P. aeruginosa</i>, <i>S. aureus</i>, <i>C. albicans</i></td></tr>
+<tr><td>Inhalación</td><td>10² / 10¹</td><td><i>S. aureus</i>, <i>P. aeruginosa</i>, gramneg. biliares</td></tr>
+</table>
+<div class="mnem"><b>Eficacia del conservante (5.1.3)</b> — <i>challenge test</i>: se inocula en el envase final <i>P. aeruginosa</i>, <i>S. aureus</i>, <i>C. albicans</i> y <i>A. brasiliensis</i> (+ <i>E. coli</i> en orales), a <span class="hl">20–25 °C</span>, midiendo la reducción logarítmica; criterios <span class="hl2">A</span> (recomendados) / <span class="hl2">B</span> (justificados). Es de <b>desarrollo</b>, no de lote.<br/><b>Estériles:</b> <span class="hl3">esterilidad (2.6.1)</span> — 2 medios, filtración por membrana (preferente) o siembra directa, incubación <span class="hl">≥14 días</span> — + endotoxinas y partículas.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🔬 Ensayos fisicoquímicos — cada uno tiene su forma</div>
+<div class="card-body">
+      No son un bloque uniforme: lo memorizable es <b>a qué formas alcanza cada ensayo</b>.
+      <table class="via-table">
+<tr><th>Ensayo</th><th>Plano</th><th>¿En qué formas?</th></tr>
+<tr><td><b>pH</b></td><td>L</td><td>Toda forma <b>acuosa</b>, líquida o semisólida</td></tr>
+<tr><td><b>Consistencia y reología</b><br/><span style="color:#64748b">penetrometría 2.9.9 · viscosidad aparente 2.2.10 (miden reología) · liberación del p.a. (mide rendimiento)</span></td><td>P</td><td><b>Semisólidas</b>; la viscosidad, también <b>líquidas viscosas</b> (jarabes, geles fluidos).<br/><span class="hl2">Sin valor límite</span>: la monografía exige mantener las <b>propiedades reológicas definidas</b> del producto, y ofrece esos tres ensayos como <b>no obligatorios</b>. Por eso ninguno es criterio de lote</td></tr>
+<tr><td><b>Tamaño de partícula</b> / de glóbulo</td><td>P y L</td><td>Solo con <b>fase dispersa</b>: suspensiones (partícula), emulsiones (glóbulo)</td></tr>
+<tr><td><b>Redispersibilidad</b></td><td>L</td><td>Solo <b>suspensiones y emulsiones</b>, que sedimentan o separan fases</td></tr>
+<tr><td><b>Tiempo de reconstitución</b></td><td>L</td><td>Solo <b>polvos y granulados</b> para solución o suspensión</td></tr>
+<tr><td><b>Disolución</b></td><td>L</td><td><span class="hl2">No procede</span> en formas convencionales (el activo ya está disuelto o dispersado): solo en <b>liberación modificada</b></td></tr>
+</table>
+<div class="mnem"><b>Penetrometría (2.9.9):</b> se deja caer un cono normalizado <b>por su propio peso</b> sobre la muestra a <span class="hl">25 °C</span> y se mide en <span class="hl">décimas de mm</span> cuánto penetra en <span class="hl">5 s</span>. <span class="hl2">A más penetración, más blanda</span>: la escala va al revés de «dureza».</div>
+<div class="mnem"><b>Reología en una línea:</b> pomadas, cremas y geles son <b>viscoelásticos</b> y <b>no newtonianos</b> —su viscosidad depende de la cizalla, y por eso se llama <b>aparente</b>—: flujo <span class="hl">plástico</span> (no fluye hasta superar un umbral), <span class="hl2">pseudoplástico</span> (se afluidifica al extender) o <span class="hl3">tixotrópico</span> (se recupera en reposo). Las pastas, <b>dilatantes</b>: espesan al cizallar.</div>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">📚 Marco normativo (cita completa)</div>
+<div class="card-body">
+<span class="tag slate">RFE 0132 — Preparaciones semisólidas cutáneas</span>
+<span class="tag slate">RFE 0672 — Preparaciones líquidas orales</span>
+<span class="tag slate">RFE 0927 — Preparaciones líquidas cutáneas</span>
+<span class="tag slate">RFE 0945 / 1806 / 1808 — Formas veterinarias</span>
+<span class="tag slate">RFE 1145 / 1164 — Rectales y vaginales</span>
+<span class="tag slate">RFE / Ph. Eur. (caps. 2.2.10, 2.6.1, 2.9.5, 2.9.6, 2.9.9, 2.9.27, 2.9.40, 5.1.1, 5.1.3, 5.1.4)</span>
+<span class="tag slate">ICH Q6A — Especificaciones</span>
+<span class="tag slate">ICH Q8(R2) — Desarrollo farmacéutico</span>
+<span class="tag slate">ICH Q9 — Gestión de riesgos de calidad</span>
+<span class="tag slate">ICH Q10 — Sistema de calidad farmacéutico</span>
+<span class="tag slate">ICH Q1A(R2) — Estabilidad</span>
+<span class="tag slate">EudraLex Vol. 4 Annex 9 — Líquidos, cremas y pomadas</span>
+<span class="tag slate">EMA/CHMP/CVMP/QWP/850374/2015 — Esterilización</span>
+<span class="tag slate">Directiva 2001/83/CE — código medicamentos uso humano</span>
+<span class="tag slate">RDL 1/2015 — TRLGURMPS</span>
+<span class="tag slate">Reg. (UE) 2019/6 — Medicamentos veterinarios</span>
+<span class="tag slate">Reg. de Ejecución (UE) 2025/2091 — NCF veterinarias (aplicable 16-07-2026)</span>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">🎓 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Naturaleza dispersa</b> → estabilidad física y calidad microbiológica son los retos centrales.</li>
+<li>Cadena: <span class="hl">calidad por diseño → tecnología → estabilidad → control de lote</span>.</li>
+<li><b>PRODUCCIÓN</b> (desarrollo/proceso) ≠ <b>ENSAYOS</b> (liberación de lote): es la distinción que ordena el tema.</li>
+<li>Cada especificación (<b>ICH Q6A</b>) va con su método de control (<b>RFE/Ph. Eur.</b>).</li>
+<li>Estériles: esterilización terminal preferente; mismas exigencias en humano y veterinario.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 53 · ETGOA · Tercer Ejercicio — Esquema de repaso visual. Fuentes: RFE/Ph. Eur. (monografías de forma y caps. 2.x/5.1.x), ICH Q6A/Q8/Q9/Q10/Q1A, Anexo 9 NCF, EMA esterilización, Reg. (UE) 2019/6.</p>
+<script>
+document.querySelectorAll('.quiz-card').forEach(function(card){
+  var correct = card.getAttribute('data-correct');
+  var btns = card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function{
+      if (b.disabled) return;
+      var chosen = b.getAttribute('data-opt');
+      btns.forEach(function(x){ x.disabled = true; });
+      if (chosen === correct) { b.classList.add('correct'); b.textContent = b.textContent + '  ✓ Correcto'; }
+      else {
+        b.classList.add('wrong');
+        btns.forEach(function(x){ if (x.getAttribute('data-opt') === correct) x.classList.add('revealed'); });
+      }
+    });
+  });
+  var rb = card.querySelector('.quiz-reset');
+  if (rb) rb.addEventListener('click', function{
+    btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed');
+      x.textContent = x.textContent.replace('  ✓ Correcto',''); });
+  });
+});
+</script>
+</body></html>

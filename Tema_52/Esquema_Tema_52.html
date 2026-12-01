@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 52</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .tbl { overflow-x: auto; }
+  @media (max-width: 600px) { .duo, .trio { grid-template-columns: 1fr; } }
+  .tbl.wide .via-table { min-width: 520px; }
+</style>
+<body>
+<h1>💊 Tema 52 · Formas sólidas orales — obtención, validación, especificaciones y control</h1>
+<div class="subtitle">Tecnologías aplicadas a la obtención de formas sólidas orales para medicamentos de uso humano y veterinarios · Validación del proceso de producción · Especificaciones · Métodos de control</div>
+<div class="flow-bar">
+<div class="flow-step">Marco normativo (6')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Tecnologías de obtención (10')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Validación del proceso (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Especificaciones y métodos de control (28')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div style="text-align:center;margin:-8px 0 22px">
+<a href="Informe_EJ1_EJ4_Tema_52.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#1565c0;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;padding:8px 18px" target="_blank">🔍 Informe EJ1/EJ4 · qué se pregunta y modelo de respuesta</a>
+</div>
+<div class="grid">
+<div class="section-divider">Marco normativo · primero lo vinculante, después el desarrollo técnico</div>
+<div class="card c-indigo full">
+<div class="card-header">⚖️ Sobre qué normas se construye el tema</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Vinculante</h4>
+<ul>
+<li><b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS): define la forma galénica, exige fabricar conforme a las <span class="hl">Normas de Correcta Fabricación (NCF)</span> y declara obligatoria la <span class="hl">Real Farmacopea Española (RFE)</span>, que reproduce la Farmacopea Europea.</li>
+<li><b>Uso humano:</b> Directiva (UE) 2017/1572 y Real Decreto 824/2010 de laboratorios farmacéuticos; detalle técnico en EudraLex Volumen 4.</li>
+<li><b>Uso veterinario:</b> Reglamento (UE) 2019/6, con las NCF de los Reglamentos de Ejecución (UE) <b>2025/2091</b> (medicamentos) y (UE) <b>2025/2154</b> (principios activos), aplicables desde el <span class="hl2">16 de julio de 2026</span>.</li>
+</ul></div>
+<div class="duo-box"><h4>Desarrollo técnico (<i>soft law</i>)</h4>
+<ul>
+<li><b>Consejo Internacional para la Armonización (ICH):</b> Q8 desarrollo · Q9 riesgos · Q10 sistema de calidad · Q6A especificaciones.</li>
+<li><b>Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de los Medicamentos Veterinarios (VICH):</b> GL39 = Q6A veterinaria.</li>
+<li><b>Agencia Europea de Medicamentos (EMA):</b> guía de validación de procesos y guía de fabricación de la forma terminada, que sigue el Módulo 3, sección 3.2.P.3, del Documento Técnico Común (CTD).</li>
+<li><b>Anexo 15, «Cualificación y validación»</b>, de la Guía de Normas de Correcta Fabricación de Medicamentos de Uso Humano y Veterinario.</li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="section-divider">1 · Tecnologías de obtención de formas sólidas orales</div>
+<div class="card c-blue">
+<div class="card-header">📦 Tipos según la RFE</div>
+<div class="card-body">
+<div class="kv"><div class="k">Cápsulas</div><div class="v">duras · blandas · gastrorresistentes · de liberación modificada · sellos (en desuso)</div></div>
+<div class="kv"><div class="k">Comprimidos</div><div class="v"><b>cubierta:</b> no recubiertos, recubiertos · <b>agua:</b> efervescentes, solubles, dispersables · <b>vía bucal:</b> bucodispersables, liofilizados · <b>liberación:</b> gastrorresistentes, liberación modificada</div></div>
+<div class="kv"><div class="k">Granulados</div><div class="v">intermedio de la compresión o forma terminada, en <span class="hl">unidosis</span> (sobres) o <span class="hl">multidosis</span>, con la misma granulación y excipientes</div></div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">💊 Cápsulas</div>
+<div class="card-body">
+      Cubierta de <span class="hl">gelatina</span> o hidroxipropilmetilcelulosa, con plastificantes, <b>opacificantes</b> (fármacos fotosensibles), conservantes y colorantes. El contenido no debe deteriorarla; los jugos digestivos, sí.
+      <ul>
+<li><b>Duras:</b> inmersión de punzones; se llenan después; tamaños normalizados <span class="hl">000 a 5</span>.</li>
+<li><b>Blandas:</b> se forman y llenan a la vez, por moldes, <span class="hl2">matrices giratorias</span> (continuo, el estándar industrial) o goteo; idóneas para líquidos oleosos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⚙️ Comprimidos: excipientes y fabricación</div>
+<div class="card-body">
+<div class="kv"><div class="k">Diluyentes</div><div class="v">volumen — lactosa</div></div>
+<div class="kv"><div class="k">Aglutinantes</div><div class="v">cohesión — povidona</div></div>
+<div class="kv"><div class="k">Disgregantes</div><div class="v">ruptura — crospovidona</div></div>
+<div class="kv"><div class="k">Antifricción</div><div class="v">deslizantes · antiadherentes · lubricantes (estearato de magnesio)</div></div>
+<div class="mnem"><b>Dos vías:</b> <span class="hl3">compresión directa</span> (fármacos de buen flujo y compresibilidad) o <span class="hl3">granulación</span> húmeda (la más común) o seca, que mejora el flujo y evita la segregación.</div>
+      Máquinas <b>excéntricas</b> o <b>rotatorias</b> (alta producción). Defecto típico: <b>decapado</b> (<i>capping</i>), por aire atrapado o exceso de finos.
+    </div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">🎯 Calidad por diseño (ICH Q8) · cómo se DESARROLLA · y sus herramientas analíticas</div>
+<div class="card-body">
+<b>Calidad por diseño</b>: enfoque sistemático que comienza con objetivos previamente definidos y enfatiza la comprensión del producto y del proceso y el control del proceso, basándose en el rigor científico y en la gestión de riesgos para la calidad. Busca un conocimiento del proceso tan exhaustivo que <b>reduzca la dependencia del control final</b>.
+      <div class="duo">
+<div class="duo-box"><h4>Secuencia</h4>
+          Perfil objetivo de calidad del producto (<span class="hl">QTPP</span>) → atributos críticos de calidad (<span class="hl">CQA</span>) → parámetros críticos del proceso (<span class="hl">CPP</span>) → <span class="hl">espacio de diseño</span> → <span class="hl">estrategia de control</span>.<br/>
+<span class="hl2">Moverse dentro</span> del espacio de diseño no es un cambio; <span class="hl2">salir</span> sí, y requiere aprobación.</div>
+<div class="duo-box"><h4>Herramientas analíticas de proceso (PAT) · infrarrojo cercano (NIR)</h4>
+          Hacen posible la verificación continua del proceso. La NIR, la característica en formas sólidas:
+          <ul>
+<li><span class="hl">No destructiva</span> y en línea.</li>
+<li>Identifica y <b>cuantifica</b> principios activos; reconoce <span class="hl3">polimorfismo</span> y contenido en agua.</li>
+<li>Calibración <span class="hl2">quimiométrica</span>; sensible a temperatura y humedad.</li>
+<li><b>No da el peso molecular.</b></li>
+</ul></div>
+</div>
+</div>
+</div>
+<div class="section-divider">2 · Validación del proceso de producción</div>
+<div class="card c-amber">
+<div class="card-header">📋 Validación: qué es, documentación y mejora</div>
+<div class="card-body">
+<b>Validación del proceso</b>: verificación documentada de que el proceso, dentro de los parámetros establecidos, puede ejecutarse de forma efectiva y reproducible y dar un medicamento que cumpla sus especificaciones y atributos de calidad. Marco: <span class="hl">Anexo 15, «Cualificación y validación»</span>, de la Guía de NCF, y guía de la EMA sobre validación de procesos. Exigida por las NCF a lo largo de todo el <b>ciclo de vida</b>.
+      <div class="kv"><div class="k">Protocolo</div><div class="v"><i>a priori</i>: método, parámetros críticos, criterios de aceptación</div></div>
+<div class="kv"><div class="k">Informe</div><div class="v"><i>a posteriori</i>: resultados, desviaciones, conclusiones</div></div>
+<div class="mnem"><b>Mejora continua · Sistema de Calidad Farmacéutico (ICH Q10), 4 elementos:</b> ① seguimiento del rendimiento del proceso y de la calidad · ② acciones correctivas y preventivas (<span class="hl">CAPA</span>), que se activan ante una desviación · ③ gestión de cambios · ④ revisión por la dirección.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🔄 Enfoques de validación · ¿cuándo se valida?</div>
+<div class="card-body">
+<ul>
+<li><b>Tradicional</b> (prospectiva): lotes en condiciones de rutina <b>antes</b> de comercializar → la regla.</li>
+<li><b>Concurrente</b>: se liberan los lotes <b>a la vez</b> que se ejecuta el protocolo; solo excepcional, con fuerte balance beneficio-riesgo, justificada y documentada.</li>
+<li><span class="hl2">Retrospectiva</span> (desde el historial de lotes ya comercializados): <b>ya no es aceptable</b>.</li>
+<li><b>Verificación continua del proceso</b>: monitoriza y evalúa de forma continua la ejecución del proceso; sustituye a la tradicional o se combina con ella (<b>híbrido</b>).</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧭 Desarrollar ≠ validar</div>
+<div class="card-body">
+<div class="mnem"><b>Calidad por diseño ≠ verificación continua.</b> La primera es cómo se <b>desarrolla</b> (apartado 1); la segunda, cómo se <b>valida</b> (apartado 2). La verificación continua la hace posible un desarrollo por calidad por diseño <b>o</b> un amplio conocimiento del proceso ganado con la experiencia de fabricación.</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">📊 Escala de los lotes y qué evidencia va en el expediente</div>
+<div class="card-body">
+<div class="mnem"><b>¿Siempre a escala de producción?</b> <span class="hl">Normalmente</span>: la validación tradicional se hace tras escalar el proceso y antes de comercializar, con lotes del <b>tamaño comercial previsto</b>; otro tamaño debe justificarse. Mientras el proceso no se ha escalado, <b>algunos estudios</b> pueden hacerse en lotes piloto. La validación <b>completa</b> en piloto no se considera útil.</div>
+<div class="duo">
+<div class="duo-box"><h4>Proceso ESTÁNDAR</h4>
+          En el expediente solo va el <span class="hl3">esquema de validación</span> (proceso, ensayos, criterios de aceptación, datos a recoger). La <b>validación real</b> llega después: el fabricante lo ejecuta en lotes a escala de producción, <span class="hl">normalmente ≥ 3 consecutivos</span>, y la completa <b>antes de comercializar</b>. Los resultados quedan disponibles para que la autoridad los verifique <b>tras la autorización</b>; si hay desviaciones significativas, aviso inmediato y los cambios del proceso, por <b>variación</b>.</div>
+<div class="duo-box"><h4>Proceso NO ESTÁNDAR (o biológico)</h4>
+          Los datos a escala de producción van <b>en el propio expediente</b> al solicitar: <span class="hl">mínimo 3 lotes consecutivos</span> salvo justificación, o <b>1 o 2</b> apoyados en lotes piloto.</div>
+</div>
+<div class="kv"><div class="k">Lote piloto</div><div class="v">Apoya estudios mientras el proceso no se ha escalado; en formas sólidas orales, <span class="hl">10 % de la producción máxima o 100.000 unidades, lo que sea mayor</span>.</div></div>
+<div class="mnem"><b>La diferencia es el momento:</b> la autoridad ve los datos de validación <span class="hl">antes de autorizar</span> en el proceso no estándar y <span class="hl">después de la autorización</span> en el estándar.</div>
+<div class="mnem"><b>¿Qué hace NO ESTÁNDAR a un proceso?</b> La combinación de <b>4 factores</b>: principio activo · producto terminado · proceso · experiencia del fabricante. Lo son <b>todos los biológicos</b> y además: formas <b>especializadas</b> (en sólidas orales, <span class="hl2">liberación modificada</span> y principio activo en bajo contenido, <span class="hl2">≤ 2 %</span>) · <b>nueva tecnología</b> en un proceso convencional · <b>esterilización no estándar</b>. Se declara en <b>3.2.P.3.5</b> (humano) / <b>2.B</b> (veterinario). Solo opera en la validación tradicional.</div>
+<div class="mnem"><b>Cadena de examen:</b> comprimido <b>gastrorresistente o de liberación prolongada</b> → liberación modificada → <span class="hl">no estándar</span> → datos a escala de producción en el expediente.</div>
+</div>
+</div>
+<div class="section-divider">3 · Especificaciones y métodos de control de la forma sólida oral (apartados 3.º y 4.º del título, fundidos)</div>
+<div class="card c-green full">
+<div class="card-header">📑 Especificación = qué se controla y con qué límite · Método = cómo se mide</div>
+<div class="card-body">
+<b>Especificación</b>: lista de ensayos, referencias a los procedimientos analíticos y criterios de aceptación a los que debe ajustarse la sustancia activa o el producto terminado para ser aceptable para su uso previsto; <span class="hl">estándares críticos de calidad</span> que el fabricante propone y justifica y la autoridad <b>aprueba como condición de la autorización</b>.
+      <div class="mnem"><b>Guías:</b> <b>ICH Q6A</b> (humano) y <b>VICH GL39</b> (veterinario). Su apartado de formas sólidas orales se aplica a <span class="hl3">comprimidos recubiertos y no recubiertos y cápsulas duras</span>, y en parte a cápsulas blandas y granulados. En la Farmacopea: <b>monografías generales de Comprimidos, Cápsulas y Granulados</b>, que fijan los ensayos de cada forma.</div>
+<div class="duo">
+<div class="duo-box"><h4>Universales · métodos generales (2.2)</h4>
+<span class="tag">Descripción</span><span class="tag">Identificación</span><span class="tag">Valoración</span><span class="tag">Impurezas</span><br/>
+          Identificación por espectroscopía infrarroja, rotación óptica o técnicas cromatográficas. No dependen de la forma farmacéutica.</div>
+<div class="duo-box"><h4>Específicos · ensayos farmacotécnicos (2.9)</h4>
+<span class="tag green">Disolución</span><span class="tag green">Disgregación</span><span class="tag green">Uniformidad de unidades</span><span class="tag green">Friabilidad y dureza</span><span class="tag green">Fraccionabilidad</span><span class="tag green">Agua</span><span class="tag green">Calidad microbiológica</span><br/>
+          Sección 2.9 de la RFE: «métodos de tecnología farmacéutica».</div>
+</div>
+<div class="duo">
+<div class="duo-box"><h4>Monografía · apartado ENSAYOS</h4>
+          Procedimientos analíticos oficiales con su criterio: se comprueban <b>analizando una muestra del producto</b>. <span class="tag green">Disolución</span><span class="tag green">Disgregación</span><span class="tag green">Uniformidad</span></div>
+<div class="duo-box"><h4>Monografía · apartado PRODUCCIÓN</h4>
+          Exigencias sobre la <b>fabricación</b> que no siempre se pueden verificar en una muestra del producto acabado: la autoridad las comprueba con <b>datos del fabricante, inspección</b> o muestras. <span class="tag amber">Resistencia mecánica</span><span class="tag amber">Divisibilidad</span></div>
+</div>
+<div class="mnem"><b>Cuatro preguntas, cuatro ensayos:</b> ¿<b>libera</b>? → disolución y disgregación · ¿lleva su <b>dosis</b>? → uniformidad · ¿<b>resiste</b> y sigue <b>íntegro</b>? → friabilidad y dureza.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">💧 Disolución (2.9.3) · el ensayo crítico</div>
+<div class="card-body">
+      Qué fracción del principio activo se ha disuelto en un tiempo dado: cestillo, paleta, cilindro recíproco o célula de flujo. Condiciona la <b>biodisponibilidad</b>.
+      <div class="mnem"><b>Muestreo según la liberación:</b> inmediata → un punto · prolongada → varios tiempos (en general, al menos 3 puntos en la especificación) · retardada → dos etapas con medios sucesivos.</div>
+<div class="mnem"><b>¿Qué es Q?</b> Lo que se <b>exige</b>, no lo que se mide: cantidad de principio activo disuelta, <span class="hl">en % del contenido declarado</span>. <i>Si Q = 80 %, Q + 5 = 85 % y Q − 15 = 65 %.</i> Se continúa hasta S3 salvo que se cumpla en S1 o S2.</div>
+<div class="tbl"><table class="via-table">
+<tr><th>Nivel</th><th>Unidades</th><th>Criterio</th></tr>
+<tr><td><b>S1</b></td><td>6</td><td>Ninguna &lt; <b>Q + 5</b></td></tr>
+<tr><td><b>S2</b></td><td>+6 (12)</td><td>Media de 12 ≥ Q y ninguna &lt; <b>Q − 15</b></td></tr>
+<tr><td><b>S3</b></td><td>+12 (24)</td><td>Media de 24 ≥ Q; ≤ 2 unidades &lt; Q − 15; ninguna &lt; <b>Q − 25</b></td></tr>
+</table></div>
+<div class="mnem"><b>Constante:</b> la media nunca baja de Q; lo que se relaja al añadir unidades es cuánto puede desviarse <b>una unidad aislada</b>.</div>
+<b>Gastrorresistentes:</b> fase <b>ácida</b>, en la que no debe liberar, y fase <b>tampón</b> pH 6,8, en la que debe liberar.
+    </div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⏱️ Disgregación (2.9.1) · cuándo sustituye a la disolución</div>
+<div class="card-body">
+      Tiempo en romperse en partículas, paso previo a disolverse: <span class="hl">6 unidades a 37 ± 2 °C</span>; si 1 o 2 no se disgregan, 12 más y cumple con <b>≥ 16 de 18</b>.
+      <div class="kv"><div class="k">&lt; 5 min</div><div class="v">efervescentes</div></div>
+<div class="kv"><div class="k">&lt; 3 min</div><div class="v">solubles · dispersables · bucodispersables</div></div>
+<div class="kv"><div class="k">15 min · 30 min · 60 min</div><div class="v">no recubiertos / recubiertos con película / recubiertos no peliculares</div></div>
+<div class="kv"><div class="k">Gastro-<br/>rresistentes</div><div class="v"><b>2 h</b> en ácido clorhídrico 0,1 M sin discos (típicamente de 2 a 3 h; <span class="hl2">nunca &lt; 1 h</span>), sin disgregarse ni fisurarse; después <b>60 min</b> en tampón fosfato pH 6,8 con disco.</div></div>
+<div class="mnem"><b>Sustitución:</b> si se prescribe disolución, puede no exigirse disgregación. A la inversa, la <b>disgregación sustituye a la disolución</b> en productos de <span class="hl">disolución rápida (&gt; 80 % en 15 min a pH 1,2, 4,0 y 6,8)</span> con principio activo muy soluble.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">⚖️ Uniformidad de las unidades de dosificación (2.9.40)</div>
+<div class="card-body">
+      Cada unidad debe llevar una dosis próxima a la declarada. Falla de dos maneras: la <span class="hl2">media</span> se aleja de lo declarado o las unidades <span class="hl2">difieren entre sí</span>. La especificación lleva <b>masa o contenido, no ambos</b>.
+      <div class="kv"><div class="k">Variación<br/>de masa</div><div class="v">Solo <b>pesa</b>. El principio activo domina la unidad: comprimidos no recubiertos y cápsulas duras con <span class="hl">≥ 25 mg y ≥ 25 %</span> de la masa.</div></div>
+<div class="kv"><div class="k">Uniformidad<br/>de contenido</div><div class="v"><b>Valora</b> cada unidad. Principio activo escaso: <b>comprimidos</b> con &lt; 2 mg o &lt; 2 % de la masa total, y recubiertos no peliculares siempre (ensayo A); <b>cápsulas</b> con &lt; 2 mg o &lt; 2 % de la masa del relleno (ensayo B).</div></div>
+<div class="mnem"><b>Valor de aceptación (AV):</b> suma la distancia de la media al valor de referencia y la dispersión entre unidades. <span class="hl">10 unidades</span>: cumple si <span class="hl">AV ≤ 15,0</span>; si no, 20 más y el AV de las 30 debe seguir ≤ 15,0.</div>
+<div class="kv"><div class="k">2.9.5 y 2.9.6</div><div class="v">Versión previa a la armonización de las <b>mismas dos vías</b>; alternativa cuando está justificado y autorizado. Uniformidad de masa clásica: <b>20 unidades</b>, no más de 2 fuera del límite de su forma y ninguna más del doble.</div></div>
+<div class="kv"><div class="k">Unidosis vs<br/>multidosis</div><div class="v">Comprimido, cápsula y granulado en sobre: control <b>unidad a unidad</b>. El granulado en envase <b>multidosis</b>, cuya dosis se mide al administrarla, cumple la uniformidad de masa de las dosis liberadas (<b>2.9.27</b>).</div></div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🥁 Resistencia mecánica (solo comprimidos)</div>
+<div class="card-body">
+      Resistir sin desmoronarse ni romperse la manipulación y las operaciones posteriores (recubrimiento, acondicionamiento, transporte).
+      <div class="mnem"><b>Friabilidad</b> (solo no recubiertos, 2.9.7): pérdida de masa por abrasión en tambor normalizado, <span class="hl2">máximo 1,0 %</span>. Falla también si hay comprimidos <b>agrietados, hendidos o partidos</b>.</div>
+<div class="kv"><div class="k">Dureza</div><div class="v">Fuerza en newtons para partirlo: demasiado blando se deteriora; demasiado duro puede <b>no disgregar en plazo</b>.</div></div>
+<b>Ojo:</b> ambas son normalmente <span class="hl">controles en proceso</span> y no van en la especificación, <b>salvo impacto crítico</b> en la calidad, como en el <b>comprimido masticable</b>.
+    </div>
+</div>
+<div class="card c-pink">
+<div class="card-header">✂️ Fraccionabilidad (solo ranurados) · preguntada en 2025</div>
+<div class="card-body">
+      En la <span class="hl">monografía general de Comprimidos</span>, apartado <i>Producción</i>.
+      <div class="kv"><div class="k">Cuándo</div><div class="v"><b>Durante el desarrollo</b>: uniformidad de masa de las fracciones, en cada dosis autorizada.</div></div>
+<div class="kv"><div class="k">Quién</div><div class="v">Si la subdivisión sirve para <b>cumplir la posología</b>, la <span class="hl2">autoridad competente la evalúa y la autoriza</span>.</div></div>
+<div class="kv"><div class="k">Dónde</div><div class="v">Desarrollo farmacéutico del expediente: la ranura se identifica y justifica en <b>3.2.P.2</b> (humano) / <b>2A2</b> (veterinario).</div></div>
+<div class="mnem"><b>¿Por qué en producción?</b> La eficacia de la ranura depende del <b>diseño</b> (grabado, formulación, fuerza de compresión) y se mantiene de un lote a otro.</div>
+<div class="mnem"><b>Liberación prolongada:</b> en general <span class="hl2">sin ranura</span>; dividirla exige justificar con datos que no altera la liberación. Por eso el ensayo no es obligatorio «para todos los de liberación prolongada».</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🦠 Agua y calidad microbiológica</div>
+<div class="card-body">
+<div class="kv"><div class="k">Agua</div><div class="v">Desecación o, <b>preferentemente</b>, Karl Fischer</div></div>
+      Los criterios microbiológicos se estudian en su tema propio. Lo propio de esta forma: con <b>justificación científica aceptable</b> puede proponerse <b>no realizar ensayo microbiológico</b>, por su <span class="hl">baja actividad de agua</span>.
+    </div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Diseño →</b> calidad por diseño (Q8): QTPP, CQA, CPP, espacio de diseño y estrategia de control.</li>
+<li><b>Fabricación →</b> compresión directa o granulación; mismas tecnologías en humano y veterinario.</li>
+<li><b>Validación →</b> normalmente a escala comercial y antes de comercializar · el proceso <b>no estándar</b> lleva sus lotes al expediente · retrospectiva, fuera.</li>
+<li><b>Control →</b> ensayos farmacotécnicos (2.9): disolución, disgregación, uniformidad, resistencia mecánica; cada forma, los suyos.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 52 · Tercer ejercicio (desarrollo) · Esquema de repaso visual. Normativa por rango. Vinculante: Real Decreto Legislativo 1/2015 (TRLGURMPS) · Directiva (UE) 2017/1572 y Real Decreto 824/2010 (NCF de uso humano; detalle en EudraLex Volumen 4) · Reglamento (UE) 2019/6 con los Reglamentos de Ejecución (UE) 2025/2091 y (UE) 2025/2154 (NCF veterinarias, aplicables desde el 16 de julio de 2026) · Real Farmacopea Española / Farmacopea Europea (2.9.1, 2.9.3, 2.9.5, 2.9.6, 2.9.7, 2.9.27, 2.9.40 y monografía de Comprimidos). Desarrollo técnico: Anexo 15 de las NCF · ICH Q6A, Q8, Q9 y Q10 · VICH GL39 · guías de la EMA sobre validación de procesos y sobre fabricación de la forma terminada.</p>
+</body></head></html>

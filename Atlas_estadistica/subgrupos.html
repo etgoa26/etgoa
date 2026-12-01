@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Análisis por subgrupos</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Tema 18 · ETGOA · Análisis por subgrupos</span>
+<nav aria-label="Pasos" class="rail" id="rail"></nav>
+</header>
+<div class="titlerow"><span class="stepno num" id="stepno">00</span><h1 id="title">—</h1></div>
+<div class="card">
+<svg aria-label="Análisis por subgrupos" id="plot" role="img" viewbox="0 0 1000 440">
+<g class="lay" id="Leje">
+<line stroke="#16283F" stroke-width="1.4" x1="450" x2="830" y1="376" y2="376"></line>
+<line stroke="#16283F" x1="450.0" x2="450.0" y1="376" y2="382"></line><text class="tick" text-anchor="middle" x="450.0" y="398">0,4</text>
+<line stroke="#16283F" x1="511.16633802859883" x2="511.16633802859883" y1="376" y2="382"></line><text class="tick" text-anchor="middle" x="511.16633802859883" y="398">0,5</text>
+<line stroke="#16283F" x1="622.3092131656185" x2="622.3092131656185" y1="376" y2="382"></line><text class="tick" text-anchor="middle" x="622.3092131656185" y="398">0,75</text>
+<line stroke="#16283F" x1="701.1663380285988" x2="701.1663380285988" y1="376" y2="382"></line><text class="tick" text-anchor="middle" x="701.1663380285988" y="398">1</text>
+<line stroke="#16283F" x1="812.3092131656185" x2="812.3092131656185" y1="376" y2="382"></line><text class="tick" text-anchor="middle" x="812.3092131656185" y="398">1,5</text>
+<text class="cap" x="482.28575027403934" y="424">← mejor el experimental</text><text class="cap" text-anchor="end" x="821.2972989735063" y="424">mejor el control →</text>
+<line stroke="#16283F" stroke-width="1.2" x1="701.1663380285988" x2="701.1663380285988" y1="52" y2="376"></line>
+<text class="cap" x="60" y="44">subgrupo</text><text class="cap" text-anchor="middle" x="330" y="44">pacientes</text><text class="cap" text-anchor="middle" x="701.1663380285988" y="44">riesgo relativo (IC 95 %)</text>
+</g>
+<g class="lay" id="FG"><text font-size="13.5" font-weight="700" x="60" y="75">Todos los pacientes</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="75">900</text><line stroke="#16283F" stroke-width="2" x1="578.8" x2="666.1" y1="70" y2="70"></line><path d="M578.8,70 L622.3,61 L666.1,70 L622.3,79 Z" fill="#16283F"></path><text class="num" font-size="12" x="844" y="75">0,75 (0,64–0,88)</text></g>
+<g class="lay" id="FE1"><text font-size="13.5" font-weight="600" x="60" y="118">Edad</text><text font-size="13.5" font-weight="400" x="150" y="118">&lt; 65 años</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="118">520</text><line stroke="#16283F" stroke-width="2" x1="551.9" x2="672.3" y1="113" y2="113"></line><rect fill="#16283F" height="9.6" width="9.6" x="606.3" y="108.2"></rect><text class="num" font-size="12" x="844" y="118">0,72 (0,58–0,90)</text></g>
+<g class="lay" id="FE2"><text font-size="13.5" font-weight="400" x="150" y="151">≥ 65 años</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="151">380</text><line stroke="#16283F" stroke-width="2" x1="570.1" x2="703.9" y1="146" y2="146"></line><rect fill="#16283F" height="8.9" width="8.9" x="632.1" y="141.6"></rect><text class="num" font-size="12" x="844" y="151">0,79 (0,62–1,01)</text></g>
+<g class="lay" id="FS1"><text font-size="13.5" font-weight="600" x="60" y="184">Sexo</text><text font-size="13.5" font-weight="400" x="150" y="184">mujeres</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="184">410</text><line stroke="#16283F" stroke-width="2" x1="532.3" x2="675.3" y1="179" y2="179"></line><rect fill="#16283F" height="9.0" width="9.0" x="598.9" y="174.5"></rect><text class="num" font-size="12" x="844" y="184">0,70 (0,54–0,91)</text></g>
+<g class="lay" id="FS2"><text font-size="13.5" font-weight="400" x="150" y="217">hombres</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="217">490</text><line stroke="#16283F" stroke-width="2" x1="578.8" x2="695.6" y1="212" y2="212"></line><rect fill="#16283F" height="9.4" width="9.4" x="631.8" y="207.3"></rect><text class="num" font-size="12" x="844" y="217">0,79 (0,64–0,98)</text></g>
+<g class="lay" id="FR1"><text font-size="13.5" font-weight="600" x="60" y="250">Región</text><text font-size="13.5" font-weight="400" x="150" y="250">Europa</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="250">560</text><line stroke="#16283F" stroke-width="2" x1="561.1" x2="675.3" y1="245" y2="245"></line><rect fill="#16283F" height="9.7" width="9.7" x="613.8" y="240.1"></rect><text class="num" font-size="12" x="844" y="250">0,74 (0,60–0,91)</text></g>
+<g class="lay" id="FR2"><text font-size="13.5" font-weight="400" x="150" y="283">resto del mundo</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="283">340</text><line stroke="#16283F" stroke-width="2" x1="551.9" x2="706.6" y1="278" y2="278"></line><rect fill="#16283F" height="8.7" width="8.7" x="625.2" y="273.7"></rect><text class="num" font-size="12" x="844" y="283">0,77 (0,58–1,02)</text></g>
+<g class="lay" id="FD1"><text font-size="13.5" font-weight="600" x="60" y="316">Gravedad</text><text font-size="13.5" font-weight="400" x="150" y="316">leve</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="316">300</text><line stroke="#16283F" stroke-width="2" x1="603.4" x2="771.0" y1="311" y2="311"></line><rect fill="#16283F" height="8.5" width="8.5" x="682.9" y="306.8"></rect><text class="num" font-size="12" x="844" y="316">0,95 (0,70–1,29)</text></g>
+<g class="lay" id="FD2"><text font-size="13.5" font-weight="400" x="150" y="349">moderada o grave</text><text class="num" font-size="12.5" text-anchor="middle" x="330" y="349">600</text><line stroke="#16283F" stroke-width="2" x1="532.3" x2="643.4" y1="344" y2="344"></line><rect fill="#16283F" height="9.9" width="9.9" x="582.3" y="339.1"></rect><text class="num" font-size="12" x="844" y="349">0,66 (0,54–0,81)</text></g>
+<g class="lay" id="Lglob"><line stroke="#0E7C66" stroke-dasharray="5 4" stroke-width="1.4" x1="622.3092131656185" x2="622.3092131656185" y1="84" y2="366"></line></g>
+<g class="lay" id="Lpar"><rect fill="none" height="63" rx="4" stroke="#2B5FA8" stroke-dasharray="4 3" stroke-width="1.2" width="940" x="40" y="98"></rect><rect fill="none" height="63" rx="4" stroke="#2B5FA8" stroke-dasharray="4 3" stroke-width="1.2" width="940" x="40" y="164"></rect><rect fill="none" height="63" rx="4" stroke="#2B5FA8" stroke-dasharray="4 3" stroke-width="1.2" width="940" x="40" y="230"></rect><rect fill="none" height="63" rx="4" stroke="#2B5FA8" stroke-dasharray="4 3" stroke-width="1.2" width="940" x="40" y="296"></rect></g>
+<g class="lay" id="Lcruza"><circle cx="703.8938436942422" cy="146" fill="none" r="11" stroke="#B7791F" stroke-width="2"></circle><circle cx="706.5944769459853" cy="278" fill="none" r="11" stroke="#B7791F" stroke-width="2"></circle></g>
+<g class="lay" id="Lsenal"><rect fill="#C0392B" fill-opacity=".08" height="30" rx="4" stroke="#C0392B" stroke-width="1.6" width="940" x="40" y="296"></rect></g>
+<g class="lay" id="Lreclamo"><rect fill="#0E7C66" fill-opacity=".08" height="30" rx="4" stroke="#0E7C66" stroke-width="1.6" width="940" x="40" y="329"></rect></g>
+</svg>
+</div>
+<div class="grid">
+<div class="prose" id="prose"></div>
+<div class="side">
+<div class="chips" id="chips"></div>
+<div class="legend"><i>dato del ensayo (ilustrativo)</i><i class="c">sale del cálculo</i></div>
+</div>
+</div>
+<footer>
+<button class="ctl" id="prev">← Anterior</button>
+<button class="ctl primary" id="next">Siguiente →</button>
+<button class="ctl" id="play">Reproducir</button>
+<button class="ctl" id="reset">Reiniciar</button>
+<button class="ctl fu" id="btnfu">Fuentes (13)</button>
+<span class="hint">← → · espacio · inicio/fin</span>
+</footer>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FICHA={"id": "subgrupos", "steps": [{"t": "Qué es un subgrupo", "p": "<p>Un <b>subgrupo</b> es una parte de la población del ensayo definida por un factor de los pacientes medido al inicio: edad, sexo, biomarcadores, gravedad, medicación concomitante, región o centro. Los pacientes que quedan fuera forman el <b>subgrupo complementario</b>.</p><p>La pregunta habitual es exploratoria: si el efecto global, aquí un riesgo relativo de 0,75, vale para toda la población del ensayo.</p>", "on": ["Leje", "FG"], "r": [1, 13]}, {"t": "El gráfico de bosque", "p": "<p>Cada fila es un subgrupo, con su estimación (el cuadrado, mayor cuanto más pacientes) y su intervalo de confianza del 95 %. La guía de la EMA pide mostrar <b>siempre el subgrupo y su complementario</b>, con estimaciones e intervalos, y espera un <b>gráfico de bosque</b> cuando los subgrupos se definen por variables dicotómicas o categóricas.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lpar"], "r": [2]}, {"t": "Consistencia: los cuadrados alrededor del efecto global", "p": "<p>Casi todos los cuadrados caen cerca de la línea verde del efecto global, y eso es lo que la guía llama <b>consistencia</b>: el efecto global se aplica al conjunto de la población.</p><p>Los intervalos de los mayores de 65 años y del resto del mundo rozan el 1. En subgrupos más pequeños la estimación es menos precisa, y eso no indica un efecto distinto.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lcruza"], "r": [3, 13]}, {"t": "El azar también fabrica diferencias", "p": "<p>Con 20 subgrupos independientes y un efecto idéntico en todos, la probabilidad de que al menos uno parezca distinto al 5 % es del <b>64 %</b>. Además, al partir la muestra, la aleatorización deja de equilibrar del todo las covariables, y una diferencia puede deberse a un desequilibrio basal.</p><p>La guía no permite escudarse en los falsos positivos: dar por supuesta la consistencia <b>sin investigarla ni discutirla</b> no es aceptable.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob"], "r": [4, 5, 13]}, {"t": "Una señal: la enfermedad leve", "p": "<p>En la enfermedad leve el riesgo relativo es 0,95, casi sin efecto, frente a 0,66 en la moderada o grave. ¿Es real la diferencia?</p><p>La <b>prueba de interacción</b> responde a esa pregunta: contrasta si el efecto del tratamiento cambia según el factor, comparando la estimación de un subgrupo con la de su complementario. Aquí, el cociente de las dos razones de riesgos es 1,44 (0,95 / 0,66), con intervalo de 1,00 a 2,08 y p = 0,052.</p><p>Tiene <b>poca potencia</b>: la diferencia entre dos estimaciones arrastra el error de las dos, y cada subgrupo es solo una parte del ensayo. La guía la limita a generar señales, con un nivel de significación superior al 5 %, y nunca decide sola.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lsenal"], "r": [6, 13]}, {"t": "Credibilidad del hallazgo", "p": "<p>Ante la señal de la enfermedad leve, el evaluador se pregunta si puede fiarse de ella. La guía llama a eso <b>credibilidad</b> y la hace depender de tres cosas:</p><ul><li><b>Definición previa:</b> si el protocolo ya preveía estudiar la gravedad, y con qué razonamiento, o si el subgrupo apareció al mirar los datos.</li><li><b>Plausibilidad biológica:</b> si la diferencia se podía esperar por razones clínicas, farmacológicas o del mecanismo de acción. Por ejemplo, que el fármaco actúe sobre un proceso que en la fase leve apenas ha empezado. Es un juicio clínico, no un número.</li><li><b>Replicación:</b> si la misma diferencia aparece en datos independientes: otro ensayo de fase III, el ensayo exploratorio de fase II del mismo desarrollo o un ensayo externo en condiciones parecidas.</li></ul><p>Antes de todo eso se comprueba si un desequilibrio de covariables entre brazos, dentro del subgrupo, explica la diferencia.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lsenal"], "r": [3, 7, 5]}, {"t": "Si solo hay un ensayo pivotal", "p": "<p>Con un único ensayo confirmatorio no hay otra fase III donde buscar la replicación. Quedan los datos de fase II del mismo desarrollo y los ensayos externos comparables, y pesa más la <b>consistencia interna</b> del propio ensayo, en la que insiste la guía sobre solicitudes basadas en un único ensayo pivotal.</p><p>La guía reconoce el límite: un programa con dos ensayos en los que pueda comprobarse un hallazgo crítico de subgrupo es claramente preferible. Si la señal no puede confirmarse ni descartarse, queda como incertidumbre en la evaluación del beneficio y el riesgo.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lsenal"], "r": [7, 8]}, {"t": "Qué decide el evaluador", "p": "<div class=\"recap\"><div class=\"r\"><span class=\"rl\">Por qué no se corrige por multiplicidad</span>Con muchos subgrupos podría pensarse en endurecer el umbral de cada uno, como hace Bonferroni, o en ensanchar sus intervalos. La guía lo desaconseja: aquí no se reclama eficacia en ningún subgrupo, se buscan aquellos en los que el tratamiento funcione peor, y endurecer el umbral haría más difícil verlos. El riesgo de falsos positivos se controla de otra manera: juzgando cada señal por su plausibilidad y su replicación.</div><div class=\"r\"><span class=\"rl\">Restricción de la indicación</span>La autorización puede restringirse si aparece una heterogeneidad fuerte e inexplicada en subpoblaciones importantes, o si cabe suponerla pero no puede evaluarse.</div><div class=\"r calc\"><span class=\"rl\">Otra cosa es reclamar un subgrupo</span>Todo lo anterior es exploración. Si el laboratorio quiere que la ficha técnica destaque la eficacia en un subgrupo, el planteamiento cambia: lo explica el paso siguiente.</div></div>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lsenal"], "r": [9, 10]}, {"t": "Reclamar eficacia en un subgrupo", "p": "<p>Supón que el laboratorio quiere que la ficha técnica diga que el fármaco es eficaz, en particular, en la enfermedad moderada o grave, donde el riesgo relativo es 0,66. Mirando el gráfico después de terminar el ensayo no puede hacerlo: ese subgrupo es uno de ocho, y elegir el mejor a posteriori es la ocasión de escoger el resultado más favorable que la multiplicidad castiga.</p><p>Para que esa reivindicación sea admisible, antes de empezar el ensayo el protocolo debe fijar:</p><ul><li><b>Hipótesis del subgrupo:</b> la hipótesis nula propia, «en la enfermedad moderada o grave el tratamiento no reduce el riesgo», para rechazarla con su propia prueba.</li><li><b>Reparto del α:</b> el ensayo contrasta ya dos hipótesis, la global y la del subgrupo, y el 5 % debe repartirse entre ellas. Por ejemplo, 4 % para la global y 1 % para el subgrupo, o una jerarquía: primero la global al 5 % y, solo si sale, el subgrupo.</li><li><b>Potencia y estratificación:</b> el tamaño muestral tiene en cuenta el subgrupo, y la aleatorización se estratifica por la gravedad.</li></ul><p>Aun así, la guía de multiplicidad considera muy improbable que se acepte una reivindicación en un subgrupo si el efecto en la población global no es significativo.</p>", "on": ["Leje", "FG", "FE1", "FE2", "FS1", "FS2", "FR1", "FR2", "FD1", "FD2", "Lglob", "Lreclamo"], "r": [11, 12, 4], "ex": "Tema 18, apartado 2 del modelo. En el caso Cognebi® de 2024, el análisis por estadio o por genotipo es exploratorio y se presenta en un gráfico de bosque junto al subgrupo complementario (informe del tema 18)."}], "chips": [["Pacientes", "900", "dato", 0], ["Riesgo relativo global", "0,75 (0,64 a 0,88)", "dato", 0], ["Presentación", "subgrupo + complementario", "dato", 1], ["20 subgrupos, sin diferencias", "64 % con alguna «señal»", "calc", 3], ["Señal", "leve 0,95 frente a 0,66", "dato", 4], ["Prueba de interacción", "cociente 1,44 · p = 0,052", "calc", 4]], "fuentes": [[1, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.1, definición)", "«In this guideline the term ‘subgroup’ will be used to refer to a subset of the clinical trial population defined by one or more intrinsic and extrinsic factors (see ICH-E5) of the patients under investigation, usually measured at baseline. (…) Examples of subgroups include demographic characteristics (including genetic or other biomarkers), disease characteristics (including severity or (pheno)type of disease), environmental aspects, and clinical considerations (e.g. use of concomitant medication), region or centre. (…) Patients excluded from a particular subgroup are described as the complementary subgroup.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [2, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.5, presentación)", "«Presentation of results should include estimates and confidence intervals. Whenever a subgroup analysis is displayed, the analysis of the complement subgroup should also be displayed. Where dichotomous or categorical variables are used to define subgroups it would be expected to see results presented in Forest plots.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [3, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.3, conceptos)", "«Heterogeneity relates to the extent of differences within the target patient population, or a clinical trial population, in factors that are prognostic for outcome or predictive of treatment effects. (…) Consistency describes the extent to which estimated treatment effects in relevant subgroups assures that the overall treatment effect applies to the breadth of the trial population. (…) Credibility describes the extent to which subgroup findings can be concluded as being well substantiated and hence relied on for decision making. Credibility depends on the degree of well-founded, a priori definition, the biological plausibility for a particular finding and replication»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [4, "Points to consider on multiplicity issues in clinical trials (CPMP/EWP/908/99) (apartado 1, introducción)", "«The usual concern with multiplicity is that, if it is not properly handled, unsubstantiated claims for the effectiveness of a drug may be made as a consequence of an inflated rate of false positive conclusions. For example, if statistical tests are performed on five subgroups, independently of each other and each at a significance level of 2.5% (one-sided directional hypotheses), the chance of finding at least one false positive statistically significant test increases to 12%. (…) whenever there is an opportunity to choose the most favourable result from two or more analyses. If, however, there is no such choice, then there can be no influence.»", "https://www.ema.europa.eu/en/multiplicity-issues-clinical-trials-scientific-guideline"], [5, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.4, falsos positivos y desequilibrio)", "«The possibility of false positive findings is often quoted as a reason to ignore or dismiss differential effects in a subgroup and its complement. Critically, this would mean not investigating the underlying hypothesis that effects across different subgroups are consistent with the overall outcome of the trial. It is not acceptable to assume consistent effects across important subgroups without further investigation or discussion. (…) findings in one of multiple subgroups are more likely to be driven by baseline-imbalance in covariates between treatment groups than by an effect of treatment.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [6, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.5, pruebas de interacción)", "«The role for tests of interaction is therefore limited, covering only statistical aspects, with a place to generate signals for further inspection. Interaction tests cannot be the only tool to identify or exclude inconsistent findings in subgroups that may be of relevance for clinical decision making. Because of their role in signal generation, if these tests are conducted nominal significance levels greater than 5% should be employed. (…) the sole reporting of an isolated p-value from a test for interaction is an inadequate basis for decision making.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [7, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.3, plausibilidad biológica y replicación)", "«Biological plausibility is a concept describing the extent to which a particular effect (in this case differential effects of treatment between subgroups) might be predicted, or might have been expected, based on clinical, pharmacological, and mechanistic considerations, and considerations of other relevant external data sources. (…) Replication refers to whether an effect of a particular covariate, or differential effects between particular subgroups, is seen in multiple data sources: specifically, whether an inconsistency in one confirmatory clinical trial are also seen in independent clinical trial data (another phase III trial, phase II exploratory trial, or a trial from outside the development programme, but with similar experimental conditions).»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [8, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.4, programa con un solo ensayo pivotal)", "«Because of the possibility of erroneous subgroup findings, a development programme with two trials in which a critical subgroup finding can be assessed is clearly advantageous. This is consistent with the guideline on applications based on a single pivotal trial which stresses the importance of internal consistency in a single pivotal trial.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [9, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 4.4, ajuste por multiplicidad)", "«It has been discussed that multiplicity associated with subgroup analyses and interaction tests should be addressed through changes to nominal significance levels for tests or presentation of confidence intervals. However, since these investigations mainly serve as an indicator for the need to initiate further exploration, adjustment would be counter-intuitive and is not recommended. The fact that multiple subgroups are examined to avoid that untoward effects of treatment are overlooked requires compensation by careful assessment of signals regarding their plausibility and the ability to find replication from within or outside the current application.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [10, "Points to consider on multiplicity issues in clinical trials (CPMP/EWP/908/99) (apartado 4, subgrupos)", "«A license may be restricted if unexplained strong heterogeneity is found in important sub-populations, or if heterogeneity of the treatment effect can reasonably be assumed but cannot be sufficiently evaluated for important sub-populations.»", "https://www.ema.europa.eu/en/multiplicity-issues-clinical-trials-scientific-guideline"], [11, "Guideline on the investigation of subgroups in confirmatory clinical trials (EMA/CHMP/539146/2013) (apartado 2, subgrupo confirmatorio frente a exploratorio)", "«An important distinction is made between investigation of a subgroup as part of the confirmatory testing strategy and an exploratory investigation of subgroups during risk-benefit assessment. (…) investigation of a subgroup as part of the confirmatory testing strategy is principally a problem related to multiple-testing because the trial seeks to test hypotheses relating to both the subgroup and the full trial population.»", "https://www.ema.europa.eu/en/investigation-subgroups-confirmatory-clinical-trials-scientific-guideline"], [12, "Points to consider on multiplicity issues in clinical trials (CPMP/EWP/908/99) (apartado 4, reivindicación en un subgrupo)", "«A specific claim of a beneficial effect in a particular subgroup requires pre-specification of the corresponding null hypothesis and an appropriate confirmatory analysis strategy. It is highly unlikely that claims based on subgroup analyses would be accepted in the absence of a significant effect for the overall study population. Considerations of power would be expected to be covered in the protocol, and randomisation would generally be stratified.»", "https://www.ema.europa.eu/en/multiplicity-issues-clinical-trials-scientific-guideline"], [13, "Cálculo propio: gráfico de bosque de ejemplo", "Razones de riesgos e intervalos de confianza del 95 % ilustrativos de un ensayo de 900 pacientes. Global 0,75 (0,64 a 0,88). Edad &lt; 65: 0,72 (0,58 a 0,90); ≥ 65: 0,79 (0,62 a 1,01). Mujeres 0,70 (0,54 a 0,91); hombres 0,79 (0,64 a 0,98). Europa 0,74 (0,60 a 0,91); resto del mundo 0,77 (0,58 a 1,02). Enfermedad leve 0,95 (0,70 a 1,29); moderada o grave 0,66 (0,54 a 0,81). Prueba de interacción entre enfermedad leve y moderada o grave, sobre la escala logarítmica: error estándar de cada logaritmo = (ln superior − ln inferior) / 3,92, es decir, 0,156 y 0,103; diferencia de logaritmos ln 0,95 − ln 0,66 = 0,364, con error estándar √(0,156² + 0,103²) = 0,187; z = 1,95, p = 0,052; cociente de razones de riesgos 1,44 (1,00 a 2,08). Con 20 subgrupos independientes y ningún efecto diferencial, la probabilidad de que al menos uno salga «distinto» al 5 % es 1 − 0,95²⁰ = 64 %.", ""]]};</script>
+<script>
+(function{
+  "use strict";
+  var D=window.FICHA, $=function(id){return document.getElementById(id);};
+  var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
+  var LAYERS=[].slice.call(document.querySelectorAll('#plot g.lay')).map(function(g){return g.id;});
+  var i=0, timer=null;
+  // magnitudes
+  var chipsEl=$("chips");
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<div class="chip" data-kind="'+c[2]+'"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join("");
+  var chipNodes=chipsEl.querySelectorAll(".chip");
+  // fuentes
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=f[3]==="";
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrirFuentes(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
+  // raíl
+  var rail=$("rail");
+  rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
+  function render{
+    var s=STEPS[i];
+    $("stepno").textContent=String(i).padStart(2,"0");
+    $("title").textContent=s.t;
+    var h=(s.p.charAt(0)==="<"?s.p:"<p>"+s.p+"</p>");
+    if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
+    if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
+    $("prose").innerHTML=h;
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    LAYERS.forEach(function(id){
+      var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
+    });
+    chipNodes.forEach(function(el,k){ el.classList.toggle("on", i>=CHIPS[k][3]); });
+    rail.querySelectorAll("button").forEach(function(b,k){ b.setAttribute("aria-current",k===i?"true":"false"); b.classList.toggle("done",k<i); });
+    document.body.classList.toggle("dense", !!s.dense);
+    $("prev").disabled=(i===0); $("next").disabled=(i===STEPS.length-1);
+    // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
+    try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
+  }
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
+  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function{stop; go(i+1);});
+  $("prev").addEventListener("click",function{stop; go(i-1);});
+  $("play").addEventListener("click",play);
+  $("reset").addEventListener("click",function{stop; go(0);});
+  document.addEventListener("keydown",function(e){
+    if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
+    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+  });
+  var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
+  render;
+});
+</script>
+</body>
+</html>

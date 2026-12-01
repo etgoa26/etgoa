@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe EJ1 · EJ4 — Tema 31 ETGOA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 18px; max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .part-title { max-width:1100px; margin:34px auto 10px; font-size:1.15rem; color:#1a1a2e; border-bottom:3px solid #2563eb; padding-bottom:6px; }
+  .part-intro { max-width:1100px; margin:0 auto 14px; font-size:0.82rem; color:#475569; line-height:1.6; background:#fff; border-radius:10px; padding:14px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+  .part-intro b { color:#1a1a2e; }
+  .eje-h { max-width:1100px; margin:22px auto 4px; font-size:0.92rem; font-weight:800; color:#1565c0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; }
+  .card-body { padding: 14px 16px; font-size: 0.8rem; line-height: 1.55; }
+  .card-body ul { padding-left: 18px; margin-top:4px; }
+  .card-body li { margin-bottom: 4px; }
+  .c-blue .card-header{background:#2563eb;} .c-teal .card-header{background:#0d9488;}
+  .c-purple .card-header{background:#7c3aed;} .c-amber .card-header{background:#d97706;}
+  .c-rose .card-header{background:#e11d48;} .c-green .card-header{background:#16a34a;}
+  .c-indigo .card-header{background:#4f46e5;} .c-slate .card-header{background:#475569;}
+  .hl{background:#dbeafe;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .hl2{background:#fce7f3;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .hl3{background:#d1fae5;padding:1px 4px;border-radius:3px;font-weight:600;}
+  .full{grid-column:1 / -1;}
+  .via-table{width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:6px;}
+  .via-table th{text-align:left;padding:6px 8px;background:#1e293b;color:#fff;font-weight:700;}
+  .via-table td{padding:6px 8px;border-top:1px solid #e2e8f0;vertical-align:top;}
+  .via-table tr:nth-child(even){background:#f8fafc;}
+  .fund{margin-top:8px;font-size:0.75rem;color:#334155;background:#eff6ff;border-left:3px solid #2563eb;padding:6px 10px;border-radius:4px;}
+  .fund b{color:#1d4ed8;}
+  .enunciado{background:#fffbeb;border-left:3px solid #eab308;padding:10px 12px;border-radius:6px;font-size:0.78rem;line-height:1.55;margin-bottom:10px;}
+  .enunciado b{color:#854d0e;}
+  .qa{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed #e2e8f0;}
+  .qa:last-child{border-bottom:none;}
+  .qa .q{font-weight:700;color:#0f172a;font-size:0.82rem;margin-bottom:5px;}
+  .qa .a{font-size:0.8rem;line-height:1.55;color:#334155;}
+  .pdf-btn,.access-btn{display:inline-block;background:#6a1b9a;color:#fff;text-decoration:none;font-size:0.72rem;font-weight:700;padding:5px 11px;border-radius:14px;margin-left:8px;}
+  .access-btn{background:#2563eb;}
+  .quiz-section{margin-top:8px;max-width:1100px;margin-left:auto;margin-right:auto;}
+  .quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+  .quiz-card .quiz-meta{font-size:0.72rem;color:#666;margin-bottom:6px;}
+  .quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45;font-size:0.85rem;}
+  .quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;font-size:0.84rem;transition:background 0.15s;}
+  .quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd;}
+  .quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+  .quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000;}
+  .quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;}
+  .quiz-card .quiz-opts button:disabled{cursor:default;}
+  .quiz-reset{font-size:0.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0;}
+  .quiz-card.anulada{border-left:4px solid #e53935;opacity:0.75;}
+  .tag-prior{background:#1565c0;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .tag-sec{background:#6d4c41;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .tag-anul{background:#e53935;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .fuentes{max-width:1100px;margin:20px auto;font-size:0.74rem;line-height:1.6;background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+  .fuentes h3{font-size:0.9rem;color:#1a1a2e;margin-bottom:8px;}
+  .fuentes a{color:#2563eb;text-decoration:none;} .fuentes a:hover{text-decoration:underline;}
+  .fuentes li{margin-bottom:5px;}
+  .footer{text-align:center;margin-top:24px;font-size:0.7rem;color:#94a3b8;}
+</style></head><body>
+<h1>🔍 Informe de examen — Tema 31 (EJ1 · EJ4)</h1>
+<p class="subtitle">Medicamentos de uso humano y veterinarios genéricos · Bioequivalencia en liberación inmediata sistémica · Bioexenciones · Bioequivalencia en liberación modificada sistémica · Bioequivalencia en productos de acción local</p>
+<div class="flow-bar">
+<span class="flow-step">1 · Genérico (humano/vet)</span><span class="flow-arrow">›</span>
+<span class="flow-step">2 · BE liberación inmediata</span><span class="flow-arrow">›</span>
+<span class="flow-step">3 · Bioexenciones (SCB / f₂)</span><span class="flow-arrow">›</span>
+<span class="flow-step">4 · BE liberación modificada</span><span class="flow-arrow">›</span>
+<span class="flow-step">5 · BE acción local</span>
+<a class="access-btn" href="Esquema_Tema_31.html" target="_blank">Esquema</a>
+<a class="access-btn" href="Tema_31_Modelo_Examen.pdf" target="_blank">Modelo (PDF)</a>
+</div>
+
+<h2 class="part-title">Los cinco ejes que el tema puede preguntar</h2>
+<div class="grid">
+<div class="card c-blue"><div class="card-header">Eje 1 · Genérico, humano y veterinario</div><div class="card-body">
+    Definición del texto refundido y sus <b>dos reglas de equivalencia</b>, siglas EFG y protección de datos: regla <span class="hl">8+2+1</span> en humano y <b>período único de protección de la documentación técnica</b> en veterinario, con <span class="hl2">10 / 14 / 18 años</span> por especie.
+  </div></div>
+<div class="card c-purple"><div class="card-header">Eje 2 · Bioequivalencia en liberación inmediata</div><div class="card-body">
+    Parámetros (AUC, Cmax, tmax), diseño cruzado y lavado, condiciones de ayuno o comida, <b>características que se investigan</b> y criterio de aceptación: <span class="hl">IC90 % en 80,00–125,00 %</span>, estrechado en margen estrecho y ampliado solo en Cmax de alta variabilidad.
+  </div></div>
+<div class="card c-indigo"><div class="card-header">Eje 3 · Bioexenciones</div><div class="card-body">
+    Las tres vías de dispensa: por la <b>formulación</b>, <b>entre concentraciones</b> —cuatro condiciones y factor <span class="hl3">f₂ 50–100</span>— y por <b>clasificación biofarmacéutica</b>, Clases I y III, con el engarce veterinario de la guía del CVMP.
+  </div></div>
+<div class="card c-rose"><div class="card-header">Eje 4 · Liberación modificada</div><div class="card-body">
+    Tipos de forma, <b>tres estudios</b> de la prolongada, parámetros de dosis única frente a estado estacionario, <b>área residual</b> y fluctuación, régimen propio de la retardada y de los transdérmicos, y <i>dose dumping</i> por alcohol.
+  </div></div>
+<div class="card c-blue"><div class="card-header">Eje 5 · Acción local</div><div class="card-body">
+    El modelo farmacocinético clásico se <b>sustituye</b>: estudios farmacodinámicos, ensayos clínicos o in vitro según la guía por vía y forma, exención de las soluciones y medida de la exposición sistémica cuando hay riesgo de reacciones adversas.
+  </div></div>
+<div class="card c-purple"><div class="card-header">Conceptos transversales</div><div class="card-body">
+    Equivalente farmacéutico frente a alternativa farmacéutica, disolución comparativa a <b>pH 1,2 / 4,5 / 6,8</b>, papel de la especie de destino en veterinario y frontera con el biosimilar, que queda fuera del tema.
+  </div></div>
+</div>
+
+<h2 class="part-title">Parte 1 — Qué mide el 1.<sup>er</sup> ejercicio (test) sobre el Tema 31</h2>
+<div class="part-intro">
+<b>Barrido por ámbito declarado.</b> Corpus de <b>4.280</b> preguntas del primer ejercicio
+(<code>Exa</code>, convocatorias 2022, 2022A, 2023, 2024 y 2025). Términos del barrido y
+aciertos: <i>bioequivalen*</i> 16 · <i>bioexención/biowaiver</i> 5 · <i>genérico</i> 37 ·
+<i>biodisponibilidad</i> 6 · <i>clasificación biofarmacéutica, SCB o BCS</i> 10 · <i>factor f₂ y perfiles de
+disolución</i> 4 · <i>liberación modificada, prolongada o retardada</i> 18 · <i>documentación técnica</i> 19 ·
+<i>VICH o CVMP</i> 22. Unión: <b>111 candidatas</b>.
+Tras el juicio de ámbito quedan <b>21 prioritarias</b> y
+<b>2 secundarias</b>, y se descartan
+<b>32</b>; el triaje completo vive en <code></code>. El examen <b>2025</b>,
+con la especialidad ya fusionada, pesa más en la calibración.
+</div>
+<h3 style="font-size:0.95rem;color:#1565c0;margin:18px 0 6px">Tabla de reparto: preguntas descartadas y su dueño</h3>
+<table class="via-table">
+<tr><th>Pregunta</th><th>Materia</th><th>Dueño</th><th>Veredicto</th></tr>
+<tr><td><code>2022A·MedVet·61</code></td><td>Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 201…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022A·MedVet·75</code></td><td>De acuerdo con los establecido en el Reglamento (UE) 2019/6, del Parlamento Europeo y del Conse…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Insp·130</code></td><td>Teniendo en cuenta el capítulo general de Farmacopea Europea 2.9.3. “Ensayo de disolución de la…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Insp·89</code></td><td>¿Cuál es el mínimo número de lotes que, de acuerdo a la “Guideline on stability testing: stabil…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Insp·90</code></td><td>Indique cuál de las siguientes opciones en relación a los parches transdérmicos es FALSA:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·MedBio·85</code></td><td>De acuerdo a lo establecido en la Ley 9/2003 de 25 de abril, por la que se establece el régimen…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·MedVet·112</code></td><td>La normativa nacional que establece el régimen jurídico de la utilización confinada, liberación…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·MedVet·61</code></td><td>Según el Reglamento (UE) 2019/6, una solicitud para la cual el solicitante no tenga la obligaci…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·MedVet·89</code></td><td>Señale cuál de los siguientes enunciados es FALSO en relación con la fabricación de medicamento…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Quim·81</code></td><td>¿Cuál es el mínimo número de lotes que, de acuerdo a la “Guideline on stability testing: stabil…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Quim·82</code></td><td>Teniendo en cuenta el capítulo general de Farmacopea Europea 2.9.3. “Ensayo de disolución de la…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2022·Quim·85</code></td><td>Indique cuál de las siguientes opciones en relación a los parches transdérmicos es FALSA:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2023·EvalCli·111</code></td><td>En relación con la evaluación preclínica de medicamentos:…</td><td>Tema 34 · Tema 35</td><td>en el ámbito de su dueño</td></tr>
+<tr><td><code>2023·FV·80</code></td><td>Señale la opción FALSA en relación con los errores de medicación:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2023·Insp·66</code></td><td>Una de las principales finalidades de controlar la liberación de lotes es asegurar que:…</td><td>Tema 69 · Tema 73 · Tema 74</td><td>en el ámbito de su dueño</td></tr>
+<tr><td><code>2023·MedBio·85</code></td><td>Según la definición recogida en la Ley 9/2003, de 25 de abril, por la que se establece el régim…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2023·MedBio·89</code></td><td>En la directriz de la EMA sobre medicamentos biosimilares CHMP/437/04 Rev 1, se establecen las …</td><td>Tema 32</td><td>en el ámbito de su dueño</td></tr>
+<tr><td><code>2023·MedVet·105</code></td><td>En base a la Directiva 2001/18/CE del Parlamento Europeo y del Consejo, de 12 de marzo de 2001,…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2023·MedVet·63</code></td><td>Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 201…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2023·Quim·82</code></td><td>En el expediente de la solicitud de autorización de comercialización de unos comprimidos recubi…</td><td>Tema 52</td><td>en el ámbito de su dueño</td></tr>
+<tr><td><code></code></td><td>(pregunta no recuperable del corpus)…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·MedBio·126</code></td><td>Según la Directiva 2001/18/CE del Parlamento Europeo y del Consejo, de 12 de marzo de 2001, sob…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·MedBio·58</code></td><td>Indique la respuesta FALSA. Conforme a la definición recogida en la monografía de la Farmacopea…</td><td>Tema 53</td><td>en el ámbito de su dueño</td></tr>
+<tr><td><code>2024·MedBio·65</code></td><td>Cuál de los siguientes mecanismos utilizan los virus para evadir la respuesta inmune:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·MedVet·103</code></td><td>Indique la respuesta FALSA en relación con los estudios de tolerancia en la especie de destino:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·MedVet·111</code></td><td>En la evaluación de medicamentos veterinarios a base de organismos modificados genéticamente:…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·MedVet·59</code></td><td>Se podría conceder una autorización nacional de comercialización, de acuerdo con el Reglamento …</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·Quim·109</code></td><td>Cuál es la especificación de disolución en el primer estadío (S1) para formas orales sólidas de…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·Quim·117</code></td><td>En una solicitud de autorización de comercialización de un producto de liberación inmediata, se…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2024·Quim·83</code></td><td>De las siguientes formas farmacéuticas, indique aquella cuyo proceso de fabricación se consider…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2025·Garantias·68</code></td><td>Según la Guía Environmental risk assessment of medicinal products for human use (EMA/CHMP/SWP/4…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+<tr><td><code>2025·Garantias·91</code></td><td>Qué funciones tiene el incorporar nucleósidos modificados en el mRNA sintético de las vacunas d…</td><td>—</td><td>sin dueño en la colección: candidata para el tema que se redacte</td></tr>
+</table>
+<div class="quiz-section">
+<div class="eje-h">Eje 1 · Concepto de medicamento genérico y reglas de equivalencia</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2024 · Eval. Clínica y Preclínica · Q86</div>
+<div class="quiz-q">En relación con los medicamentos genéricos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Se definen como todo medicamento con la misma composición cualitativa y cuantitativa en principios activos y la misma forma farmacéutica, y que ha demostrado ser biosimilar al medicamento de referencia</button>
+<button data-opt="B" onclick="ans31(this)">B) Las diferentes sales, ésteres, isómeros… que han demostrado bioequivalencia con el producto de referencia se considerarán principios activos diferentes</button>
+<button data-opt="C" onclick="ans31(this)">C) Las diferentes formas farmacéuticas orales de liberación inmediata se considerarán una misma forma farmacéutica</button>
+<button data-opt="D" onclick="ans31(this)">D) De forma general el intervalo de aceptación para AUC(0-t) y Cmax es de 80-120 %</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> «genérico» exige <b>bioequivalencia</b> (no «biosimilar», A); las sales/isómeros son el <b>mismo</b> principio activo (B falsa); el intervalo es 80–125 % (D falsa). C recoge la regla del TRLGURMPS: las formas orales de liberación inmediata cuentan como una misma forma.</div>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022 · Med. Veterinarios · Q63</div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál es el período de protección de la documentación técnica que se aplica a los medicamentos destinados a pollos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Diez años</button>
+<button data-opt="B" onclick="ans31(this)">B) Catorce años</button>
+<button data-opt="C" onclick="ans31(this)">C) Dieciocho años</button>
+<button data-opt="D" onclick="ans31(this)">D) Indefinida</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> los pollos van en el grupo de <b>diez años</b>, con bovino, ovino de carne, porcino, perros y gatos. Catorce años para los nuevos antimicrobianos de esas especies y para las demás; dieciocho, abejas.</div>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022A · Med. Veterinarios · Q57</div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, cuál de los siguientes periodos de protección de la documentación técnica se aplica en el caso de los medicamentos veterinarios para las abejas:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Diez años</button>
+<button data-opt="B" onclick="ans31(this)">B) Ocho años</button>
+<button data-opt="C" onclick="ans31(this)">C) Dieciocho años</button>
+<button data-opt="D" onclick="ans31(this)">D) Catorce años</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> las <b>abejas</b> tienen el plazo más largo, <span class="hl">dieciocho años</span>, que es además el tope absoluto una vez acumuladas las prórrogas por especie adicional.</div>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2023 · Med. Veterinarios · Q64</div>
+<div class="quiz-q">Indique cuál es la respuesta FALSA de las siguientes opciones acerca de la protección de la documentación técnica según el Reglamento (UE) 2019/6:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) La protección de la documentación técnica, se aplicará también a los Estados miembros en los que el medicamento veterinario no esté autorizado o haya dejado de estarlo</button>
+<button data-opt="B" onclick="ans31(this)">B) El período de protección de la documentación técnica será de dieciocho años, en el caso de los medicamentos veterinarios para las abejas</button>
+<button data-opt="C" onclick="ans31(this)">C) La protección de la documentación técnica se aplicará a partir del día en que se haya concedido la autorización de comercialización del medicamento veterinario</button>
+<button data-opt="D" onclick="ans31(this)">D) El período de protección de la documentación técnica será de diez años, en el caso de los medicamentos veterinarios antimicrobianos para bovinos</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> la falsa es D: los antimicrobianos nuevos para bovino, ovino de carne, porcino, pollos, perros y gatos tienen <b>catorce</b> años, no diez. Las otras tres reproducen el Reglamento: la protección alcanza a los Estados donde el medicamento no está autorizado, corre desde la concesión de la autorización y llega a dieciocho años en abejas.</div>
+</div>
+<div class="eje-h">Eje 2 · Bioequivalencia en liberación inmediata: criterio de aceptación</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2023 · Eval. Clínica y Preclínica · Q86</div>
+<div class="quiz-q">Comprimidos de liberación inmediata orales, sin margen terapéutico estrecho ni alta variabilidad: el IC90 % del cociente test/referencia para AUC(0-t) y Cmax debe estar dentro de:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) 80-125 %</button>
+<button data-opt="B" onclick="ans31(this)">B) 90-111 %</button>
+<button data-opt="C" onclick="ans31(this)">C) 75-100 %</button>
+<button data-opt="D" onclick="ans31(this)">D) 75-125 %</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Dato ancla del tema:</b> 90-111 % es el intervalo <i>estrechado</i> para estrecho margen terapéutico; el general es <span class="hl">80,00-125,00 %</span>.</div>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022 · Med. Veterinarios · Q92</div>
+<div class="quiz-q">En un estudio de bioequivalencia, el cociente de las medias del AUC del genérico y el de referencia debe estar dentro de los límites:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) 80 % - 125 %</button>
+<button data-opt="B" onclick="ans31(this)">B) 90 % - 120 %</button>
+<button data-opt="C" onclick="ans31(this)">C) 50 % - 75 %</button>
+<button data-opt="D" onclick="ans31(this)">D) 95 % - 105 %</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Veterinario = humano:</b> VICH GL52 reproduce el criterio <span class="hl">0,80-1,25</span> para AUC y Cmax.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2024 · Med. Veterinarios · Q89</div>
+<div class="quiz-q">Criterios biofarmacéuticos en el desarrollo de medicamentos veterinarios no biológicos y clasificación biofarmacéutica:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) La biodisponibilidad siempre es del 100 % cuando se administra por vía intramuscular</button>
+<button data-opt="B" onclick="ans31(this)">B) Los parámetros cinéticos de absorción (velocidad y cantidad) se estiman por Cmax y AUC en plasma</button>
+<button data-opt="C" onclick="ans31(this)">C) Los límites para AUC son 80-125 %, aunque para alta variabilidad podría aceptarse 70-143 % en casos excepcionales</button>
+<button data-opt="D" onclick="ans31(this)">D) Al SCB pueden acogerse productos sólidos y semisólidos de liberación inmediata, administración parenteral y acción sistémica</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Ojo al distractor C:</b> la ampliación a 69,84-143,19 % es <b>solo para Cmax</b>, nunca para AUC. D falsa: el SCB no cubre parenterales. La correcta B es la definición limpia de los parámetros.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022A · Eval. Clínica y Preclínica · Q81</div>
+<div class="quiz-q">Según la guía sobre la investigación de la bioequivalencia para poder ampliar el intervalo de confianza al 90% de Cmax más allá del límite establecido de bioequivalencia de 80-125%, los fármacos altamente variables deben demostrar con un diseño replicado que:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) La variabilidad intra-individual para Cmax del test es &gt;30%</button>
+<button data-opt="B" onclick="ans31(this)">B) La variabilidad intra-individual para Cmax de la referencia es &gt;30%</button>
+<button data-opt="C" onclick="ans31(this)">C) La variabilidad intra-individual para AUC0-t del test es &gt;30%</button>
+<button data-opt="D" onclick="ans31(this)">D) La variabilidad intra-individual para AUC0-t de la referencia es &gt;30%</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> la variabilidad intraindividual superior al <span class="hl">30 %</span> se demuestra sobre la <b>Cmax de la referencia</b> en un diseño replicado. La AUC no se amplía nunca.</div>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2023 · Inspección y Control · Q115</div>
+<div class="quiz-q">En relación a las características a ser investigadas en un estudio de bioequivalencia, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Impurezas</button>
+<button data-opt="B" onclick="ans31(this)">B) Parámetros farmacocinéticos</button>
+<button data-opt="C" onclick="ans31(this)">C) Enantiómeros</button>
+<button data-opt="D" onclick="ans31(this)">D) Sustancias endógenas</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> las <b>impurezas</b> no son una característica del estudio de bioequivalencia. Sí lo son los parámetros farmacocinéticos, los enantiómeros —cuando difieren en farmacocinética y marcadamente en farmacodinamia— y las sustancias endógenas, con corrección de la línea basal.</div>
+</div>
+<div class="eje-h">Eje 3 · Bioexenciones — Sistema de Clasificación Biofarmacéutica y factor f₂</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2025 · Garantías (examen actual) · Q59</div>
+<div class="quiz-q">Guideline on bioequivalence for veterinary medicinal products (VICH GL52). ¿Qué caso puede optar a bioexención según el SCB?</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Un principio activo BCS clase II con baja solubilidad</button>
+<button data-opt="B" onclick="ans31(this)">B) Un medicamento de liberación modificada</button>
+<button data-opt="C" onclick="ans31(this)">C) Un principio activo altamente soluble y altamente permeable clasificado como BCS clase I</button>
+<button data-opt="D" onclick="ans31(this)">D) Un medicamento de acción local en el tracto gastrointestinal clasificado como BCS clase IV</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Pregunta del examen vigente:</b> la bioexención SCB solo alcanza a clases I (y III), altamente solubles, en formas sólidas orales de liberación inmediata. Nunca clase II/IV ni liberación modificada.</div>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2024 · Quím. y Tecnol. Farmacéutica · Q72</div>
+<div class="quiz-q">Según la guía EMA de bioequivalencia (CPMP/EWP/QWP/1401/98 Rev.1), la bioexención basada en el SCB se aplica en productos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) De estrecho margen terapéutico</button>
+<button data-opt="B" onclick="ans31(this)">B) Con sustancia activa de baja solubilidad e incompleta absorción</button>
+<button data-opt="C" onclick="ans31(this)">C) Sólidos orales de liberación inmediata</button>
+<button data-opt="D" onclick="ans31(this)">D) Sólidos orales de liberación modificada</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Alcance nuclear:</b> solo formas sólidas orales de <b>liberación inmediata</b> y acción sistémica; excluye estrecho margen y liberación modificada.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022 · Eval. Clínica y Preclínica · Q74</div>
+<div class="quiz-q">¿Cuál de estas formas farmacéuticas puede ser objeto de una bioexención según el SCB?</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Comprimidos sublinguales de un fármaco de clase 3</button>
+<button data-opt="B" onclick="ans31(this)">B) Comprimidos de liberación inmediata de un fármaco de clase 3</button>
+<button data-opt="C" onclick="ans31(this)">C) Parches transdérmicos de un fármaco de clase 1</button>
+<button data-opt="D" onclick="ans31(this)">D) Comprimidos de liberación prolongada de un fármaco de clase 1</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Doble filtro:</b> ha de ser clase I o III <b>y</b> forma sólida oral de liberación inmediata. Sublingual, transdérmico y prolongada quedan fuera aunque la clase sea favorable.</div>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2023 · Quím. y Tecnol. Farmacéutica · Q69</div>
+<div class="quiz-q">La bioexención basada en el SCB es aceptable si el medicamento es un:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Comprimido bucal</button>
+<button data-opt="B" onclick="ans31(this)">B) Comprimido sublingual</button>
+<button data-opt="C" onclick="ans31(this)">C) Comprimido de liberación inmediata</button>
+<button data-opt="D" onclick="ans31(this)">D) Comprimido de liberación prolongada</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Recurrente:</b> bucal y sublingual (absorción por mucosa) también están excluidos.</div>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022 · Quím. y Tecnol. Farmacéutica · Q72</div>
+<div class="quiz-q">En perfiles de disolución de formulaciones de liberación inmediata, los perfiles son similares <b>sin</b> calcular el factor f₂ cuando:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Se obtienen valores de disolución inferiores a 85 % en 15 minutos</button>
+<button data-opt="B" onclick="ans31(this)">B) Se obtienen valores de disolución superiores a 70 % en 15 minutos</button>
+<button data-opt="C" onclick="ans31(this)">C) Se obtienen valores de disolución superiores a 85 % en 15 minutos</button>
+<button data-opt="D" onclick="ans31(this)">D) Se obtienen valores de disolución inferiores a 70 % en 15 minutos</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Regla del &gt;85 % en 15 min:</b> liberación «muy rápida» → perfiles similares sin cálculo de f₂. Un f₂ entre 50 y 100 confirma similitud en los demás casos.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span>2024 · Quím. y Tecnol. Farmacéutica · Q82</div>
+<div class="quiz-q">Según el «Reflection paper on the dissolution specification for generic solid oral immediate release products» (EMA/CHMP/CVMP/QWP/336031/2017), si el biolote disuelve ≥95 % en 15 min, la especificación (Q) sería:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Q=85 % en 30 minutos</button>
+<button data-opt="B" onclick="ans31(this)">B) Q=85 % en 15 minutos</button>
+<button data-opt="C" onclick="ans31(this)">C) Q=75 % en 30 minutos</button>
+<button data-opt="D" onclick="ans31(this)">D) Q=75 % en 15 minutos</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Secundaria (detalle de especificación):</b> documento muy concreto de Química; útil pero no nuclear para el desarrollo escrito.</div>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022A · Eval. Clínica y Preclínica · Q75</div>
+<div class="quiz-q">¿Cuál de las siguientes formas farmacéuticas NO puede solicitar una bioexención por el Sistema de Clasificación Biofarmacéutico (BCS)?:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Comprimidos gastrorresistentes</button>
+<button data-opt="B" onclick="ans31(this)">B) Solución oral</button>
+<button data-opt="C" onclick="ans31(this)">C) Comprimidos recubiertos con película</button>
+<button data-opt="D" onclick="ans31(this)">D) Cápsulas duras</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> la bioexención por clasificación biofarmacéutica alcanza solo a formas <b>sólidas orales de liberación inmediata</b>: el comprimido gastrorresistente es liberación retardada y queda fuera.</div>
+</div>
+<div class="eje-h">Eje 4 · Bioequivalencia en liberación modificada de acción sistémica</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2023 · Eval. Clínica y Preclínica · Q87</div>
+<div class="quiz-q">Señale la afirmación <b>FALSA</b> sobre los objetivos de los estudios de BE entre un genérico de liberación prolongada y el innovador:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Demostrar que el test tiene las mismas características de liberación prolongada que la referencia</button>
+<button data-opt="B" onclick="ans31(this)">B) Demostrar que no hay liberación inesperada del principio activo (no «dose dumping»)</button>
+<button data-opt="C" onclick="ans31(this)">C) Demostrar que test y referencia actúan igual tras dosis única y en estado estacionario</button>
+<button data-opt="D" onclick="ans31(this)">D) Demostrar que el efecto de la comida in vivo es comparable en un estudio de dosis múltiples</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>La falsa es D:</b> el efecto de los alimentos se evalúa en el estudio de <b>dosis única con comida rica en grasa</b>, no en el de dosis múltiples. A, B y C son los tres objetivos correctos.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2024 · Eval. Clínica y Preclínica · Q87</div>
+<div class="quiz-q">¿Qué estudio forma parte de los necesarios para demostrar la BE entre un genérico de liberación <b>retardada</b> y el innovador?</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) De dosis repetida comparando test y referencia</button>
+<button data-opt="B" onclick="ans31(this)">B) De dosis única con comida altamente grasa, comparando test y referencia</button>
+<button data-opt="C" onclick="ans31(this)">C) De dosis repetida en ayunas, comparando test y referencia</button>
+<button data-opt="D" onclick="ans31(this)">D) De dosis repetida a largo plazo comparando test y referencia</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Liberación retardada (gastrorresistente):</b> bastan <b>dos estudios de dosis única</b> —ayunas y comida rica en grasa—; no exige dosis múltiple ni fluctuación (a diferencia de la prolongada).</div>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022 · Eval. Clínica y Preclínica · Q86</div>
+<div class="quiz-q">Para comercializar un genérico de cápsulas de omeprazol con cubierta gastrorresistente:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) El medicamento de referencia puede ser un comprimido gastrorresistente</button>
+<button data-opt="B" onclick="ans31(this)">B) Hay que hacer BE en dosis única en ayunas, dosis única con alimentos y dosis múltiple si hay acumulación</button>
+<button data-opt="C" onclick="ans31(this)">C) Hay que hacer BE en dosis única en ayunas y dosis única con alimentos</button>
+<button data-opt="D" onclick="ans31(this)">D) Los parámetros FC primarios son solamente AUC y Cmax</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Gastrorresistente = liberación retardada:</b> dos estudios de dosis única (ayunas + alimentos). Aplicación directa del eje 4 a un caso concreto.</div>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022A · Eval. Clínica y Preclínica · Q76</div>
+<div class="quiz-q">Los parámetros farmacocinéticos primarios de un estudio de bioequivalencia en dosis única para una formulación de liberación prolongada son:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Cmax, AUC0-t y t1/2</button>
+<button data-opt="B" onclick="ans31(this)">B) Cmax, AUC0-t y AUC0-∞</button>
+<button data-opt="C" onclick="ans31(this)">C) Cmax, AUC0-t y Cmax ss</button>
+<button data-opt="D" onclick="ans31(this)">D) Cmax, AUC0-t y tmax</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> en dosis única de liberación prolongada se miden <b>Cmax, AUC(0-t) y AUC(0-∞)</b>, con el área residual como control del muestreo. La Cmax,ss y la fluctuación pertenecen al estado estacionario.</div>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2022A · Eval. Clínica y Preclínica · Q82</div>
+<div class="quiz-q">Para demostrar bioequivalencia con el medicamento innovador, un medicamento genérico de liberación prolongada debe realizar el/los siguiente(s) estudio(s):</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Un estudio en dosis única en ayunas, otro con alimentos y otro en dosis múltiple si no hay acumulación</button>
+<button data-opt="B" onclick="ans31(this)">B) Solo es necesario un estudio con comida</button>
+<button data-opt="C" onclick="ans31(this)">C) Solo es necesario un estudio en dosis múltiple</button>
+<button data-opt="D" onclick="ans31(this)">D) Un estudio en dosis única en ayunas, otro con alimentos y otro en dosis múltiple si hay acumulación</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> tres estudios: dosis única en ayunas, dosis única con comida rica en grasa y <b>dosis múltiple cuando hay acumulación</b>. La dosis múltiple se omite solo si la AUC del primer intervalo cubre más del <span class="hl">90 %</span> de la AUC extrapolada al infinito.</div>
+</div>
+<div class="quiz-card anulada" data-correct="">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span>2023 · Inspección y Control · Q94</div>
+<div class="quiz-q">Señale la opción FALSA en relación a las ventajas que presentan las formas sólidas de liberación controlada frente a las formulaciones de liberación convencional:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Permiten elegir como blanco de la sustancia activa un segmento predefinido del tracto gastrointestinal para tratamiento local</button>
+<button data-opt="B" onclick="ans31(this)">B) Protegen a la sustancia activa contra la degradación debido al bajo pH del tracto gastrointestinal</button>
+<button data-opt="C" onclick="ans31(this)">C) Permiten una mayor adherencia al tratamiento por los pacientes</button>
+<button data-opt="D" onclick="ans31(this)">D) Reducen los efectos tóxicos</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+<div class="fund"><b>Clave:</b> pregunta <b>anulada</b> en la convocatoria. Mide ventajas de la liberación controlada, materia de tecnología farmacéutica que el modelo no desarrolla: se conserva por vecindad con el eje 4.</div>
+</div>
+<div class="eje-h">Eje 5 · Productos de acción local y sistemas transdérmicos</div>
+<p class="part-intro">El corpus no conserva ninguna pregunta viva de este eje: la única candidata, la de 2022 sobre inspección, salió del tema en el juicio de ámbito y consta descartada en <code></code>. El eje se estudia por el modelo, no por preguntas.</p>
+</div>
+<div class="grid">
+<div class="card full c-slate">
+
+<div class="card-body">
+<table class="via-table">
+<tr><th>Pregunta</th><th>Tema real</th></tr>
+<tr><td>2022 MedBio·85 · 2022 MedVet·112 · 2023 MedBio·85 · 2023 MedVet·105 · 2024 MedBio·126 · 2024 MedVet·111</td><td>OMG (Ley 9/2003, Dir. 2001/18/CE)</td><td>La palabra «<b>liberación</b>» (voluntaria de OMG) coincide con «liberación inmediata/modificada»</td></tr>
+<tr><td>2023 Insp·66 <span class="tag-anul">ANULADA</span></td><td>Control / liberación de <b>lotes</b> (NCF)</td><td>«liberación de lotes» ≠ liberación farmacéutica</td></tr>
+<tr><td>2023 FV·80</td><td>Farmacovigilancia (errores de medicación)</td><td>Menciona formulaciones de «liberación inmediata y modificada» como fuente de error</td></tr>
+<tr><td>2022 Quim·81 · 2024 Quim·117 · 2023 Quim·82</td><td>Estabilidad / validación de proceso</td><td>Citan «liberación modificada» o «liberación inmediata» de pasada</td></tr>
+<tr><td>2024 Quim·83 · 2022 MedVet·89</td><td>Procesos de fabricación (estándar / no estándar)</td><td>Ejemplifican con «liberación modificada»</td></tr>
+<tr><td>2023 MedBio·89 · 2024 MedBio·58</td><td>Biosimilares / Farmacopea semisólidos</td><td>«bioequivalencia», «acción local/sistémica» compartidos; biosimilar queda fuera del tema</td></tr>
+<tr><td>2024 MedBio·65 · 2025 Garantías·68 · 2024 MedVet·103</td><td>Inmunología / ERA ambiental / tolerancia preclínica</td><td>Arrastre por «dosis», «riesgo», «absorción sistémica»</td></tr>
+</table>
+<p style="margin-top:8px"><b>Lectura de examen:</b> de las <b>111 candidatas</b> del barrido, el núcleo real son <b>23</b> —veintiuna prioritarias y dos secundarias—.</p>
+</div>
+</div>
+</div>
+
+
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Análisis Químico · Q128</div>
+<div class="quiz-q">De acuerdo con la clasificación biofarmacéutica, una sustancia activa Clase III es aquélla:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) De alta permeabilidad y alta solubilidad</button>
+<button data-opt="B" onclick="ans31(this)">B) De baja permeabilidad y baja solubilidad</button>
+<button data-opt="C" onclick="ans31(this)">C) De baja permeabilidad y alta solubilidad</button>
+<button data-opt="D" onclick="ans31(this)">D) De alta permeabilidad y baja solubilidad</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Análisis Químico · Q67</div>
+<div class="quiz-q">Se solicita una autorización de comercialización de un producto en forma de comprimidos que declara ser esencialmente similar a un producto de referencia en forma de cápsulas duras, basándose en que ambos liberan el 75 % de la misma sustancia activa en 30 minutos. ¿Podrían considerarse ambos esencialmente similares?</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Sí, las formas sólidas orales siempre se consideran esencialmente similares</button>
+<button data-opt="B" onclick="ans31(this)">B) Sí, porque se considera que, para los productos de liberación inmediata, el concepto de similitud esencial se aplica a diferentes formas orales con la misma sustancia activa</button>
+<button data-opt="C" onclick="ans31(this)">C) Sí, ya que tienen la misma composición cuali y cuantitativa en relación a la sustancia activa</button>
+<button data-opt="D" onclick="ans31(this)">D) No, ya que es necesaria la realización de un estudio de bioequivalencia que lo avale</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Med. Veterinarios · Q128</div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios, señale cuál de las siguientes opciones es VERDADERA en relación con los periodos de protección de la documentación técnica para los medicamentos veterinarios destinados a abejas:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Diez años</button>
+<button data-opt="B" onclick="ans31(this)">B) Doce años</button>
+<button data-opt="C" onclick="ans31(this)">C) Dieciocho años</button>
+<button data-opt="D" onclick="ans31(this)">D) Catorce años</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Med. Veterinarios · Q95</div>
+<div class="quiz-q">En relación con la exención de la realización de estudio de biodisponibilidad para demostrar la bioequivalencia entre dos medicamentos, señale cuál de los siguientes es un requisito para aplicar la bioexención basada en el Sistema de Clasificación Biofarmacéutico (BCS) en el caso de formulaciones de liberación inmediata:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) La sustancia activa ha demostrado tener una alta solubilidad</button>
+<button data-opt="B" onclick="ans31(this)">B) La sustancia activa ha demostrado tener una alta permeabilidad, independientemente de su solubilidad</button>
+<button data-opt="C" onclick="ans31(this)">C) La sustancia activa se clasifica como BCS clase-II</button>
+<button data-opt="D" onclick="ans31(this)">D) La sustancia activa presenta baja solubilidad y baja permeabilidad</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span>2019 · Med. Veterinarios · Q64</div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios, cuál de las siguientes opciones es FALSA en relación con la autorización de comercialización para mercados limitados:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la calidad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button data-opt="B" onclick="ans31(this)">B) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la eficacia exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button data-opt="C" onclick="ans31(this)">C) El solicitante no está obligado a presentar la documentación técnica exhaustiva sobre la seguridad exigida en el anexo II del citado reglamento siempre que se cumplan una serie de condiciones</button>
+<button data-opt="D" onclick="ans31(this)">D) La validez de la autorización de comercialización será por un periodo de 5 años</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Med. Veterinarios · Q58</div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios, cuál de las siguientes opciones es VERDADERA en relación con los periodos de protección de la documentación técnica en el caso de los medicamentos veterinarios para ovinos destinados a la producción de leche:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Diez años</button>
+<button data-opt="B" onclick="ans31(this)">B) Ocho años</button>
+<button data-opt="C" onclick="ans31(this)">C) Dieciocho años</button>
+<button data-opt="D" onclick="ans31(this)">D) Catorce años</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span>2019 · Med. Veterinarios · Q57</div>
+<div class="quiz-q">Según el Real Decreto 1246/2008, de 18 de julio, por el que se regula el procedimiento de autorización, registro y farmacovigilancia de los medicamentos veterinarios fabricados industrialmente, en el caso de solicitudes de autorización de comercialización de medicamentos veterinarios genéricos, indicar qué opción es FALSA:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) No se comercializarán hasta transcurridos, al menos, 10 años desde la autorización inicial del medicamento de referencia</button>
+<button data-opt="B" onclick="ans31(this)">B) El medicamento de referencia tiene que estar obligatoriamente autorizado para su comercialización en España</button>
+<button data-opt="C" onclick="ans31(this)">C) No tendrá obligación de aportar los resultados de las pruebas de inocuidad si puede demostrar que es genérico de un medicamento de referencia autorizado en un Estado miembro de la Unión Europea</button>
+<button data-opt="D" onclick="ans31(this)">D) No tendrá obligación de aportar los resultados de los estudios de residuos si puede demostrar que es genérico de un medicamento de referencia autorizado en un Estado miembro de la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span>2019 · Inspección y Control · Q110</div>
+<div class="quiz-q">Señale la opción FALSA en relación a las características a ser investigadas en un estudio de bioequivalencia:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Parámetros farmacocinéticos</button>
+<button data-opt="B" onclick="ans31(this)">B) Enantiomeros</button>
+<button data-opt="C" onclick="ans31(this)">C) Sustancias exógenas</button>
+<button data-opt="D" onclick="ans31(this)">D) El uso de datos urinarios</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Eval. Clínica y Preclínica · Q87</div>
+<div class="quiz-q">Señale la respuesta FALSA respecto a los medicamentos genéricos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Un medicamento genérico tiene la misma composición cualitativa y cuantitativa en sustancias activas y la misma forma farmacéutica que el medicamento de referencia</button>
+<button data-opt="B" onclick="ans31(this)">B) Las diferentes formas farmacéuticas orales de liberación inmediata se considerarán formas farmacéuticas distintas</button>
+<button data-opt="C" onclick="ans31(this)">C) La bioequivalencia con el medicamento de referencia ha sido demostrada por estudios adecuados de biodisponibilidad</button>
+<button data-opt="D" onclick="ans31(this)">D) El solicitante podrá estar dispensado de realizar los estudios de biodisponibilidad si puede demostrar que el medicamento genérico satisface los criterios pertinentes definidos en las guías específicas</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Eval. Clínica y Preclínica · Q70</div>
+<div class="quiz-q">El artículo 17 del texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, aprobado por el Real Decreto Legislativo 1/2015, de 24 de julio, en relación con el expediente de autorización indica que “el solicitante podrá sustituir los resultados de los ensayos clínicos y de los estudios preclínicos por una documentación bibliográfica-científica adecuada, si puede demostrar que los principios activos del medicamento han tenido un uso médico bien establecido al menos”:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Durante diez años dentro de la Unión Europea</button>
+<button data-opt="B" onclick="ans31(this)">B) Durante diez años en España</button>
+<button data-opt="C" onclick="ans31(this)">C) Durante cinco años dentro de la Unión Europea</button>
+<button data-opt="D" onclick="ans31(this)">D) Durante cinco años en España</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span>2019 · Eval. Clínica y Preclínica · Q59</div>
+<div class="quiz-q">Señale la respuesta VERDADERA sobre el tipo de diseño que se utiliza preferentemente en los estudios de bioequivalencia de dos formulaciones del mismo medicamento:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans31(this)">A) Diseño cruzado</button>
+<button data-opt="B" onclick="ans31(this)">B) Diseño factorial</button>
+<button data-opt="C" onclick="ans31(this)">C) Diseño paralelo</button>
+<button data-opt="D" onclick="ans31(this)">D) Diseño secuencial</button>
+</div>
+<button class="quiz-reset" onclick="reset31(this)">↺ Reintentar</button>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+
+<h2 class="part-title">Parte 2 — El Tema 31 en los casos prácticos (EJ4)</h2>
+<div class="part-intro">
+Los EJ4 son <b>casos integrados</b>: un medicamento ficticio recorre autorización, preclínica, ensayos, farmacovigilancia… El Tema 31 aparece <b>solo en algunas sub-preguntas</b>, las que giran sobre <b>genérico, bioequivalencia o bioexención</b>. La tabla marca, caso por caso, qué sub-preguntas son de este tema (se resuelven en la Parte 3) y cuáles pertenecen a otros (se listan, no se resuelven).
+</div>
+<div class="grid">
+<div class="card full c-purple">
+<div class="card-header">Mapa de sub-preguntas EJ4 que tocan el Tema 31</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Caso (año · área)</th><th>Medicamento</th><th>Sub-preguntas del Tema 31</th><th>Sub-preguntas de otros temas</th></tr>
+<tr><td>2022 · Eval. Clínica</td><td>Lipipex® (humano, hipercolesterolemia)</td><td><b>P8</b> (validez del genérico tras 8 años) · <b>P9</b> (estudio FC del genérico)</td><td>P1-P7, P10 (procedimiento, toxicología, hERG, eficacia, comparador)</td></tr>
+<tr><td>2023 · Med. Veterinarios</td><td>INTESTIVET (tetraciclina inyectable, ovino)</td><td><b>P1</b> (tipo de solicitud/base legal/¿usar dosier de referencia?) · <b>P3</b> (bioexención de «formulaciones idénticas»)</td><td>P2, P4-P10 (control de calidad API, procedimientos UE, FAGIVET, uso en cascada)</td></tr>
+<tr><td>2024 · Med. Veterinarios</td><td>Genérico de Ricamed (oxitetraciclina premezcla, terneros)</td><td><b>P6</b> (alternativa a la BE in vivo + excipiente nuevo) · <b>P8</b> (ecotoxicidad en un genérico)</td><td>P1-P5 (X-CELL terapia celular), P7, P9-P10 (estabilidad, indicación AMR, plan nacional)</td></tr>
+<tr><td>2022 · Med. Veterinarios</td><td>SYNTRAMINK D / SYNTRALEUTIN (vacunas)</td><td><b>P5</b> (período de protección de datos por especies)</td><td>P1-P4, P6-P10 (procedimientos, art. 23/25, modificaciones, farmacovigilancia)</td></tr>
+</table>
+<p style="margin-top:8px"><b>Patrón:</b> el tema se examina en EJ4 casi siempre por la vía del <b>genérico veterinario u humano</b> (¿procede?, ¿qué estudio?, ¿cabe bioexención?). El resto del caso pertenece a autorización, preclínica o farmacovigilancia.</p>
+</div>
+</div>
+</div>
+
+<h2 class="part-title">Parte 3 — Modelo de respuesta a las sub-preguntas del Tema 31</h2>
+<div class="part-intro">
+Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales. Cada respuesta cierra con su línea <b>Fundamento</b> (norma o guía habilitante, por nombre). Botón al PDF del caso en cada cabecera.
+</div>
+<div class="grid">
+
+<div class="card full c-blue">
+<h3 class="card-header" style="margin:0">2022 · Eval. Clínica y Preclínica — <b>Lipipex®</b> (uso humano) <a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank">📄 PDF del caso</a></h3>
+<div class="card-body">
+<div class="enunciado"><b>Enunciado:</b> nuevo principio activo de síntesis química (inhibidor de la ATP-citrato liasa) en <b>cápsulas de gelatina blanda</b>, en monoterapia para la hipercolesterolemia primaria. Ocho años después de su comercialización, otra compañía solicita un <b>genérico</b> en <b>comprimidos recubiertos con película</b>.</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P8 · Tras ocho años en el mercado, ¿sería válida la solicitud del genérico en comprimidos recubiertos con película?</h4>
+<div class="a"><b>Sí.</b> Se cumplen los dos requisitos. (1) <b>Exclusividad de datos</b>: el solicitante de un genérico no está obligado a aportar resultados preclínicos y clínicos si el medicamento de referencia está autorizado desde hace <span class="hl">al menos ocho años</span> en la UE; con ocho años cumplidos, el dosier abreviado ya puede presentarse (aunque el genérico <b>no podrá comercializarse hasta los diez años</b> desde la autorización inicial del de referencia). (2) <b>Misma forma farmacéutica</b>: la referencia (cápsula de gelatina blanda) y el genérico (comprimido recubierto) son ambos <b>formas orales de liberación inmediata</b>, que la ley considera <b>una misma forma farmacéutica</b>. No es obstáculo, por tanto, el cambio de cápsula a comprimido.
+      <div class="fund"><b>Fundamento:</b> Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (definición de medicamento genérico y exclusividad de datos).</div></div>
+</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P9 · Si la solicitud se valida, ¿qué estudio farmacocinético se exigiría?</h4>
+<div class="a">
+<p>Un <b>estudio de bioequivalencia in vivo</b> frente al medicamento de referencia, con estas características:</p>
+<ul>
+<li><b>Diseño.</b> Cruzado, aleatorizado, de dosis única, con dos periodos y dos secuencias, en voluntarios sanos y con un lavado de al menos cinco semividas de eliminación.</li>
+<li><b>Condiciones.</b> En ayunas, la condición más sensible para detectar diferencias entre formulaciones. Si la formulación tuviera características especiales, como una microemulsión o una dispersión sólida, se añadiría un estudio tras una comida rica en grasa y en calorías.</li>
+<li><b>Criterio de aceptación.</b> El intervalo de confianza del 90 % del cociente entre test y referencia de AUC(0-t) y Cmax, dentro de 80,00–125,00 %.</li>
+</ul>
+<p>La bioexención basada en el sistema de clasificación biofarmacéutica queda descartada, porque exige que el producto tenga la misma forma farmacéutica y la misma dosis que la referencia, y aquí se compara un comprimido recubierto con una cápsula blanda.</p>
+<div class="fund"><b>Fundamento:</b> Guía CPMP/EWP/QWP/1401/98 Rev. 1 de la Agencia Europea de Medicamentos sobre la investigación de la bioequivalencia (diseño, condiciones de ayuno y con alimentos y límites de aceptación) · Guía ICH M9 sobre las bioexenciones basadas en el sistema de clasificación biofarmacéutica (condiciones de elegibilidad).</div></div>
+</div>
+</div>
+</div>
+
+<div class="card full c-purple">
+<h3 class="card-header" style="margin:0">2022 · Med. Veterinarios — <b>SYNTRAMINK D y SYNTRALEUTIN</b> (uso veterinario) <a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank">📄 PDF del caso</a></h3>
+<div class="card-body">
+<div class="enunciado"><b>Enunciado:</b> SYNTRAMINK D, vacuna contra el moquillo canino para <b>perro y visón</b>, se autorizó por primera vez en los Países Bajos en <b>2017</b> y después en Bélgica en 2021. SYNTRALEUTIN, vacuna contra la enfermedad aleutiana del visón, tiene al <b>visón</b> como única especie de destino y no está autorizada en la Unión. El titular quiere ambas en España, Italia y Portugal.</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P5 · Período de protección de datos de cada vacuna en España, Italia y Portugal</h4>
+<div class="a">
+<p>Cada vacuna sigue un régimen distinto según la fecha de su primera autorización.</p>
+<ul>
+<li><b>SYNTRAMINK D: régimen de la directiva.</b> Se autorizó antes del 28 de enero de 2022, y los medicamentos de referencia autorizados antes de esa fecha conservan los periodos de protección de los actos que el Reglamento (UE) 2019/6 derogó. Rige la Directiva 2001/82/CE en la redacción de la Directiva 2004/28/CE, porque la solicitud es posterior al 30 de octubre de 2005. Un genérico puede solicitarse cuando el de referencia lleva autorizado al menos 8 años en un Estado miembro o en la Comunidad, y no se comercializa hasta 10 años después de la autorización inicial del de referencia. Contados desde 2017, la solicitud cabe desde 2025 y la comercialización desde 2027.</li>
+<li><b>Sin prórroga por especies.</b> La directiva prorroga los 10 años, 1 año por especie añadida, solo en los medicamentos para especies productoras de alimentos con una sustancia activa nueva, y el perro y el visón quedan fuera de ese supuesto. La ampliación a 13 años alcanza a los peces, las abejas y otras especies designadas, y el enunciado no da base para incluir al visón entre ellas.</li>
+<li><b>SYNTRALEUTIN: 14 años.</b> Se autorizará ya bajo el Reglamento (UE) 2019/6, que fija 14 años para los medicamentos destinados a especies distintas del grupo de 10 años (bovino, ovino de carne, porcino, pollos, perros y gatos) y de las abejas. El visón es una de ellas. El período corre desde la concesión de la autorización y, al autorizarse para una sola especie, no se prolonga.</li>
+<li><b>Mismo plazo en los tres Estados.</b> La protección se aplica también en los Estados miembros donde el medicamento no esté autorizado o haya dejado de estarlo. En SYNTRAMINK D se cuenta desde la autorización inicial de 2017, y las autorizaciones que se sumen después pertenecen a la misma autorización global.</li>
+<li><b>Si se añaden los hurones.</b> Ampliar SYNTRALEUTIN a otra especie ajena al grupo de 10 años prolonga la protección 4 años, si la modificación se solicita al menos 3 años antes de que expire; el total no supera los 18 años.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (protección de la documentación técnica, sus periodos y su prolongación, y régimen de los medicamentos de referencia autorizados antes del 28 de enero de 2022) · Directiva 2001/82/CE, por la que se establece un código comunitario sobre medicamentos veterinarios, en la redacción de la Directiva 2004/28/CE (periodos de protección del medicamento de referencia y autorización global).</div></div>
+</div>
+</div>
+</div>
+
+<div class="card full c-teal">
+<h3 class="card-header" style="margin:0">2023 · Med. Veterinarios — <b>INTESTIVET</b> (uso veterinario) <a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank">📄 PDF del caso</a></h3>
+<div class="card-body">
+<div class="enunciado"><b>Enunciado:</b> INTESTIVET, <b>solución inyectable intramuscular</b> de tetraciclina para infecciones gastrointestinales en ovino de carne. Como referencia se toma un medicamento autorizado en la UE en <b>octubre de 2004</b>, que es una <b>solución oral</b> de la misma composición, indicación y especie.</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P1 · Tipo de solicitud, base legal y ¿puede usarse la documentación técnica del de referencia?</h4>
+<div class="a">
+<p>INTESTIVET se presenta como <b>solicitud híbrida</b>, con base legal en el régimen de medicamentos veterinarios híbridos del Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios. Procede cuando el medicamento cambia respecto de la referencia en la forma farmacéutica o la vía de administración, y aquí cambian las dos: solución oral frente a solución inyectable intramuscular. El expediente combina datos propios y datos de la referencia:</p>
+<ul>
+<li><b>Resumen y calidad.</b> Las partes 1 y 2 del expediente se presentan completas y con datos propios, porque la solución inyectable es un producto distinto de la solución oral.</li>
+<li><b>Seguridad y eficacia.</b> Para las partes 3 y 4, la solicitud puede apoyarse en parte en los estudios de seguridad y residuos, preclínicos y clínicos de la referencia, y añade los resultados de los estudios preclínicos o ensayos clínicos adecuados para los aspectos que la referencia no confirma. Con la vía intramuscular quedan sin confirmar, entre otros, la eliminación de residuos en el lugar de inyección, de la que depende el tiempo de espera en ovino de carne, y la tolerancia local.</li>
+<li><b>Datos nuevos obligados.</b> La evaluación del riesgo de seguridad para el usuario y, por tratarse de un antimicrobiano, el riesgo de aparición de resistencia. La evaluación del riesgo medioambiental puede exigirse, porque la referencia se autorizó antes del 1 de octubre de 2005.</li>
+</ul>
+<p>Para obtener la autorización a la vez en España, Alemania e Italia, sin autorización previa en ningún Estado miembro, el procedimiento es el <b>descentralizado</b>.</p>
+<p>La documentación técnica de la referencia puede utilizarse, porque su <b>protección</b> ha vencido. La referencia se autorizó en 2004, antes del 28 de enero de 2022, y para estos casos el Reglamento mantiene los periodos de protección de las normas que derogó. Como su solicitud es anterior a octubre de 2005, rige la redacción original de la Directiva 2001/82/CE, al margen de los periodos que introdujo la Directiva 2004/28/CE del Parlamento Europeo y del Consejo, que la modificó: 6 años, ampliables a 10, ya vencidos.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (medicamento híbrido, datos de seguridad medioambiental de los genéricos e híbridos de referencias anteriores al 1 de octubre de 2005, procedimiento descentralizado y régimen transitorio de la protección de la documentación técnica) · Directiva 2001/82/CE del Parlamento Europeo y del Consejo, por la que se establece un código comunitario sobre medicamentos veterinarios, en su redacción original (periodos de protección de las referencias solicitadas antes de octubre de 2005) · Directiva 2004/28/CE del Parlamento Europeo y del Consejo, que modifica la Directiva 2001/82/CE (exclusión de esas referencias de los nuevos periodos de protección). · Reglamento Delegado (UE) 2021/805 de la Comisión, por el que se modifica el anexo II del Reglamento (UE) 2019/6 (contenido del expediente de los medicamentos veterinarios híbridos).</div></div>
+</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P3 · El solicitante propone acogerse a la bioexención de «formulaciones idénticas» para justificar la bioequivalencia. ¿Sería posible?</h4>
+<div class="a">
+<p><b>No es posible.</b> La guía veterinaria de bioequivalencia de la Agencia Europea de Medicamentos solo exime del estudio por <b>formulaciones idénticas</b> cuando coinciden los principios activos, los excipientes y las propiedades fisicoquímicas, entre ellas la <b>forma farmacéutica</b>. La composición de INTESTIVET coincide con la de la referencia, pero la referencia es una solución oral e INTESTIVET una solución inyectable intramuscular.</p>
+<p>Las demás exenciones para soluciones tampoco encajan:</p>
+<ul>
+<li><b>Intramuscular.</b> Exige que la referencia sea del mismo tipo de solución, con la misma concentración y excipientes comparables.</li>
+<li><b>Oral.</b> Exige que ambos productos sean soluciones orales acuosas en el momento de la administración.</li>
+</ul>
+<p>El cambio de forma farmacéutica y de vía lleva además el producto a la solicitud híbrida, con estudios preclínicos o ensayos clínicos propios.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CVMP/EWP/16/2000 Rev. 4 de la Agencia Europea de Medicamentos sobre la realización de estudios de bioequivalencia de medicamentos veterinarios (exenciones entre formulaciones) · Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (medicamento híbrido).</div></div>
+</div>
+</div>
+</div>
+
+<div class="card full c-amber">
+<h3 class="card-header" style="margin:0">2024 · Med. Veterinarios — <b>Genérico de Ricamed</b> (uso veterinario) <a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank">📄 PDF del caso</a></h3>
+<div class="card-body">
+<div class="enunciado"><b>Enunciado (proyecto 2):</b> genérico de <b>Ricamed 15 % premezcla medicamentosa</b> (oxitetraciclina) para terneros, autorizado en España en el año <b>2000</b>. Misma composición cuali-cuantitativa en principio activo; los <b>excipientes difieren</b>: la nueva fórmula añade un <b>excipiente insoluble (cáscara de almendra)</b> ausente en la referencia.</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P6 · El laboratorio plantea un estudio in vivo para demostrar la BE. ¿Hay alternativa? ¿El nuevo excipiente insoluble aumenta los estudios?</h4>
+<div class="a">
+<p>Hay alternativa: una <b>bioexención basada en el sistema de clasificación biofarmacéutica</b>. La guía veterinaria de bioequivalencia de la Agencia Europea de Medicamentos admite que las premezclas y demás formas para administración en el pienso se acojan a ella; se tratan como formas de liberación inmediata y son elegibles si el principio activo pertenece a la clase I o III. La guía VICH GL52 deja fuera de su ámbito las bioexenciones y las premezclas, de modo que la referencia es la guía de la Agencia.</p>
+<p>Los estudios que sustituirían al ensayo in vivo serían:</p>
+<ul>
+<li><b>Solubilidad.</b> Disolución de la cantidad equivalente al doble de la dosis más alta para el peso máximo de la especie de destino, en al menos tres tampones del intervalo de pH fisiológico.</li>
+<li><b>Absorción.</b> Para la clase I, de alta solubilidad y absorción completa, basta acreditar una absorción igual o superior al 85 % frente a una dosis intravenosa. La clase III, de alta solubilidad y absorción limitada, se concede caso por caso: la Agencia la valora en cada expediente y exige tres condiciones:
+<ul>
+<li>datos sobre el comportamiento del principio activo en la especie de destino, sin los cuales no se concede: su absorción, el tramo del intestino donde se absorbe y su relación con los transportadores. Son datos de la sustancia, y para los principios activos conocidos basta la bibliografía científica revisada, de modo que la bioexención sigue ahorrando el ensayo in vivo del producto test frente a la referencia;</li>
+<li>una revisión más estricta de los riesgos: absorción en un tramo concreto del intestino, interacción con los transportadores de membrana, composición de excipientes y riesgo terapéutico;</li>
+<li>todos los excipientes cualitativamente iguales a los de la referencia y cuantitativamente muy similares, para descartar efectos distintos sobre los transportadores.</li>
+</ul></li>
+<li><b>Disolución comparativa.</b> Perfiles in vitro similares del producto test y de la referencia.</li>
+</ul>
+<p>La cáscara de almendra insoluble <b>no aumenta los estudios</b>. La guía admite que un producto para el pienso con excipientes insolubles se acoja igualmente a la bioexención si el principio activo cumple los criterios de la clasificación, porque la variabilidad de los componentes del pienso entre test y referencia no supera la variación natural del pienso final.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CVMP/EWP/16/2000 Rev. 4 de la Agencia Europea de Medicamentos sobre la realización de estudios de bioequivalencia de medicamentos veterinarios (formas para administración en el pienso, solubilidad, absorción y disolución) · Guía VICH GL52 sobre la bioequivalencia de los medicamentos veterinarios (ámbito).</div></div>
+</div>
+<div class="qa">
+<h4 class="q" style="margin:0 0 4px">P8 · Evaluación medioambiental del genérico de Ricamed</h4>
+<div class="a">
+<p><b>Sí, debe aportarse.</b> El dato decisivo está en el enunciado: Ricamed fue autorizado <b>en el año 2000</b>. El Reglamento sobre medicamentos veterinarios habilita a la autoridad competente o a la Agencia para <b>exigir al solicitante datos de seguridad relativos a los riesgos medioambientales del genérico cuando el medicamento de referencia fue autorizado antes del 1 de octubre de 2005</b>. En un medicamento de referencia anterior a esa fecha no puede darse por supuesta una evaluación medioambiental en su expediente, y el evaluador hace uso de esa facultad: la evaluación se aporta con el genérico.</p>
+<p>La bioequivalencia tampoco sustituye a la evaluación, por tres razones.</p>
+<ul>
+<li><b>Objeto distinto.</b> La bioequivalencia compara la exposición <b>en la especie de destino</b>; la evaluación medioambiental estima la exposición de organismos no diana a partir del uso y de la excreción, y ambas cosas no se deducen la una de la otra.</li>
+<li><b>Fase obligada.</b> La evaluación consta de dos fases y la <b>primera se realiza en todos los casos</b>; el expediente debe contenerla en la parte de seguridad, apartado de evaluación del riesgo medioambiental.</li>
+<li><b>Perfil del producto.</b> Se trata de una premezcla para <b>terneros</b> —animales productores de alimentos en cría intensiva—, de modo que la rama aplicable es la terrestre, con concentración prevista en suelo por esparcimiento del estiércol y umbral de 100 µg/kg. Al ser oxitetraciclina un <b>antimicrobiano</b>, el resultado tiene además lectura desde la resistencia a los antimicrobianos.</li>
+</ul>
+<p>El excipiente insoluble nuevo no altera esa conclusión, aunque sí debe considerarse al describir el destino del producto en el medio.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios y su anexo II en la redacción del Reglamento Delegado (UE) 2021/805; directrices VICH GL6 y GL38 y la guía del Comité de Medicamentos de Uso Veterinario que las desarrolla en la Unión.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P3:</b> solicitud nacional con datos de seguridad y eficacia solo para la nueva especie e indicación; para el resto se alega bioequivalencia con un medicamento de referencia autorizado en España. a) ¿Es aceptable y a qué clase de solicitud corresponde? b) ¿Debe exigirse un estudio de biodisponibilidad?
+</div>
+<div class="ans">
+<h4>P3 · Solicitud de la premezcla antimicrobiana para una nueva especie: clase, farmacovigilancia, eficacia y uso</h4>
+<p><b>a) y b) Tipo de solicitud y estudio de bioequivalencia de la premezcla.</b></p>
+<p><b>a) Es aceptable como solicitud de medicamento veterinario híbrido.</b> Un genérico no necesita documentación de seguridad y eficacia si cumple estas condiciones:</p>
+<ul>
+<li>los estudios de biodisponibilidad demuestran su bioequivalencia con el medicamento de referencia, o se justifica por qué no se han hecho;</li>
+<li>la solicitud cumple los requisitos técnicos del Reglamento;</li>
+<li>el periodo de protección de la documentación técnica del medicamento de referencia ha transcurrido o va a transcurrir en menos de 2 años.</li>
+</ul>
+<p>Cuando cambian, respecto al medicamento de referencia, el principio activo, las indicaciones de uso, la concentración, la forma farmacéutica o la vía de administración, se exigen además los resultados de los estudios preclínicos o ensayos clínicos adecuados. Esa es la solicitud híbrida, y encaja aquí:</p>
+<ul>
+<li><b>Especies e indicaciones del medicamento de referencia.</b> Se apoyan en la bioequivalencia.</li>
+<li><b>Nueva especie e indicación.</b> Se cubren con los datos propios de seguridad y eficacia, incluido el ensayo clínico de campo.</li>
+<li><b>Requisitos del antimicrobiano.</b> Se añade la documentación sobre los riesgos de su uso para la salud pública, la sanidad animal o el medio ambiente, y las medidas para limitar las resistencias.</li>
+</ul>
+<p>Si la nueva especie produce alimentos y la sustancia no tiene límite máximo de residuos para ella, la solicitud acredita que se ha presentado una solicitud válida para fijarlo.</p>
+<p><b>b) No necesariamente.</b> Las premezclas y otras formas para administración en el pienso pueden tratarse como formas de liberación inmediata y acogerse a una bioexención si la sustancia activa pertenece a las clases I o III del Sistema de Clasificación Biofarmacéutica, ambas de alta solubilidad. La variabilidad de los componentes del pienso no impide la bioexención, y una premezcla con excipientes insolubles también puede acogerse si la sustancia activa cumple los criterios. Si no cabe la bioexención, el estudio in vivo se hace normalmente en cada especie de destino, aunque puede extrapolarse de una especie mayor a una menor con justificación científica.</p>
+<p><b>c) Documentación de farmacovigilancia de la solicitud.</b></p>
+<p>La solicitud incluye un <b>resumen del archivo maestro del sistema de farmacovigilancia</b> con este contenido:</p>
+<ul>
+<li>número de referencia del archivo maestro;</li>
+<li>ubicación del archivo maestro;</li>
+<li>nombre, datos de contacto y lugar de actividad de la persona cualificada responsable de la farmacovigilancia;</li>
+<li>declaración firmada que exige el reglamento de buenas prácticas de farmacovigilancia veterinaria;</li>
+<li>tipo de sistema de gestión de registros de las comunicaciones de acontecimientos adversos, con el nombre de la base de datos si procede.</li>
+</ul>
+<p>El archivo maestro completo no se presenta, pero el titular debe tenerlo, uno como máximo por medicamento, describiendo en detalle su sistema de farmacovigilancia. Si la autoridad lo pide, entrega su registro de cambios o la parte solicitada en 7 días. La persona cualificada reside y trabaja en la Unión, y los cambios del resumen se comunican mediante una modificación de la autorización.</p>
+<p><b>Ubicación en el expediente.</b> El resumen no ocupa ninguna de las cuatro partes del anexo II: es el tercer componente de la solicitud, junto a la información del anexo I y la documentación técnica del anexo II. Su número de referencia figura además en el anexo I, punto 4.2, cuya información administrativa se presenta en la parte 1A del expediente.</p>
+<p><b>d) Datos de eficacia propios de un antimicrobiano.</b></p>
+<p>La guía europea de eficacia de los antimicrobianos veterinarios parte de que todo uso selecciona resistencias, y exige justificar la necesidad del antimicrobiano y su pauta:</p>
+<ul>
+<li><b>Justificación de la indicación.</b> Población diana bien definida e identificable en el campo, coherente con las recomendaciones oficiales sobre elección de antimicrobianos.</li>
+<li><b>Farmacodinamia.</b> Clase, modo y mecanismo de acción y espectro, señalando las especies bacterianas con resistencia intrínseca.</li>
+<li><b>Concentración mínima inhibitoria (CMI).</b> Aislados clínicos de cada bacteria diana, representativos de la Unión, recogidos en los 5 años previos a la solicitud y sin relación epidemiológica. Se aporta la distribución completa de la CMI, el punto de corte epidemiológico y, idealmente, un punto de corte clínico.</li>
+<li><b>Resistencia.</b> Corresistencia y resistencia cruzada en los aislados fuera de la distribución normal, con los mecanismos de resistencia y su transferencia.</li>
+<li><b>Relación PK/PD.</b> Justifica la dosis y el intervalo con índices como Cmax/CMI, %T &gt; CMI o AUC/CMI y su valor objetivo.</li>
+<li><b>Estudios clínicos.</b> Determinación de dosis con control negativo, confirmación de dosis con infección comprobada y pruebas de sensibilidad, y ensayos de campo multicéntricos, aleatorizados, ciegos y controlados en animales con infección natural.</li>
+<li><b>Metafilaxis.</b> Solo se acepta junto con la indicación de tratamiento, justificando su necesidad y el umbral para iniciarla.</li>
+</ul>
+<p>La duración de la exposición no debe superar la necesaria. Estos datos se suman a la documentación sobre los riesgos de resistencia que el Reglamento (UE) 2019/6 exige a todo antimicrobiano.</p>
+<p><b>e) Premezcla antimicrobiana en un rebaño sin animales enfermos.</b></p>
+<p><b>No está permitido.</b> Sin animales clínicamente enfermos la administración sería profilaxis, no metafilaxis:</p>
+<ul>
+<li><b>Metafilaxis.</b> Administración a un grupo de animales previo diagnóstico de enfermedad clínica en parte del grupo, para tratar a los enfermos y controlar la transmisión a los animales en contacto que ya puedan estar infectados de forma subclínica.</li>
+<li><b>Profilaxis.</b> Administración antes de que existan signos clínicos de la enfermedad, para evitar su aparición.</li>
+</ul>
+<p>La premezcla se administra en un pienso medicamentoso, y los piensos medicamentosos con antimicrobianos <b>no se usan con fines de profilaxis</b>. Para los antimicrobianos en general, la profilaxis solo cabe en casos excepcionales, en un animal determinado o un número limitado de animales, con riesgo muy elevado y consecuencias graves. La metafilaxis exige un riesgo elevado de propagación y que no haya alternativas adecuadas.</p>
+<p>En España, la prescripción metafiláctica exige además un diagnóstico de enfermedad infecciosa por el veterinario de la explotación o el prescriptor, que la haya seguido durante los 6 meses anteriores, basado en un examen clínico y laboratorial reciente. El veterinario fija por escrito medidas de mejora de higiene y manejo. Coherentemente, la guía de eficacia solo acepta la metafilaxis junto con la indicación de tratamiento.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (medicamentos veterinarios genéricos e híbridos; documentación adicional de los antimicrobianos; solicitud de límites máximos de residuos) · Guía EMA/CVMP/EWP/16/2000 Rev. 4 de la Agencia Europea de Medicamentos sobre estudios de bioequivalencia de medicamentos veterinarios (bioexención de las formas para pienso, especies que deben estudiarse) · Reglamento (UE) 2019/6 (contenido de la solicitud; anexo I, punto 4.2; anexo II, parte 1A; archivo maestro y persona cualificada de farmacovigilancia) · Reglamento de Ejecución (UE) 2021/1281, sobre buenas prácticas de farmacovigilancia veterinaria (contenido y mantenimiento del resumen y del archivo maestro) · Guía EMA/CVMP/627/2001-Rev.1 de la Agencia Europea de Medicamentos para la demostración de la eficacia de los medicamentos veterinarios con sustancias antimicrobianas (consideraciones generales, farmacodinamia, CMI, resistencia, PK/PD, estudios clínicos, metafilaxis) · Reglamento (UE) 2019/6 (documentación adicional de los antimicrobianos) · Reglamento (UE) 2019/6 (definiciones de metafilaxis y profilaxis; uso de antimicrobianos) · Reglamento (UE) 2019/4, sobre piensos medicamentosos (prohibición de la profilaxis con antimicrobianos) · Real Decreto 666/2023, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios (prescripción metafiláctica) · Guía EMA/CVMP/627/2001-Rev.1 (metafilaxis).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 A — FLOXPRIM (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 A (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+FLOXPRIM 100 mg/ml solución inyectable para <b>bovino y porcino</b>, de <b>enrofloxacino</b>, autorizado en España y Portugal desde <b>2011</b> por procedimiento descentralizado. Su expediente incluye <b>los ensayos clínicos realizados en las dos especies de destino</b>. <b>P2:</b> ¿mediante qué clase o clases de solicitud ha podido autorizarse, y por qué?</div>
+<div class="ans">
+<h4>P2 · Clases de solicitud posibles para FLOXPRIM</h4>
+<p>Las clases de solicitud se distinguen por <b>cómo se acreditan la seguridad y la eficacia</b>: unas lo hacen con ensayos propios y otras los sustituyen por la bioequivalencia con un medicamento de referencia, por bibliografía o por la documentación de otro medicamento ya autorizado. El expediente de FLOXPRIM incluye <b>ensayos clínicos propios en bovino y en porcino</b>, así que solo encajan las clases que exigen aportarlos. La autorización de 2011 se rigió por la Directiva 2001/82/CE, que ya preveía las mismas clases que hoy recoge el Reglamento (UE) 2019/6.</p>
+<ul>
+<li><b>Solicitud completa: posible.</b> Aporta con datos propios los resultados de las pruebas farmacéuticas, de inocuidad y de estudio de residuos, y preclínicas y clínicas. Un expediente con ensayos clínicos en las dos especies de destino encaja en ella.</li>
+<li><b>Solicitud híbrida: posible.</b> El enrofloxacino no es un principio activo nuevo: tiene límites máximos de residuos en bovinos, ovinos, caprinos y otras especies, y la Agencia Europea de Medicamentos lo cita entre los antibióticos autorizados para uso veterinario en la Unión. FLOXPRIM pudo apoyarse en un medicamento de referencia y aportar los ensayos preclínicos o clínicos adecuados, porque la directiva los exige cuando el medicamento no cumple la definición de genérico, cuando la bioequivalencia no puede demostrarse con estudios de biodisponibilidad o cuando cambian, respecto al de referencia, las indicaciones, la dosificación, la forma farmacéutica o la vía de administración. Sería el caso si, por ejemplo, la mastitis colibacilar no figurase entre las indicaciones del medicamento de referencia.</li>
+</ul>
+<p>Las demás clases no explican el expediente:</p>
+<ul>
+<li><b>Genérico.</b> No está obligado a presentar las pruebas de inocuidad y residuos ni los ensayos preclínicos y clínicos: le basta demostrar la bioequivalencia con un medicamento de referencia autorizado desde hace 8 años como mínimo.</li>
+<li><b>Uso veterinario bien establecido.</b> Sustituye esas pruebas y ensayos por documentación bibliográfico-científica, con al menos 10 años de uso en la Comunidad. La directiva solo contempla ensayos clínicos nuevos en esta vía para extender la autorización a otra especie productora de alimentos, no para las dos especies de la solicitud.</li>
+<li><b>Combinación de principios activos.</b> FLOXPRIM tiene un solo principio activo.</li>
+<li><b>Consentimiento informado.</b> Remite a la documentación de un medicamento ya autorizado de igual composición y forma farmacéutica, sin ensayos propios.</li>
+</ul>
+<p>FLOXPRIM pudo autorizarse, por tanto, por <b>solicitud completa o por solicitud híbrida</b>. El enunciado no da el dato que separa las dos, que es si el titular se apoyó en un medicamento de referencia. Con el Reglamento (UE) 2019/6 las dos vías se mantienen: la solicitud con la documentación técnica completa y la del medicamento veterinario híbrido.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/82/CE, por la que se establece un código comunitario sobre medicamentos veterinarios (solicitud completa; genérico e híbrido; uso veterinario bien establecido; combinación de principios activos; consentimiento) · Reglamento (UE) 2019/6, sobre medicamentos veterinarios (datos de la solicitud; genéricos e híbridos) · Reglamento (UE) 37/2010 (límites máximos de residuos del enrofloxacino) · Categorización de los antibióticos en la Unión Europea, EMA/CVMP/CHMP/682198/2017 (sustancias autorizadas para uso veterinario).</div>
+</div>
+
+<h2 class="part-title">Check inverso de cobertura del modelo</h2>
+<div class="part-intro">
+Cada pregunta viva se contrasta con el modelo vigente (2.973 palabras de cuerpo, más seis anexos):
+las <b>21 prioritarias son respondibles</b> con él. Los ejes que las sostienen: definición y reglas de
+equivalencia, protección de datos humana y veterinaria, criterio de aceptación con sus dos modulaciones,
+características que se investigan, las tres vías de bioexención, los estudios de liberación modificada y
+retardada, y el enfoque de la acción local.
+</div>
+<table class="via-table">
+<tr><th>Pregunta</th><th>Dónde la cubre el modelo</th></tr>
+<tr><td><code>2022·MedVet·63</code>, <code>2022A·MedVet·57</code>, <code>2023·MedVet·64</code></td><td>Apartado 1, lista de plazos de protección de la documentación técnica</td></tr>
+<tr><td>EJ4 <code>2022·MedVet·P5</code></td><td>Apartado 1, plazos del Reglamento veterinario y su prolongación, y anexo IV, añadido el 13-10-2026, para el régimen de las referencias autorizadas antes de 2022</td></tr>
+<tr><td><code>2024·EvalCli·86</code></td><td>Apartado 1, definición y dos reglas de equivalencia</td></tr>
+<tr><td><code>2023·EvalCli·86</code>, <code>2022·MedVet·92</code>, <code>2022A·EvalCli·81</code></td><td>Apartado 2, criterio de aceptación y alta variabilidad sobre la Cmax de la referencia</td></tr>
+<tr><td><code>2023·Insp·115</code></td><td>Apartado 2, características que se investigan</td></tr>
+<tr><td><code>2022·EvalCli·74</code>, <code>2023·Quim·69</code>, <code>2024·Quim·72</code>, <code>2022A·EvalCli·75</code>, <code>2025·Garantias·59</code>, <code>2024·MedVet·89</code>, <code></code></td><td>Apartado 3, bioexención por clasificación biofarmacéutica y engarce veterinario</td></tr>
+<tr><td><code>2022·Quim·72</code></td><td>Apartado 3, factor de similitud y liberación muy rápida</td></tr>
+<tr><td><code>2023·EvalCli·87</code>, <code>2024·EvalCli·87</code>, <code>2022·EvalCli·86</code>, <code>2022A·EvalCli·76</code>, <code>2022A·EvalCli·82</code></td><td>Apartado 4, estudios y parámetros de liberación modificada y retardada</td></tr>
+</table>
+<div class="part-intro">
+<b>Las dos secundarias no son respondibles</b> y se dejan fuera por sustitución:
+<code>2024·Quim·82</code> pide la especificación de disolución del documento de reflexión sobre productos
+sólidos orales de liberación inmediata, y <code>2023·Insp·94</code> —anulada— las ventajas de la liberación
+controlada. Ambas son tecnología farmacéutica; entrarían a costa de material preguntado con más frecuencia.
+</div>
+<h2 class="part-title">Lagunas detectadas en otros temas</h2>
+<div class="part-intro">
+Del reparto salen <b>tres preguntas veterinarias sin dueño</b> en la colección, todas sobre tipos de
+solicitud y autorización del Reglamento veterinario: <code>2022·MedVet·61</code> (consentimiento informado),
+<code>2023·MedVet·63</code> (comercio limitado no es un tipo de solicitud) y <code>2024·MedVet·59</code>
+(genéricos de antimicrobianos). Desde el 13-10-2026 los tipos de solicitud del Reglamento veterinario se desarrollan en el
+apartado 3.6 del tema 22, que es su dueño por título.
+</div>
+<h2 class="part-title">Nota de revisión (13-10-2026)</h2>
+<div class="part-intro">
+Se añade la respuesta a la P5 del caso 2022 de medicamentos veterinarios (SYNTRAMINK D y SYNTRALEUTIN), que la página del cuarto ejercicio daba como sin respuesta. Para que el modelo la cubra se añade el <b>anexo IV</b>, sobre los medicamentos veterinarios de referencia autorizados antes de 2022, con cinco tarjetas nuevas (77 a 81). El cuerpo no cambia. Copias previas con el sufijo <code>.pre-anexoIVtransit-20261013</code>.
+</div>
+<h2 class="part-title">Nota de revisión (01-09-2026)</h2>
+<div class="part-intro">
+Informe rehecho conforme a <code>ETGOA/INFORME_EJ1_EJ4.md</code>. Cambios: se añade el mapa de ejes de
+apertura; se declara el barrido por ámbito con sus términos y aciertos; se incorpora la tabla de reparto por
+tema; entran <b>nueve preguntas</b> que el barrido anterior no había triado —tres veterinarias sobre la
+protección de la documentación técnica, cuatro de la convocatoria 2022A y dos de inspección—; salen las dos
+tarjetas que el triaje marca descartadas por el juicio de ámbito, <code>2022·Insp·90</code> y
+<code>2024·Quim·109</code>; y se suprime la sección duplicada que repetía diez tarjetas ya listadas.
+</div>
+
+<div class="fuentes">
+<h3>Fuentes (legislación y guías, verificadas contra copia local)</h3>
+<ul>
+<li>Texto refundido de la Ley de garantías y uso racional de los medicamentos (TRLGURMPS) — Real Decreto Legislativo 1/2015 · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-8343" target="_blank">BOE-A-2015-8343</a></li>
+<li>Reglamento (UE) 2019/6 sobre medicamentos veterinarios · <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" target="_blank">CELEX 02019R0006</a></li>
+<li>Guideline on the investigation of bioequivalence — EMA (CPMP/EWP/QWP/1401/98 Rev.1) · <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-investigation-bioequivalence-rev1_en.pdf" target="_blank">EMA</a></li>
+<li>ICH M9 — Biopharmaceutics Classification System-based biowaivers · <a href="https://www.ema.europa.eu/en/ich-m9-biopharmaceutics-classification-system-based-biowaivers-scientific-guideline" target="_blank">EMA/ICH</a></li>
+<li>Guideline on the pharmacokinetic and clinical evaluation of modified release dosage forms — EMA (EMA/CHMP/EWP/280/96 Rev.1) · <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-pharmacokinetic-and-clinical-evaluation-modified-release-dosage-forms_en.pdf" target="_blank">EMA</a></li>
+<li>VICH GL52 — Bioequivalence: blood level bioequivalence study · <a href="https://www.ema.europa.eu/en/vich-gl52-bioequivalence-blood-level-bioequivalence-study-scientific-guideline" target="_blank">EMA/VICH</a></li>
+</ul>
+<p style="color:#64748b;margin-top:6px">Las respuestas correctas de las preguntas EJ1 proceden de la plantilla definitiva oficial de cada convocatoria (2022–2025); el año se muestra en cada tarjeta para detectar normativa modificada posteriormente.</p>
+</div>
+<p class="footer">Informe de examen · Tema 31 ETGOA · Tercer ejercicio · Genéricos y bioequivalencia (liberación inmediata, bioexenciones, liberación modificada y acción local)</p>
+<script>
+function ans31(btn){
+  var card=btn.closest('.quiz-card'); var correct=card.dataset.correct;
+  var btns=card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){b.disabled=true;});
+  if(btn.dataset.opt===correct){ btn.classList.add('correct'); btn.innerHTML+='  ✓ Correcto'; }
+  else { btn.classList.add('wrong');
+    btns.forEach(function(b){ if(b.dataset.opt===correct) b.classList.add('revealed'); }); }
+}
+function reset31(btn){
+  var card=btn.closest('.quiz-card');
+  card.querySelectorAll('.quiz-opts button').forEach(function(b){
+    b.disabled=false; b.classList.remove('correct','wrong','revealed');
+    b.innerHTML=b.dataset.opt+') '+b.getAttribute('data-label');
+  });
+}
+document.querySelectorAll('.quiz-opts button').forEach(function(b){
+  var t=b.innerHTML; b.setAttribute('data-label', t.replace(/^[A-E]\) /,''));
+});
+</script>
+</body></html>

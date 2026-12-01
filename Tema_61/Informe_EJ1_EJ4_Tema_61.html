@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 61 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 61 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Farmacovigilancia veterinaria: Detección de señales: concepto, características y métodos de análisis. Comunicación en farmacovigilancia veterinaria.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 · primer tiempo (tema nuevo) · Área: Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del EJ1</b> que miden el tema, como <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separadas del ruido léxico; y levanta el <b>mapa del EJ4</b>: qué sub-preguntas de cada caso tocan el tema. Se ha escrito <b>antes</b> de redactar el modelo, porque el tema es nuevo y de este análisis sale el plan de contenido. El modelo de respuesta del cuarto ejercicio y el control de cobertura se cerraron en el segundo tiempo, sobre el modelo ya verificado.</p>
+<div class="note"><b>Construcción en dos tiempos.</b> Partes 0, 1 y 2 escritas el 3 de septiembre de 2026, como salida de la fase 0. Partes 3 y 5 cerradas el mismo día sobre el modelo ya verificado.</div>
+
+<h2 class="sec">0 · Los tres ejes que el tema puede preguntar</h2>
+<p>El título tiene dos apartados y el primero nombra tres objetos, de los que dos se comportan como ejes distintos: qué <i>es</i> una señal y cómo se <i>analiza</i>. Toda pregunta cae en uno de estos ejes, más la tarjeta de conceptos transversales.</p>
+<div class="grid">
+<div class="card b"><h4>① Concepto y características de la señal</h4>Definición del <b>Reglamento de Ejecución (UE) 2021/1281</b>: información de una o varias fuentes que sugiere una <span class="hl">asociación causal potencialmente nueva</span> o un <span class="hl">nuevo aspecto de una conocida</span>, verosímil como para justificar investigar la causalidad. Qué cuenta como «nuevo aspecto» (frecuencia, distribución, duración, gravedad, desenlace); alcance de la señal (principio activo, medicamento, clase); regla orientativa de <span class="hl2">3 casos</span> con término VeDDRA de importancia médica y <span class="hl2">5 casos</span> con los demás; una sola notificación puede bastar.</div>
+<div class="card p"><h4>② Métodos de análisis</h4>Fuentes de datos y <b>fases</b>: detección, priorización, validación, evaluación y recomendación de acción. Revisión individual frente a <b>análisis estadístico</b>: medidas de desproporcionalidad (<span class="hl">ROR</span>, PRR, componente de información, media geométrica empírica de Bayes), umbral por <span class="hl">límite inferior del intervalo de confianza</span> y por número de casos, cuadros de mando de la base de la Unión, cálculo de incidencia. Priorización: <span class="hl2">problema de seguridad emergente</span>, términos de importancia médica, criterios restantes. Desenlaces: señal <b>refutada</b>, seguimiento estrecho, estudio de supervisión posterior a la comercialización.</div>
+<div class="card t"><h4>③ Comunicación en farmacovigilancia veterinaria</h4>Principios del módulo de comunicación de las <b>Buenas Prácticas de Farmacovigilancia Veterinarias</b>: objetivos, momento, claridad, público destinatario y multiplicadores, herramientas. <span class="hl">Comunicación directa a los profesionales de la sanidad animal</span> acordada con la autoridad antes de difundirse; boletines, webs, prensa, documentos de línea común. <b>Plan de comunicación global</b> obligatorio para el titular y plan específico por asunto; medición de la eficacia. Aviso <span class="hl2">previo o simultáneo</span> entre titular y autoridad ante cualquier anuncio público.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Plazos que ordenan el ciclo: <span class="hl3">3 días hábiles</span> el problema de seguridad emergente, <span class="hl3">30 días</span> el cambio de la relación beneficio-riesgo y el registro de cada sospecha, <span class="hl3">una vez al año</span> la conclusión y el análisis de detección. Reparto de papeles: titular, autoridades nacionales, Agencia Europea de Medicamentos, Comisión. Plano español: base <b>VIGIA-VET</b> frente a la base de la Unión, Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios y Comité de Seguridad de Medicamentos Veterinarios.</div>
+</div>
+
+<h2 class="sec">1 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el tema, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo y se revela la correcta. Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible.</p>
+<p class="legend"><b>Calibración del barrido por ámbito.</b> Términos usados sobre los dos corpus: <code>deteccion de senales</code>, <code>gestion de senales</code>, <code>farmacovigilancia veterinaria</code>, <code>VedDRA</code>, <code>desproporcionalidad</code>, <code>VIGIA-VET</code>, <code>VIGIAVET</code>, <code>Tarjeta Verde</code>, <code>NotificaVet</code>, <code>acontecimiento adverso</code>, <code>acontecimientos adversos</code>, <code>senal de farmacovigilancia</code>, <code>senales de farmacovigilancia</code>, <code>SEFV-VET</code> y <code>medicamentos veterinarios</code>. <b>228 aciertos</b>, de los que 183 los dispara únicamente <code>medicamentos veterinarios</code> y corresponden a autorización, calidad, prescripción o residuos. El extractor por tema añadió 40 candidatas del primer ejercicio y 7 casos del cuarto. <b>Tampoco entran las preguntas del área de Farmacovigilancia</b>: describen medicamentos de uso humano y pasan a la tabla de reparto.</p>
+<h3>Eje ① · Concepto y características de la señal</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q86 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la detección de señales en farmacovigilancia veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cuando una comunidad autónoma considere que una señal constituye un problema inminente de salud pública, adoptará las medidas pertinentes y posteriormente, lo comunicará a la AEMPS</button>
+<button onclick="qz(this)">B) La responsabilidad de evaluar periódicamente la información contenida en VIGIA-VET y UPhD con el fin de identificar señales es exclusiva de los técnicos de las comunidades autónomas</button>
+<button data-correct="1" onclick="qz(this)">C) Habitualmente se requiere más de una notificación para generar una señal, dependiendo de la frecuencia del acontecimiento y de la calidad de la información. No obstante, una sola notificación puede significar una señal</button>
+<button onclick="qz(this)">D) Las señales generadas se deben discutir en el Comité de eficacia de medicamentos veterinarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Año de la especialidad ya fusionada. Toca a la vez el umbral de casos, el reparto de papeles en España y las bases donde se buscan las señales.</div>
+</div>
+<h3>Eje ② · Métodos de análisis</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q78 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la gestión de señales de farmacovigilancia veterinaria, indique cuál de las siguientes opciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los titulares de autorizaciones de comercialización no deberán tener en cuenta los datos de las ventas</button>
+<button onclick="qz(this)">B) Los datos científicos basados en la literatura científica no se incluyen en el proceso de gestión de señales</button>
+<button onclick="qz(this)">C) El titular de la autorización de comercialización está obligado a registrar al menos una vez cada tres años los resultados del proceso de gestión de señales</button>
+<button data-correct="1" onclick="qz(this)">D) Los cambios en la relación beneficio-riesgo detectados se notificarán sin demora, y a más tardar en un plazo de treinta días, a las autoridades competentes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Combina tres reglas del proceso veterinario: datos de ventas, literatura científica y plazo de notificación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q71 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el proceso de gestión de señales de farmacovigilancia veterinaria, cuál de las siguientes opciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El titular de la autorización de comercialización tendrá en cuenta los datos de ventas de su medicamento</button>
+<button onclick="qz(this)">B) Intenta detectar rápidamente riesgos para la salud pública debidos al uso de medicamentos de uso humano</button>
+<button onclick="qz(this)">C) Solo analiza los signos incluidos en la lista de términos de importancia médica</button>
+<button onclick="qz(this)">D) No tiene en cuenta para su análisis el uso fuera de la autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Los datos de ventas entran en el proceso; el uso fuera de autorización también.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q79 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo al Reglamento (UE) 2019/6, cuál de los siguientes enunciados respecto al proceso de gestión de señales es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las autoridades competentes y la EMA podrán decidir la realización de un proceso de gestión de señales específico para un determinado medicamento veterinario o un grupo de medicamentos veterinarios</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización registrará, al menos una vez al año, todos los resultados del proceso de gestión de señales</button>
+<button onclick="qz(this)">C) Es un proceso dirigido a realizar un seguimiento activo de los datos de farmacovigilancia de los medicamentos veterinarios, y determinar si hay algún cambio de la relación beneficio- riesgo</button>
+<button data-correct="1" onclick="qz(this)">D) Los titulares de autorizaciones de comercialización notificarán en un plazo de quince días un cambio de la relación beneficio-riesgo o un nuevo riesgo detectado tras un proceso de gestión de señales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Contrapone el registro anual con el plazo de notificación del cambio de la relación beneficio-riesgo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q80 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la detección de señales en farmacovigilancia, una señal podría ser refutada cuando:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los acontecimientos adversos observados sean consecuencia de una enfermedad subyacente del animal</button>
+<button onclick="qz(this)">B) Haya un aumento en la incidencia de acontecimientos adversos</button>
+<button onclick="qz(this)">C) Haya un aumento en la frecuencia de acontecimientos adversos</button>
+<button onclick="qz(this)">D) Haya una relación causal entre los acontecimientos adversos y el medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Desenlace de la evaluación: cuándo se refuta una señal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q70 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las medidas reguladoras adoptadas por la Agencia Española de Medicamentos y Productos Sanitarios por razones de farmacovigilancia veterinaria, indique cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Deberá solicitar informe preceptivo al Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) Podrá restringir las condiciones de la autorización de comercialización del medicamento veterinario en lo referente a la prescripción</button>
+<button onclick="qz(this)">C) Podrá restringir las condiciones de la autorización de comercialización del medicamento veterinario en lo referente a las condiciones de uso</button>
+<button onclick="qz(this)">D) El titular de la autorización de comercialización dispondrá de un plazo de 30 días para presentar la correspondiente solicitud de modificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Qué ocurre después de la señal: medidas reguladoras y plazo del titular. La organización del sistema español pertenece al tema 60.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q54 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes competencias corresponde al Comité de Medicamentos Veterinarios de la AEMPS:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El asesoramiento técnico y científico en todo lo relativo a las actividades de evaluación y autorización de medicamentos veterinarios, garantizando la objetividad e imparcialidad en la actuación administrativa</button>
+<button onclick="qz(this)">B) El asesoramiento técnico y científico en materia de seguridad de los medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Unificar los criterios de funcionamiento y evaluar las señales a medicamentos veterinarios detectadas por el Sistema Español de Farmacovigilancia de Medicamentos Veterinarios</button>
+<button onclick="qz(this)">D) Promocionar y favorecer la disponibilidad de medicamentos veterinarios para todas las especies donde se produzca un vacío terapéutico y/o no se dispongan de medicamentos para tratar determinadas enfermedades</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El distractor reparte la evaluación de señales entre los comités de la Agencia Española de Medicamentos y Productos Sanitarios.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q75 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el proceso de gestión de señales de farmacovigilancia veterinaria, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Intenta detectar rápidamente nuevos riesgos para la sanidad animal</button>
+<button onclick="qz(this)">B) Intenta detectar rápidamente riesgos para la salud pública debidos al uso de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Analiza datos de desproporción en la aparición de signos en las bases de datos de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) Solo analiza los casos ocurridos en la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q74 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuando la Agencia Española de Medicamentos y Productos Sanitarios adopta una medida reguladora en nuestro país por razones de farmacovigilancia veterinaria, ¿a quién NO está obligado a comunicárselo?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) A la persona responsable de los animales que sufrieron la reacción adversa</button>
+<button onclick="qz(this)">B) A la Agencia Europea de Medicamentos</button>
+<button onclick="qz(this)">C) A la organización colegial veterinaria española</button>
+<button onclick="qz(this)">D) Al Ministerio de Agricultura, Pesca y Alimentación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Comunicación en farmacovigilancia veterinaria</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q79 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las responsabilidades de la Agencia Europea de Medicamentos (EMA) en materia de farmacovigilancia, indique cuál de estas opciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Establecer los procedimientos necesarios para evaluar los resultados del proceso de gestión de señales registrados en la base de datos de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">B) Hacer pública toda la información importante sobre acontecimientos adversos relacionados con el uso de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Imponer requisitos específicos a los profesionales sanitarios en lo que respecta a la comunicación de acontecimientos adversos</button>
+<button onclick="qz(this)">D) Comprobar, mediante controles e inspecciones, que los titulares de una autorización de comercialización cumplen los requisitos de farmacovigilancia establecidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La respuesta correcta es el deber de hacer pública la información importante sobre acontecimientos adversos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q81 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las funciones de la Agencia Europea de Medicamentos (EMA) en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Establecerá los procedimientos necesarios para evaluar las sospechas de acontecimientos adversos de las que haya sido informada en relación con los medicamentos veterinarios autorizados por el procedimiento centralizado, y recomendará medidas de gestión de los riesgos a la Comisión</button>
+<button onclick="qz(this)">B) En colaboración con los Estados miembros, creará y mantendrá una base de datos de farmacovigilancia de la Unión a efectos de la comunicación y el registro de las sospechas de los acontecimientos adversos mencionados</button>
+<button data-correct="1" onclick="qz(this)">C) Podrá organizar reuniones o una red de grupos de veterinarios u otros profesionales sanitarios sin que haya una necesidad específica para analizar datos específicos de farmacovigilancia</button>
+<button onclick="qz(this)">D) Podrá solicitar al titular de una autorización de comercialización de medicamentos veterinarios autorizados por el procedimiento centralizado que realice estudios de supervisión posteriores a la comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Mismo reparto visto por el lado falso: la red de veterinarios exige una necesidad específica.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q72 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes funciones NO corresponde desempeñar a la Agencia Europea de Medicamentos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Garantizar que los Estados miembros evalúan los informes periódicos de seguridad de los medicamentos autorizados por procedimiento estrictamente nacional en unos tiempos determinados</button>
+<button onclick="qz(this)">B) Coordinar el control del cumplimiento de las obligaciones en materia de farmacovigilancia</button>
+<button onclick="qz(this)">C) Garantizar que la información disponible en la base de datos de farmacovigilancia veterinaria de la Unión sea accesible</button>
+<button onclick="qz(this)">D) Desarrollar una base de datos de farmacovigilancia veterinaria de la Unión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Accesibilidad de la base de datos de farmacovigilancia de la Unión como obligación de transparencia.</div>
+</div>
+</div>
+<h3>Tabla de reparto por tema de las preguntas descartadas</h3>
+<p>Cada pregunta que el barrido trajo y que no entra aquí se anota con el tema dueño y con el veredicto sobre si aquel modelo la cubre.</p>
+<table>
+<tr><th>Pregunta</th><th>De qué trata</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th></tr>
+<tr><td>2022·MedVet·Q75 · 2024·MedVet·Q76</td><td>Agentes del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2023·MedVet·Q75 · 2025·Garantias·Q85</td><td>Objetivos de la farmacovigilancia veterinaria</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2025·Garantias·Q87</td><td>Definición del sistema español</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2022·MedVet·Q77 · 2023·MedVet·Q80</td><td>Qué sospechas son objeto de notificación</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2022·MedVet·Q76 · 2023·MedVet·Q76 · 2022A·MedVet·Q68</td><td>Fuentes de información en farmacovigilancia veterinaria</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2023·MedVet·Q78 · 2024·MedVet·Q77 · 2024·MedVet·Q79</td><td>Notificación de acontecimientos adversos, plazos y formularios</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2022A·MedVet·Q59</td><td>Actividades de información de la Agencia Española de Medicamentos y Productos Sanitarios: nomenclátor, boletines y actas en su web</td><td>60</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2022A·MedVet·Q67 · 2022A·MedVet·Q69</td><td>Obligaciones del titular y tareas de la persona cualificada</td><td>62</td><td>sí (apartado de consideraciones veterinarias)</td></tr>
+<tr><td>2022·EvalCli·Q80 · 2024·FV·Q64 · 2022A·FV·Q63</td><td>Quién valida, prioriza y evalúa la señal en el carril humano</td><td>57</td><td>sí</td></tr>
+<tr><td>2023·FV·Q77</td><td>Cartas de seguridad a profesionales sanitarios en el carril humano</td><td>62</td><td><span class="tag gap">no: el modelo cita el módulo XV pero no desarrolla la carta</span></td></tr>
+<tr><td>2024·FV·Q57 · 2023·FV·Q51 · 2022·FV·Q57</td><td>Farmacovigilancia humana según el Real Decreto 577/2013</td><td>57</td><td>sí</td></tr>
+<tr><td>2022A·FV·Q76 · 2024·FV·Q100 · 2024·FV·Q69</td><td>Planes de gestión de riesgos y estudios posautorización humanos</td><td>59 y 62</td><td>sí</td></tr>
+<tr><td>2022A·Insp·Q118 · 2022·Insp·Q113 · 2022·Insp·Q129 · 2024·Insp·Q94</td><td>Inspecciones de farmacovigilancia</td><td>62</td><td>sí</td></tr>
+<tr><td>2025·Garantias·Q67</td><td>Evaluación del riesgo para el usuario de medicamentos veterinarios</td><td>41</td><td><span class="tag gap">sin modelo</span></td></tr>
+<tr><td>2022·FV·Q84 · 2022·FV·Q75 · 2023·FV·Q83 · 2024·FV·Q72</td><td>Acontecimientos adversos en desarrollo clínico y en vacunas humanas</td><td>58 y 64</td><td>sí</td></tr>
+<tr><td>2022A·FV·Q61 · 2022·FV·Q66</td><td>Definición de señal en el carril humano</td><td>58</td><td>sí (también la define el tema 57)</td></tr>
+<tr><td>2022·FV·Q65</td><td>Fase de detección en la gestión de señales de la guía europea de uso humano</td><td>58</td><td>sí</td></tr>
+<tr><td>2023·FV·Q64</td><td>Fases de la gestión de señales en el carril humano</td><td>58</td><td><span class="tag gap">parcial: recoge detección, validación, confirmación y priorización, sin enumerar las fases de la guía</span></td></tr>
+<tr><td>2023·FV·Q62</td><td>Métodos cuantitativos de detección de señales en el carril humano</td><td>58 y 63</td><td><span class="tag gap">parcial: solo la razón de posibilidades de notificación; faltan la razón de notificación proporcional y el componente de información</span></td></tr>
+<tr><td>2022·ProdSan·Q85 · 2022·ProdSan·Q55 · 2023·Insp·Q113 · 2022A·Insp·Q108 · 2022A·Insp·Q68 · 2022·MedBio·Q90 · 2023·EvalCli·Q115 · 2023·Quim·Q113</td><td>Ruido léxico: el buscador las trae por el verbo «señale» del enunciado</td><td>—</td><td>—</td></tr>
+</table>
+
+<h2 class="sec">2 · Cuarto ejercicio (EJ4): dónde aparece el tema</h2>
+<p>Los casos prácticos son integrados y el tema ocupa solo algunas sub-preguntas. En el área de Medicamentos Veterinarios el tema entra por la vía de las actuaciones del titular ante una sospecha ya recibida y de los comités que evalúan la señal.</p>
+<div class="case-head"><h3>2022 · Medicamentos Veterinarios · caso SYNTRA</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td>P9</td><td>Actuaciones de farmacovigilancia del titular ante abscesos en el punto de inyección, y cómo llevarlas a cabo</td><td><span class="tag core">EJE ②</span></td></tr>
+<tr><td>P10</td><td>Actuaciones de la Agencia Española de Medicamentos y Productos Sanitarios: medidas de oficio y cautelares</td><td>parcial · temas 21 y 60</td></tr>
+<tr><td>P1 a P8</td><td>Procedimientos, protección de documentación, modificaciones y cascada: temas 21, 23, 25 y 26</td><td>—</td></tr>
+</table>
+<div class="case-head"><h3>2022 acceso A · Medicamentos Veterinarios · caso PRIMUN</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<table>
+<tr><th>Sub-pregunta</th><th>Qué pide</th><th>Eje</th></tr>
+<tr><td>P6</td><td>Actuaciones del titular una vez que el ganadero le comunica signos cutáneos y dificultad respiratoria</td><td><span class="tag core">EJE ②</span></td></tr>
+<tr><td>P7</td><td>Qué tipo de acontecimiento adverso es el aumento de mastitis colibacilares y cómo actuaría el titular</td><td>parcial · tipología en el tema 60</td></tr>
+<tr><td>P10</td><td>Qué comités de apoyo al departamento son competentes en cada supuesto</td><td><span class="tag core">EJE ③</span></td></tr>
+<tr><td>P1 a P5, P8, P9</td><td>Procedimientos, calidad, cascada y obligaciones del veterinario: temas 21, 23 y 60</td><td>—</td></tr>
+</table>
+<div class="note"><b>Casos del área de Farmacovigilancia.</b> Los cuartos ejercicios de Farmacovigilancia de 2022 (farmacitinib), 2022A (Neurodeprín) y 2023 (epileptol) describen medicamentos de uso humano. Sus sub-preguntas sobre desproporcionalidad, causalidad, priorización y comunicación pertenecen a los temas 57, 58, 59, 62 y 63, y no se resuelven aquí.</div>
+<div class="note"><b>Casos sin materia del tema.</b> Los cuartos ejercicios de Medicamentos Veterinarios de 2023 y 2024 tocan la farmacovigilancia solo por la obligación de notificar y su plazo (2023 P9 y 2024 P5), que pertenece al tema 60.</div>
+
+<h2 class="sec">3 · Modelo de respuesta del cuarto ejercicio</h2>
+<p>Se resuelven las sub-preguntas que la parte 2 atribuye al tema, todas del área de Medicamentos Veterinarios.</p>
+<div class="case-head"><h3>2022 · Medicamentos Veterinarios · P9</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>SYNTRA, titular y fabricante de vacunas, comercializa <b>SYNTRAMINK D</b>, vacuna frente al moquillo canino para perro y visón. Durante tres meses de uso en condiciones normales, varias clínicas españolas detectan <b>abscesos en el punto de inyección en perros</b>, signo que no figura en el resumen de las características del medicamento y que nunca antes se había observado. Se pregunta qué actuaciones de farmacovigilancia debe llevar a cabo el titular y cómo.</div>
+<div class="ans">
+<h4>P9 · Actuaciones de farmacovigilancia del titular ante los abscesos en el punto de inyección</h4>
+<p>Los abscesos en el punto de inyección son una <b>reacción desfavorable y no intencionada</b> a un medicamento veterinario, el primero de los supuestos notificables. Su naturaleza no es coherente con la ficha técnica, de modo que es además una <b>reacción adversa inesperada</b>, y habrá que valorar si algún caso alcanza la condición de grave. El titular actúa a través de su sistema de farmacovigilancia, descrito en el archivo maestro, con una sola persona cualificada por archivo:</p>
+<ul>
+<li><b>Registro.</b> Cada sospecha comunicada se registra en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción. El registro incluye como mínimo un notificador identificable, los animales afectados, el medicamento y la descripción del acontecimiento, codificados con normas internacionales.</li>
+<li><b>Seguimiento.</b> El titular solicita la información que falte para investigar los casos, incluidos los resultados de las pruebas diagnósticas.</li>
+<li><b>Gestión de señales.</b> Detección, priorización, validación y evaluación. La señal se valida porque hay asociación temporal, los casos no son duplicados y el signo no figura en la información del medicamento. La evaluación es acumulativa, con todos los casos previos y los términos relacionados, la coherencia entre casos y la incidencia estimada a partir de los datos de ventas.</li>
+<li><b>Problema emergente.</b> Si la información puede requerir una acción reguladora urgente, se comunica a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Notificación del resultado.</b> Un riesgo nuevo o un cambio de la relación beneficio-riesgo se notifica sin demora y a más tardar en treinta días.</li>
+<li><b>Modificación.</b> El titular solicita sin dilación indebida la modificación de los términos de la autorización para incorporar los abscesos al resumen de las características y al prospecto.</li>
+<li><b>Comunicación.</b> El titular no puede hacer anuncios públicos sobre farmacovigilancia sin avisar antes o a la vez a la autoridad.</li>
+<li><b>Documentación.</b> El resultado se registra, con el razonamiento listo para la inspección, y entra en la conclusión anual sobre la relación beneficio-riesgo.</li>
+</ul>
+<p>La evaluación clínica de los casos se contrasta con los datos de tolerancia local del expediente: en las vacunas, el punto de inyección se examina por inspección y palpación durante al menos catorce días tras cada administración, y la observación se prolonga hasta la resolución de la lesión.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (supuestos notificables, registro de sospechas, sistema de farmacovigilancia y gestión de señales) · Reglamento de Ejecución (UE) 2021/1281, sobre las buenas prácticas de farmacovigilancia veterinarias (registro, incidencia, gestión de señales y conclusión anual) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (reacción adversa inesperada) · Directriz VICH GL44 sobre la seguridad en la especie de destino de las vacunas veterinarias (examen del punto de inyección).</div>
+</div>
+<p class="legend">P10 del mismo caso (medidas de oficio y cautelares de la Agencia Española de Medicamentos y Productos Sanitarios) se apoya en el resultado de este proceso, pero su contenido pertenece a los temas 21 y 60.</p>
+<div class="case-head"><h3>2022 acceso A · Medicamentos Veterinarios · P6 y P10</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>FLOXPRIM 100 mg/ml solución inyectable para bovino y porcino (enrofloxacino), autorizado en España y Portugal. En vacuno de carne aparecen inflamaciones y abscesos en el punto de inyección en el <b>15 %</b> de los animales tratados, cuando la ficha los describe «en muy raras ocasiones»; en vacuno lechero aumentan las mastitis colibacilares <b>sin remisión</b> con la pauta recomendada; y el ganadero de la explotación porcina sufre una <b>erupción cutánea que evoluciona a dificultad respiratoria</b>. Se pregunta qué debe hacer el titular al conocer este último hecho (P6) y qué comités de apoyo son competentes (P10).</div>
+<div class="ans">
+<h4>P6 · Actuaciones de farmacovigilancia del titular ante la reacción del ganadero</h4>
+<p>La reacción nociva en una persona expuesta a un medicamento veterinario es una de las sospechas de acontecimiento adverso cuya notificación deben facilitar las autoridades, la Agencia y los titulares, y el ganadero puede comunicarla aunque no sea profesional sanitario. PRIMUM debe:</p>
+<ul>
+<li><b>Registro.</b> Registrar la sospecha en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción, con la información mínima, que comprende un notificador identificable, la persona afectada, el medicamento y la descripción del acontecimiento, codificada con normas internacionales.</li>
+<li><b>Seguimiento.</b> Recabar del notificador la información que falte, algo prioritario en las sospechas de reacciones en personas.</li>
+<li><b>Priorización.</b> Todos los acontecimientos ocurridos en personas se priorizan automáticamente en la gestión de señales de la base de la Unión.</li>
+<li><b>Problema emergente.</b> Si la información puede exigir una acción reguladora y una comunicación urgentes, comunicarla a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Evaluación.</b> Revisar de forma acumulativa todos los casos similares y contrastarlos con la evaluación de seguridad del usuario del expediente: el ganadero es un usuario profesional, expuesto por vía cutánea o por autoinyección.</li>
+<li><b>Resultado y modificación.</b> Si se detecta un riesgo nuevo o un cambio de la relación beneficio-riesgo, notificarlo en treinta días y solicitar la modificación de las precauciones especiales que debe tomar la persona que administre el medicamento.</li>
+<li><b>Comunicación.</b> Toda comunicación pública sobre farmacovigilancia requiere aviso previo o simultáneo a la Agencia Española de Medicamentos y Productos Sanitarios.</li>
+</ul>
+<p>La advertencia revisada informa del riesgo, de la exposición que debe evitarse, de cómo evitarla y de qué hacer si se produce, por ejemplo acudir al médico con el prospecto o la etiqueta si aparece una erupción cutánea. Según la gravedad, caben otras opciones de control del riesgo, como excluir a los grupos de riesgo, entre ellos las personas sensibilizadas, o restringir los métodos de aplicación.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (sospechas notificables, registro, gestión de señales y resumen de las características) · Reglamento de Ejecución (UE) 2021/1281 (registro y codificación) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales (priorización y problema emergente) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (notificadores y seguimiento) · Guía EMA/CVMP/543/03-Rev.1 sobre la seguridad del usuario de los medicamentos veterinarios (vías de exposición, advertencias y opciones de control).</div>
+<h4>Respuesta a P10</h4>
+<ul>
+<li><b>Comité Técnico del Sistema Español.</b> Unifica los criterios de funcionamiento y <b>evalúa las señales</b> detectadas por el Sistema; le corresponden por tanto las tres señales del caso: el exceso de abscesos sobre la frecuencia descrita, la sospecha de falta de eficacia en las mastitis y la reacción en la persona expuesta.</li>
+<li><b>Comité de Seguridad de Medicamentos Veterinarios.</b> Suprimido por el Estatuto de la AEMPS de 2026, que integró sus funciones en el Comité Técnico. Ese Comité Técnico es hoy el órgano de asesoramiento técnico y científico en seguridad de los medicamentos veterinarios, informa preceptivamente en la suspensión o revocación en los supuestos legales, propone a la Agencia estudios de farmacovigilancia y le somete las propuestas relacionadas con los acontecimientos adversos.</li>
+<li><b>Comité de Medicamentos Veterinarios.</b> Asesora en la evaluación y autorización. A solicitud de la persona titular de la Dirección de la Agencia informa las modificaciones de la autorización, como las de calidad y de información del medicamento que plantea el caso, e informa preceptivamente en la suspensión o revocación en los supuestos legales.</li>
+<li><b>Comité de Disponibilidad de Medicamentos Veterinarios.</b> Le corresponde el supuesto del ovino y el caprino: identifica los problemas de disponibilidad por especie e indicación y elabora recomendaciones y propuestas donde hay un vacío terapéutico. El tratamiento concreto de esos animales se resuelve por el uso al margen de los términos de la autorización.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1036/2026, Estatuto de la Agencia Española de Medicamentos y Productos Sanitarios (comités de medicamentos veterinarios) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (Comité Técnico) · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (generación de señales).</div>
+</div>
+
+<h2 class="sec">5 · Control inverso de cobertura del modelo</h2>
+<p>Cada pregunta declarada dentro del ámbito se contrasta con el modelo ya verificado.</p>
+<table>
+<tr><th>Pregunta</th><th>Eje</th><th>Veredicto</th><th>Dónde se responde</th></tr>
+<tr><td>2025·Garantias·Q86</td><td>①</td><td><span class="tag core">cubierta</span></td><td>Apartado 1, masa crítica de casos; apartado 2.6, reparto de papeles y bases</td></tr>
+<tr><td>2022·MedVet·Q78 · 2023·MedVet·Q79</td><td>②</td><td><span class="tag core">cubierta</span></td><td>Apartado 2.5, plazo de treinta días y registro anual; 2.1, datos de ventas y literatura</td></tr>
+<tr><td>2022A·MedVet·Q71</td><td>②</td><td><span class="tag core">cubierta</span></td><td>Apartado 2.1, datos de ventas; apartado 1, la lista de términos no agota el análisis</td></tr>
+<tr><td>2024·MedVet·Q80</td><td>②</td><td><span class="tag core">cubierta</span></td><td>Apartado 2.5, señal refutada</td></tr>
+<tr><td>2022A·MedVet·Q70</td><td>②</td><td><span class="tag core">cubierta</span></td><td>Apartado 2.6: el Comité Técnico evalúa las señales, sin que su informe condicione la medida; el plazo de la solicitud de modificación pertenece al tema 21</td></tr>
+<tr><td>2022·MedVet·Q54</td><td>②</td><td><span class="tag sec">cubierta por eliminación</span></td><td>El apartado 2.6 atribuye la evaluación de señales al Comité Técnico, lo que descarta el distractor; la competencia positiva del Comité de Medicamentos Veterinarios es del <b>tema 60</b></td></tr>
+<tr><td>2022·MedVet·Q79</td><td>③</td><td><span class="tag core">cubierta</span></td><td>Apartado 3.5, publicidad de la información por las autoridades</td></tr>
+<tr><td>2024·MedVet·Q81</td><td>③</td><td><span class="tag gap">se añade</span></td><td>Faltaba la exigencia de <b>necesidad específica</b> para que la Agencia organice reuniones o una red de veterinarios. Se añadió al final del apartado 3.2, comprimiendo el resto del apartado 3 para no rebasar el techo</td></tr>
+<tr><td>2022A·MedVet·Q72</td><td>③</td><td><span class="tag sec">cubierta por eliminación</span></td><td>El apartado 2.5 fija que el ciclo veterinario cierra con la conclusión anual sobre la relación beneficio-riesgo en la base de la Unión, lo que descarta la opción sobre informes periódicos de seguridad; el catálogo de funciones de la Agencia es del <b>tema 60</b></td></tr>
+<tr><td>2022A·MedVet·Q59</td><td>—</td><td><span class="tag desc">se descarta</span></td><td>Mide las actividades de información de la Agencia Española de Medicamentos y Productos Sanitarios en su web. Sin fuente local que sostenga el boletín anual, no se escribe. Pasa a la tabla de reparto con dueño <b>tema 60</b></td></tr>
+</table>
+<div class="gapbox"><h4>Lagunas detectadas en otros temas (se reportan, no se corrigen aquí)</h4>
+<ul>
+<li><b>Tema 60</b> — sin modelo. Le corresponden trece preguntas del barrido: agentes y objetivos del Sistema Español, su definición, fuentes de información, tipos de acontecimiento adverso notificable, plazos y formularios de notificación, actividades de información de la Agencia Española de Medicamentos y Productos Sanitarios y funciones de la Agencia Europea de Medicamentos en farmacovigilancia veterinaria.</li>
+<li><b>Tema 41</b> — sin modelo. 2025·Garantias·Q67, evaluación del riesgo para el usuario de medicamentos veterinarios no biológicos.</li>
+<li><b>Tema 62</b> — con modelo. 2023·FV·Q77 pregunta por las cartas de seguridad a profesionales sanitarios del carril humano: el modelo cita el módulo de la guía europea que las regula, pero no desarrolla quién decide los destinatarios ni el calendario de envío.</li>
+<li><b>Tema 58</b> — con modelo. 2023·FV·Q64 y 2023·FV·Q62 quedan cubiertas solo en parte (fases de la guía europea; razón de notificación proporcional y componente de información). En el cuarto ejercicio, 2022A·FV·P3 (razón de notificación proporcional del Neurodeprín) y 2023·FV·P10 (información de la fase de evaluación de la señal) quedan sin respuesta en ningún informe.</li>
+</ul>
+</div>
+<div class="note"><b>Nota de construcción.</b> Informe hecho en dos tiempos: partes 0, 1 y 2 antes de redactar el modelo, como salida de la fase 0; partes 3 y 5 después, sobre el modelo verificado. El único movimiento de frontera en el segundo tiempo fue el de 2022A·MedVet·Q59, que pasa de dentro a la tabla de reparto por falta de fuente local.</div>
+<div class="note"><b>Nota de revisión (10 de noviembre de 2026).</b> El informe se ciñe a la farmacovigilancia veterinaria. Salen del primer ejercicio las cinco preguntas del área de Farmacovigilancia (2022A·Q61, 2022·Q65 y Q66, 2023·Q62 y Q64), que pasan a la tabla de reparto con dueño el tema 58; y salen de las partes 2 y 3 los tres casos de Farmacovigilancia de 2022, 2022A y 2023, que describían medicamentos de uso humano. El modelo del tema no cambia. Copia previa en <code>_historico/solo-veterinaria-20261110/</code>.</div>
+<div class="src"><b>Fuentes del análisis.</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios; Reglamento de Ejecución (UE) 2021/1281, sobre buenas prácticas de farmacovigilancia y archivo maestro veterinarios; Buenas Prácticas de Farmacovigilancia Veterinarias de la Agencia Europea de Medicamentos, módulos de gestión de señales y de comunicación; Real Decreto 1157/2021; Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios. Respuestas correctas tomadas de las plantillas oficiales.</div>
+<footer>Tema 61 ETGOA · informe EJ1/EJ4 en dos tiempos · primer tiempo cerrado el 3 de septiembre de 2026</footer>
+
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

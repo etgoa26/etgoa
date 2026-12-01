@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 31 ETGOA — Medicamentos genéricos y bioequivalencia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 100px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; color: #334155; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+</style></head><body>
+<h1>💊 Tema 31 — Medicamentos genéricos y bioequivalencia</h1>
+<p class="subtitle">Medicamentos de uso humano y veterinarios genéricos. Bioequivalencia en productos de liberación inmediata de acción sistémica. Bioexenciones. Bioequivalencia en productos de liberación modificada de acción sistémica. Bioequivalencia en productos de acción local.</p>
+<div class="flow-bar">
+<span class="flow-step">Intro + genéricos · 11'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Liberación inmediata · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Bioexenciones · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Liberación modificada · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Acción local · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 3'</span>
+</div>
+<div style="text-align:center;margin:-8px auto 22px;">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_31.html" rel="noopener" style="display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-size:0.78rem;font-weight:700;padding:7px 16px;border-radius:16px;" target="_blank">🔍 Informe EJ1 · EJ4 (análisis de examen)</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · Concepto y marco normativo</div>
+<div class="card c-blue"><div class="card-header">📐 El genérico y su expediente abreviado</div><div class="card-body">
+    Ofrece idénticas <span class="hl">calidad, seguridad y eficacia</span> que el medicamento de referencia a menor precio, y con ello sostiene la financiación del sistema farmacéutico. Su expediente <b>abreviado</b> sustituye los ensayos preclínicos y clínicos completos por la <span class="hl2">demostración de bioequivalencia</span> (BE) con el de referencia.
+    <div class="mnem"><b>Idea eje:</b> el genérico ahorra los ensayos del original porque demuestra que se comporta igual <b>in vivo</b> (misma biodisponibilidad).</div>
+<div class="mnem"><b>Frontera del tema:</b> el <b>biosimilar</b> queda fuera, porque las diferencias en materias primas o proceso le impiden cumplir la definición de genérico.</div>
+</div></div>
+<div class="card c-slate"><div class="card-header">⚖️ Marco normativo (por rango)</div><div class="card-body">
+<b>Vinculante (exigencia jurídica):</b>
+<ul>
+<li><b>Uso humano</b> — Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS), que define el genérico; y Real Decreto 1345/2007, de autorización, registro y dispensación</li>
+<li><b>Uso veterinario</b> — Reglamento (UE) 2019/6, sobre medicamentos veterinarios, y Real Decreto 1157/2021</li>
+</ul>
+<b>Ejecución técnica (cuatro guías):</b>
+<ul>
+<li><b>Liberación inmediata</b> — guía de bioequivalencia de la Agencia Europea de Medicamentos (EMA) (CPMP/EWP/QWP/1401/98 Rev.1)</li>
+<li><b>Bioexenciones</b> — guía armonizada ICH M9, sobre el Sistema de Clasificación Biofarmacéutica (SCB), adoptada por la EMA</li>
+<li><b>Liberación modificada</b> — guía de formas de liberación modificada de la EMA (EMA/CHMP/EWP/280/96 Rev.1)</li>
+<li><b>Ámbito veterinario</b> — guía armonizada VICH GL52, sobre bioequivalencia veterinaria</li>
+</ul>
+</div></div>
+<div class="section-divider">1 · Medicamentos genéricos de uso humano y veterinario</div>
+<div class="card c-teal"><div class="card-header">💊 Definición de genérico (TRLGURMPS)</div><div class="card-body">
+    Misma <b>composición cualitativa y cuantitativa</b> en principios activos y misma <b>forma farmacéutica</b> que el de referencia, con <span class="hl">bioequivalencia demostrada</span> por estudios adecuados de biodisponibilidad.
+    <b>Dos reglas de equivalencia:</b>
+<ul>
+<li><b>Mismo principio activo</b> — sales, ésteres, éteres, isómeros y sus mezclas, complejos y derivados, <span class="hl3">salvo propiedades considerablemente distintas</span> en seguridad o eficacia</li>
+<li><b>Misma forma farmacéutica</b> — las distintas formas <span class="hl3">orales de liberación inmediata</span></li>
+</ul>
+<b>Tres elementos identifican al genérico:</b>
+<ul>
+<li>denominación oficial española del principio activo o, en su defecto, denominación común internacional;</li>
+<li>nombre del titular;</li>
+<li>siglas <span class="hl2">EFG</span> (Equivalente Farmacéutico Genérico).</li>
+</ul>
+<div class="mnem">El precepto admite quedar <b>exento de estudios de biodisponibilidad</b> cuando se cumplen las directrices pertinentes → fundamento de las <b>bioexenciones</b> (bloque 3).</div>
+</div></div>
+<div class="card c-green"><div class="card-header">📅 Protección de datos · regla 8+2+1</div><div class="card-body">
+<div class="kv"><span class="k">8 años</span><span class="v"><b>Exclusividad de datos</b>: nadie puede apoyarse en los ensayos preclínicos y clínicos del de referencia; superado el plazo, el solicitante queda <span class="hl">exento de aportarlos</span> si el de referencia lleva al menos ocho años autorizado en la Unión</span></div>
+<div class="kv"><span class="k">10 años</span><span class="v"><b>Protección de comercialización</b>: aun autorizado, el genérico <span class="hl2">no puede comercializarse</span> antes de ese plazo</span></div>
+<div class="kv"><span class="k">11 años</span><span class="v"><b>Prórroga</b>: si en los ocho primeros años el titular del de referencia obtiene <b>nuevas indicaciones terapéuticas</b> con <span class="hl3">beneficio clínico significativo</span></span></div>
+<div class="mnem"><b>Regla «8+2+1»:</b> plazos <span class="hl">anidados, no sumados</span> — los tres se cuentan desde la autorización inicial del de referencia.</div>
+</div></div>
+<div class="card c-amber"><div class="card-header">🐋 Especificidad veterinaria</div><div class="card-body">
+    Definición de genérico equivalente en el <b>Reglamento (UE) 2019/6</b>, con una diferencia de fondo: la protección se articula en un <b>período único de protección de la documentación técnica</b>, que gobierna a la vez el apoyo en el expediente del de referencia y la comercialización del genérico.
+    <table class="via-table">
+<tr><th>Plazo</th><th>Ámbito</th></tr>
+<tr><td><span class="hl">10 años</span></td><td>bovino, ovino de carne, porcino, pollos, perros y gatos</td></tr>
+<tr><td><span class="hl2">14 años</span></td><td>nuevos antimicrobianos para esas mismas especies, y <b>las demás especies animales</b></td></tr>
+<tr><td><span class="hl2">18 años</span></td><td>abejas</td></tr>
+</table>
+<ul>
+<li><b>Solicitud y venta</b>: la solicitud se admite cuando el período ha transcurrido o va a transcurrir en <span class="hl3">menos de dos años</span>; la introducción en el mercado de la Unión espera a su expiración</li>
+<li><b>Prórrogas</b>: un año por cada especie adicional del <b>grupo de diez años</b> y de sus antimicrobianos nuevos, y cuatro años al ampliar la autorización a otra de las demás especies; se piden al menos tres años antes de expirar y el total nunca supera los <b>18 años</b></li>
+<li><b>Autorización nacional</b>: los genéricos veterinarios corresponden a la <b>Agencia Española de Medicamentos y Productos Sanitarios</b> (AEMPS), conforme al Real Decreto 1157/2021</li>
+<li><b>Especie de destino</b>: la bioequivalencia se acredita <span class="hl3">especie por especie</span>, con animales del estudio pertenecientes a esa misma especie</li>
+<li><b>Extrapolación</b>: VICH GL52 la admite de especie mayor a menor con justificación</li>
+</ul>
+<div class="mnem"><b>Trampa de examen:</b> los <span class="hl3">8 años</span> de documentación técnica que conserva el TRLGURMPS proceden de la directiva veterinaria derogada. El Reglamento, de aplicación directa, desplaza esa cifra: en veterinaria se razona con el período único, no con el 8+2+1 humano.</div>
+</div></div>
+<div class="section-divider">2 · Bioequivalencia en liberación inmediata de acción sistémica</div>
+<div class="card c-purple"><div class="card-header">📊 Concepto y parámetros</div><div class="card-body">
+<b>Bioequivalentes</b>: equivalentes farmacéuticos o alternativas farmacéuticas cuyas biodisponibilidades, tras la misma dosis molar, quedan <span class="hl">dentro de límites predefinidos</span> que aseguran igual seguridad y eficacia.
+    <div class="duo">
+<div class="duo-box"><h4>Equivalente farmacéutico</h4>misma cantidad del mismo principio activo, misma forma farmacéutica y mismas normas o normas comparables. <span class="hl2">La equivalencia farmacéutica se queda corta</span>: excipientes y proceso alteran la disolución</div>
+<div class="duo-box"><h4>Alternativa farmacéutica</h4>mismo principio activo en <b>distinta forma química</b> (sal, éster, éter, isómero, mezcla de isómeros, complejo o derivado), o distinta forma farmacéutica o concentración</div>
+</div>
+<b>Parámetros de la curva concentración plasmática–tiempo:</b>
+<div class="kv"><span class="k">AUC</span><span class="v">área bajo la curva: <span class="hl">magnitud</span> de la exposición</span></div>
+<div class="kv"><span class="k">Cmax</span><span class="v">concentración plasmática máxima: <span class="hl2">velocidad</span> de absorción</span></div>
+<div class="kv"><span class="k">tmax</span><span class="v">tiempo hasta ese máximo, descriptor <b>accesorio</b>; el criterio de aceptación se aplica a AUC y Cmax</span></div>
+</div></div>
+<div class="card c-indigo"><div class="card-header">🧪 Diseño del estudio</div><div class="card-body">
+    Estándar común a uso humano y veterinario: ensayo <span class="hl">cruzado, aleatorizado, de dosis única, dos períodos y dos secuencias</span>, en voluntarios o animales sanos.
+    <ul>
+<li><b>Cruzado</b>: cada sujeto recibe ambas formulaciones y actúa como su propio control, lo que cancela la variabilidad entre sujetos</li>
+<li><b>Lavado</b>: separa los dos períodos hasta que las concentraciones caen por debajo del límite de cuantificación, normalmente <span class="hl2">5 semividas</span> de eliminación, y evita el arrastre del primer período</li>
+<li><b>Dos secuencias</b>: los sujetos se aleatorizan en dos grupos de orden inverso (T→R y R→T), lo que equilibra y permite estimar el efecto del período</li>
+<li><b>Diseño paralelo</b>: se reserva a la semivida muy larga, en la que un lavado completo resulta inviable</li>
+<li><b>Diseño replicado</b>: administra al menos una formulación más de una vez (parcialmente replicado R T R / T R T) y mide la variabilidad intraindividual de los fármacos altamente variables</li>
+</ul>
+<b>Condiciones de administración:</b>
+<ul>
+<li><b>En ayunas</b> con carácter general, por ser la condición más sensible para detectar diferencias entre formulaciones</li>
+<li><b>Con alimentos</b>, comida rica en grasa y calorías de <span class="hl3">800 a 1000 kcal</span>, cuando la ficha técnica del de referencia indica la toma con alimentos</li>
+</ul>
+</div></div>
+<div class="card c-rose"><div class="card-header">🎯 Criterio de aceptación</div><div class="card-body">
+    Lo fija la <b>guía de bioequivalencia de la EMA</b> y lo reproduce <b>VICH GL52</b> en veterinario, con idéntico intervalo <span class="hl3">0,80–1,25</span> y exigencia de <b>buenas prácticas de laboratorio</b> (BPL). Tratándose de un ensayo de <b>dosis única</b>, el parámetro de exposición analizado es la <span class="hl2">AUC<sub>(0-t)</sub></span> (área hasta la última concentración medible). Para la AUC<sub>(0-t)</sub> y la Cmax, el <span class="hl">intervalo de confianza del 90 %</span> del cociente de medias geométricas (test/referencia) debe quedar contenido en el intervalo de aceptación, método equivalente a dos pruebas unilaterales con un nivel de significación del 5 %.
+    <table class="via-table">
+<tr><th>Situación</th><th>Intervalo</th></tr>
+<tr><td>General (AUC y Cmax)</td><td><b>80,00–125,00 %</b></td></tr>
+<tr><td>Estrecho margen terapéutico: AUC, y Cmax cuando es crítica</td><td><b>90,00–111,11 %</b></td></tr>
+<tr><td>Alta variabilidad (Cmax de la referencia &gt;30 % en replicado), solo Cmax</td><td>hasta <b>69,84–143,19 %</b></td></tr>
+</table>
+<div class="mnem">La AUC <b>se mantiene siempre</b> en 80,00–125,00 %: la ampliación por bioequivalencia promediada escalada alcanza solo a la Cmax, y se demuestra sobre la <b>Cmax de la referencia</b> en diseño replicado.</div>
+</div></div>
+<div class="card c-slate"><div class="card-header">🔍 Características que se investigan</div><div class="card-body">
+    La guía acota <b>cuatro decisiones</b> previas al análisis:
+    <div class="kv"><span class="k">Compuesto original</span><span class="v">sobre él se mide la bioequivalencia, porque su Cmax detecta mejor las diferencias de velocidad de absorción; el metabolito sustituye <span class="hl2">solo en casos excepcionales</span> y justificados</span></div>
+<div class="kv"><span class="k">Enantiómeros</span><span class="v">bastan los métodos aquirales, salvo farmacocinética distinta, farmacodinamia marcadamente distinta y cociente de exposición dependiente de la velocidad de absorción</span></div>
+<div class="kv"><span class="k">Datos urinarios</span><span class="v">subrogado de la exposición cuando el perfil plasmático no puede medirse con fiabilidad</span></div>
+<div class="kv"><span class="k">Endógenas</span><span class="v">corrección de la <span class="hl3">línea basal</span>, para medir solo lo aportado por el tratamiento</span></div>
+<div class="mnem"><b>Lista cerrada:</b> las cuatro decisiones son las que la guía enumera; las <b>impurezas</b> quedan fuera del estudio de bioequivalencia, distinción preguntada en el corpus (2023·Insp·115).</div>
+</div></div>
+<div class="section-divider">3 · Bioexenciones (biowaivers)</div>
+<div class="card c-cyan"><div class="card-header">🛠️ Exención, bioexención y las tres vías</div><div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Exención</h4>dispensa genérica de un requisito</div>
+<div class="duo-box"><h4>Bioexención</h4>modalidad específica: dispensa del <span class="hl">estudio de bioequivalencia in vivo</span>, que se <b>sustituye</b> por datos in vitro u otra justificación equivalente</div>
+</div>
+<b>La dispensa llega por tres vías</b>, comunes al ámbito humano y al veterinario:
+    <ul>
+<li><b>Por la formulación</b> del producto (anexo III)</li>
+<li><b>Entre concentraciones</b> de la misma línea</li>
+<li><b>Por clasificación biofarmacéutica</b> (SCB)</li>
+</ul>
+<b>Vía de la formulación</b> — el propio producto garantiza la comparabilidad:
+    <ul>
+<li><b>Solución acuosa intravenosa</b>: mismo principio activo, salvo excipientes que interaccionen con él o alteren su disposición</li>
+<li><b>Otras vías parenterales</b>: mismo tipo de solución (acuosa u oleosa), misma concentración y mismos excipientes en cantidades similares</li>
+<li><b>Solución oral acuosa</b>: igual concentración, salvo excipientes que afecten al tránsito gastrointestinal, la absorción, la solubilidad o la estabilidad in vivo</li>
+<li><b>Formas rectales</b>: solución de igual concentración, con excipientes cualitativamente iguales y cuantitativamente similares</li>
+<li><b>Emulsiones y micelas intravenosas</b>: exención excepcional, con composición idéntica y características fisicoquímicas muy similares</li>
+<li><b>Gas para inhalación</b>: sin estudios de bioequivalencia</li>
+</ul>
+</div></div>
+<div class="card c-indigo"><div class="card-header">🔄 Bioexención entre concentraciones</div><div class="card-body">
+    La regula la <b>guía de bioequivalencia de la EMA</b>. Demostrada la bioequivalencia en la concentración más sensible, las demás de la misma línea se eximen del ensayo in vivo si concurren <b>cuatro condiciones</b>:
+    <ul>
+<li>idéntico <b>proceso de fabricación</b></li>
+<li>misma composición <b>cualitativa</b></li>
+<li>composición <b>cuantitativamente proporcional</b> entre concentraciones</li>
+<li>datos de <b>disolución in vitro</b> comparativa que confirmen la adecuación</li>
+</ul>
+    Con farmacocinética lineal basta ensayar una concentración, la más alta.
+    <div class="mnem"><b>Alcance y matices:</b> la exención se mueve entre concentraciones de un mismo medicamento test, con <b>idéntica forma farmacéutica</b>. En liberación inmediata quedan fuera de la regla de proporcionalidad el recubrimiento, la cubierta de la cápsula, los colorantes y los aromatizantes. En liberación modificada el margen es menor: el estudio <b>en ayunas</b> se exige en todas las concentraciones, solo cabe eximir el de <b>estado alimentado</b> y la exención decae si difieren en forma.</div>
+<div class="mnem">«Disolución comparativa» = <b>similitud de perfiles por f₂</b> entre la concentración eximida y la ensayada in vivo, a <span class="hl">pH 1,2 / 4,5 / 6,8</span>.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">💊 Bioexención por clasificación biofarmacéutica</div><div class="card-body">
+    Procedimiento armonizado en la guía <span class="hl3">ICH M9</span>, adoptada por la EMA. Alcanza solo a las formas <b>sólidas orales de liberación inmediata</b> de acción sistémica, con principios activos <span class="hl">altamente solubles</span> y de absorción humana conocida, y con <span class="hl2">exclusión del estrecho margen terapéutico</span>. Se admite en dos clases:
+    <table class="via-table">
+<tr><th>Clase</th><th>Requisito de disolución</th><th>Excipientes</th></tr>
+<tr><td><b>I</b> (alta solubilidad + absorción completa)</td><td>muy rápida, &gt;85 % en 15 min (<span class="hl3">sin f₂</span>), o similarmente rápida, 85 % en 30 min (<span class="hl2">con f₂</span>)</td><td>los que puedan afectar a la biodisponibilidad, cuali- y cuantitativamente iguales</td></tr>
+<tr><td><b>III</b> (alta solubilidad + absorción limitada)</td><td>solo muy rápida, &gt;85 % en 15 min (<span class="hl3">sin f₂</span>)</td><td>más estricto: los que afecten a la biodisponibilidad, cuali- y cuantitativamente iguales; los demás, cuali igual y cuanti muy similar</td></tr>
+</table>
+<div class="mnem"><b>Dos umbrales de entrada:</b> <b>alta solubilidad</b> → la dosis individual más alta se disuelve por completo en <span class="hl">250 ml</span> de tampones en el rango de <span class="hl">pH 1–6,8</span> a 37 ± 1 °C; <b>absorción completa</b> → fracción absorbida <span class="hl3">≥85 %</span>.</div>
+<div class="mnem">🐋 <b>Veterinario:</b> VICH GL52 deja las bioexenciones fuera de su ámbito y remite a la normativa local. La guía del <b>Comité de Medicamentos de Uso Veterinario</b> (CVMP) (EMA/CVMP/016/2000) monta un sistema propio, <span class="hl3">más amplio que el humano</span>, con tres familias:
+      <ul>
+<li><b>Por la formulación</b>: soluciones acuosas intravenosas u orales, soluciones del mismo tipo y concentración por vía parenteral o tópica sistémica, formulaciones idénticas y gases para inhalación</li>
+<li><b>Entre concentraciones</b>: los mismos cuatro requisitos del ámbito humano</li>
+<li><b>Por clasificación biofarmacéutica</b> (Apéndice I): clases I y III, con <b>solubilidad definida por especie</b> —el doble de la dosis más alta para el peso máximo de la especie de destino— y extensión a las premezclas medicamentosas y a las formas para agua de bebida o leche</li>
+</ul>
+</div>
+</div></div>
+<div class="card c-teal"><div class="card-header">📈 Factor de similitud f₂</div><div class="card-body">
+    Compara perfiles de disolución y sirve a las dos bioexenciones:
+    <div class="kv"><span class="k">f₂ 50–100</span><span class="v">perfiles <span class="hl3">similares</span></span></div>
+<div class="mnem">Con liberación <b>muy rápida</b> (<span class="hl">&gt;85 % en 15 min</span>) los perfiles se aceptan como similares <b>sin calcular f₂</b>; único caso en que se prescinde del cálculo. Alcanzada la liberación casi completa <b>entre 15 y 30 min</b>, la similitud se confirma <b>con el f₂</b>.</div>
+</div></div>
+<div class="section-divider">4 · Bioequivalencia en liberación modificada de acción sistémica</div>
+<div class="card c-orange"><div class="card-header">⏳ Formas de liberación modificada</div><div class="card-body">
+    Alteran deliberadamente la <b>velocidad o el lugar</b> de liberación respecto de una forma convencional, y comprenden cuatro clases:
+    <div class="pill-row"><span class="tag amber">prolongada</span><span class="tag amber">retardada</span><span class="tag amber">multifásica</span><span class="tag amber">sistemas transdérmicos</span></div>
+    Su complejidad cinética obliga a verificar también el <span class="hl">mantenimiento del perfil de liberación</span> en el tiempo, conforme a la guía específica de la EMA.
+    <div class="mnem">🐋 <b>Veterinario:</b> rige la guía del <b>CVMP</b> y la <b>dosis única</b> sigue siendo la aproximación más sensible, en liberación inmediata y en modificada. Formas propias: bolos intrarruminales, aplicaciones tópicas absorbidas por la piel e inyectables de liberación prolongada. Régimen de estudios:
+      <ul>
+<li><b>Dosis única</b>: basta en los productos destinados a una sola administración</li>
+<li><b>Dosis múltiple</b>: se exige cuando el fármaco se acumula, esto es, cuando la concentración en estado estacionario al menos duplica la que deja una dosis única; se mide además la concentración mínima previa a la dosis siguiente (Ctrough)</li>
+<li><b>Orales en no rumiantes</b>: bioequivalencia en ayunas y con alimento, salvo justificación</li>
+</ul>
+</div>
+</div></div>
+<div class="card c-pink"><div class="card-header">🧪 Estudios y parámetros (prolongada)</div><div class="card-body">
+    Los estudios deben demostrar <b>cuatro extremos</b>:
+    <ul>
+<li><b>Perfil reivindicado</b>: la formulación test exhibe las características de liberación prolongada declaradas</li>
+<li><b>Ausencia de liberación brusca</b>: sin entrega inesperada del principio activo (<i>dose dumping</i>)</li>
+<li><b>Dosis única y estado estacionario</b>: comportamiento equivalente en ambas condiciones</li>
+<li><b>Efecto de los alimentos</b>: comparable entre las dos formulaciones</li>
+</ul>
+<b>Tres estudios</b>: dosis única en ayunas; dosis única con comida rica en grasa; dosis múltiple.
+    <div class="kv"><span class="k">Dosis única</span><span class="v">AUC<sub>(0-t)</sub>, AUC<sub>(0-∞)</sub>, <b>área residual</b>, Cmax y tmax — en toda forma de liberación modificada</span></div>
+<div class="kv"><span class="k">Dosis múltiple</span><span class="v">AUC<sub>(0-τ)ss</sub>, Cmax,ss, <span class="hl2">Cmin,ss</span>, tmax,ss y <b>fluctuación</b> — solo en la prolongada</span></div>
+<div class="kv"><span class="k">Fluctuación</span><span class="v">(Cmax,ss − Cmin,ss) / Cmed, con Cmed = AUC<sub>(0-τ)ss</sub>/τ; ha de ser <b>similar o menor</b> que en liberación inmediata</span></div>
+<div class="mnem"><b>Área residual</b> = fracción de AUC <b>extrapolada</b> tras la última concentración medible (AUC<sub>(0-∞)</sub> − AUC<sub>(0-t)</sub>); la AUC<sub>(0-t)</sub> debe cubrir <span class="hl">≥80 %</span> de la AUC<sub>(0-∞)</sub>.</div>
+<div class="mnem"><b>Omisión de la dosis múltiple:</b> procede si la AUC<sub>(0-τ)</sub> tras la primera dosis —la ventana de un intervalo de dosificación recortada sobre la curva de dosis única— cubre <span class="hl">&gt;90 %</span> de la AUC<sub>(0-∞)</sub> en test y referencia, señal de acumulación baja. Criterio común a toda forma de liberación modificada: <span class="hl">80,00–125,00 %</span>, con la misma ampliación de la Cmax en alta variabilidad.</div>
+</div></div>
+<div class="card c-amber"><div class="card-header">⚠️ Regímenes propios y riesgos regulatorios</div><div class="card-body">
+<div class="kv"><span class="k">Retardada</span><span class="v">modifica el <b>lugar e instante de inicio</b> → bastan dos estudios de dosis única, en ayunas y con comida rica en grasa, <span class="hl3">sin dosis múltiple</span></span></div>
+<div class="kv"><span class="k">Transdérmicos</span><span class="v">bioequivalencia y <b>adhesión</b> comparable o mejor que la del referencia, con estudios de tolerancia cutánea, irritación y sensibilización</span></div>
+<div class="kv"><span class="k">Alcohol</span><span class="v">principio activo más soluble en soluciones etanólicas → ensayo in vitro de liberación en alcohol y, si se acelera, <span class="hl2">reformulación</span></span></div>
+<div class="mnem">Una <b>interacción con alimentos</b> distinta entre test y referencia contradice la definición de genérico: el producto solo cabe como <b>solicitud híbrida</b> conforme a la Directiva 2001/83/CE, código comunitario sobre medicamentos de uso humano.</div>
+</div></div>
+<div class="section-divider">5 · Bioequivalencia en productos de acción local</div>
+<div class="card c-rose"><div class="card-header">💉 El problema del modelo farmacocinético</div><div class="card-body">
+    Actúan en el <b>lugar de aplicación</b> por vía oral, nasal, pulmonar, oftálmica, dérmica, rectal y vaginal. Con absorción sistémica escasa o nula, las concentraciones plasmáticas <span class="hl2">dejan de reflejar</span> el fármaco disponible en la diana y el modelo farmacocinético clásico <b>no es aplicable</b>.
+    <b>Guías específicas por vía y forma:</b>
+<ul>
+<li><b>Inhalados</b> para asma y enfermedad pulmonar obstructiva crónica (EPOC) — CPMP/EWP/4151/00 Rev.1</li>
+<li><b>Aplicación local</b> y acción local con principios activos conocidos — CPMP/EWP/239/95</li>
+</ul>
+<div class="mnem">🐋 <b>Vacío veterinario:</b> VICH GL52 excluye los productos tópicos y de acción local, y la guía del CVMP se ciñe a la acción sistémica; el ámbito veterinario carece por ello de guía propia.</div>
+</div></div>
+<div class="card c-purple"><div class="card-header">🔬 Orden jerárquico de la demostración</div><div class="card-body">
+<div class="kv"><span class="k">Farmacodinámico</span><span class="v">mide una <b>respuesta biológica cuantificable</b> como marcador indirecto —el blanqueamiento cutáneo de un corticoide tópico—; <span class="hl3">más sensible</span> y con pocos sujetos</span></div>
+<div class="kv"><span class="k">Ensayo clínico</span><span class="v">mide el <b>resultado terapéutico final</b> en pacientes; menos sensible y con muchos más sujetos, se reserva a la falta de marcador farmacodinámico validado</span></div>
+<div class="kv"><span class="k">Ensayos in vitro</span><span class="v">sustituyen al ensayo in vivo cuando la guía del producto los reconoce</span></div>
+<div class="mnem"><b>Clave conceptual:</b> el modelo farmacocinético se <span class="hl">sustituye</span> —la concentración plasmática deja de ser la medida de eficacia— y la exposición sistémica reaparece con otra función, el <b>control de seguridad</b>.</div>
+</div></div>
+<div class="card c-green"><div class="card-header">✅ Exenciones del apartado</div><div class="card-body">
+<b>Soluciones tópicas</b> (por ejemplo, un colirio), eximidas si concurren:
+    <ul>
+<li>el mismo <b>tipo de solución</b>, acuosa u oleosa</li>
+<li>la misma <b>concentración</b> del mismo principio activo</li>
+<li>igual <b>método y vía</b> de administración</li>
+</ul>
+    Las diferencias menores de excipientes se aceptan si no afectan a la equivalencia terapéutica.
+    <div class="kv"><span class="k">Gas inhalación</span><span class="v"><span class="hl3">sin estudios de bioequivalencia</span></span></div>
+<div class="mnem"><b>Requisito de seguridad:</b> cuando la exposición sistémica comporta riesgo de reacciones adversas, debe <b>medirse</b> y demostrarse que no supera la del referencia, sin que el límite superior del intervalo de confianza del 90 % rebase el <span class="hl">125,00 %</span>.</div>
+</div></div>
+<div class="full card c-slate"><div class="card-header">🏆 Conclusión visual</div><div class="card-body">
+<ul>
+<li>El genérico, humano o veterinario, se autoriza por <b>expediente abreviado</b> sustentado en la <span class="hl">bioequivalencia</span> con el de referencia.</li>
+<li>El <span class="hl">intervalo de confianza del 90 % en 80,00–125,00 %</span> (AUC y Cmax) <b>vertebra</b> el sistema: se estrecha en estrecho margen terapéutico y se amplía solo la Cmax en alta variabilidad.</li>
+<li>Las <b>bioexenciones</b> sustituyen el ensayo in vivo por tres vías: formulación, concentraciones y clasificación biofarmacéutica.</li>
+<li>La <b>liberación modificada</b> añade estado estacionario, área residual y fluctuación a los parámetros de la inmediata.</li>
+<li>La <b>acción local</b> reemplaza el criterio farmacocinético por criterios farmacodinámicos o clínicos, y reserva la exposición sistémica al control de seguridad.</li>
+</ul>
+</div></div>
+</div>
+<p class="footer">Tema 31 ETGOA · Tercer ejercicio · Medicamentos genéricos y bioequivalencia (liberación inmediata, bioexenciones, liberación modificada y acción local) · 60 min de repaso</p>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema de repaso — Tema 73 ETGOA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  
+  .quiz-section { margin: 40px auto 0; max-width: 1100px; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.85; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🏭 Tema 73 · Certificación por la persona cualificada y liberación de lotes</h1>
+<div class="subtitle">NCF sobre importación de medicamentos · ensayos de liberación a tiempo real y liberación paramétrica · Tecnología Analítica de Procesos (PAT) — <b>Directiva 2001/83/CE</b>, <b>RD 824/2010</b>, EudraLex Vol. 4 NCF <b>Anexos 16, 21 y 17</b>, <b>ICH Q8/Q9/Q10</b></div>
+<div class="flow-bar">
+<span class="flow-step">I · QP y liberación de lotes (~17')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II · Importación — Anexo 21 (~13')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III · PAT y QbD (~9')</span><span class="flow-arrow">→</span>
+<span class="flow-step">IV · RTRT y paramétrica (~13')</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_73.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">I · Persona cualificada y liberación de lotes</div>
+<div class="card full c-slate"><div class="card-header">📜 Marco normativo de las NCF (qué obliga y qué interpreta)</div><div class="card-body">
+<div class="kv"><span class="k">Vinculante · humano</span><span class="v"><b>Dir. 2001/83/CE</b> (certificación por QP) · <b>Dir. (UE) 2017/1572</b> principios y directrices de NCF (sustituye a la Dir. 2003/94/CE) · <b>Reg. Deleg. (UE) 2017/1569</b> (medicamentos en investigación) · <b>Reg. Deleg. (UE) 1252/2014</b> (principios activos)</span></div>
+<div class="kv"><span class="k">Vinculante · veterinario</span><span class="v"><b>Reg. (UE) 2019/6</b> → <span class="hl">Reg. Ejec. (UE) 2025/2091</span>, aplicable desde el <span class="hl2">16 de julio de 2026</span>: desplaza a EudraLex Vol. 4 en veterinaria</span></div>
+<div class="kv"><span class="k">España</span><span class="v"><b>RDL 1/2015</b> (TRLGURMPS) · <b>RD 824/2010</b>, modificado por el <b>RD 258/2019</b> (transpone la Dir. 2017/1572): la QP es el <b>director técnico</b></span></div>
+<div class="kv"><span class="k">Interpretación</span><span class="v">Guía de NCF, <b>EudraLex Vol. 4</b>; incorpora <b>ICH Q8/Q9/Q10</b>. Anexo <b>16</b> certificación por la persona cualificada y liberación de lote · Anexo <b>21</b> importación de medicamentos · Anexo <b>17</b> ensayos de liberación a tiempo real y liberación paramétrica</span></div>
+<div class="mnem"><b>Clave:</b> el RD 824/2010 ordena interpretar las NCF conforme a la guía detallada de la Comisión <b>traducida y publicada por el Ministerio</b> → en España la versión aplicable es la <b>traducción oficial de la AEMPS</b>, y de ella sale la terminología (TAC, ARM, carga biológica, «cumple si analizado»…).</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">⚖️ Responsabilidad: TAC vs QP</div><div class="card-body">
+<div class="kv"><span class="k">TAC (titular de la AC)</span><span class="v">responsabilidad <b>última</b> del medicamento toda su vida útil: seguridad, calidad, eficacia</span></div>
+<div class="kv"><span class="k">QP</span><span class="v">responsable de la <b>conformidad de cada lote</b> con la AC y las NCF en el EM de certificación</span></div>
+<div class="mnem"><b>Trampa de examen:</b> la responsabilidad global NO recae en la QP, sino en el <b>TAC</b>; la QP responde del <b>lote</b>.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">📋 El proceso de liberación (3 pasos)</div><div class="card-body">
+<ul>
+<li><b>1. Comprobación</b> de la fabricación y ensayos según procedimientos definidos.</li>
+<li><b>2. Certificación</b> del lote por la QP = <span class="hl3">liberación de calidad</span>.</li>
+<li><b>3. Transferencia</b> a existencias vendibles / exportación (paso logístico posterior).</li>
+</ul>
+<p style="margin-top:6px">Competencia clave: la certificación solo la realiza una <span class="hl2">QP del fabricante y/o importador descritos en la AC</span>. Varias QP pueden <b>confirmar</b> fases parciales.</p>
+</div></div>
+<div class="card c-blue"><div class="card-header">🔒 Cuarentena, registro y plazos</div><div class="card-body">
+<ul>
+<li>Liberación <b>solo tras certificación</b>; hasta entonces el lote en <span class="hl2">cuarentena</span> (salvaguardas físicas o informáticas validadas).</li>
+<li>La QP inscribe la certificación en un <b>registro o documento equivalente</b>, al día conforme se efectúan las operaciones y a disposición de la autoridad <span class="hl">≥5 años</span> (Anexo 16 y RD 824/2010 coinciden).</li>
+</ul>
+<div class="mnem"><b>¿Desde cuándo cuentan?</b> La norma da la duración, no el día inicial. El <b>Cap. 4 de la Guía de NCF</b> (documentación) conserva la documentación de lote por el <b>más largo</b> de dos plazos: <b>1 año</b> desde la caducidad del lote · <b>5 años</b> desde la certificación por la QP. En <b>veterinaria</b> (Reg. Ejec. 2025/2091) esos mismos plazos rigen el propio registro, y la certificación toma forma de <b>informe de control</b>.</div>
+</div></div>
+<div class="card c-blue"><div class="card-header">⚠️ Desviación inesperada</div><div class="card-body">
+<ul>
+<li>Apartamiento del <b>proceso de fabricación y/o de los métodos de control analíticos</b> descritos en la AC o en las NCF —el <i>modo</i>, no el <i>resultado</i>—.</li>
+<li><b>Certificable</b> si se cumplen las especificaciones registradas, se investiga por completo y se corrige la causa raíz, y la gestión de riesgos concluye impacto <span class="hl3">insignificante</span>. En su caso, variación de la AC para seguir fabricando.</li>
+</ul>
+<div class="mnem"><b>Desviación ≠ OOS:</b> la AC contiene <b>límites de resultado</b> (especificaciones) y una <b>descripción del modo</b> de fabricar y analizar. La desviación inesperada se mide contra el <i>modo</i>; el resultado fuera de especificación, contra el <i>límite</i>. Por eso cabe desviación sin OOS —y solo ese supuesto se puede certificar—.</div>
+</div></div>
+<div class="card full c-blue"><div class="card-header">✅ En qué se apoya la QP: los <b>21 puntos</b> del Anexo 16</div><div class="card-body">
+<p>Lista tasada que la QP asegura antes de certificar. <b>Delegable</b> en personal formado o en terceras partes, con <b>seguridad continua</b> de que su confianza en el sistema de calidad farmacéutico está bien fundada. Seis familias:</p>
+<ul>
+<li><b>Conformidad con la AC</b> · fabricación y análisis conforme a NCF; plantas y actividades conformes a la AC del territorio previsto.</li>
+<li><b>Materiales y cadena de suministro</b> · cadena documentada y disponible para la QP; materiales de partida y de acondicionamiento conformes; principios activos y excipientes conforme a NCF; estado frente a la EET.</li>
+<li><b>Auditorías y acuerdos</b> · auditorías hechas e informes a disposición de la QP; acuerdos técnicos y de distribución; autoinspecciones al día.</li>
+<li><b>Ejecución del lote</b> · registros completos y controles en proceso; procesos validados y personal cualificado; cambios evaluados; investigaciones cerradas, incluidas las de fuera de especificación y fuera de tendencia.</li>
+<li><b>Resultado y seguimiento</b> · datos de control de calidad conformes a especificaciones o al RTRT autorizado; compromisos poscomercialización atendidos; estabilidad en curso que sigue respaldando la certificación.</li>
+<li><b>Dispositivos de seguridad</b> · en el embalaje de los medicamentos de uso humano destinados al mercado de la Unión.</li>
+</ul>
+<div class="mnem"><b>Dos mecanismos</b> sostienen esa confianza. <b>Actividades subcontratadas:</b> el contratante evalúa legalidad, idoneidad y competencia del contratado (Cap. 7 de la Guía de NCF) y la QP aprueba <b>por escrito</b> los informes de auditoría de terceros. <b>Acuerdo técnico:</b> notificación formal e inequívoca de la certificación a la planta que transfiere a existencias vendibles.</div>
+</div></div>
+<div class="section-divider">II · NCF sobre importación de medicamentos (Anexo 21)</div>
+<div class="card c-teal"><div class="card-header">📦 Ámbito y concepto (Anexo 21, 2022)</div><div class="card-body">
+    Requisitos NCF al titular de una <b>autorización de fabricación e importación (MIA)</b> que importa medicamentos (humanos, en investigación, veterinarios) de <b>fuera de la UE/EEE</b>.
+    <ul>
+<li><b>Importación</b> = traer <b>físicamente</b> el producto; la certificación/confirmación QP solo tras <span class="hl">importación física + despacho aduanero</span>.</li>
+<li>Dos <b>instalaciones</b> (ambas con MIA): la que realiza la <b>importación física</b> y aquella donde la <b>QP certifica</b>.</li>
+<li>Excluido lo que entra <b>solo para exportación</b> sin procesar/liberar.</li>
+</ul>
+</div></div>
+<div class="card c-teal"><div class="card-header">🔬 Las dos garantías de la QP en la importación</div><div class="card-body">
+<b>1.</b> Todo medicamento importado: fabricado conforme a <b>NCF de la UE o estándares equivalentes</b>. <b>2.</b> Solo el que tiene <b>AC</b>: <span class="hl2">controlado en el momento de la importación</span> —el control analítico en la Unión, que es lo que distingue al lote importado del fabricado en la UE—.
+    <ul>
+<li><b>Análisis cualitativo completo</b> + <b>cuantitativo de al menos todos los principios activos</b> + demás pruebas necesarias, en un EM.</li>
+<li><b>Salvo ARM</b> (Acuerdo de Reconocimiento Mutuo) o <b>ACAA</b> (Acuerdo de Evaluación de la Conformidad y Aceptación de productos industriales): dispensa de repetir los controles.</li>
+</ul>
+<div class="mnem"><b>Regla del importador:</b> cualitativo completo + cuantitativo de los p.a. — <i>salvo</i> ARM/ACAA.</div>
+</div></div>
+<div class="card c-teal"><div class="card-header">📄 Cuarentena, PQR, documentación, estabilidad</div><div class="card-body">
+<ul>
+<li>Productos importados en <b>cuarentena tras recepción</b>, en áreas segregadas.</li>
+<li><b>Revisiones de calidad de producto (PQR)</b> por la instalación de certificación por la QP.</li>
+<li>Doc. de pedido y entrega disponible para inspección <b>en la instalación de certificación por la QP</b> (no en la importación física, que solo guarda transporte y recepción).</li>
+<li>Asegurar <b>programa de estabilidad en curso</b> y muestras de referencia y retención (Anexo 19).</li>
+</ul>
+<div class="mnem"><b>Trampa 2024·Q66:</b> la doc. de pedido/entrega se inspecciona en el sitio de <b>certificación QP</b>, no en la importación física.</div>
+</div></div>
+<div class="section-divider">III · Tecnología Analítica de Procesos (PAT): la herramienta que mide</div>
+<div class="card full c-indigo"><div class="card-header">🧭 No confundir: PAT / RTRT / paramétrica</div><div class="card-body">
+<ul>
+<li><b>PAT</b> → <span class="hl">mide y controla</span>: el sistema técnico que obtiene el dato mientras se fabrica.</li>
+<li><b>RTRT</b> → <span class="hl">decide</span>: el mecanismo regulatorio, <b>autorizado en la AC</b>, que sustituye el ensayo final por ese dato.</li>
+<li><b>Liberación paramétrica</b> → el RTRT <b>aplicado a la esterilidad</b> de un producto de esterilización terminal.</li>
+</ul>
+<div class="mnem"><b>Sin PAT</b> no hay dato en tiempo real; <b>sin autorización en la AC</b> ese dato no libera el lote.</div>
+</div></div>
+<div class="card c-indigo"><div class="card-header">🧪 PAT (ICH Q8)</div><div class="card-body">
+<b>PAT</b> = sistema para <span class="hl">diseñar, analizar y controlar la fabricación</span> mediante <b>mediciones oportunas durante el procesado</b> de los <b>atributos críticos</b> —de calidad y de rendimiento— de <b>tres objetos</b>: los materiales de partida, los materiales en proceso y los propios procesos; con el fin de asegurar la calidad del producto final.
+    <p style="margin-top:6px">Leerla por partes: <b>qué</b> se mide (atributos críticos; solo el <i>de calidad</i> tiene definición propia en la guía) · <b>de qué</b> (lo que entra, lo que está a medio elaborar y el proceso mismo) · <b>cuándo</b> (durante el procesado, a tiempo de corregir <i>ese</i> lote).</p>
+<p style="margin-top:6px">No es un mero instrumento de medida, sino una <b>filosofía de control</b>: medir mientras se fabrica para actuar antes de la desviación. Es el sustrato técnico que hace posibles el <b>RTRT</b> y la <b>liberación paramétrica</b>.</p>
+</div></div>
+<div class="card c-indigo"><div class="card-header">🎯 QbD y estrategia de control</div><div class="card-body">
+    PAT dentro de la <b>calidad por diseño (QbD)</b> de ICH Q8:
+    <ul>
+<li><b>Perfil de calidad objetivo del producto</b> → qué calidad se persigue.</li>
+<li><b>Atributos de calidad críticos</b> → propiedades que deben mantenerse en rango.</li>
+<li><b>Parámetros de proceso críticos</b> → variables que impactan en aquellos.</li>
+<li><b>Entradas del proceso</b>, de dos clases: <b>variables de entrada</b> = atributos de los materiales que llegan (humedad del excipiente, tamaño de partícula) · <b>parámetros de proceso</b> = condiciones que fija el fabricante (temperatura, tiempo, velocidad).</li>
+<li><b>Espacio de diseño</b> = combinación multidimensional de <i>ambas</i> demostrada como garantía de calidad: trabajar dentro <span class="hl3">no es un cambio</span>; salir <span class="hl2">sí</span> (cambio post-aprobación).</li>
+<li>Medidas <b>en línea</b> (<i>in-line</i>) o <b>en derivación</b> (<i>on-line</i>) → <b>estrategia de control</b> dinámica.</li>
+</ul>
+<div class="mnem"><b>Cadena QbD:</b> perfil de calidad objetivo → atributos de calidad críticos → parámetros de proceso críticos → espacio de diseño → estrategia de control → estado de control (ICH Q10).</div>
+</div></div>
+<div class="section-divider">IV · Liberación a tiempo real y paramétrica (Anexo 17): la decisión de liberar</div>
+<div class="card c-purple"><div class="card-header">🔄 Cambio de paradigma</div><div class="card-body">
+    Frente a la liberación clásica por <b>ensayo del producto terminado</b>, el Anexo 17 permite (cuando se autoriza) usar la <span class="hl">información recogida durante el proceso</span> en lugar del ensayo final.
+    <p style="margin-top:6px">Fundamento: un control adecuado del proceso ofrece <b>mayor garantía</b> que un ensayo final que solo examina una muestra del lote ya terminado.</p>
+</div></div>
+<div class="card c-purple"><div class="card-header">⏱️ Ensayos de liberación a tiempo real (RTRT)</div><div class="card-body">
+<b>RTRT:</b> evaluar y asegurar la calidad en proceso/final con <span class="hl2">datos del proceso</span> (combinación válida de atributos del material medidos + controles del proceso).
+    <ul>
+<li>Las medidas en tiempo real deben ser <b>indicadores precisos</b> de los atributos del producto terminado.</li>
+<li>Integrado en el <b>sistema de calidad farmacéutico (PQS)</b>.</li>
+<li>Si el RTRT <b>falla o tiende a fallar</b>, <span class="hl2">no</span> puede sustituirse por el ensayo del producto terminado.</li>
+<li>Atributos controlados por RTRT → certificado de análisis: <i>«cumple si analizado»</i>.</li>
+</ul>
+</div></div>
+<div class="card c-purple"><div class="card-header">🌡️ Liberación paramétrica</div><div class="card-body">
+    Forma de RTRT aplicada a la <b>esterilidad</b>: liberar lote <span class="hl">esterilizado en su envase final</span> revisando los <b>parámetros críticos del proceso</b>, sin ensayo de esterilidad final.
+    <ul>
+<li>Solo si esterilización terminal por <b>vapor, calor seco o radiación ionizante</b> (NO aséptico).</li>
+<li><b>Carga biológica en cada lote</b> antes de esterilizar.</li>
+<li>Requiere <b>aprobación previa de la autoridad</b> reguladora.</li>
+<li>Regla terminante: el incumplimiento de la especificación paramétrica <span class="hl2">no se invalida</span> aunque el producto supere el ensayo de esterilidad.</li>
+</ul>
+<div class="mnem"><b>3 vías terminales:</b> vapor · calor seco · radiación ionizante (dosimétrica). Aséptico = excluido.</div>
+</div></div>
+<div class="card full c-slate"><div class="card-header">📊 RTRT vs liberación paramétrica</div><div class="card-body">
+<table class="via-table">
+<tr><th></th><th>RTRT</th><th>Liberación paramétrica</th></tr>
+<tr><td><b>Qué sustituye</b></td><td>Cualquier ensayo del producto terminado (en cualquier fase)</td><td>El ensayo de <b>esterilidad</b> final</td></tr>
+<tr><td><b>Ámbito</b></td><td>Cualquier producto o p.a. e intermedios</td><td>Solo esterilizados en envase final por vapor, calor seco o radiación</td></tr>
+<tr><td><b>Base</b></td><td>Atributos del material + controles del proceso (PAT)</td><td>Parámetros críticos de esterilización + carga biológica</td></tr>
+<tr><td><b>Relación</b></td><td colspan="2">La paramétrica es <b>una forma</b> de RTRT · ambas requieren <b>autorización previa</b></td></tr>
+</table>
+</div></div>
+<div class="card full c-green"><div class="card-header">🎯 Conclusión visual</div><div class="card-body">
+<ul>
+<li><b>QP/director técnico</b>: certifica cada lote (conformidad con AC + NCF); el <b>TAC</b> conserva la responsabilidad global.</li>
+<li><b>Importación (Anexo 21):</b> certificación tras importación física + aduana; <b>control analítico en la UE</b> salvo ARM/ACAA.</li>
+<li><b>RTRT:</b> datos del proceso en vez del ensayo final; si falla, no se sustituye por ensayo final.</li>
+<li><b>Paramétrica:</b> solo esterilización terminal (vapor/calor seco/radiación); carga biológica por lote; aprobación previa.</li>
+<li><b>PAT/QbD:</b> medir durante el proceso (atributos y parámetros críticos, espacio de diseño) — sustrato de RTRT y paramétrica.</li>
+</ul>
+</div></div>
+</div>
+<p class="footer">Tema 73 · ETGOA · Tercer ejercicio — Esquema de repaso visual + autoevaluación EJ1/EJ4. Fuentes: Directiva 2001/83/CE, Directiva (UE) 2017/1572, RDL 1/2015, RD 824/2010 (mod. RD 258/2019), Reg. Ejec. (UE) 2025/2091, Guía de NCF de la AEMPS — Anexos 16, 21 y 17, ICH Q8 (ver Trazabilidad_Tema_73.html).</p>
+<script>
+function ans(btn){
+  var box = btn.parentElement;
+  if(box.dataset.done) return;
+  var correct = box.dataset.correct;
+  box.dataset.done = "1";
+  box.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
+  if(btn.dataset.opt === correct){ btn.classList.add('correct'); }
+  else {
+    btn.classList.add('wrong');
+    var ok = box.querySelector('button[data-opt="'+correct+'"]');
+    if(ok) ok.classList.add('revealed');
+  }
+}
+function rst(rb){
+  var box = rb.previousElementSibling;
+  delete box.dataset.done;
+  box.querySelectorAll('button').forEach(function(b){
+    b.disabled = false; b.classList.remove('correct','wrong','revealed');
+  });
+}
+</script>
+</body></html>

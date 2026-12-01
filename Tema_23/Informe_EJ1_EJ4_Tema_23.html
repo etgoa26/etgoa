@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 23 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 23 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Procedimientos de autorización de medicamentos de uso humano y veterinarios en la Unión Europea: procedimiento centralizado, nacional, descentralizado y de reconocimiento mutuo.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Áreas: Evaluación Clínica y Preclínica · Medicamentos Veterinarios</div>
+</header>
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<div class="grid">
+<div class="card a"><h3>① Procedimiento centralizado</h3><p>Qué medicamentos lo tienen <span class="hl">obligatorio</span> por el anexo del Reglamento de la Agencia Europea de Medicamentos y cuáles lo eligen; quién evalúa y quién concede; plazos del dictamen y de la decisión; validez en toda la Unión y en el Espacio Económico Europeo.</p></div>
+<div class="card b"><h3>② Procedimiento nacional</h3><p>Ámbito residual: un solo Estado miembro. Solicitud ante la autoridad nacional, plazo de evaluación, papel de los comités de la Agencia española y relación con los demás procedimientos cuando el medicamento ya está autorizado en otro Estado.</p></div>
+<div class="card g"><h3>③ Procedimiento descentralizado</h3><p>Solicitud <span class="hl">simultánea</span> en varios Estados cuando el medicamento <b>no</b> está autorizado en ninguno. Estado miembro de referencia, proyecto de informe de evaluación, plazos por fases, desacuerdo y reexamen.</p></div>
+<div class="card p"><h3>④ Reconocimiento mutuo</h3><p>El medicamento <b>ya</b> está autorizado en un Estado: los demás reconocen esa autorización. Informe de evaluación actualizado por el Estado de referencia, plazos de los Estados afectados y reconocimiento posterior.</p></div>
+<div class="card a"><h3>⑤ Coordinación y arbitraje</h3><p>Grupo de coordinación de los procedimientos de reconocimiento mutuo y descentralizado, su composición y su cometido; el desacuerdo por riesgo grave para la salud pública; el arbitraje ante la Agencia Europea; el procedimiento de revisión del reglamento veterinario y la armonización de resúmenes de características.</p></div>
+</div>
+<p class="legend">Conceptos transversales que aparecen en cualquiera de los cinco: autorización global de comercialización, validez y renovación, expediente común y lenguas del procedimiento.</p>
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p class="lead">Las tarjetas son interactivas: se responde haciendo clic. Verde acierto, rojo fallo con la correcta revelada. La clave sale de la plantilla oficial y el año va siempre visible, porque parte de estas preguntas es anterior al reglamento veterinario vigente.</p>
+<p class="note"><b>Barrido de ámbito declarado (fase 0.5).</b> <code> 23</code> devolvió 26 candidatas del emparejador y <code> 23</code> 24 atribuciones desde otros temas. Sobre ellas, <code> --corpus ambos</code> con <b>14 términos</b> —procedimiento centralizado, procedimiento descentralizado, reconocimiento mutuo, CMDh, CMDv, Estado miembro de referencia, Estados miembros afectados, Estado miembro afectado, procedimiento nacional, reconocimiento posterior, grupo de coordinación de procedimientos, arbitraje, reexamen, procedimiento de remisión— dio <b>109 aciertos</b>. Dentro del ámbito quedan <b>37 preguntas</b>. Se retiraron de la primera pasada los términos «autorización de comercialización», «CHMP», «726/2004» y «2019/6», que por sí solos arrastraban 348 aciertos de todas las áreas.</p>
+<h3>Eje ① · Procedimiento centralizado</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q124 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Qué tipo de medicamentos tienen que ser autorizados obligatoriamente mediante el procedimiento centralizado de la Unión Europea:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los que proceden exclusivamente de materiales de origen vegetal</button>
+<button onclick="qz(this)">B) Los que se desarrollan mediante procesos biotecnológicos avanzados, como la técnica de ADN recombinante o los métodos del hibridoma y del anticuerpo monoclonal</button>
+<button onclick="qz(this)">C) Los que han sido previamente autorizados por un Estado miembro</button>
+<button onclick="qz(this)">D) Aquellos cuya fabricación se basa únicamente en procesos químicos convencionales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta de reserva de la parte específica de 2025.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q67 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Sobre el Procedimiento Centralizado de autorización de medicamentos, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Comisión Europea es la encargada de conceder la autorización de comercialización</button>
+<button data-correct="1" onclick="qz(this)">B) Es opcional para medicamentos de uso humano que contengan una sustancia activa nueva no autorizada en la UE para el tratamiento de la diabetes</button>
+<button onclick="qz(this)">C) Una vez concedida la autorización de comercialización, esta tiene validez en todos los Estados miembros</button>
+<button onclick="qz(this)">D) El proceso de evaluación no acelerada de una solicitud de autorización de comercialización para un nuevo medicamento es de 210 días “activos”</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q52 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un procedimiento centralizado de autorización de medicamentos, qué organismo concede la autorización de comercialización válida en todos los países de la Unión Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Comité de Medicamentos de Uso Humano de la Agencia Europea de Medicamentos (CHPM)</button>
+<button data-correct="1" onclick="qz(this)">B) La Comisión Europea (CE)</button>
+<button onclick="qz(this)">C) La Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">D) La Dirección Europea de Calidad del Medicamento (EDQM)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Distingue quién evalúa de quién concede.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q126 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el procedimiento centralizado para la autorización de comercialización de un medicamento (señale la afirmación FALSA):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los reguladores pueden pedir una parada de reloj en el calendario del procedimiento para evaluar las respuestas del solicitante en caso de haber objeciones mayores</button>
+<button onclick="qz(this)">B) La evaluación inicial en el procedimiento centralizado se lleva a cabo por dos países</button>
+<button onclick="qz(this)">C) Es responsabilidad de la Comisión Europea conceder las autorizaciones de comercialización</button>
+<button onclick="qz(this)">D) Los medicamentos biotecnológicos deben seguir el procedimiento centralizado para su autorización de comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica · Q53 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el registro de medicamentos mediante procedimiento centralizado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La comercialización del medicamento se autoriza por la Comisión Europea tras el dictamen favorable emitido por la Agencia Europea del Medicamento</button>
+<button onclick="qz(this)">B) La comercialización del medicamento se autoriza por las respectivas autoridades reguladoras nacionales tras el dictamen favorable emitido por la Agencia Europea del Medicamento</button>
+<button onclick="qz(this)">C) La comercialización del medicamento se autoriza previamente por un Estado Miembro que actúa como Estado Miembro de Referencia y después dicha autorización es aceptada por el resto de Estados Miembros</button>
+<button onclick="qz(this)">D) El medicamento no requiere ser evaluado por las agencias reguladoras nacionales ni por la Agencia Europea del Medicamento si ya ha sido previamente aprobado en la FDA (Food and Drug Administration)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Biológicos · Q65 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La presentación de una solicitud de autorización de comercialización por procedimiento centralizado de un medicamento biotecnológico que contiene un organismo modificado genéticamente (OMG):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Requiere la presentación de una evaluación de riesgo medioambiental de acuerdo a los principios establecidos en la Directiva 2001/18/EC de liberación voluntaria de OMGs</button>
+<button onclick="qz(this)">B) Requiere la presentación de las medidas de contención establecidas en la Directiva 2009/41/EC de utilización confinada de OMGs</button>
+<button onclick="qz(this)">C) No requiere la presentación de ningún documento adicional a los que se presentan en la solicitud de comercialización de cualquier otro medicamento biotecnológico</button>
+<button onclick="qz(this)">D) No se pueden solicitar autorizaciones de comercialización de OMGs en la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q57 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes opciones acerca del procedimiento centralizado, indique cuál es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las autorizaciones de comercialización de los medicamentos centralizados las otorga la Comisión Europea</button>
+<button onclick="qz(this)">B) El procedimiento centralizado es obligatorio para los medicamentos veterinarios para nuevas terapias</button>
+<button data-correct="1" onclick="qz(this)">C) Las autorizaciones por procedimiento centralizado para comercio paralelo tienen una validez de 5 años prorrogables</button>
+<button onclick="qz(this)">D) Las autorizaciones de comercialización centralizadas son válidas en toda la Unión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Vertiente veterinaria del mismo eje.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q86 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes afirmaciones acerca del procedimiento centralizado, indique cuál es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las autorizaciones de comercialización de los procedimientos centralizados las otorga la Agencia Europea de Medicamentos</button>
+<button onclick="qz(this)">B) El procedimiento centralizado se aplica a los medicamentos veterinarios para nuevas terapias si estos consisten exclusivamente en componentes sanguíneos</button>
+<button data-correct="1" onclick="qz(this)">C) El procedimiento centralizado se aplica obligatoriamente a los medicamentos veterinarios para nuevas terapias</button>
+<button onclick="qz(this)">D) En los procedimientos centralizados no es de aplicación el procedimiento de reexamen</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q59 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo al procedimiento centralizado, cuál de estos medicamentos veterinarios NO es obligatorio que se autorice por este procedimiento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamentos veterinarios desarrollados mediante técnica del ADN recombinante</button>
+<button onclick="qz(this)">B) Medicamentos veterinarios para nuevas terapias</button>
+<button data-correct="1" onclick="qz(this)">C) Medicamentos veterinarios biológicos que contengan o consistan en componentes sanguíneos</button>
+<button onclick="qz(this)">D) Medicamentos veterinarios que contengan un nuevo principio activo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q58 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Es obligatoria la solicitud de autorización de comercialización por procedimiento centralizado para medicamentos veterinarios que contengan:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Nuevos principios activos que no hayan sido autorizados como medicamento veterinario dentro de la Unión</button>
+<button onclick="qz(this)">B) Nuevas indicaciones</button>
+<button onclick="qz(this)">C) Nuevas especies de destino</button>
+<button onclick="qz(this)">D) Nueva forma farmacéutica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q86 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018 sobre medicamentos veterinarios, se aplicará el procedimiento centralizado de autorización de comercialización respecto a los siguientes medicamentos veterinarios (señale la opción FALSA):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los desarrollados mediante métodos del hibridoma y del anticuerpo monoclonal</button>
+<button data-correct="1" onclick="qz(this)">B) Los destinados a especies menores, usos menores y/o mercados limitados</button>
+<button onclick="qz(this)">C) Los destinados principalmente al uso como promotores del rendimiento a fin de fomentar el crecimiento o aumentar el rendimiento de los animales tratados</button>
+<button onclick="qz(this)">D) Los que contengan un principio activo que no haya sido autorizado como medicamento veterinario en la Unión en la fecha de la presentación de la solicitud</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q130 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El procedimiento de evaluación de un medicamento cuyo principio activo es un factor de coagulación recombinante es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Procedimiento centralizado</button>
+<button onclick="qz(this)">B) Procedimiento nacional</button>
+<button onclick="qz(this)">C) Procedimiento descentralizado</button>
+<button onclick="qz(this)">D) Procedimiento de reconocimiento mutuo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q72 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA en relación a la evaluación del beneficio-riesgo de un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un proceso sencillo, basado en la evaluación de los resultados publicados en revistas científicas</button>
+<button data-correct="1" onclick="qz(this)">B) En una autorización condicional el beneficio-riesgo es siempre positivo</button>
+<button onclick="qz(this)">C) No existen incertidumbres en el momento de la aprobación de un medicamento</button>
+<button onclick="qz(this)">D) La Agencia Europea de Medicamentos presta durante el asesoramiento científico, una evaluación de los resultados preliminares de los estudios para determinar si sus beneficios son mayores que los riesgos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Procedimiento nacional</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q69 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Sobre el Procedimiento Nacional de autorización de medicamentos, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está regulado por el Real Decreto 1345/2007, de 11 de octubre</button>
+<button data-correct="1" onclick="qz(this)">B) Es opcional para medicamentos designados como medicamentos huérfanos</button>
+<button onclick="qz(this)">C) El dictamen del Comité de Medicamentos de Uso Humano de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) no tiene carácter vinculante</button>
+<button onclick="qz(this)">D) El solicitante de la autorización de comercialización ha de estar establecido en la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química · Q54 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación al proceso de evaluación de medicamentos por procedimiento nacional, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La evaluación de la solicitud de autorización de comercialización la realiza la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</button>
+<button onclick="qz(this)">B) La evaluación de la solicitud de autorización de comercialización la realiza la Agencia Europea del Medicamento (EMA)</button>
+<button onclick="qz(this)">C) La evaluación de la solicitud de autorización de comercialización la realiza las Comunidades Autónomas</button>
+<button onclick="qz(this)">D) La evaluación de la solicitud de autorización de comercialización la realiza la Red de Jefes de Agencias (HMA)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q58 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes opciones acerca de la autorización nacional de comercialización, indique cuál es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El procedimiento nacional de autorización no está incluido en el ámbito del Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE</button>
+<button onclick="qz(this)">B) La solicitud de autorización nacional de comercialización se presenta simultáneamente a las autoridades competentes implicadas en la evaluación</button>
+<button onclick="qz(this)">C) Se pueden conceder autorizaciones nacionales de comercialización de medicamentos veterinarios ya autorizados en otro Estado miembro de la Unión en el momento de la solicitud</button>
+<button data-correct="1" onclick="qz(this)">D) El procedimiento para la concesión nacional de autorización de comercialización se completará en un plazo máximo de 210 días tras la presentación de la solicitud</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q87 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes afirmaciones acerca de la autorización nacional de autorización, indique cuál es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El plazo para conceder la autorización de un medicamento por procedimiento nacional es de 210 días</button>
+<button data-correct="1" onclick="qz(this)">B) El plazo para denegar la solicitud de autorización de un medicamento por procedimiento nacional es de 90 días</button>
+<button onclick="qz(this)">C) Las autorizaciones nacionales no se pueden otorgar a medicamentos veterinarios para nuevas terapias</button>
+<button onclick="qz(this)">D) Las autorizaciones nacionales no se pueden otorgar a medicamentos veterinarios ya autorizados en otro Estado miembro de la Unión Europea para el mismo titular</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q87 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA respecto al procedimiento nacional de autorización de comercialización:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se completará dentro de un plazo máximo de 210 días a partir de la presentación de una solicitud válida</button>
+<button onclick="qz(this)">B) La autoridad competente del Estado miembro donde se presente la solicitud preparará un informe de evaluación que remitirá al resto de Estados miembros</button>
+<button onclick="qz(this)">C) Se podrá aplicar este procedimiento para aquellos medicamentos que estén pendientes de una solicitud de autorización nacional en otro Estado miembro en el momento de la solicitud</button>
+<button onclick="qz(this)">D) Se completará dentro de un plazo máximo de 60 días a partir de la presentación de una solicitud</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q126 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo al Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, a partir del día siguiente de la fecha de notificación de la resolución de autorización de comercialización de un medicamento emitida por la AEMPS, ¿en cuánto tiempo perderá su validez la autorización si el titular no procede a la comercialización efectiva del mismo?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 1 año</button>
+<button onclick="qz(this)">B) 2 años</button>
+<button data-correct="1" onclick="qz(this)">C) 3 años</button>
+<button onclick="qz(this)">D) 5 años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Procedimiento descentralizado</h3>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q53 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con el procedimiento descentralizado de autorización de medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El solicitante presenta la solicitud de autorización de forma simultánea en varios países de la Unión Europea (UE)</button>
+<button onclick="qz(this)">B) El estado miembro de referencia preparará un informe de evaluación del medicamento en un plazo de 70 días a partir de la validación de la solicitud</button>
+<button data-correct="1" onclick="qz(this)">C) Es aplicable exclusivamente a medicamentos huérfanos</button>
+<button onclick="qz(this)">D) Al final del proceso, tanto el estado miembro de referencia como los estados miembros concernidos emiten una autorización idéntica y válida para su territorio de competencia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química · Q53 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el procedimiento descentralizado de autorización de medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Grupo de Coordinación de procedimientos de reconocimiento mutuo y descentralizado solicita a uno de los Estados miembros que participa en el procedimiento que actúe como Estado miembro de referencia</button>
+<button onclick="qz(this)">B) El medicamento ya está previamente autorizado en un Estado miembro</button>
+<button onclick="qz(this)">C) El Estado miembro de referencia emite un informe de evaluación definitivo a los 70 días del inicio del procedimiento</button>
+<button data-correct="1" onclick="qz(this)">D) La Autoridad Nacional Competente de cada Estado miembro implicado adoptará una decisión nacional en un plazo de 30 días después que el Estado miembro de referencia cierre el procedimiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química · Q53 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación al proceso de evaluación de medicamentos por procedimiento descentralizado, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para cada solicitud de nuevo medicamento se nombran dos miembros del grupo de coordinación de procedimientos de reconocimiento mutuo y descentralizado (ponente y coponente) que llevarán a cabo la evaluación de la solicitud</button>
+<button onclick="qz(this)">B) La decisión jurídica de conceder la autorización de comercialización es competencia de la Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">C) Es obligatorio para solicitudes de autorización de medicamentos genéricos</button>
+<button data-correct="1" onclick="qz(this)">D) La evaluación se llevará a cabo por un estado miembro de referencia (EMR) y los estados miembros concernidos (EMCs)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q108 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación al proceso de evaluación por procedimiento descentralizado de un medicamento de amoxicilina trihidrato 500mg comprimidos, señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La evaluación se llevará a cabo por un estado miembro de referencia (EMR) y los estados miembros concernidos (EMCs)</button>
+<button onclick="qz(this)">B) Para cada solicitud de nuevo medicamento se nombran dos miembros del grupo de coordinación de procedimientos de reconocimiento mutuo y descentralizado (ponente y co- ponente) que llevarán a cabo la evaluación de la solicitud</button>
+<button onclick="qz(this)">C) La decisión jurídica de conceder la autorización de comercialización es competencia de la Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">D) Es obligatorio para solicitudes de autorización de medicamentos genéricos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q59 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes opciones acerca del procedimiento descentralizado de autorización, indique cuál es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las autorizaciones descentralizadas las otorgan las autoridades competentes de los Estados miembros donde se presentan las solicitudes</button>
+<button data-correct="1" onclick="qz(this)">B) El número de Estados miembros donde se puede presentar la solicitud simultáneamente no puede ser superior a quince</button>
+<button onclick="qz(this)">C) En el procedimiento descentralizado aplica la solicitud de reexamen</button>
+<button onclick="qz(this)">D) En el procedimiento descentralizado aplica el procedimiento de revisión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q88 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el procedimiento de descentralizado de autorización de comercialización, a partir de la recepción de una solicitud válida, el Estado miembro de referencia elaborará un informe de evaluación en un plazo de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 120 días</button>
+<button onclick="qz(this)">B) 90 días</button>
+<button onclick="qz(this)">C) 60 días</button>
+<button onclick="qz(this)">D) 30 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Plazos por fases desde la recepción de una solicitud válida.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q61 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En una solicitud de reexamen del informe de evaluación en un procedimiento descentralizado de autorización de comercialización, ¿en qué plazo el estado miembro de referencia transmitirá al Grupo de Coordinación (CMDv) la solicitud y los motivos detallados de ese reexamen?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 15 días</button>
+<button data-correct="1" onclick="qz(this)">B) Sin demora tras recibir el estado miembro de referencia los motivos detallados</button>
+<button onclick="qz(this)">C) 60 días</button>
+<button onclick="qz(this)">D) 30 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reexamen del informe de evaluación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q60 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con relación al procedimiento descentralizado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Toda solicitud de autorización de comercialización descentralizada se presentará a la autoridad competente del Estado miembro elegido por el solicitante y éste actuará como «Estado miembro de referencia»</button>
+<button onclick="qz(this)">B) Toda solicitud de autorización de comercialización descentralizada se presentará al mismo tiempo y su autorización será válida en todos los países de la Unión</button>
+<button onclick="qz(this)">C) Siempre deben ser más de dos países para solicitarlo</button>
+<button onclick="qz(this)">D) No le aplica la solicitud de reexamen</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q88 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el procedimiento descentralizado de autorización de comercialización descrito en el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018 sobre medicamentos veterinarios, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No se concederán autorizaciones de comercialización descentralizadas para medicamentos veterinarios para los que se haya concedido una autorización nacional de comercialización</button>
+<button data-correct="1" onclick="qz(this)">B) La solicitud de autorización de comercialización descentralizada se presentará únicamente a la autoridad competente del Estado miembro que actúe como Estado miembro de referencia</button>
+<button onclick="qz(this)">C) En un plazo de ciento veinte días a partir de la recepción de una solicitud válida, la autoridad competente del Estado miembro de referencia elaborará un informe de evaluación y lo remitirá a las autoridades competentes de los Estados miembros interesados y al solicitante</button>
+<button onclick="qz(this)">D) En un plazo de noventa días a partir de la recepción del informe de evaluación, las autoridades competentes de los Estados miembros interesados examinarán el informe e informarán a la autoridad competente del Estado miembro de referencia de si tienen objeciones al mismo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q69 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al proceso de evaluación de medicamentos por procedimiento centralizado, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para cada solicitud de un nuevo medicamento, se nombran dos miembros del Comité de Medicamentos de Uso Humano (ponente y coponente) excepto en el caso de los genéricos que solo se nombra uno (ponente)</button>
+<button data-correct="1" onclick="qz(this)">B) La decisión jurídica de conceder la autorización de comercialización es competencia de la Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">C) Es obligatorio para medicamentos que contienen una sustancia activa nueva para el tratamiento del cáncer</button>
+<button onclick="qz(this)">D) El proceso de evaluación no acelerada de una solicitud de autorización de comercialización para un nuevo medicamento es de 210 días “activos”</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Procedimiento de reconocimiento mutuo</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q51 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De qué plazo dispone el Estado Miembro de Referencia para preparar el informe de evaluación actualizado de un medicamento una vez recibida una solicitud válida de reconocimiento mutuo de una autorización nacional de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 60 días</button>
+<button data-correct="1" onclick="qz(this)">B) 90 días</button>
+<button onclick="qz(this)">C) 120 días</button>
+<button onclick="qz(this)">D) 180 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Plazo del Estado miembro de referencia para el informe de evaluación actualizado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica · Q68 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el procedimiento de autorización de reconocimiento mutuo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El país donde el medicamento ya está autorizado no podrá actuar como Estado miembro de referencia</button>
+<button onclick="qz(this)">B) El país que actúe como Estado miembro concernido elaborará el informe de evaluación del medicamento o actualizará el informe de evaluación existente para ese medicamento</button>
+<button data-correct="1" onclick="qz(this)">C) En el caso de que el Estado miembro de referencia reciba una comunicación de desacuerdo de otro Estado miembro, se comunicará este desacuerdo a los demás Estados concernidos, al solicitante y al Grupo de Coordinación (CMDh)</button>
+<button onclick="qz(this)">D) En el caso de que el Estado miembro de referencia reciba una comunicación de desacuerdo de un Estado miembro concernido, podrá iniciar un procedimiento de arbitraje por iniciativa propia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q53 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación con el procedimiento de reconocimiento mutuo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El solicitante presentará una solicitud basada en un expediente idéntico en los Estados miembros afectados</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización solicitará al Estado miembro de referencia, bien que prepare un informe de evaluación del medicamento, bien, en caso necesario, que actualice cualquier informe de evaluación existente</button>
+<button onclick="qz(this)">C) Los Estados miembros afectados reconocerán la autorización de comercialización concedida por el Estado miembro de referencia</button>
+<button data-correct="1" onclick="qz(this)">D) El Estado miembro de referencia preparará o actualizará el informe de evaluación en un plazo de 120 días a partir de la recepción de la solicitud válida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica · Q67 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En un procedimiento de reconocimiento mutuo, ¿en qué día deben enviar los Estados Miembros Concernidos sus primeros comentarios?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 60 días</button>
+<button onclick="qz(this)">B) 50 días</button>
+<button onclick="qz(this)">C) 45 días</button>
+<button data-correct="1" onclick="qz(this)">D) 30 días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Día en que los Estados afectados envían sus comentarios.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q60 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes opciones acerca del procedimiento de reconocimiento posterior de las autorizaciones de comercialización, indique cuál es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La solicitud de reconocimiento posterior se tiene que presentar a las autoridades competentes de los nuevos Estados miembros interesados y del Estado miembro de referencia del medicamento en cuestión</button>
+<button onclick="qz(this)">B) Debe contener la información sobre todas las modificaciones introducidas desde la concesión de autorización del medicamento por el procedimiento correspondiente</button>
+<button onclick="qz(this)">C) Las autoridades competentes de los Estados miembros interesados pueden formular objeciones motivadas a la concesión de la autorización</button>
+<button data-correct="1" onclick="qz(this)">D) El procedimiento de reconocimiento posterior se aplica también a los procedimientos centralizados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reconocimiento posterior.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q128 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el procedimiento de reconocimiento posterior de autorización de comercialización, indique cuál de estos elementos NO es preceptivo enviar junto con la solicitud:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las cantidades vendidas del medicamento durante el año natural inmediatamente anterior a la solicitud</button>
+<button onclick="qz(this)">B) Un informe resumido de farmacovigilancia</button>
+<button onclick="qz(this)">C) Información sobre las modificaciones introducidas desde la concesión de la autorización por el procedimiento descentralizado o de reconocimiento mutuo</button>
+<button onclick="qz(this)">D) La documentación técnica necesaria para demostrar la calidad, la seguridad y la eficacia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q62 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a la “guía de buenas prácticas para el Procedimiento de Reconocimiento Mutuo Veterinario (MRP)”, en cuántas fases o etapas se divide este procedimiento:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Fase pre-procedimiento, fase de evaluación y fase nacional</button>
+<button onclick="qz(this)">B) Fase pre-procedimiento, fase de evaluación I, fase de evaluación II y fase nacional</button>
+<button onclick="qz(this)">C) Fase pre-procedimiento y fase de evaluación</button>
+<button onclick="qz(this)">D) Fase pre-procedimiento, fase de evaluación I, parada de reloj y fase de evaluación II</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Guía de buenas prácticas del procedimiento veterinario.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q89 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018 sobre medicamentos veterinarios, la solicitud de reconocimiento mutuo de una autorización nacional de comercialización se presentará:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A la autoridad competente del Estado miembro que haya concedido la autorización nacional de comercialización, a las autoridades competentes de los Estados miembros interesados y a la Agencia Europea de Medicamentos</button>
+<button onclick="qz(this)">B) Únicamente a la autoridad competente del Estado miembro que haya concedido la autorización nacional de comercialización, indicando la lista de los Estados miembros interesados</button>
+<button onclick="qz(this)">C) A la Agencia Europea de Medicamentos</button>
+<button data-correct="1" onclick="qz(this)">D) A la autoridad competente del Estado miembro que haya concedido la autorización nacional de comercialización y a las autoridades competentes de los Estados miembros interesados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Grupos de coordinación y arbitraje</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q68 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre el Grupo de Coordinación de Reconocimiento Mutuo y Descentralizado (CMDh):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se reúne formalmente cada mes en la Agencia Europea de Medicamentos (EMA)</button>
+<button onclick="qz(this)">B) Tiene como una de las tareas solucionar las discrepancias surgidas en los procedimientos de reconocimiento mutuo o descentralizado antes de llegar a arbitraje</button>
+<button data-correct="1" onclick="qz(this)">C) Los representantes son elegidos por un periodo no renovable de 3 años</button>
+<button onclick="qz(this)">D) Promueve la armonización de las fichas técnicas de los medicamentos autorizados en la Unión Europea por los procedimientos de Reconocimiento Mutuo, Descentralizado y Nacional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica · Q63 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El grupo de coordinación de procedimientos de reconocimiento mutuo y descentralizado (CMDh) está compuesto por un representante por Estado Miembro nombrado por:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Un periodo renovable de 3 años</button>
+<button onclick="qz(this)">B) Un periodo no renovable de 3 años</button>
+<button onclick="qz(this)">C) Un periodo de 4 años</button>
+<button onclick="qz(this)">D) Un periodo de 5 años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Composición del grupo de coordinación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica · Q80 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuando el resultado de la evaluación de una solicitud de autorización de comercialización de un medicamento por procedimiento nacional sea desfavorable, el Departamento de Medicamentos de Uso Humano de la AEMPS informará al interesado para que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) En un plazo de quince días, pueda efectuar las alegaciones y presentar la documentación que considere oportuna</button>
+<button onclick="qz(this)">B) En un plazo de treinta días, pueda efectuar las alegaciones y presentar la documentación que considere oportuna</button>
+<button onclick="qz(this)">C) En un plazo de tres meses, pueda efectuar las alegaciones y presentar la documentación que considere oportuna</button>
+<button onclick="qz(this)">D) Retire la solicitud de autorización de comercialización sin tener otras opciones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Salida cuando la evaluación no es favorable en todos los Estados.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q89 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El procedimiento de revisión según el artículo 54 del Reglamento (UE) 2019/6, de 11 de diciembre, se aplica a estos procedimientos EXCEPTO al:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Procedimiento descentralizado</button>
+<button onclick="qz(this)">B) Procedimiento de reconocimiento posterior</button>
+<button data-correct="1" onclick="qz(this)">C) Procedimiento nacional</button>
+<button onclick="qz(this)">D) Procedimiento de modificación que exige evaluación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Procedimiento de revisión del reglamento veterinario.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q61 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con el procedimiento de revisión contemplado en el artículo 54 del Reglamento (UE) 2019/6 sobre medicamentos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A partir de la recepción de la objeción, la autoridad competente del Estado miembro de referencia dispone de un plazo de noventa días para lograr un acuerdo con respecto a la objeción formulada</button>
+<button onclick="qz(this)">B) Cuando se alcance un acuerdo entre las autoridades competentes, el Estado miembro de referencia concluirá el procedimiento e informará de ello al solicitante o al titular de la autorización de comercialización</button>
+<button data-correct="1" onclick="qz(this)">C) Si no es posible alcanzar un acuerdo por consenso, la Comisión facilitará al Grupo de Coordinación la información sobre los elementos de desacuerdo, para que elabore un nuevo informe de evaluación independiente</button>
+<button onclick="qz(this)">D) La Comisión preparará un proyecto de decisión respecto de la solicitud en el plazo de treinta días</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q65 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál NO es una fase del procedimiento de armonización de los resúmenes de características de los medicamentos veterinarios autorizados a nivel nacional, según el Reglamento (UE) 2019/6 y la Guía de buenas prácticas del CMDv (EMA/CMDv/398214/2021):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fase de selección</button>
+<button onclick="qz(this)">B) Fase de examen del medicamento veterinario de referencia</button>
+<button data-correct="1" onclick="qz(this)">C) Fase de examen de los medicamentos veterinarios genéricos e híbridos</button>
+<button onclick="qz(this)">D) Fase de armonización de los resúmenes de las características de los medicamentos veterinarios genéricos e híbridos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Armonización de resúmenes de características.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q64 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el Reglamento (UE) 2019/6 sobre medicamentos veterinarios, en relación con la armonización de los resúmenes de características de los medicamentos autorizados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El resumen armonizado de las características del medicamento aplica a los medicamentos de referencia con autorizaciones nacionales del mismo titular, y a su genéricos e híbridos</button>
+<button data-correct="1" onclick="qz(this)">B) La Comisión Europea elaborará anualmente la lista de medicamentos sometidos a armonización</button>
+<button onclick="qz(this)">C) Cualquier futura modificación de las autorizaciones de comercialización de los medicamentos armonizados deberán seguir el procedimiento de reconocimiento mutuo</button>
+<button onclick="qz(this)">D) Las prioridades para la armonización de los resúmenes de las características de los medicamentos afectados las establece el Grupo de Coordinación (CMDv)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q53 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes afirmaciones es VERDADERA sobre el Grupo de Coordinación de Reconocimiento Mutuo y Descentralizado (CMDH):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Hay tres representantes por cada estado miembro de la Unión Europea</button>
+<button onclick="qz(this)">B) Es el responsable de la evaluación de los medicamentos de uso humano presentados por Procedimiento Centralizado</button>
+<button data-correct="1" onclick="qz(this)">C) Promueve la armonización de las fichas técnicas de los medicamentos autorizados en la Unión Europea por los procedimientos de Reconocimiento Mutuo, Descentralizado y Nacional</button>
+<button onclick="qz(this)">D) Previa a la presentación de una solicitud de autorización, decide si el medicamento será evaluado bajo el procedimiento de reconocimiento mutuo o descentralizado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q59 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, de 11 de diciembre de 2018, sobre medicamentos veterinarios, cuál de las siguientes opciones es FALSA en relación con la armonización de los resúmenes de características de los medicamentos autorizados:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las autoridades competentes presentarán cada año al Comité de Medicamentos Veterinarios de la Agencia Europea de Medicamentos una lista de los medicamentos veterinarios de referencia con un resumen de características</button>
+<button onclick="qz(this)">B) Los medicamentos veterinarios híbridos están dentro del alcance de procedimiento de armonización de los resúmenes de características</button>
+<button onclick="qz(this)">C) El titular de la autorización de comercialización de medicamentos veterinarios de referencia puede solicitar el procedimiento de armonización de los resúmenes de características</button>
+<button onclick="qz(this)">D) Los medicamentos veterinarios genéricos están dentro del alcance de procedimiento de armonización de los resúmenes de características</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto: qué se ha descartado, de quién es y si aquel modelo lo cubre</h3>
+<p class="legend">El criterio de admisión es el título oficial. Una pregunta sale del tema cuando su materia pertenece al título de otro, aunque contenga la palabra «procedimiento» o «autorización». La columna de cobertura recoge lo que declaran los informes ya existentes de esos temas; donde no hay informe se marca como pendiente de comprobar, y esta tarea no lo resuelve.</p>
+<table>
+<thead><tr><th>Materia descartada</th><th>Códigos</th><th>Tema dueño</th><th>¿Cubierto?</th></tr></thead>
+<tbody>
+<tr><td>Medicamentos huérfanos, autorización condicional y funciones del comité pediátrico</td><td>2022·EvalCli·66 · 2022·EvalCli·83 · 2024·EvalCli·76 · 2023·EvalCli·48 y sus clones de área</td><td>28</td><td>Por comprobar</td></tr>
+<tr><td>Arbitrajes derivados de datos de farmacovigilancia y arbitraje urgente de seguridad</td><td>2022A·FV·67 · 2023·FV·65 · 2023·FV·68 · 2024·FV·65</td><td>57 y 62</td><td>Por comprobar</td></tr>
+<tr><td>Arbitraje de nitrosaminas y control de impurezas</td><td>2022A·Quim·68</td><td>51</td><td>Por comprobar</td></tr>
+<tr><td>Reconocimiento mutuo de autorizaciones de biocidas y de fitosanitarios</td><td>2022·EvalSust·97 · 2023·EvalSust·90 · 2023·EvalSust·105 · 2023·EvalSust·107 · 2023·EvalSust·108 · 2024·EvalSust·112 · 2023·ProdSan·116</td><td>98 · fitosanitarios sin dueño en el temario</td><td>Por comprobar</td></tr>
+<tr><td>Funciones y estructura de la Agencia Europea y de sus comités</td><td>2022A·Quim·52 · 2023·Quim·52 · 2025·Garantias·39</td><td>11</td><td>Por comprobar</td></tr>
+<tr><td>Régimen general del reglamento veterinario, comercio paralelo y modificaciones</td><td>2022·MedVet·51 · 2022·MedVet·62 · 2022·MedVet·69 · 2022·MedVet·127 · 2024·MedVet·57 · 2024·MedVet·62 · 2024·MedVet·67 · 2024·MedVet·81</td><td>21 · 25 · 26</td><td>26 declara el reparto; el resto por comprobar</td></tr>
+<tr><td>Liberación oficial de lotes, vacunas antigripales y medicamentos biotecnológicos o de terapia avanzada</td><td>2022·MedBio·98 · 2022·MedBio·110 · 2022A·MedBio·53 · 2023·MedBio·80 · 2023·MedBio·87 · 2024·MedBio·75 · 2024·MedBio·76 · 2024·MedBio·79 · 2024·MedBio·87 · 2024·MedBio·109</td><td>54 · 64 · 66</td><td>Por comprobar</td></tr>
+<tr><td>Expediente de autorización, información del medicamento y certificado de idoneidad</td><td>2022·Quim·52 · 2022·Insp·86 · 2023·Insp·88 · 2025·Garantias·55</td><td>22 · 43 · 27</td><td>Por comprobar</td></tr>
+<tr><td>Inspección, alertas de calidad e importación de principios activos</td><td>2022A·Insp·76 · 2022A·Insp·100 · 2023·Insp·83 · 2024·Insp·107 · 2024·Insp·112</td><td>20 · 68 · 74 · 77</td><td>Por comprobar</td></tr>
+<tr><td>Libre circulación de mercancías y nuevo enfoque</td><td>2025·Garantias·36</td><td>7</td><td>Cubierto según el informe del tema 7</td></tr>
+<tr><td>Productos sanitarios: grupo de coordinación e investigaciones clínicas</td><td>2022·ProdSan·82 · 2024·ProdSan·51 · 2024·ProdSan·82</td><td>79 · 80 · 87</td><td>Cubierto según los informes de 79 y 87</td></tr>
+</tbody>
+</table>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El tema no ocupa nunca un caso entero: aparece como <b>primera sub-pregunta</b> del supuesto, la que fija por dónde debe entrar el medicamento en el mercado. Es un patrón muy estable, y conviene tenerlo presente: el caso suele abrirse con «qué procedimiento procede y por qué».</p>
+<table>
+<thead><tr><th>Año · caso</th><th>Sub-preguntas que tocan el Tema 23</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022 · Eval. Clínica</b> — Lipipex<sup>®</sup>, nuevo principio activo de síntesis química para la hipercolesterolemia primaria</td><td><b>P1</b> — si la compañía podría presentar indistintamente la solicitud por vía <b>centralizada, descentralizada o nacional</b>, con justificación. <b>Es la sub-pregunta donde el tema se resuelve entero.</b></td><td>① ② ③</td></tr>
+<tr><td><b>2022 · Med. Veterinarios</b> — SYNTRAMINK D y SYNTRALEUTIN, vacunas del moquillo canino y de la enfermedad aleutiana del visón</td><td><b>P1</b> — qué <b>procedimiento</b> debe escoger el titular para autorizar cada vacuna a la vez en España, Italia y Portugal. Una ya tiene autorizaciones nacionales y la otra no está autorizada en ningún Estado, de modo que el caso enfrenta reconocimiento mutuo y descentralizado.</td><td>① ② ③ ④</td></tr>
+<tr><td><b>2022 A · Med. Veterinarios</b> — FLOXPRIM, enrofloxacino, procedimiento ES/V/XXXX/001/DC</td><td><b>P1</b> — qué Estado miembro es el <b>de referencia</b>, qué procedimiento se siguió en la primera autorización y cuál se aplica a la autorización en Hungría, con la legislación aplicable en cada caso.</td><td>③ ④</td></tr>
+<tr><td><b>2022 A · Farmacovigilancia</b> — Neurodeprín</td><td>Toque <b>marginal</b>: la P1 menciona el procedimiento centralizado solo como marco, y lo que pide son los riesgos importantes del plan de gestión de riesgos (tema 59).</td><td>①</td></tr>
+<tr><td><b>2023 · Med. Veterinarios</b> — FAGIVET, terapia de fagos intramamaria para la mastitis bovina</td><td><b>P6</b> — qué <b>procedimiento de autorización</b> podría utilizarse. La respuesta es común con el tema 39, que aporta el requisito previo de los límites de residuos. </td><td>①</td></tr>
+<tr><td><b>2023 · Med. Veterinarios</b> — INTESTIVET, tetraciclina inyectable para ovino de carne, híbrida de una solución oral</td><td><b>P5</b> — qué procedimiento puede solicitar España, como Estado miembro interesado, cuando discrepa de la evaluación final por un <b>riesgo potencial grave para la salud humana</b>; en qué organismo se gestiona, quién participa y quién decide si no hay acuerdo.</td><td>③</td></tr>
+<tr><td><b>2023 · Química</b> — Alzheimina HCl</td><td>Toque <b>marginal</b>: la P2 sitúa la solicitud «por procedimiento nacional» como contexto y pregunta por la especificación del principio activo (temas 48 y 51).</td><td>②</td></tr>
+<tr><td><b>2024 · Eval. Clínica</b> — Cognebi<sup>®</sup>, anticuerpo monoclonal anti-beta-amiloide para el Alzheimer en etapa temprana</td><td><b>P1</b> — qué <b>procedimiento</b> procede para obtener la autorización de comercialización y cuál es la <b>base legal</b> (tipo de solicitud) conforme al código comunitario de medicamentos de uso humano. <span class="legend">La letra b) pertenece por título al tema 22, que carece de informe; se resuelve aquí y se reporta.</span></td><td>①</td></tr>
+<tr><td><b>2024 · Química</b> — Luverter<sup>®</sup> 100 mg comprimidos, procedimiento nacional</td><td><b>P4.b</b> — qué <b>comité</b> informa preceptivamente la autorización de la nueva forma farmacéutica: el Comité de Medicamentos de Uso Humano de la AEMPS, que interviene en el procedimiento nacional. La letra a), el tipo de solicitud, es del tema 24; la respuesta es común a ambos.</td><td>②</td></tr>
+</tbody>
+</table>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales. Cada una cita al pie la norma o guía habilitante, por su nombre y sin artículo ni fecha de promulgación.</p>
+<div class="case-head">
+<h3>Caso 2022 — Lipipex<sup>®</sup> (Eval. Clínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía desarrolla <b>Lipipex<sup>®</sup></b> (nombre ficticio), cápsulas de gelatina blanda con un <b>nuevo principio activo de síntesis química</b>, inhibidor de la adenosina trifosfato-citrato liasa, para el tratamiento en monoterapia de la <b>hipercolesterolemia primaria</b> familiar heterocigótica y no familiar.</div>
+<div class="ans"><h4>P1 · ¿Puede elegir entre centralizado, descentralizado y nacional?</h4>
+<p><b>No puede elegir libremente, aunque tampoco está obligada al centralizado.</b> La respuesta se construye en dos pasos.</p>
+<ul>
+<li><b>Primer paso: ¿es obligatorio el centralizado?</b> Lo es para los medicamentos del anexo del Reglamento de la Agencia Europea de Medicamentos: los biotecnológicos, los de terapia avanzada, los huérfanos, y los que contienen una <b>sustancia activa nueva</b> cuya indicación sea el síndrome de inmunodeficiencia adquirida, el cáncer, los trastornos neurodegenerativos, la diabetes, las enfermedades autoinmunes y otras disfunciones inmunes o las enfermedades víricas. La hipercolesterolemia <b>no</b> figura en esa lista y el producto es de síntesis química, de modo que la vía obligatoria no se activa.</li>
+<li><b>Segundo paso: ¿cabe el centralizado opcional?</b> Sí. La compañía puede acceder al centralizado porque el medicamento contiene una sustancia activa nueva no autorizada en la Unión, supuesto en que el acceso es <b>optativo</b> a instancia del solicitante.</li>
+<li><b>Descentralizado.</b> Cabe, porque el medicamento <b>no está autorizado en ningún Estado miembro</b>: la solicitud se presenta simultáneamente en todos los Estados elegidos, uno de los cuales actúa como Estado miembro de referencia y prepara el proyecto de informe de evaluación.</li>
+<li><b>Nacional.</b> Cabe también, si la compañía solo quiere comercializar en España. Queda vedado, en cambio, el <b>reconocimiento mutuo</b>, que presupone una autorización ya concedida en un Estado miembro.</li>
+</ul>
+<p>La elección no es indiferente en sus efectos: el centralizado da una autorización única válida en toda la Unión y en el Espacio Económico Europeo; el descentralizado y el nacional producen autorizaciones nacionales independientes.</p>
+<div class="fund">Fundamento: Reglamento por el que se establecen procedimientos comunitarios para la autorización y el control de los medicamentos de uso humano y veterinario y por el que se crea la Agencia Europea de Medicamentos, y su anexo (ámbito obligatorio y acceso optativo); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (procedimientos descentralizado, de reconocimiento mutuo y nacional); Real Decreto por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 — SYNTRAMINK D y SYNTRALEUTIN (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El titular SYNTRA, domiciliado en los Países Bajos, quiere autorizar a la vez en <b>España, Italia y Portugal</b> dos vacunas conforme al Reglamento (UE) 2019/6. <b>SYNTRAMINK D</b>, contra el moquillo canino en perro y visón, se autorizó por primera vez en los <b>Países Bajos en 2017</b> y después en <b>Bélgica en 2021</b>. <b>SYNTRALEUTIN</b>, contra la enfermedad aleutiana del visón, <b>no está autorizada en ningún país de la Unión</b>, aunque su principio activo sí lo está en otra vacuna.</div>
+<div class="ans"><h4>P1 · Procedimiento para cada vacuna en España, Italia y Portugal</h4>
+<p>Cada vacuna parte de una situación distinta en la Unión, y esa situación decide la vía.</p>
+<ul>
+<li><b>SYNTRAMINK D: reconocimiento mutuo.</b> La vacuna ya cuenta con una autorización nacional en los Países Bajos, y el reconocimiento mutuo es la vía para extenderla a otros Estados. La solicitud se presenta ante los Países Bajos, Estado miembro de referencia por haber concedido la autorización nacional, y ante España, Italia y Portugal como Estados miembros interesados. La espera mínima de 6 meses entre la autorización nacional y la solicitud se cumple con holgura.</li>
+<li><b>Vías cerradas a SYNTRAMINK D.</b> La autorización ya concedida veda las otras tres:
+<ul>
+<li>el centralizado, cuyo acceso opcional exige que no se haya concedido otra autorización del mismo medicamento en la Unión;</li>
+<li>el descentralizado, que no se concede a medicamentos con autorización nacional;</li>
+<li>la autorización nacional en cada Estado, que no se concede al medicamento ya autorizado en otro Estado miembro.</li>
+</ul></li>
+<li><b>Bélgica y el reconocimiento posterior.</b> Si la autorización belga se obtuvo ya por reconocimiento mutuo desde los Países Bajos, ese procedimiento está concluido y la ampliación a España, Italia y Portugal se tramita como reconocimiento posterior. El titular presenta la solicitud a los nuevos Estados interesados y al Estado de referencia, con la lista de decisiones de concesión, suspensión o revocación, las modificaciones introducidas y un informe resumido de farmacovigilancia.</li>
+<li><b>SYNTRALEUTIN: descentralizado.</b> La vacuna no está autorizada en ningún Estado miembro y el titular la quiere a la vez en tres, que es el supuesto del procedimiento descentralizado. El titular elige el Estado miembro de referencia, que elabora el informe de evaluación en 120 días. Los Estados interesados disponen de 90 días para objetar por un riesgo potencial grave para la salud humana, la sanidad animal o el medio ambiente, y cada uno concede su autorización en 30 días desde el acuerdo.</li>
+<li><b>SYNTRALEUTIN y el centralizado.</b> El principio activo ya está autorizado en otra vacuna veterinaria de la Unión, de modo que falta el supuesto obligatorio del principio activo nuevo. Cabe el centralizado opcional, porque no existe otra autorización del mismo medicamento en la Unión; daría una autorización válida en toda la Unión, más de lo que el titular busca.</li>
+<li><b>Si fuera biotecnológica.</b> El enunciado no dice cómo se obtiene la vacuna, y la respuesta debe dejarlo previsto. Si se hubiera desarrollado mediante técnica del ADN recombinante, expresión controlada de genes en procariotas o eucariotas, o métodos del hibridoma y del anticuerpo monoclonal, el centralizado sería obligatorio aunque el principio activo ya esté autorizado en la Unión. En ese caso quedarían cerradas la vía descentralizada y la nacional, que no se conceden a medicamentos del ámbito obligatorio del centralizado.</li>
+<li><b>SYNTRALEUTIN y la vía nacional.</b> Tres solicitudes nacionales sucesivas tropiezan con la regla que impide conceder una autorización nacional cuando está pendiente una solicitud del mismo medicamento en otro Estado miembro.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (ámbito del procedimiento centralizado; ámbito de la autorización nacional; ámbito y procedimiento de la autorización descentralizada; procedimiento de reconocimiento mutuo; reconocimiento posterior por otros Estados miembros interesados).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 A — FLOXPRIM (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 A (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+FLOXPRIM, con principio activo <b>enrofloxacino</b>, número de procedimiento <b>ES/V/XXXX/001/DC</b>, está autorizado en <b>España y Portugal desde 2011</b>, y en <b>marzo de 2022</b> se solicitó la autorización en <b>Hungría, Francia e Italia</b>.</div>
+<div class="ans"><h4>P1 · Estado de referencia y procedimientos aplicables</h4>
+<ul>
+<li><b>Estado miembro de referencia: España.</b> Lo dice el propio número de procedimiento, que sigue el sistema de numeración del Grupo de Coordinación para los procedimientos de reconocimiento mutuo y descentralizado de medicamentos veterinarios (CMDv). Sus elementos son cinco:<ul><li><b>ES</b>, las iniciales del Estado miembro de referencia, que es quien asigna el número;</li><li><b>V</b>, el dominio veterinario (H en uso humano);</li><li><b>XXXX</b>, el número del medicamento, ligado al principio activo y al solicitante;</li><li><b>001</b>, el número de especialidad, que distingue dosis, forma farmacéutica o especie de destino;</li><li><b>DC</b>, el cualificador del procedimiento descentralizado (MR en el reconocimiento mutuo).</li></ul></li>
+<li><b>Primera autorización: procedimiento descentralizado.</b> En 2011 el medicamento no estaba autorizado en ningún Estado miembro y se solicitó a la vez en España y Portugal, con un expediente idéntico y España como referencia. La norma aplicable entonces era la Directiva por la que se establece un código comunitario sobre medicamentos veterinarios, con su desarrollo español.</li>
+<li><b>Hungría, Francia e Italia: reconocimiento posterior.</b> La pregunta nombra solo Hungría, pero la solicitud de marzo de 2022 se dirige a los tres Estados y la respuesta vale para todos: entran juntos como nuevos Estados interesados en un mismo procedimiento, con España como referencia. El medicamento <b>ya está autorizado</b> en España y Portugal por un procedimiento descentralizado ya concluido, y para ese supuesto el Reglamento sobre medicamentos veterinarios abre el <b>reconocimiento posterior</b>: el titular presenta la solicitud a los nuevos Estados interesados y al Estado de referencia, que les transmite la decisión de autorización, sus modificaciones y un informe de evaluación actualizado. En el reglamento veterinario el reconocimiento mutuo se reserva a la autorización concedida por la vía nacional, y la que nace de un descentralizado se extiende por reconocimiento posterior. La norma aplicable a la solicitud de 2022 es ya el <b>Reglamento sobre medicamentos veterinarios</b>, aplicable desde el 28 de enero de 2022, con el Real Decreto sobre medicamentos veterinarios en lo que el reglamento remite al Derecho interno.</li>
+<li><b>Plazos y número.</b> España transmite la decisión y el informe actualizado en <b>60 días</b>, y cada nuevo Estado concede la autorización en otros <b>60 días</b> desde que recibe la documentación y las traducciones. El procedimiento conserva la raíz del número y añade el cualificador <b>E</b> con un número de orden: <b>ES/V/XXXX/001/E/001</b> si es el primer reconocimiento posterior del medicamento.</li>
+</ul>
+<p>La secuencia ilustra la frontera entre las tres vías: el descentralizado sirve cuando no hay ninguna autorización previa; el reconocimiento mutuo parte de una autorización nacional que se extiende a otros Estados; el reconocimiento posterior suma nuevos Estados a un procedimiento descentralizado o de reconocimiento mutuo ya concluido, sin reabrir la evaluación.</p>
+<div class="fund">Fundamento: Reglamento sobre medicamentos veterinarios (procedimientos descentralizado, de reconocimiento mutuo y de reconocimiento posterior, y grupo de coordinación veterinario); Directiva por la que se establece un código comunitario sobre medicamentos veterinarios, aplicable a la primera autorización; Real Decreto sobre medicamentos veterinarios; procedimiento normalizado del CMDv para la asignación del número de procedimiento (EMA/CMDv/74783/2021).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2023 — FAGIVET (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+FAGIVET es una <b>suspensión intramamaria de terapia de fagos</b>, compuesta de 3 bacteriófagos de composición fija, para el tratamiento de la <b>mastitis en bovino</b>. El laboratorio quiere la autorización de comercialización en la Unión Europea, y la pregunta pide qué procedimiento de autorización podría utilizarse.</div>
+<div class="ans"><h4>P6 · Procedimiento de autorización de FAGIVET</h4>
+<p>FAGIVET tiene que autorizarse por el <b>procedimiento centralizado</b>, que para él es obligatorio.</p>
+<ul>
+<li><b>Por qué es obligatorio.</b> FAGIVET es un medicamento de terapia de fagos. El Reglamento sobre medicamentos veterinarios define el medicamento veterinario para nuevas terapias como el específicamente concebido para terapia génica, medicina regenerativa, ingeniería tisular, terapia de productos sanguíneos o terapia de fagos, y somete al procedimiento centralizado a los medicamentos veterinarios para nuevas terapias. Si los bacteriófagos no están autorizados aún en ningún medicamento veterinario de la Unión, concurre además el supuesto del principio activo nuevo.</li>
+<li><b>Vías que quedan fuera.</b> Al ser obligatoria la vía centralizada, no caben el procedimiento nacional, el descentralizado ni el de reconocimiento mutuo.</li>
+<li><b>Tramitación.</b> La solicitud se presenta a la Agencia Europea de Medicamentos, que emite el dictamen en 210 días desde la recepción de una solicitud válida; el plazo puede prorrogarse 90 días como máximo cuando se exijan conocimientos especializados. La Comisión prepara el proyecto de decisión en 15 días desde la recepción del dictamen y concede o deniega la autorización mediante un acto de ejecución. La autorización es válida en toda la Unión.</li>
+<li><b>Requisito previo de residuos.</b> FAGIVET se destina al bovino, especie productora de alimentos, y la autorización únicamente puede concederse si sus sustancias farmacológicamente activas están permitidas conforme al Reglamento 470/2009 para esa especie. Ese Reglamento excluye de su ámbito solo los principios activos de los medicamentos inmunológicos; los fagos actúan por lisis bacteriana, así que necesitan su propia clasificación. Si todavía no la tienen, el expediente incluye el documento que certifica la presentación a la Agencia de una solicitud válida de límites máximos de residuos.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (definición de medicamento veterinario para nuevas terapias; ámbito, solicitud y tramitación del procedimiento centralizado; condición de la autorización para especies productoras de alimentos) · Reglamento (CE) 470/2009, sobre los límites de residuos de las sustancias farmacológicamente activas en los alimentos de origen animal (ámbito y exclusión de los inmunológicos).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2023 — INTESTIVET (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+INTESTIVET es una <b>solución inyectable de tetraciclina</b> para ovino de carne, híbrida de una solución oral autorizada en la Unión, que se tramita por el <b>procedimiento descentralizado</b>. En la fase final, España, como Estado miembro interesado, discrepa de la evaluación por un <b>riesgo potencial grave para la salud humana</b>. La pregunta pide qué procedimiento puede solicitar, en qué organismo se gestiona y quién participa, y quién decide si no hay acuerdo.</div>
+<div class="ans"><h4>P5 · Desacuerdo de España como Estado interesado en el procedimiento descentralizado</h4>
+<p>España puede formular una <b>objeción</b> al informe de evaluación, que abre el procedimiento de revisión del Reglamento sobre medicamentos veterinarios. El Estado interesado examina el informe en 90 días y puede objetar alegando un riesgo potencial grave para la salud humana o la sanidad animal o para el medio ambiente. El procedimiento sigue estos pasos:</p>
+<ol>
+<li><b>Objeción motivada.</b> España proporciona sin demora una motivación detallada al Estado de referencia, a los demás Estados interesados y al solicitante, y el Estado de referencia remite inmediatamente los elementos de desacuerdo al Grupo de Coordinación.</li>
+<li><b>Búsqueda del acuerdo.</b> El Estado de referencia adopta, en 90 días desde la recepción de la objeción, las medidas oportunas para lograr un acuerdo, y ofrece al solicitante la posibilidad de expresar su punto de vista oralmente o por escrito.</li>
+<li><b>Cierre con acuerdo.</b> Si se alcanza un acuerdo, el Estado de referencia concluye el procedimiento y los Estados interesados conceden la autorización. Si el acuerdo por consenso es denegarla, la deniegan justificando debidamente la denegación.</li>
+<li><b>Remisión a la Comisión.</b> Sin consenso, el Grupo de Coordinación facilita a la Comisión el informe de evaluación y la información sobre los elementos de desacuerdo, en 90 días como máximo desde la objeción.</li>
+</ol>
+<p><b>Organismo y participantes.</b> El procedimiento se gestiona en el <b>Grupo de Coordinación de los Procedimientos de Reconocimiento Mutuo y Descentralizados relativos a Medicamentos Veterinarios (CMDv)</b>:</p>
+<ul>
+<li><b>Miembros.</b> Un representante de cada Estado miembro, nombrado por un período prorrogable de 3 años, que puede ir acompañado de expertos.</li>
+<li><b>Agencia y Comisión.</b> La Agencia Europea de Medicamentos facilita la secretaría, y su director ejecutivo y los representantes de la Comisión pueden asistir a todas las reuniones.</li>
+<li><b>Partes del desacuerdo.</b> El Estado de referencia, España y los demás Estados interesados; el solicitante es oído.</li>
+</ul>
+<p><b>Decisión sin acuerdo.</b> La <b>Comisión Europea</b> prepara un proyecto de decisión en 30 días desde la recepción del informe, y puede pedir aclaraciones a las autoridades competentes o a la Agencia, lo que suspende ese plazo. Adopta la decisión mediante un acto de ejecución, por el procedimiento de examen con el <b>Comité Permanente de Medicamentos Veterinarios</b>, y con ella concede o deniega la autorización.</p>
+<p>En uso humano, sin acuerdo en el grupo de coordinación en 60 días, se informa a la Agencia para aplicar el arbitraje ante el Comité de Medicamentos de Uso Humano. El Reglamento veterinario lleva el desacuerdo directamente a la Comisión.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (examen del informe y objeción en el procedimiento descentralizado; procedimiento de revisión; Grupo de Coordinación y sus miembros; Comité Permanente de Medicamentos Veterinarios) · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (desacuerdo en el grupo de coordinación y recurso a la Agencia).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2024 — Cognebi<sup>®</sup> (Eval. Clínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Registro de <b>Cognebi<sup>®</sup></b> (nombre ficticio), con el principio activo nuevo <b>cognanemab</b>, anticuerpo monoclonal humanizado recombinante de clase inmunoglobulina gamma 1 <b>producido en células de ovario de hámster chino mediante tecnología de ADN recombinante</b>, que reconoce formas solubles e insolubles agregadas de beta-amiloide. Concentrado para solución para perfusión intravenosa, indicado en adultos con <b>deterioro cognitivo leve debido a la enfermedad de Alzheimer</b> y con <b>enfermedad de Alzheimer en etapa temprana</b>.</div>
+<div class="ans"><h4>P1 · Procedimiento y base legal de la solicitud</h4>
+<p><b>a) Tipo de procedimiento.</b></p>
+<p><b>Procedimiento centralizado, y por partida doble.</b> El anexo del Reglamento de la Agencia Europea de Medicamentos lo impone aquí por dos títulos independientes que concurren en el mismo producto:</p>
+<ul>
+<li><b>Origen biotecnológico.</b> El primer punto del anexo enumera <b>tres procesos alternativos</b>, y basta con uno. Cognanemab encaja sin discusión en dos: se obtiene por <b>técnica del ADN recombinante</b> y por <b>expresión controlada de genes codificantes de proteínas biológicamente activas en células de mamífero transformadas</b>, que son las células de ovario de hámster chino. El tercero, los <b>métodos del hibridoma y del anticuerpo monoclonal</b>, se invoca por costumbre para cualquier monoclonal; conviene ser preciso, porque el <b>hibridoma</b> en sentido estricto —la fusión de un linfocito B con una célula de mieloma— no interviene en un anticuerpo humanizado producido por vía recombinante en cultivo celular.</li>
+<li><b>Sustancia activa nueva en indicación reservada.</b> El principio activo no estaba autorizado en la Unión y la indicación es la enfermedad de Alzheimer, un <b>trastorno neurodegenerativo</b>, que figura entre las enfermedades del tercer punto del anexo.</li>
+</ul>
+<p>Cualquiera de los dos bastaría: los medicamentos del anexo <b>solo pueden autorizarse por esa vía</b>, de modo que la compañía carece de elección. Conviene contrastarlo con el caso de 2022, donde la síntesis química y una indicación fuera de la lista dejaban abiertas también la vía descentralizada y la nacional.</p>
+<p><b>Reparto de papeles.</b> El <b>Comité de Medicamentos de Uso Humano</b> emite el dictamen de la Agencia sobre la concesión, y la autorización la concede la <b>Comisión Europea</b> mediante decisión; la autorización concedida por esta vía es <b>válida en toda la Unión</b>. El solicitante ha de estar <b>establecido en la Unión</b>.</p>
+<p><b>b) Base legal de la solicitud.</b></p>
+<p><b>Solicitud completa.</b> El expediente se presenta al amparo del precepto general del código comunitario de medicamentos de uso humano, que obliga a acompañar la solicitud con los datos y documentos de su anexo I y con <b>resultados propios</b> de las pruebas farmacéuticas, de los estudios preclínicos y de los ensayos clínicos. La vía centralizada no altera esa base: el Reglamento de la Agencia remite, para el contenido de la solicitud, a ese mismo precepto, a las solicitudes abreviadas y al anexo I del código comunitario.</p>
+<p>Las bases abreviadas quedan descartadas una a una, y saber por qué es lo que el tribunal mide:</p>
+<ul>
+<li><b>Genérico e híbrido.</b> Ambas exigen un <b>medicamento de referencia</b> ya autorizado del que tomar prestados los datos preclínicos y clínicos; cognanemab es un principio activo nuevo.</li>
+<li><b>Medicamento biológico similar.</b> Presupone igualmente un medicamento biológico de referencia autorizado, que aquí no existe.</li>
+<li><b>Uso bien establecido.</b> Sustituye los ensayos por documentación bibliográfica cuando la sustancia acredita un uso médico bien establecido de <b>al menos diez años</b> en la Unión, con eficacia reconocida y seguridad aceptable.</li>
+<li><b>Combinación fija.</b> Se reserva a medicamentos nuevos formados por dos o más principios activos no autorizados antes en esa combinación.</li>
+<li><b>Consentimiento informado.</b> Requiere el consentimiento del titular de un expediente anterior para remitirse a sus módulos preclínico y clínico.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento por el que se establecen procedimientos comunitarios para la autorización y el control de los medicamentos de uso humano y veterinario y por el que se crea la Agencia Europea de Medicamentos, y su anexo (ámbito obligatorio: procesos biotecnológicos y sustancia activa nueva en trastornos neurodegenerativos; dictamen del comité, decisión de la Comisión y validez en toda la Unión); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (exigencia de solicitante establecido en la Unión) · Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (contenido de la solicitud y su anexo I; solicitudes de genérico e híbrido, de medicamento biológico similar, de uso médico bien establecido, de combinación fija y con consentimiento del titular del expediente original); Reglamento por el que se establecen procedimientos comunitarios para la autorización y el control de los medicamentos de uso humano y veterinario y por el que se crea la Agencia Europea de Medicamentos (remisión al código comunitario para el contenido de la solicitud).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2024 — Luverter<sup>®</sup> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Numardan S.A. solicita por <b>procedimiento nacional</b> la autorización de <b>Luverter 100 mg comprimidos recubiertos con película</b>. <b>P4:</b> si el solicitante decide cambiar la forma farmacéutica a <b>solución oral</b> en frasco ámbar de polietileno, indique a) qué tipo de solicitud debería presentarse a la AEMPS y b) qué comité informaría preceptivamente el procedimiento.
+</div>
+<div class="ans"><h4>P4 · Cambio a solución oral: tipo de solicitud y comité</h4>
+<ul>
+<li><b>a) Tipo de solicitud.</b> El cambio o la adición de una nueva forma farmacéutica figura en el anexo I del Reglamento (CE) 1234/2008, relativo al examen de las modificaciones de los términos de las autorizaciones de comercialización, entre los cambios que exigen una <b>extensión</b> de la autorización. La extensión se evalúa con arreglo al mismo procedimiento que la autorización original, aquí el nacional. El expediente documenta de nuevo el desarrollo farmacéutico, las especificaciones del producto terminado y el acondicionamiento primario de la solución oral. La extensión presupone que los comprimidos ya están autorizados; mientras su solicitud siga en evaluación, la solución oral requiere solicitud propia.</li>
+<li><b>b) Comité que informa.</b> El Comité de Medicamentos de Uso Humano (CMH) de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) informa preceptivamente los procedimientos de autorización, modificación relevante, suspensión o revocación de medicamentos de uso humano tramitados por la Agencia. Sus informes son preceptivos cuando así se establece y en ningún caso vinculantes.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (CE) 1234/2008 de la Comisión, relativo al examen de las modificaciones de los términos de las autorizaciones de comercialización de medicamentos para uso humano y medicamentos veterinarios (extensiones; anexo I, cambios de forma farmacéutica) · Real Decreto 1036/2026, por el que se aprueba el Estatuto de la Agencia estatal «Agencia Española de Medicamentos y Productos Sanitarios» (funciones y carácter de los informes del Comité de Medicamentos de Uso Humano).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ETGOsartan comprimidos recubiertos con película</i> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El titular de la autorización de comercialización de <b>ETGOsartan comprimidos recubiertos con película</b>, comercializado en España, detecta la impureza <b>N-nitrosodimetilamina (NDMA)</b> en un lote y lo comunica a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS). <b>P9:</b> la autorización del nuevo comprimido gastrorresistente se solicitará por <b>procedimiento descentralizado</b>.
+</div>
+<div class="ans">
+<h4>P9 · Procedimiento descentralizado del comprimido gastrorresistente</h4>
+<p>El procedimiento descentralizado sirve para obtener la autorización en varios Estados miembros de un medicamento que <b>no está autorizado en ninguno</b> en el momento de la solicitud. Las fases son estas:</p>
+<ol>
+<li><b>Solicitud.</b> El solicitante pide a un Estado que actúe como <b>Estado miembro de referencia</b> y presenta en todos los Estados implicados un <b>expediente idéntico</b>, con la lista de los Estados miembros concernidos.</li>
+<li><b>Evaluación por el Estado de referencia.</b> En <b>120 días</b> desde la solicitud válida prepara el proyecto de informe de evaluación, de ficha técnica, de etiquetado y de prospecto, y lo envía a los Estados concernidos y al solicitante.</li>
+<li><b>Aprobación por los concernidos.</b> En <b>90 días</b> los Estados concernidos aprueban esos documentos e informan al de referencia, que constata el acuerdo general, cierra el procedimiento y lo comunica al solicitante.</li>
+<li><b>Autorizaciones nacionales.</b> En <b>30 días</b> cada Estado implicado concede su autorización conforme al acuerdo general.</li>
+</ol>
+<p>Si un Estado no puede aprobar por un <b>riesgo potencial grave para la salud pública</b>, motiva su posición y el desacuerdo pasa al Grupo de Coordinación de Reconocimiento Mutuo y Procedimiento Descentralizado (CMDh). Si en <b>60 días</b> no hay acuerdo, el asunto se remite a la Agencia Europea de Medicamentos para el arbitraje del Comité de Medicamentos de Uso Humano, y la Comisión adopta la decisión final. Cuando España actúa como Estado de referencia, la AEMPS asume esos plazos.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE (procedimiento descentralizado, desacuerdo y remisión al grupo de coordinación y a la Agencia) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (definición y plazos del procedimiento descentralizado).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P5:</b> ¿puede elegirse indistintamente el procedimiento centralizado, el descentralizado o el nacional?
+</div>
+<div class="ans">
+<h4>P5 · ¿Centralizado, descentralizado o nacional, a elección?</h4>
+<p><b>No.</b> El procedimiento centralizado es <b>obligatorio</b>. El anexo del Reglamento de la Agencia Europea de Medicamentos lo impone a los medicamentos que contengan una <b>sustancia activa nueva</b>, no autorizada en la Unión, cuya indicación sea el tratamiento de alguna de las enfermedades de una lista que incluye las <b>enfermedades autoinmunes y otras disfunciones inmunes</b>. Etgoatinib es una sustancia activa nueva, aunque la clase ya esté comercializada, y la artritis reumatoide es una enfermedad autoinmune.</p>
+<p>Quedan excluidos, por tanto, el descentralizado y el nacional, a diferencia de un medicamento de síntesis química con una indicación ajena a esa lista. La autorización centralizada es única y válida en toda la Unión.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (CE) 726/2004, por el que se establecen procedimientos de la Unión para la autorización y el control de los medicamentos de uso humano y por el que se crea la Agencia Europea de Medicamentos (anexo I, punto 3: sustancias activas nuevas para enfermedades autoinmunes y otras disfunciones inmunes).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P4.a:</b> ¿qué validez tiene la autorización concedida y cambia con el Reglamento (UE) 2019/6?
+</div>
+<div class="ans">
+<h4>P4 · Validez de la autorización, informes de seguridad y prescripción de la fluoroquinolona</h4>
+<p><b>a) Validez de la autorización de comercialización.</b></p>
+<p>Con el régimen anterior, la autorización valía 5 años y se renovaba con una nueva evaluación de la relación beneficio-riesgo. Una vez renovada tenía validez ilimitada, salvo una nueva renovación por razones de farmacovigilancia.</p>
+<p>El Reglamento (UE) 2019/6, aplicable desde el 28 de enero de 2022, fija una validez <b>ilimitada</b> sin renovación. Las autorizaciones concedidas antes de esa fecha se consideran concedidas conforme al Reglamento. La excepción es la autorización para un mercado limitado, que vale 5 años y se reexamina a petición del titular.</p>
+<p><b>b) Informes periódicos de seguridad.</b></p>
+<p>El Reglamento (UE) 2019/6 <b>no prevé informes periódicos de seguridad</b> para los medicamentos veterinarios. Su función la cumple el proceso de gestión de señales del titular:</p>
+<ul>
+<li><b>Datos de partida.</b> Tiene en cuenta los datos de ventas, los demás datos de farmacovigilancia y la literatura científica.</li>
+<li><b>Registro anual.</b> Al menos una vez al año, el titular registra en la base de datos de farmacovigilancia todos los resultados de la gestión de señales, con una conclusión sobre la relación beneficio-riesgo y, en su caso, la literatura pertinente.</li>
+<li><b>Cambios del balance.</b> Si detecta un cambio de la relación beneficio-riesgo o un riesgo nuevo, lo notifica a la AEMPS sin demora y en 30 días como máximo, y pide la modificación necesaria.</li>
+</ul>
+<p>Con el régimen anterior, los informes se presentaban cada 6 meses desde la autorización hasta la comercialización y durante los 2 primeros años después de ella, anualmente los 2 años siguientes y luego cada 3 años, o de inmediato si se pedían.</p>
+<p><b>c) Prescripción veterinaria de la fluoroquinolona.</b></p>
+<p><b>Sí, está sujeto a prescripción veterinaria</b>, y por dos motivos, cualquiera de los cuales basta:</p>
+<ul>
+<li><b>Especies productoras de alimentos.</b> Lo son el bovino y el porcino.</li>
+<li><b>Antimicrobiano.</b> Las fluoroquinolonas lo son.</li>
+</ul>
+<p>A los antimicrobianos no se les puede aplicar la excepción que permite clasificar un medicamento como no sujeto a prescripción. Además, las quinolonas están en la <b>categoría B («restringir»)</b> de la categorización europea de antibióticos, a la que remite la normativa española:</p>
+<ul>
+<li><b>Uso restringido.</b> Solo cuando no haya antibióticos de una categoría inferior que puedan ser eficaces.</li>
+<li><b>Sensibilidad.</b> Su uso debe basarse, siempre que sea posible, en la identificación del patógeno y su sensibilidad al antibiótico.</li>
+<li><b>Receta.</b> La receta de un antimicrobiano vale 5 días, en los que debe empezar el tratamiento, y el veterinario comunica la prescripción a la base de datos autonómica con periodicidad al menos quincenal.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (validez de la autorización; autorizaciones existentes; mercados limitados; fecha de aplicación) · Directiva 2001/82/CE, código comunitario sobre medicamentos veterinarios, derogada (validez y renovación de la autorización) · Reglamento (UE) 2019/6 (proceso de gestión de señales del titular) · Directiva 2001/82/CE, derogada (periodicidad de los informes periódicos actualizados en materia de seguridad) · Reglamento (UE) 2019/6 (clasificación de los medicamentos sujetos a prescripción veterinaria) · Real Decreto 666/2023 (restricciones por categoría de antimicrobianos, validez de la receta y comunicación de prescripciones) · Categorización de antibióticos en la Unión Europea EMA/CVMP/CHMP/682198/2017-Rev1 (categoría B).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022A · <i>Etgoamina solución inyectable 2 mg/ml</i> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Etgoamina solución inyectable 2 mg/ml</b> está autorizada en España por procedimiento nacional. <b>P5:</b> el titular solicita un procedimiento de reconocimiento mutuo con tres Estados miembros afectados; al finalizar, uno de ellos presenta una opinión negativa a la autorización. ¿Qué procedimiento debe seguirse?
+</div>
+<div class="ans">
+<h4>P5 · Opinión negativa de un Estado afectado en el reconocimiento mutuo</h4>
+<p>España actúa como <b>Estado miembro de referencia</b>, porque el medicamento ya tiene su autorización nacional. Los Estados afectados reconocen esa autorización y disponen de 90 días para aprobar el informe de evaluación, la ficha técnica, el etiquetado y el prospecto. Un Estado solo puede negarse por un <b>riesgo potencial grave para la salud pública</b>, concepto que definen las directrices de la Comisión. El procedimiento sigue estos pasos:</p>
+<ol>
+<li><b>Motivación del desacuerdo.</b> El Estado discrepante motiva su decisión de forma detallada y comunica sus razones al Estado de referencia, a los demás Estados interesados y al solicitante. Los elementos de desacuerdo se comunican inmediatamente al <b>Grupo de coordinación (CMDh)</b>.</li>
+<li><b>Fase del Grupo de coordinación.</b> Los Estados procuran ponerse de acuerdo en un plazo de 60 días y ofrecen al solicitante la posibilidad de expresar su punto de vista oralmente o por escrito. Si llegan a un acuerdo, el Estado de referencia da fe de él, cierra el procedimiento e informa al solicitante, y cada Estado concede la autorización en 30 días.</li>
+<li><b>Arbitraje ante la Agencia Europea de Medicamentos.</b> Sin acuerdo en los 60 días, se informa a la Agencia con una descripción pormenorizada de las cuestiones y de los motivos del desacuerdo, y el solicitante le envía sin demora el expediente. El Comité de Medicamentos de Uso Humano (CHMP) emite un dictamen motivado en 60 días, tras ofrecer al solicitante la posibilidad de presentar alegaciones. El solicitante puede anunciar en 15 días su intención de pedir el reexamen del dictamen.</li>
+<li><b>Decisión de la Comisión.</b> La Agencia presenta el dictamen definitivo en 15 días a los Estados miembros, a la Comisión y al solicitante. La Comisión prepara el proyecto de decisión en 15 días y adopta la decisión definitiva tras el procedimiento del Comité Permanente.</li>
+<li><b>Ejecución en los Estados.</b> La decisión se comunica a todos los Estados miembros. Los Estados afectados y el de referencia conceden o revocan la autorización, o la modifican para ajustarse a la decisión, en 30 días desde su notificación.</li>
+</ol>
+<p>Mientras dura el arbitraje, los dos Estados que sí aprobaron el informe pueden, a petición del solicitante, autorizar el medicamento sin esperar al resultado. Esa autorización se concede a reserva de lo que se decida en el arbitraje.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (reconocimiento mutuo; desacuerdo por riesgo potencial grave para la salud pública; Grupo de coordinación; autorización a reserva del arbitraje; dictamen del Comité de Medicamentos de Uso Humano y decisión de la Comisión).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 3: HEMO-X obtiene una autorización nacional en Francia y el titular quiere comercializarlo en España, Portugal e Italia apoyándose en esa evaluación.</div>
+<div class="ans"><h4>P3.a y P3.b · Reconocimiento mutuo desde Francia y objeción de España por riesgo grave</h4>
+<p><b>a) Procedimiento de reconocimiento mutuo.</b> HEMO-X ya tiene autorización nacional en Francia, de modo que el titular la extiende a los otros tres Estados por esta vía:</p>
+<ul>
+<li><b>Estado de referencia.</b> A petición del titular, Francia prepara o actualiza el informe de evaluación en 90 días desde la recepción de la solicitud válida, y lo envía con la ficha técnica, el etiquetado y el prospecto a los Estados afectados y al solicitante. Los Estados afectados reconocen la autorización concedida por el Estado miembro de referencia.</li>
+<li><b>Plazos.</b> En 90 días los Estados afectados aprueban el informe de evaluación, la ficha técnica, el etiquetado y el prospecto, y cada uno adopta su decisión nacional en 30 días desde la comprobación del acuerdo.</li>
+<li><b>Resultado.</b> Autorizaciones nacionales con textos armonizados, coordinadas en el Grupo de Coordinación de Reconocimiento Mutuo y Descentralizado (CMDh).</li>
+<li><b>Fase nacional en España.</b> Cerrado el procedimiento, la AEMPS, como autoridad del Estado miembro concernido, resuelve la autorización nacional en 30 días conforme al acuerdo general. Después:
+  <ul>
+<li><b>AEMPS.</b> la autorización se inscribe de oficio en el Registro de Medicamentos de la AEMPS, con un número de registro y un Código Nacional para cada presentación; además, como hemoderivado, cada lote necesitará su autorización previa antes de comercializarse.</li>
+<li><b>Titular.</b> el titular comunica a la AEMPS la fecha de comercialización efectiva al menos 15 días antes de comercializarlo, y para comercializarlo en España es imprescindible haber tramitado su oferta al Sistema Nacional de Salud.</li>
+<li><b>Ministerio de Sanidad.</b> la financiación pública exige una resolución expresa del Ministerio de Sanidad que lo incluya en la prestación farmacéutica y fije las condiciones de financiación y precio; el precio de financiación lo fija la Comisión Interministerial de Precios de los Medicamentos, adscrita al Ministerio.</li>
+</ul></li>
+</ul>
+<p><b>b) Objeción de España por riesgo potencial grave.</b></p>
+<ul>
+<li><b>Motivar la objeción.</b> España motiva su decisión de forma detallada y comunica sus razones al Estado de referencia, a los demás Estados afectados y al solicitante; los elementos de desacuerdo pasan de inmediato al grupo de coordinación. El concepto de riesgo potencial grave lo definen las directrices de la Comisión.</li>
+<li><b>Grupo de coordinación.</b> Los Estados intentan ponerse de acuerdo en 60 días y el solicitante puede expresar su punto de vista; con acuerdo, el Estado de referencia cierra el procedimiento.</li>
+<li><b>Arbitraje en la Agencia.</b> Sin acuerdo en 60 días, se informa a la Agencia para aplicar el procedimiento de arbitraje: el Comité de Medicamentos de Uso Humano emite un dictamen motivado en 60 días y la Comisión adopta la decisión definitiva, que los Estados ejecutan concediendo o revocando la autorización.</li>
+<li><b>Mientras tanto.</b> Los Estados que aprobaron el informe pueden, a petición del solicitante, autorizar sin esperar el arbitraje, a reserva de su resultado.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (reconocimiento mutuo, desacuerdo por riesgo potencial grave y arbitraje).</div>
+</div>
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas?</h2>
+<p>El modelo del tema desarrolla los cuatro procedimientos en secciones propias, más los grupos de coordinación y el arbitraje y una sección final de elección de procedimiento, con tres anexos sobre los comités de apoyo, el grupo de coordinación y el informe preceptivo de los comités de la Agencia española. Sobre esa base:</p>
+<ul>
+<li><b>Cubiertas.</b> Las PRIORITARIAS de los cinco ejes, las sub-preguntas EJ4 de 2022 (Eval. Clínica y Med.</li>
+<li><b>Vertiente veterinaria.</b> Las preguntas del reglamento veterinario sobre el <b>procedimiento de revisión</b> y sobre la <b>armonización de resúmenes de características</b> se responden con lo que el modelo dice del arbitraje, aunque el modelo no nombre esas dos figuras.</li>
+
+</ul>
+<h2 class="sec">6 · Lagunas detectadas en otros temas (se reportan, no se corrigen)</h2>
+<ul>
+
+<li><b>Tema 22</b> — la <b>P1b del caso de 2024</b> (base legal de la solicitud según el código comunitario) le corresponde por título. Se ha resuelto en este informe porque el tema 22 carece de informe; procede trasladarla cuando se cree.</li>
+<li><b>Temas 9, 11, 21, 22, 27 y 29</b> — siguen sin informe EJ1/EJ4, de modo que la columna de cobertura de la tabla de reparto queda como pendiente de comprobar para las preguntas que les corresponden.</li>
+<li><b>Fitosanitarios</b> — las preguntas del reglamento de productos fitosanitarios que el barrido levanta no tienen tema dueño en el temario vigente.</li>
+</ul>
+<h2 class="sec">7 · Nota de construcción</h2>
+<p>El tema ya tenía modelo, de modo que el informe se ha hecho de una vez y no en dos tiempos.</p>
+<p><b>Revisión del 13 de octubre de 2026.</b> Se añade la respuesta a la P1 del caso 2022 de medicamentos veterinarios (SYNTRAMINK D y SYNTRALEUTIN), que la página del cuarto ejercicio daba como sin respuesta. El cuerpo del modelo ya cubría todos sus elementos —ámbito opcional del centralizado veterinario, exclusiones del descentralizado, espera mínima del reconocimiento mutuo y reconocimiento posterior—, de modo que el modelo no se toca. Copia previa en <code>Informe_EJ1_EJ4_Tema_23.html.pre-ej42022medvet-p1-20261013</code>. En la misma fecha se añade el supuesto de que SYNTRALEUTIN sea biotecnológica, que el enunciado deja abierto (copia previa <code>.pre-biotec-20261013</code>).</p>
+<p><b>Revisión del 14 de noviembre de 2026.</b> Se añade la respuesta a la P5 del caso 2023 de medicamentos veterinarios (INTESTIVET), que la página del cuarto ejercicio daba como sin respuesta: procedimiento de revisión ante el desacuerdo de un Estado interesado en el descentralizado, Grupo de Coordinación veterinario y decisión de la Comisión. Tarjetas 87 a 98 de <code>Ejercicio4/</code>. Copia previa en <code>_historico/ej4-2023medvet-p5-20261114/</code>.</p>
+<footer>Tema 23 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

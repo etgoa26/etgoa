@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 41 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 41 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Evaluación del riesgo para los usuarios (profesionales y no profesionales) de los medicamentos veterinarios no biológicos. Procedimientos de evaluación de los riesgos y medidas de gestión.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Medicamentos Veterinarios</div>
+</header>
+<div class="note"><b>Informe en dos tiempos (tema nuevo).</b> Las partes <b>1 (mapa de ejes)</b>, <b>2 (análisis EJ1)</b> y <b>3 (mapa EJ4)</b> se escribieron <b>antes</b> de redactar el modelo, como salida documentada de la fase de reconocimiento: son las que fijan el ámbito y el plan de contenido. Las partes <b>4 (modelo de respuesta EJ4)</b> y <b>5</b> se cerraron después, sobre el modelo ya verificado. <b>Las cinco partes están completas.</b></div>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido por palabra clave. Segundo, analiza el <b>EJ4</b> (caso práctico) y resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 41. Tercero, <b>comprueba si el modelo de examen permite responder</b> a esas preguntas. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan en la tabla de reparto con su tema dueño.</p>
+
+<h2 class="sec">1 · Los tres ejes que el tema puede preguntar</h2>
+<p>El título tiene dos apartados, y el segundo nombra dos objetos distintos: los <b>procedimientos de evaluación</b> y las <b>medidas de gestión</b>. De ahí salen tres ejes, más una tarjeta de conceptos transversales. Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Evaluación del riesgo para los usuarios (profesionales y no profesionales)</h4><b>Usuario</b> es <span class="hl">toda persona que pueda entrar en contacto con el medicamento o sus componentes antes, durante o después de su aplicación al animal</span>. Quedan fuera la <span class="hl3">seguridad laboral durante la fabricación</span> y el mal uso deliberado; entran el uso normal y los <b>accidentes previsibles</b> (ingestión accidental por niños, autoinyección). <b>Profesionales</b>: veterinario, auxiliar, ganadero, esquilador, fabricante de piensos que incorpora una premezcla, peluquero canino. <b>No profesionales</b>: propietario, convivientes, niños. La evaluación ocupa su propia sección en la <span class="hl">parte 3 del expediente</span> del <b>Reglamento (UE) 2019/6</b> y se hace según la guía <span class="hl">EMA/CVMP/543/03-Rev.1</span>.</div>
+<div class="card t"><h4>② Procedimientos de evaluación de los riesgos</h4>Cuatro pasos: <b>identificación y caracterización del peligro</b> (datos del principio activo y de la formulación → <b>NOAEL</b> o LOAEL), <b>evaluación de la exposición</b> (fases previa, de aplicación y posterior; escenario de <span class="hl2">cinco elementos</span>: quién, cómo, qué, cuándo o si, cuánto y con qué frecuencia; <b>peor caso razonable</b>) y <b>caracterización del riesgo</b>, <b>cualitativa</b> para los efectos sin umbral (sensibilización, irritación) o <b>cuantitativa</b> con el <span class="hl">margen de exposición = NOAEL / exposición</span>. Exposición igual o superior al NOAEL: riesgo inaceptable. Sirven NOEL, NOAEL y LOAEL; <span class="hl3">la DL50 no</span>. Productos tópicos: guía <b>EMA/CVMP/SWP/721059/2014</b>, con valores por defecto y prueba de frotado.</div>
+<div class="card a"><h4>③ Medidas de gestión</h4><b>Opciones de control</b>: restringir la distribución (prescripción), excluir grupos de riesgo, restringir el método o el ámbito de aplicación, cambiar la formulación, el envase o el etiquetado, y medidas de protección. <b>Dos criterios</b>: que reduzcan la exposición lo bastante y que sean <b>practicables</b>. <b>Comunicación</b> en ficha técnica y prospecto con el esquema <span class="hl">A riesgo · B exposición que evitar · C cómo evitarla · D qué hacer si ocurre</span>. <b>Clasificación</b>: prescripción veterinaria y, en España, <span class="hl2">administración exclusiva por el veterinario</span> (Real Decreto 1157/2021). <b>Seguimiento</b>: la reacción nociva en una persona expuesta es acontecimiento adverso notificable.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Tres destinatarios de la seguridad y tres temas vecinos: el <b>consumidor</b> de alimentos (residuos, IDA y LMR, tema 40), el <b>medio ambiente</b> (tema 42) y el <b>animal tratado</b>. Los ensayos del usuario <span class="hl3">no se contrastan con el LMR</span>, que es valor del consumidor. Los estudios toxicológicos de base son del tema 38; los <b>biológicos</b> tienen su propia sección de seguridad para el usuario y son del tema 56. Las dos guías de la EMA están <b>en revisión</b> (conceptos de 2023 y 2024), con la versión de 2010 y la de 2018 todavía vigentes.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 41, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<p class="legend"><b>Barrido por ámbito declarado.</b> Diecinueve términos sobre los dos corpus: <i>seguridad para el usuario</i>, <i>seguridad del usuario</i>, <i>riesgo para los usuarios</i>, <i>riesgo para el usuario</i>, <i>usuarios profesionales</i>, <i>no profesional</i>, <i>persona que administre</i>, <i>user safety</i>, <i>exposición del usuario</i>, <i>exposición accidental</i>, <i>autoinyección</i>, <i>margen de exposición</i>, <i>equipo de protección individual</i>, <i>reducción del riesgo</i>, <i>medidas de gestión</i>, <i>escenarios de riesgo</i>, <i>caracterización del peligro</i>, <i>absorción dérmica</i> y <i>NOAEL</i>. <b>51 aciertos</b>, que sumados a las 40 candidatas del extractor y a las dos preguntas que otros informes atribuyeron al tema dan <b>78 preguntas distintas</b>. <b>Ocho quedan dentro</b> del título; el resto se reparte en la tabla de la sección 2.4. Calibración: la de <b>2025</b> (especialidad ya fusionada) pesa más, y es la única que recorre los tres ejes a la vez.</p>
+<h3>2.1 · Eje ① · Evaluación del riesgo para los usuarios</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q67 <span class="tag core">EJE ①</span> <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">En relación con la evaluación del riesgo para los usuarios (profesionales y no profesionales) de los medicamentos veterinarios no biológicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El usuario se define como cualquier persona que pueda entrar en contacto con el medicamento veterinario o sus componentes antes, durante o después de su aplicación al animal, o durante la fabricación de medicamentos veterinarios</button>
+<button onclick="qz(this)">B) Los ensayos de toxicidad deben ser llevados a cabo tomando como referencia los límites máximos de residuos de acuerdo con el Reglamento (CE) nº 470/2009, del Parlamento Europeo y del Consejo</button>
+<button onclick="qz(this)">C) La evaluación cualitativa del riesgo normalmente se hace mediante una comparación de la exposición estimada con el NOAEL correspondiente</button>
+<button data-correct="1" onclick="qz(this)">D) Las advertencias y las medidas de seguridad se comunican a través de la ficha técnica y el prospecto y deben informar sobre los siguientes aspectos: los riesgos detectados, el tipo de exposición que tiene que ser evitada para minimizar esos riesgos, cómo evitar la exposición y qué hacer en caso de que se produzca</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cuatro afirmaciones que recorren el tema entero: a quién protege la guía, contra qué valor se contrastan los ensayos, qué distingue la caracterización cualitativa de la cuantitativa y cómo se transmite el riesgo al usuario.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q128 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De los siguientes usuarios de medicamentos veterinarios que se relacionan a continuación, cuál NO estaría cubierto por la Guía sobre seguridad del usuario de medicamentos veterinarios farmacológicos (EMA/CVMP/543/03-Rev.1):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ganadero</button>
+<button onclick="qz(this)">B) Peluquero canino</button>
+<button data-correct="1" onclick="qz(this)">C) Operario donde se fabrica el medicamento veterinario</button>
+<button onclick="qz(this)">D) Propietario de un gato</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ámbito subjetivo de la guía: quién cuenta como usuario y qué exposición profesional queda fuera de ella.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q86 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo al Reglamento Delegado (UE) 2021/805 de la Comisión de 8 de marzo de 2021 por el que se modifica el anexo II del Reglamento (UE) 2019/6, cuál de los siguientes requisitos NO forma parte de la documentación relativa a la seguridad (pruebas de seguridad y residuos) a aportar en el expediente de solicitud de autorización de un medicamento veterinario no biológico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de la teratogenicidad</button>
+<button onclick="qz(this)">B) Seguridad para el usuario</button>
+<button data-correct="1" onclick="qz(this)">C) Determinación y confirmación de la dosis</button>
+<button onclick="qz(this)">D) Aparición de resistencia y riesgo para las personas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Lugar de la seguridad para el usuario dentro de la parte de seguridad del expediente; el distractor pertenece a la parte de eficacia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q82 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos veterinarios destinados a abejas, indicar cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Con la solicitud y el expediente para la autorización de comercialización deben presentarse los controles de producto terminado</button>
+<button data-correct="1" onclick="qz(this)">B) Debido a la escasez de medicamentos para abejas, están exentos de la obligación de que la sustancia farmacológicamente activa tenga establecido un límite máximo de residuos en la miel</button>
+<button onclick="qz(this)">C) Con la solicitud y el expediente para la autorización de comercialización deben presentarse estudios de seguridad para el usuario</button>
+<button onclick="qz(this)">D) Con la solicitud y el expediente para la autorización de comercialización deben presentarse los ensayos que demuestren la caducidad del producto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La opción sobre los estudios de seguridad para el usuario es de este tema; la afirmación falsa trata de los límites de residuos en la miel, materia del tema 40.</div>
+</div>
+<h3>2.2 · Eje ② · Procedimientos de evaluación de los riesgos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q97 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a la evaluación del riesgo para los usuarios de medicamentos veterinarios no biológicos, indique cuál de las siguientes opciones NO forma parte de la fase de identificación y caracterización del peligro:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Establecimiento de medidas de reducción del riesgo</button>
+<button onclick="qz(this)">B) Datos de toxicidad del principio activo</button>
+<button onclick="qz(this)">C) Realización de estudios de toxicidad</button>
+<button onclick="qz(this)">D) Datos de toxicidad de la formulación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Separa las fases de la evaluación del riesgo de lo que viene después de ella.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q101 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a los escenarios de riesgo para los usuarios (profesionales y no profesionales) de los medicamentos veterinarios, indique cuál de los siguientes elementos es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tipo de usuario</button>
+<button onclick="qz(this)">B) Rutas de exposición</button>
+<button onclick="qz(this)">C) Probabilidad de la exposición</button>
+<button data-correct="1" onclick="qz(this)">D) Estabilidad del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Elementos que componen un escenario de exposición.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q90 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes valores toxicológicos de referencia (TRV) NO es un valor aceptable para el cálculo del margen de exposición (MOE) en una evaluación del riesgo para el usuario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Nivel sin efecto adverso observado (NOAEL)</button>
+<button data-correct="1" onclick="qz(this)">B) Dosis letal 50 (DL50)</button>
+<button onclick="qz(this)">C) Nivel sin efecto observado (NOEL)</button>
+<button onclick="qz(this)">D) Nivel más bajo con efectos adversos observado (LOAEL)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Qué valores toxicológicos de referencia sirven para calcular el margen de exposición. El modelo del tema 38 también la cubre, desde el lado de los estudios toxicológicos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q100 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la evaluación de la seguridad para el usuario en medicamentos veterinarios, la magnitud o grado en el que el NOEL/NOAEL excede el valor de exposición estimado, se denomina:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Margen de exposición</button>
+<button onclick="qz(this)">B) Factor de seguridad</button>
+<button onclick="qz(this)">C) Variabilidad intraespecie</button>
+<button onclick="qz(this)">D) Caracterización del riesgo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>2.3 · Eje ③ · Medidas de gestión</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q94 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la información incluida en la ficha técnica de un medicamento veterinario (e.j. penicilina para ser administrada en un perro por el propietario), que advertencia o información NO estaría relacionada con la información del riesgo para el usuario de acuerdo con la Directriz EMA/CVMP/543/03-Rev.1 Guideline on user safety for pharmaceutical veterinary medicinal products:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las penicilinas y las cefalosporinas pueden causar hipersensibilidad (alergia) tras la inyección, inhalación, ingestión o contacto con la piel</button>
+<button onclick="qz(this)">B) Evite el contacto de este producto con la piel si sabe que está sensibilizado, o si se le ha aconsejado no trabajar con este tipo de preparados</button>
+<button onclick="qz(this)">C) Lavar las manos tras su uso</button>
+<button data-correct="1" onclick="qz(this)">D) El uso de este medicamento veterinario debe realizarse de acuerdo con las recomendaciones oficiales (nacionales o regionales) sobre el uso de antimicrobianos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">De cuatro advertencias de una ficha técnica, cuál responde a otra finalidad distinta de la protección del usuario.</div>
+</div>
+<h3>2.4 · Reparto por tema de las preguntas descartadas (regla del dueño)</h3>
+<p>De las 78 preguntas revisadas, 70 caen fuera del título. Cada una se anota <b>con el número del tema al que pertenece</b> y con el veredicto de si aquel modelo la cubre. Las lagunas <b>se reportan, no se corrigen aquí</b>. El ruido llega por tres palabras: <i>NOAEL</i> arrastra toda la toxicología, <i>usuario</i> arrastra productos sanitarios, biocidas y fitosanitarios, y <i>gestión de riesgos</i> arrastra los planes de gestión de riesgos de uso humano.</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Materia que mide</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr></thead>
+<tbody>
+<tr><td>2022·MedVet·94 · 2022A·MedVet·98 · 2023·MedVet·87 · 2024·MedVet·91 · 2025·Garantias·65 · 2022A·EvalSust·77 · 2022A·EvalSust·90 · 2024·EvalSust·86 · 2024·ProdSan·102 · 2022·EvalSust·120 · 2023·EvalSust·83</td><td>Estudios toxicológicos de dosis única y repetida, definición de NOAEL, objetivo de la batería de la VICH GL33 e ingesta diaria admisible</td><td>38</td><td><span class="tag core">SÍ</span> todas triadas allí como cubiertas</td></tr>
+<tr><td>2022A·Insp·69</td><td>Exposición diaria permitida en instalaciones compartidas</td><td>38 · 72</td><td><span class="tag core">SÍ</span> frontera tratada en el 38</td></tr>
+<tr><td>2024·MedVet·93 · 2025·Garantias·66</td><td>Estudios de eliminación de residuos, tiempos de espera y gestión del riesgo del <b>consumidor</b></td><td>40</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·MedVet·95</td><td>Contenido de la sección de eficacia del expediente veterinario</td><td>33</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·MedVet·93</td><td>Riesgos ambientales de los medicamentos veterinarios (el informe del tema 39 la atribuyó al 41)</td><td>42</td><td><span class="tag core">SÍ</span> PRIORITARIA en el 42; se corrige la atribución</td></tr>
+<tr><td>2024·MedVet·81</td><td>Funciones de la Agencia en farmacovigilancia veterinaria</td><td>61</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·MedVet·115</td><td>Comunicación de ventas y uso de antimicrobianos (Real Decreto 666/2023)</td><td>12 · 21</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·FV·76 · 2022A·FV·127 · 2022·EvalCli·79 · 2022·FV·70 · 2022·FV·71 · 2023·FV·67 · 2023·FV·69 · 2024·EvalCli·83</td><td>Plan de gestión de riesgos y medidas rutinarias y adicionales de minimización de <b>uso humano</b></td><td>59</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·FV·69 · 2022·Insp·119</td><td>Comunicación de seguridad (módulo XV de las buenas prácticas) y obligaciones del titular en farmacovigilancia de uso humano</td><td>62</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·FV·83 · 2023·FV·85</td><td>Farmacovigilancia de vacunas y de medicamentos biológicos de uso humano</td><td>64</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·Insp·115</td><td>Documentación de una modificación urgente por razones de seguridad</td><td>24</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·MedBio·94</td><td>Seguridad de los materiales de origen biológico</td><td>45</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·Insp·70</td><td>Fabricación en instalaciones compartidas</td><td>72</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·EvalCli·97</td><td>Dosis de la primera administración en humanos</td><td>35</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·ProdSan·58 · 2023·ProdSan·78</td><td>Requisitos generales de seguridad y funcionamiento de productos sanitarios</td><td>81 · 86</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·ProdSan·68 · 2023·ProdSan·68 · 2024·ProdSan·68</td><td>Gestión de riesgos en productos sanitarios para diagnóstico in vitro</td><td>84</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·ProdSan·73</td><td>Evaluación biológica de productos sanitarios (norma ISO 10993-1)</td><td>86</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·ProdSan·83</td><td>Instrucciones de uso electrónicas para usuarios profesionales</td><td>88</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2024·ProdSan·85 · 2025·Garantias·102</td><td>Venta a distancia de productos sanitarios (Real Decreto 192/2023)</td><td>89</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·ProdSan·103</td><td>Margen de seguridad de un ingrediente cosmético</td><td>94</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2023·EvalSust·56</td><td>Definición de usuario intermedio en el reglamento REACH</td><td>97</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td></td><td>Estimación de la toxicidad aguda para clasificar una mezcla</td><td>97</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022A·EvalSust·95 · 2022A·EvalSust·100 · 2022·EvalSust·107</td><td>Biocidas: autorización simplificada, principios comunes de evaluación (usuarios no profesionales y equipos de protección) y capacitación para tratamientos</td><td>98</td><td><span class="tag core">SÍ</span></td></tr>
+<tr><td>2022·EvalSust·116 · 2023·EvalSust·113 · 2023·EvalSust·106 · 2024·EvalSust·113 · 2022A·EvalSust·111</td><td>Productos fitosanitarios: usuario no profesional, Reglamento (CE) 1107/2009 y su reglamento de aplicación</td><td>Ninguno</td><td><span class="tag desc">FUERA</span> especialidad de Sustancias con recorte muy alto; sin tema propio en ETGOA</td></tr>
+<tr><td>2022·EvalSust·119 · 2022A·EvalSust·118 · 2023·EvalSust·116 · 2023·EvalSust·86</td><td>Guías de la EFSA sobre absorción dérmica y sobre nanomateriales (fitosanitarios y sustancias químicas)</td><td>Ninguno</td><td><span class="tag desc">FUERA</span> la guía veterinaria de tópicos aún no la incorpora; su concepto de revisión de 2023 propone hacerlo</td></tr>
+<tr><td>2023·EvalCli·17 · 2023·EvalSust·17 · 2023·FV·17 · 2023·Insp·17 · 2023·MedBio·17 · 2023·MedVet·17 · 2023·ProdSan·17 · 2023·Quim·17</td><td>Texto refundido del Estatuto Básico del Empleado Público</td><td>Parte común</td><td><span class="tag desc">FUERA</span></td></tr>
+<tr><td></td><td>Declaraciones de propiedades saludables y alimentos para grupos específicos</td><td><span class="tag desc">FUERA</span></td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4): dónde aparece el tema</h2>
+<p>Los supuestos prácticos del área de Medicamentos Veterinarios son <b>casos integrados</b> sobre un medicamento ficticio. Ningún caso de 2022 a 2024 dedica una sub-pregunta entera a la seguridad del usuario: el tema entra <b>de lado</b>, al pedir qué documentación de seguridad acompaña a una solicitud o qué hacer con una reacción sufrida por una persona. El caso de 2025 está pendiente de publicación.</p>
+<div class="case-head">
+<h3>2022A · Medicamentos Veterinarios — FLOXPRIM (enrofloxacino inyectable, bovino y porcino)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 41?</th></tr></thead>
+<tbody>
+<tr><td><b>6</b></td><td>Actuaciones de farmacovigilancia del titular cuando el <b>ganadero</b> de la explotación porcina comunica una erupción cutánea que evolucionó a dificultad respiratoria</td><td><span class="tag core">PARCIAL — EJE ③</span> la reacción de una persona expuesta es acontecimiento adverso notificable y obliga a revisar las advertencias para el usuario; la notificación y sus plazos son del tema 60</td></tr>
+<tr><td>1 a 5, 7 a 10</td><td>Estado miembro de referencia y procedimiento, clase de solicitud, calidad en el punto de inyección, prescripción en ovino y caprino, obligaciones de los veterinarios, falta de eficacia, modificaciones, medidas de oficio y comités</td><td><span class="tag desc">NO</span> temas 21, 22, 25, 26, 60 y 61</td></tr>
+</tbody>
+</table>
+<div class="case-head">
+<h3>2023 · Medicamentos Veterinarios — INTESTIVET y FAGIVET</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 41?</th></tr></thead>
+<tbody>
+<tr><td><b>4</b></td><td>Documentación de <b>seguridad de la parte 3</b> que debe aportar INTESTIVET, solución <b>inyectable intramuscular</b> de tetraciclina que toma como referencia una <b>solución oral</b>, una vez demostrada la bioequivalencia</td><td><span class="tag core">PARCIAL — EJE ②</span> qué evaluación del riesgo para el usuario se exige según el tipo de solicitud; la toxicología heredada es del tema 38 y los residuos del 40</td></tr>
+<tr><td>7</td><td>Apartados del expediente de FAGIVET, medicamento de bacteriófagos</td><td><span class="tag desc">NO</span> tema 56: medicamento biológico, fuera de «no biológicos»</td></tr>
+<tr><td>1 a 3, 5, 6, 8 a 10</td><td>Base legal, principio activo, bioexención, arbitraje, procedimiento, cascada, falta de eficacia y nueva especie</td><td><span class="tag desc">NO</span> temas 21, 22, 25, 31, 43 y 60</td></tr>
+</tbody>
+</table>
+<div class="case-head">
+<h3>2024 · Medicamentos Veterinarios — X-CELL y genérico de Ricamed</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Materia</th><th>¿Tema 41?</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>Huecos de la tabla del expediente de X-CELL; en la columna de seguridad falta, entre otros, el apartado de <b>seguridad para el usuario</b></td><td><span class="tag gap">FRONTERA</span> X-CELL es una terapia celular, medicamento <b>biológico</b>: la respuesta la dan los temas 38, 42 y 56, que ya la resuelven; aquí solo se identifica el apartado</td></tr>
+<tr><td>1 a 3, 5 a 10</td><td>Ensayos clínicos, procedimiento, notificación de una reacción en un perro, bioexención, estabilidad de premezclas, ecotoxicidad del genérico, indicación antimicrobiana y plan nacional</td><td><span class="tag desc">NO</span> temas 14, 21, 31, 42, 50, 60 y 12</td></tr>
+</tbody>
+</table>
+<div class="case-head">
+<h3>2022 · Medicamentos Veterinarios — SYNTRAMINK D y SYNTRALEUTIN</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<p>Ninguna sub-pregunta toca el tema: procedimientos de autorización, mercados limitados, circunstancias excepcionales, protección de datos, modificaciones, cascada y farmacovigilancia de abscesos en perros.</p>
+<div class="note"><b>Patrón del EJ4.</b> El tema entra por dos puertas. La primera es el <b>expediente</b>: ante un genérico, un híbrido, una combinación o una solicitud bibliográfica hay que decir si se aporta evaluación del riesgo para el usuario y con qué alcance. La segunda es la <b>farmacovigilancia</b>: una persona que sufre una reacción tras manejar el medicamento abre la revisión de las advertencias y de las medidas de gestión.</div>
+
+<h2 class="sec">4 · Modelo de respuesta del EJ4</h2>
+<p>Se resuelve solo la parte de cada sub-pregunta que corresponde al Tema 41. Cada respuesta lleva al pie la norma o guía que la fundamenta.</p>
+<div class="case-head">
+<h3>2023 · MedVet · Pregunta 4 — seguridad para el usuario en el expediente de INTESTIVET</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+<b>INTESTIVET</b>, solución <b>inyectable intramuscular</b> de tetraciclina para infecciones bacterianas gastrointestinales en <b>ovino de carne</b>. Toma como referencia un medicamento autorizado en la Unión en 2004 que es una <b>solución oral</b> de la misma composición, indicación y especie. Demostrada la bioequivalencia, ¿qué documentación de seguridad de la parte 3 del expediente habría que aportar?
+</div>
+<div class="ans"><h4>P4 · Documentación de seguridad y residuos de INTESTIVET en la parte 3 del expediente</h4>
+<p>INTESTIVET cambia la forma farmacéutica y la vía de administración respecto del medicamento de referencia, así que su solicitud es la de un <b>medicamento veterinario híbrido</b>. En la parte 3 puede apoyarse en parte en los estudios de seguridad y residuos del medicamento de referencia y en parte en datos nuevos, según el apartado IV.2.2 del anexo II del Reglamento (UE) 2019/6. La parte 3 se divide en las pruebas de seguridad (sección 3A) y el estudio de los residuos (sección 3B):</p>
+<ul>
+<li><b>Toxicología del principio activo (3A3).</b> Se toma del medicamento de referencia. La tetraciclina figura en el cuadro 1 del Reglamento (UE) 37/2010 como sustancia permitida en todas las especies destinadas a la producción de alimentos, con residuo marcador «suma de medicamento base y su 4-epímero» y límites máximos de residuos de 100 µg/kg en músculo, 300 en hígado, 600 en riñón, 100 en leche y 200 en huevos. Basta declarar la situación de esos límites en la especie de destino en la sección 3B2 (eliminación de los residuos, metabolismo y cinética), sin solicitar nuevos límites.</li>
+<li><b>Seguridad para el usuario (3A5).</b> Evaluación propia, que el anexo II cita expresamente entre los datos nuevos de un híbrido. La vía intramuscular añade la autoinyección accidental, uno de los accidentes previsibles que la evaluación considera. La composición es la misma, de modo que los datos de peligro pueden tomarse del expediente de referencia; cambia la exposición, y con ella las advertencias para quien administre el medicamento.</li>
+<li><b>Estudio de residuos (3B).</b> Con sus tres apartados: identificación del medicamento (3B1), eliminación de los residuos (3B2) y método analítico validado (3B3). La bioequivalencia frente a una solución oral no describe la depleción en el punto de inyección, por lo que hace falta un estudio de depleción del residuo marcador en ovino por vía intramuscular, con un mínimo de dieciséis animales, cuatro en cada uno de cuatro tiempos de sacrificio. El músculo del punto de inyección se compara con el límite del músculo o con el valor de referencia para residuos en el lugar de la inyección, y con todo ello se justifica el tiempo de espera propuesto.</li>
+<li><b>Evaluación del riesgo medioambiental (3A6).</b> El medicamento de referencia se autorizó en octubre de 2004, antes del 1 de octubre de 2005, por lo que la autoridad competente o la Agencia pueden exigirla.</li>
+<li><b>Resistencia (3A4.3).</b> Hay que aportarla. La tetraciclina es un antibacteriano y el ovino de carne es especie productora de alimentos, supuesto en el que la sección 3A4.3 exige una evaluación del riesgo de resistencia para las personas. Esa evaluación aborda:
+<ul>
+<li>la identificación de bacterias resistentes o determinantes de resistencia, zoonóticas o comensales, vinculados a enfermedades humanas y seleccionados por el uso del medicamento;</li>
+<li>la probabilidad de que esos peligros se liberen desde el animal tratado;</li>
+<li>la probabilidad de exposición de las personas por vía alimentaria o contacto directo, y sus consecuencias para la salud.</li>
+</ul>
+Puede apoyarse en los datos del medicamento de referencia, justificando su pertinencia para el producto nuevo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (medicamentos genéricos e híbridos; datos medioambientales cuando el medicamento de referencia se autorizó antes del 1 de octubre de 2005) · Reglamento Delegado (UE) 2021/805, que modifica el anexo II del Reglamento (UE) 2019/6 (solicitudes de medicamentos híbridos; seguridad para el usuario y pruebas de residuos de la parte 3) · Reglamento (UE) 37/2010, sobre las sustancias farmacológicamente activas y su clasificación por lo que se refiere a los límites máximos de residuos (tetraciclina) · Reglamento de Ejecución (UE) 2018/782, sobre los principios metodológicos de la evaluación del riesgo de los límites máximos de residuos (valor de referencia del lugar de la inyección) · Directrices VICH GL48 y GL49 (depleción del residuo marcador y validación del método) · Guía EMA/CVMP/SWP/735325/2012 Rev. 2 sobre la determinación de los tiempos de espera en tejidos comestibles (residuos del lugar de inyección) · Guía EMA/CVMP/543/03-Rev.1 sobre la seguridad del usuario de los medicamentos veterinarios farmacológicos (accidentes previsibles).</div>
+</div>
+<div class="case-head">
+<h3>2022A · MedVet · Pregunta 6 — reacción del ganadero expuesto a FLOXPRIM</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+<b>FLOXPRIM 100 mg/ml solución inyectable para bovino y porcino</b> (enrofloxacino), autorizado por procedimiento descentralizado. El <b>ganadero</b> de la explotación porcina donde se ha administrado sufre una <b>erupción cutánea que evoluciona a dificultad respiratoria</b> y lo comunica al titular. ¿Qué actuaciones de farmacovigilancia debe llevar a cabo el titular?
+</div>
+<div class="ans"><h4>P6 · Actuaciones de farmacovigilancia del titular ante la reacción del ganadero</h4>
+<p>La reacción nociva en una persona expuesta a un medicamento veterinario es una de las sospechas de acontecimiento adverso cuya notificación deben facilitar las autoridades, la Agencia y los titulares, y el ganadero puede comunicarla aunque no sea profesional sanitario. PRIMUM debe:</p>
+<ul>
+<li><b>Registro.</b> Registrar la sospecha en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción, con la información mínima, que comprende un notificador identificable, la persona afectada, el medicamento y la descripción del acontecimiento, codificada con normas internacionales.</li>
+<li><b>Seguimiento.</b> Recabar del notificador la información que falte, algo prioritario en las sospechas de reacciones en personas.</li>
+<li><b>Priorización.</b> Todos los acontecimientos ocurridos en personas se priorizan automáticamente en la gestión de señales de la base de la Unión.</li>
+<li><b>Problema emergente.</b> Si la información puede exigir una acción reguladora y una comunicación urgentes, comunicarla a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Evaluación.</b> Revisar de forma acumulativa todos los casos similares y contrastarlos con la evaluación de seguridad del usuario del expediente: el ganadero es un usuario profesional, expuesto por vía cutánea o por autoinyección.</li>
+<li><b>Resultado y modificación.</b> Si se detecta un riesgo nuevo o un cambio de la relación beneficio-riesgo, notificarlo en treinta días y solicitar la modificación de las precauciones especiales que debe tomar la persona que administre el medicamento.</li>
+<li><b>Comunicación.</b> Toda comunicación pública sobre farmacovigilancia requiere aviso previo o simultáneo a la Agencia Española de Medicamentos y Productos Sanitarios.</li>
+</ul>
+<p>La advertencia revisada informa del riesgo, de la exposición que debe evitarse, de cómo evitarla y de qué hacer si se produce, por ejemplo acudir al médico con el prospecto o la etiqueta si aparece una erupción cutánea. Según la gravedad, caben otras opciones de control del riesgo, como excluir a los grupos de riesgo, entre ellos las personas sensibilizadas, o restringir los métodos de aplicación.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (sospechas notificables, registro, gestión de señales y resumen de las características) · Reglamento de Ejecución (UE) 2021/1281 (registro y codificación) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales (priorización y problema emergente) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (notificadores y seguimiento) · Guía EMA/CVMP/543/03-Rev.1 sobre la seguridad del usuario de los medicamentos veterinarios (vías de exposición, advertencias y opciones de control).</div>
+</div>
+<div class="note"><b>2024 · X-CELL, pregunta 4.</b> No se resuelve aquí: el hueco de la columna de seguridad incluye el apartado de seguridad para el usuario, pero X-CELL es un medicamento biológico y la respuesta ya está en los informes de los temas 38 y 42.</div>
+
+<h2 class="sec">5 · Control inverso: ¿permite el modelo responder a todo esto?</h2>
+
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>¿Cubierto por el modelo?</th></tr></thead>
+<tbody>
+<tr><td>Definición de usuario y exclusión de la seguridad laboral durante la fabricación</td><td>2025·Garantias·67 · 2023·MedVet·128</td><td><span class="tag core">CUBIERTA</span> Caja de definición y frase siguiente del apartado 1.1</td></tr>
+<tr><td>Los ensayos se contrastan con niveles de efecto, no con el límite máximo de residuos</td><td>2025·Garantias·67</td><td><span class="tag core">CUBIERTA</span> Último párrafo del apartado 2.1</td></tr>
+<tr><td>Caracterización cualitativa frente a cuantitativa (comparación con el NOAEL)</td><td>2025·Garantias·67</td><td><span class="tag core">CUBIERTA</span> Apartado 2.3, lista de dos formas</td></tr>
+<tr><td>Comunicación por ficha técnica y prospecto con los cuatro elementos; qué advertencia no protege al usuario</td><td>2025·Garantias·67 · 2024·MedVet·94</td><td><span class="tag core">CUBIERTA</span> Apartado 3.2: lista A-D con el ejemplo de la penicilina, y la remisión a las recomendaciones sobre antimicrobianos situada entre las precauciones para la especie de destino</td></tr>
+<tr><td>Fases de la evaluación del riesgo frente a medidas de reducción</td><td>2022·MedVet·97</td><td><span class="tag core">CUBIERTA</span> Enumeración de cuatro aspectos del apartado 2, apartado 2.1 y apartado 3.1, donde las medidas se proponen cuando ya se ha predicho el riesgo</td></tr>
+<tr><td>Elementos de un escenario de exposición</td><td>2022A·MedVet·101</td><td><span class="tag core">CUBIERTA</span> Caja de definición y enumeración de cinco elementos del apartado 2.2</td></tr>
+<tr><td>Valores toxicológicos de referencia válidos para el margen de exposición; exclusión de la DL50</td><td>2023·MedVet·90</td><td><span class="tag core">CUBIERTA</span> Caja del valor toxicológico de referencia (apartado 2.3) y LOAEL en el apartado 2.1; también en el tema 38</td></tr>
+<tr><td>La seguridad para el usuario forma parte de la documentación de seguridad</td><td>2023·MedVet·86</td><td><span class="tag core">CUBIERTA</span> Apartado 1.3; el distractor, determinación y confirmación de la dosis, es de la parte de eficacia (tema 33)</td></tr>
+<tr><td>Estudios de seguridad para el usuario en medicamentos para abejas</td><td>2022A·MedVet·82</td><td><span class="tag core">CUBIERTA</span> Apartado 1.1: toda solicitud de un medicamento farmacológico; la clave de la pregunta, los límites de residuos en la miel, la cubre el tema 40</td></tr>
+<tr><td>Evaluación del usuario de un inyectable que toma como referencia una forma oral</td><td>EJ4 2023 · P4</td><td><span class="tag core">CUBIERTA</span> Apartado 1.3 (genéricos e híbridos; irritación y sensibilización con producto terminado), apartado 2.2 (autoinyección) y apartado 3.2</td></tr>
+<tr><td>Reacción de un ganadero expuesto y revisión de las advertencias</td><td>EJ4 2022A · P6</td><td><span class="tag core">CUBIERTA</span> Apartados 3.4, 3.1 y 3.2</td></tr>
+</tbody>
+</table>
+<div class="ans"><h4>✓ Resultado</h4>
+<p>Las ocho preguntas del EJ1 y las dos sub-preguntas del EJ4 son respondibles con el modelo. No ha sido necesario añadir contenido ni sustituir nada. El anexo recoge los valores por defecto de la guía de tópicos y el ejemplo numérico del margen de exposición de la guía general, que ninguna pregunta ha pedido todavía pero que sostienen el cálculo del apartado 2.3.</p>
+<div class="fund"><b>Fundamento:</b> guías EMA/CVMP/543/03-Rev.1 y EMA/CVMP/SWP/721059/2014; Reglamento (UE) 2019/6 y su anexo II.</div></div>
+<div class="gapbox"><h4>Lagunas detectadas en otros temas (se reportan, no se corrigen aquí)</h4>
+<ul>
+<li><b>Tema 39 — incoherencia en su informe.</b> La respuesta a la pregunta 4 del caso de 2023 abre diciendo que la bioequivalencia «sustituye a los estudios de seguridad para el consumidor y para el usuario» y cierra diciendo que la evaluación del riesgo para el usuario se aporta porque la bioequivalencia no la cubre. Vale el cierre; la frase inicial debe corregirse en un encargo sobre el tema 39. El mismo informe atribuyó <code>2023·MedVet·93</code> al tema 41, cuando es del 42, que la cubre.</li>
+<li><b>Temas 38, 39, 40, 56 y 61 — laguna resuelta.</b> Sus registros de triaje marcan <code>2025·Garantias·67</code> como laguna porque el tema 41 no tenía modelo. Queda cubierta por este modelo; conviene actualizar esas entradas cuando se toquen aquellos temas.</li>
+<li><b>Productos fitosanitarios — sin tema.</b> Nueve preguntas del barrido (usuario no profesional, Reglamento (CE) 1107/2009, guías de absorción dérmica de la EFSA) no tienen dueño en ETGOA por el recorte de la especialidad de Sustancias.</li>
+</ul></div>
+<div class="note"><b>Nota de construcción.</b> El informe se hizo <b>en dos tiempos</b>. Partes 1, 2 y 3 antes de redactar el modelo, como salida de la fase de reconocimiento: barrido por ámbito sobre los dos corpus con diecinueve términos, 51 aciertos que, con las candidatas del extractor y las preguntas heredadas, suman 78 preguntas distintas, ocho dentro y setenta repartidas a su tema dueño. Partes 4 y 5 después, sobre el modelo verificado con <code> 41</code>, con la cita de la norma o guía al pie de cada respuesta del cuarto ejercicio. El triaje completo queda en <code></code>.</div>
+
+<footer>Tema 41 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

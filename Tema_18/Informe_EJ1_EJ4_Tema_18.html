@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 18 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 18 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Evaluación de ensayos clínicos con medicamentos de uso humano: análisis de supervivencia; análisis por subgrupos; ajuste por covariables; multiplicidad; missing data.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Evaluación Clínica y Preclínica de Medicamentos</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separando el núcleo del ruido por palabra clave. Después mapea el <b>cuarto ejercicio</b> (caso práctico), resuelve con <b>modelo de respuesta fundamentado</b> la parte que el tema 18 aporta a cada sub-pregunta y <b>comprueba si el modelo de examen permite responderla</b>. Solo se recogen preguntas que caen <b>dentro del título</b>; las de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título enuncia cinco apartados detrás de los dos puntos y el modelo les dedica cinco secciones, una por apartado. Los cinco son <b>problemas del análisis</b> de un ensayo ya diseñado y realizado: el primero es una familia de métodos, y los cuatro restantes son decisiones que el protocolo tiene que haber tomado antes de abrir el ciego. Toda pregunta del informe lleva la etiqueta del apartado que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Análisis de supervivencia</h4>Variables de <span class="hl">tiempo hasta el acontecimiento</span>: supervivencia global, supervivencia libre de progresión y supervivencia libre de enfermedad, definidas desde la aleatorización hasta el primer acontecimiento. La pieza propia es la <span class="hl2">censura</span>: el sujeto sale del seguimiento sin haber tenido el acontecimiento y su información se aprovecha hasta ese instante. Métodos: <b>Kaplan-Meier</b> para estimar la curva y la mediana, <b>log-rank</b> para comparar curvas, <b>regresión de Cox</b> de riesgos proporcionales, que da la <b>razón de riesgos instantáneos</b> y admite covariables, y modelos paramétricos. La mediana de supervivencia es el tiempo en que la curva cruza el 50 %: la mitad sobrevive más. Censura <b>no informativa</b> como supuesto, <b>administrativa</b> frente a <b>prematura</b>, riesgos competitivos para los componentes de una variable combinada, y sesgo de detección cuando las evaluaciones no son simétricas entre brazos.</div>
+<div class="card t"><h4>② Análisis por subgrupos</h4>Un <span class="hl">subgrupo</span> es un subconjunto de la población del ensayo definido por factores intrínsecos o extrínsecos medidos <b>antes</b> de aleatorizar. La investigación de subgrupos es <b>exploratoria</b>: el ensayo se dimensiona para la población global y los subgrupos son menores y menos precisos. Conceptos: <b>heterogeneidad</b>, <b>consistencia</b>, <b>credibilidad</b>, <b>plausibilidad biológica</b> y <b>replicación</b>. Presentación en <span class="hl2">gráfico de bosque</span> con el subgrupo y su complementario, estimación e intervalo de confianza; las pruebas de interacción solo generan señal y no deciden. Una reclamación de eficacia en un subgrupo exige preespecificación, hipótesis nula propia y estrategia confirmatoria; sin efecto global, es muy improbable que se acepte. La autoridad puede <b>restringir la indicación</b> a un subgrupo o excluir uno cuando aparece una interacción fuerte sin explicación.</div>
+<div class="card p"><h4>③ Ajuste por covariables</h4>Una <span class="hl">covariable basal</span> es un factor o variable medido antes de aleatorizar que influye en la variable principal. Dos momentos: el <b>diseño</b>, con aleatorización estratificada o asignación dinámica, y el <b>análisis</b>, con análisis de la covarianza para variables continuas, <b>regresión logística</b> para binarias, <b>regresión de Cox</b> para tiempo hasta el acontecimiento o análisis estratificados. Reglas: se ajusta por la asociación fuerte o moderada con la variable principal, no por un desequilibrio observado <i>a posteriori</i>; las variables medidas después de aleatorizar no entran; el valor basal de una variable principal continua sí entra siempre; pocas covariables y todas <b>preespecificadas</b>; nada de selección automática de variables; el modelo principal <b>no</b> lleva interacción tratamiento por covariable. Los factores de estratificación se llevan al análisis, salvo los puramente administrativos.</div>
+<div class="card a"><h4>④ Multiplicidad</h4>Repetir contrastes sobre los mismos datos infla la tasa de <span class="hl">conclusiones falsamente positivas</span>. Con cinco subgrupos contrastados al 2,5 % unilateral, la probabilidad de al menos un falso positivo sube al <b>12 %</b>. Fuentes: varias variables principales, varias comparaciones de tratamiento, análisis intermedios, subgrupos, medidas repetidas. Lo que se controla es la <b>tasa de error de tipo I por familia en sentido fuerte</b>. Situaciones <b>sin ajuste</b>: cuando todas las variables principales deben ser significativas, cuando se ordenan jerárquicamente, en los análisis de sensibilidad sobre subconjuntos, en la variable combinada, en el diseño de tres brazos y en la combinación fija frente a sus componentes. Situación <b>con ajuste obligatorio</b>: los estudios de dosis-respuesta que buscan recomendar una dosis. El procedimiento se preespecifica; lo imprevisto se resuelve de forma conservadora, con Bonferroni o un método afín, a costa de potencia.</div>
+<div class="card r"><h4>⑤ Datos faltantes</h4>Los <span class="hl">valores perdidos</span> restan potencia y, sobre todo, <b>sesgan</b>. Tres mecanismos: <b>faltan completamente al azar</b>, <b>faltan al azar</b> condicionados a lo observado y <b>no faltan al azar</b>; ninguno es verificable, y suponer que nada falta de forma no aleatoria es inverosímil. La cantidad depende de la naturaleza de la variable, la duración del ensayo, la indicación terapéutica y la modalidad de tratamiento. Prevención primero: seguir recogiendo datos tras el abandono. El <b>análisis de casos completos</b> no vale como principal. Imputación simple —<b>último valor arrastrado</b>, <b>valor basal arrastrado</b>— con sus condiciones: el primero es inaceptable en enfermedades que se deterioran, como el Alzheimer, y puede ser conservador en la depresión; el segundo encaja en dolor crónico. Imputación múltiple y modelos mixtos para medidas repetidas frente a la infraestimación de la varianza. Método preespecificado, conservador y sometido a <span class="hl2">análisis de sensibilidad</span> que cambien de supuesto.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Los cinco ejes comparten una regla: la decisión se toma <b>en el protocolo o en el plan de análisis estadístico</b>, antes de conocer los datos, y lo que se decide después se declara y se mira con recelo. La directriz común es la <b>ICH E9</b> de principios estadísticos, que trata la multiplicidad en su apartado de ajuste de los niveles de significación y los subgrupos, interacciones y covariables en el suyo; sobre ella se apoyan tres guías de la Agencia Europea de Medicamentos, una por eje, y los puntos a considerar sobre multiplicidad. El <b>Reglamento (UE) 536/2014</b> exige que el protocolo describa los métodos estadísticos y el tratamiento de los datos perdidos. La frontera con los temas vecinos: el <b>15</b> lleva los análisis intermedios y el gasto de alfa, el <b>16</b> el contraste de hipótesis y los sesgos, el <b>17</b> las variables, las poblaciones de análisis y los estimandos, y el <b>19</b> el margen de no inferioridad.</div>
+</div>
+<h3>Eje ① · Análisis de supervivencia</h3>
+<p>Cuatro de las cinco preguntas de este eje vienen del cuestionario de <b>Farmacovigilancia</b>, no del de Evaluación Clínica: el emparejador del tema no las habría traído. Lo que miden es el vocabulario del método —qué estima cada técnica, qué medida del efecto produce y cómo se lee una mediana— más la elección de la variable de supervivencia en oncología.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q104 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Es un método que permite calcular la probabilidad de supervivencia de una población:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Test de Kruskall-Wallis</button>
+<button data-correct="1" onclick="qz(this)">B) Método de Kaplan Meier</button>
+<button onclick="qz(this)">C) Test de Mann-Whitney</button>
+<button onclick="qz(this)">D) Test de Wilcoxon</button>
+</div>
+<div class="qcov">Qué estima la curva de Kaplan-Meier frente a las pruebas de comparación de grupos que aparecen como distractores.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q74 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes métodos NO se utiliza en el análisis de supervivencia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Curvas de Kaplan-Meier</button>
+<button onclick="qz(this)">B) Modelo de regresión de Cox</button>
+<button onclick="qz(this)">C) Modelos paramétricos</button>
+<button data-correct="1" onclick="qz(this)">D) Método de Shapiro-Wilk</button>
+</div>
+<div class="qcov">Los tres métodos propios del tiempo hasta el acontecimiento frente a una prueba de normalidad.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q101 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Si la medida del efecto se expresa como Hazard Ratio (HR), el tipo de análisis estadístico que se ha llevado a cabo es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Regresión de Cox</button>
+<button onclick="qz(this)">B) Regresión logística</button>
+<button onclick="qz(this)">C) Regresión lineal</button>
+<button onclick="qz(this)">D) Análisis de riesgos competitivos</button>
+</div>
+<div class="qcov">Qué modelo produce una razón de riesgos instantáneos, y qué modelos producen las demás medidas.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q114 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un estudio informa que la mediana de supervivencia de los pacientes tratados con un fármaco es de 6 años. ¿Cómo se interpreta este resultado?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No hay ningún paciente que sobreviva menos de 6 años</button>
+<button onclick="qz(this)">B) La mitad de los pacientes sobreviven aproximadamente 6 años</button>
+<button data-correct="1" onclick="qz(this)">C) La mitad de los pacientes sobreviven más de 6 años</button>
+<button onclick="qz(this)">D) El resultado no da ninguna información</button>
+</div>
+<div class="qcov">Lectura de la mediana de la curva de supervivencia: es el tiempo en que la curva cruza el 50 %.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la evaluación clínica de un medicamento para el tratamiento del cáncer, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Supervivencia libre de progresión es una variable principal de eficacia recomendada en los estudios confirmatorios</button>
+<button data-correct="1" onclick="qz(this)">B) Los ensayos clínicos deben ser siempre doble ciego</button>
+<button onclick="qz(this)">C) Para la elección de la terapia de referencia debe darse prioridad a los regímenes con duraciones de ciclo similares</button>
+<button onclick="qz(this)">D) Los biomarcadores permiten identificar a los pacientes que se espera que se beneficien más de un determinado tratamiento</button>
+</div>
+<div class="qcov">Elección de la variable de supervivencia y del comparador en oncología (guía de evaluación clínica de medicamentos antineoplásicos).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q62 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué método NO se utiliza para el análisis de supervivencia?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Método actuarial</button>
+<button onclick="qz(this)">B) Método de Kaplan-Meier</button>
+<button data-correct="1" onclick="qz(this)">C) Método de Kolmogorov-Smirnov</button>
+<button onclick="qz(this)">D) Método de Mantel-Cox</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Análisis por subgrupos</h3>
+<p>El núcleo del eje es una sola idea, y se pregunta directamente: el análisis por subgrupos es <b>exploratorio</b> porque el ensayo no se dimensiona para él. La segunda pregunta la aplica a una guía de patología: un subgrupo de una población general no sustituye a un ensayo en la población que se quiere indicar.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q60 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el análisis por subgrupos en ensayos clínicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe realizarse únicamente si se observa una diferencia estadísticamente significativa en el análisis global</button>
+<button data-correct="1" onclick="qz(this)">B) Es exploratorio y debe interpretarse con cautela, ya que los ensayos clínicos generalmente no están diseñados para detectar diferencias en subgrupos específicos</button>
+<button onclick="qz(this)">C) Deben reemplazar el análisis primario si muestran resultados contradictorios</button>
+<button onclick="qz(this)">D) Todos los subgrupos deben tener el mismo número de participantes para que el análisis sea válido</button>
+</div>
+<div class="qcov">Naturaleza exploratoria del análisis por subgrupos y por qué los ensayos no están diseñados para detectar diferencias en ellos.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q87 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Para una indicación específica de depresión en monoterapia en pacientes resistentes, la guía de la Agencia Europea de Medicamentos (EMA) recomienda que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son necesarios estudios de mantenimiento adicionales</button>
+<button onclick="qz(this)">B) Un análisis de subgrupos entre pacientes resistentes al tratamiento en los ensayos realizados en una población general es suficiente</button>
+<button onclick="qz(this)">C) Es suficiente con demostrar superioridad frente a placebo</button>
+<button data-correct="1" onclick="qz(this)">D) El objetivo principal sería demostrar superioridad frente a comparador activo</button>
+</div>
+<div class="qcov">Un análisis de subgrupos dentro de una población general frente a un ensayo propio en la subpoblación que se quiere indicar.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Ajuste por covariables</h3>
+<p>Este eje <b>no tiene ninguna pregunta directa</b> en las cuatro convocatorias disponibles, dato que conviene retener: es el apartado del título menos preguntado hasta ahora. La única que lo roza mide la elección de la técnica multivariante según la naturaleza de la variable dependiente, que es exactamente el catálogo de métodos de ajuste de la guía de covariables basales.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q103 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Qué modelo de análisis multivariante utilizaría si la variable dependiente (y) es cualitativa dicotómica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Modelo de regresión lineal simple</button>
+<button onclick="qz(this)">B) Modelo de regresión lineal múltiple</button>
+<button data-correct="1" onclick="qz(this)">C) Modelo de regresión logística</button>
+<button onclick="qz(this)">D) Modelo de regresión de Cox</button>
+</div>
+<div class="qcov">Elección del modelo multivariante según el tipo de variable dependiente: continua, binaria o tiempo hasta el acontecimiento.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Multiplicidad</h3>
+<p>El eje más preguntado del tema, y con las preguntas más finas. Las tres primeras se resuelven con los puntos a considerar de la Agencia Europea de Medicamentos sobre multiplicidad; conviene tener memorizado el reparto entre lo que <b>sí</b> exige ajuste y lo que <b>no</b>.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q60 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la multiplicidad estadística, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las variables combinadas abordan el problema de la multiplicidad sin requerir un ajuste del error de tipo I</button>
+<button onclick="qz(this)">B) Los procedimientos estadísticos para evitar la multiplicidad deben estar totalmente detallados en el protocolo del ensayo o en el plan de análisis estadístico</button>
+<button onclick="qz(this)">C) No se requiere ajuste del valor alfa cuando todas las comparaciones tienen que mostrar significación estadística para que el estudio se declare positivo</button>
+<button data-correct="1" onclick="qz(this)">D) La multiplicidad puede tener un efecto importante en la tasa de conclusiones falsamente negativas</button>
+</div>
+<div class="qcov">Qué tasa de error infla la multiplicidad, y las tres situaciones que no requieren ajuste del alfa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q106 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA respecto a cuándo se debe hacer ajuste del error tipo I (α) en un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ensayos clínicos diseñados para demostrar que la eficacia de la combinación fija de dos medicamentos es superior a la eficacia de cada uno de los medicamentos en monoterapia</button>
+<button data-correct="1" onclick="qz(this)">B) Ensayos clínicos de dosis-respuesta diseñados para identificar una o varias posibles dosis terapéuticas</button>
+<button onclick="qz(this)">C) Ensayos clínicos con dos variables primarias que requieran significación estadística para las dos variables</button>
+<button onclick="qz(this)">D) Análisis de la variable primaria en diferentes subgrupos de la población</button>
+</div>
+<div class="qcov">La situación tasada en que el control del error de tipo I por familia es obligatorio, frente a tres que no lo exigen.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q113 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En los estudios retrospectivos no es necesario establecer medidas para proteger la privacidad y confidencialidad de los sujetos</button>
+<button data-correct="1" onclick="qz(this)">B) En el caso de realizar múltiples comparaciones estadísticas es deseable ajustar los valores de p para controlar el error tipo I</button>
+<button onclick="qz(this)">C) Al estimar el tamaño muestral en estudios descriptivos no es necesario tener en cuenta el margen de error ni el nivel de confianza</button>
+<button onclick="qz(this)">D) En estudios observacionales se recomienda siempre utilizar fuentes de información secundarias para obtener datos de manera más rápida</button>
+</div>
+<div class="qcov">Regla general del ajuste de valores p cuando se hacen comparaciones múltiples.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q129 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique qué característica se refiere a las variables combinadas para el análisis de resultados de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No permiten valorar el efecto neto (beneficios y riesgos potenciales) de una intervención</button>
+<button onclick="qz(this)">B) Su interpretación es sencilla si hay heterogeneidad en la relevancia de los componentes</button>
+<button onclick="qz(this)">C) No son aplicables a productos con diferentes mecanismos de acción</button>
+<button data-correct="1" onclick="qz(this)">D) Abordan el problema de la multiplicidad sin requerir un ajuste del error de tipo I</button>
+</div>
+<div class="qcov">Ventaja estadística de la variable combinada y sus tres condiciones de uso. Frontera: la variable combinada se desarrolla en el tema 17; aquí interesa su ángulo de multiplicidad.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Datos faltantes</h3>
+<p>Dos preguntas, y las dos salen literalmente de la guía de la Agencia Europea de Medicamentos sobre datos faltantes en ensayos confirmatorios: la primera de sus ejemplos de imputación simple por indicación, la segunda de su lista de factores que determinan cuántos datos faltan. La de <b>2025</b> es del cuestionario único de la especialidad fusionada y pesa más al calibrar.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q60 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes opciones NO es una medida de imputación de missing data recomendada:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Asignar el valor basal de la variable a todas las mediciones posteriores programadas para estimar la eficacia de un tratamiento para el dolor crónico</button>
+<button data-correct="1" onclick="qz(this)">B) Asignar el último valor de la variable a todas las mediciones posteriores programadas para estimar la eficacia de un tratamiento para el Alzheimer</button>
+<button onclick="qz(this)">C) Asignar el valor basal de la variable a todas las mediciones posteriores programadas para estimar la eficacia de un tratamiento para la hipertensión</button>
+<button onclick="qz(this)">D) Asignar el último valor de la variable a todas las mediciones posteriores programadas para estimar la eficacia de un tratamiento para la depresión</button>
+</div>
+<div class="qcov">Cuándo el último valor arrastrado y el valor basal arrastrado son aceptables, y en qué indicación deja de serlo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q46 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según la guía de la EMA “Guideline on Missing Data in Confirmatory Clinical Trials”, la cantidad de datos que faltan puede verse afectada por los siguientes factores:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La duración del ensayo clínico</button>
+<button onclick="qz(this)">B) La indicación terapéutica</button>
+<button onclick="qz(this)">C) Las modalidades de tratamiento</button>
+<button data-correct="1" onclick="qz(this)">D) El mecanismo de acción del medicamento en investigación</button>
+</div>
+<div class="qcov">Los cuatro factores que la guía enumera como determinantes de la cantidad de datos faltantes.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto por tema: las preguntas del barrido que quedan fuera</h3>
+<p>De los 96 aciertos del barrido, 14 caen dentro del título y quedan arriba. El resto se reparte así. Cada pregunta descartada por pertenecer a otro tema lleva el número de su dueño y el veredicto de si el modelo de aquel tema la cubre (regla del dueño).</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Materia</th><th>Tema dueño</th><th>¿La cubre su modelo?</th></tr></thead>
+<tbody>
+<tr><td>2023 EvalCli·58</td><td>Intención de tratar, por protocolo y análisis de sensibilidad</td><td>17</td><td>Sí — apartados 4, 5 y 6</td></tr>
+<tr><td>2023 EvalCli·59</td><td>Variables subrogadas</td><td>17</td><td>Sí — apartado 2.2</td></tr>
+<tr><td>2024 EvalCli·58</td><td>Análisis de sensibilidad en la ICH E9(R1)</td><td>17</td><td>Sí — apartado 6</td></tr>
+<tr><td>2025 Garantías·45</td><td>Análisis por protocolo</td><td>17</td><td>Sí — apartado 5</td></tr>
+<tr><td>2022A EvalCli·108</td><td>Análisis intermedios y responsabilidad de monitorizarlos</td><td>15</td><td>Sí — apartado 3.2</td></tr>
+<tr><td>2023 EvalCli·52 · 2022 FV·128 · 2022A FV·96 · 2022 MedVet·100 · 2024 MedVet·98</td><td>Contraste de hipótesis, errores de tipo I y II, potencia</td><td>16</td><td>Sí — apartado 2.1</td></tr>
+<tr><td>2023 EvalCli·57 · 2023 FV·104</td><td>Prevención de sesgos y sesgo de selección</td><td>16</td><td>Sí — apartado 3</td></tr>
+<tr><td>2024 EvalCli·61 · 2024 FV·85 · 2025 Garantías·47</td><td>Ensayos de superioridad, error de tipo I en no inferioridad y margen</td><td>19</td><td><span class="tag gap">LAGUNA</span> Sin modelo</td></tr>
+<tr><td>2022A FV·130 · 2022 FV·96</td><td>Curva ROC y capacidad discriminativa de una prueba diagnóstica</td><td>Bloque de farmacoepidemiología (57-63)</td><td>Fuera del ámbito: el propio distractor de 2022A FV·130 niega que sea un método de supervivencia</td></tr>
+<tr><td>2023 FV·107</td><td>Series temporales interrumpidas para medir el impacto de una medida reguladora</td><td>Bloque de farmacoepidemiología (57-63)</td><td>Fuera del ámbito: método de estudios de utilización, no de ensayos</td></tr>
+<tr><td>2022A FV·116 · 2022A FV·129</td><td>Relación incidencia-prevalencia; casos y controles anidados</td><td>Bloque de farmacoepidemiología (57-63)</td><td>Fuera del ámbito: epidemiología descriptiva y diseños observacionales</td></tr>
+<tr><td>2022 FV·115</td><td>Fluoroquinolonas e insuficiencia valvular</td><td>Farmacovigilancia</td><td>Ruido léxico: «subgrupos farmacológicos»</td></tr>
+<tr><td>2022 MedBio·91</td><td>Diseño matricial en estudios de estabilidad</td><td>50</td><td>Ruido léxico: «subgrupo de muestras»</td></tr>
+
+<tr><td>2025 Garantías·43 · 48 · 44 · 41 · 42 · 56 · 100 · 37</td><td>Fase I, buenas prácticas clínicas, control negativo veterinario, investigación biomédica, monitor, situaciones especiales, distribución, cosméticos</td><td>15 · 20 · 25 · otros</td><td>Fuera del título del 18</td></tr>
+<tr><td>Los 45 aciertos restantes</td><td>Interacciones farmacológicas, interferón alfa, receptores alfa, ciclooxigenasa, coste-efectividad, envases, cromatografía</td><td>Varios</td><td>Ruido léxico de «interacción», «alfa», «Cox» y «análisis de sensibilidad»</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Lo que enseña el reparto.</b> El tema 18 se pregunta desde <b>dos cuestionarios distintos</b>. El de Evaluación Clínica trae la multiplicidad, los subgrupos y los datos faltantes, con el texto de las guías de la Agencia Europea de Medicamentos casi literal. El de Farmacovigilancia trae el <b>análisis de supervivencia</b> como bloque de estadística general: Kaplan-Meier, log-rank, Cox y la lectura de una mediana. Un modelo que solo mire a las candidatas del emparejador dejaría el primer eje del título sin cobertura.</div>
+
+<h2 class="sec">3 · Cuarto ejercicio (caso práctico): dónde aparece el tema</h2>
+<p>Los cuatro casos disponibles del área de Evaluación Clínica y Preclínica son <b>casos integrados</b> que recorren un expediente de registro completo, y ninguna de sus sub-preguntas pide de forma frontal una curva de supervivencia, un ajuste por covariables o un método de imputación. El tema 18 entra <b>por dentro</b> de las sub-preguntas que piden describir el ensayo confirmatorio o la variable principal según una guía de patología: la respuesta completa a esas preguntas incluye qué se hace con los abandonos, cómo se controla el error de tipo I cuando hay dos variables coprimarias y qué subgrupos se prevén. Esa es la forma en que hay que esperar el tema en el cuarto ejercicio.</p>
+<div class="case-head"><h3>Caso 2022 — Lipipex® (hipolipemiante oral, monoterapia)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Vía de autorización de comercialización</td><td>Otros temas</td></tr>
+<tr><td>P2, P3, P4</td><td>Toxicidad a dosis repetida, batería preclínica, canales hERG</td><td>34, 35</td></tr>
+<tr><td><b>P5</b></td><td>Variable principal y métodos de evaluación de la eficacia según la guía de trastornos lipídicos</td><td>17 (dueño) — <b>eje ③ del 18</b>: la variable es el cambio porcentual del colesterol respecto al valor basal, y el valor basal entra en el modelo como covariable</td></tr>
+</tbody>
+</table>
+<div class="case-head"><h3>Caso 2022 adicional — avantina de liberación prolongada (neuralgia postherpética)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022A (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1, P2, P4, P5, P7, P9, P10</td><td>Base legal, farmacocinética, plan pediátrico, farmacovigilancia, riesgo medioambiental, variaciones</td><td>Otros temas</td></tr>
+<tr><td><b>P3</b></td><td>Estudios clínicos necesarios: criterios de inclusión, variable principal, relevancia clínica y diseño</td><td>16 y 17 (dueños) — <b>ejes ④ y ⑤ del 18</b>: el análisis de respondedores dicotomiza y cuenta como no respondedor a quien abandona, y en dolor crónico el valor basal arrastrado es la imputación que la guía admite</td></tr>
+<tr><td>P6, P8</td><td>Teratogenicidad en ficha técnica; preclínica pediátrica</td><td>37, 28</td></tr>
+</tbody>
+</table>
+<div class="case-head"><h3>Caso 2023 — Rybiko (opoglutida, control de peso)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a></div>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1, P2, P3, P4, P7</td><td>Procedimiento y base legal, plan pediátrico, riesgo medioambiental, batería preclínica, plan de gestión de riesgos</td><td>Otros temas</td></tr>
+<tr><td><b>P5</b></td><td>Ensayo confirmatorio: diseño, población, comparador y duración según la guía de control de peso</td><td>16 (dueño) — <b>ejes ② y ⑤ del 18</b>: un ensayo de un año en control de peso tiene abandonos altos, y la guía prevé subgrupos por comorbilidad</td></tr>
+<tr><td><b>P6</b></td><td>Variable principal y secundarias según la guía de control de peso</td><td>17 (dueño) — <b>eje ④ del 18</b>: el planteamiento coprimario de la guía no exige ajuste del alfa, pero infla el error de tipo II y el tamaño muestral</td></tr>
+</tbody>
+</table>
+<div class="case-head"><h3>Caso 2024 — Cognebi® (anticuerpo antiamiloide, enfermedad de Alzheimer)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a></div>
+<p>Es el caso con más recorrido para el tema 18, porque la enfermedad de Alzheimer es la indicación que la guía de datos faltantes usa como ejemplo de aquello en lo que el último valor arrastrado <b>no</b> sirve.</p>
+<table>
+<thead><tr><th>Sub-pregunta</th><th>Qué pide</th><th>Tema</th></tr></thead>
+<tbody>
+<tr><td>P1, P2, P3, P4, P7, P9, P10</td><td>Procedimiento y base legal, especies relevantes, batería de toxicidad, plan pediátrico, autorización condicional, biosimilar, anulación</td><td>Otros temas</td></tr>
+<tr><td><b>P5</b></td><td>Ensayo confirmatorio en Alzheimer: diseño, población, comparador y duración</td><td>16 (dueño) — <b>ejes ②, ③ y ⑤ del 18</b>: estratificación y ajuste por el genotipo de la apolipoproteína E y por la puntuación basal, subgrupos por estadio y manejo de los abandonos en un ensayo largo</td></tr>
+<tr><td><b>P6</b></td><td>Variable principal y secundarias en Alzheimer</td><td>17 (dueño) — <b>ejes ④ y ⑤ del 18</b>: las coprimarias cognitiva y funcional no exigen ajuste del alfa porque ambas deben ser significativas, y la imputación por último valor arrastrado está desaconsejada en una enfermedad que se deteriora</td></tr>
+<tr><td>P8</td><td>Anomalías de imagen relacionadas con amiloide en el plan de gestión de riesgos</td><td>59</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">4 · Modelo de respuesta del cuarto ejercicio</h2>
+<p>Ninguna sub-pregunta de los cuatro casos es del tema 18 por entero. Lo que sigue resuelve <b>la parte de cada sub-pregunta que el tema 18 aporta</b>: el plan de análisis que hay que añadir a la descripción del ensayo confirmatorio para que la respuesta esté completa. Cada respuesta cierra con la norma o guía que la habilita.</p>
+<div class="case-head"><h3>Caso 2022 — Lipipex® (hipolipemiante oral) · P5, la parte del eje ③</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Lipipex® (ficticio): nuevo principio activo de síntesis química, <b>inhibidor de la adenosina trifosfato-citrato liasa</b> que reduce el colesterol de lipoproteínas de baja densidad inhibiendo la síntesis hepática de colesterol, en cápsulas de gelatina blanda, para <b>monoterapia de la hipercolesterolemia primaria</b> (familiar heterocigótica y no familiar).</div>
+<div class="ans"><h4>P5 · Variable principal de eficacia de Lipipex: elección y análisis</h4>
+<p>La guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre los trastornos lipídicos acepta como <b>variable principal</b> la reducción relativa del colesterol de lipoproteínas de baja densidad (C-LDL) en la hipercolesterolemia primaria, siempre que la indicación se limite al efecto hipolipemiante. Es una variable subrogada; para reclamar un beneficio sobre la morbimortalidad cardiovascular, la variable preferida es una combinación de acontecimientos cardiovasculares mayores.</p>
+<p>Los métodos de evaluación son:</p>
+<ul>
+<li><b>Cambio pre y postratamiento.</b> El efecto se documenta como el cambio de los lípidos entre antes y después del tratamiento.</li>
+<li><b>Condiciones estandarizadas.</b> Todas las determinaciones en ayunas, tras un periodo de preinclusión dietética, con o sin lavado según la terapia previa.</li>
+<li><b>Variables secundarias.</b> La respuesta según criterios internacionales, como los de la Sociedad Europea de Aterosclerosis, los cambios de triglicéridos y colesterol HDL y, en ciertas condiciones, el colesterol no HDL.</li>
+</ul>
+<p><b>Análisis de la variable principal.</b></p>
+<p>La variable principal es la <b>reducción del colesterol de lipoproteínas de baja densidad respecto al valor basal</b>, una medida continua. Esa forma obliga a una decisión de análisis: tanto si se declara como variable principal el valor bruto al final del tratamiento como si se declara el cambio respecto al basal, <b>el valor basal entra en el modelo como covariable</b>. El cambio respecto al basal con ajuste es más preciso que sin ajuste, y con un modelo lineal ordinario la estimación del efecto es idéntica en ambas formulaciones, de modo que elegir entre una y otra pasa a ser solo una cuestión de interpretabilidad.</p>
+<p>Junto al valor basal entran en el análisis principal, y solo ellos, los <b>factores de estratificación</b> de la aleatorización que no sean puramente administrativos —en esta indicación, típicamente la presencia de hipercolesterolemia familiar heterocigótica y el tratamiento hipolipemiante de base— y las covariables preespecificadas con asociación fuerte o moderada con el resultado. Quedan fuera el cumplimiento y el uso de medicación de rescate, medidos después de aleatorizar.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (variable principal, morbimortalidad, medición de los lípidos y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables subrogadas) · <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013: el valor basal de una variable continua se incluye siempre como covariable; los factores de estratificación no administrativos se llevan al análisis principal; las covariables medidas después de aleatorizar quedan fuera) e <b>ICH E9</b> (identificar antes del ensayo las covariables con influencia importante y llevar al análisis los factores usados para estratificar).</div>
+</div>
+<div class="case-head"><h3>Caso 2022 adicional — avantina de liberación prolongada · P3, la parte de los ejes ④ y ⑤</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022A (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Avantina (ficticio) se une a la subunidad α2δ de los canales de calcio dependientes de voltaje y está comercializada desde 2000 como liberación inmediata para el <b>dolor neuropático periférico</b> en adultos. Progrentix quiere autorizar una <b>nueva formulación de liberación prolongada</b> (300 y 600 mg) con la indicación de <b>neuralgia postherpética en adultos</b>.</div>
+<div class="ans"><h4>P3 · Estudios clínicos de la avantina de liberación prolongada y tratamiento de los abandonos</h4>
+<p>Una forma de liberación modificada desarrollada después de la de liberación inmediata necesita, como principio, datos clínicos comparativos de eficacia y seguridad además de los farmacocinéticos, salvo que se cumpla alguna de las condiciones de exención de la guía de liberación modificada, como la bioequivalencia en estado estacionario sin relevancia clínica de la forma del perfil. El programa clínico descansa en dos tipos de ensayo:</p>
+<ul>
+<li><b>Comparación con la liberación inmediata.</b> Ensayos sobre la base de una exposición equivalente, planteados para demostrar no inferioridad o equivalencia según la dirección del efecto o del problema de seguridad; si eficacia y seguridad están estrechamente ligadas, se exige equivalencia. Un brazo de placebo, o uno activo de dosis menor, es obligatorio si la sensibilidad del ensayo no está garantizada, y los márgenes se definen y justifican siempre.</li>
+<li><b>Eficacia en el dolor.</b> Ensayo confirmatorio aleatorizado, doble ciego, de grupos paralelos, controlado con placebo y de superioridad, porque la respuesta al placebo en dolor es alta y variable. Un brazo con comparador activo de eficacia conocida, como la avantina de liberación inmediata, da contexto a la diferencia frente a placebo y aporta evidencia interna de sensibilidad. Si las formulaciones no pueden igualarse, se usa la doble simulación.</li>
+</ul>
+<p>Los elementos del ensayo de eficacia son:</p>
+<ul>
+<li><b>Población.</b> Homogénea en diagnóstico e intensidad: adultos con neuralgia postherpética de intensidad al menos moderada, típicamente escala analógica visual ≥ 40 mm o numérica ≥ 4, con dolor de más de tres meses. Al estudiar un solo modelo de dolor, la indicación quedará limitada a esa condición.</li>
+<li><b>Variable principal.</b> Una sola, comunicada por el paciente: la intensidad del dolor en una escala validada, numérica de 0 a 10 o analógica visual de 10 cm, analizada como cambio respecto al basal de la media semanal de la puntuación diaria. El protocolo fija cómo se tratan los acontecimientos posteriores a la aleatorización, en particular el uso de rescate. En dolor neuropático, una escala multidimensional como la NPS o la NPSI se especifica al menos como secundaria clave.</li>
+<li><b>Relevancia clínica.</b> Un análisis de respondedores preespecificado con una reducción del 30 o del 50 % de la intensidad respecto al basal, en el que abandonar antes de tiempo o exceder el rescate prefijado cuenta como no respuesta. Una vez lograda la significación en la variable principal, este análisis establece la relevancia, pero no rescata un resultado negativo.</li>
+<li><b>Rescate.</b> Medicación de rescate de eficacia conocida siempre disponible, preespecificada y con su consumo registrado.</li>
+<li><b>Duración.</b> Al menos doce semanas de tratamiento, sin contar la titulación, para demostrar un efecto sostenido en dolor crónico.</li>
+</ul>
+<p><b>Tratamiento de los abandonos.</b></p>
+<p>Un ensayo de dolor crónico acumula abandonos. Tres decisiones se preespecifican en el protocolo o en el plan de análisis estadístico:</p>
+<ul>
+<li><b>Prevención.</b> Se sigue recogiendo la intensidad del dolor después de que el paciente cese el tratamiento; ese <i>abandono recuperado</i> es la mejor aproximación al conjunto de análisis completo y suele ser base sólida del análisis principal.</li>
+<li><b>Imputación.</b> En dolor crónico es razonable suponer que, al retirarse el paciente, el dolor vuelve a su nivel basal, y el <b>valor basal arrastrado</b> es la imputación simple que la guía admite en este escenario. El último valor arrastrado sería aquí demasiado optimista. La imputación simple estrecha el intervalo de confianza, de modo que se acompaña de imputación múltiple o de modelos mixtos para medidas repetidas.</li>
+<li><b>Análisis de respondedores.</b> Cuando la relevancia clínica se expresa como proporción de pacientes que alcanzan una reducción predefinida del dolor, lo normal es contar como <b>fracaso</b> a quien se retira prematuramente.</li>
+</ul>
+<p>El análisis de sensibilidad se preespecifica con supuestos distintos de los del análisis principal —no basta repetir métodos que comparten supuestos— y el <b>análisis del peor caso</b> marca el extremo: mejor desenlace posible a los faltantes del control y peor a los del brazo experimental.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/EWP/280/96 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación farmacocinética y clínica de las formas de liberación modificada (estudios terapéuticos, su exención y estudios comparativos) · Guía EMA/CHMP/970057/2011 sobre el desarrollo clínico de los medicamentos para el tratamiento del dolor (diseño, comparador, población, escalas, variable principal, respondedores, rescate y duración) · Guías ICH E9 (grupos paralelos, doble simulación, variable principal y variables categorizadas) e ICH E10 (tres brazos y sensibilidad del ensayo) · Puntos a considerar CPMP/EWP/908/99 sobre multiplicidad (análisis de respondedores) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: recogida continuada tras el cese del tratamiento; el valor basal arrastrado en el ensayo de dolor crónico; la imputación simple sesga a la baja el error estándar; el retirado cuenta como fracaso en el análisis de respondedores; análisis del peor caso) y <b>puntos a considerar de la EMA sobre multiplicidad</b> (el análisis de respondedores establece la relevancia clínica una vez lograda la significación, y no rescata un resultado negativo).</div>
+</div>
+<div class="case-head"><h3>Caso 2023 — Rybiko (opoglutida, control de peso) · P5 y P6, la parte de los ejes ④ y ⑤</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Rybiko (ficticio), jeringa precargada subcutánea semanal durante <b>al menos 12 meses</b>, para el control de peso como complemento de dieta hipocalórica y actividad física en adultos con obesidad o sobrepeso. Principio activo nuevo, opoglutida, <b>agonista del receptor del péptido similar al glucagón de tipo 1</b> obtenido por tecnología de ADN recombinante.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio de opoglutida: diseño y datos faltantes</h4>
+<p>La guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos para el control del peso fija los rasgos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Fase III aleatorizado, controlado con placebo y doble ciego, habitualmente en grupos paralelos, con objetivo de superioridad frente a placebo. Puede completarse con un diseño de retirada aleatorizada, que reasigna a quienes reciben el fármaco a continuar o pasar a placebo e informa sobre la duración del efecto.</li>
+<li><b>Población.</b> Adultos en los que al menos una dieta adecuada ha resultado insuficiente, con obesidad, definida por un índice de masa corporal de 30 kg/m² o más, o con un índice menor, por ejemplo de 27 kg/m² o más, si tienen factores de riesgo ligados al peso. El programa incluye muestras relevantes de obesidad de clase II (35 kg/m² o más) y III (40 kg/m² o más) y una proporción relevante de pacientes con factores de riesgo cardiovascular; el efecto en la diabetes de tipo 2 se documenta preferentemente por separado.</li>
+<li><b>Comparador.</b> Placebo, necesario porque el peso puede controlarse solo con dieta, ejercicio y modificación de la conducta: el ensayo demuestra que el fármaco añadido a esas medidas supera a las mismas medidas solas. Antes de aleatorizar, todos los pacientes reciben instrucciones y consejo similares sobre dieta y conducta, reforzados a intervalos frecuentes en los estudios largos. Con la llegada de nuevos fármacos, un control activo puede ser pertinente además del placebo.</li>
+<li><b>Duración.</b> Al menos doce meses en la mayoría de los ensayos confirmatorios, aunque la pérdida de peso suele estabilizarse a los cinco o seis meses, para documentar el efecto sobre el peso y las comorbilidades. Algunos desenlaces, como el retraso de la diabetes de tipo 2, pueden exigir más.</li>
+</ul>
+<p>Los ensayos largos controlados con placebo se asocian a muchos abandonos, que han complicado la evaluación de resultados. El promotor debe minimizarlos incluso cuando se interrumpe el tratamiento aleatorizado, y el análisis de eficacia incluye covariables como el peso basal y considera los fármacos concomitantes que modifican el peso.</p>
+<p><b>Datos faltantes.</b> Un ensayo de doce meses en obesidad reúne tres de los cuatro factores que la guía asocia a más pérdidas: duración larga, indicación con adherencia baja y variable que exige participación activa del paciente. El protocolo declara el método principal, que ha de ser conservador, y los análisis de sensibilidad con supuestos distintos; contar como no respondedor a quien abandona antes de los doce meses es la categorización habitual en esta indicación.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (selección de pacientes, estudios confirmatorios, abandonos, covariables y duración) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (diseño de grupos paralelos) · Guía ICH E10 sobre la elección del grupo control (retirada aleatorizada) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: duración, indicación y naturaleza de la variable como factores; método principal conservador y preespecificado; análisis de sensibilidad).</div>
+</div>
+<div class="ans">
+<h4>P6 · Variables de eficacia del ensayo de control de peso y multiplicidad</h4>
+<p>La <b>variable principal</b> es la reducción del peso corporal, documentada corregida por placebo como pérdida absoluta (kg) y relativa (%) frente al peso en la aleatorización y como análisis de respondedores:</p>
+<ul>
+<li><b>Criterio primario válido.</b> Pérdida de peso corregida por placebo, estadísticamente significativa, de al menos el 5 % del peso basal tras doce meses de tratamiento.</li>
+<li><b>Respondedores.</b> Pacientes con pérdidas de al menos el 5 % y el 10 % al final de doce meses. Quien abandona el ensayo antes cuenta como no respondedor, y se aportan análisis alternativos que tratan como falta de respuesta otros eventos posteriores a la aleatorización.</li>
+<li><b>Seguimiento.</b> El protocolo precisa cómo se mide el efecto ante la retirada del tratamiento y las pérdidas de seguimiento, y se intenta seguir a todos los pacientes durante todo el ensayo con independencia de su adherencia.</li>
+</ul>
+<p>Se documenta además el valor predictivo de la pérdida a corto plazo, por ejemplo tras doce semanas a la dosis objetivo, para identificar a la población con beneficio a largo plazo y fijar reglas de interrupción en los no respondedores.</p>
+<p>Las variables secundarias se agrupan en tres bloques:</p>
+<ul>
+<li><b>Relacionadas con el peso.</b> Adiposidad central, como el perímetro de cintura o el cociente cintura-cadera, y composición corporal por métodos validados (absorciometría de rayos X de doble energía, resonancia magnética o tomografía computarizada) para demostrar que se pierde grasa y no músculo o agua. También el mantenimiento del peso reducido tras una dieta muy baja en calorías.</li>
+<li><b>Riesgo cardiovascular.</b> Glucemia, presión arterial, frecuencia cardiaca y lípidos, presentables como respondedores. El efecto sobre el riesgo de desarrollar diabetes de tipo 2 es una secundaria importante, y de un fármaco nuevo se espera un efecto neutro o beneficioso sobre estos parámetros.</li>
+<li><b>Comorbilidades y calidad de vida.</b> Apnea del sueño, dolor articular, incontinencia urinaria, fertilidad, depresión, ansiedad y limitación funcional, con variables y escalas validadas, y calidad de vida medida con escalas validadas.</li>
+</ul>
+<p>Para reclamar en la indicación un efecto sobre una variable secundaria, el contraste confirmatorio sigue un orden jerárquico preespecificado una vez demostrado el objetivo principal.</p>
+<p><b>Multiplicidad.</b> La guía de control de peso plantea la eficacia con más de una medida —pérdida de peso corregida por placebo y proporción de respondedores por encima de umbrales predefinidos—. Si el protocolo exige significación en <b>todas</b> las variables principales, no hace falta ajuste formal del error de tipo I, porque no hay ocasión de elegir el resultado más favorable; lo que se infla es el error de tipo II, que en el peor caso es la suma de los individuales, y eso se tiene en cuenta al calcular el tamaño muestral. Si en cambio bastara con una de ellas, o si se quisiera reclamar en la indicación un efecto sobre una variable secundaria, haría falta una estrategia jerárquica preespecificada.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (variable principal, criterio del 5 %, respondedores, seguimiento, valor predictivo y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables categorizadas) · Documento CPMP/EWP/908/99 de la Agencia Europea de Medicamentos sobre la multiplicidad en los ensayos clínicos (orden jerárquico de las variables secundarias) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99: varias variables principales que deban ser todas significativas no exigen ajuste formal pero inflan el error de tipo II; procedimiento jerárquico para las secundarias; el análisis de respondedores establece la relevancia clínica).</div>
+</div>
+<div class="case-head"><h3>Caso 2024 — Cognebi® (anticuerpo antiamiloide, Alzheimer) · P5 y P6, la parte de los ejes ②, ③, ④ y ⑤</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Cognebi® (ficticio): cognanemab, <b>anticuerpo monoclonal humanizado IgG1</b> recombinante que reconoce formas solubles e insolubles agregadas de beta-amiloide, concentrado para solución para perfusión intravenosa, para <b>adultos con deterioro cognitivo leve debido a la enfermedad de Alzheimer y enfermedad de Alzheimer en etapa temprana</b>. Reduce las placas de beta-amiloide y puede retrasar la progresión.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio en alzhéimer: diseño y plan de análisis</h4>
+<p>Cognanemab actúa sobre las placas de beta-amiloide para retrasar la progresión: es un candidato a <b>tratamiento modificador de la enfermedad</b>. La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para el tratamiento de la enfermedad de Alzheimer lo considera tal cuando el tratamiento enlentece el declive de los signos y síntomas clínicos y ese resultado se asocia a un efecto significativo sobre biomarcadores adecuadamente validados. De ahí salen los cuatro elementos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Ensayo de fase III aleatorizado, doble ciego, controlado con placebo y de grupos paralelos, con <b>estratificación en la aleatorización</b> por el uso de tratamiento sintomático (inhibidores de la colinesterasa o memantina). Los desenlaces clínicos se miden a intervalos regulares y el enlentecimiento del declive se establece con un análisis basado en un modelo que incorpore varios momentos de medida. El estudio se refuerza con una <b>fase de inicio diferido</b>, que muestre que la diferencia entre quienes empezaron tarde y quienes empezaron pronto se mantiene; la alternativa es el tiempo hasta un acontecimiento de clara importancia clínica, como el paso a demencia. Un comité independiente de monitorización de datos revisa a intervalos la seguridad y la eficacia.</li>
+<li><b>Población.</b> Adultos con deterioro cognitivo leve debido a enfermedad de Alzheimer (fase prodrómica) y con enfermedad de Alzheimer leve, que pueden estudiarse juntos como enfermedad temprana. El diagnóstico sigue criterios reconocidos y la patología amiloide se confirma con biomarcadores (tomografía por emisión de positrones o líquido cefalorraquídeo), cualificados para el enriquecimiento de la población. La estratificación preespecificada se basa en rasgos clínicos, biomarcadores y diagnóstico. La eficacia demostrada en la fase prodrómica difícilmente se extrapola a estadios avanzados, y lo ideal son dos ensayos en dos estadios distintos.</li>
+<li><b>Comparador.</b> Placebo, añadido al tratamiento sintomático de base. Los ensayos controlados con placebo son <b>obligatorios</b> mientras no haya ningún modificador de la enfermedad autorizado, y en la fase prodrómica el placebo es además el comparador de elección porque no hay productos aprobados. El estudio de tres brazos, con control activo y placebo para acreditar la sensibilidad del ensayo, es la opción preferida para los tratamientos sintomáticos y queda fuera de este caso.</li>
+<li><b>Duración.</b> Mínimo de <b>18 meses</b> en enfermedad de Alzheimer leve a moderada y en la fase prodrómica, y en algunos ensayos más, frente a los seis meses tradicionales de los ensayos de tratamientos sintomáticos. Durante todo el ensayo se vigilan por resonancia magnética las anomalías de imagen relacionadas con amiloide (ARIA), y tras la fase doble ciego se mantiene un seguimiento en tratamiento de al menos seis meses.</li>
+</ul>
+<p><b>Plan de análisis.</b></p>
+<ul>
+<li><b>Datos faltantes.</b> La condición se deteriora con el tiempo, de modo que el último valor arrastrado da resultados demasiado optimistas en ambos brazos y, si las retiradas del brazo activo son más tempranas por acontecimientos adversos, sesga a favor del producto en investigación. La guía es explícita: en Alzheimer ese método <b>no se considera apropiado</b>, y encontrar uno adecuado será difícil, con varios análisis de sensibilidad necesarios.</li>
+<li><b>Covariables.</b> El valor basal de la escala cognitiva entra como covariable, y los factores usados para estratificar la aleatorización —estadio de la enfermedad y, cuando se estratifica por él, genotipo de la apolipoproteína E— se llevan al análisis principal. Nada de incluir una covariable por un desequilibrio observado después de abrir el ciego.</li>
+<li><b>Subgrupos.</b> El análisis por estadio o por genotipo es <b>exploratorio</b>, se presenta en gráfico de bosque junto al subgrupo complementario y no se ajusta por multiplicidad; una restricción de la indicación solo procede si aparece heterogeneidad fuerte e inexplicada en una subpoblación importante.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: selección de la población y papel de los biomarcadores; tratamientos sintomáticos y tratamientos modificadores de la enfermedad, con placebo obligatorio, estratificación, análisis de la pendiente, inicio diferido, tiempo hasta el acontecimiento y duración mínima de 18 meses; evaluación de la seguridad por resonancia magnética) · ICH E8(R1) (estudios confirmatorios o de fase III) · ICH E9 (grupos paralelos, aleatorización estratificada y comité independiente de monitorización de datos) · ICH E10 (placebo cuando no hay tratamiento probado, ensayo de adición y sensibilidad del ensayo) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: el último valor arrastrado no es apropiado en enfermedades que se deterioran, con la enfermedad de Alzheimer como ejemplo); <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013) y <i>Guideline on the investigation of subgroups in confirmatory clinical trials</i> (EMA/CHMP/539146/2013).</div>
+</div>
+<div class="ans">
+<h4>P6 · Variables de eficacia en alzhéimer y multiplicidad</h4>
+<p>La guía evalúa la eficacia en <b>tres dominios</b>: cognición, medida con pruebas objetivas; función, a través de las actividades (instrumentales) de la vida diaria; e impresión clínica global. Ningún instrumento se ha impuesto como técnica de referencia, de modo que la elección de las escalas queda abierta siempre que se justifique. Sobre esa base:</p>
+<ul>
+<li><b>Variable principal.</b> En la enfermedad de Alzheimer leve a moderada, el efecto sobre la cognición debe ser clínicamente significativo y su relevancia se confirma con un efecto sobre la función o sobre la impresión clínica global, en un planteamiento de <b>variables coprimarias</b>. Como ambas deben ser significativas, el error de tipo I no se ajusta, pero sí se tienen en cuenta el error de tipo II y el tamaño de la muestra. En el deterioro cognitivo leve debido a Alzheimer las dos coprimarias pueden ser difíciles con los instrumentos disponibles, y la guía admite como variable principal única una <b>escala compuesta</b> que combine la cognición y su impacto en la vida diaria; si se usa, cada componente se cuantifica por separado. En los dos casos hay que demostrar la relevancia clínica del resultado.</li>
+<li><b>Variables secundarias.</b> Medidas de cognición, función, actividades instrumentales, funciones ejecutivas y calidad de vida relacionada con la salud; en la demencia establecida se añaden los síntomas conductuales y psiquiátricos.</li>
+<li><b>Biomarcadores.</b> El enlentecimiento del declive clínico debe acompañarse de un programa de biomarcadores que muestre el retraso de la neurodegeneración. Ninguno está validado todavía como variable de resultado, así que la elección del biomarcador y del análisis queda abierta. La reducción de las placas es un <b>biomarcador de apoyo</b>, no una variable subrogada validada: acompaña a la demostración del beneficio clínico y no la sustituye. En un anticuerpo antiamiloide muestra sobre todo que el fármaco alcanza su diana, y la guía da más peso a los biomarcadores que reflejan un efecto sobre los mecanismos posteriores de la enfermedad, como los de neurodegeneración.</li>
+</ul>
+<ul>
+<li><b>Multiplicidad.</b> Con un planteamiento coprimario cognitivo y funcional, en el que ambas variables deben alcanzar significación, <b>no hace falta ajustar el error de tipo I</b>; el precio es el error de tipo II y un tamaño muestral mayor. Cualquier reclamación adicional sobre variables secundarias exige orden jerárquico preespecificado.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: instrumentos de medida del desenlace; variables de eficacia en la demencia y en la fase prodrómica, con coprimarias, escala compuesta y variables secundarias; programa de biomarcadores en los tratamientos modificadores de la enfermedad) · ICH E9 (varias variables principales y variables subrogadas) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99, que cita la nota orientativa de Alzheimer como ejemplo del supuesto sin ajuste).</div>
+</div>
+<h2 class="sec">5 · Control inverso de cobertura del modelo</h2>
+<p>Veredicto sobre las 14 preguntas del ámbito, comprobado contra el modelo ya verificado.</p>
+<table>
+<thead><tr><th>Eje</th><th>Pregunta</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022 FV·104</td><td><b>Cubierta</b>: el modelo define la curva de Kaplan-Meier como estimación de la función de supervivencia que tiene en cuenta la censura.</td></tr>
+<tr><td>①</td><td>2024 FV·74</td><td><b>Cubierta</b>: el apartado 1.1 enumera las tres herramientas del análisis de supervivencia, lo que permite descartar la cuarta opción.</td></tr>
+<tr><td>①</td><td>2022A FV·101</td><td><b>Cubierta</b>: la regresión de Cox produce estimaciones directas del logaritmo de la razón de riesgos.</td></tr>
+<tr><td>①</td><td>2022A FV·114</td><td><b>Cubierta</b>: la mediana es el instante en que la curva cruza el 50 %, y la mitad de los sujetos sobrevive más de ese tiempo.</td></tr>
+<tr><td>①</td><td>2022 EvalCli·105</td><td><b>Se añade</b>: el cuerpo cubría la supervivencia libre de progresión como variable principal posible, pero no la duración de ciclo del comparador ni los límites del doble ciego.</td></tr>
+<tr><td>②</td><td>2024 EvalCli·60</td><td><b>Cubierta</b>: los análisis por subgrupos son exploratorios, deben identificarse como tales y se interpretan con cautela.</td></tr>
+<tr><td>②</td><td>2022 EvalCli·87</td><td><b>Cubierta en su principio</b>: sin efecto significativo en la población global es muy improbable que se acepte una reclamación de subgrupo. <b>Se descarta</b> el detalle de la guía de depresión (superioridad frente a comparador activo como objetivo principal), que es contenido de guía de patología y no del título.</td></tr>
+<tr><td>③</td><td>2022 FV·103</td><td><b>Cubierta</b>: el apartado 3.2 asigna cada técnica a su tipo de variable, y la regresión logística a las binarias o categóricas.</td></tr>
+<tr><td>④</td><td>2023 EvalCli·60</td><td><b>Cubierta</b>: la multiplicidad infla las conclusiones falsamente positivas, no las negativas; el detalle de las variables combinadas es del tema 17.</td></tr>
+<tr><td>④</td><td>2022A EvalCli·106</td><td><b>Cubierta</b>: el apartado 4.2 y el anexo I fijan el estudio de dosis-respuesta como supuesto de control obligatorio, frente a los tres supuestos sin ajuste que ofrecen las demás opciones.</td></tr>
+<tr><td>④</td><td>2023 FV·113</td><td><b>Cubierta</b>: con comparaciones múltiples se ajustan los valores p para controlar el error de tipo I.</td></tr>
+<tr><td>④</td><td>2022 EvalCli·129</td><td><b>Cubierta por su dueño</b>: la variable combinada se desarrolla en el modelo del tema 17, que recoge la ventaja de resolver la multiplicidad sin ajustar el alfa. No se trae aquí.</td></tr>
+<tr><td>⑤</td><td>2022 EvalCli·60</td><td><b>Cubierta</b>: el apartado 5.2 recoge los tres ejemplos por indicación (Alzheimer, depresión y dolor crónico) con el sentido que les da la guía.</td></tr>
+<tr><td>⑤</td><td>2025 Garantías·46</td><td><b>Cubierta</b>: los cuatro factores están enumerados y marcados en el apartado 5.</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 14 preguntas del ámbito, de ellas 11 <b>prioritarias</b>. Trece quedan cubiertas de forma directa o por su tema dueño; una obligó a añadir contenido, y se añadió en <b>anexo</b>, sin tocar el cuerpo. Ninguna queda sin decisión escrita. El cuerpo cerró en <b>2.990 palabras</b> (techo 3.000) con los cinco ejes del título entre el 17,2 % y el 19,3 %, y los anexos en 216 y 197 palabras.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li><b>Tema 19</b> (ensayos de superioridad y no inferioridad, elección del margen): <b>sin modelo</b>. Tres preguntas del barrido le pertenecen —2024 EvalCli·61, 2024 FV·85 y 2025 Garantías·47— y quedan registradas con su dueño. El informe del tema 17 ya había reportado dos de ellas.</li>
+<li><b>Bloque de farmacoepidemiología y farmacovigilancia (57-63)</b>: la curva ROC (2022 FV·96, 2022A FV·130), las series temporales interrumpidas (2023 FV·107), la relación incidencia-prevalencia (2022A FV·116) y los casos y controles anidados (2022A FV·129) no aparecen en ningún modelo elaborado. El tema 63 sigue sin modelo. Las cuatro quedan registradas en <code></code> bajo el tema 18 con su dueño.</li>
+<li><b>Temas 16 y 17</b>: las ocho preguntas que sus informes atribuyeron al 18 —2022 EvalCli·129, 2022 EvalCli·60, 2022A EvalCli·106, 2022A FV·101, 2023 EvalCli·60, 2023 FV·113, 2024 EvalCli·60 y 2025 Garantías·46— quedan todas incorporadas aquí, y su registro en el triaje de aquellos temas puede anotarse como resuelto.</li>
+</ul></div>
+<div class="src">ICH E9(R1) sobre estimandos y análisis de sensibilidad; puntos a considerar de la EMA sobre multiplicidad (CPMP/EWP/908/99); <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1); <i>Guideline on the investigation of subgroups in confirmatory clinical trials</i> (EMA/CHMP/539146/2013); <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013); <i>Guideline on the clinical evaluation of anticancer medicinal products</i> (EMA/CHMP/205/95 Rev. 6) y su Apéndice 1 sobre supervivencia libre de progresión (EMA/CHMP/27994/2008 Rev. 1); Reglamento (UE) 536/2014. Consulta a la AEMPS (investigación clínica con medicamentos, 2026-09-02): publica instrucciones de procedimiento para la realización de ensayos clínicos en España, sin guía propia de evaluación estadística; la materia del tema es de la EMA y del ICH. Claves del primer ejercicio: plantillas definitivas oficiales de cada convocatoria (<code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

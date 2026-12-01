@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 24 ETGOA — Procedimientos de modificación de la autorización de comercialización</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .access-wrap { text-align: center; margin: -10px 0 24px; }
+  .access-btn { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; background: #fff; color: #c2185b; border: 1.5px solid #c2185b; border-radius: 20px; font-size: 0.82rem; font-weight: 700; padding: 7px 18px; transition: background .12s, color .12s; }
+  .access-btn:hover { background: #c2185b; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 124px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .footer a { color: #64748b; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>🔄 Tema 24 — Procedimientos de modificación de la autorización de comercialización de los medicamentos de uso humano</h1>
+<p class="subtitle">Modificación de importancia mayor y de importancia menor · Agrupación de modificaciones · Extensiones de la autorización de comercialización</p>
+<div class="flow-bar">
+<span class="flow-step">Concepto y clasificación · 10'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Importancia menor · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Importancia mayor · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Agrupación y división · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Extensiones · 10'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<div class="access-wrap">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_24.html" target="_blank">🔍 Informe EJ1/EJ4 — qué se pregunta y cómo se responde</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">🎯 Marco normativo de partida</div>
+<div class="card-body">
+<div class="kv"><span class="k">Norma europea</span><span class="v"><span class="hl">Reglamento (CE) 1234/2008</span>, sobre el examen de las modificaciones de los términos de las autorizaciones de comercialización de medicamentos de uso humano: directamente aplicable y desarrollado por las directrices de clasificación de la Comisión Europea</span></div>
+<div class="kv"><span class="k">Reforma vigente</span><span class="v"><span class="hl2">Reglamento Delegado (UE) 2024/1701</span> (aplicable desde 2025): reordena el articulado en capítulos paralelos por procedimiento de autorización, incorpora la <b>superagrupación</b> y extiende el cauce acelerado a las vacunas frente al <b>coronavirus humano</b></span></div>
+<div class="kv"><span class="k">Catálogo</span><span class="v"><span class="hl3">directrices de clasificación de 2025</span>, aplicables desde 2026</span></div>
+<div class="kv"><span class="k">Expediente</span><span class="v">el regulado por la Dir. 2001/83/CE, código comunitario de los medicamentos de uso humano (los veterinarios, por el Reg. (UE) 2019/6)</span></div>
+<div class="kv"><span class="k">España</span><span class="v">la obligación de mantener actualizada la autorización arranca del texto refundido de la ley de garantías y uso racional de los medicamentos y productos sanitarios (<span class="hl">RDL 1/2015</span>) y se desarrolla en el <span class="hl">RD 1345/2007</span>, que dedica un capítulo a las modificaciones y adopta las mismas categorías: IA, IB, II y extensión de línea</span></div>
+<div class="mnem"><b>Idea rectora:</b> clasificar cada cambio <b>según su repercusión</b> en la calidad, la seguridad o la eficacia, para que el rigor del procedimiento sea <b>proporcional al riesgo</b>.</div>
+</div>
+</div>
+<div class="section-divider">1 · Concepto y clasificación de las modificaciones</div>
+<div class="card c-blue">
+<div class="card-header">📌 Ámbito y divergencia nacional</div>
+<div class="card-body">
+<div class="kv"><span class="k">Se aplica a</span><span class="v">las modificaciones de las autorizaciones de medicamentos de uso humano, <b>centralizadas</b> o concedidas con arreglo al <b>código comunitario</b></span></div>
+<div class="kv"><span class="k">Queda fuera</span><span class="v">la <span class="hl2">transferencia de la titularidad</span> a otro titular</span></div>
+<div class="kv"><span class="k">Criterio nacional</span><span class="v">el <span class="hl">RD 1345/2007</span> sí incluye las <b>transmisiones de titularidad</b> entre las modificaciones de importancia mayor de tipo II</span></div>
+<div class="mnem"><b>Punto de examen.</b> La titularidad es la <b>divergencia</b> clásica entre el Reglamento europeo y el reglamento español: fuera del ámbito europeo, dentro del tipo II español.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🗂️ Las cuatro categorías</div>
+<div class="card-body">
+<ul>
+<li><b>Menor de tipo IA.</b> <span class="hl">Repercusión mínima o nula</span> en la calidad, la seguridad o la eficacia.</li>
+<li><b>Menor de tipo IB.</b> La que no es de tipo IA, ni mayor de tipo II, ni una extensión.</li>
+<li><b>Mayor de tipo II.</b> La que, sin ser extensión, puede tener <span class="hl">repercusión significativa</span> en la calidad, la seguridad o la eficacia.</li>
+<li><b>Extensión.</b> La que <span class="hl2">figura en el anexo del Reglamento</span> y cumple las condiciones que este establece.</li>
+</ul>
+<div class="pill-row"><span class="tag teal">IA · mínima</span><span class="tag">IB · residual</span><span class="tag amber">II · significativa</span><span class="tag rose">Extensión · esencial</span></div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">❓ Clasificación por defecto y recomendación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Regla residual</span><span class="v">el cambio de clasificación <b>indeterminada</b> tras aplicar el Reglamento, las directrices y las recomendaciones se considera <span class="hl">modificación menor de tipo IB</span></span></div>
+<div class="kv"><span class="k">Paso a tipo II</span><span class="v">a petición del titular al presentarlo, o cuando la autoridad que evalúa la validez de la notificación aprecia repercusión significativa</span></div>
+<div class="kv"><span class="k">Quién recomienda</span><span class="v">la <b>Agencia Europea de Medicamentos</b> si la autorización es centralizada; la <b>autoridad nacional competente</b> si es puramente nacional; la del <b>Estado miembro de referencia</b> en los demás casos. Una autoridad competente puede pedirla al <b>Grupo de coordinación</b></span></div>
+<div class="kv"><span class="k">Plazo y efecto</span><span class="v">se emite en <span class="hl">60 días</span> y, si crea una clasificación nueva, se incorpora a las directrices</span></div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🏛️ Ante quién se presenta y quién evalúa</div>
+<div class="card-body">
+<div class="kv"><span class="k">Presentación</span><span class="v"><span class="hl">simultánea ante todas las autoridades pertinentes</span>: la de cada Estado miembro que haya autorizado el medicamento o, en las centralizadas, la Agencia</span></div>
+<ul>
+<li><b>Puramente nacional.</b> La autoridad competente nacional, en España la <b>AEMPS</b>, evalúa y resuelve por sí sola.</li>
+<li><b>Reconocimiento mutuo o descentralizado.</b> Evalúa el <span class="hl">Estado miembro de referencia</span>, el mismo que instruyó la autorización original; las demás autoridades pertinentes <b>reconocen</b> el informe y la decisión en <span class="hl">30 días</span>. La discrepancia por posible riesgo grave para la salud pública pasa al <span class="hl2">Grupo de coordinación</span>.</li>
+<li><b>Centralizado.</b> La <b>Agencia</b> evalúa a través del <span class="hl">Comité de Medicamentos de Uso Humano (CHMP)</span> y emite dictamen; cuando procede, la <b>Comisión Europea</b> modifica la decisión de autorización.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Modificaciones de importancia menor (tipo IA y IB)</div>
+<div class="card c-teal">
+<div class="card-header">⚡ Tipo IA — «hacer y notificar» (do and tell)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Mecánica</span><span class="v">el cambio <span class="hl">se aplica antes</span> de comunicarse a la autoridad y <b>sin esperar pronunciamiento alguno</b>: ya está implantado cuando se notifica</span></div>
+<div class="kv"><span class="k">Plazo del titular</span><span class="v">notificación en los <span class="hl">12 meses</span> siguientes a la aplicación, dentro de la <b>actualización anual</b> de todas las de tipo IA, o como parte de una <b>agrupación</b> o de una <b>superagrupación</b></span></div>
+<div class="kv"><span class="k">Notificación inmediata</span><span class="v">las <span class="hl2">IAIN</span> quedan fuera del sistema anual por servir a la <b>supervisión continua del medicamento</b>: se notifican inmediatamente después de aplicarse</span></div>
+<div class="kv"><span class="k">Casos de IAIN</span><span class="v">cambio de <b>nombre o dirección del titular</b>, que debe seguir siendo la misma persona jurídica, y cambio de un fabricante responsable de la <b>liberación de lotes</b></span></div>
+<div class="kv"><span class="k">Plazo de la autoridad</span><span class="v"><span class="hl">30 días</span> para pronunciarse y actualizar, en su caso, la autorización</span></div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📋 Qué cambios son de tipo IA</div>
+<div class="card-body">
+<ul>
+<li><b>Cambios administrativos.</b> Datos de identidad y contacto del titular, de un fabricante o de un proveedor de materia prima, reactivo, sustancia intermedia o principio activo.</li>
+<li><b>Supresión de un centro.</b> De fabricación, de acondicionamiento, de control o de liberación de lotes.</li>
+<li><b>Método de ensayo.</b> Cambios de importancia menor de un método físico-químico ya aprobado, validado como al menos equivalente al anterior.</li>
+<li><b>Actualización de la Farmacopea.</b> Adaptaciones a la Farmacopea Europea o nacional cuando las propiedades específicas no varían.</li>
+<li><b>Material de envasado.</b> El que no entra en contacto con el producto acabado y no afecta a su suministro, uso, seguridad ni estabilidad.</li>
+<li><b>Límite de especificación.</b> Su ajuste, si no deriva de un compromiso adquirido en la evaluación previa ni de imprevistos surgidos durante la fabricación.</li>
+<li><b>Producto sanitario.</b> Cambios en el que forma parte integrante del medicamento o se usa exclusivamente con él, sin impacto en la calidad, la seguridad ni la eficacia.</li>
+</ul>
+<div class="mnem"><b>Condición de la supresión:</b> ha de permanecer <b>al menos otro centro autorizado con la misma función</b> y la retirada no puede obedecer a <b>deficiencias críticas</b> de fabricación.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">⏳ Tipo IB — «notificar, esperar y ver» (tell, wait and see)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Silencio positivo</span><span class="v">transcurridos <span class="hl">30 días</span> desde el acuse de recibo de una notificación válida sin dictamen desfavorable, la notificación <span class="hl3">se considera aceptada</span></span></div>
+<div class="kv"><span class="k">Dictamen contrario</span><span class="v">desfavorable y motivado, abre <span class="hl">30 días</span> para presentar una notificación modificada, que la autoridad evalúa en otros <span class="hl">30 días</span>; sin modificación, se considera rechazada</span></div>
+<div class="kv"><span class="k">Aplicación</span><span class="v">el cambio espera a que transcurra el plazo sin objeciones</span></div>
+<div class="kv"><span class="k">Cajón residual</span><span class="v">las directrices catalogan expresamente los cambios de tipo IA y de tipo II, y renuncian a dar una lista exhaustiva de los de tipo IB</span></div>
+<div class="kv"><span class="k">Degradación</span><span class="v">un cambio codificado como IA que <b>incumple</b> alguna de las condiciones exigidas se presenta como <span class="hl2">tipo IB por defecto</span>, con el mismo código</span></div>
+</div>
+</div>
+<div class="mnem full"><b>Mnemotécnico de los tres verbos.</b> «<b>IA aplica y avisa</b> · <b>IB avisa y espera</b> · <b>II pide permiso</b>». El plazo de <b>30 días</b> aparece tres veces en la importancia menor: pronunciamiento de la autoridad en IA, silencio positivo en IB y evaluación de la notificación modificada en IB.</div>
+<div class="section-divider">3 · Modificaciones de importancia mayor (tipo II)</div>
+<div class="card c-amber">
+<div class="card-header">🔒 Aprobación previa y catálogo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Regla</span><span class="v">exigen <span class="hl2">aprobación previa</span> y no se aplican hasta que la autoridad las autorice</span></div>
+<ul>
+<li><b>Indicación terapéutica.</b> Adición de una nueva o modificación de una existente.</li>
+<li><b>Ficha técnica.</b> Cambios significativos del resumen de características del producto por nuevos resultados cualitativos preclínicos, clínicos o de farmacovigilancia.</li>
+<li><b>Especificaciones sobrepasadas.</b> Cambios que exceden las especificaciones, los límites o los criterios de aceptación aprobados.</li>
+<li><b>Proceso y formulación.</b> Cambios sustanciales del proceso de fabricación, la formulación, las especificaciones o el perfil de impurezas de la sustancia activa o del medicamento acabado con posible repercusión significativa.</li>
+<li><b>Herramientas de calidad.</b> Nuevo <b>espacio de diseño</b> o nuevo <b>protocolo de gestión de cambios posterior a la aprobación</b>, conforme a las directrices científicas europeas e internacionales.</li>
+<li><b>Cepas de vacunas.</b> Cambios de la sustancia activa de las vacunas frente a la gripe humana —estacionales, prepandémicas o pandémicas— y sustitución o adición de cepas, serotipos, antígenos o secuencias de codificación en las vacunas frente al coronavirus humano y a otros patógenos con potencial de emergencia de salud pública.</li>
+</ul>
+<div class="mnem"><b>Muy preguntado:</b> la actualización anual de la cepa antigripal cambia la sustancia activa y <b>el anexo de extensiones la excluye expresamente</b>, de modo que es <b>modificación mayor de tipo II</b> con cauce de tramitación propio.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🕐 Plazos de evaluación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Solicitud</span><span class="v">el titular la presenta a <b>todas las autoridades pertinentes</b></span></div>
+<div class="kv"><span class="k">Plazo base</span><span class="v"><span class="hl">60 días</span> desde el acuse de recibo de una solicitud válida para elaborar informe y decisión</span></div>
+<div class="kv"><span class="k">Ampliación</span><span class="v"><span class="hl">90 días</span> en los cambios o adiciones de indicaciones terapéuticas y en las agrupaciones aceptadas por la autoridad</span></div>
+<div class="kv"><span class="k">Reducción</span><span class="v">cabe acortarlo cuando la urgencia lo justifica</span></div>
+<div class="kv"><span class="k">Suspensión</span><span class="v">la petición de información complementaria deja el procedimiento <b>en suspenso</b></span></div>
+<div class="kv"><span class="k">AEMPS</span><span class="v">maneja los mismos plazos y puede reducir la evaluación a <span class="hl2">30 días</span> en las modificaciones urgentes o derivadas de decisiones del <b>Comité de Seguridad de Medicamentos de Uso Humano</b></span></div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🚨 Tres cauces singulares apartados de la aprobación previa</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>1 · Cepa de vacunas (gripe y coronavirus humanos)</h4>
+          La composición se ajusta cada temporada a las cepas circulantes y el Reglamento reserva un <span class="hl">procedimiento acelerado</span>. El Estado miembro de referencia, o la autoridad competente en las puramente nacionales, prepara decisión e informe en <span class="hl">45 días</span>; en el centralizado la Agencia dictamina en <span class="hl">55 días</span>. El plazo se suspende mientras se piden datos adicionales. Para el <b>coronavirus humano</b> el cauce se abre solo <b>tras un anuncio público de la Agencia</b>.</div>
+<div class="trio-box"><h4>2 · Emergencia de salud pública</h4>
+          Reconocida por la Comisión una emergencia de salud pública en la Unión, las autoridades pertinentes —o la Comisión en las centralizadas— pueden aceptar <span class="hl2">excepcional y temporalmente</span> la modificación de una vacuna frente al patógeno causante aunque falten datos farmacéuticos, clínicos o no clínicos. Se exige <b>relación riesgo-beneficio favorable</b>, y el titular aporta después los datos que faltan.</div>
+<div class="trio-box"><h4>3 · Restricciones urgentes de seguridad</h4>
+          Ante un riesgo para la salud pública el titular puede adoptar por propia iniciativa un cambio <b>provisional</b> de los términos de la autorización e informar de inmediato a todas las autoridades pertinentes. Sin objeción en <span class="hl">24 horas</span>, la restricción se considera aceptada. También pueden imponerla las autoridades pertinentes o la Comisión; en ambos casos el titular presenta la solicitud de modificación en <span class="hl">15 días</span>.</div>
+</div>
+<div class="mnem"><b>Plazos de los cauces singulares:</b> <b>45 días</b> (referencia o nacional) · <b>55 días</b> (Agencia, centralizado) · <b>24 horas</b> (silencio que acepta la restricción urgente) · <b>15 días</b> (solicitud posterior de modificación).</div>
+</div>
+</div>
+<div class="section-divider">4 · Agrupación de modificaciones y división del trabajo</div>
+<div class="card c-purple">
+<div class="card-header">🧩 Agrupación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Regla general</span><span class="v">por cada modificación se presenta una <b>notificación o solicitud independiente</b></span></div>
+<div class="kv"><span class="k">Alcance</span><span class="v">la agrupación reúne varios cambios de <span class="hl">una misma autorización</span></span></div>
+<div class="kv"><span class="k">Tres supuestos</span><span class="v">una sola presentación abarca varias modificaciones cuando:</span></div>
+<ul>
+<li><b>Idénticas de tipo IA.</b> Varias modificaciones de tipo IA idénticas notificadas al mismo tiempo.</li>
+<li><b>Casos tasados.</b> Varias modificaciones que responden a uno de los casos enumerados en el anexo del Reglamento.</li>
+<li><b>Aceptación de la autoridad.</b> Varias modificaciones ajenas a esos casos, cuando la autoridad del Estado miembro de referencia o la Agencia acepta la presentación única.</li>
+</ul>
+<div class="kv"><span class="k">Casos tasados</span><span class="v">reúnen sobre todo cambios ligados por <b>dependencia</b>: una <b>modificación principal</b> de tipo II o IB de la que las demás son consecuencia; varios cambios de un mismo <b>proyecto de mejora del proceso</b> de fabricación y calidad; los derivados de la evaluación de un mismo <b>informe periódico de actualización en materia de seguridad</b> (PSUR)</span></div>
+<div class="kv"><span class="k">Tramitación</span><span class="v">por el procedimiento de la modificación de <span class="hl2">mayor categoría</span> contenida en el grupo</span></div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🆕 Superagrupación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Origen</span><span class="v">la añadió el <span class="hl">Reglamento Delegado (UE) 2024/1701</span></span></div>
+<div class="kv"><span class="k">Contenido</span><span class="v">una <span class="hl3">única notificación</span> reúne una o varias modificaciones de <b>tipo IA</b> que afectan a <b>más de una autorización</b> del mismo titular, incluso concedidas por procedimientos distintos</span></div>
+<div class="kv"><span class="k">Condiciones</span><span class="v">los casos han de estar previstos en las directrices y las modificaciones han de ser <span class="hl2">idénticas</span> para todas las autorizaciones afectadas</span></div>
+<div class="kv"><span class="k">Presentación</span><span class="v">simultánea ante la <b>autoridad de referencia</b> y todas las autoridades pertinentes</span></div>
+<div class="kv"><span class="k">Ejemplo típico</span><span class="v">un cambio administrativo como la dirección del titular se notifica de una sola vez para toda su cartera</span></div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🤝 División del trabajo (worksharing)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Supuesto</span><span class="v">una modificación de <span class="hl">tipo IB</span>, una de <span class="hl">tipo II</span> o una agrupación <b>sin ninguna extensión</b> que afecta a <b>varias autorizaciones de un mismo titular</b></span></div>
+<div class="kv"><span class="k">Carácter</span><span class="v">el Reglamento la <span class="hl2">impone</span> en los supuestos que enumera desde la reforma de 2024, en lugar de dejarla a elección del titular</span></div>
+<div class="kv"><span class="k">Tipo IA fuera</span><span class="v">ese efecto lo produce ya la <b>superagrupación</b></span></div>
+<div class="kv"><span class="k">Autoridad de referencia</span><span class="v">la <b>Agencia</b> cuando al menos una autorización afectada es centralizada; en los demás casos la autoridad del Estado miembro elegida por el titular que acepte serlo, o la que designe el <b>Grupo de coordinación</b> si ninguna acepta</span></div>
+<div class="kv"><span class="k">Plazo</span><span class="v">el que corresponda a la modificación de <b>mayor importancia</b> incluida, ampliable a <span class="hl">90 días</span> en los mismos supuestos que el tipo II</span></div>
+<div class="kv"><span class="k">Finalidad</span><span class="v"><span class="hl3">evitar la duplicación</span> de una misma evaluación y prevenir decisiones divergentes</span></div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">📊 Los tres cauces de presentación conjunta, comparados</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Cauce</th><th>Cuántas autorizaciones</th><th>Qué modificaciones</th><th>Quién evalúa</th></tr>
+<tr><td><b>Agrupación</b></td><td>Una misma autorización</td><td>IA idénticas simultáneas · casos tasados del anexo · otras si la autoridad acepta</td><td>La autoridad del procedimiento, por la categoría mayor del grupo</td></tr>
+<tr><td><b>Superagrupación</b></td><td>Varias del mismo titular, incluso de procedimientos distintos</td><td>Solo tipo IA, idénticas y previstas en las directrices</td><td>Autoridad de referencia, ante todas las pertinentes</td></tr>
+<tr><td><b>División del trabajo</b></td><td>Varias del mismo titular</td><td>IB, II o agrupación sin ninguna extensión</td><td>Una sola autoridad de referencia: la Agencia si alguna es centralizada</td></tr>
+</table>
+<div class="mnem"><b>Regla de deslinde.</b> La <b>agrupación</b> lleva varios cambios a <b>una misma autorización</b>; la <b>superagrupación</b> y la <b>división del trabajo</b> llevan un mismo cambio a <b>varias autorizaciones</b>, la primera para el tipo IA y la segunda para IB y II sin extensiones.</div>
+</div>
+</div>
+<div class="section-divider">5 · Extensiones de la autorización de comercialización</div>
+<div class="card c-green">
+<div class="card-header">🧪 Primer grupo — cambios en el principio activo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Condición común</span><span class="v">las características de <b>eficacia y seguridad</b> no difieren significativamente</span></div>
+<ul>
+<li><b>Sal, éster o derivado.</b> Sustitución por una sal, éster, complejo o derivado distinto con la misma fracción terapéutica.</li>
+<li><b>Isómeros.</b> Sustitución por un isómero distinto o una mezcla distinta, o paso de una mezcla a un isómero aislado.</li>
+<li><b>Principio activo biológico.</b> Sustitución por otro de estructura molecular ligeramente distinta.</li>
+<li><b>Vector o material de partida.</b> Cambio del vector empleado para producir el antígeno o del material de partida, incluido un nuevo banco de células patrón de fuente distinta.</li>
+<li><b>Radiofármacos.</b> Nuevo ligando o mecanismo de acoplamiento.</li>
+<li><b>Preparados vegetales.</b> Cambio del disolvente de extracción o de la proporción de sustancia vegetal.</li>
+</ul>
+<div class="mnem"><b>Exclusión expresa:</b> la sustitución de principio activo biológico <b>deja fuera</b> los cambios de cepa, serotipo, antígeno o secuencia de codificación de las vacunas frente a la gripe humana, el coronavirus humano y demás patógenos con potencial de emergencia de salud pública, que son <b>tipo II</b>.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">💊 Segundo grupo — concentración, forma farmacéutica y vía</div>
+<div class="card-body">
+<ul>
+<li><b>Biodisponibilidad.</b> Su cambio.</li>
+<li><b>Farmacocinética.</b> Su cambio, por ejemplo de la tasa de liberación.</li>
+<li><b>Dosis o potencia.</b> Cambio o adición de una nueva.</li>
+<li><b>Forma farmacéutica.</b> Cambio o adición de una nueva.</li>
+<li><b>Vía de administración.</b> Cambio o adición de una nueva.</li>
+</ul>
+<div class="kv"><span class="k">Lista cerrada</span><span class="v">el anexo del Reglamento las enumera de forma <span class="hl2">exhaustiva</span> en estos dos grupos, y ningún cambio ajeno a esa lista puede clasificarse como extensión</span></div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">📝 Cómo se tramita la extensión</div>
+<div class="card-body">
+<div class="kv"><span class="k">Nombre nacional</span><span class="v">el <span class="hl">RD 1345/2007</span> la denomina <b>extensión de línea</b> y la define por remisión a esa misma lista europea</span></div>
+<div class="kv"><span class="k">Procedimiento</span><span class="v">se evalúa con arreglo al <span class="hl">mismo procedimiento que la autorización original</span>, y ante la misma autoridad: la AEMPS en las puramente nacionales; el Estado miembro de referencia con los afectados en las descentralizadas; la Agencia con decisión de la Comisión en las centralizadas</span></div>
+<div class="kv"><span class="k">Expediente</span><span class="v"><b>completo</b>, con los datos de calidad y, según el cambio, de seguridad y eficacia que justifican el nuevo principio activo, dosis, forma o vía</span></div>
+<div class="kv"><span class="k">Resultado</span><span class="v">se concede como <span class="hl3">autorización nueva</span> por ese mismo cauce o se <span class="hl3">incluye en la autorización original</span>; en ambos casos pertenece a la misma <b>autorización global de comercialización</b></span></div>
+<div class="kv"><span class="k">Relación con lo anterior</span><span class="v">una agrupación que contenga una extensión se tramita entera por este procedimiento, y la división del trabajo <b>queda excluida</b> para las solicitudes de extensión</span></div>
+<div class="kv"><span class="k">Razón del rigor</span><span class="v">un cambio de tal calado equivale, en calidad, seguridad y eficacia, a un <b>medicamento sustancialmente nuevo</b></span></div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">📐 Cuadro comparativo de las categorías</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Categoría</th><th>Repercusión</th><th>Procedimiento</th><th>Plazo clave</th></tr>
+<tr><td><b>IA</b> (menor)</td><td>Mínima o nula</td><td>Hacer y notificar</td><td>Notificar en 12 meses (actualización anual) · autoridad 30 días</td></tr>
+<tr><td><b>IAIN</b></td><td>Mínima, con supervisión continua</td><td>Notificación inmediata</td><td>Inmediata tras aplicar · autoridad 30 días</td></tr>
+<tr><td><b>IB</b> (menor)</td><td>Residual y por defecto</td><td>Notificar, esperar y ver · silencio positivo</td><td>30 días (y 30 días más si hay notificación modificada)</td></tr>
+<tr><td><b>II</b> (mayor)</td><td>Significativa</td><td>Aprobación previa</td><td>60 días, ampliable a 90 días; AEMPS puede bajar a 30 días</td></tr>
+<tr><td><b>Extensión</b></td><td>Elemento esencial</td><td>Como la autorización original, con expediente completo</td><td>El del procedimiento de origen</td></tr>
+</table>
+<div class="mnem"><b>Mapa de plazos del tema.</b> <b>24 horas</b> restricción urgente de seguridad · <b>30 días</b> IA autoridad, IB silencio positivo, AEMPS urgente · <b>45 días</b> cepa de vacunas en referencia o nacional · <b>55 días</b> cepa de vacunas en centralizado · <b>60 días</b> recomendación de clasificación y base del tipo II · <b>90 días</b> tipo II ampliado y división del trabajo · <b>15 días</b> solicitud tras la restricción urgente · <b>12 meses</b> notificación anual de tipo IA.</div>
+</div>
+</div>
+<div class="section-divider">Anexo · El catálogo de modificaciones y dos casos de presentación conjunta</div>
+<div class="card c-cyan">
+<div class="card-header">🗄️ Cómo se organiza el catálogo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Dónde vive</span><span class="v">la clasificación entrada por entrada está en el <b>anexo de las directrices de clasificación de 2025</b>, que consta de cuatro capítulos</span></div>
+<ul>
+<li><b>Capítulo E.</b> Cambios administrativos: identidad y contacto del titular o del fabricante, denominación del medicamento, supresión de centros.</li>
+<li><b>Capítulo Q.</b> Cambios cualitativos: calidad del principio activo y del producto acabado, proceso, especificaciones, envase.</li>
+<li><b>Capítulo C.</b> Cambios de seguridad, eficacia y farmacovigilancia: indicaciones, ficha técnica, sistema de farmacovigilancia.</li>
+<li><b>Capítulo M.</b> Archivos principales sobre plasma (APP) y sobre antígenos de la vacuna (APAV).</li>
+</ul>
+<div class="kv"><span class="k">Código</span><span class="v">cada modificación se cita como <span class="hl">X.N.x.n</span>: letra del capítulo, número romano de la sección, letra de la subsección y número de la modificación</span></div>
+<div class="mnem"><b>Ejemplo memorizable:</b> la sustitución de la cepa de una vacuna antigripal es la <b>Q.I.a.5</b>, de <b>tipo II</b>.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">⚖️ Agrupación y división del trabajo comparadas</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4 style="color:#7c3aed;">Agrupación</h4>
+          Un laboratorio moderniza la fabricación de un comprimido con tres cambios encadenados: sustituir el <b>equipo de granulación</b> (tipo II), actualizar en consecuencia las <b>especificaciones del producto intermedio</b> (tipo IB) y ajustar un <b>método de control</b> ya validado (tipo IA). Los tres forman un mismo <b>proyecto de mejora del proceso</b>, de modo que se presentan agrupados en una sola solicitud, tramitada como <span class="hl">tipo II</span>.</div>
+<div class="duo-box"><h4 style="color:#0d9488;">División del trabajo</h4>
+          El mismo laboratorio necesita un mismo cambio de tipo II —añadir un <b>fabricante de la sustancia activa</b>— en tres autorizaciones registradas por procedimiento descentralizado en España, Francia y Alemania. Como ninguna es centralizada, la <b>autoridad de referencia</b> es la de un Estado miembro, que evalúa <span class="hl3">una sola vez</span> y traslada su dictamen a las tres. Sería la <b>Agencia</b> si alguna fuese centralizada.</div>
+</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Graduación por riesgo.</b> El sistema ajusta el procedimiento a la repercusión del cambio en la calidad, la seguridad y la eficacia.</li>
+<li><b>Cuatro categorías.</b> Las de tipo IA se aplican y se notifican, las de tipo IB operan por silencio positivo, las mayores de tipo II exigen aprobación previa y las extensiones se evalúan como una autorización nueva.</li>
+<li><b>Presentación conjunta.</b> Agrupación, superagrupación y división del trabajo aportan eficiencia y evitan decisiones divergentes.</li>
+<li><b>Coherencia europea.</b> Las directrices de clasificación de la Comisión aseguran el mismo criterio en toda la Unión.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">
+  Tema 24 · ETGOA · Tercer ejercicio — Esquema de repaso visual. Fuentes:
+  <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02008R1234-20250101" target="_blank">Reg. (CE) 1234/2008</a> ·
+  <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1701" target="_blank">Reg. Delegado (UE) 2024/1701</a> ·
+  <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02001L0083" target="_blank">Dir. 2001/83/CE</a> ·
+  <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" target="_blank">Reg. (UE) 2019/6</a> ·
+  <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-8343" target="_blank">RDL 1/2015</a> ·
+  <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19249" target="_blank">RD 1345/2007</a>.
+  Verificación literal por afirmación: Trazabilidad_Tema_24.html.
+</p>
+</body>
+</html>

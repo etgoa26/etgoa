@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 64 — Esquema Visual (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style>
+</head>
+<body>
+<h1>💉 TEMA 64 — Vacunas en calendarios de vacunación y vacunas antigripales estacionales</h1>
+<p class="subtitle">Vacunas de uso humano empleadas en calendarios de vacunación: aspectos relevantes en la evaluación de su eficacia y calidad · Vacunas antigripales estacionales</p>
+<div class="flow-bar">
+<span class="flow-step">1. Concepto y vías · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">2. Calidad · 16'</span><span class="flow-arrow">→</span>
+<span class="flow-step">3. Eficacia · 14'</span><span class="flow-arrow">→</span>
+<span class="flow-step">4. Calendario · 4'</span><span class="flow-arrow">→</span>
+<span class="flow-step">5. Gripe · 17'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Anexos · 4'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_64.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · 45 preguntas reales, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate full">
+<div class="card-header">⚖️ Marco del tema: el proceso es el producto</div>
+<div class="card-body">
+<p>Las vacunas son <b>medicamentos biológicos de naturaleza inmunológica</b>: al principio activo no lo define una fórmula, sino un proceso → <span class="hl">el proceso es el producto</span>, y la eficacia se demuestra por vías propias, apoyadas en la <b>respuesta inmune</b>.</p>
+<div class="trio">
+<div class="trio-box"><h4>Legislación vinculante</h4>Texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (<b>TRLGURMPS</b>) · <b>Directiva 2001/83/CE</b>, cuyo <b>Anexo I</b> fija el expediente.</div>
+<div class="trio-box"><h4>Calidad</h4>Farmacopea Europea (<b>Ph. Eur.</b>): monografía general <b>«Vacunas para uso humano»</b> (0153) y monografías particulares de cada vacuna.</div>
+<div class="trio-box"><h4>Eficacia y gripe</h4>Guías de la <b>Agencia Europea de Medicamentos (EMA)</b>.</div>
+</div>
+</div>
+</div>
+<div class="section-divider">1 · Vacunas de calendario: concepto y vías de autorización</div>
+<div class="card c-indigo">
+<div class="card-header">🧪 Qué es una vacuna y cómo se clasifica</div>
+<div class="card-body">
+<p><b>Vacuna (Ph. Eur. 0153):</b> preparaciones con <span class="hl">antígenos</span> capaces de inducir <b>inmunidad activa y específica</b> en el hombre frente a un agente infeccioso, su toxina o su antígeno; respuesta <b>innata y adaptativa</b>, celular y humoral. Debe demostrarse actividad inmunógena y seguridad aceptables <span class="hl2">«cuando se administran según el calendario de vacunación previsto»</span>.</p>
+<div class="mnem"><b>El calendario entra en la definición:</b> la vacuna no se evalúa aislada, sino <b>en la pauta con que se usará</b>, que fija el calendario.</div>
+<p style="margin-top:8px"><b>No hay clasificación única.</b> Seis criterios complementarios:</p>
+<div class="kv"><span class="k">Origen</span><span class="v">víricas / bacterianas</span></div>
+<div class="kv"><span class="k">Estado</span><span class="v">vivo atenuado / inactivado</span></div>
+<div class="kv"><span class="k">Material</span><span class="v">íntegro, subunidades, toxoides, material genético</span></div>
+<div class="kv"><span class="k">Producción</span><span class="v">clásicas / recombinantes</span></div>
+<div class="kv"><span class="k">Composición</span><span class="v">monovalentes / combinadas</span></div>
+<div class="kv"><span class="k">Característica</span><span class="v">adyuvada / conjugada</span></div>
+<div class="mnem"><b>En el calendario conviven todas:</b> <b>vivas atenuadas</b> (triple vírica, varicela, rotavirus) · <b>inactivadas</b> (poliomielitis) · <b>toxoides</b> (difteria, tétanos) · <b>conjugadas</b> (<i>Haemophilus</i> b, neumococo, meningococo) · <b>recombinantes</b> (hepatitis B, papilomavirus).</div>
+<div class="mnem"><b>Cada tipo, su control:</b> viva atenuada → estabilidad de la <b>atenuación</b> · inactivada → eficacia de la <b>inactivación</b> · toxoide → <b>detoxificación</b> irreversible · conjugada → control de la <b>conjugación</b>.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">⚖️ Monovalente, combinada y conjugada</div>
+<div class="card-body">
+<p><b>Directiva 2001/83/CE:</b> cada vacuna contiene <span class="hl">tantos principios activos como antígenos</span>.</p>
+<ul>
+<li><b>Monovalente</b>: un solo antígeno, una sola enfermedad infecciosa.</li>
+<li><b>Combinada</b>: <span class="hl2">≥2 antígenos distintos</span> para prevenir <b>una o varias</b> enfermedades.</li>
+</ul>
+<div class="mnem"><b>Trampa de examen:</b> combinada = antígenos <b>mezclados en un mismo preparado</b>. Dos vacunas el mismo día en puntos distintos = <b>administración simultánea</b>, NO combinada. Y una combinada puede cubrir <b>una sola</b> enfermedad (varios serogrupos del mismo patógeno).</div>
+<p style="margin-top:8px">Casi todo el calendario infantil es <b>combinado</b> → hay que demostrar <span class="hl3">ausencia de interferencia</span>.</p>
+<p><b>Conjugada:</b> polisacáridos bacterianos unidos a una <b>proteína transportadora</b> → la inmunidad pasa de <span class="hl3">timo-independiente</span> a <span class="hl3">timo-dependiente</span>, con <b>memoria</b>. Explica el calendario del lactante: <i>Haemophilus</i> b, neumococo y meningococo.</p>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">📝 Vías de autorización</div>
+<div class="card-body">
+<p>Sea cual sea la vía, <b>todas están sujetas a los mismos requisitos científico-técnicos</b> de calidad, seguridad y eficacia. La elección no siempre es libre:</p>
+<div class="mnem"><b>Centralizado OBLIGATORIO</b> si el virus vacunal se preparó con una técnica del <b>Anexo del Reglamento (CE) 726/2004</b>, como la <span class="hl">genética inversa</span> (cepas de la gripe, apartado 5).</div>
+</div>
+</div>
+<div class="section-divider">2 · Aspectos relevantes en la evaluación de la CALIDAD</div>
+<div class="card c-teal">
+<div class="card-header">🌱 Material de partida: siembras y bancos de células</div>
+<div class="card-body">
+<p><b>Ph. Eur.:</b> el método de producción debe dar de forma reproducible <span class="hl">lotes similares al lote cuya eficacia clínica, poder inmunógeno y seguridad se hayan demostrado en el hombre</span> — el enunciado técnico de «el proceso es el producto».</p>
+<p><b>Dir. 2001/83/CE, Anexo I:</b> siempre que sea posible, producción basada en un <b>sistema de lotes de siembra y bancos celulares establecidos</b>.</p>
+<ul>
+<li>Bacterianas y víricas: características del agente infeccioso demostradas <b>en la siembra</b>.</li>
+<li>Vivas: además, <b>estabilidad de la atenuación</b>.</li>
+</ul>
+<div class="duo">
+<div class="duo-box"><h4>Lote de siembra</h4>El <b>microorganismo</b> del que procede el antígeno: la cepa vírica o bacteriana.</div>
+<div class="duo-box"><h4>Banco de células</h4>El <b>sustrato</b> en que se multiplica.</div>
+</div>
+<div class="mnem"><b>No son lo mismo, pero los dos tienen dos niveles:</b> <b>primario</b> (maestro), plenamente caracterizado e identificado por <b>datos históricos</b> de su origen y manipulación ulterior · <b>de trabajo</b>, con pases limitados.<br/><b>Tope:</b> los pases de un virus o subcultivos de una bacteria desde el primario <b>no superan</b> los de la vacuna que resultó satisfactoria en los ensayos clínicos.</div>
+<ul style="margin-top:8px">
+<li>A ambos: ensayo de ausencia de <b>agentes extraños</b>; si la contaminación es inevitable, solo con eliminación o inactivación <b>validada</b> posterior.</li>
+<li>Controles de las operaciones que transforman el antígeno: <b>detoxificación</b> irreversible de la toxina, <b>purificación</b> y <b>conjugación</b>.</li>
+</ul>
+<div class="mnem"><b>Seguridad vírica:</b> con materiales de origen humano o animal, la monografía 0153 remite al capítulo <b>5.1.7 Seguridad vírica</b>, y este a la guía <b>Q5A</b> del Consejo Internacional para la Armonización (<b>ICH</b>). Revisión vigente: <span class="hl">Q5A(R2), en la Unión desde junio de 2024</span>.</div>
+<div class="duo">
+<div class="duo-box"><h4>Dentro de la Q5A(R2)</h4>vacunas de <b>subunidades</b> obtenidas por recombinación genética en cultivo celular · productos de <b>vectores víricos</b> que admiten eliminación vírica (partículas similares a virus expresadas mediante baculovirus)</div>
+<div class="duo-box"><h4>Fuera</h4>víricas <b>inactivadas</b> y <b>vivas atenuadas</b> → siguen aplicando los capítulos de la Ph. Eur. de <b>sustratos celulares</b> (5.2.3) y <b>agentes extraños</b> (2.6.16)</div>
+</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🔬 Control del producto: Farmacopea y potencia</div>
+<div class="card-body">
+<p><b>Dir. 2001/83/CE:</b> en la parte química, farmacéutica y biológica del expediente son aplicables <span class="hl">la totalidad de las monografías</span> de la Ph. Eur., capítulos y monografías generales incluidos.</p>
+<div class="kv"><span class="k">General (0153)</span><span class="v">ensayos comunes y límites</span></div>
+<div class="kv"><span class="k">Particular</span><span class="v"><b>identidad</b> y <b>potencia</b> de cada producto</span></div>
+<div class="mnem"><b>La potencia es el ensayo crítico:</b> mide lo que la vacuna <b>hace</b>, no lo que contiene → <b>sustituto analítico de la eficacia</b>.</div>
+<p style="margin-top:8px"><b>Ensayos del lote final, «cuando procede»:</b> no son límites de impurezas, sino de <b>componentes añadidos a propósito</b> → cada uno solo si esa sustancia se ha empleado.</p>
+<ul>
+<li><b>pH</b> y <b>volumen extraíble</b></li>
+<li><b>Adyuvante</b>: contenido dentro de límites aceptables</li>
+<li><b>Aluminio</b> <span class="hl">máximo 1,25 mg</span> por dosis humana unitaria y <b>calcio</b> <span class="hl">1,3 mg</span> — adsorbentes que hacen de adyuvante, no contaminantes</li>
+<li><b>Formaldehído libre</b> <span class="hl">0,2 g/L</span> — residuo del agente que inactiva o detoxifica</li>
+<li><b>Fenol</b> <span class="hl">2,5 g/L</span> — conservante antimicrobiano (no en liofilizados; normalmente tampoco en líquidas unidosis)</li>
+<li><b>Agua</b> <span class="hl">3,0 % m/m</span> en liofilizadas</li>
+<li><b>Pirogenicidad</b> — sustituye al antiguo requisito de endotoxinas bacterianas; el capítulo general orienta la elección entre endotoxinas y <span class="hl2">activación de monocitos</span>; el <b>ensayo en conejo</b>, suprimido</li>
+</ul>
+<p>Por ser <b>inyectable</b>: <b>esterilidad</b> (Ph. Eur. 0520 «Preparaciones parenterales»). Por el proceso: <b>agentes extraños</b> y, en las inactivadas, <b>eficacia de la inactivación</b>.</p>
+<div class="mnem"><b>Conservación:</b> al abrigo de la luz, salvo indicación contraria a <span class="hl3">5 ± 3 °C</span> · las <b>adsorbidas no se congelan</b> (se rompería la adsorción) · las de <b>ácidos nucleicos</b> y las de <b>vector vírico</b> pueden exigir temperaturas menores.</div>
+</div>
+</div>
+<div class="section-divider">3 · Aspectos relevantes en la evaluación de la EFICACIA</div>
+<div class="card c-cyan">
+<div class="card-header">📈 Inmunogenicidad: variables del ensayo</div>
+<div class="card-body">
+<p>El <b>ensayo de eficacia</b> de una vacuna mide <span class="hl2">cuántos sanos dejan de enfermar</span>: miles de vacunados seguidos una temporada entera. Por eso el desarrollo se apoya cuanto puede en la <b>inmunogenicidad</b> (guía EMA de evaluación clínica de vacunas).</p>
+<div class="kv"><span class="k">Seroprotección</span><span class="v">% de sujetos por encima del correlato inmunitario de protección (ICP) o de un umbral</span></div>
+<div class="kv"><span class="k">Seroconversión</span><span class="v">% con incremento predefinido del título, p. ej. <b>≥4 veces</b></span></div>
+<div class="kv"><span class="k">Medias geométricas</span><span class="v">de concentraciones o títulos, y sus cocientes</span></div>
+<div class="mnem"><b>Qué variable se elige:</b> <b>hay ICP</b> → variable principal = <span class="hl">seroprotección</span> (se sabe qué nivel protege) · <b>no hay ICP</b> → <span class="hl2">seroconversión</span> (acredita respuesta, no protección).</div>
+<div class="mnem"><b>Consistencia lote a lote:</b> ensayo clínico que compara la respuesta inmune de varios lotes. <b>No se exige de rutina</b>: esa uniformidad se acredita por la vía de la calidad.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🎯 Correlato inmunitario de protección (ICP)</div>
+<div class="card-body">
+<p><b>Definición (guía EMA):</b> <span class="hl">tipo y cantidad de respuesta inmunitaria que se correlaciona con la protección inducida por la vacuna frente a una enfermedad infecciosa y que se considera predictiva de la eficacia clínica</span>.</p>
+<ul>
+<li>Aceptados y bien fundamentados solo para <b>un número limitado</b> de enfermedades.</li>
+<li><b>Vale donde se midió</b>: puede no aplicarse más allá de la vacuna y la población en que se identificó.</li>
+</ul>
+<div class="mnem"><b>Por qué no se extrapola (anexo B):</b> otro <b>mecanismo</b> inmunitario (anticuerpos frente a respuesta celular) · otra <b>población</b> (lactante frente a adulto; inmunosenescencia del anciano) · otro <b>subtipo</b> del patógeno · otra <b>vía</b> (inmunidad de mucosas de la intranasal frente a sistémica de la intramuscular).</div>
+<div class="mnem">⚠️ <b>Error frecuente:</b> la <b>gripe NO tiene correlato bien establecido</b>; no sirve como ejemplo de ICP (apartado 5).</div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">🔀 ¿Cuándo no se exige ensayo de eficacia clínica?</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>No se requiere</h4>
+<ul>
+<li>Las respuestas a <b>todos</b> los antígenos se interpretan con <b>correlatos bien establecidos</b>.</li>
+<li>Sin correlato, pero cabe <span class="hl">INMUNOPUENTEO</span>: respuestas <b>no inferiores</b> a las de una vacuna autorizada de eficacia o efectividad establecida.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>No es factible</h4>
+<ul>
+<li>La enfermedad <b>no ocurre</b> hoy (viruela).</li>
+<li>Tasa demasiado baja para estudiarla en plazo razonable (<b>ántrax, fiebre Q</b>).</li>
+<li>Brotes <b>cortos e impredecibles</b>.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Orden de decisión del regulador (anexo B):</b> ① ¿ICP establecido para todos los antígenos? → basta alcanzarlo · ② ¿sin ICP, pero hay vacuna autorizada de eficacia conocida? → <b>inmunopuenteo</b> · ③ ¿ni lo uno ni lo otro? → <b>ensayo de eficacia</b>, salvo que no sea factible. Si procede hacerlo, puede bastar <b>un único ensayo pivotal</b>.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🌍 Eficacia frente a efectividad</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Eficacia (<i>efficacy</i>)</h4>la que se mide en el <b>ensayo clínico</b>.</div>
+<div class="duo-box"><h4>Efectividad</h4>protección <b>directa</b> (inducida por la vacuna) + <b>indirecta</b> (poblacional) en <b>uso rutinario</b>.</div>
+</div>
+<ul style="margin-top:8px">
+<li>Diseños observacionales: <b>cohortes</b>, <b>casos y controles</b>, <b>casos y cohortes</b>.</li>
+<li>Útil sobre todo cuando se desconoce <b>cuánto dura</b> la protección o cabe sospechar que el uso masivo <b>modifique los subtipos circulantes</b>.</li>
+<li><b>Buenas Prácticas de Farmacovigilancia</b>: capítulo propio de vacunas → se notifican y analizan la <span class="hl2">falta de eficacia</span> y los acontecimientos adversos posvacunales.</li>
+</ul>
+<div class="mnem">La efectividad capta la <b>inmunidad de grupo</b>, que el ensayo no ve → puede ser <b>mayor</b> que la eficacia (anexo B). Es el criterio clínico del calendario (apartado 4).</div>
+</div>
+</div>
+<div class="section-divider">4 · El calendario común: una decisión de salud pública añadida</div>
+<div class="card c-green full">
+<div class="card-header">📅 Calendario común de vacunación a lo largo de toda la vida (CISNS)</div>
+<div class="card-body">
+<p><b>Idea clave:</b> ser de calidad, segura y eficaz hace <b>autorizable</b> una vacuna, no la <b>incluye</b> en el calendario.</p>
+<p>Calendario del <span class="hl">Consejo Interterritorial del Sistema Nacional de Salud (CISNS)</span>: vacunas que se recomienda administrar según la edad a toda la población en España. Lo propone la <b>Ponencia de Programa y Registro de Vacunaciones</b>, organismo técnico de la <b>Comisión de Salud Pública</b>, ambas dependientes del CISNS.</p>
+<div class="mnem"><b>5 criterios «CERAE»:</b> <b>C</b>arga de enfermedad · <b>E</b>fectividad y seguridad de la vacuna · <b>R</b>epercusiones de la modificación en el programa · <b>A</b>spectos éticos · <b>E</b>valuación económica.</div>
+<ul style="margin-top:8px">
+<li>El criterio clínico es la <span class="hl2">EFECTIVIDAD</span>, no la eficacia: la salud pública decide sobre el comportamiento real.</li>
+<li>Se acuerda por <b>consenso</b>; establecimiento, ejecución y evaluación en su territorio = <span class="hl2">competencia de las comunidades autónomas</span>.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">5 · Vacunas antigripales estacionales</div>
+<div class="card c-cyan">
+<div class="card-header">🦠 Virus, composición y plataformas</div>
+<div class="card-body">
+<ul>
+<li>Tipos <b>A y B</b> causan la gripe estacional. A → subtipos según <b>hemaglutinina (HA)</b> y <b>neuraminidasa (NA)</b>; B → linajes <span class="hl">Victoria</span> y <span class="hl">Yamagata</span>.</li>
+<li><b>HA</b>: antígeno protector; se <b>declara y valora por cepa</b>. <b>NA</b>: solo se confirman presencia y tipo.</li>
+<li>Recomendación de la Unión: <span class="hl2">trivalente, sin cepa Yamagata</span>, en lugar de la tetravalente (anexo C).</li>
+</ul>
+<div class="kv"><span class="k">Inactivadas</span><span class="v">virus cultivado e inactivado: <b>entero</b>, <b>fraccionado</b> o reducido a sus <b>antígenos de superficie</b>; sin virus vivo, <b>no pueden causar la enfermedad</b></span></div>
+<div class="kv"><span class="k">Atenuadas</span><span class="v">virus vivo debilitado, <b>intranasal</b>; población infantil y joven sana; <b>no</b> en inmunodeficiencia</span></div>
+<div class="kv"><span class="k">Recombinantes</span><span class="v">solo la <b>HA</b>, por ingeniería genética, sin cultivar el virus</span></div>
+<div class="mnem"><b>Revacunar cada temporada:</b> <b>deriva antigénica</b> (el virus escapa a la protección de la vacuna o de una infección previa) + los anticuerpos <b>disminuyen</b> con el tiempo.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔬 Gripe: calidad — de la cepa recomendada a la de producción</div>
+<div class="card-body">
+<p>La cepa que recomienda la <b>Organización Mundial de la Salud (OMS)</b> suele <span class="hl2">crecer mal en huevo embrionado</span>. Se combina con una <b>cepa donante</b> de laboratorio de alto rendimiento: la de producción hereda los antígenos de una y la productividad de la otra (guía EMA, módulo de calidad):</p>
+<ul>
+<li><b>Cepa reorganizada</b> por reorganización clásica: coinfección; el genoma va en ocho segmentos → híbridos; se elige el que lleva HA y NA de la recomendada y el resto del donante.</li>
+<li>Cepa reorganizada por <span class="hl">genética inversa</span>: el mismo híbrido, <b>construido en el laboratorio</b> desde genes clonados → procedimiento centralizado.</li>
+<li><b>Virus salvaje</b> no reorganizado, si crece lo bastante bien.</li>
+</ul>
+<p>Siembras en huevos de criaderos <b>libres de patógenos específicos (LPE)</b> o en <b>línea celular cualificada</b>, con <b>análisis genético de HA y NA</b> en la de trabajo; lotes de trabajo <span class="hl2">≤15 pases</span> desde el <b>virus vacunal candidato</b>.</p>
+<div class="kv"><span class="k">Impureza del huevo</span><span class="v"><b>ovoalbúmina</b>, <span class="hl">máximo 1 microgramo por dosis</span> (relevante en el alérgico)</span></div>
+<div class="kv"><span class="k">Impureza del cultivo</span><span class="v">proteína de célula huésped</span></div>
+<div class="mnem">⚠️ <b>Terminología de la Ph. Eur. y de la Real Farmacopea Española:</b> <b>cepa reorganizada</b>, no «reasortante» (calco de <i>reassortant</i>); <b>rendimientos altos</b>, no «alto rendimiento»; huevos <b>LPE</b>, no «SPF».</div>
+<div class="mnem"><b>POTENCIA = inmunodifusión radial simple (SRD)</b>, método internacionalmente reconocido en las inactivadas. <b>No hay correlación exacta</b> potencia ↔ resultado clínico: asegura contenido y antigenicidad de HA constantes.<br/><span class="hl">15 microgramos de HA por cepa y dosis</span>, salvo que los datos clínicos justifiquen otra.<br/><b>Atenuadas:</b> potencia en <b>partículas infecciosas</b> por dosis.</div>
+</div>
+</div>
+<div class="card c-amber full">
+<div class="card-header">📊 Gripe: eficacia sin correlato robusto</div>
+<div class="card-body">
+<p><b>La gripe no tiene correlato bien establecido.</b> Tres ensayos serológicos (guía EMA, módulo no clínico y clínico):</p>
+<div class="trio">
+<div class="trio-box"><h4>HI — inhibición de la hemaglutinación</h4>detecta anticuerpos frente a la HA.</div>
+<div class="trio-box"><h4>SRH — hemólisis radial simple</h4>mide el halo de lisis que el suero produce sobre hematíes sensibilizados.</div>
+<div class="trio-box"><h4>VN — neutralización vírica</h4>cuantifica anticuerpo <b>funcional</b>, el que impide la infección de la célula.</div>
+</div>
+<p style="margin-top:8px">HI y SRH son los tradicionales: <b>ninguno normalizado</b> y ambos con gran <b>variabilidad interlaboratorio</b>. Se recomienda medir además la <b>inmunidad celular</b>, sobre todo en el anciano (inmunosenescencia: títulos altos no predicen protección).</p>
+<div class="duo">
+<div class="duo-box"><h4>Qué se hace hoy</h4>El <b>cambio anual de cepa</b> se autoriza <span class="hl">sin ensayos clínicos previos</span> de rutina. Seguimiento con <span class="hl2">estudios de efectividad específicos de producto</span> + <span class="hl2">vigilancia reforzada de la seguridad</span>, en el <b>plan de gestión de riesgos</b> de toda vacuna antigripal; no se exigen antes del cambio de cepa.</div>
+<div class="duo-box"><h4>Por qué (años de uso en millones de personas)</h4>
+<ul>
+<li><b>Eficacia</b>: la deriva antigénica anual difícilmente altera la inmunogenicidad de una inactivada o atenuada, y sin correlato los títulos no predicen la protección.</li>
+<li><b>Seguridad</b>: un ensayo pequeño aporta poca evidencia, y el proceso de fabricación apenas cambia de un año a otro.</li>
+</ul>
+</div>
+</div>
+<div class="mnem">⚠️ <b>La exención de ensayos anuales NO se debe a un correlato</b>, sino a la experiencia acumulada (nota explicativa de la EMA sobre la retirada de la guía de armonización). Es el error clásico del tema.</div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🔄 Gripe: actualización anual de la composición</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>1. La OMS recomienda</h4><span class="hl">Febrero</span> hemisferio norte · <span class="hl">Septiembre</span> hemisferio sur.</div>
+<div class="trio-box"><h4>2. EMA — recomendación de la Unión</h4>hacia <span class="hl">marzo</span>, con las <b>cepas reorganizadas</b> para la fabricación.</div>
+<div class="trio-box"><h4>3. Modificación de tipo II</h4>Cambiar la cepa es cambiar la <b>sustancia activa</b> de una vacuna estacional, prepandémica o pandémica → <span class="hl2">modificación de importancia mayor de tipo II</span> (<b>Reglamento (CE) 1234/2008</b>).</div>
+</div>
+<p style="margin-top:8px"><b>Cauce acelerado según la vía de autorización</b> (plazos suspendidos mientras se aportan datos adicionales):</p>
+<table class="via-table">
+<tr><th>Vía de autorización</th><th>Quién decide y en cuánto</th></tr>
+<tr><td>Centralizada</td><td>dictamen de la <b>EMA</b> en <span class="hl">55 días</span> → la <b>Comisión</b> modifica la autorización. Mismo cauce para el <b>coronavirus humano</b>, tras anuncio público de la Agencia</td></tr>
+<tr><td>Reconocimiento mutuo o descentralizada</td><td><b>Estado miembro de referencia</b> en <span class="hl">45 días</span>; los demás, en los <span class="hl">12 días</span> siguientes</td></tr>
+<tr><td>Nacional</td><td><b>autoridad competente</b> en <span class="hl">45 días</span></td></tr>
+</table>
+<p style="margin-top:8px"><b>Autorización previa de cada lote por la AEMPS</b> (<b>Real Decreto 1345/2007</b>; anexo D):</p>
+<table class="via-table">
+<tr><th>Supuesto (días)</th><th>Vacuna en general</th><th>Antigripal estacional</th></tr>
+<tr><td>Sin análisis: se entiende autorizado</td><td><span class="hl">5</span></td><td><span class="hl2">2</span></td></tr>
+<tr><td>Con análisis: plazo de resolución</td><td><span class="hl">60</span></td><td><span class="hl2">30</span></td></tr>
+</table>
+<div class="mnem"><b>«Máximo rango, mínimo recorrido»</b> · cambio de cepa <b>«55 · 45+12 · 45»</b> · lote de gripe en <b>2 días</b> sin análisis y <b>30 días</b> con él, frente a <b>«5 y 60 días»</b> generales.</div>
+</div>
+</div>
+<div class="section-divider">Anexo A · Calendario común 2026 del CISNS (no examinable)</div>
+<div class="card c-green full">
+<div class="card-header">📅 Calendario recomendado para 2026: edades y naturaleza de cada vacuna</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Enfermedad</th><th>Edades</th><th>Naturaleza y notas</th></tr>
+<tr><td>Poliomielitis</td><td>2, 4 y 11 meses; 6 años</td><td><b>Inactivada</b>, intramuscular; siempre combinada (hexavalente; DTPa/polio a los 6 años). La oral atenuada no figura.</td></tr>
+<tr><td>Difteria, tétanos, tos ferina</td><td>2, 4 y 11 meses; 6 y 14 años; prenatal; adultos</td><td><b>Toxoides</b> + tos ferina acelular. DTPa en primovacunación y a los 6 años · dTpa <b>en cada embarazo</b> desde la semana 27 · Td a los 14 años y en el adulto hasta completar 5 dosis.</td></tr>
+<tr><td><i>Haemophilus influenzae</i> b</td><td>2, 4 y 11 meses</td><td>Polisacárido <b>conjugado</b>.</td></tr>
+<tr><td>Hepatitis B</td><td>2, 4 y 11 meses</td><td><b>Recombinante</b> (antígeno de superficie, AgHBs, expresado en levadura). Hijo de madre AgHBs positivo: 0-2-4-11 meses, 1.ª dosis <b>en las primeras 24 h</b> con inmunoglobulina anti-HB.</td></tr>
+<tr><td>Neumococo</td><td>2, 4 y 11 meses; ≥65 años</td><td>Polisacárido <b>conjugado</b>.</td></tr>
+<tr><td>Rotavirus</td><td>desde las 6 semanas</td><td><b>Viva atenuada</b>, oral.</td></tr>
+<tr><td>Meningococo</td><td>MenB 2, 4 y 12 meses · MenC 4 y 12 meses · MenACWY 12 años</td><td>MenC y MenACWY <b>conjugadas</b>; MenB, proteínas recombinantes.</td></tr>
+<tr><td>Sarampión, rubeola, parotiditis</td><td>12 meses y 3-4 años</td><td>Triple vírica, <b>viva atenuada</b> y combinada: contraindicada en embarazadas e inmunodeprimidos.</td></tr>
+<tr><td>Varicela</td><td>15 meses y 3-4 años</td><td><b>Viva atenuada</b>; mismas contraindicaciones.</td></tr>
+<tr><td>Papilomavirus</td><td>12 años, ambos sexos</td><td>Recombinante (partículas similares a virus); 1 dosis.</td></tr>
+<tr><td>Herpes zóster</td><td>65 años</td><td>Recombinante adyuvada; 2 dosis separadas ≥8 semanas.</td></tr>
+<tr><td>Gripe</td><td>prenatal; 6-59 meses; ≥60 años</td><td>Estacional, 1 dosis por temporada.</td></tr>
+<tr><td>COVID-19</td><td>prenatal; personas mayores</td><td>Estacional; en mayores, desde los <b>70 años</b> en la temporada 2025-2026.</td></tr>
+<tr><td>Virus respiratorio sincitial</td><td>0-6 meses</td><td><b>Inmunización pasiva</b> con anticuerpo monoclonal: no es una vacuna.</td></tr>
+</table>
+<div class="mnem"><b>Mayúscula = alta carga, minúscula = baja</b> (DTPa frente a dTpa).<br/><b>Ley 33/2011, General de Salud Pública:</b> el CISNS acuerda un <b>calendario único</b>; las comunidades autónomas y Ceuta y Melilla solo lo modifican por <b>razones epidemiológicas</b>.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🎯 Campaña de gripe: grupos diana</div>
+<div class="card-body">
+<ul>
+<li><span class="hl">≥60 años</span></li>
+<li>Población infantil de <span class="hl">6-59 meses</span></li>
+<li><span class="hl">≥5 años</span> institucionalizados o en instituciones cerradas</li>
+<li><span class="hl">≥5 años</span> con condiciones de riesgo</li>
+<li><b>Embarazadas</b> (cualquier trimestre) y puerperio</li>
+<li>Personal sanitario y sociosanitario</li>
+<li>Trabajadores de servicios públicos esenciales</li>
+</ul>
+<div class="mnem">Respuesta inmune a las <b>dos semanas</b> aproximadamente → la campaña empieza la <b>última semana de septiembre</b> y sigue en <b>octubre</b>.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🏷️ Otras antigripales: terminología vigente</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>De preparación pandémica</h4>sustituyen a las antiguas <b>«mock-up»</b>: se autorizan <b>de antemano</b> con una cepa de potencial pandémico; reconocida la pandemia, una modificación incluye la cepa declarada.</div>
+<div class="duo-box"><h4>Zoonóticas</h4>antes <b>«prepandémicas»</b>: cepa emergente de <b>origen animal</b> con potencial pandémico.</div>
+</div>
+<div class="mnem">⚠️ No son sinónimos (guía EMA, módulo no clínico y clínico).</div>
+</div>
+</div>
+<div class="section-divider">Anexo B · Por qué la eficacia de una vacuna no se evalúa como la de un medicamento</div>
+<div class="card c-cyan">
+<div class="card-header">🧫 Los tres ensayos serológicos de la gripe, por dentro</div>
+<div class="card-body">
+<div class="kv"><span class="k">HI</span><span class="v">la HA aglutina hematíes; los anticuerpos anti-HA la bloquean y <b>no hay aglutinación</b>. Título = mayor dilución que aún la impide.</span></div>
+<div class="kv"><span class="k">SRH</span><span class="v">gel con hematíes recubiertos de virus y complemento; anticuerpo + complemento los lisan → <b>halo transparente</b>, cuya área se mide.</span></div>
+<div class="kv"><span class="k">VN</span><span class="v">suero frente a virus vivo sobre células en cultivo; cuantifica anticuerpo <b>funcional</b> (HI y SRH miden unión).</span></div>
+<div class="mnem">Ninguna de las tres técnicas está normalizada → variabilidad entre laboratorios.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">💡 Dos matices de calidad</div>
+<div class="card-body">
+<ul>
+<li><b>Conservantes antimicrobianos:</b> tienen sentido en presentaciones <b>multidosis</b>, donde el envase se abre varias veces; los liofilizados no los llevan, en las líquidas unidosis <b>normalmente no se aceptan</b>, y tampoco los antibióticos como conservante.</li>
+<li><b>SRD:</b> exige reactivos <b>específicos de cada cepa</b>, cuya disponibilidad puede retrasar los primeros lotes → se reconoce la necesidad de <b>métodos alternativos</b> (inmunoenzimáticos o cromatográficos), que el fabricante justifica y valida.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">Anexo C · Tecnicismos de la gripe: vacuna inactivada, composición, cepa reorganizada y variación anual</div>
+<div class="card c-teal">
+<div class="card-header">💉 Qué es una vacuna inactivada (gripe)</div>
+<div class="card-body">
+<p><b>Ph. Eur. 0153</b> distingue vacunas de microorganismos enteros <b>inactivados</b>, de microorganismos <b>vivos atenuados</b> y de <b>antígenos</b> extraídos o producidos por ingeniería genética. La inactivada no contiene virus vivo → <b>no puede causar la enfermedad</b>.</p>
+<div class="kv"><span class="k">Virus entero (0159)</span><span class="v">virus inactivado que conserva sus propiedades antigénicas</span></div>
+<div class="kv"><span class="k">Fraccionado (0158)</span><span class="v">tras inactivar, se desintegran las partículas víricas sin merma de HA y NA</span></div>
+<div class="kv"><span class="k">Antígenos de superficie (0869)</span><span class="v">tras inactivar, el preparado queda formado sobre todo por HA y NA</span></div>
+<div class="mnem"><b>Todas parten de un virus cultivado e inactivado</b> → la de antígenos purificados <b>también es inactivada</b>. La <b>recombinante</b> es otra plataforma: HA por ingeniería genética, sin cultivar el virus.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🧮 De tetravalente a trivalente</div>
+<div class="card-body">
+<ul>
+<li>Sin circulación natural confirmada de <b>B/Yamagata</b> desde <span class="hl">marzo de 2020</span>.</li>
+<li>EMA: incluirlo ya no está justificado; objetivo de pasar a trivalentes en la temporada <span class="hl">2025-2026</span>.</li>
+<li>Recomendación de la Unión <b>2026-2027</b>, sin Yamagata: A(H1N1)pdm09 · A(H3N2) · B linaje Victoria.</li>
+</ul>
+<div class="mnem"><b>La valencia cuenta cepas:</b> una trivalente lleva <b>tres HA</b>. La HA se declara en microgramos por cepa y dosis y se valora cepa a cepa; de la NA solo se confirman presencia y tipo en los tres primeros lotes monovalentes de cada siembra de trabajo.</div>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">🔢 Cifras de la monografía 0158 «Vacuna antigripal de virus fraccionados, inactivada»</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Parámetro</th><th>Valor</th></tr>
+<tr><td>Hemaglutinina</td><td><span class="hl">15 microgramos por cepa y dosis</span>; límite inferior del intervalo de confianza de la valoración <span class="hl">≥80 %</span> de lo declarado para cada cepa</td></tr>
+<tr><td>Lotes de siembra de trabajo</td><td><span class="hl2">≤15 pases</span> desde el <b>virus vacunal candidato</b> (aislamiento o virus reorganizado de los laboratorios designados por la OMS, o establecido por el fabricante); vacuna final con <b>1 solo pase</b> desde ellos</td></tr>
+<tr><td>Inactivación</td><td>eficacia demostrada en <b>3 lotes consecutivos</b>; formaldehído <span class="hl">≤0,2 g/L</span> o betapropiolactona <span class="hl">≤0,1 % V/V</span></td></tr>
+<tr><td>Ovoalbúmina</td><td><span class="hl">≤1 microgramo por dosis humana</span> y nunca más de lo declarado en la etiqueta</td></tr>
+<tr><td>Proteínas totales</td><td>≤6 veces la HA total y, en todo caso, <span class="hl">≤100 microgramos por cepa y dosis</span> (límite mayor justificable en vacunas de más de 15 microgramos por cepa)</td></tr>
+<tr><td>Endotoxinas bacterianas</td><td><span class="hl">&lt;100 UI por dosis humana</span> (unidades internacionales)</td></tr>
+</table>
+<div class="mnem"><b>Vigencia:</b> texto en vigor desde el 1 de abril de 2026. En junio de 2026 se adoptó una <b>nueva revisión</b> de esta y de otras cuatro monografías de antigripales inactivadas: publicación en octubre de 2026, aplicación desde el <b>1 de julio de 2027</b>.</div>
+<div class="duo" style="margin-top:8px">
+<div class="duo-box"><h4>Ocho segmentos = 2 + 6</h4>Los <b>dos</b> que codifican HA y NA vienen de la cepa recomendada (contra qué protege); los <b>seis</b> restantes, del donante (maquinaria para multiplicarse en huevo).</div>
+<div class="duo-box"><h4>Máximo rango, mínimo recorrido</h4>Tipo II por cambiar la sustancia activa; cauce acelerado porque el riesgo real del cambio es bajo y el coste de la demora, alto: entre la recomendación de febrero y la vacunación desde finales de septiembre hay que fabricar, controlar y liberar millones de dosis. Sin ensayos clínicos de rutina desde la temporada <b>2015-2016</b>.</div>
+</div>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">🧭 Por qué procedimiento se autorizan las antigripales</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>1. Autorización inicial</h4><b>Centralizada</b> o en el <b>ámbito nacional</b> (nacional, reconocimiento mutuo o descentralizado). <span class="hl2">Centralizada obligatoria</span> si entra en el Anexo del Reglamento (CE) 726/2004, p. ej. <b>genética inversa</b>.</div>
+<div class="trio-box"><h4>2. Actualización anual</h4>Modificación de <b>tipo II</b> «actualización anual de las cepas», por el <b>cauce acelerado de su vía</b> (Reglamento (CE) 1234/2008 en la redacción del Reglamento Delegado (UE) 2024/1701): tabla del apartado 5.</div>
+<div class="trio-box"><h4>3. Preparación pandémica</h4>Se autoriza <b>de antemano</b> con una cepa de potencial pandémico; reconocida la pandemia por la OMS o la Unión, <b>modificación</b> para incluir la cepa declarada.</div>
+</div>
+</div>
+</div>
+<div class="section-divider">Anexo D · Dos figuras propias de las vacunas: el archivo del antígeno y el control oficial de lotes</div>
+<div class="card c-purple">
+<div class="card-header">📁 VaMF — archivo principal sobre un antígeno de vacuna</div>
+<div class="card-body">
+<p><b>Archivo principal sobre un antígeno de vacuna</b> (VaMF, <i>Vaccine Antigen Master File</i>): parte <b>independiente</b> del expediente, <span class="hl">común a varias vacunas monovalentes y/o combinadas</span> del mismo titular.</p>
+<ul>
+<li>Lo exige toda vacuna <b>distinta de la de la gripe humana</b>.</li>
+<li>La Agencia expide sobre él un <b>certificado válido en la Unión</b>.</li>
+</ul>
+<div class="mnem"><b>Por qué la gripe queda fuera:</b> su antígeno <b>cambia cada temporada</b>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">📦 Control oficial de lotes: OCABR y autorización previa de la AEMPS</div>
+<div class="card-body">
+<p>Control oficial del lote por un laboratorio oficial (<span class="hl">OCABR</span>, <i>Official Control Authority Batch Release</i>).</p>
+<ul>
+<li><b>Dir. 2001/83/CE</b>: <span class="hl2">permite</span> —no impone— que un Estado miembro lo exija por salud pública, salvo que otro Estado miembro ya haya examinado el lote y lo haya declarado conforme.</li>
+<li><b>Real Decreto 1345/2007</b>: la Agencia Española de Medicamentos y Productos Sanitarios (<b>AEMPS</b>) somete a <b>autorización previa cada lote</b> de producto terminado de vacunas.</li>
+<li>Lote <b>certificado por otro Estado miembro</b> → se autoriza <b>sin nuevos análisis</b> (no queda exento); tampoco hay análisis cuando la AEMPS lo decide por <b>análisis de riesgos</b>.</li>
+</ul>
+<div class="mnem">Plazos y su reducción en la gripe: tabla del apartado 5.</div>
+</div>
+</div>
+<div class="card c-blue full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>CALIDAD</b>: siembras y bancos de células + seguridad vírica (Ph. Eur. 5.1.7 → guía Q5A(R2)) + Farmacopea (potencia) + autorización previa de cada lote.</li>
+<li><b>EFICACIA</b>: inmunogenicidad → ICP o inmunopuenteo → si no, ensayo de eficacia; después, <b>efectividad</b> y farmacovigilancia.</li>
+<li><b>Calendario</b>: autorizable no es incluida; decide la salud pública del CISNS con 5 criterios, sobre la efectividad.</li>
+<li><b>Gripe</b>: trivalente, sin correlato robusto → la garantía se traslada a la <b>calidad</b> (cepa reorganizada, SRD, HA por cepa) y al <b>seguimiento</b> (efectividad y seguridad en el plan de gestión de riesgos), sin ensayos clínicos anuales.</li>
+<li><b>Cifras</b>: cambio de cepa «55 · 45+12 · 45» · lote «2 y 30 días» (gripe) frente a «5 y 60 días» · ≤15 pases.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 64 ETGOA · Tercer ejercicio (desarrollo escrito) · Esquema de repaso visual, puesto al día con el modelo vigente (seguridad vírica e ICH Q5A(R2), composición trivalente, cambio anual de cepa y cauces acelerados por vía de autorización, y cuatro anexos) · ~60 min de repaso. Las preguntas de examen viven en el informe EJ1/EJ4 del tema. Fuentes: TRLGURMPS; Directiva 2001/83/CE (Anexo I); Reglamentos (CE) 726/2004 y 1234/2008 y Reglamento Delegado (UE) 2024/1701; Real Decreto 1345/2007; Ley 33/2011, General de Salud Pública; Ph. Eur. 0153, 0158, 0159, 0869, 0520 y capítulo 5.1.7; guía Q5A(R2) del Consejo Internacional para la Armonización; guías de la EMA de evaluación clínica de vacunas y de vacunas antigripales; nota explicativa de retirada de la guía de armonización de vacunas antigripales; transición a vacunas trivalentes y recomendación de la Unión 2026-2027 (EMA); Buenas Prácticas de Farmacovigilancia; Ministerio de Sanidad (calendario común del CISNS).</p>
+</body>
+</html>

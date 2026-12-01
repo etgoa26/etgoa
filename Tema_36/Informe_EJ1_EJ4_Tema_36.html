@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 36 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.pill-row{margin:8px 0}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+.fund{background:#f3f6fb;border-left:3px solid var(--slate);border-radius:0 6px 6px 0;padding:7px 12px;margin:10px 0 0;font-size:.82rem;color:#3a4553}
+.fund b{color:var(--slate)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 36 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Evaluación preclínica del potencial genotóxico de los medicamentos de uso humano y del potencial carcinogénico de los medicamentos de uso humano.»</div>
+<div class="meta">Informe de análisis + modelo de respuesta EJ4 · Área: Evaluación Clínica y Preclínica · Química y Tecnología · Inspección</div>
+</header>
+<p class="lead">Este informe hace dos cosas. Primero, mapea <b>qué aspectos del tema caen en el EJ1</b> (test) y en el <b>EJ4</b> (caso práctico), separando el núcleo real del tema del ruido por palabra clave y marcando la <b>frontera</b> con los temas de sustancias químicas (CLP/REACH), de impurezas y calidad, y con los vecinos de preclínica (34, 35, 37). Segundo, resuelve, con <b>modelo de respuesta fundamentado</b>, las sub-preguntas de los casos EJ4 2022–2023 que tocan el contenido del Tema 36.</p>
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene <b>dos sustantivos rectores</b> —potencial genotóxico y potencial carcinogénico—, cada uno con su guía propia. Desdoblados en la estructura del modelo, dan cinco ejes:</p>
+<div class="grid">
+<div class="card b"><h4>① Tipos de daño y conceptos</h4><b>Mutagénesis</b> (cambio permanente y transmisible), <b>genotoxicidad</b> (concepto más amplio) y <b>carcinogénesis</b>. Las tres lesiones que la batería debe cubrir: <span class="hl">mutación génica</span>, <span class="hl2">aberraciones estructurales (clastogenia)</span> y <span class="hl3">aberraciones numéricas (aneugenia)</span>. Por qué la genotoxicidad es el primer cribado del riesgo carcinogénico.</div>
+<div class="card t"><h4>② Batería estándar de genotoxicidad</h4><b>ICH S2(R1)</b>. El eje <b>más preguntado</b>. Opción 1 y Opción 2 y por qué son equivalentes; el <b>ensayo de Ames</b> (<i>Salmonella typhimurium</i> auxótrofa para histidina, mutación reversa); micronúcleos en <b>eritrocitos</b> de roedor; aberraciones en metafase; MLA; cometa en <b>hígado</b>; <span class="hl">fracción S9</span>; interpretación del positivo <i>in vitro</i>.</div>
+<div class="card a"><h4>③ Impurezas mutágenas</h4><b>ICH M7(R2)</b>. Cae <b>todos los años en Química y Tecnología</b>: <span class="hl2">clasificación en cinco clases</span> y la acción de control de cada una; <span class="hl">TTC de 1,5 µg/día</span>; dos sistemas <b>(Q)SAR</b> complementarios; <b>cohorte de preocupación</b> y N-nitrosaminas.</div>
+<div class="card r"><h4>④ Necesidad de carcinogenicidad</h4><b>ICH S1A</b>. Criterio principal: uso clínico continuado <span class="hl3">≥ 6 meses</span>; causas de preocupación adicionales; supuestos de exención (esperanza de vida corta, péptidos endógenos, genotoxicidad inequívocamente positiva) y de aplazamiento tras la autorización. Cronología <b>ICH M3(R2)</b>: es requisito <b>de registro</b>, no de acceso al desarrollo clínico.</div>
+<div class="card p"><h4>⑤ Diseño y selección de dosis</h4><b>ICH S1B(R1)</b> y <b>ICH S1C(R2)</b>. Bioensayo de 2 años en roedor + segundo elemento (segunda especie o <b>transgénico</b>: rasH2-Tg, p53<sup>+/−</sup>); <b>peso de la evidencia</b> y Documento de Evaluación de la Carcinogenicidad; elección de especie por farmacología, farmacocinética y sobre todo <b>metabolismo</b>; tumores hepáticos de roedor sin relevancia humana; criterios de dosis alta (MTD, AUC ×25, saturación, MFD, límite).</div>
+<div class="card g"><h4>Conceptos transversales</h4>Ubicación en el CTD: genotoxicidad en <b>4.2.3.3</b>, carcinogenicidad en <b>4.2.3.4</b>; ficha técnica <b>5.3</b>. Toxicocinética (<b>ICH S3A</b>) para anclar los hallazgos en la exposición real. Mecanismo <b>genotóxico frente a no genotóxico</b> y relevancia humana de un tumor de roedor: el concepto que el EJ4 explota.</div>
+</div>
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): qué se pregunta y qué es ruido</h2>
+<p>El barrido por términos del título sobre <b>todo</b> el corpus —ETGOA 2022, 2022A, 2023, 2024 y 2025— devuelve <b>326 aciertos brutos</b>. Tras el triaje, <b>17 preguntas</b> miden de verdad el Tema 36. Reparto:</p>
+<table>
+<thead><tr><th>Bloque de candidatas</th><th>De dónde vienen</th><th>Peso real para el tema</th></tr></thead>
+<tbody>
+<tr><td><b>Núcleo humano preclínico</b></td><td><code>EvalCli</code> 2022, 2022A, 2023 y 2024: ICH S2(R1), ICH S1A, elección de especie</td><td><span class="tag prior">PRIORITARIA</span> Ejes ①②④⑤. Cae <b>todos los años</b>, con dos o tres preguntas por convocatoria.</td></tr>
+<tr><td><b>Impurezas mutágenas (ICH M7)</b></td><td><code>Quim</code> 2022, 2023 y 2024: clases de impurezas y estrategia de control</td><td><span class="tag prior">PRIORITARIA</span> Eje ③. Sorprendentemente constante: una pregunta por año, siempre sobre la <b>tabla de clases</b>.</td></tr>
+<tr><td><b>Ensayos concretos desde Inspección y Biológicos</b></td><td><code>Insp</code> 2022A y 2023 (test de Ames), <code>MedBio</code> 2023 (objetivo de la evaluación)</td><td><span class="tag prior">PRIORITARIA</span> Eje ②. Prueban que el <b>Ames</b> se pregunta desde cualquier área: hay que saberlo con detalle mecanístico.</td></tr>
+
+<tr><td><b>Genotoxicidad y CMR de sustancias químicas</b></td><td><code>EvalSust</code> 2022, 2022A, 2023 y 2024: Reglamento (CE) 440/2008 (cometa OCDE 489, B.xx), Reglamento CLP (categorías 1A/1B/2, límites genéricos), REACH, biocidas, fitosanitarios</td><td><span class="tag desc">DESCARTADA</span> Es el bloque <b>más numeroso</b> del barrido y todo él es ruido: mismos ensayos, <b>otro marco jurídico</b> y especialidad con recorte muy alto.</td></tr>
+<tr><td><b>Impurezas y calidad</b></td><td><span class="tag desc">DESCARTADA</span> comparten el léxico mutágeno/carcinógeno pero su objeto es el control de calidad y el procedimiento regulatorio.</td></tr>
+<tr><td><b>Terapias avanzadas y cosméticos</b></td><td><code>EvalCli</code> 2022A·93 y 2023·119 (terapia génica), <code>ProdSan</code> (CMR en cosméticos infantiles)</td><td><span class="tag desc">DESCARTADA</span> Arrastran «micronúcleos» y «carcinógeno» pero se resuelven con guías de otros temas.</td></tr>
+</tbody>
+</table>
+<p class="legend">Criterio de calibración (<code>ETGOA.md</code> §4 y §5.2): las preguntas de <b>2025</b> pesarían más, pero la convocatoria de 2025 <b>no preguntó</b> por este tema —sí por inmunotoxicidad, dosis repetida y reproducción—, de modo que el histórico útil es 2022–2024.</p>
+<h3>Ejes ① y ② · Conceptos y batería estándar de genotoxicidad (ICH S2(R1))</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q126 <span class="tag core">EJE ① Concepto</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En cuanto a la evaluación de la genotoxicidad de los medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tiene como objetivo estudiar la eficacia y efectividad de los medicamentos</button>
+<button data-correct="1" onclick="qz(this)">B) Tiene como objetivo caracterizar los riesgos carcinogénicos de los medicamentos a través de una batería de pruebas de genotoxicidad</button>
+<button onclick="qz(this)">C) La batería de pruebas de genotoxicidad de los medicamentos incluye la PCR, el ELISA y el HPLC</button>
+<button onclick="qz(this)">D) Esta evaluación no se lleva a cabo habitualmente por ser muy poco informativa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, introducción: la genotoxicidad funciona como <b>primer cribado del riesgo carcinogénico</b>, y por eso se evalúa mediante una batería de ensayos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q89 <span class="tag core">EJE ② Batería S2(R1)</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía “ICH guideline S2 (R1) on genotoxicity testing and data interpretation for pharmaceuticals intended for human use”, señale la opción adecuada para evaluar el potencial genotóxico de un medicamento de síntesis química:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ensayo de mutación reversa bacteriana y test de micronúcleos en ratón</button>
+<button data-correct="1" onclick="qz(this)">B) Ensayo de mutación reversa bacteriana, ensayo de micronúcleos en células de mamíferos y test de micronúcleos en ratón</button>
+<button onclick="qz(this)">C) Dos ensayos in vivo: test de micronúcleos y ensayo de rotura de cadena (ensayo cometa)</button>
+<button onclick="qz(this)">D) Ensayo de mutación reversa bacteriana y ensayo de micronúcleos en células de mamíferos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 2 «Opción 1»: Ames + un ensayo <i>in vitro</i> en células de mamífero + un ensayo <i>in vivo</i> de daño cromosómico. Los tres ensayos, no dos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q118 <span class="tag core">EJE ② Batería S2(R1)</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la batería de test estándar para genotoxicidad de acuerdo a la guía ICH S2 en vigor “on genotoxicity testing and data interpretation for pharmaceuticals intended for human use”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un test único no es capaz de detectar todos los mecanismos genotóxicos relevantes para la generación de tumores</button>
+<button onclick="qz(this)">B) El test de Ames (Assessment of mutagenicity in a bacterial reverse gene mutation test) detecta cambios genéticos relevantes y la mayoría de los carcinógenos para humanos y roedores</button>
+<button onclick="qz(this)">C) Como norma general, la genotoxicidad debe ser evaluada en bacterias y en células de mamífero</button>
+<button data-correct="1" onclick="qz(this)">D) Como norma general, es suficiente la realización del test de AMES para evaluar la genotoxicidad de un compuesto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 2 y anexo A.3: <b>ningún ensayo aislado</b> detecta todos los mecanismos genotóxicos, de ahí la lógica de batería.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q114 <span class="tag core">EJE ② Micronúcleos</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué tipo celular se realiza el análisis de micronúcleos tras la administración de una sustancia en roedores?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Eritrocitos</button>
+<button onclick="qz(this)">B) Neuronas</button>
+<button onclick="qz(this)">C) Neutrófilos</button>
+<button onclick="qz(this)">D) Plaquetas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, anexo A.2 «Micronúcleos»: <i>in vivo</i> se valoran en <b>glóbulos rojos jóvenes</b> (reticulocitos) de médula ósea o sangre, porque al madurar expulsan el núcleo principal y el micronúcleo destaca.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q109 <span class="tag core">EJE ② Ames</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El test de mutagénesis reversa en bacterias o de Ames:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Consiste en evaluar la capacidad de una sustancia de inducir alteraciones cromosómicas estructurales, como entrecruzamientos y roturas, en células de mamíferos en cultivo</button>
+<button onclick="qz(this)">B) Se basa en un aumento del número de micronúcleos en los eritrocitos policromáticos tratados, respecto de no tratados</button>
+<button data-correct="1" onclick="qz(this)">C) Consiste en evaluar el potencial mutagénico de sustancias químicas sobre cepas de Salmonella typhimurium auxótrofas para histidina</button>
+<button onclick="qz(this)">D) Se dirige a cuantificar la aparición de mutaciones en locus reporteros (TK6, XPRT o HPRT) que resultan en la pérdida de función en lugar de la ganancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, anexo A.2 «Ames»: cepas de <i>Salmonella typhimurium</i> <b>auxótrofas para histidina</b> y recuento de colonias revertientes. Los distractores describen aberraciones (A), micronúcleos (B) y MLA (D).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q104 <span class="tag core">EJE ② Ames</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El test de Ames es un ensayo dentro de un:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de carcinogenidad</button>
+<button data-correct="1" onclick="qz(this)">B) Estudio de genotoxicidad</button>
+<button onclick="qz(this)">C) Estudio in vivo</button>
+<button onclick="qz(this)">D) Estudio farmacocinético</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 2 y anexo A.2: el Ames es un ensayo <b>in vitro</b> de <b>genotoxicidad</b>, no un estudio de carcinogenicidad. La distinción entre los dos bloques del tema, en su forma más simple.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q113 <span class="tag core">EJE ② Interpretación</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía ICH S2 “on genotoxicity testing and data interpretation for pharmaceuticals intended for human use”, hay algunas limitaciones al uso de pruebas de genotoxicidad in vivo en cuyo caso puede ser adecuado basar la evaluación únicamente en pruebas in vitro. Esta limitación NO afecta a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Agentes de radioimagen</button>
+<button onclick="qz(this)">B) Antiácidos basados en aluminio</button>
+<button onclick="qz(this)">C) Compuestos administrados por vía tópica</button>
+<button data-correct="1" onclick="qz(this)">D) Antibióticos administrados por vía oral</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 2 «Interpretación y seguimiento» y anexo A.4 (la exposición sistémica condiciona la elección de opción). El supuesto concreto —qué compuestos permiten quedarse en <i>in vitro</i>— no figura: ver propuesta de refuerzo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q113 <span class="tag core">EJE ② Ames</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar la opción FALSA. Según las consideraciones mencionadas en la guía CPMP/ICH/174/95 sobre genotoxicidad, ¿qué ensayos incluye la batería estándar?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un ensayo de mutación genética en bacterias</button>
+<button onclick="qz(this)">B) Un ensayo in vitro con evaluación citogenética del daño cromosómico con células de mamíferos o un ensayo in vitro de linfoma TK de ratón</button>
+<button data-correct="1" onclick="qz(this)">C) Un ensayo independiente diseñado específicamente para probar la aneuploidía</button>
+<button onclick="qz(this)">D) Un ensayo in vivo para detectar daños cromosómicos utilizando células hematopoyéticas de roedores</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q104 <span class="tag core">EJE ② Ames</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El test de Ames es un ensayo biológico para evaluar el potencial mutagénico que utiliza cepas de la bacteria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Serratia marcescens</button>
+<button data-correct="1" onclick="qz(this)">B) Salmonella typhimurium</button>
+<button onclick="qz(this)">C) Clostridium botulinum</button>
+<button onclick="qz(this)">D) Neisseria gonorrhoeae</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q120 <span class="tag core">EJE ② Ames</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía ICH M3 (R2) “Non-Clinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals”, la batería completa de estudios para evaluar la genotoxicidad de un medicamento de síntesis química:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe completarse antes de la primera administración en humanos</button>
+<button data-correct="1" onclick="qz(this)">B) Debe completarse antes del inicio de los ensayos clínicos en fase II</button>
+<button onclick="qz(this)">C) Debe completarse antes del inicio de los ensayos clínicos en fase III</button>
+<button onclick="qz(this)">D) Debe realizarse en paralelo a los ensayos clínicos en fase III y completarse antes de la comercialización del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Impurezas mutágenas (ICH M7(R2))</h3>
+<p>Las tres preguntas de Química y Tecnología de 2022, 2023 y 2024 giran sobre la <b>misma tabla</b> de la guía. Merece la pena memorizarla entera: rinde una pregunta por convocatoria.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecn. · Q68 <span class="tag core">EJE ③ ICH M7</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la clasificación de impurezas respecto al potencial mutagénico y cancerígeno establecida en la Guía “ICH M7 (R1) on assessment and control of DNA reactive (mutagenic) impurities in pharmaceuticals to limit potential carcinogenic risk”, una impureza clase 1:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No contiene alertas estructurales, o contiene alerta estructural con datos suficientes para demostrar la falta de potencial mutagénico o cancerígeno</button>
+<button onclick="qz(this)">B) Posee una estructura de alerta, no relacionada a la estructura de la sustancia activa; sin datos de potencial mutagénico</button>
+<button onclick="qz(this)">C) Tiene potencial mutagénico conocido con potencial cancerígeno desconocido</button>
+<button data-correct="1" onclick="qz(this)">D) Tiene potencial mutagénico y cancerígeno conocidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 3. La <b>tabla de las cinco clases</b> no está desarrollada en el modelo: ver propuesta de refuerzo. Clase 1 = mutágenos carcinógenos conocidos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecn. · Q68 <span class="tag core">EJE ③ ICH M7</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía ICH M7 (R2) “Guideline on Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals to Limit Potential Carcinogenic Risk” las impurezas clase 4:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son carcinógenos mutagénicos conocidos</button>
+<button onclick="qz(this)">B) Son mutágenos conocidos con potencial cancerígeno desconocido</button>
+<button data-correct="1" onclick="qz(this)">C) Contienen una estructura de alerta, la misma que en el fármaco o compuestos relacionados con el fármaco (por ejemplo, intermedios de proceso) que han sido ensayados y no son mutagénicos</button>
+<button onclick="qz(this)">D) No tienen alertas estructurales o una alerta estructural con datos suficientes para demostrar la falta de mutagenicidad o carcinogenicidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Misma tabla, otra fila: la clase 4 es la de la <b>alerta estructural compartida</b> con la sustancia activa o con intermedios ya ensayados y no mutagénicos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecn. · Q111 <span class="tag core">EJE ③ ICH M7</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Teniendo en cuenta la clasificación de impurezas respecto a su potencial mutagénico y carcinogénico según la Guía ICH M7 (R2) “Guideline on assessment and control of DNA reactive (mutagenic) impurities in pharmaceuticals to limit potential carcinogenic risk”, indique para qué clase de impureza es necesario desarrollar una estrategia de control que asegure que el nivel de dicha impureza en la sustancia activa y producto terminado esté por debajo del límite aceptable:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Clases 1, 2 y 3</button>
+<button onclick="qz(this)">B) Clases 5 y 6</button>
+<button onclick="qz(this)">C) Clases 4 y 5</button>
+<button onclick="qz(this)">D) Clases 4, 5 y 6</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Misma tabla, ahora por la columna de acción: solo las clases <b>1, 2 y 3</b> exigen estrategia de control frente a un límite aceptable; las clases 4 y 5 se tratan como impurezas no mutágenas.</div>
+</div>
+<h3>Eje ④ · Necesidad de estudios de carcinogenicidad (ICH S1A) y cronología</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q90 <span class="tag core">EJE ④ Necesidad S1A</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes factores NO es relevante para determinar la necesidad de realizar estudios in vivo de carcinogenicidad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fase del desarrollo clínico: ensayo clínico fase I, II, III o registro del medicamento</button>
+<button onclick="qz(this)">B) Exposición sistémica</button>
+<button onclick="qz(this)">C) Esperanza de vida del paciente</button>
+<button data-correct="1" onclick="qz(this)">D) Vía de administración del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 4: el criterio es la <b>duración de la exposición clínica</b>, con las causas de preocupación y las exenciones (esperanza de vida corta). La vía de administración no es un factor de la S1A.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q130 <span class="tag core">EJE ④ Necesidad S1A</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique para qué medicamento serían necesarios estudios de carcinogenicidad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tratamiento para un cáncer avanzado</button>
+<button data-correct="1" onclick="qz(this)">B) Inhibidor del transportador SGLT2 para el tratamiento de la diabetes</button>
+<button onclick="qz(this)">C) Antibiótico en forma de colirio oftálmico que no se absorbe tras su administración</button>
+<button onclick="qz(this)">D) Anticuerpo monoclonal para el tratamiento de la COVID-19</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 4 aplicado caso por caso: un antidiabético oral es de <b>uso crónico</b>; el oncológico avanzado (esperanza de vida corta), el colirio no absorbido (sin exposición sistémica) y el anticuerpo monoclonal (biológico) quedan exentos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q117 <span class="tag core">EJE ④ Cronología M3(R2)</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía de la EMA ICH M3(R2) sobre los estudios de seguridad para la realización de ensayos clínicos en humanos para la autorización de comercialización de medicamentos, indique cuál de los siguientes estudios NO tiene que estar disponible necesariamente antes del inicio de los ensayos clínicos en población pediátrica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Batería estándar de pruebas de genotoxicidad</button>
+<button data-correct="1" onclick="qz(this)">B) Estudios de carcinogenicidad</button>
+<button onclick="qz(this)">C) El paquete de pruebas principales de farmacología de seguridad</button>
+<button onclick="qz(this)">D) Estudios de toxicidad de dosis repetida en animales adultos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 4 «Cuándo se realiza»: la carcinogenicidad es requisito <b>de registro</b>, no de acceso al desarrollo clínico; la batería de genotoxicidad, la farmacología de seguridad y la dosis repetida sí deben estar antes. <b>Frontera:</b> la pregunta parece de los Temas 34 o 35 por citar la M3(R2), pero la clave la da la carcinogenicidad.</div>
+</div>
+<h3>Eje ⑤ · Diseño, especie y selección de dosis (ICH S1B(R1) y S1C(R2))</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q114 <span class="tag core">EJE ⑤ Especie y relevancia</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación con la evaluación del potencial carcinogénico de los medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las pruebas de carcinogenicidad pueden completarse tras la autorización en el caso de medicamentos para el tratamiento de ciertas enfermedades graves</button>
+<button onclick="qz(this)">B) A la hora de elegir la especie adecuada para un estudio de largo plazo de carcinogenicidad, ha de tenerse en cuenta la farmacología del medicamento</button>
+<button data-correct="1" onclick="qz(this)">C) A la hora de elegir la especie adecuada para un estudio de largo plazo de carcinogenicidad, el metabolismo del medicamento no es relevante</button>
+<button onclick="qz(this)">D) Se ha visto una gran incidencia de tumores hepáticos en roedores que no siempre tienen relevancia en humanos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 5 «Selección de especie y cepa»: el <b>metabolismo</b> es criterio esencial —la opción C lo niega—; además, aplazamiento tras la autorización en enfermedades graves (A) y tumores hepáticos de roedor sin relevancia humana constante (D).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q119 <span class="tag core">EJE ⑤ Especie</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">A la hora de elegir una especie animal para la realización de los estudios preclínicos de carcinogenicidad de largo plazo de un medicamento, NO se tiene en consideración:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La farmacología</button>
+<button onclick="qz(this)">B) La toxicocinética</button>
+<button onclick="qz(this)">C) La toxicología de dosis repetida</button>
+<button data-correct="1" onclick="qz(this)">D) El tiempo estimado de tratamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov"><b>Dónde lo cubre el modelo:</b> Modelo, apartado 5: la elección atiende a farmacología, farmacocinética/toxicocinética y toxicología de dosis repetida. El <b>tiempo estimado de tratamiento</b> decide <u>si</u> hay que hacer el estudio (S1A, eje ④), no <u>en qué especie</u>.</div>
+</div>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El EJ4 de Evaluación Clínica y Preclínica es siempre un <b>caso integrado</b>. El Tema 36 aparece de dos maneras muy distintas: como <b>pieza de la batería</b> que hay que enumerar y justificar, y —en 2023, de forma destacada— como <b>hallazgo tumoral que hay que interpretar</b>. La segunda es la que de verdad discrimina.</p>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 36</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2023</b> · opoglutida/Rybiko® (agonista GLP-1 biotecnológico, uso ≥ 12 meses)</td><td>El <b>enunciado general</b> aporta tumores de células C de tiroides en roedores por mecanismo no genotóxico mediado por el receptor · <b>P4a</b> batería preclínica para la autorización · <b>P4b</b> apartado de la ficha técnica de los hallazgos preclínicos</td><td>①④⑤</td></tr>
+<tr><td><b>2022</b> · Lipipex® (hipolipemiante de síntesis química, uso crónico)</td><td><b>P2</b> (parte) estudios de genotoxicidad exigibles para autorizar un ensayo de fase I de 2 semanas · <b>P3</b> (parte) qué falta para la autorización de comercialización</td><td>②④⑤</td></tr>
+<tr><td><b>2024</b> · Cognebi® (anticuerpo monoclonal)</td><td>Ninguna sub-pregunta explícita, pero es un caso donde procede <b>saber justificar la omisión</b> de genotoxicidad y carcinogenicidad en un biotecnológico.</td><td>(②④)</td></tr>
+<tr><td><b>2022A</b> · avantina (liberación prolongada)</td><td>Ninguna. El caso se centra en base legal, farmacocinética, pediatría, reprotoxicidad y variaciones.</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="legend">El resto de sub-preguntas de cada caso (procedimiento de autorización, base legal, Plan de Investigación Pediátrica, ensayo pivotal, plan de gestión de riesgos, evaluación del riesgo medioambiental) pertenecen a <b>otros temas</b> y quedan fuera de este informe.</p>
+<h3>Enfoque constante del EJ4 sobre el tema</h3>
+<div class="grid">
+<div class="card b"><h4>«Enumere la batería»</h4>Pide la lista de estudios y su justificación por fase. Aquí el tema aporta dos piezas: la <b>batería de genotoxicidad</b> escalonada por M3(R2) y la <b>decisión</b> sobre carcinogenicidad según S1A.</div>
+<div class="card a"><h4>«Interprete este hallazgo»</h4>El caso de 2023 es el paradigma: da un <b>tumor en roedor</b> con su mecanismo y pide valorar su relevancia humana. Se responde con la distinción <b>genotóxico / no genotóxico</b> y la especificidad de especie.</div>
+<div class="card p"><h4>Encaje documental</h4>Genotoxicidad en el <b>Módulo 4.2.3.3</b> del CTD, carcinogenicidad en el <b>4.2.3.4</b>; los hallazgos relevantes para el prescriptor, en el apartado <b>5.3</b> de la ficha técnica.</div>
+</div>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en las guías y normas vigentes, con copia local verificada (ver pie). Cada respuesta cierra con la línea <b>«Fundamento»</b>, que nombra la norma o guía habilitante.</p>
+<div class="case-head">
+<h3>Caso 2023 — opoglutida/Rybiko® (agonista GLP-1 biotecnológico)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Expediente de registro con <b>dossier completo</b> para <b>Rybiko®</b> (ficticio), jeringa precargada por vía <b>subcutánea, una vez a la semana durante al menos 12 meses</b>, para el control de peso, como complemento a dieta y ejercicio, en adultos con obesidad o sobrepeso. Principio activo nuevo, <b>opoglutida</b>, <b>agonista del receptor del péptido similar al glucagón de tipo 1 (GLP-1) producido por tecnología de ADN recombinante</b> en <i>Saccharomyces cerevisiae</i>; péptido de aminoácidos naturales y un ácido graso. <b>Datos preclínicos de seguridad:</b> se observaron <b>tumores no letales de células C de tiroides en roedores</b> a exposiciones clínicamente significativas, provocados por un <b>mecanismo específico no genotóxico mediado por el receptor de GLP-1</b> al que los roedores son especialmente sensibles. Durante los ensayos clínicos <b>no se notificó ningún carcinoma medular de tiroides</b>.</div>
+<div class="ans"><h4>Interpretación del hallazgo tumoral del enunciado (la clave que el caso pone sobre la mesa)</h4>
+<p>El enunciado describe, casi con las palabras de la guía, el supuesto clásico de <b>tumor de roedor sin relevancia humana demostrada</b>. Los tres elementos que hay que separar y valorar:</p>
+<ul>
+<li><b>Mecanismo no genotóxico.</b> El tumor no procede de un daño al material genético, sino de la <b>estimulación farmacológica sostenida del receptor GLP-1</b> en las células C tiroideas. Esto excluye la presunción de carcinogenicidad transespecie: esa presunción solo opera cuando la genotoxicidad es inequívocamente positiva. Aquí la vía es la contraria —el compuesto es carcinógeno en roedor <u>sin</u> ser genotóxico—, de modo que la evaluación debe ser <b>mecanicista</b> y no automática.</li>
+<li><b>Especificidad de especie.</b> El propio enunciado señala que los roedores son <b>especialmente sensibles</b> a ese mecanismo. La guía advierte expresamente de que ciertos tumores frecuentes en roedores obedecen a mecanismos específicos de especie y <b>no siempre tienen relevancia</b> para el ser humano. Debe demostrarse documentalmente la diferencia interespecie —densidad y respuesta de los receptores en las células C humanas frente a las del roedor— para sostener la irrelevancia.</li>
+<li><b>Contraste con los datos clínicos.</b> La ausencia de carcinoma medular de tiroides en el desarrollo clínico <b>apoya</b> la conclusión, pero no la cierra: los ensayos clínicos tienen tamaño y duración limitados frente a la latencia de un tumor. Es un argumento de refuerzo, no de sustitución.</li>
+</ul>
+<p><b>Conclusión y consecuencias regulatorias.</b> El hallazgo se considera de <b>relevancia humana no establecida</b> y no impide la autorización, pero condiciona la información del medicamento: se describe en el apartado <b>5.3</b> de la ficha técnica —especie, exposición y mecanismo— y, si el balance lo aconseja, se traslada a las advertencias del apartado 4.4 y se recoge como riesgo potencial en el plan de gestión de riesgos, con seguimiento poscomercialización.</p>
+<p class="fund"><b>Fundamento:</b> guía <b>ICH S1B(R1)</b>, sobre los ensayos de carcinogenicidad de los medicamentos de uso humano —enfoque de peso de la evidencia, valoración mecanicista y relevancia humana de los hallazgos tumorales en roedor—; guía <b>ICH S1A</b>, sobre la necesidad de estudios de carcinogenicidad —la presunción de carcinogenicidad transespecie solo opera ante genotoxicidad inequívoca—; guía <b>ICH S2(R1)</b>, sobre los ensayos de genotoxicidad y la interpretación de sus datos —las baterías estándar no detectan los carcinógenos no genotóxicos—; <b>Directiva 2001/83/CE</b> y <b>Real Decreto 1345/2007</b> (ficha técnica).</p></div>
+<div class="ans"><h4>P4 · Estudios preclínicos de opoglutida y su reflejo en la ficha técnica</h4>
+<p><b>a) Batería de estudios.</b> Opoglutida es un péptido producido por tecnología de ADN recombinante en levadura. Su evaluación preclínica sigue la guía ICH S6(R1) sobre los medicamentos derivados de la biotecnología, que adapta el programa estándar de las moléculas pequeñas y exige especies <b>farmacológicamente relevantes</b>, aquellas en las que el producto es activo por expresar el receptor. La batería comprende:</p>
+<ul>
+<li><b>Farmacología de la seguridad.</b> Efectos funcionales sobre los sistemas cardiovascular, respiratorio, renal y nervioso central, en estudios separados o integrados en los de toxicidad.</li>
+<li><b>Toxicidad a dosis repetida.</b> Con toxicocinética. Para un uso crónico, estudios de seis meses en roedores o no roedores se consideran suficientes.</li>
+<li><b>Inmunogenicidad.</b> Determinación de anticuerpos frente al fármaco si se altera la actividad farmacodinámica, cambia la exposición de forma inesperada o aparecen reacciones inmunomediadas, para interpretar los estudios. La inmunotoxicidad no se evalúa con baterías estándar en estos productos.</li>
+<li><b>Toxicidad para la reproducción y el desarrollo.</b> Su necesidad depende del producto, la indicación y la población; aquí procede, porque el tratamiento es crónico y la población incluye mujeres en edad fértil. Si el producto es activo en roedores y conejos, ambas especies se usan para el desarrollo embriofetal. Si solo lo es en el primate no humano, un único estudio de desarrollo pre y posnatal ampliado puede sustituir a los estudios separados, y la fertilidad se valora por el aparato reproductor en estudios de dosis repetida de al menos tres meses.</li>
+<li><b>Genotoxicidad.</b> La batería estándar no es aplicable ni necesaria, porque no se espera interacción directa con el ADN. Solo se hacen estudios específicos si hay motivo de preocupación, como una molécula orgánica de unión en un conjugado, lo que obliga a valorar el ácido graso unido al péptido.</li>
+<li><b>Potencial carcinógeno.</b> Los bioensayos estándar son en general inadecuados, pero un uso continuado de al menos seis meses hace necesaria una evaluación específica, basada en el peso de la evidencia. Cuando el producto es biológicamente activo y no inmunógeno en roedores y los demás datos no bastan, se considera un estudio en una sola especie de roedor, que es el origen de los tumores de células C del enunciado. Su mecanismo y su relevancia humana se trasladan a la ficha técnica y al plan de gestión de riesgos.</li>
+</ul>
+<p><b>b) Apartado de la ficha técnica.</b> La sección 5.3, datos preclínicos sobre seguridad, recoge los hallazgos no clínicos relevantes para el prescriptor que no figuren ya en otras secciones. Como los tumores aparecieron a exposiciones clínicamente significativas, encajan en la fórmula de reacciones no observadas en los ensayos clínicos pero vistas en animales a exposiciones similares a las clínicas y con posible relevancia para el uso clínico. El riesgo pasa además a la sección 4.4 solo si conduce a una precaución de uso o exige advertir a los profesionales sanitarios.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH S6(R1) sobre la evaluación de la seguridad preclínica de los medicamentos derivados de la biotecnología (especie relevante, farmacología de la seguridad, duración de la dosis repetida, inmunogenicidad, reproducción, genotoxicidad y potencial carcinógeno) · Guía ICH S1A sobre la necesidad de estudios de carcinogenicidad (uso continuado de al menos seis meses) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (contenido de la ficha técnica) · Guía de la Comisión Europea sobre el resumen de las características del producto, revisión 2 (secciones 4.4 y 5.3).</div></div>
+<div class="case-head">
+<h3>Caso 2022 — Lipipex® (hipolipemiante oral de síntesis química, uso crónico)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>Lipipex®</b> (ficticio), <b>nuevo principio activo de síntesis química</b> en cápsulas de gelatina blanda, en monoterapia para la <b>hipercolesterolemia primaria</b>. Inhibidor de la <b>ATP-citrato liasa</b> que reduce el C-LDL inhibiendo la síntesis hepática de colesterol; se administrará <b>una vez al día</b>. La P2 pide los estudios necesarios para autorizar un <b>ensayo clínico de fase I de 2 semanas</b>; la P3, si bastan para la <b>autorización de comercialización</b>.</div>
+<div class="ans"><h4>P2 · Toxicidad a dosis repetida y demás estudios preclínicos para el ensayo de fase I de dos semanas</h4>
+<p>Para un ensayo clínico de hasta dos semanas, la guía ICH M3(R2) considera suficientes <b>estudios de toxicidad a dosis repetida de dos semanas</b> en dos especies, una de ellas no roedora. Su diseño:</p>
+<ul>
+<li><b>Especies y sexos.</b> Un roedor y un no roedor, por ejemplo rata y perro, con igual número de machos y hembras.</li>
+<li><b>Vía y frecuencia.</b> La vía clínica, oral, con la pauta de una vez al día.</li>
+<li><b>Niveles de dosis.</b> Un grupo control y, en general, tres niveles de dosis: una baja, con efecto farmacodinámico o exposición comparable a la clínica; una alta, que identifique la toxicidad en los órganos diana; y una intermedia, como la media geométrica de ambas. Grupos de recuperación si procede.</li>
+<li><b>Toxicocinética.</b> Integrada en los estudios, para relacionar dosis y exposición sistémica.</li>
+<li><b>Toxicidad aguda.</b> Sin estudio dedicado: la información se obtiene de los estudios de escalada o de búsqueda de dosis en las especies de la toxicidad general.</li>
+</ul>
+<p>Antes del ensayo se necesitan además:</p>
+<ul>
+<li><b>Farmacología de la seguridad.</b> La batería esencial sobre los sistemas cardiovascular, respiratorio y nervioso central, con la evaluación de la repolarización ventricular, se completa antes de la primera administración en humanos. Las dosis incluyen y superan el rango terapéutico, y la batería se hace en general conforme a las buenas prácticas de laboratorio.</li>
+<li><b>Genotoxicidad.</b> Como el ensayo es de dosis múltiples, un ensayo de mutación génica en bacterias más una evaluación del daño cromosómico en un sistema de mamífero, con y sin activación metabólica. La batería completa, con el ensayo in vivo, debe estar terminada antes de la fase II.</li>
+<li><b>Reproducción.</b> No se exige en general para la fase I. Los varones pueden incluirse antes del estudio de fertilidad masculina, porque la dosis repetida examina los órganos reproductores, y las mujeres sin capacidad de gestación, sin estudios de reproducción. En la Unión Europea, las mujeres en edad fértil solo se incluyen con los estudios definitivos de toxicidad del desarrollo, salvo hasta 150 mujeres durante un máximo de tres meses con datos preliminares de dos especies y medidas para evitar el embarazo.</li>
+<li><b>Tolerancia local.</b> Se evalúa por la vía oral dentro de los estudios de toxicidad general, sin estudio independiente.</li>
+<li><b>Fotoseguridad e inmunotoxicidad.</b> Solo si se activan: la fotoseguridad, si el compuesto absorbe entre 290 y 700 nm con un coeficiente de extinción molar superior a 1000 L·mol⁻¹·cm⁻¹; la inmunotoxicidad, si los estudios estándar de toxicidad muestran señales.</li>
+</ul>
+<p>Los estudios de carcinogenicidad no proceden en esta fase.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH M3(R2) sobre los estudios no clínicos de seguridad para la realización de ensayos clínicos y la autorización de comercialización (duración de la dosis repetida, toxicidad aguda, tolerancia local, genotoxicidad, reproducción y carcinogenicidad) · Guía CPMP/SWP/1042/99 Rev 1 de la Agencia Europea de Medicamentos sobre la toxicidad a dosis repetida · Guía ICH S3A sobre toxicocinética · Guías ICH S7A y S7B sobre farmacología de la seguridad y repolarización ventricular · Guía ICH S2(R1) sobre genotoxicidad · Guía ICH S10 sobre fotoseguridad · Guía ICH S8 sobre inmunotoxicidad.</div></div>
+<div class="ans"><h4>P3 · Estudios preclínicos adicionales para la autorización de comercialización de Lipipex</h4>
+<p><b>No bastan.</b> La batería de la fase I sostiene el inicio del desarrollo clínico; la autorización de un hipolipemiante de uso crónico requiere además:</p>
+<ul>
+<li><b>Toxicidad crónica.</b> Para un tratamiento de más de tres meses, seis meses en roedores y nueve en no roedores; en la Unión Europea se aceptan seis meses en no roedores.</li>
+<li><b>Genotoxicidad completa.</b> La batería con su parte in vivo, por la opción 1, con un ensayo in vivo de daño cromosómico, o por la opción 2, con una evaluación in vivo en dos tejidos. Debía estar terminada antes de la fase II.</li>
+<li><b>Carcinogenicidad.</b> Exigible porque el uso clínico continuado supera los seis meses: un estudio de larga duración en una especie de roedor más un segundo estudio, en otra especie de roedor o en un modelo de roedor transgénico, con la dosis alta fijada por los criterios de la guía ICH S1C(R2). Un enfoque de peso de la evidencia puede justificar, previa consulta a la autoridad, que el estudio de dos años en rata no aporta valor.</li>
+<li><b>Toxicidad para la reproducción.</b> Fertilidad y desarrollo embrionario temprano, desarrollo embriofetal en dos especies y desarrollo prenatal y posnatal; este último debe presentarse para la autorización en todas las regiones.</li>
+<li><b>Impurezas mutágenas.</b> Evaluación de las impurezas reales y potenciales de la síntesis con dos sistemas de predicción complementarios y control frente a la ingesta aceptable, de 1,5 µg al día con carácter general.</li>
+<li><b>Estudios de seguimiento.</b> De farmacología de la seguridad y de metabolitos, si los hallazgos lo justifican.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH M3(R2) (duración de la dosis repetida para la autorización, cronología de la genotoxicidad y estudio prenatal y posnatal) · Guía ICH S4 sobre la duración de la toxicidad crónica · Guía ICH S2(R1) sobre genotoxicidad · Guías ICH S1A, S1B(R1) y S1C(R2) sobre la necesidad, la realización y la selección de dosis de los estudios de carcinogenicidad · Guía ICH S5(R3) sobre toxicidad para la reproducción y el desarrollo · Guía ICH M7(R2) sobre impurezas mutágenas · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (garantías de seguridad).</div></div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P2:</b> estudios preclínicos de seguridad. <b>P7:</b> momento de la carcinogénesis y si cabe completarla tras la autorización.
+</div>
+<div class="ans">
+<h4>P2 · Estudios preclínicos de seguridad para autorizar un inhibidor de JAK de uso crónico</h4>
+<p>La evaluación preclínica para la autorización comprende farmacología, toxicidad general, toxicocinética y farmacocinética, toxicidad para la reproducción, genotoxicidad y, en los tratamientos de larga duración, el potencial carcinogénico. Para etgoatinib el expediente debería incluir:</p>
+<ul>
+<li><b>Farmacología de seguridad.</b> La batería básica sobre los sistemas cardiovascular, nervioso central y respiratorio, con el ensayo de la corriente IKr y el estudio del QT in vivo. Se completa con estudios de seguimiento si aparecen hallazgos.</li>
+<li><b>Toxicidad a dosis repetida.</b> Para un tratamiento de más de 3 meses, 6 meses en roedores y 9 meses en no roedores; en la Unión Europea se aceptan 6 meses en no roedores.</li>
+<li><b>Genotoxicidad.</b> La batería completa, por la opción 1, con un ensayo in vivo de daño cromosómico, o por la opción 2, con una evaluación in vivo en dos tejidos.</li>
+<li><b>Carcinogenicidad.</b> Necesaria, porque el uso clínico continuado supera los 6 meses (pregunta 7).</li>
+<li><b>Toxicidad para la reproducción.</b> Fertilidad y desarrollo embrionario temprano, desarrollo embriofetal en dos especies y desarrollo prenatal y posnatal; este último debe presentarse para la autorización en todas las regiones. Es clave en la clase: la vía JAK/STAT interviene en el desarrollo embrionario y baricitinib produjo malformaciones esqueléticas en rata y conejo.</li>
+<li><b>Inmunotoxicidad.</b> Etgoatinib es un inmunomodulador intencionado, de modo que la inmunosupresión es su farmacodinamia exagerada. Se caracteriza en los estudios de toxicidad estándar (hematología, peso e histología del timo, el bazo, los ganglios y la médula ósea) y un análisis de peso de la evidencia decide si hacen falta estudios adicionales, que se completarían antes de exponer a una población amplia en la fase III.</li>
+<li><b>Impurezas mutágenas.</b> Evaluación de las impurezas reales y potenciales de la síntesis con dos sistemas de predicción complementarios y control frente a la ingesta aceptable, de 1,5 µg al día con carácter general.</li>
+<li><b>Estudios caso por caso.</b> Fototoxicidad, toxicidad en animales juveniles, si el plan pediátrico incluye la artritis idiopática juvenil, y potencial de abuso.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía ICH M3(R2) (alcance de la evaluación preclínica para la autorización, duración de la dosis repetida, estudio prenatal y posnatal, inmunotoxicidad) · Guías ICH S7A y S7B sobre farmacología de seguridad y prolongación del QT · Guía ICH S4 sobre la duración de la toxicidad crónica · Guía ICH S2(R1) sobre genotoxicidad · Guía ICH S1A sobre la necesidad de estudios de carcinogenicidad · Guía ICH S5(R3) sobre toxicidad para la reproducción · Guía ICH S8 sobre inmunotoxicidad · Guía ICH M7(R2) sobre impurezas mutágenas · Ficha técnica de Olumiant (baricitinib), datos preclínicos de seguridad.</div>
+</div>
+<div class="ans">
+<h4>P7 · Carcinogenicidad: cuándo y si cabe completarla tras la autorización</h4>
+<p><b>Necesidad.</b> La guía ICH S1A los recomienda para todo medicamento cuyo uso clínico previsto sea continuo durante 6 meses o más, y la artritis reumatoide se trata de forma crónica. Se prescinde de ellos, entre otros casos, en los compuestos inequívocamente genotóxicos, que se presumen carcinógenos; con uso crónico, puede bastar un estudio de toxicidad crónica de hasta 1 año. En un inmunomodulador de una clase con mayor incidencia de neoplasias malignas la evaluación es, además, especialmente relevante.</p>
+<p><b>Momento.</b> Deben realizarse para <b>respaldar la solicitud de autorización</b>. Solo se presentan antes, para los ensayos clínicos, si hay una causa significativa de preocupación por riesgo carcinogénico, y la mera duración larga del ensayo no lo es. En la práctica se ejecutan en paralelo a la fase III.</p>
+<p><b>¿Tras la autorización?</b> <span class="hl3">No sería aceptable.</span> El aplazamiento posautorización se reserva a medicamentos para ciertas enfermedades graves, que amenazan la vida o son gravemente debilitantes, sobre todo cuando no hay alternativa satisfactoria. La artritis reumatoide de moderada a grave dispone de numerosos FAME convencionales y biológicos e incluso de otros inhibidores de JAK, de modo que no cumple esas condiciones. Como alternativa al estudio de 2 años en rata cabe un enfoque de peso de la evidencia, previa consulta a la autoridad.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH S1A sobre la necesidad de estudios de carcinogenicidad (duración del uso clínico; genotoxicidad; enfermedades graves) · Guía ICH M3(R2) (momento de los estudios de carcinogenicidad respecto a la autorización y a los ensayos clínicos) · Guía ICH S1B(R1) (peso de la evidencia) · AEMPS, nota informativa MUH (FV) 08/2022 (neoplasias malignas como efecto de clase).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 2: en la evaluación de los datos preclínicos se detectan hallazgos de carcinogenicidad.</div>
+<div class="ans"><h4>P2.b · Hallazgos de carcinogenicidad: autorización y ficha técnica</h4>
+<p><b>No impiden por sí solos la autorización.</b> La autorización se deniega cuando la relación beneficio-riesgo no es favorable, y los hallazgos entran en esa ponderación según su relevancia para el ser humano: mecanismo (genotóxico o no), especificidad de especie, márgenes de exposición, gravedad de la enfermedad y alternativas disponibles.</p>
+<p>En un factor de coagulación hay un dato de contexto: los estudios de carcinogenicidad no suelen ser necesarios para sustancias endógenas administradas esencialmente como terapia de sustitución, a niveles fisiológicos. Unos hallazgos positivos en un producto así exigen explicar su relevancia antes de aceptarlos.</p>
+<p><b>Reflejo en la ficha técnica.</b></p>
+<ul>
+<li><b>Sección 5.3, datos preclínicos.</b> Recoge los hallazgos no clínicos relevantes para el prescriptor que no figuren ya en otras secciones, descritos brevemente con frases cualitativas: por ejemplo, que los efectos solo aparecieron a exposiciones muy superiores a la máxima humana, con escasa relevancia clínica, o a exposiciones similares a las clínicas, con posible relevancia. La guía no pide detallar especie ni duración salvo que aporten al prescriptor; lo que debe quedar claro es la relevancia clínica, que se apoya en el margen de exposición.</li>
+<li><b>Sección 4.4, advertencias.</b> Si el hallazgo es relevante para el ser humano, se advierte del riesgo para el paciente. La sección recoge un riesgo cuando obliga a una precaución de uso o cuando hay que advertir de él a los profesionales sanitarios, aunque no se haya observado todavía en pacientes.</li>
+<li><b>Sección 4.8, reacciones adversas.</b> El hallazgo preclínico por sí solo no entra, porque la sección recoge las reacciones observadas en ensayos clínicos, estudios posautorización o notificación espontánea con una relación causal al menos razonablemente posible. Si aparecieran neoplasias en pacientes, figurarían aquí además de en la 4.4, porque toda reacción adversa descrita en la 4.4 se incluye también en la 4.8.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano · Guía ICH S1A, sobre la necesidad de estudios de carcinogenicidad · Comisión Europea, guía sobre el resumen de las características del producto (rev. 2).</div>
+</div>
+<h2 class="sec">5 · Check inverso: refuerzos aplicados al modelo</h2>
+<p>Cuatro preguntas del ámbito del tema <b>no eran respondibles</b> con el texto del modelo de examen. Los dos pasajes que faltaban <b>se han incorporado ya</b>, por <b>sustitución</b> —comprimiendo la entrada del apartado 3—, con su marcador de trazabilidad y su tarjeta de fuente:</p>
+<table>
+<thead><tr><th>Preguntas que no cubría</th><th>Pasaje incorporado</th><th>Dónde · fuente</th></tr></thead>
+<tbody>
+<tr><td><b>2022·Quim·68</b>, <b>2023·Quim·68</b> y <b>2024·Quim·111</b> — una por convocatoria, siempre sobre la misma tabla</td><td>La <b>clasificación en cinco clases</b> con su acción de control, en lista:<ol><li><b>Clase 1</b>, mutágenos carcinógenos conocidos → límite aceptable específico del compuesto.</li><li><b>Clase 2</b>, mutágenos conocidos de potencial carcinogénico desconocido → TTC.</li><li><b>Clase 3</b>, alerta estructural no relacionada con la sustancia activa y sin datos → TTC, o ensayo de mutagenicidad bacteriana que la reclasifica en 5 si es negativo y en 2 si es positivo.</li><li><b>Clase 4</b>, alerta compartida con la sustancia activa o con compuestos relacionados ya ensayados y no mutagénicos → se trata como no mutágena.</li><li><b>Clase 5</b>, sin alerta o con datos suficientes de ausencia de mutagenicidad → se trata como no mutágena.</li></ol>Con el cierre explícito de que solo las clases <b>1, 2 y 3</b> exigen estrategia de control.</td><td>Apartado 3, «Impurezas mutágenas» · <b>ICH M7(R2)</b>, Tabla 1</td></tr>
+<tr><td><b>2023·EvalCli·113</b></td><td>Epígrafe nuevo «Limitaciones del ensayo <i>in vivo</i>»: hay compuestos en los que los ensayos habituales —médula ósea, sangre o hígado— no aportan información porque no se absorben sistémicamente y no llegan al tejido diana (agentes de radioimagen, antiácidos de aluminio, inhalados y tópicos); cuando cambiar la vía tampoco da exposición suficiente y no hay ensayo adecuado en el tejido más expuesto, puede bastar la evaluación <b>solo <i>in vitro</i></b>.</td><td>Apartado 2, tras «Interpretación y seguimiento» · <b>ICH S2(R1)</b>, §2.3.4</td></tr>
+</tbody>
+</table>
+<p class="legend">Estado tras la modificación: cuerpo examinable de <b>2.229 palabras</b> (techo 3.000), conclusión de 63 palabras, trazabilidad regenerada y cotejo esquema ↔ modelo <b>sin incoherencias</b> —se corrigió de paso una fuga de frontera: el esquema atribuía a este tema la guía de farmacología de la seguridad, que es del Tema 34—. <b>Las 17 preguntas del ámbito son ahora respondibles con el modelo.</b></p>
+<div class="src">TTC de 1,5 µg/día; (Q)SAR; cohorte de preocupación) · <b>ICH S6(R1)</b> — <i>Preclinical Safety Evaluation of Biotechnology-derived Pharmaceuticals</i> · <b>ICH S3A</b> — toxicocinética · <b>ICH M3(R2)</b> — <i>Nonclinical Safety Studies…</i> (cronología) · <b>ICH M4S</b> — organización del Módulo 4 del CTD · <b>Directiva 2001/83/CE</b> y <b>Real Decreto 1345/2007</b> (expediente de registro y ficha técnica, apartado 5.3).<br/>
+<b>Preguntas EJ1:</b> <code>ETGOA/Exa</code> (ETGOA 2022, 2022A, 2023, 2024, 2025) y <code>Examenes_</code>; enunciados, opciones y claves tomados de las <b>plantillas oficiales</b>, sin teclear ninguna respuesta a mano.</div>
+<footer>Tema 36 ETGOA · Informe de análisis EJ1/EJ4 y modelo de respuesta · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){var opts=b.parentNode;var correct=opts.querySelector('[data-correct]');
+if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(correct)correct.classList.add('revealed');}
+opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var card=b.parentNode;var opts=card.querySelector('.quiz-opts');
+opts.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body>
+</html>

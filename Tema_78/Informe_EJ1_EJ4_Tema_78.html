@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 78 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:860px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 78 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Inspección y control de medicamentos, sustancias estupefacientes y sustancias psicotrópicas. Condiciones de prescripción y dispensación. Organismos nacionales e internacionales encargados del control y la fiscalización de sustancias y medicamentos estupefacientes y psicótropos. El Plan Nacional sobre Drogas y el Sistema Español de Alerta Temprana.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Inspección y Control de Medicamentos</div>
+</header>
+<p class="lead">Este informe hace cuatro cosas. Primero, <b>descompone el título en ejes</b> para clasificar cualquier pregunta que caiga. Segundo, reúne <b>las preguntas reales del EJ1 que miden este tema y no otro</b> como <b>quiz interactivo que puedes responder haciendo clic</b>, con una tabla de reparto que dice, de cada pregunta descartada, <b>qué tema la posee y si ese tema la cubre</b>. Tercero, identifica <b>año por año qué sub-preguntas del EJ4</b> tocan el tema. Cuarto, las <b>resuelve con modelo de respuesta fundamentado</b>, citando en cada una la norma habilitante. Cierra con el <b>control de cobertura</b> del modelo de examen y con las lagunas vistas en temas vecinos.</p>
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después: cada tarjeta de quiz lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Inspección y control de medicamentos, estupefacientes y psicótropos</h4>
+    Potestad inspectora y su reparto Estado / comunidades autónomas; régimen de <b>intervención estatal</b> de la <span class="hl">Ley 17/1967</span> (cultivo, fabricación, almacenamiento, distribución, importación, exportación y tránsito); <b>fabricantes autorizados</b> y fijación de cantidades por período; <b>precios interiores</b> de la materia prima; <span class="hl">libro de contabilidad</span>, <b>vales</b> y <b>partes periódicos</b>; obligaciones de los fabricantes y distribuidores de psicótropos (<span class="hl">Real Decreto 2829/1977</span> y su Orden de desarrollo); botiquines; investigación con psicótropos. En el tráfico <i>ilícito</i>: <span class="hl2">muestreo, identificación y análisis de drogas</span> por los métodos de la Oficina de las Naciones Unidas contra la Droga y el Delito, y el <b>Acuerdo marco</b> de aprehensión, análisis, custodia y destrucción.</div>
+<div class="card t"><h4>② Condiciones de prescripción y dispensación</h4>
+<b>Receta Oficial de Estupefacientes</b> frente a <b>vale de estupefacientes</b>: qué es cada uno y en qué plano de la cadena opera; <span class="hl">Lista I</span> como umbral de la receta oficial; quién puede prescribir; <span class="hl">validez 10 días</span>, <span class="hl">tres meses y cuatro envases</span>, un solo medicamento por receta; identificación de quien retira; <b>conservación cinco años</b>; orden de dispensación intrahospitalaria; <b>libro de contabilidad de estupefacientes</b> frente a <b>libro recetario</b> para psicótropos; especialidades de la <b>receta veterinaria</b>; régimen dual de la buprenorfina; medicamentos con condiciones especiales de prescripción y dispensación.</div>
+<div class="card p"><h4>③ Organismos nacionales e internacionales de control y fiscalización</h4>
+    Los tres convenios y sus <span class="hl">cuatro listas</span>; contenido de la <b>Convención Única de 1961</b> (cannabis, cultivo industrial, comercio internacional); reparto de papeles entre <b>Oficina de las Naciones Unidas contra la Droga y el Delito</b> (ejecuta), <b>Comisión de Estupefacientes</b> (decide), <span class="hl">Junta Internacional de Fiscalización de Estupefacientes</span> (vigila: composición, elección y carácter cuasi-judicial) y <b>Organización Mundial de la Salud</b> (evalúa); <b>Agencia de la Unión Europea sobre Drogas</b>. En España: <b>AEMPS</b> y su Departamento de Inspección y Control de Medicamentos, <b>Comité de Coordinación de Servicios Farmacéuticos Periféricos</b> y <span class="hl">Servicios de Inspección Farmacéutica y Control de Drogas</span> de las Áreas y Dependencias de Sanidad, con su doble dependencia orgánica y funcional.</div>
+<div class="card a"><h4>④ Plan Nacional sobre Drogas y Sistema Español de Alerta Temprana</h4>
+<b>Delegación del Gobierno para el Plan Nacional sobre Drogas</b>: rango, adscripción, funciones, Fondo de bienes decomisados; <b>Conferencia Sectorial</b> (quién la preside) y <b>Comisión Sectorial</b> (qué eleva y qué ejecuta); <b>Estrategia Nacional sobre Adicciones</b> y <span class="hl">Plan de Acción</span> con su vigencia; <b>Observatorio Español de las Drogas y las Adicciones</b> y sus encuestas; <span class="hl2">punto focal nacional</span> del sistema europeo frente a <span class="hl2">punto nodal</span> de la red española; papel del Centro de Inteligencia contra el Terrorismo y el Crimen Organizado; nuevas sustancias psicoactivas.</div>
+<div class="card g"><h4>Conceptos transversales</h4>
+    Frontera con el <b>comercio exterior</b> y el control sanitario en frontera (tema 100), que se cita como remisión y no se desarrolla; frontera con la <b>autorización de laboratorios y fabricantes de principios activos</b> (tema 68); frontera con los <b>medicamentos en situaciones especiales</b> (tema 28) y con la <b>lucha frente a falsificados</b> (tema 76); relación entre el régimen de <b>precursores</b> y el de las sustancias fiscalizadas; procedimiento para declarar una sustancia estupefaciente en el ámbito nacional.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 78, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↺ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<h3>Barrido declarado (fase 0.5)</h3>
+
+<ul>
+<li><b>Ronda 1 · 32 términos</b> (estupefaciente, psicotrop, fiscalización, Junta Internacional de Fiscalización, Comisión de Estupefacientes, UNODC, Observatorio Español de las Drogas, Plan Nacional sobre Drogas, alerta temprana, receta oficial, 2829/1977, 1675/2012, 17/1967, Convención Única, precursores, adormidera, opio, metadona, cannabis, botiquín, drogas, sustancias catalogadas, libro de contabilidad, aprehensión, punto negro…): <b>162 aciertos</b>.</li>
+<li><b>Ronda 2 · 26 términos</b> (nuevas sustancias psicoactivas, adicciones, vale de estupefacientes, libro recetario, Áreas y Dependencias de Sanidad, inspección farmacéutica, control de drogas, toxicología, condiciones especiales de prescripción, tráfico ilícito, incautado…): <b>42 aciertos</b>.</li>
+</ul>
+<p class="legend"><b>Falsos amigos detectados.</b> El término «opio» dispara dentro de <i>propio</i> y arrastra decenas de preguntas de la parte común. «Fiscalización» dispara con el Tribunal de Cuentas y con el Tribunal de Justicia de la Unión Europea. «Precursores» dispara en biocidas y en cosméticos. Conviene usarlos con límite de palabra.</p>
+<p>Del universo depurado, <b>37 preguntas miden este tema</b> y se presentan abajo como quiz. Las demás se reparten en la tabla siguiente.</p>
+<h3>Reparto por tema: qué mide el 78 y qué mide otro tema</h3>
+<div class="note"><b>Deslinde con el tema 100 («Comercio exterior de los medicamentos… competencias de las administraciones públicas»).</b> Los dos temas se tocan en los estupefacientes que cruzan una frontera. La línea adoptada: el <b>78 responde de quién controla y con qué régimen de intervención</b> —organismos, autorizaciones de fabricación, contabilidad, prescripción y dispensación—; el <b>100 responde del régimen del tráfico exterior</b> —control sanitario sistemático en frontera, autorizaciones de importación y exportación, exclusiones por equivalencia—. Cuatro preguntas de estupefacientes se van por eso al 100 y se listan abajo con su comprobación.</div>
+<table>
+<thead><tr><th>Pregunta</th><th>Qué mide</th><th>Tema dueño</th><th>¿Cubierta allí?</th></tr></thead>
+<tbody>
+<tr><td><code>2022A·Insp·97</code></td><td>Control sanitario en frontera de estupefacientes y psicótropos: sistemático a la entrada y salida</td><td><b>100</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 100 lo dice con esas palabras y lo presenta como la única excepción absoluta a la libre circulación.</td></tr>
+<tr><td><code>2025·Garantias·125</code> <span class="tag y2025">2025</span></td><td>Lo mismo, referido a las materias primas destinadas a fabricar estupefacientes</td><td><b>100</b></td><td><span class="tag core">CUBIERTA</span> mismo pasaje («y sus materias primas»). <b>Aviso:</b> es pregunta de <b>reserva no utilizada</b>, sin respuesta en la plantilla definitiva de 2025.</td></tr>
+<tr><td><code>2022A·Insp·101</code></td><td>Criterios del control sanitario de los productos con destino a Ceuta y Melilla</td><td><b>100</b></td><td><span class="tag gap">LAGUNA</span> el modelo del 100 no menciona Ceuta, Melilla ni Canarias.</td></tr>
+<tr><td><code></code>  <span class="tag anul">ANULADA</span></td><td>Plazo máximo de validez de una autorización de exportación de estupefacientes</td><td><b>100</b></td><td><span class="tag gap">LAGUNA</span> el modelo del 100 no fija plazos de validez de las autorizaciones. Pregunta anulada en la plantilla.</td></tr>
+<tr><td><code>2024·Insp·78</code></td><td>Circular de notificación previa de envíos de medicamentos a otros Estados miembros; exclusión de estupefacientes y psicótropos</td><td><b>77</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 77 desarrolla la notificación previa de la exportación como palanca de retención.</td></tr>
+<tr><td><code>2024·Insp·79</code></td><td>Venta a distancia al público por sitios web de medicamentos no sujetos a prescripción</td><td><b>76</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 76 desarrolla el Real Decreto 870/2013 y el logotipo común.</td></tr>
+<tr><td><code>2023·Insp·84</code> · <code>2024·Insp·84</code> · <code>2023·EvalCli·77</code></td><td>Acceso a medicamentos en condiciones diferentes a las autorizadas: carácter excepcional y obligaciones del médico responsable</td><td><b>28</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 28 desarrolla el Real Decreto 1015/2009 y el papel del médico responsable.</td></tr>
+<tr><td><code>2023·Insp·55</code></td><td>Normas de correcta fabricación de principios activos y medicamentos biológicos</td><td><b>70</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 70 tiene el bloque de biológicos.</td></tr>
+<tr><td><code>2024·MedVet·71</code> · <code>2024·MedVet·72</code></td><td>Obligaciones de los distribuidores mayoristas y dispensación de medicamentos veterinarios</td><td><b>75</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 75 cita el Real Decreto 666/2023 y el eslabón fabricación-dispensación. <span class="tag sec">FRONTERA</span> la mención a estupefacientes de una opción es distractor.</td></tr>
+<tr><td><code>2024·MedVet·53</code></td><td>Definiciones del Reglamento europeo de medicamentos veterinarios (fórmula magistral, principio activo, excipiente)</td><td><b>21</b></td><td><span class="tag gap">POR CONFIRMAR</span> el modelo del 21 no contiene la definición de fórmula magistral veterinaria; se reporta.</td></tr>
+<tr><td><code>2024·MedVet·128</code></td><td>Limitación de la salida del territorio nacional de medicamentos veterinarios por problemas de suministro</td><td><b>77</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 77 desarrolla la retención de exportaciones por desabastecimiento.</td></tr>
+<tr><td><code>2022·ProdSan·93</code></td><td>Órgano coordinador de la Red de Alerta Nacional de Productos Cosméticos</td><td><b>99</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 99 nombra a la AEMPS como órgano coordinador.</td></tr>
+<tr><td><code>2023·EvalSust·63</code> · <code>2024·EvalSust·68</code></td><td>Organismo de respuesta sanitaria de urgencia del Reglamento de clasificación y etiquetado; proyectos de control del Reglamento de sustancias químicas</td><td><b>97</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 97 desarrolla la respuesta sanitaria en caso de urgencia y el organismo español designado.</td></tr>
+<tr><td><code>2023·FV·75</code></td><td>Medidas reguladoras proporcionadas ante un riesgo identificado aceptable en ciertas condiciones</td><td><b>57</b> / <b>59</b></td><td><span class="tag core">CUBIERTA</span> el modelo del 59 desarrolla el plan de gestión de riesgos y sus medidas.</td></tr>
+<tr><td><code>2024·FV·76</code></td><td>Errores de medicación y su tratamiento en farmacovigilancia</td><td><b>57</b></td><td><span class="tag gap">LAGUNA</span> el modelo del 57 no trata los errores de medicación.</td></tr>
+<tr><td><code>2024·Insp·69</code> · <code>2022A·Insp·100</code> · <code></code> </td><td>Convenio y Programa de Cooperación de Inspección Farmacéutica: naturaleza, adhesión, decisiones</td><td><b>68</b></td><td><span class="tag gap">LAGUNA</span> el modelo del 68 no menciona el esquema de cooperación de inspección farmacéutica.</td></tr>
+<tr><td><code>2024·Insp·75</code> · <code></code> </td><td>Normas de correcta elaboración y control de calidad de fórmulas magistrales y preparados oficinales</td><td>—</td><td><span class="tag desc">SIN DUEÑO</span> el temario vigente no tiene tema de formulación magistral; se reporta y no se adopta.</td></tr>
+<tr><td><code></code> </td><td>Órgano ministerial competente en política farmacéutica, financiación y condiciones especiales de prescripción y dispensación en el Sistema Nacional de Salud</td><td><b>4</b> / <b>5</b></td><td><span class="tag desc">SIN MODELO</span> ninguno de los dos temas está elaborado. <b>Aviso:</b> las opciones B y D están vacías en la base por fallo de reconocimiento óptico.</td></tr>
+<tr><td><code></code> </td><td>Reglamento de exportación e importación de productos químicos peligrosos; su relación con el reglamento de precursores</td><td><b>97</b> / <b>100</b></td><td><span class="tag sec">FRONTERA</span> mide el reglamento de productos químicos, no el régimen de fiscalización sanitaria; se descarta.</td></tr>
+</tbody>
+</table>
+<h3>Eje ① · Inspección, control y régimen de intervención</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q101 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con los fabricantes de sustancias incluidas en las listas II, III y IV del Anexo 1 del Real Decreto 2829/1977, de 6 de octubre por el que se regulan las sustancias y preparados medicinales psicotrópicos, así como la fiscalización e inspección de su fabricación, distribución, prescripción y dispensación:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No requieren autorización, pero sí deben estar inscritos en un registro habilitado al efecto</button>
+<button onclick="qz(this)">B) Deben llevar un libro de contabilidad de entrada, salida y existencias de todas las sustancias que elaboren, importen o exporten</button>
+<button onclick="qz(this)">C) Archivarán durante 2 años los vales de entrega de cada una de estas sustancias</button>
+<button onclick="qz(this)">D) Remitirán anualmente, a la autoridad competente, un parte por duplicado especificando, por cada sustancia, los totales de entradas y salidas habidas durante el año así como las existencias</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Es la pregunta más rentable del eje: en cuatro opciones reúne las cuatro obligaciones del fabricante de psicótropos. Vuelve en el EJ4 de 2024.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q101 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Las entidades que fabriquen sustancias psicotrópicas deberán notificar a las autoridades competentes los movimientos de estas sustancias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Mensualmente</button>
+<button onclick="qz(this)">B) Trimestralmente</button>
+<button onclick="qz(this)">C) Semestralmente</button>
+<button data-correct="1" onclick="qz(this)">D) Anualmente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q97 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Las entidades que distribuyan medicamentos estupefacientes deberán notificar a la AEMPS los movimientos de estos medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Anualmente</button>
+<button onclick="qz(this)">B) Cuatrimestralmente</button>
+<button onclick="qz(this)">C) Trimestralmente</button>
+<button data-correct="1" onclick="qz(this)">D) Mensualmente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Contrasta con la anterior: la periodicidad no es la misma para psicótropos que para estupefacientes, ni para el fabricante que para el distribuidor.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q98 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la Orden de 14 de enero de 1981 por la que se desarrolla el Real Decreto 2829/1977, de 6 de octubre, que regula las sustancias y preparados medicinales psicotrópicos y se dictan las normas complementarias de fiscalización para la fabricación, comercio, elaboración y distribución de sustancias psicotrópicas, la investigación con sustancias psicotrópicas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No requiere autorización de la AEMPS</button>
+<button onclick="qz(this)">B) Requiere autorización de la AEMPS solo en el caso de que se lleve a cabo con sustancias psicotrópicas incluidas en la lista I del anexo 1 del Real Decreto 2829/1977, de 6 de octubre</button>
+<button data-correct="1" onclick="qz(this)">C) Requiere autorización de la AEMPS cuando se lleve a cabo con cualquiera de las sustancias psicotrópicas incluidas en las listas I, II, III y IV del anexo 1 del Real Decreto 2829/1977, de 6 de octubre</button>
+<button onclick="qz(this)">D) Requiere que el centro de investigación informe a la AEMPS de su proyecto de investigación para justificar la necesidad de emplear estas sustancias</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q100 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la inspección y el control de medicamentos y sustancias estupefacientes, descrito en la Ley 17/1967, de 8 de abril, por la que se actualizan las normas vigentes sobre estupefacientes y adaptándolas a lo establecido en el convenio de 1961 de las Naciones Unidas:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Solo requieren autorización las importaciones y exportaciones de estupefacientes procedentes de o con destino a terceros países</button>
+<button onclick="qz(this)">B) Las importaciones de las materias primas opio y adormidera solo se pueden llevar a cabo, previa autorización, por las fábricas autorizadas para su transformación</button>
+<button onclick="qz(this)">C) A través de botiquines solo se podrán facilitar preparados a base de estupefacientes, que les hayan sido suministrados por las oficinas de farmacia de las que dependan</button>
+<button onclick="qz(this)">D) Deben establecerse controles para evitar cualquier posibilidad de sustracción o de dedicación a usos indebidos de sustancias estupefacientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La clave está en el «solo» de la opción A: la ley exige autorización en todo caso, sin distinguir el origen o el destino.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q96 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Conforme a la Ley 17/1967, de 8 de abril, por la que se actualizan las normas vigentes sobre estupefacientes y adaptándolas a lo establecido en el convenio del 1961 de las Naciones Unidas, la fijación de los precios interiores de compra y venta de materia prima elaborada es competencia de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Delegación del Gobierno para el Plan Nacional Sobre Drogas</button>
+<button data-correct="1" onclick="qz(this)">B) El Servicio de Control de Estupefacientes</button>
+<button onclick="qz(this)">C) El Instituto Nacional de Toxicología y Ciencias Forenses</button>
+<button onclick="qz(this)">D) El Instituto Nacional de Consumo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q100 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La prueba de la sal de azul sólido B se utiliza para el ensayo presuntivo de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Heroína</button>
+<button onclick="qz(this)">B) Cocaína</button>
+<button onclick="qz(this)">C) Opio en bruto</button>
+<button data-correct="1" onclick="qz(this)">D) Cannabis H-16</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Análisis de drogas del tráfico ilícito: función de los laboratorios de las Áreas de Sanidad y, por tanto, materia de este tema aunque el modelo no la desarrolle todavía.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q103 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes métodos de muestreo incluidos en las directrices sobre muestreo representativo de drogas de la Oficina de las Naciones Unidas contra la Droga y el Delito NO es un método estadístico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Distribución hipergeométrica</button>
+<button onclick="qz(this)">B) Distribución binomial</button>
+<button onclick="qz(this)">C) Enfoque bayesiano</button>
+<button data-correct="1" onclick="qz(this)">D) Muestreo arbitrario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q103 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el Acuerdo marco de colaboración entre el Consejo General del Poder Judicial, la Fiscalía General del Estado, el Ministerio de Justicia, el Ministerio de Hacienda y Administraciones Públicas, el Ministerio del Interior, y la Agencia estatal «Agencia Española de Medicamentos y Productos Sanitarios» por el que se establece el protocolo a seguir en la aprehensión, análisis, custodia y destrucción de drogas tóxicas, estupefacientes o sustancias psicotrópicas, en la realización de los análisis se seguirá un orden de prelación, siendo de prioridad mayoritaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las causas con preso en las que concurra duda sobre el tipo de droga, cuantía y pureza</button>
+<button data-correct="1" onclick="qz(this)">B) Los juicios rápidos (diligencias urgentes)</button>
+<button onclick="qz(this)">C) Las causas con preso en las que conste la existencia de droga, pero no su cuantía y pureza</button>
+<button onclick="qz(this)">D) Las causas sin preso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q96 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Los fabricantes de sustancias psicotrópicas están obligados a remitir un parte en el que se especifiquen los movimientos de entradas, salidas y existencias de cada sustancia psicotrópica, con una periodicidad:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Anual</button>
+<button onclick="qz(this)">B) Semestral</button>
+<button onclick="qz(this)">C) Trimestral</button>
+<button onclick="qz(this)">D) Mensual</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ② · Condiciones de prescripción y dispensación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q102 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA sobre la receta oficial de estupefacientes para uso humano descrita en el Real Decreto 1675/2012, de 14 de diciembre, por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe incluir la denominación “Receta Oficial de Estupefacientes” excepto si se emite en formato electrónico</button>
+<button data-correct="1" onclick="qz(this)">B) Su uso solo es obligatorio en el ámbito de la asistencia sanitaria pública</button>
+<button onclick="qz(this)">C) En cada receta se podrá prescribir un solo medicamento</button>
+<button onclick="qz(this)">D) Los talonarios de recetas del Sistema Nacional de Salud son de distribución exclusiva, por las administraciones sanitarias, a médicos y odontólogos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q102 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Real Decreto 1675/2012, de 14 de diciembre, por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario, la validez de la receta oficial de estupefacientes para uso humano en soporte papel es de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 7 días naturales contados a partir de la fecha de la prescripción</button>
+<button data-correct="1" onclick="qz(this)">B) 10 días naturales contados a partir de la fecha de la prescripción</button>
+<button onclick="qz(this)">C) 15 días naturales contados a partir de la fecha de la prescripción</button>
+<button onclick="qz(this)">D) 30 días naturales contados a partir de la fecha de la prescripción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q99 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La prescripción formulada en una receta oficial de estupefacientes para uso humano podrá amparar como máximo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La medicación precisa para 15 días de tratamiento y sin superar un total de un envase</button>
+<button onclick="qz(this)">B) La medicación precisa para un mes de tratamiento y sin superar un total de dos envases</button>
+<button onclick="qz(this)">C) La medicación precisa para tres meses de tratamiento y sin superar un total de tres envases</button>
+<button data-correct="1" onclick="qz(this)">D) La medicación precisa para tres meses de tratamiento y sin superar un total de cuatro envases</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q98 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Se entiende por vale de estupefacientes, el documento de carácter sanitario normalizado y obligatorio mediante el cual:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los médicos, odontólogos y veterinarios, prescriben medicamentos que contienen sustancias estupefacientes incluidas en la Lista I de la Convención Única de 1961 sobre Estupefacientes</button>
+<button data-correct="1" onclick="qz(this)">B) Las oficinas y servicios de farmacia, almacenes de distribución y laboratorios farmacéuticos adquieren las sustancias y medicamentos estupefacientes precisos para el desempeño de la actividad que tienen autorizada</button>
+<button onclick="qz(this)">C) Los médicos de los centros hospitalarios solicitan, a sus servicios de farmacia hospitalaria y para sus pacientes ingresados, medicamentos que contienen sustancias estupefacientes incluidas en la Lista I de la Convención Única de 1961 sobre Estupefacientes</button>
+<button onclick="qz(this)">D) Los médicos solicitan a las oficinas de farmacia y para sus pacientes, medicamentos incluidos en el anexo de la resolución de venta directa a profesionales sanitarios y que contienen sustancias estupefacientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Vale y receta oficial operan en planos distintos: el vale abastece a la entidad autorizada; la receta prescribe al paciente. La opción C describe la orden de dispensación intrahospitalaria.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q100 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Los medicamentos estupefacientes, únicamente, pueden ser prescritos por:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Médicos</button>
+<button onclick="qz(this)">B) Médicos y veterinarios</button>
+<button data-correct="1" onclick="qz(this)">C) Médicos, veterinarios y odontólogos</button>
+<button onclick="qz(this)">D) Médicos, veterinarios, odontólogos y podólogos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q73 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos veterinarios estupefacientes, indique cuál de estos enunciados es VERDADERO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En cada receta de estupefacientes se podrá prescribir más de un medicamento y para más de un animal</button>
+<button data-correct="1" onclick="qz(this)">B) Su prescripción requiere de la emisión de una receta oficial de estupefacientes</button>
+<button onclick="qz(this)">C) Los medicamentos veterinarios estupefacientes se pueden dispensar en los establecimientos comerciales detallistas</button>
+<button onclick="qz(this)">D) En la receta de estupefacientes se prescribirán los medicamentos veterinarios que contengan una sustancia de las Listas II o III de la Convención Única de 1961 sobre Estupefacientes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q65 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos veterinarios estupefacientes, cuál de estas opciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) En la receta específica de estupefacientes deben prescribirse únicamente los medicamentos veterinarios que contengan una sustancia de la Lista I de la Convención Única de 1961 sobre Estupefacientes</button>
+<button onclick="qz(this)">B) En la receta específica de estupefacientes deben prescribirse los medicamentos veterinarios que contengan una sustancia de la Lista II de la Convención Única de 1961 sobre Estupefacientes</button>
+<button onclick="qz(this)">C) En la receta específica de estupefacientes deben prescribirse los medicamentos veterinarios que contengan una sustancia de la Lista III de la Convención Única de 1961 sobre Estupefacientes</button>
+<button onclick="qz(this)">D) Los medicamentos veterinarios estupefacientes se pueden dispensar en los establecimientos comerciales detallistas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q73 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La validez de la receta oficial de estupefacientes a efectos de dispensación por las oficinas de farmacia es de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Quince días contados a partir de la fecha de prescripción</button>
+<button onclick="qz(this)">B) Un mes contado a partir de la fecha de prescripción</button>
+<button data-correct="1" onclick="qz(this)">C) Diez días contados a partir de la fecha de prescripción</button>
+<button onclick="qz(this)">D) Tres meses contados a partir de la fecha de prescripción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q74 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las recetas de estupefacientes de uso veterinario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En cada receta solamente se podrá prescribir hasta cuatro medicamentos para un único animal</button>
+<button onclick="qz(this)">B) La prescripción realizada en una receta de estupefacientes de uso veterinario podrá amparar, como máximo, la medicación precisa para cuatro meses de tratamiento</button>
+<button data-correct="1" onclick="qz(this)">C) El veterinario prescriptor consignará el número de unidades posológicas para el tratamiento diario anotando en letra el número total de envases que se prescriben, firmando y fechando la receta</button>
+<button onclick="qz(this)">D) El veterinario conservará la copia correspondiente de las recetas durante diez años a disposición de las autoridades competentes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La copia se conserva <b>cinco</b> años, no diez.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica · Q126 <span class="tag core">EJE ②</span> <span class="tag sec">FRONTERA</span></div>
+<div class="quiz-q">El símbolo punto negro que aparece en la cara principal del etiquetado de algunos medicamentos hace referencia a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Medicamento que contiene sustancias psicótropas incluidas en el anexo I del RD 2829/1977</button>
+<button onclick="qz(this)">B) Medicamento que contiene sustancias psicótropas incluidas en el anexo II del RD 2829/1977</button>
+<button data-correct="1" onclick="qz(this)">C) Medicamento con receta oficial de estupefacientes de la lista I anexa a la Convención Única de 1961</button>
+<button onclick="qz(this)">D) Medicamentos sujetos a prescripción médica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov"><b>Frontera con el tema 27.</b> La tabla de símbolos del etiquetado pertenece al tema de información de medicamentos; lo que aquí se mide, sin embargo, es el umbral de la Lista I, propio de este tema. Se conserva por su valor de repaso y se marca la frontera.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q69 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos veterinarios estupefacientes, cuál de estas opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tienen su propio modelo de receta exclusivo</button>
+<button onclick="qz(this)">B) Se venden exclusivamente en oficinas de farmacia</button>
+<button onclick="qz(this)">C) Las recetas de medicamentos veterinarios estupefacientes no se emplean para prescribir medicamentos veterinarios psicotrópicos</button>
+<button data-correct="1" onclick="qz(this)">D) Las recetas de estupefacientes las edita el propio veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q84 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Los medicamentos veterinarios que contienen sustancias estupefacientes de la lista I de la Convención Única de 1961 sobre Estupefacientes se dispensan en:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Oficinas de farmacia</button>
+<button onclick="qz(this)">B) Comercios detallistas</button>
+<button onclick="qz(this)">C) Agrupaciones ganaderas</button>
+<button onclick="qz(this)">D) Cooperativas ganaderas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q81 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El siguiente criterio NO es condicionante para clasificar al medicamento como sujeto a prescripción médica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Presentar un peligro, directa o indirectamente, incluso en condiciones normales de uso</button>
+<button onclick="qz(this)">B) Uso frecuente en condiciones anormales de utilización, que puedan suponer, directa o indirectamente, un peligro para la salud</button>
+<button data-correct="1" onclick="qz(this)">C) Precio elevado</button>
+<button onclick="qz(this)">D) Administración por vía parenteral, salvo casos excepcionales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Organismos nacionales e internacionales</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q104 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes funciones corresponde a la Junta Internacional de Fiscalización de Estupefacientes (JIFE):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Luchar contra el tráfico de drogas y el crimen internacional</button>
+<button onclick="qz(this)">B) Proporcionar a los Estados Miembros información a nivel europeo sobre el fenómeno de las drogas y las toxicomanías</button>
+<button onclick="qz(this)">C) Tomar decisiones en políticas de fiscalización de drogas</button>
+<button data-correct="1" onclick="qz(this)">D) Asegurar el cumplimiento de los tratados internacionales relativos a estupefacientes y psicótropos por parte de los Estados Miembros</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Las tres opciones falsas describen, por orden, a la Oficina contra la Droga y el Delito, a la agencia europea sobre drogas y a la Comisión de Estupefacientes: la pregunta se responde con el reparto de papeles ejecuta / informa / decide / vigila.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q104 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la Junta Internacional de Fiscalización de Estupefacientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Está integrada por trece miembros elegidos por el Consejo Económico y Social</button>
+<button onclick="qz(this)">B) Es un órgano independiente y cuasi judicial</button>
+<button onclick="qz(this)">C) Diez miembros son elegidos de una lista de candidatos propuestos por los gobiernos</button>
+<button data-correct="1" onclick="qz(this)">D) Los miembros ejercen sus funciones como representantes de los gobiernos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Trece miembros: tres de una lista propuesta por la Organización Mundial de la Salud y diez de listas de los gobiernos, pero todos a título personal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q101 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes afirmaciones sobre la Comisión de Estupefacientes es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se reúne anualmente para examinar y adoptar una serie de decisiones y resoluciones</button>
+<button data-correct="1" onclick="qz(this)">B) Se compone de todos los países firmantes de los tratados de fiscalización internacional de drogas</button>
+<button onclick="qz(this)">C) Es el órgano rector de la Oficina de las Naciones Unidas contra la Droga y el Delito</button>
+<button onclick="qz(this)">D) Tiene el mandato de decidir sobre el alcance de la fiscalización de sustancias bajo los tres tratados de fiscalización internacional de drogas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q106 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes actividades NO corresponde a los Servicios de Inspección Farmacéutica y Control de Drogas de las Áreas y Dependencias de Sanidad y Política Social de las Delegaciones y Subdelegaciones del Gobierno:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La gestión y análisis de drogas procedentes del tráfico ilícito</button>
+<button data-correct="1" onclick="qz(this)">B) Actuar como centro de referencia en materias propias de su actividad en relación con otros organismos nacionales y extranjeros</button>
+<button onclick="qz(this)">C) El control sanitario en frontera</button>
+<button onclick="qz(this)">D) Realizar inspecciones para la verificación de las condiciones de fabricación e importación de productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q106 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el Comité de Coordinación de Servicios Farmacéuticos Periféricos regulado a través del Real Decreto 1275/2011, de 16 de septiembre, por el que se crea la Agencia estatal "Agencia Española de Medicamentos y Productos Sanitarios" y se aprueba su Estatuto:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El presidente será elegido por un periodo máximo de 2 años, siendo este improrrogable</button>
+<button onclick="qz(this)">B) El vicepresidente será elegido por un periodo máximo de 2 años, si bien excepcionalmente y cuando no se presente otro candidato, este cargo puede ocuparse de forma consecutiva por un periodo máximo de 3 años</button>
+<button data-correct="1" onclick="qz(this)">C) Una de sus funciones es la de conocer y analizar los documentos e informes procedentes de los Organismos Internacionales, en material de medicamentos, productos sanitarios, cosméticos y productos de higiene personal</button>
+<button onclick="qz(this)">D) Presentará, con una frecuencia bienal, una memoria de sus actividades</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q98 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el marco de estos tratados internacionales, señale cuál de las siguientes funciones corresponde a la Comisión de Estupefacientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Elaborar dictámenes científicos para emitir recomendaciones en cuanto a la fiscalización de estupefacientes, sustancias psicotrópicas y precursores químicos sujetos a fiscalización internacional</button>
+<button data-correct="1" onclick="qz(this)">B) Decidir aplicar o modificar el nivel de fiscalización de estupefacientes, sustancias psicotrópicas y precursores químicos sujetos a fiscalización internacional</button>
+<button onclick="qz(this)">C) Vigilar la aplicación por parte de los Gobiernos de los tratados de fiscalización internacional de drogas</button>
+<button onclick="qz(this)">D) Análisis cualitativos y cuantitativos de sustancias estupefacientes y psicotrópicas decomisadas en tráfico ilícito</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q95 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La lista IV anexa a la Convención Única de 1961 sobre Estupefacientes incluye:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sustancias estupefacientes sometidas a rigurosas medidas de control y fiscalización en la producción, fabricación, tránsito, la importación, exportación, comercialización, almacenamiento y la distribución de las materias primas estupefacientes</button>
+<button onclick="qz(this)">B) Sustancias estupefacientes sujetas a las mismas medidas de fiscalización que los estupefacientes de la lista I, salvo algunas medidas respecto del comercio al por menor</button>
+<button onclick="qz(this)">C) Preparados con estupefacientes incluidos en la lista II cuyo contenido/unidad de dosificación es igual o inferior a una cantidad determinada</button>
+<button data-correct="1" onclick="qz(this)">D) Sustancias prohibidas que, en consecuencia, no podrán ser objeto de producción, fabricación, tráfico, posesión o uso, con excepción de las cantidades necesarias para la investigación médica y científica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ④ · Plan Nacional sobre Drogas y Sistema Español de Alerta Temprana</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q102 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El punto nodal de la Red del Sistema Español de Alerta Temprana (SEAT) es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La AEMPS junto con la Delegación del Gobierno para el Plan Nacional sobre Drogas</button>
+<button onclick="qz(this)">B) El Centro de Control de Alertas y Emergencias Sanitarias junto con el Centro Nacional de Epidemiología</button>
+<button data-correct="1" onclick="qz(this)">C) El Observatorio Español de las Drogas y las Adicciones junto con el Centro de Inteligencia contra el Terrorismo y el Crimen Organizado</button>
+<button onclick="qz(this)">D) El Instituto Nacional de Toxicología y Ciencias Forenses junto con el Instituto de Toxicología de la Defensa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q105 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En España el punto focal nacional del Sistema Europeo de Alerta Temprana es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El Observatorio Español de las Drogas y las Adicciones</button>
+<button onclick="qz(this)">B) La Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">C) El Instituto Nacional de Toxicología y Ciencias Forenses</button>
+<button onclick="qz(this)">D) El Centro del Control de Alertas y Emergencias Sanitarias</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Punto focal (hacia Europa) y punto nodal (dentro de la red española) se preguntan en años consecutivos y se confunden con facilidad: el Observatorio es las dos cosas, pero el punto nodal lo comparte con el centro de inteligencia contra el crimen organizado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Parte común (todas las áreas) · Q38 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La Delegación del Gobierno para el Plan Nacional sobre Drogas tiene rango de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Subsecretaría</button>
+<button data-correct="1" onclick="qz(this)">B) Dirección General</button>
+<button onclick="qz(this)">C) Subdirección General</button>
+<button onclick="qz(this)">D) Secretaría General</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cayó en la <b>parte común</b> de 2023, idéntica en las ocho áreas: el extractor por tema no la devuelve, y solo aparece con el barrido por ámbito.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q105 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el Plan de Acción sobre Adicciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se desarrolla en torno a tres ejes de actuación</button>
+<button onclick="qz(this)">B) Es elaborado por la AEMPS</button>
+<button onclick="qz(this)">C) Establece los objetivos que se desarrollarán mediante la Estrategia Nacional Sobre Adicciones</button>
+<button data-correct="1" onclick="qz(this)">D) Tiene una vigencia de cuatro años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La relación va al revés que en la opción C: la Estrategia fija los objetivos y el Plan de Acción los despliega.</div>
+</div>
+
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2023 · Inspección y Control · Q106</div>
+<div class="quiz-q">¿Cuál de las siguientes actividades NO corresponde a los Servicios de Inspección Farmacéutica y Control de Drogas de las Áreas y Dependencias de Sanidad y Política Social de las Delegaciones y Subdelegaciones del Gobierno?</div>
+<div class="quiz-opts">
+<button data-correct="0" onclick="qz(this,0)">A) La gestión y análisis de drogas procedentes del tráfico ilícito</button>
+<button data-correct="1" onclick="qz(this,1)">B) Actuar como centro de referencia en materias propias de su actividad en relación con otros organismos nacionales y extranjeros</button>
+<button data-correct="0" onclick="qz(this,0)">C) El control sanitario en frontera</button>
+<button data-correct="0" onclick="qz(this,0)">D) Realizar inspecciones para la verificación de las condiciones de fabricación e importación de productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2022 · Inspección y Control · Q101</div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones sobre la Comisión de Estupefacientes es FALSA?</div>
+<div class="quiz-opts">
+<button data-correct="0" onclick="qz(this,0)">A) Se reúne anualmente para examinar y adoptar una serie de decisiones y resoluciones</button>
+<button data-correct="1" onclick="qz(this,1)">B) Se compone de todos los países firmantes de los tratados de fiscalización internacional de drogas</button>
+<button data-correct="0" onclick="qz(this,0)">C) Es el órgano rector de la Oficina de las Naciones Unidas contra la Droga y el Delito</button>
+<button data-correct="0" onclick="qz(this,0)">D) Tiene el mandato de decidir sobre el alcance de la fiscalización de sustancias bajo los tres tratados de fiscalización internacional de drogas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El caso práctico del área de <b>Inspección y control de medicamentos</b> es un <b>caso integrado</b>: se recorre un incidente de calidad completo —alerta, retirada, inspección de normas de correcta fabricación, clasificación de deficiencias, acciones correctoras, farmacovigilancia, suministro—. El Tema 78 no ocupa el caso entero: entra cuando el medicamento del supuesto <b>es un estupefaciente o un psicótropo</b>, y entonces se pregunta por el <b>régimen especial de intervención</b> que se le suma al régimen general.</p>
+<table>
+<thead><tr><th>Año · supuesto</th><th>Sub-preguntas que tocan el Tema 78</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · medicamento <b>estupefaciente</b> 100 mL solución inyectable con partículas visibles; fabricante del medicamento y del principio activo en España; titular en Bélgica</td><td><b>P6</b> (trámites para adquirir el principio activo estupefaciente) y <b>P10</b> (obligaciones de notificación ante la AEMPS y destrucción) de lleno; <b>P5</b> (trámites del fabricante del principio activo) y <b>P7</b> (permiso para enviar el medicamento a Francia) en su <i>parte estupefaciente</i>.</td><td>①②</td></tr>
+<tr><td><b>2023</b> · inspección de buenas prácticas clínicas y de normas de correcta fabricación; muestras reglamentarias de amoxicilina</td><td><b>Ninguna.</b> Las diez sub-preguntas se reparten entre inspección de ensayos clínicos, normas de correcta fabricación, muestras reglamentarias y actuaciones de mercado. Ni el supuesto ni las preguntas mencionan sustancias fiscalizadas.</td><td>—</td></tr>
+<tr><td><b>2024</b> · Anxioclin, medicamento <b>psicótropo</b> inyectable de uso hospitalario; fallo en la simulación del proceso aséptico y problema de suministro; nueva planta pendiente de autorización</td><td><b>P10</b> de lleno: clasificar la deficiencia consistente en la ausencia de procedimiento sobre control y registro de existencias y trámites ante la autoridad sanitaria, y describir el contenido de ese procedimiento conforme al Real Decreto 2829/1977. El resto del caso (esterilidad, retirada, suministro, autorización de la planta) pertenece a otros temas.</td><td>①</td></tr>
+</tbody>
+</table>
+<p class="legend">Lectura de la serie: el tema aparece en <b>dos de las tres convocatorias</b> y siempre por la misma vía —la naturaleza fiscalizada de la sustancia— y siempre en las <b>últimas sub-preguntas</b>, las de menor tiempo restante. Conviene tenerlo automatizado.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales. Cada respuesta cita, al pie, la norma habilitante.</p>
+<div class="case-head">
+<h3>Caso 2022 — medicamento estupefaciente inyectable con partículas visibles</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Francia emite por la red de alerta rápida una alerta de calidad de un <b>medicamento estupefaciente</b> en solución inyectable de 100 mL, comercializado y distribuido en España, por partículas visibles de 500–700 μm generadas en la fabricación. Dos lotes distribuidos en España proceden del <b>mismo granel</b>. El <b>único fabricante del medicamento para toda Europa</b> está en España, autorizado como laboratorio farmacéutico fabricante e importador, con certificado de normas de correcta fabricación para estériles de preparación aséptica. El <b>fabricante del principio activo estupefaciente</b> también está en España. El titular de la autorización de comercialización está en Bélgica. Se gira visita de inspección y se detectan deficiencias de inspección visual y de control de materiales de partida.</div>
+<div class="ans"><h4>P5 · Trámites del fabricante del principio activo ante la AEMPS</h4>
+<p>El fabricante cumple dos regímenes a la vez. Como fabricante de un <b>principio activo</b>, le basta la <b>inscripción en un registro</b>. Solo necesitaría autorización como laboratorio farmacéutico si el principio activo fuera estéril o de origen biológico. Como fabricante de un <b>estupefaciente</b>, necesita además una <b>autorización específica</b> de fabricación, y la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) interviene toda su producción.</p>
+<p><b>Régimen general: inscripción en el registro de principios activos</b></p>
+<ol>
+<li><b>Inscripción:</b> se inscribe en el Registro Unificado de Empresas de Sustancias Activas (RUESA) de la AEMPS. Para ello notifica por vía telemática el inicio de la actividad, con el cuestionario oficial, al menos sesenta días antes de la fecha prevista.</li>
+<li><b>Posible inspección previa:</b> la AEMPS, según una evaluación de riesgos, puede decidir inspeccionar. Si lo comunica dentro de esos sesenta días, la empresa espera a la visita y al certificado. Si no lo comunica, puede empezar.</li>
+<li><b>Declaración anual y cambios:</b> antes del 31 de enero de cada año declara por vía telemática las actividades del año anterior. Notifica de inmediato cualquier cambio que pueda repercutir en la calidad o la seguridad. La AEMPS consigna el registro en la base de datos de la Unión.</li>
+<li><b>Normas de correcta fabricación:</b> cumple las normas de correcta fabricación de principios activos. La AEMPS lo comprueba con inspecciones de frecuencia adecuada al riesgo. Si es conforme, expide el certificado en los noventa días siguientes a la visita. Ese certificado no exime al fabricante del medicamento de asegurarse por sí mismo del cumplimiento de su proveedor.</li>
+</ol>
+<p><b>Régimen específico: fabricante de estupefacientes</b></p>
+<ol>
+<li><b>Autorización de fabricación:</b> necesita autorización de fabricación de sustancias activas estupefacientes. En España solo pueden fabricar estupefacientes los fabricantes autorizados, como exige la Convención Única de 1961 sobre Estupefacientes.</li>
+<li><b>Cantidades por período:</b> el Área de Estupefacientes y Psicótropos de la AEMPS le fija las cantidades y clases de productos que puede obtener en cada período. También fiscaliza los locales y todas las fases de la fabricación.</li>
+<li><b>Materia prima:</b> el Área estudia y aprueba sus compras de materia prima a los países productores. Si la importa, necesita además autorización de importación.</li>
+<li><b>Entrega de la producción:</b> entrega al Área las cantidades que esta le fija, y el Área las comercializa en exclusiva.</li>
+<li><b>Libro de contabilidad de estupefacientes:</b> lo lleva autorizado por la administración sanitaria competente y al día, con folios propios para cada sustancia.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (exención de autorización, registro, notificación previa, declaración anual, inspecciones y certificado, obligación del laboratorio respecto de sus proveedores); página de la AEMPS sobre el Registro Unificado de Empresas de Sustancias Activas; Reglamento Delegado sobre los principios y directrices de las prácticas correctas de fabricación de principios activos y Parte II de la Guía de Normas de Correcta Fabricación; página del Plan Nacional sobre Drogas sobre la regulación del cannabis en España (autorización de fabricación de sustancias activas estupefacientes); Ley por la que se actualizan las normas vigentes sobre estupefacientes (fabricantes autorizados, cantidades, materia prima, importación, entrega de la producción y fiscalización); Convención Única de 1961 sobre Estupefacientes; página de la AEMPS sobre estupefacientes y psicótropos (funciones del Área); Real Decreto por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario (libro de contabilidad).</div></div>
+<div class="ans"><h4>P6 · Trámites del fabricante del medicamento para adquirir el principio activo estupefaciente</h4>
+<p>El laboratorio compra la sustancia a un proveedor autorizado y documenta cada pedido con un <b>vale de estupefacientes</b>. Si la pide a la cámara de la AEMPS, presenta además una solicitud de <b>concesión</b>.</p>
+<ol>
+<li><b>Proveedor autorizado:</b> solo puede suministrarle quien esté autorizado, porque el almacenamiento, el transporte y la distribución de estupefacientes están sometidos a intervención estatal. El Área de Estupefacientes y Psicótropos de la AEMPS guarda sustancias activas estupefacientes en una cámara y abastece a las entidades autorizadas que las solicitan.</li>
+<li><b>Solicitud de concesión:</b> para abastecerse en esa cámara, el laboratorio presenta la solicitud en la aplicación LABOFAR. Indica, por cada sustancia, el tipo de envase, el número de envases y el motivo. La AEMPS emite un documento de concesión.</li>
+<li><b>Talonario de vales:</b> el laboratorio lo pide al órgano competente de su comunidad autónoma, que lo entrega gratuitamente. Cada talonario trae cien vales con numeración única. Al recibirlo, el farmacéutico responsable firma la hoja de diligencia de entrega y recibo.</li>
+<li><b>Cumplimentación:</b> el laboratorio rellena el vale con el estupefaciente, la cantidad y el proveedor. El farmacéutico lo fecha, lo firma y lo sella. Cada vale sirve para una sola sustancia activa y, en medicamentos, para un solo tamaño de envase.</li>
+<li><b>Entrega al proveedor:</b> el vale se separa de su matriz por una línea de trepado. La matriz queda en el talonario del laboratorio y el vale llega al proveedor con el pedido.</li>
+<li><b>Anotación en los libros:</b> el laboratorio anota la entrada en su <b>libro de contabilidad de estupefacientes</b> y el proveedor anota la salida en el suyo. Los dos asientos llevan el número del vale.</li>
+<li><b>Conservación:</b> la norma española de recetas y vales de estupefacientes no fija un plazo para guardar los vales. La Convención Única de 1961 obliga a conservar al menos dos años los registros de cada adquisición. Ninguna norma localizada exige remitir los vales a la AEMPS.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario —definición de vale de estupefacientes, entrega gratuita por la comunidad autónoma, libro de contabilidad y anexo de criterios básicos y especificaciones técnicas de los vales—; Orden por la que se modifican los anexos de ese Real Decreto (modelos de hoja de diligencia de entrega y recibo y de vale); Ley por la que se actualizan las normas vigentes sobre estupefacientes; Real Decreto sobre distribución de medicamentos de uso humano; guía de la AEMPS para la solicitud de concesión de sustancias activas estupefacientes; Convención Única de 1961 sobre Estupefacientes (conservación de registros).</div></div>
+<div class="ans"><h4>P7 · ¿Necesita permiso el fabricante para enviar el medicamento a Francia?</h4>
+<p><b>Sí.</b> Entre Estados miembros los medicamentos circulan libremente, pero este medicamento es un <b>estupefaciente</b>. Su envío a Francia necesita autorización previa de la AEMPS, un certificado de importación francés y control sanitario a la salida. El Tratado admite estas restricciones porque protegen la salud.</p>
+<p><b>Régimen del estupefaciente</b></p>
+<ol>
+<li><b>Autorización previa española:</b> los estupefacientes que se destinan a otros Estados miembros necesitan autorización previa de la autoridad sanitaria y control aduanero. La ley de estupefacientes somete a autorización toda exportación. La expide el Área de Estupefacientes y Psicótropos de la AEMPS, y la ley de medicamentos fija una tasa propia para autorizar la exportación de medicamentos estupefacientes, también a países de la Unión.</li>
+<li><b>Una autorización por envío:</b> la Convención Única de 1961 sobre Estupefacientes exige una autorización distinta para cada exportación. En ella constan el estupefaciente con su denominación común internacional, la cantidad, el exportador, el importador y el plazo de la operación.</li>
+<li><b>Certificado de importación francés:</b> la autorización española solo se concede si el laboratorio presenta el certificado de importación expedido por la autoridad francesa. Una copia de la autorización viaja con el envío, y Francia la devuelve anotada con la cantidad realmente recibida.</li>
+<li><b>Permiso sanitario y control a la salida:</b> la mercancía se presenta en aduana con el permiso sanitario de salida. Los inspectores farmacéuticos la controlan y certifican al dorso del permiso que coincide con lo autorizado. Es un control sistemático, también en el tráfico intracomunitario, que se documenta con el documento oficial de inspección farmacéutica de exportación.</li>
+</ol>
+<p><b>Lo que sigue aplicándose del régimen general</b></p>
+<ul>
+<li><b>Sin autorización de distribución:</b> la autorización de fabricación incluye la de distribuir al por mayor los propios medicamentos.</li>
+<li><b>Autorización en Francia:</b> ningún medicamento se comercializa en un Estado miembro sin autorización de comercialización. El enunciado la da por existente.</li>
+<li><b>Destinatario legal:</b> solo se envía a quien esté autorizado en Francia para distribuir o dispensar. El director técnico comprueba que lo está.</li>
+<li><b>Sin nuevo análisis:</b> el lote certificado en España entra en Francia sin nuevos controles si lleva el informe de control firmado por la persona cualificada.</li>
+<li><b>Sin notificación previa de envío:</b> la circular de la AEMPS sobre envíos a otros Estados miembros excluye los estupefacientes, que siguen su régimen propio.</li>
+</ul>
+<p><b>En el contexto de la alerta</b>, la persona cualificada no puede certificar ni mantener liberado un lote cuya conformidad está en cuestión, de modo que los lotes afectados no se expiden mientras no se resuelva el defecto.</p>
+<div class="fund"><b>Fundamento:</b> Convención Única de 1961 sobre Estupefacientes (autorización por operación y certificado de importación); Ley por la que se actualizan las normas vigentes sobre estupefacientes (autorización de toda exportación); Real Decreto por el que se somete a ciertas restricciones la circulación de los productos psicotrópicos y estupefacientes (autorización previa, permiso sanitario y certificación de la inspección); Orden por la que se establecen las modalidades de control sanitario a productos de comercio exterior destinados a uso y consumo humano (control sistemático y documento oficial de exportación); texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (tasa de la autorización de exportación de estupefacientes); página de la AEMPS sobre estupefacientes y psicótropos (comercio exterior); Tratado de Funcionamiento de la Unión Europea (excepción de protección de la salud); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (autorización de comercialización, distribución por el fabricante, destinatarios admisibles y exención de controles); Guía de Normas de Correcta Fabricación, Anexo 16 (informe de control y liberación de lotes); Real Decreto de distribución de medicamentos de uso humano (fabricante que distribuye lo suyo y verificación de clientes); Circular de la AEMPS sobre notificación previa de envíos de medicamentos a otros Estados miembros (exclusión de los estupefacientes).</div></div>
+<div class="ans"><h4>P10 · Obligaciones de notificación ante la AEMPS y destrucción de los estupefacientes</h4>
+<p><b>Obligaciones de notificación, comunes a los dos fabricantes:</b></p>
+<ul>
+<li><b>Libro de contabilidad de estupefacientes.</b> Toda entidad que fabrique, distribuya o dispense sustancias o medicamentos estupefacientes debe disponer de él y anotar <b>todos los movimientos</b>, manteniéndolo actualizado. Puede llevarse en papel o en soporte electrónico y ha de estar <b>autorizado por la administración sanitaria competente</b>. Se dedican uno o varios folios a cada sustancia o medicamento para poder hacer balance en cualquier momento, y cada asiento remite al número de receta, orden de dispensación o vale que lo ampara.</li>
+<li><b>Registros, partes periódicos e inspecciones.</b> La autoridad de control conoce en todo momento las existencias y los consumos de laboratorios preparadores, almacenes, oficinas de farmacia, botiquines y centros asistenciales por medio de <span class="hl">registros, partes periódicos e inspecciones</span>, e impide la acumulación de cantidades superiores a las necesarias para el funcionamiento normal. La falta, la impuntualidad o la inexactitud de esos registros y partes es por sí misma una infracción.</li>
+<li><b>Previsiones y estadísticas internacionales.</b> Los datos de los fabricantes alimentan las previsiones y estadísticas que España remite a la Junta Internacional de Fiscalización de Estupefacientes.</li>
+<li><b>Régimen paralelo de psicótropos.</b> Si la sustancia estuviera en las listas de psicótropos, el fabricante remitiría además, anualmente y por duplicado, un parte con los totales de entradas y salidas del año y las existencias a 31 de diciembre.</li>
+</ul>
+<p><b>Destrucción.</b> El tramo final del circuito lícito lo ordena el <b>Real Decreto de devolución y destrucción de sustancias estupefacientes y psicotrópicas por las oficinas y servicios de farmacia</b>. Esa norma regula la devolución y la destrucción por las oficinas y los servicios de farmacia, y deja fuera a las demás entidades que adquirieron legalmente las sustancias, que se rigen por su normativa específica. La regla que esa norma dirige al fabricante y al titular de la autorización de comercialización es esta:</p>
+<ul>
+<li>Los <b>laboratorios fabricantes</b> y los <b>titulares de la autorización de comercialización</b> destruyen las sustancias activas y los medicamentos estupefacientes caducados <b>bajo control de los Servicios de Inspección Farmacéutica</b> de las Áreas y Dependencias de Sanidad.</li>
+<li>De la destrucción se levanta <span class="hl">acta en tres ejemplares</span>: uno para la inspección, uno para la empresa y uno para el <b>Área de Estupefacientes y Psicótropos</b> de la Agencia.</li>
+<li>La cantidad destruida se anota como <b>salida en el libro de contabilidad</b>, de modo que el balance siga casando con las existencias físicas, que es lo que la inspección comprueba. La conservación de esos documentos durante <b>cinco años</b> corresponde a la oficina o al servicio de farmacia y a los colegios oficiales de farmacéuticos.</li>
+<li>Si la devolución la hiciera una oficina o un servicio de farmacia, se documenta con <b>vale de estupefacientes</b> —o con vale de psicótropos para las listas II, III y IV— y, en los demás supuestos, destruye la propia farmacia mediante <b>gestor de residuos sanitarios autorizado</b>, con comprobante de recogida y declaración responsable.</li>
+</ul>
+<div class="note"><b>No confundir con el tráfico ilícito.</b> El Acuerdo marco de aprehensión, análisis, custodia y destrucción y la II Guía práctica ordenan la destrucción de <b>alijos incautados</b>, con su plazo de un mes y su resolución judicial motivada. Nada de eso se aplica a las existencias de un fabricante autorizado, que siguen el circuito lícito descrito arriba.</div>
+<div class="fund"><b>Fundamento:</b> Real Decreto por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario (libro de contabilidad de estupefacientes y su autorización); Ley por la que se actualizan las normas vigentes sobre estupefacientes (registros, partes periódicos e inspecciones, límite de acumulación y régimen sancionador); Real Decreto por el que se regulan las sustancias y preparados medicinales psicotrópicos (parte anual); Real Decreto de devolución y destrucción de sustancias estupefacientes y psicotrópicas por las oficinas y servicios de farmacia (control de la inspección, acta en tres ejemplares, gestor de residuos).</div></div>
+<div class="case-head">
+<h3>Caso 2024 — Anxioclin, medicamento psicótropo inyectable</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Anxioclin 20 mg polvo y disolvente para solución inyectable, autorizado por reconocimiento mutuo, de <b>uso hospitalario</b> y <b>psicótropo</b>, indicado en ansiolisis y sedación de urgencia y durante el parto. Tras un fallo en la simulación del proceso aséptico se abre un defecto de calidad y un problema de suministro. El titular presenta una variación para incluir un <b>fabricante alternativo, Pharmavanta, planta nueva pendiente de autorización</b>. En la visita de inspección se detecta, entre otras, <b>la ausencia de un procedimiento en el que se detallen las obligaciones específicas de la compañía en relación con el control y registro de existencias y los trámites a realizar ante la autoridad sanitaria competente</b> conforme al Real Decreto que regula las sustancias y preparados medicinales psicotrópicos. En paralelo, un almacén mayorista notifica la exportación de 150 unidades con destino al Reino Unido.</div>
+<div class="ans"><h4>P10 · Clasificación de la deficiencia y contenido del procedimiento exigible</h4>
+<p><b>Clasificación: deficiencia mayor.</b> No alcanza la categoría de crítica, porque la ausencia del procedimiento no ha producido ni hace probable un producto nocivo para el paciente, ni revela fraude o falsificación. Supera la de otra deficiencia porque no asegura la aplicación efectiva de una medida de control obligatoria sobre una sustancia fiscalizada: sin procedimiento no puede demostrarse la trazabilidad de las existencias. Al tratarse de una planta pendiente de autorización, debe quedar corregida, con un plan de acciones correctoras y plazos, antes de resolver la autorización y emitir el certificado de NCF.</p>
+<p>Contenido que el procedimiento debe recoger:</p>
+<ul>
+<li><b>Autorización e inscripción registral.</b> Quien fabrique sustancias de las listas II, III y IV debe estar autorizado e inscrito, junto con su director técnico, en el registro de los servicios de control de estupefacientes y psicótropos antes de comenzar a fabricar.</li>
+<li><b>Libro de contabilidad.</b> Libro de entradas, salidas y existencias de todas las sustancias que elabore, importe o exporte, con folios numerados correlativamente y los epígrafes del modelo oficial. Se presenta a la inspección farmacéutica antes de usarse, para su diligencia en la contraportada y el sellado de todos los folios.</li>
+<li><b>Doble libro en laboratorio.</b> Un libro de las sustancias y otro de las especialidades que se elaboran con ellas, salvo las declaradas exentas.</li>
+<li><b>Vales de entrega.</b> Solo se entrega a personas o entidades autorizadas, contra vale fechado, uno por sustancia. Los vales se archivan dos años, agrupados por sustancia, de modo que cada asiento de salida case con el vale que lo ampara.</li>
+<li><b>Parte anual.</b> Por duplicado y por conducto de la inspección farmacéutica, con los totales de entradas y salidas del año y las existencias a 31 de diciembre de cada sustancia, dentro del mes de enero siguiente.</li>
+<li><b>Identificación del producto.</b> El símbolo identificativo en la parte superior derecha de cada cara principal del cartonaje y en el prospecto.</li>
+<li><b>Importación y exportación.</b> Las autorizaciones de importación o exportación se archivan con el mismo criterio que los vales. La exportación al Reino Unido del enunciado queda, además, sujeta a control sanitario sistemático a la salida.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S), de clasificación de deficiencias de NCF (deficiencia crítica, mayor y otra) · Real Decreto 824/2010 (la inspección previa comprueba que las instalaciones cumplen las prescripciones legales) · Real Decreto 2829/1977, por el que se regulan las sustancias y preparados medicinales psicotrópicos, así como la fiscalización e inspección de su fabricación, distribución, prescripción y dispensación (autorización y registro de fabricantes, libro de contabilidad y su diligencia, doble libro, vales, parte anual y símbolo) · Orden SPI/2136/2011 (control sanitario sistemático de los psicótropos a la salida).</div></div>
+<div class="note"><b>Nota de calibración EJ4.</b> El tema entra siempre por la misma puerta: <b>identificar que la sustancia está fiscalizada</b> y, a partir de ahí, sumar al régimen general el de intervención. Tres automatismos rinden en las tres convocatorias: vale de estupefacientes para adquirir, libro de contabilidad para registrar, autorización por operación para cruzar una frontera. La clasificación de deficiencias y las acciones correctoras se resuelven con los criterios del tema de normas de correcta fabricación, que aquí se citan como remisión.</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P6:</b> donación a Brasil de propofol, midazolam y dosis de la vacuna.
+</div>
+<div class="ans">
+<h4>P6 · Donación a Brasil de propofol, midazolam y la vacuna: pasos ante el Departamento de Inspección y Control</h4>
+<ol>
+<li><b>Autorización de exportación por donación humanitaria.</b> Se solicita al Departamento de Inspección y Control de Medicamentos a través de Labofar, la sede electrónica o el registro, con la documentación del anexo VIII de la Circular 1/2025. Pueden pedirla laboratorios, entidades de distribución, hospitales, organizaciones no gubernamentales y fundaciones de ayuda humanitaria. El solicitante tramita la exportación.</li>
+<li><b>Requisitos generales.</b>
+<ul>
+<li>Envío sin finalidad comercial y con destinatario en Brasil facultado para dispensar o distribuir.</li>
+<li>Medicamentos autorizados y nunca procedentes de donaciones de particulares.</li>
+<li>Validez, como norma general, superior a 15 meses.</li>
+<li>Etiquetado comprensible para los profesionales del país receptor.</li>
+<li>Cadena de custodia legal y conservación conforme a la ficha técnica.</li>
+</ul></li>
+<li><b>Vacuna.</b> Los termolábiles quedan excluidos como norma general. Se admiten excepcionalmente si el farmacéutico responsable certifica las condiciones de conservación y transporte, aquí la cadena de frío, hasta el destino.</li>
+<li><b>Midazolam.</b> Es un psicótropo de la Lista IV del Convenio de 1971. Los psicótropos también están excluidos como norma general, y su exportación excepcional necesita autorización del Área de Estupefacientes y Psicótropos de la AEMPS. La normativa de psicótropos exige además autorización previa para exportar sustancias y medicamentos de las Listas II a IV.</li>
+<li><b>Propofol.</b> Sin control específico, sigue el régimen general de la donación.</li>
+<li><b>Abastecimiento.</b> Son medicamentos críticos en la pandemia, y la AEMPS puede limitar la salida del territorio nacional de los que tengan problemas de suministro.</li>
+<li><b>Control en frontera.</b> La autorización vale 3 meses. El envío pasa control farmacéutico por los Servicios de Inspección Farmacéutica antes del despacho de aduanas.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Circular 1/2025 de la AEMPS sobre comercio exterior de medicamentos (exportación de medicamentos en concepto de donaciones humanitarias; exclusión de estupefacientes y psicótropos del régimen general) · Real Decreto 2829/1977, por el que se regulan las sustancias y preparados medicinales psicotrópicos (autorización previa de importación y exportación) · Junta Internacional de Fiscalización de Estupefacientes, Lista Verde (midazolam en la Lista IV) · AEMPS, problemas de suministro de medicamentos (paradas de exportación).</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas?</h2>
+<p>Se contrasta cada aspecto <b>que pertenece a este tema</b> con el modelo vigente (<code></code>, <b>2.921 palabras de cuerpo más 655 en tres anexos</b>). Veredicto global: <b>todas las lagunas detectadas están cerradas</b>.</p>
+<div class="note"><b>Aviso de versión.</b> Este control corresponde al modelo del <b>18 de agosto de 2026</b>, después de dos rondas de trabajo en la misma fecha: primero la incorporación de los anexos del <b>ciclo lícito</b> y del <b>final del ciclo</b>, y después el cierre de las lagunas que este informe había dejado abiertas. El anexo del final del ciclo se partió en dos —<b>devolución y destrucción</b> por un lado, <b>drogas aprehendidas</b> por otro— para que ninguno rebasara la medida de referencia. Copias previas en <code>Tema_78/_historico/</code>.</div>
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>¿Cubierto por el modelo?</th></tr></thead>
+<tbody>
+<tr><td>Obligaciones del fabricante de psicótropos: autorización, registro, libro de contabilidad, vales archivados dos años</td><td><code>2024·Insp·101</code></td><td><span class="tag core">CUBIERTA</span> la sección de régimen nacional las enumera, incluido el vale de pedido entre operadores y su archivo.</td></tr>
+<tr><td>Vale de estupefacientes: definición, quién lo entrega, para qué sirve; distinción frente a la receta oficial</td><td><code>2022A·Insp·98</code></td><td><span class="tag core">CUBIERTA</span> el modelo lo define y explica por qué el vínculo con la Lista I se predica de la receta y no del vale.</td></tr>
+<tr><td>Receta oficial de estupefacientes: validez, un medicamento, tres meses y cuatro envases, conservación, identificación</td><td><code>2024·Insp·102</code> · <code>2023·Insp·102</code> · <code>2022·Insp·99</code> · <code>2023·MedVet·73</code></td><td><span class="tag core">CUBIERTA</span> con todos los plazos.</td></tr>
+<tr><td>Órganos internacionales: reparto ejecuta / decide / vigila / evalúa, composición de la Junta, listas de los dos convenios</td><td><code>2023·Insp·104</code> · <code>2024·Insp·104</code> · <code>2022·Insp·101</code></td><td><span class="tag core">CUBIERTA</span> la sección de marco internacional lo desarrolla con las cifras.</td></tr>
+<tr><td>Servicios de Inspección Farmacéutica y Control de Drogas y Comité de Coordinación de Servicios Farmacéuticos Periféricos</td><td><code>2023·Insp·106</code> · <code>2024·Insp·106</code> · <code></code></td><td><span class="tag core">CUBIERTA</span> con la separación entre control en frontera del comercio lícito y análisis de drogas aprehendidas.</td></tr>
+<tr><td>Plan Nacional sobre Drogas y Sistema Español de Alerta Temprana: órganos, punto focal y punto nodal</td><td><code>2022·Insp·102</code> · <code>2023·Insp·105</code> · <code></code></td><td><span class="tag core">CUBIERTA</span> incluida la distinción punto focal / punto nodal, que es la que se pregunta.</td></tr>
+<tr><td><b>Periodicidad de las notificaciones de movimientos</b>: anual para el fabricante de psicótropos, mensual para el distribuidor de estupefacientes</td><td><code>2023·Insp·101</code> · <code>2022·Insp·97</code></td><td><span class="tag core">AÑADIDA</span> la cadencia mensual de las entidades de distribución y la declaración de enero de las farmacias entran al final del apartado de estupefacientes, junto al libro de contabilidad.</td></tr>
+<tr><td><b>Ley de 1967: competencias del servicio de control</b> (precios interiores de la materia prima, fijación de cantidades por período)</td><td><code>2022A·Insp·96</code> · <code>2024·Insp·100</code></td><td><span class="tag core">CUBIERTA</span> el anexo del ciclo lícito los recoge, junto con la autorización de cultivo y el régimen de opio y adormidera.</td></tr>
+<tr><td><b>Botiquines</b> y suministro dependiente de la oficina de farmacia; límite a la acumulación de existencias</td><td><code>2024·Insp·100</code></td><td><span class="tag core">CUBIERTA</span> apartado de existencias del anexo del ciclo lícito.</td></tr>
+<tr><td><b>Previsiones y estadísticas</b> que España comunica a la Junta Internacional</td><td>materia del EJ4 (2022 · P5 y P10)</td><td><span class="tag core">AÑADIDA</span> cierran el apartado de existencias del anexo del ciclo lícito.</td></tr>
+<tr><td><b>Investigación con psicótropos</b>: autorización para las cuatro listas</td><td><code>2022·Insp·98</code></td><td><span class="tag core">AÑADIDA</span> en el régimen nacional de psicótropos: la Orden de desarrollo extiende a las Listas II, III y IV el permiso previsto para la Lista I.</td></tr>
+<tr><td><b>Muestreo y análisis de drogas del tráfico ilícito</b>: técnicas de muestreo, pruebas presuntivas y guías de la Oficina de las Naciones Unidas</td><td><code>2022·Insp·100</code> · <code>2023·Insp·103</code> · <code></code></td><td><span class="tag core">AÑADIDA</span> el anexo de drogas aprehendidas sitúa el muestreo arbitrario fuera de los procedimientos estadísticos y nombra las dos pruebas colorimétricas presuntivas del cannabis.</td></tr>
+<tr><td><b>Acuerdo marco de aprehensión, análisis, custodia y destrucción</b>: orden de prelación, acta de recepción, contenido del informe pericial</td><td><code>2024·Insp·103</code> · <code></code> · <code></code></td><td><span class="tag core">AÑADIDA</span> al orden de prelación y al glosario se suma el contenido del dictamen: <b>peso, riqueza en principio activo y calificación legal</b>, que es lo que midió 2025.</td></tr>
+<tr><td><b>Destrucción de existencias lícitas</b>: control de la inspección, acta en tres ejemplares, gestor de residuos</td><td>materia del EJ4 (2022 · P10)</td><td><span class="tag core">CUBIERTA</span> anexo del final del ciclo; permite responder la sub-pregunta sin apoyarse en deducciones.</td></tr>
+<tr><td><b>Prescriptores habilitados</b> y encaje en los medicamentos con condiciones especiales de prescripción y dispensación</td><td><code>2023·Insp·100</code> · <code></code></td><td><span class="tag core">AÑADIDA</span> la receta oficial la extienden <b>médicos, odontólogos y veterinarios</b> en el ámbito de sus competencias respectivas.</td></tr>
+<tr><td><b>Receta de estupefacientes veterinaria</b>: un medicamento y un animal, un mes de tratamiento, unidades posológicas y envases en letra, conservación de copias</td><td><code>2024·MedVet·74</code> · <code>2022·MedVet·73</code> · <code>2022A·MedVet·65</code></td><td><span class="tag core">AÑADIDA</span> párrafo propio al final del apartado de estupefacientes, con el contraste rentable: <b>un mes</b> de tratamiento en la veterinaria frente a <b>tres meses</b> en la humana.</td></tr>
+<tr><td><b>Rango y adscripción de la Delegación del Gobierno</b>; vigencia del Plan de Acción sobre Adicciones</td><td><code>2023·común·38</code> · <code>2024·Insp·105</code></td><td><span class="tag core">AÑADIDA</span> órgano con <b>rango de dirección general</b> dependiente de la Secretaría de Estado de Sanidad; la Estrategia fija los objetivos y el Plan los despliega, con <b>vigencia de cuatro años</b>.</td></tr>
+<tr><td><b>Convención Única</b>: definición de cannabis y de planta de cannabis, exclusión del cultivo industrial y hortícola, inclusión del cannabis y su resina en la Lista I</td><td><code></code> · <code></code></td><td><span class="tag core">AÑADIDA</span> al cultivo industrial y al sistema de la adormidera del anexo se suma, en la Lista I del cuerpo, <b>el cannabis y su resina</b>, que la lista recoge sin condicionarlos a su contenido en tetrahidrocannabinol.</td></tr>
+<tr><td><b>Símbolo del punto negro</b> en el cartonaje</td><td><code>2022·EvalCli·126</code></td><td><span class="tag sec">FRONTERA</span> la tabla de símbolos pertenece al tema 27, que tampoco la recoge; se reporta allí.</td></tr>
+</tbody>
+</table>
+<div class="ans"><h4>✓ Actualización aplicada al modelo (principio de sustitución)</h4>
+<p>Los ocho añadidos entraron comprimiendo texto del mismo pasaje, de modo que el cuerpo quedó en <b>2.921 palabras</b> —bajo el techo de 3.000— y ningún anexo rebasa la medida de referencia:</p>
+<ul>
+<li><b>Marco internacional.</b> El <b>cannabis y su resina</b> se nombran en la Lista I, sin condicionarlos al contenido en tetrahidrocannabinol.</li>
+<li><b>Régimen nacional de psicótropos.</b> La Orden de desarrollo extiende a las Listas II, III y IV el permiso de investigación previsto para la Lista I, de manera que las <b>cuatro listas</b> exigen autorización de la Agencia.</li>
+<li><b>Prescripción y dispensación.</b> Prescriptores habilitados; cadencia de las notificaciones de movimientos —<b>mensual</b> para las entidades de distribución, <b>anual en enero</b> para las farmacias—; y párrafo propio de la <b>receta veterinaria</b> con su límite de un mes, las unidades posológicas, los envases en letra y los cinco años de conservación.</li>
+<li><b>Plan Nacional sobre Drogas.</b> <b>Rango de dirección general</b> y dependencia de la Secretaría de Estado de Sanidad; la Estrategia fija los objetivos y el Plan de Acción los despliega con <b>vigencia de cuatro años</b>.</li>
+<li><b>Anexo del ciclo lícito.</b> Las <b>previsiones anuales de necesidades</b> y las <b>estadísticas de movimientos</b> que se comunican a la Junta Internacional.</li>
+<li><b>Anexo de drogas aprehendidas</b> (nuevo, por partición del anterior). Contenido del <b>dictamen o informe pericial</b> —peso, riqueza en principio activo y calificación legal—, el <b>muestreo arbitrario</b> fuera de los procedimientos de fundamento estadístico y las dos <b>pruebas colorimétricas presuntivas</b> del cannabis.</li>
+</ul>
+<p>Compresiones que pagaron los añadidos: se retiraron dos cierres conceptuales del apartado de estupefacientes y se acortaron el reparto de cometidos de los servicios periféricos, la nota sobre el libro recetario y tres pasajes de los anexos.</p>
+<div class="fund"><b>Fundamento de lo añadido:</b> Orden que desarrolla el Real Decreto de sustancias y preparados medicinales psicotrópicos; Real Decreto de recetas oficiales y requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario; Real Decreto por el que se desarrolla la estructura orgánica básica del Ministerio de Sanidad; Convención Única de 1961 sobre Estupefacientes; II Guía práctica de actuación sobre aprehensión, análisis, custodia y destrucción de drogas; procedimiento de la Agencia para la notificación de movimientos de estupefacientes; Plan de Acción sobre Adicciones; y las directrices de la Oficina de las Naciones Unidas contra la Droga y el Delito sobre muestreo representativo. Las cinco fuentes que faltaban se descargaron y quedaron registradas en el índice maestro de normativa antes de redactar. <b>Estilo: a-g comprobado</b> (verificador sin infracciones).</div></div>
+<div class="note"><b>Una atribución con reserva.</b> El contenido técnico del manual de la Oficina de las Naciones Unidas sobre cannabis no pudo descargarse. Las dos pruebas colorimétricas se documentan con la clave oficial de <code></code> y <code>2022·Insp·100</code>, y así consta en la trazabilidad: la afirmación se mantiene en el nivel que la fuente sostiene —qué prueba se usa para qué droga— sin entrar en reactivos ni colores.</div>
+
+<h2 class="sec">6 · Lagunas detectadas en otros temas (se reportan, no se corrigen)</h2>
+<div class="two">
+<div class="card r"><h4>Tema 100 — Comercio exterior</h4>
+<ul>
+<li>Criterios del control sanitario de los productos con destino a <b>Ceuta y Melilla</b> y procedentes de Canarias (<code>2022A·Insp·101</code>).</li>
+<li><b>Plazo de validez de las autorizaciones</b> de importación y exportación de estupefacientes (<code></code>, anulada).</li>
+</ul></div>
+<div class="card r"><h4>Tema 68 — Laboratorios y fabricantes de principios activos</h4>
+<ul>
+<li>El <b>esquema de cooperación de inspección farmacéutica</b> no aparece en el modelo, y se ha preguntado tres veces (<code>2024·Insp·69</code>, <code>2022A·Insp·100</code>, <code></code>): naturaleza no vinculante, fases de adhesión y toma de decisiones por unanimidad.</li>
+</ul></div>
+<div class="card r"><h4>Tema 57 — Farmacovigilancia</h4>
+<ul>
+<li><b>Errores de medicación</b>: definición, notificación por los profesionales y evaluación europea (<code>2024·FV·76</code>).</li>
+</ul></div>
+<div class="card r"><h4>Tema 27 — Información de medicamentos</h4>
+<ul>
+<li>Tabla de <b>símbolos del cartonaje</b>, incluido el punto negro de los medicamentos con receta oficial de estupefacientes (<code>2022·EvalCli·126</code>).</li>
+</ul></div>
+<div class="card a"><h4>Tema 21 — Medicamentos veterinarios</h4>
+<ul>
+<li>Definición de <b>fórmula magistral veterinaria</b> del reglamento europeo (<code>2024·MedVet·53</code>). Por confirmar con lectura completa del modelo.</li>
+</ul></div>
+<div class="card a"><h4>Duplicidad de definición</h4>
+<ul>
+<li>El <b>Comité de Coordinación de Servicios Farmacéuticos Periféricos</b> está definido en el modelo del 78 y también en el del 100. Conviene decidir el sitio único y dejar en el otro una remisión.</li>
+</ul></div>
+</div>
+<div class="src"><b>Fuentes locales usadas.</b> Modelo verificado del tema (<code></code>). Real Decreto por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario; Real Decreto por el que se regulan las sustancias y preparados medicinales psicotrópicos; Convención Única de 1961 sobre Estupefacientes; Acuerdo marco de aprehensión, análisis, custodia y destrucción de drogas;</div>
+<footer>Tema 78 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Área de Inspección y control de medicamentos</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

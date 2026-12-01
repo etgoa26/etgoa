@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 79 — Esquema Visual (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+  .pill-row { display:flex; gap:4px; flex-wrap:wrap; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+</style>
+</head>
+<body>
+<h1>🩺 Tema 79 — Regulación de productos sanitarios y PSDIV: UE, España y competencias</h1>
+<p class="subtitle">La regulación de los productos sanitarios y de los PSDIV en la Unión Europea · Aplicación de las medidas europeas en España · Aspectos adicionales de la reglamentación española · Competencias de las administraciones públicas</p>
+<div class="flow-bar">
+<span class="flow-step">Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Regulación UE · 20'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Aplicación en España · 6'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Aspectos españoles · 15'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Competencias · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_79.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card full c-slate">
+<div class="card-header">⚖️ Marco normativo (de mayor a menor rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">UE — vinculante</span><span class="v"><span class="hl">Reg. (UE) 2017/745 (MDR)</span> · productos sanitarios — aplicable desde <span class="hl3">26-may-2021</span>  |  <span class="hl">Reg. (UE) 2017/746 (IVDR)</span> · diagnóstico in vitro — aplicable desde <span class="hl3">26-may-2022</span></span></div>
+<div class="kv"><span class="k">Sustituyen a</span><span class="v">Directivas 93/42/CEE, 90/385/CEE (MDR) y 98/79/CE (IVDR) — sube de <b>directiva → reglamento</b> (aplicación uniforme)</span></div>
+<div class="kv"><span class="k">España</span><span class="v"><span class="hl2">RD 192/2023</span> (PS) · <span class="hl2">RD 942/2025</span> (PSDIV, deroga el RD 1662/2000) — autoridad competente: <b>AEMPS</b></span></div>
+<div class="kv"><span class="k">Soft law / apoyo</span><span class="v">Guías <b>MDCG</b> · <b>Reg. (CE) 765/2008</b> (acreditación y vigilancia del mercado)</span></div>
+<div class="mnem"><b>«Nuevo Enfoque»:</b> la norma fija <b>requisitos generales</b> (obligatorios) + <b>normas armonizadas voluntarias</b> que dan <span class="hl">presunción de conformidad</span> (DOUE). No se armoniza el detalle técnico.</div>
+</div>
+</div>
+<div class="section-divider">I · Regulación en la Unión Europea</div>
+<div class="card c-blue">
+<div class="card-header">👥 Agentes económicos</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricante</span><span class="v">fabrica/renueva o manda fabricar y comercializa con su marca — <b>responsable principal</b></span></div>
+<div class="kv"><span class="k">Repr. autorizado</span><span class="v">mandato escrito de fabricante de fuera de la UE — su <b>anclaje europeo</b></span></div>
+<div class="kv"><span class="k">Importador</span><span class="v">establecido en la UE; introduce producto de <b>tercer país</b></span></div>
+<div class="kv"><span class="k">Distribuidor</span><span class="v">resto de la cadena hasta la puesta en servicio</span></div>
+<div class="mnem"><b>Importador + distribuidor:</b> deber de <b>verificar</b> marcado CE, declaración de conformidad y etiquetado antes de comercializar.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">✅ Conformidad · ON · marcado CE</div>
+<div class="card-body">
+<div class="kv"><span class="k">Evaluación conf.</span><span class="v">demuestra el cumplimiento; <b>intensidad según clase de riesgo</b></span></div>
+<div class="kv"><span class="k">Riesgo bajo</span><span class="v">clase <b>I</b> (MDR) / <b>A</b> (IVDR): regla general <b>autodeclaración</b></span></div>
+<div class="kv"><span class="k">Riesgo alto</span><span class="v">interviene <b>organismo notificado (ON)</b> → audita y expide <b>certificado</b></span></div>
+<div class="kv"><span class="k">Marcado CE</span><span class="v">«pasaporte» de <span class="hl3">libre circulación</span> en toda la UE, sin autorización nacional</span></div>
+<div class="mnem"><b>Conformidad PSDIV:</b> la <b>evaluación del funcionamiento</b> se exige <span class="hl">en todos los casos</span> (no solo innovadores).</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🏷️ Clases de riesgo</div>
+<div class="card-body">
+<div class="kv"><span class="k">MDR (PS)</span><span class="v"><span class="hl">I · IIa · IIb · III</span> (I menor → III mayor riesgo)</span></div>
+<div class="kv"><span class="k">IVDR (PSDIV)</span><span class="v"><span class="hl">A · B · C · D</span> (A menor → D mayor riesgo)</span></div>
+<div class="kv"><span class="k">Control del riesgo</span><span class="v">orden obligatorio en el diseño ↓</span></div>
+<ul>
+<li>1.º <b>eliminar/reducir</b> por diseño y fabricación seguros</li>
+<li>2.º <b>medidas de protección</b> (alarmas) de lo no eliminable</li>
+<li>3.º <b>información</b> de seguridad y formación</li>
+</ul>
+<div class="mnem"><b>Regla EDI:</b> <b>E</b>liminar → proteger (<b>D</b>efensa) → <b>I</b>nformar. La información es la <b>última</b> barrera, nunca la primera.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🔎 Trazabilidad y transparencia</div>
+<div class="card-body">
+<div class="kv"><span class="k">UDI</span><span class="v">identificador único del producto → identificación inequívoca; agiliza retiradas</span></div>
+<div class="kv"><span class="k">Eudamed</span><span class="v">Base de Datos Europea de Productos Sanitarios (art. 33 MDR): productos, agentes, certificados, vigilancia, investigaciones clínicas</span></div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⏱️ Vigilancia: plazos de incidente grave</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Situación</th><th>Plazo (desde conocimiento)</th></tr>
+<tr><td>Regla general</td><td><span class="hl">≤ 15 días</span></td></tr>
+<tr><td>Muerte / deterioro grave imprevisto</td><td><span class="hl">≤ 10 días</span></td></tr>
+<tr><td>Amenaza grave salud pública</td><td><span class="hl2">de inmediato, ≤ 2 días</span></td></tr>
+</table>
+<div class="mnem"><b>Mnemotécnico 15-10-2:</b> general <b>15</b> · muerte/imprevisto <b>10</b> · amenaza pública <b>2</b>. Siempre <b>«desde que el fabricante tiene conocimiento»</b>, no desde la fecha del incidente. Mismos plazos MDR e IVDR.</div>
+</div>
+</div>
+<div class="section-divider">II · Aplicación de las medidas europeas en España</div>
+<div class="card c-green">
+<div class="card-header">🇪🇸 RD 192/2023 y RD 942/2025</div>
+<div class="card-body">
+<p>Los reglamentos son <b>directamente aplicables</b> (no se transponen). España solo designa autoridad y desarrolla lo que la UE deja a los Estados.</p>
+<div class="kv"><span class="k">Autoridad comp.</span><span class="v"><b>AEMPS</b> (ante MDR e IVDR), sin perjuicio de otras autoridades sanitarias</span></div>
+<div class="kv"><span class="k">Garantía lengua</span><span class="v">en la puesta en servicio en España, la información al usuario, <span class="hl3">al menos en castellano</span></span></div>
+<div class="mnem"><b>Clave:</b> el principal margen nacional sobre el producto es <b>la lengua</b>; el resto (clasificación, marcado, conformidad) lo fija la UE.</div>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">⚠️ Dónde va cada cosa (II vs. III)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box">
+<b>II · Aplicación de las medidas europeas</b> — ejercicio de las <b>opciones que el propio Reglamento reserva al Derecho nacional</b>
+<ul>
+<li><b>Lengua</b> de la información al usuario</li>
+<li><b>Fabricación «in house»</b>: los Estados pueden restringirla e inspeccionar</li>
+<li><b>Reprocesamiento</b>: solo si lo permite el Derecho nacional</li>
+<li><b>Venta a distancia</b>: cese por motivos de salud pública</li>
+</ul>
+</div>
+<div class="duo-box">
+<b>III · Aspectos adicionales</b> — lo que <b>no tiene anclaje</b> en el MDR/IVDR, que regulan el producto y no las instalaciones ni el comercio interior
+          <ul>
+<li>Licencia previa de funcionamiento</li>
+<li>Registro nacional de comercialización (RECOPS)</li>
+<li>Venta ambulante, autodiagnóstico en farmacia, a medida</li>
+<li>Pruebas genéticas: prescripción y consejo genético</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Error típico de examen:</b> presentar como «adicional español» lo que es habilitación del MDR/IVDR. En esos casos lo español es el <b>límite</b> (clase IIb/III/implantables fuera del in house, lista de exclusiones del reprocesamiento), no la figura.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏥 Opción nacional 1 · Fabricación «in house»</div>
+<div class="card-body">
+<p>Exención <b>europea</b>: fuera de los requisitos del Reglamento salvo el Anexo I; los Estados pueden <b>restringirla e inspeccionar</b>. España la acota:</p>
+<ul>
+<li>Prohibida en <span class="hl2">clase IIb, clase III e implantables</span></li>
+<li>Comunicación previa a la AEMPS y persona responsable; sin subcontratación ni venta a terceros</li>
+<li>PSDIV: laboratorios acreditados <b>ISO 15189</b>; no autodiagnóstico para fuera del centro</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">♻️ Opción nacional 2 · Reprocesamiento de un solo uso</div>
+<div class="card-body">
+<p>El MDR solo lo permite <b>si lo autoriza el Derecho nacional</b>: España lo admite y lo acota.</p>
+<div class="kv"><span class="k">Excluidos</span><span class="v">clase I · a medida · implantables · radiación · baterías no sustituibles · citostáticos/radiofármacos · SNC · riesgo de encefalopatías espongiformes</span></div>
+<div class="kv"><span class="k">3 sujetos</span><span class="v"><b>fabricante del producto reprocesado</b> (reprocesa para nueva utilización en la UE: asume las obligaciones de fabricante) · <b>hospitales</b> para uso propio (Reglamento de Ejecución (UE) 2020/1207) · <b>reprocesadores externos</b>, a petición de un hospital</span></div>
+<div class="mnem"><b>Licencia previa de funcionamiento: solo dos de los tres.</b> La exige el RD al <b>fabricante del producto reprocesado</b> y a los <b>hospitales</b> reprocesadores. El <b>reprocesador externo NO tiene licencia propia</b>: debe tener <b>domicilio social e instalaciones en España</b> y actúa <b>amparado por la licencia del hospital</b>, que puede subcontratarle la actividad; él, a su vez, <span class="hl2">no puede subcontratar</span>.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">💻 Opción nacional 3 · Venta a distancia</div>
+<div class="card-body">
+<p>El MDR permite al Estado exigir el <b>cese</b> del prestador por motivos de salud pública. Sobre ese margen, España:</p>
+<ul>
+<li><span class="hl2">Prohíbe la venta por correspondencia y telemática</span> de productos <b>sujetos a prescripción</b> (a medida, financiados por el SNS, uso profesional exclusivo, adaptación individualizada)</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">III · Aspectos adicionales de la reglamentación española</div>
+<div class="card c-amber">
+<div class="card-header">🏭 Licencia previa de funcionamiento</div>
+<div class="card-body">
+<p>Control nacional de <b>instalaciones</b> (Ley General de Sanidad), otorgado por la <b>AEMPS</b>.</p>
+<div class="kv"><span class="k">¿Quién?</span><span class="v"><b>fabricación · importación · agrupación · esterilización</b> de PS; también <b>maquillaje permanente/semipermanente y tatuaje</b> por técnicas invasivas</span></div>
+<div class="kv"><span class="k">Validez</span><span class="v"><span class="hl">≤ 5 años</span>, revalidable a petición</span></div>
+<div class="mnem"><b>Distingue:</b> licencia de <b>instalación</b> (estatal, AEMPS) ≠ control del <b>producto</b> (marcado CE). Mnemotecnia <b>FIAE</b>: Fabricar, Importar, Agrupar, Esterilizar.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📇 Registro de comercialización · RECOPS</div>
+<div class="card-body">
+<div class="kv"><span class="k">Obligación</span><span class="v">todo agente económico (salvo productos a medida) en el <b>Registro de comercialización de la AEMPS</b>, previo a la actividad; <b>farmacias y puntos de venta al público exceptuados</b></span></div>
+<div class="mnem"><b>El registro tiene nombre: <span class="hl">RECOPS</span></b> — aplicación telemática de la AEMPS desde el <span class="hl">15 de junio de 2026</span>, que sustituye a <b>CCPS</b> y <b>RPS</b> (RPS sigue solo para productos <b>a medida</b>). Requiere producto notificado y visible en <b>Eudamed</b>; comunicación en <span class="hl2">≤ 6 meses</span> desde esa notificación.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🛒 Distribución y venta</div>
+<div class="card-body">
+<ul>
+<li>Solo productos <b>conformes y no caducados</b>; comunicación previa e inspección <b>autonómicas</b></li>
+<li>Prohibida la <b>venta ambulante</b></li>
+<li><b>Productos a medida</b>: registro y régimen propios, licencia autonómica</li>
+<li>PSDIV de <b>autodiagnóstico</b>: venta al público <span class="hl">solo en oficinas de farmacia</span> (o su web sin intermediarios)</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧬 Pruebas genéticas (RD 942/2025)</div>
+<div class="card-body">
+<p>Garantía propia del Derecho español (Ley 14/2007 de Investigación biomédica).</p>
+<div class="kv"><span class="k">Acceso</span><span class="v">pruebas genéticas humanas (PSDIV) = <span class="hl2">producto sujeto a prescripción</span>, no de venta libre</span></div>
+<div class="kv"><span class="k">Garantías</span><span class="v"><b>consejo genético</b> previo y posterior + <b>consentimiento expreso por escrito</b>, al menos en castellano</span></div>
+</div>
+</div>
+<div class="section-divider">IV · Competencias de las administraciones públicas</div>
+<div class="card full c-indigo">
+<div class="card-header">🇪🇺 Administraciones europeas (no las olvides)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Comisión Europea</span><span class="v">no autoriza productos, pero <b>dirige el sistema</b>: adopta <b>especificaciones comunes</b> (previa consulta al MDCG) cuando no hay normas armonizadas, son insuficientes o hay un problema de salud pública ---obligan salvo que el fabricante justifique un nivel equivalente--- y gestiona las bases de datos <b>Eudamed</b> (productos, agentes, certificados, vigilancia) y <b>NANDO</b> (organismos notificados)</span></div>
+<div class="kv"><span class="k">Designación de ON</span><span class="v">circuito en 4 pasos: <b>1)</b> el <b>Estado miembro</b> designa y lo notifica por NANDO a la Comisión y a los demás Estados → <b>2)</b> en <span class="hl">veintiocho días</span> la Comisión o cualquier Estado pueden <b>objetar</b> → <b>3)</b> si hay objeción, dictamina el <b>MDCG</b> → <b>4)</b> sin objeciones, la Comisión <b>publica en NANDO</b> y la designación es válida <span class="hl">el día siguiente</span> a esa publicación</span></div>
+<div class="kv"><span class="k">MDCG</span><span class="v">miembros que representan a las <b>autoridades competentes</b> de los Estados (3 años renovables), <b>presidido por la Comisión</b>, que no vota; evalúa ON, elabora <b>guías MDCG</b>, contribuye a especificaciones comunes y asiste en clasificación, vigilancia y control del mercado</span></div>
+<div class="kv"><span class="k">Paneles de expertos</span><span class="v">designados por la Comisión; <b>procedimiento de consulta de la evaluación clínica</b> en <span class="hl2">implantables clase III</span> y <span class="hl2">activos clase IIb</span> que administran/retiran un medicamento; opinan sobre la <b>evaluación del funcionamiento</b> en la <span class="hl2">primera certificación de clase D</span> sin especificaciones comunes</span></div>
+<div class="kv"><span class="k">Lab. referencia UE</span><span class="v">IVDR: verifican el funcionamiento declarado y la conformidad de los <span class="hl">productos clase D</span> con las especificaciones comunes, analizan muestras/lotes y asisten científica y técnicamente</span></div>
+<div class="mnem"><b>Reparto en 3 planos:</b> <b>UE</b> (Comisión + MDCG + paneles/laboratorios) → <b>Estado</b> (AEMPS + Ministerio + Delegaciones del Gobierno) → <b>CC.AA.</b> (proximidad). La Comisión <b>publica</b>; el Estado miembro <b>designa</b>.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🏛️ AEMPS (Estado)</div>
+<div class="card-body">
+<ul>
+<li><b>Autoridad competente</b> ante MDR e IVDR</li>
+<li>Decide <b>cualificación y clasificación</b> (puede consultar al <b>Comité de Productos Sanitarios</b>)</li>
+<li>Otorga <b>licencias previas de funcionamiento</b></li>
+<li>Gestiona <b>registros</b> (comercialización, productos a medida)</li>
+<li>Coordina <b>vigilancia</b> y participa en <b>Eudamed</b></li>
+</ul>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🏢 Ministerio de Sanidad</div>
+<div class="card-body">
+<ul>
+<li>Potestad <b>reglamentaria</b></li>
+<li><b>Autoridad responsable de los organismos notificados</b>: los designa y los notifica a la Comisión y a los demás Estados miembros (<b>no</b> es competencia de la AEMPS)</li>
+<li><b>Sanidad exterior</b>: control sanitario en frontera</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🗺️ Comunidades autónomas</div>
+<div class="card-body">
+<ul>
+<li><b>Vigilancia e inspección</b> de la distribución y venta</li>
+<li>Reciben la <b>comunicación previa</b> de inicio de actividad de distribución/venta</li>
+<li><b>Autorizan</b> los establecimientos de venta al público con adaptación individualizada (óptica, ortopedia, audioprótesis)</li>
+</ul>
+<div class="mnem"><b>Cooperación (art. 6 RD 192/2023):</b> AEMPS + CC.AA. en registros, control del mercado y vigilancia.</div>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>MDR + IVDR</b> = reglamentos UE directamente aplicables: seguridad + libre circulación.</li>
+<li>Herramientas: <b>clasificación por riesgo</b>, <b>marcado CE</b>, <b>ON</b>, <b>UDI/Eudamed</b>, <b>vigilancia 15-10-2</b>.</li>
+<li>España: <b>RD 192/2023</b> y <b>RD 942/2025</b> → <b>AEMPS</b> + garantías propias (lengua, licencias, venta, genética).</li>
+<li>Lo «adicional español» es <b>control de instalaciones y comercio</b> + <b>ejercicio de opciones nacionales</b> del propio Reglamento, nunca una regulación paralela del producto.</li>
+<li>Reparto en 3 planos: <b>UE</b> (Comisión, MDCG, paneles, lab. de referencia) · <b>Estado</b> (AEMPS; Ministerio: ON y frontera; Delegaciones del Gobierno) · <b>CC.AA.</b> (inspección, venta), en cooperación.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 79 · ETGOA — Especialidad de Garantías · Esquema de repaso para el Tercer Ejercicio (desarrollo escrito ~60 min)</p>
+<script>
+document.querySelectorAll('.quiz-card[data-correct]').forEach(function(card){
+  var correct = card.getAttribute('data-correct');
+  var btns = card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function{
+      if(card.classList.contains('answered')) return;
+      card.classList.add('answered');
+      var chosen = b.getAttribute('data-opt');
+      btns.forEach(function(x){
+        x.disabled = true;
+        var o = x.getAttribute('data-opt');
+        if(o === correct) x.classList.add(o===chosen?'correct':'revealed');
+        else if(o === chosen) x.classList.add('wrong');
+      });
+      var r = card.querySelector('.quiz-reset');
+      if(r) r.style.display='inline';
+    });
+  });
+  var reset = card.querySelector('.quiz-reset');
+  if(reset){
+    reset.addEventListener('click', function{
+      card.classList.remove('answered');
+      btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+      reset.style.display='none';
+    });
+  }
+});
+</script>
+<script>
+/* RESCATE-JS */
+function qz(b){var o=b.parentNode;if(o.getAttribute('data-done'))return;o.setAttribute('data-done','1');
+var c=o.querySelector('[data-correct]');if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(c)c.classList.add('revealed');}o.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var o=b.parentNode.querySelector('.quiz-opts');o.removeAttribute('data-done');
+o.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body>
+</html>

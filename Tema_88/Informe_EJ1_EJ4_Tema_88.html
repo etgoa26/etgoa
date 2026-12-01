@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe EJ1/EJ4 — Tema 88</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style></head><body><div class="wrap">
+<header class="top">
+<h1>Informe de examen EJ1 / EJ4 — Tema 88</h1>
+<div class="subt">Etiquetado, instrucciones de uso, de los productos sanitarios y símbolos utilizados.
+La trazabilidad de los productos sanitarios. Sistema de identificación único (UDI).
+Base de Datos Europea de Productos Sanitarios (EUDAMED).</div>
+
+</header>
+<h2 class="sec">0 · Los siete ejes que el tema puede preguntar</h2>
+<p class="lead">Rejilla de clasificación: cada pregunta de los bloques siguientes lleva la etiqueta del eje que mide.</p>
+<div class="grid">
+<div class="card b"><h4>① Etiqueta e instrucciones de uso</h4><p>Qué datos exige el <b>Anexo I, sección 23.2</b> y cuáles son condicionales; la etiqueta del <b>envase estéril</b> (23.3); el contenido de las <b>instrucciones de uso</b> (23.4); las <b>instrucciones electrónicas</b> y su garantía de papel; y el <span class="hl">castellano</span> en la puesta en servicio.</p></div>
+<div class="card a"><h4>② Símbolos</h4><p>Cuándo se usan <b>símbolos internacionalmente reconocidos</b>, su anclaje en <b>normas armonizadas</b> —<span class="hl">EN ISO 15223-1</span>— y qué hacer si no existe norma. Se pregunta por <b>reconocimiento de pictograma</b>, no por teoría.</p></div>
+<div class="card r"><h4>③ Tarjeta de implante e información al paciente</h4><p>Los <b>cuatro bloques</b> que el fabricante entrega con un implantable, la <b>tarjeta de implante</b>, el papel del <b>centro sanitario</b> (identidad del paciente) y la <span class="hl2">lista cerrada de implantes exentos</span>.</p></div>
+<div class="card g"><h4>④ Trazabilidad y registros</h4><p>Los <b>tres eslabones</b> de identificación del agente económico, los plazos de <span class="hl2">10 / 15 años</span>, el <b>registro documentado</b> del RD 192/2023 (siete letras) con la versión simplificada de las farmacias, y el <b>Registro de comercialización</b> de la AEMPS.</p></div>
+<div class="card p"><h4>⑤ Sistema UDI</h4><p>Anatomía del UDI (<b>UDI-DI + UDI-PI</b>), el <b>UDI-DI básico</b> como clave de registro, el <b>soporte</b> y su colocación, los <b>seis disparadores</b> de un UDI-DI nuevo, la <b>entidad emisora</b> y quién conserva el UDI (<span class="hl3">clase III</span>; <span class="hl3">IIa y IIb</span> en España).</p></div>
+<div class="card b"><h4>⑥ EUDAMED</h4><p>Los <b>siete sistemas electrónicos</b>, quién se registra y quién no (<b>distribuidores fuera</b>), el <b>SRN</b> y su confirmación, y qué contiene —y qué no— la <b>base de datos UDI</b>.</p></div>
+<div class="card t"><h4>⑦ Transversales</h4><p>Reetiquetado y <b>traducción por el distribuidor</b> (cuándo asume las obligaciones del fabricante y los <span class="hl2">28 días</span>), y la frontera con el <b>identificador único de los medicamentos</b>, que no es el UDI.</p></div>
+</div>
+<h2 class="sec">1 · Análisis del primer ejercicio</h2>
+<p class="lead">El extractor de candidatas por tema devuelve mucho ruido en este tema, porque
+«etiquetado» y «trazabilidad» son palabras compartidas con cosméticos, biocidas,
+sustancias químicas y medicamentos. Por eso la calibración se hizo con un <b>barrido por
+ámbito</b> sobre los dos corpus.</p>
+<div class="note"><b>Barrido declarado.</b> Términos: <i>UDI</i> (con límite de palabra, para no
+capturar «est<u>udi</u>o»), <i>UDI-DI</i>, <i>UDI-PI</i>, <i>identificación única</i>,
+<i>identificador único del producto</i>, <i>EUDAMED</i>, <i>trazabilidad</i>, <i>tarjeta de implante</i>,
+<i>implantable</i>, <i>etiquet-</i>, <i>instrucciones de uso / de utilización</i>, <i>símbolo</i>,
+<i>entidad emisora</i>, <i>registro de comercialización</i>; filtrados después por contexto de
+producto sanitario.</div>
+<div class="gapbox"></div>
+<h3>1.1 · Preguntas prioritarias</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q83 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a los datos que debe incluir el etiquetado de un producto sanitario según lo establecido en el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La información estrictamente necesaria para que el usuario identifique el producto, el contenido del embalaje y, si no es evidente para el usuario, la finalidad prevista del producto</button>
+<button data-correct="1" onclick="qz(this)">B) La fecha de fabricación en el caso de los productos de un solo uso reprocesados</button>
+<button onclick="qz(this)">C) Una indicación inequívoca de la fecha límite para la utilización o implantación del producto con seguridad expresada al menos en términos de año y mes, cuando proceda</button>
+<button onclick="qz(this)">D) Para los productos implantables activos el número de serie y, para los demás productos implantables, el número de serie o el número de lote</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pide la letra que NO existe. Repasa 23.2 letra por letra: la fecha de fabricación solo entra cuando falta la fecha límite; lo que el reprocesado exige es el número de ciclos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosméticos · Q52 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los productos implantables activos de acuerdo con el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios (MDR):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se clasifican en la clase IIb conforme a la regla 8 de clasificación</button>
+<button data-correct="1" onclick="qz(this)">B) El fabricante proporcionará una tarjeta de implante junto con el producto</button>
+<button onclick="qz(this)">C) El fabricante preparará un informe periódico actualizado de seguridad (PSUR) y lo actualizará cuando sea necesario, y como mínimo cada dos años</button>
+<button onclick="qz(this)">D) En la etiqueta se incluirá necesariamente la mención “producto implantable activo”</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres de las cuatro opciones son de otros temas (clasificación, PSUR, mención en etiqueta): la verdadera es la obligación del artículo de la tarjeta de implante.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosméticos · Q82 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El siguiente símbolo del etiquetado de un producto sanitario indica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estéril</button>
+<button data-correct="1" onclick="qz(this)">B) Esterilizado utilizando técnicas de procesado aséptico</button>
+<button onclick="qz(this)">C) Producto de clase A estéril</button>
+<button onclick="qz(this)">D) Esterilizado utilizando vapor de agua</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El enunciado original lleva la <b>imagen</b> del pictograma. Se resuelve reconociendo la familia STERILE de la norma armonizada de símbolos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q83 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una de las condiciones para que los fabricantes de determinados productos sanitarios regulados por el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, puedan proporcionar las instrucciones de uso en formato electrónico, en vez de en papel, es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Que dispongan de autorización por la autoridad competente del Estado miembro donde esté establecido el fabricante del producto</button>
+<button onclick="qz(this)">B) Que realicen una comunicación a la autoridad competente del Estado miembro en el que vayan a comercializar el producto 28 días antes de su comercialización</button>
+<button data-correct="1" onclick="qz(this)">C) Que los productos estén destinados a ser utilizados exclusivamente por usuarios profesionales</button>
+<button onclick="qz(this)">D) En ningún caso las instrucciones de uso en formato electrónico pueden sustituir a las que se proporcionan en papel</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">De las cuatro, tres inventan trámites administrativos; la condición real es sobre <b>quién usa</b> el producto.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q129 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">En relación con las instrucciones de uso que acompañan a los productos sanitarios, según el Reglamento (UE) 2017/745 sobre productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En los productos de la clase I y IIa comercializados en España, se permite que se proporcionen en otro idioma distinto al castellano</button>
+<button onclick="qz(this)">B) En los productos sanitarios implantables activos no podrán proporcionarse en formato electrónico</button>
+<button data-correct="1" onclick="qz(this)">C) Forman parte de la documentación técnica del producto especificada en el Anexo II</button>
+<button onclick="qz(this)">D) Deben incluir el soporte de la identificación única (UDI)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Enunciado neutro: hay que localizar la única afirmación verdadera. Repasa qué datos de la etiqueta se trasladan a las instrucciones de uso y qué documento las contiene. <b>Clave no cargada en la plantilla oficial del corpus</b> (faltan las preguntas 124-130 de 2025): la opción marcada se deriva del propio MDR —la etiqueta y las instrucciones de uso forman parte de la documentación técnica del Anexo II—, no de la plantilla.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q52 <span class="tag core">EJE ⑦</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA. Un distribuidor que traduzca el etiquetado de un producto sanitario ya introducido en el mercado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Asumirá las obligaciones del fabricante</button>
+<button onclick="qz(this)">B) Deberá presentar a la autoridad competente un certificado expedido por un organismo notificado</button>
+<button onclick="qz(this)">C) Informarán al fabricante como mínimo 28 días antes de comercializar el producto reetiquetado</button>
+<button onclick="qz(this)">D) Deberá disponer de un sistema de gestión de la calidad con procedimientos que garanticen que la traducción de la información es exacta y está actualizada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Distingue traducir/reembalar (no es modificación) de comercializar con nombre propio (sí lo es). Las otras tres opciones sí son requisitos reales del que reetiqueta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q84 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre el sistema de identificación única (UDI) de productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los centros sanitarios almacenarán y conservarán, preferiblemente por medios electrónicos, el UDI de los productos que suministren si dichos productos forman parte de los productos implantables de la clase III</button>
+<button onclick="qz(this)">B) El soporte físico del UDI figurará en la etiqueta del producto y en todos los niveles superiores de embalado</button>
+<button onclick="qz(this)">C) Los sistemas y kits para procedimientos en el sentido del artículo 22 del Reglamento (UE) nº 2017/745, del 5 de abril, tendrán asignado y llevarán su propio UDI</button>
+<button data-correct="1" onclick="qz(this)">D) La base de datos UDI incluirá identificadores UDI-Pi</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres opciones son literales del Anexo VI parte C y del artículo del sistema UDI; la falsa invierte una prohibición expresa del diseño de la base de datos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosméticos · Q129 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según lo indicado en el Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, en las declaraciones UE de conformidad de los productos sanitarios deberá aparecer:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El identificador de producción UDI-PI</button>
+<button onclick="qz(this)">B) En las declaraciones UE de conformidad no tiene que aparecer el UDI</button>
+<button data-correct="1" onclick="qz(this)">C) El identificador de producto UDI-DI básico</button>
+<button onclick="qz(this)">D) El UDI-PI básico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta directa sobre cuál de los identificadores viaja en la <b>declaración UE de conformidad</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q84 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El Real Decreto 192/2023 de 21 de marzo, por el que se regulan los productos sanitarios, establece que los centros y profesionales sanitarios deberán almacenar y conservar el número de identificación única (UDI) de los productos que les hayan suministrado, no solo para los productos implantables de clase III, sino también para:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los productos de clase III</button>
+<button onclick="qz(this)">B) Todos los productos de clase IIb y III</button>
+<button data-correct="1" onclick="qz(this)">C) Los productos implantables de clase IIb y IIa</button>
+<button onclick="qz(this)">D) Los productos a medida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Especialidad española: la extensión que el RD 192/2023 hace sobre el MDR. Ojo a que la obligación recae en <b>centros y profesionales sanitarios</b> y solo sobre <b>implantables</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosméticos · Q55 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Conforme con el Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios, en relación con los productos sanitarios implantables activos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Podrán ser objeto de fabricación por los hospitales que desempeñen la actividad prevista en el artículo 5.5 del Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, de 5 de abril de 2017</button>
+<button data-correct="1" onclick="qz(this)">B) Los agentes económicos almacenarán y conservarán, preferiblemente por medios electrónicos, el UDI de los productos que hayan suministrado o que se les hayan suministrado</button>
+<button onclick="qz(this)">C) Podrán ser objeto del reprocesamiento y la nueva utilización de productos sanitarios regulado en el artículo 17 del Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, de 5 de abril de 2017</button>
+<button onclick="qz(this)">D) Está permitida su venta al público sin prescripción, así como de cualquier otro producto destinado a ser utilizado, o aplicado exclusivamente por profesionales sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Enunciado neutro sobre implantables activos en el RD 192/2023: tres opciones invierten prohibiciones, la verdadera es la de conservación del UDI.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosméticos · Q70 <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA. De conformidad con el Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, la base de datos europea sobre productos sanitarios (EUDAMED) incluirá entre otros, los sistemas electrónicos siguientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El sistema electrónico relativo a los organismos notificados y los certificados</button>
+<button onclick="qz(this)">B) El sistema electrónico de registro de productos</button>
+<button data-correct="1" onclick="qz(this)">C) El sistema electrónico de coordinación de autoridades sanitarias y Comisión</button>
+<button onclick="qz(this)">D) El sistema electrónico de control de mercado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Lista cerrada: hay que saber los siete sistemas para detectar el inventado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q110 <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. De acuerdo con el Reglamento (UE) 2017/745 sobre productos sanitarios, antes de introducir en el mercado un producto sanitario que no sea un producto sanitario a medida, deben registrarse en Eudamed los:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Fabricantes</button>
+<button onclick="qz(this)">B) Representantes autorizados</button>
+<button onclick="qz(this)">C) Importadores</button>
+<button data-correct="1" onclick="qz(this)">D) Distribuidores</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Quién se inscribe en EUDAMED. La clave está en un agente económico que queda fuera del registro.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosméticos · Q78 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Conforme con el Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios, los agentes económicos que comercialicen productos en el territorio español incluirán en la Comunicación al Registro de comercialización de la AEMPS:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Datos identificativos del agente económico que efectúa la comunicación</button>
+<button data-correct="1" onclick="qz(this)">B) Identificación del agente económico que le ha suministrado el producto</button>
+<button onclick="qz(this)">C) Nombre comercial de cada uno de los productos que comercializa en España</button>
+<button onclick="qz(this)">D) Identificador de producto (UDI-DI)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">No confundir el <b>Registro de comercialización</b> (qué se comunica a la AEMPS) con el <b>registro documentado</b> interno del agente (qué se conserva): la opción falsa toma un dato del segundo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q78 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En base al Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, el sistema de identificación única de los productos (UDI):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No es de aplicación a los productos sanitarios a medida</button>
+<button onclick="qz(this)">B) Es de aplicación a todos los productos sanitarios a medida</button>
+<button onclick="qz(this)">C) En el caso de productos sanitarios a medida será de aplicación solo a los de clase III</button>
+<button onclick="qz(this)">D) En el caso de productos sanitarios a medida será de aplicación solo a los de clase IIb y III</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q77 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Las instrucciones de utilización de los productos sanitarios, excepcionalmente, no serán necesarias si la completa seguridad de su utilización puede garantizarse sin ayuda de tales instrucciones, en el caso de los productos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De uso hospitalario</button>
+<button data-correct="1" onclick="qz(this)">B) De las clases I y IIa</button>
+<button onclick="qz(this)">C) De las clases I, IIa y IIb</button>
+<button onclick="qz(this)">D) De las clases I, IIa, IIb y III</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>1.2 · Preguntas secundarias y de frontera</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q55 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación con lo establecido en el Real Decreto 1616/2009, de 26 de octubre, por el que se regulan los productos sanitarios implantables activos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier persona física o jurídica que ponga por primera vez a disposición, para su distribución y/o utilización en territorio español, un producto sanitario implantable activo, deberá dirigir una comunicación a la Agencia Española de Medicamentos y Productos Sanitarios en el momento en que haga efectiva dicha puesta a disposición</button>
+<button data-correct="1" onclick="qz(this)">B) La venta al público por correspondencia y por procedimientos telemáticos se ajustará a lo previsto en el artículo 2.5 de la Ley 29/2006, de 26 de julio</button>
+<button onclick="qz(this)">C) Los productos sanitarios implantables activos que se distribuyan en España deberán ir acompañados de una tarjeta de implantación</button>
+<button onclick="qz(this)">D) Un producto sanitario implantable activo que se fabrique con vistas a su exportación a un país no comunitario y que no cumpla los requisitos del Real Decreto 1616/2009 deberá ser etiquetado de forma que se identifique como tal inequívocamente, diferenciándose de los destinados al mercado comunitario, con objeto de evitar su utilización en el mismo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera histórica: el RD 1616/2009 está <b>derogado</b> por el RD 192/2023 y su «tarjeta de implantación» es hoy la tarjeta de implante del MDR. Útil para ver la continuidad de la figura.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q111 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier agente económico que comercialice productos en territorio español, que no sea productos a medida, deberá comunicar al Registro de comercialización de la Agencia Española de Medicamentos y Productos Sanitarios los productos que vaya a comercializar</button>
+<button onclick="qz(this)">B) Cualquier agente económico que comercialice productos deberá mantener un registro documentado de los productos que ponga a disposición en territorio español</button>
+<button data-correct="1" onclick="qz(this)">C) Los distribuidores y las personas físicas o jurídicas que se dediquen a la actividad de venta deberán realizar una previa comunicación de inicio de actividad a la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">D) Las oficinas de farmacia quedan exceptuadas de realizar la comunicación al Registro de comercialización y la declaración de actividad de venta</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera con el tema de requisitos de los agentes económicos: dos opciones son del ámbito de este tema (Registro de comercialización y registro documentado) y la clave está en la declaración de actividad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q87 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale cuál NO es un requisito que deben cumplir los importadores de un producto sanitario, según lo establecido en el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Indicar en el producto o su embalaje o en un documento que acompañe al producto su nombre, su nombre comercial registrado o marca registrada, su domicilio social y la dirección en la que se les puede contactar y que permite localizarlos</button>
+<button data-correct="1" onclick="qz(this)">B) Verificar que se han elaborado la declaración UE de conformidad y la documentación técnica del producto y, cuando proceda, que el fabricante ha seguido el procedimiento pertinente de evaluación de la conformidad</button>
+<button onclick="qz(this)">C) Comprobarán que el producto esté registrado en Eudamed y añadir sus datos al registro</button>
+<button onclick="qz(this)">D) Mantendrán un registro de las reclamaciones, de los productos no conformes y de las recuperaciones y retiradas de productos, y facilitarán al fabricante, al representante autorizado y a los distribuidores cualquier información que estos soliciten, a fin de permitirles investigar las reclamaciones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Obligaciones del importador; solo una letra toca este tema (comprobar el registro en EUDAMED y añadir sus datos). El resto pertenece al tema de agentes económicos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosméticos · Q83 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En las instrucciones de uso de los productos sanitarios de diagnóstico in vitro, qué información NO forma parte de la finalidad prevista de acuerdo al anexo I del Reglamento IVDR:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El principio del ensayo</button>
+<button onclick="qz(this)">B) La población destinataria de las pruebas, en su caso</button>
+<button onclick="qz(this)">C) Lo que detecta o mide</button>
+<button onclick="qz(this)">D) El tipo de muestras que necesita</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera: instrucciones de uso bajo el reglamento de diagnóstico in vitro. Sirve para contrastar qué es «finalidad prevista» en una y otra norma.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q85 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación con la regulación de los productos sanitarios implantables activos en base al Real Decreto 1616/2009, de 26 de octubre, por el que se regulan los productos sanitarios implantables activos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los productos sanitarios implantables activos que se distribuyan en España deberán ir acompañados de una tarjeta de implantación</button>
+<button onclick="qz(this)">B) La tarjeta de implantación no se exigirá al «software» necesario para el funcionamiento de los productos implantables activos</button>
+<button data-correct="1" onclick="qz(this)">C) Uno de los ejemplares de la tarjeta de implantación permanecerá archivado en la historia clínica del paciente, otro será remitido a las Autoridades Sanitarias de la Comunidad Autónoma correspondiente y el tercero será remitido a la empresa suministradora</button>
+<button onclick="qz(this)">D) La tarjeta de implantación será cumplimentada por el hospital tras la implantación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El real decreto del enunciado quedó derogado, con salvedades transitorias, por el Real Decreto 192/2023, de productos sanitarios: la clave oficial responde al régimen de la convocatoria.</div>
+</div>
+<h3>1.3 · Reparto de las descartadas por tema (regla del dueño)</h3>
+<p class="legend">Cada pregunta que el barrido recuperó y que no mide este tema se asigna a su tema propietario, con el veredicto mecánico de si el modelo de ese tema recoge la materia.</p>
+<table><tr><th>Pregunta</th><th>Tema dueño</th><th>Materia</th><th>¿La cubre su modelo?</th></tr>
+<tr><td><code>2022·ProdSan·Q54</code></td><td>82</td><td>Resumen sobre seguridad y funcionamiento (IVDR)</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2022·ProdSan·Q72</code></td><td>79</td><td>Reprocesamiento de productos de un solo uso</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2022·ProdSan·Q87</code></td><td>89</td><td>Obligaciones de los importadores</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2023·ProdSan·Q129</code></td><td>100</td><td>Control sanitario en frontera</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2024·ProdSan·Q58</code></td><td>81</td><td>Requisitos de los programas informáticos (Anexo I)</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2024·ProdSan·Q83</code></td><td>81</td><td>Finalidad prevista en las instrucciones de uso (IVDR)</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2025·Garantias·Q111</code></td><td>89</td><td>Declaración de actividad de venta y licencias</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2022·ProdSan·Q109</code></td><td>95</td><td>Etiquetado de cosméticos</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2023·ProdSan·Q104</code></td><td>95</td><td>Nanomateriales en cosméticos</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2023·ProdSan·Q109</code></td><td>95</td><td>Fecha de duración mínima (cosméticos)</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2025·Garantias·Q117</code></td><td>95</td><td>Lista de ingredientes (cosméticos)</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2025·Garantias·Q119</code></td><td>97</td><td>Ámbito del reglamento de clasificación y etiquetado</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2024·EvalSust·Q98</code></td><td>98</td><td>Etiquetado de biocidas</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code></code></td><td>83</td><td>Subgrupos del grupo de coordinación</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code>2024·Q71 / 2025·Q39 / </code></td><td>89</td><td>Licencias, inspección y autoridad de organismos notificados</td><td><span class="tag core">sí</span></td></tr>
+<tr><td><code></code></td><td>81</td><td>Trazabilidad metrológica de calibradores (IVDR)</td><td><span class="tag core">sí</span></td></tr>
+</table>
+<div class="note"><b>Frontera que conviene fijar.</b> El barrido recupera cuatro preguntas sobre el
+<b>identificador único de los medicamentos</b> del reglamento delegado de dispositivos de seguridad
+(2022·Insp·Q78, 2023·Insp·Q80, 2024·Insp·Q80,
+2025·Garantias·Q100). <b>No es el UDI.</b> Aquel identifica un <i>envase individual de
+medicamento</i> para verificar su autenticidad frente a la falsificación; el UDI identifica un
+<i>modelo y una unidad de producción de producto sanitario</i> para hacer posible su trazabilidad. Se
+prestan a confusión en el examen y pertenecen al tema de medicamentos falsificados.</div>
+<h2 class="sec">2 · Análisis del cuarto ejercicio</h2>
+<p class="lead">Los supuestos del cuarto ejercicio del área son <b>casos integrados</b>: un mismo
+enunciado recorre productos sanitarios, cosméticos y biocidas, y este tema ocupa solo algunas
+sub-preguntas. La regla empírica de las cuatro convocatorias disponibles es constante:
+<span class="hl">la primera sub-pregunta del bloque de productos sanitarios pide deficiencias de un
+etiquetado real</span>, y más adelante aparece una de registro, trazabilidad o EUDAMED.</p>
+<div class="note"><b>Aviso de lectura.</b> Los etiquetados de los enunciados son <b>imágenes</b>
+insertadas en el PDF, de modo que su contenido literal no puede reproducirse desde el texto extraído.
+Las respuestas de más abajo entregan por eso la <b>lista cerrada de comprobación</b> que hay
+que aplicar sobre la imagen —que es el razonamiento que el tribunal puntúa—, no un inventario de
+deficiencias concretas.</div>
+<table><tr><th>Convocatoria</th><th>Sub-preguntas de este tema</th><th>Eje</th><th>Resto del caso (otros temas)</th></tr>
+<tr><td><b>2023</b></td><td>P1 — deficiencias del etiquetado del implante<br/>P2 — documentos exigibles al distribuidor (parte de trazabilidad)</td><td>① ③ / ④</td><td>P3 agrupación (tema de requisitos de los agentes económicos) · P4 vigilancia e incidentes (tema de vigilancia) · P5 venta en línea (tema de venta a distancia) · P6-P10 cosméticos y biocidas.</td></tr>
+<tr><td><b>2024</b></td><td>P1 — deficiencias del etiquetado del estuche <b>y</b> del envase estéril<br/>P4 — notificación previa nacional (parte del Registro de comercialización)</td><td>① ③ / ④</td><td>P2 evaluación de la conformidad y clasificación · P3 certificados de directiva y disposiciones transitorias · P5 acción correctiva de seguridad · P6-P10 cosméticos y biocidas.</td></tr>
+<tr><td><b>2022A</b></td><td>P2 — adecuación del etiquetado del tensiómetro<br/>P4 — EUDAMED: quién se registra y en qué módulos</td><td>① / ⑥</td><td>P1 clasificación y evaluación de la conformidad · P3 equivalencia y evaluación clínica · P5 sospecha de certificados falsificados · P6-P10 cosméticos y biocidas.</td></tr>
+<tr><td><b>2022</b></td><td>P4 — requisitos para traducir el etiquetado de un producto ya comercializado</td><td>⑦</td><td>P1 clasificación del DIU · P2 contenido de la declaración UE de conformidad · P3 vigilancia tras la rotura del dispositivo · P5 publicidad de productos de diagnóstico in vitro · P6-P9 cosméticos y tintas de tatuaje.</td></tr>
+</table>
+<div class="note"><b>Lectura del patrón.</b> En las cuatro convocatorias el tema aparece
+<b>siempre</b>, y en tres de ellas como <b>primera</b> sub-pregunta del caso: el tribunal abre pidiendo
+deficiencias de un etiquetado. Conviene llevar memorizada la lista de la sección 23.2 y saber
+qué letras activa cada dato del enunciado —sustancia medicinal, estéril, implantable, un solo
+uso—, porque ahí está la puntuación.</div>
+<h2 class="sec">3 · Modelo de respuesta a las sub-preguntas del tema</h2>
+<div class="case-head"><h3>Caso 2023 · Productos Sanitarios y Cosméticos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2023</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La empresa española FARMAETGOAS S.L distribuye productos sanitarios, cosméticos,
+   biocidas y productos de cuidado personal. Uno de los productos que distribuye es un <b>implante de
+   relleno con lidocaína</b> certificado como producto sanitario bajo el MDR, para el tratamiento de la
+   lipodistrofia, <b>cuyo etiquetado se indica a continuación</b> (imagen). Quiere además
+   embalar el implante junto con una aguja de otro fabricante con marcado CE, e iniciar la venta en línea
+   de implantes de relleno.</div>
+<h4>Pregunta 1</h4><p class="lead"><i>Indique las deficiencias que se observan en el etiquetado del implante, según la legislación vigente de productos sanitarios.</i></p>
+<div class="ans"><h4>P1 · Deficiencias del etiquetado del implante de relleno con lidocaína</h4>
+<p>Por incorporar lidocaína como sustancia medicinal con acción accesoria, el implante es de <b>clase III</b>. Contrastada con la sección 23 del anexo I del Reglamento (UE) 2017/745, sobre los productos sanitarios, la etiqueta presenta estas deficiencias:</p>
+<ul>
+<li><b>Marcado CE incompleto.</b> Falta el número de identificación del organismo notificado responsable de la evaluación de la conformidad, que debe seguir al marcado.</li>
+<li><b>Sin identificador único.</b> No figura el soporte de la identificación única del producto.</li>
+<li><b>Esterilidad sin método.</b> El símbolo de estéril no indica el método de esterilización, que la etiqueta debe declarar junto con el estado estéril.</li>
+<li><b>Sustancia medicinal no declarada.</b> La etiqueta debe indicar que el producto lleva incorporada una sustancia medicinal.</li>
+<li><b>Composición incompleta.</b> En un producto cuyas sustancias se dispersan localmente en el cuerpo, la etiqueta da la composición cualitativa global y la información cuantitativa de los componentes esenciales del efecto previsto. Solo menciona el ácido hialurónico y omite la lidocaína.</li>
+<li><b>Sin indicación de producto sanitario.</b> Falta la mención de que se trata de un producto sanitario.</li>
+<li><b>Uso único sin indicar.</b> Si la jeringa precargada es de un solo uso, como cabe esperar, la etiqueta debe indicarlo.</li>
+<li><b>Representante fuera de la Unión.</b> El fabricante, con domicilio en Nueva York, debe designar un único representante autorizado, que por definición es una persona establecida en la Unión; un representante con domicilio en Londres no lo es.</li>
+<li><b>Instrucciones remitidas a una web.</b> Solo pueden darse en formato electrónico en los supuestos del Reglamento de Ejecución (UE) 2021/2226, con una evaluación del riesgo documentada y la indicación en la etiqueta de que se facilitan en ese formato y de cómo consultarlas. Una mera remisión a la página web no cumple esas condiciones.</li>
+</ul>
+<p>En España toda la información de la sección 23 debe figurar al menos en castellano en el momento de la puesta en servicio. Si el implante contuviera sustancias carcinógenas, mutágenas o tóxicas para la reproducción de categorías 1A o 1B, o alteradores endocrinos, en concentración superior al 0,1 % en peso, su presencia debería etiquetarse. Como implantable, el producto se acompaña además de la tarjeta de implante y de la información para el paciente.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (anexo I, sección 23.2, y apartado de sustancias carcinógenas, mutágenas, tóxicas para la reproducción y alteradoras endocrinas; marcado CE; representante autorizado; anexo VIII, regla 14; tarjeta de implante) · Reglamento de Ejecución (UE) 2021/2226, sobre las instrucciones de uso en formato electrónico de los productos sanitarios · Real Decreto 192/2023, por el que se regulan los productos sanitarios (lengua de la información).</div></div>
+<h4>Pregunta 2</h4><p class="lead"><i>Indique razonando su respuesta qué documentos puede solicitar un inspector de la comunidad autónoma a la empresa distribuidora para verificar la conformidad del producto (parte de trazabilidad y registros).</i></p>
+<div class="ans"><h4>P2 · Documentos que el inspector autonómico puede pedir a la distribuidora</h4>
+<p>El personal inspector de las administraciones sanitarias puede solicitar cuanta información resulte necesaria para verificar el cumplimiento del Reglamento (UE) 2017/745 y del Real Decreto 192/2023. El distribuidor, previa solicitud de la autoridad competente, facilita toda la información y documentación de que disponga para demostrar la conformidad del producto, y cumple esa obligación si la presenta el fabricante o su representante autorizado; a petición de la autoridad, facilita también muestras gratuitas o acceso al producto. El inspector puede pedir:</p>
+<ul>
+<li><b>Declaración UE de conformidad.</b> Con el nombre y el número del organismo notificado, el procedimiento de evaluación seguido y la identificación de los certificados.</li>
+<li><b>Certificado del organismo notificado.</b> Vigente, con validez máxima de cinco años prorrogable, y con un alcance que cubra el producto. El organismo debe figurar en NANDO notificado para ese tipo de producto, y el certificado consta en el sistema electrónico europeo.</li>
+<li><b>Comprobaciones previas del distribuidor.</b> Que el producto lleva marcado CE, que se ha elaborado la declaración de conformidad, que va acompañado de la información del fabricante en castellano, que tiene identificador único y que el importador ha cumplido sus requisitos.</li>
+<li><b>Registro de trazabilidad.</b> El registro documentado de los productos puestos a disposición en España, con nombre comercial, modelo, identificador del producto (el identificador completo en los implantables de clase III), número de serie o lote, fecha de suministro y proveedor. Debe poder identificar a quién suministró, quién le suministró y a qué centros o profesionales sanitarios, durante al menos diez años, quince en los implantables.</li>
+<li><b>Registro de reclamaciones.</b> El de reclamaciones, productos no conformes, recuperaciones y retiradas.</li>
+<li><b>Comunicaciones de la actividad.</b> La comunicación de inicio de actividad a la comunidad autónoma, con la identificación del técnico responsable, y la comunicación al Registro de comercialización de la AEMPS, con el etiquetado y las instrucciones de uso con que se comercializa el producto, actualizada cada año.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (obligaciones generales de los distribuidores, identificación en la cadena de suministro, conservación de la documentación, declaración UE de conformidad, certificados y NANDO) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (inspección, registro documentado de los agentes económicos, Registro de comercialización y comunicación de inicio de actividad).</div></div>
+<div class="case-head"><h3>Caso 2024 · Productos Sanitarios y Cosméticos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2024</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>Cemento quirúrgico <b>OSTEOBOND 1G</b> para cementaciones y fijaciones óseas de
+   prótesis; fabricante legal Osteofabrics, S.L. El producto <b>incorpora gentamicina como sustancia
+   medicinal</b>, está certificado como <b>clase III</b> bajo el MDR, <b>se esteriliza por óxido
+   de etileno</b> y su envase estéril está formado por un <b>doble sistema de barrera
+   estéril</b>. Se muestran dos imágenes: a) estuche y b) envase que mantiene la esterilidad.</div>
+<h4>Pregunta 1</h4><p class="lead"><i>Indique las deficiencias que se observan en el etiquetado <b>tanto del estuche como del envase que mantiene la esterilidad</b> del producto según la legislación vigente de productos sanitarios.</i></p>
+<div class="ans"><h4>Respuesta</h4>
+<p>El enunciado obliga a revisar <b>dos etiquetas distintas</b>, con listas distintas.</p>
+<h4>a) Estuche — Anexo I, sección 23.2</h4>
+<p>El núcleo, igual que en cualquier producto, y además las letras que los datos del caso
+activan:</p>
+<ul>
+<li>incorpora <b>gentamicina como sustancia medicinal</b>: la etiqueta debe indicar que el producto contiene
+    o lleva incorporada una sustancia medicinal;</li>
+<li>se suministra <b>estéril</b>: indicación del estado estéril y del
+    <b>método de esterilización</b>, que aquí es el <b>óxido de etileno</b>;</li>
+<li><b>soporte del UDI</b> en la etiqueta y en todos los niveles superiores de embalaje —el contenedor para
+    transporte no cuenta como nivel superior—;</li>
+<li>número de <b>lote o de serie</b> precedido de su mención, y <b>fecha límite</b> de
+    utilización o implantación segura al menos en año y mes;</li>
+<li>condiciones específicas de <b>almacenamiento o manipulación</b> y <b>advertencias</b>
+    aplicables.</li>
+</ul>
+<p>Un cemento de fijación ósea permanece en el cuerpo tras el procedimiento, de modo que si se
+califica como <b>implantable</b> se activan también el número de serie o de lote de la letra
+correspondiente y toda la información al paciente con su <b>tarjeta de implante</b>: identificación
+del producto, advertencias, vida útil prevista y datos cualitativos y cuantitativos de los materiales y
+sustancias a los que el paciente queda expuesto.</p>
+<h4>P1 · Deficiencias del etiquetado del estuche y del envase estéril</h4>
+<p>OSTEOBOND 1G es un <b>producto implantable de clase III</b> que incorpora gentamicina, se esteriliza por óxido de etileno y se presenta en un doble sistema de barrera estéril. El Reglamento (UE) 2017/745, sobre los productos sanitarios, fija una lista de datos para la etiqueta y otra propia para el envase que mantiene la esterilidad, y cada etiqueta se contrasta con la suya.</p>
+<p><b>a) Estuche.</b> El resto de datos del estuche es conforme, incluidos los símbolos de un solo uso y de no reesterilizar. Faltan cuatro:</p>
+<ul>
+<li><b>Número del organismo notificado.</b> El marcado CE figura solo. En un producto de clase III la evaluación de la conformidad exige un organismo notificado, y el marcado CE va seguido de su número de identificación, que también debe constar en el material publicitario.</li>
+<li><b>Soporte del UDI.</b> Falta el soporte del identificador único del producto (UDI), dato obligatorio de la etiqueta.</li>
+<li><b>Estado estéril.</b> El estuche no indica que el producto se suministra estéril ni el método de esterilización; el símbolo «STERILE EO» solo figura en el envase interior.</li>
+<li><b>Sustancia medicinal.</b> La etiqueta debe indicar que el producto lleva incorporada una sustancia medicinal. La gentamicina aparece en la denominación y en la composición, sin esa indicación.</li>
+</ul>
+<p><b>b) Envase estéril.</b> Las fechas de fabricación y de caducidad y el símbolo «STERILE EO», que declara el estado estéril y el método, son conformes. Faltan o son erróneos cuatro datos:</p>
+<ul>
+<li><b>Símbolo de barrera estéril.</b> El óvalo de trazo simple es el símbolo de sistema de barrera estéril simple. El producto tiene doble barrera, de modo que corresponde el símbolo de doble sistema de barrera estéril, junto al símbolo de estéril o combinado con él.</li>
+<li><b>Fabricante.</b> Faltan su nombre y su dirección.</li>
+<li><b>Descripción del producto.</b> No aparecen la denominación OSTEOBOND ni la referencia.</li>
+<li><b>Envase dañado o abierto.</b> Falta la instrucción de comprobar en las instrucciones de uso qué hacer si el envase estéril está dañado o se ha abierto involuntariamente antes de su uso.</li>
+</ul>
+<p>El envase estéril es el que mantiene la esterilidad hasta su apertura en el lugar de utilización, y su integridad debe ser claramente evidente para el usuario final; por eso lleva sus propios datos.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (información de la etiqueta y del envase estéril, y productos suministrados estériles, en los requisitos generales de seguridad y funcionamiento; marcado CE de conformidad) · Norma UNE-EN ISO 15223-1, símbolos para la información que facilita el fabricante, y guía de la Sterile Barrier Association sobre los símbolos de los sistemas de barrera estéril.</div></div>
+<h4>Pregunta 4</h4><p class="lead"><i>Indique, a nivel nacional, si la empresa distribuidora ha tenido que realizar alguna notificación previa al inicio de su actividad y para la comercialización del producto y, en su caso, qué información debería aportar (parte del Registro de comercialización).</i></p>
+<div class="ans"><h4>P4 · Comunicaciones previas de la distribuidora</h4>
+<p>La distribuidora debe hacer <b>dos comunicaciones previas</b>, ante administraciones distintas, conforme al Real Decreto 192/2023, por el que se regulan los productos sanitarios:</p>
+<ul>
+<li><b>Inicio de actividad.</b> Se comunica a la autoridad sanitaria de la comunidad autónoma del domicilio social y a la de la comunidad donde esté cada almacén, si no coinciden. Con domicilio en Valencia y almacenes en Valencia, Alicante y Murcia, FARMAETGOAS comunica a la Comunitat Valenciana y a la Región de Murcia. La comunicación identifica el establecimiento de distribución, los tipos de productos que distribuye y al técnico responsable, con su cualificación.</li>
+<li><b>Registro de comercialización.</b> Antes de comercializar OSTEOBOND 1G en España, la distribuidora debe estar incluida en el Registro de comercialización de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) y comunicar sus datos identificativos y, de cada producto, el nombre comercial, el identificador de producto (UDI-DI), el etiquetado y las instrucciones de uso con que se comercializará en España y la fecha de inicio. La comunicación se actualiza cada año y se hace por la aplicación RECOPS, que exige que el producto esté notificado y visible en la base de datos europea Eudamed.</li>
+</ul>
+<p>La actividad se ejerce bajo la supervisión de ese técnico responsable, con la organización y los medios precisos para actuar ante riesgos, y la distribuidora conserva un registro documentado de los productos que suministra; al tratarse de un implantable de clase III, ese registro guarda el identificador único completo (UDI). La distribución queda fuera de la licencia previa de funcionamiento de la AEMPS, reservada a la fabricación, la importación, la agrupación y la esterilización. Tampoco se inscribe en el registro de agentes económicos de Eudamed, que alcanza a fabricantes, representantes autorizados e importadores.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 192/2023, por el que se regulan los productos sanitarios (comunicación de inicio de actividad, actividad de distribución, Registro de comercialización, registro documentado y licencia previa de funcionamiento) · nota informativa de la AEMPS sobre la puesta en marcha de RECOPS · Reglamento (UE) 2017/745, sobre los productos sanitarios (registro de agentes económicos).</div></div>
+<div class="case-head"><h3>Caso 2022A · Productos Sanitarios y Cosméticos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2022A</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La distribuidora ETGOA, S.L., con sede en Zaragoza, distribuye en España
+   <b>tensiómetros digitales de brazo</b> fabricados por la española Blaspital, S.A., además
+   de cosméticos y biocidas. <b>Las cajas de los tensiómetros disponen del etiquetado que se
+   muestra</b> (imagen).</div>
+<h4>Pregunta 2</h4><p class="lead"><i>Justifique si considera adecuado el etiquetado, o si falta alguna información requerida reglamentariamente o aparece información incorrecta.</i></p>
+<div class="ans"><h4>Respuesta</h4>
+<p>Un tensiómetro digital de brazo no es estéril, ni implantable, ni de un solo uso, ni
+absorbible, y su fabricante está establecido en España. El valor de la respuesta está en
+separar lo exigible de lo que <b>no procede</b>.</p>
+<h4>Debe figurar</h4>
+<ul>
+<li>denominación o nombre comercial del producto;</li>
+<li>información para <b>identificar el producto</b> y el contenido del embalaje y, si no es evidente,
+    la finalidad prevista;</li>
+<li>nombre o marca registrada del fabricante y su <b>domicilio social</b>;</li>
+<li>número de <b>lote o de serie</b> precedido de «NÚMERO DE LOTE» o
+    «NÚMERO DE SERIE»;</li>
+<li><b>soporte del UDI</b>, en la etiqueta y en los niveles superiores de embalaje;</li>
+<li><b>fecha límite</b> de utilización segura al menos en año y mes o, si no figura, la
+    <b>fecha de fabricación</b>;</li>
+<li>indicación de que es un <b>producto sanitario</b>;</li>
+<li>condiciones de almacenamiento o manipulación aplicables y <b>advertencias</b> de conocimiento
+    inmediato, señaladamente las relativas a <b>interferencias</b> y condiciones ambientales.</li>
+</ul>
+<h4>No procede</h4>
+<ul>
+<li><b>representante autorizado</b>: el fabricante tiene su domicilio social en la Unión;</li>
+<li>estado estéril y método de esterilización; mención de un solo uso o de ciclos de
+    reprocesamiento; número de serie por implantable; composición de absorbibles;
+    mención de sustancia medicinal.</li>
+</ul>
+<p>Sobre las <b>instrucciones de uso</b>: los productos de clase I y IIa pueden no requerirlas si se usan con
+seguridad sin ellas, condición que no se cumple en un producto de medida con usuario legal previsto no
+profesional. Y en la puesta en servicio en España la información de la sección 23 debe
+estar <span class="hl">al menos en castellano</span>. Los símbolos que aparezcan han de ajustarse a
+normas armonizadas o especificaciones comunes; si no existen, se describen en la documentación que
+acompaña al producto.</p>
+<div class="qcov"><b>Frontera.</b> El <b>marcado CE</b> y el número de identificación del
+organismo notificado también se colocan en la etiqueta, pero su régimen está en el tema
+de marcado CE y evaluación de la conformidad, no en la sección 23.</div>
+<div class="fund"><b>Fundamento:</b> MDR, Anexo I, secciones 23.1 y 23.2, y Anexo VI, parte C (soporte del UDI); Real Decreto 192/2023 (régimen lingüístico).</div></div>
+<h4>Pregunta 4</h4><p class="lead"><i>En relación con EUDAMED, y una vez que sea de uso obligatorio, indique si la distribuidora ETGOA, S.L. o la fabricante Blaspital, S.A. deberán registrarse o introducir datos, y especifique en qué módulos.</i></p>
+<div class="ans"><h4>P4 · Registro en EUDAMED del fabricante y de la distribuidora del tensiómetro</h4>
+<p>La Base de Datos Europea sobre Productos Sanitarios (EUDAMED) integra siete sistemas electrónicos, y en ella introducen datos los Estados miembros, los organismos notificados, los agentes económicos y los promotores, según lo que fija cada sistema. El fabricante del tensiómetro, de clase IIa, entra en tres; la distribuidora cumple su registro en el plano nacional.</p>
+<p><b>Blaspital, S.A. (fabricante): se registra e introduce datos</b></p>
+<ul>
+<li><b>Registro de agentes económicos.</b> Antes de introducir el producto en el mercado, y antes de solicitar la evaluación de la conformidad al organismo notificado, introduce la información de la parte A del anexo VI. Verificados los datos, la autoridad competente le asigna el <b>número de registro único</b> (SRN). Actualiza cualquier cambio en 1 semana y confirma la exactitud de los datos al cabo de 1 año y después cada 2 años.</li>
+<li><b>Productos y base UDI.</b> Antes de comercializar asigna el <b>UDI-DI básico</b> y lo transmite a la base de datos UDI con los datos fundamentales de la parte B del anexo VI; introduce además la información de registro del producto y la mantiene actualizada.</li>
+<li><b>Vigilancia y poscomercialización.</b> Notifica por ese sistema los incidentes graves y las acciones correctivas de seguridad, y presenta en él los informes de tendencias, las notas de seguridad y los informes resumidos periódicos. El informe periódico de seguridad actualizado de un producto de clase IIa lo pone a disposición del organismo notificado y, previa petición, de las autoridades; su presentación por EUDAMED queda para la clase III y los implantables.</li>
+</ul>
+<p>Los sistemas de organismos notificados y certificados, de investigaciones clínicas y de control del mercado completan los siete, pero el fabricante no los alimenta por el solo hecho de comercializar el tensiómetro: los certificados los introduce el organismo notificado.</p>
+<p><b>ETGOA, S.L. (distribuidora): no se registra en EUDAMED</b></p>
+<p>El registro de agentes económicos alcanza a fabricantes, representantes autorizados e importadores. La distribuidora se registra en España, conforme al Real Decreto 192/2023, por el que se regulan los productos sanitarios:</p>
+<ul>
+<li><b>Inicio de actividad.</b> Comunicación previa a la autoridad sanitaria de Aragón, donde está su domicilio social, y a la de la comunidad del almacén si es otra.</li>
+<li><b>Registro de comercialización.</b> Comunica a la Agencia Española de Medicamentos y Productos Sanitarios los productos que comercializa, con su UDI-DI y el etiquetado e instrucciones de uso con que se venden en España, y actualiza la comunicación cada año. Desde el 15 de junio de 2026 la comunicación se hace por <b>RECOPS</b>, la aplicación de la Agencia que sustituye a los antiguos registros de comunicación de comercialización (CCPS) y de responsables (RPS). En RECOPS los datos del producto se descargan de EUDAMED, de modo que el tensiómetro debe estar ya notificado y visible en ella; la distribuidora tiene para comunicarlo un plazo máximo de 6 meses desde esa notificación.</li>
+</ul>
+<p>EUDAMED le sirve de consulta: antes de comercializar comprueba el marcado CE, la declaración UE de conformidad y el UDI asignado por el fabricante, y coopera en la trazabilidad con su registro documentado.</p>
+<p><b>Estado de los módulos a 12-11-2026.</b> La Decisión (UE) 2025/2371 de la Comisión declaró funcionales cuatro sistemas, de uso obligatorio desde el 28 de mayo de 2026; para los otros dos no se ha publicado aviso de funcionalidad:</p>
+<ul>
+<li><b>Activos y obligatorios.</b> Registro de agentes económicos; UDI y registro de productos; organismos notificados y certificados, salvo las funcionalidades del mecanismo de control y del procedimiento de consulta de la evaluación clínica; control del mercado.</li>
+<li><b>Aún no operativos.</b> Vigilancia y seguimiento poscomercialización, e investigaciones clínicas y estudios del funcionamiento, que siguen en desarrollo y no tendrán periodo de uso voluntario. Hasta que sean obligatorios, la vigilancia y las investigaciones clínicas siguen el cauce nacional que preveían las directivas.</li>
+</ul>
+<div class="qcov"><b>Truco recurrente.</b> Las preguntas de esta materia se resuelven casi siempre sabiendo que
+el <b>distribuidor no se inscribe</b> en Eudamed y que la base de datos UDI <b>no</b> contiene UDI-PI ni
+información comercialmente confidencial.</div>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (base de datos europea, registro de productos y base de datos UDI, registro de agentes económicos, obligaciones de los distribuidores, informe periódico de seguridad, vigilancia y aplicación diferida de los sistemas electrónicos) · Decisión (UE) 2025/2371 de la Comisión, sobre la funcionalidad de los primeros sistemas de EUDAMED · Real Decreto 192/2023, por el que se regulan los productos sanitarios (Registro de comercialización y distribución y venta) · nota informativa de la AEMPS sobre la obligatoriedad de los cuatro primeros módulos de EUDAMED.</div></div>
+<div class="case-head"><h3>Caso 2022 · Productos Sanitarios y Cosméticos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2022</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La empresa ETGOAS S.A., con sede en Madrid, distribuye productos sanitarios, cosméticos y
+   productos de cuidado personal. Entre ellos, un <b>dispositivo intrauterino contraconceptivo</b>. La
+   distribuidora consulta a la AEMPS qué requisitos debe cumplir para <b>reetiquetar un desinfectante de
+   endoscopios</b> comercializado en Holanda, con el fin de traducir al castellano la información del
+   etiquetado y comercializarlo en España.</div>
+<h4>Pregunta 4</h4><p class="lead"><i>Indique la respuesta que proporcionaría a la empresa como técnico de la AEMPS sobre los requisitos del MDR para traducir el etiquetado de un producto ya introducido en el mercado.</i></p>
+<div class="ans"><h4>P4 · Requisitos para reetiquetar en castellano el desinfectante de endoscopios</h4>
+<p>La operación es lícita y no convierte a la distribuidora en fabricante. El reglamento de productos sanitarios no considera modificación que afecte al cumplimiento de los requisitos la presentación, incluida la traducción, de la información que el fabricante facilita con el producto, es decir, la etiqueta y las instrucciones de uso, de un producto ya introducido en el mercado, ni la información adicional necesaria para comercializarlo en el Estado miembro. La distribuidora asumiría las obligaciones del fabricante si comercializara el desinfectante con su propio nombre o marca, si cambiara su finalidad prevista o si lo modificara de modo que pudiera verse afectado el cumplimiento de los requisitos.</p>
+<p>Traducir el etiquetado es la primera de las dos actividades que el Reglamento separa así de la modificación, junto con el cambio del embalaje exterior, y realizar cualquiera de ellas basta para quedar sujeto a cuatro requisitos:</p>
+<ul>
+<li><b>Identificación.</b> Indicar en el producto, o si es impracticable en su embalaje o en un documento que lo acompañe, la actividad realizada junto con su nombre o marca, su domicilio social y una dirección de contacto.</li>
+<li><b>Sistema de calidad.</b> Disponer de procedimientos que garanticen que la traducción es exacta y está actualizada, que la operación preserva el estado original del producto y que el fabricante le informa de las medidas correctivas que adopte.</li>
+<li><b>Aviso previo.</b> Informar al menos 28 días antes al fabricante y a la autoridad competente del Estado donde se comercializará, aquí la Agencia Española de Medicamentos y Productos Sanitarios, y entregar a petición una muestra o boceto con las etiquetas e instrucciones traducidas.</li>
+<li><b>Certificado.</b> En ese mismo plazo, presentar a la autoridad competente un certificado de un organismo notificado designado para ese tipo de productos que acredite que su sistema de calidad cumple esos requisitos.</li>
+</ul>
+<p>La legislación española añade sus propios requisitos:</p>
+<ul>
+<li><b>Lengua.</b> En España, la etiqueta y las instrucciones de uso deben figurar al menos en castellano en el momento de la puesta en servicio.</li>
+<li><b>Registro de comercialización.</b> La distribuidora se inscribe en el registro de la Agencia antes de comercializar y le comunica los productos que comercializa, con el etiquetado y las instrucciones de uso con que lo hará, es decir, los traducidos. Cualquier modificación posterior de esos datos se comunica también al registro.</li>
+<li><b>Aviso previo ante la Agencia.</b> La normativa española encomienda a la Agencia poner los medios para que importadores y distribuidores cumplan ante ella la obligación de información previa.</li>
+<li><b>Requisitos de distribuidora.</b> Realiza una previa comunicación de inicio de actividad a la autoridad sanitaria de la comunidad autónoma del domicilio social, aquí Madrid, y a la de cada almacén situado en otra comunidad, y queda sometida a su vigilancia e inspección. Actúa bajo la supervisión de un técnico responsable con cualificación adecuada a los productos, que lleva el Registro de comercialización y el registro documentado de trazabilidad de los productos que pone a disposición en España.</li>
+<li><b>Sin licencia previa de funcionamiento.</b> La licencia de la Agencia se exige a la fabricación, la importación, la agrupación y la esterilización. El desinfectante procede de los Países Bajos, de modo que no hay importación desde un tercer país, y la traducción no es una modificación del producto.</li>
+</ul>
+<p>La alternativa más sencilla es que el fabricante entregue el producto con el etiquetado y las instrucciones en castellano, que es obligación suya: entonces la distribuidora no traduce y ninguno de estos requisitos le alcanza.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, sobre los productos sanitarios (obligación del fabricante de facilitar la información en la lengua que fije el Estado miembro; casos en que las obligaciones de los fabricantes se aplican a importadores, distribuidores u otras personas) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (lengua, licencia previa de funcionamiento, Registro de comercialización, identificación y trazabilidad, información previa sobre el reetiquetado, distribución y venta, y actividad de distribución).</div></div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ETGOA, S.L., dentífrico, gel de manos y pinzas quirúrgicas</i> (Productos Sanitarios y cosméticos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La importadora y distribuidora <b>ETGOA, S.L.</b>, con sede e instalaciones en Bilbao, comercializa cosméticos, productos de cuidado personal y biocidas, e importa y distribuye <b>pinzas quirúrgicas de disección reutilizables</b> no estériles. <b>P6:</b> lote de pinzas evaluado con la Directiva 93/42/CEE: instrucciones en inglés con fabricante, descripción, lote, marcado CE con número de organismo notificado y representante autorizado; procedimientos de reutilización descritos y, para la esterilización, solo «Esterilizar antes del uso». El responsable de calidad libera el lote.
+</div>
+<div class="ans">
+<h4>P6 · Liberación del lote de pinzas importadas, con el régimen del caso y con el Reglamento (UE) 2017/745</h4>
+<p>La liberación es <b>inadecuada</b>: el lote tiene varias no conformidades.</p>
+<ol>
+<li><b>Lengua.</b> Las instrucciones están solo en inglés. En su puesta en servicio en España la información debe figurar al menos en castellano, y el importador y el distribuidor deben asegurarlo.</li>
+<li><b>Número de organismo notificado.</b> Las pinzas reutilizables son instrumentos quirúrgicos reutilizables de clase I según la Directiva 93/42/CEE. En la clase I el fabricante sigue el anexo VII y emite la declaración CE de conformidad, y el número del organismo notificado solo acompaña al marcado CE en los procedimientos de los anexos II, IV, V y VI. Hay que comprobar la declaración de conformidad y el certificado, porque el número puede estar indebidamente colocado.</li>
+<li><b>Instrucciones de reutilización.</b> Para un producto reutilizable deben describir los procedimientos apropiados, incluido el método de esterilización. Deben estar redactadas de modo que, siguiéndolas, el producto siga cumpliendo los requisitos esenciales. «Esterilizar antes del uso» no indica método ni condiciones.</li>
+<li><b>Datos del importador.</b> El importador debe indicar su nombre y dirección en el producto, el embalaje o un documento adjunto.</li>
+</ol>
+<p>ETGOA importa, y para ello necesita licencia previa de funcionamiento de la AEMPS. Hoy rige el Reglamento (UE) 2017/745, y estas pinzas, autodeclaradas con la Directiva y que con el Reglamento necesitan organismo notificado, solo pueden seguir introduciéndose en el mercado hasta el 31 de diciembre de 2028 si se cumplen las condiciones transitorias. Ante un producto no conforme, el importador no debe introducirlo en el mercado hasta que se ponga en conformidad, e informa al fabricante y a su representante autorizado.</p>
+<p>Si las pinzas se hubieran certificado con el Reglamento (UE) 2017/745, la liberación seguiría siendo <b>inadecuada</b>, aunque cambia el juicio sobre el número del organismo notificado.</p>
+<ol>
+<li><b>Clase y organismo notificado.</b> Los instrumentos quirúrgicos reutilizables siguen siendo de clase I (regla 6), pero el fabricante ya no se limita a autodeclarar: aplica además un procedimiento con organismo notificado limitado a los aspectos de la reutilización (limpieza, desinfección, esterilización, mantenimiento, pruebas funcionales e instrucciones de uso relacionadas). El número del organismo junto al marcado CE es, por tanto, <b>correcto</b>. El importador comprueba que existen la declaración UE de conformidad y el certificado, y que este cubre esos aspectos.</li>
+<li><b>Lengua.</b> Sin cambios: la información del apartado 23 del anexo I debe figurar al menos en castellano en la puesta en servicio en España.</li>
+<li><b>Esterilización.</b> Las instrucciones de un producto suministrado no estéril para esterilizarse antes del uso deben incluir las instrucciones oportunas de esterilización. Las de un reutilizable deben dar el método validado de reesterilización adecuado al Estado miembro de comercialización y la información para saber cuándo no debe reutilizarse más, como los signos de degradación o el número máximo de reutilizaciones. «Esterilizar antes del uso» no cumple ninguna de las dos exigencias, y es justo el aspecto que el organismo notificado debía evaluar.</li>
+<li><b>Identificación única (UDI).</b> El importador comprueba que el fabricante ha asignado un identificador único al producto. En la clase I el soporte UDI es exigible en la etiqueta desde el 26 de mayo de 2025 y, en los productos reutilizables, sobre el propio producto desde el 26 de mayo de 2027. El enunciado no lo menciona.</li>
+<li><b>Datos del importador.</b> ETGOA indica su nombre, nombre comercial o marca registrada, domicilio social y dirección de contacto en el producto, el embalaje o un documento adjunto, sin ocultar la etiqueta del fabricante.</li>
+<li><b>Registro.</b> El importador comprueba que el producto está registrado en el sistema electrónico europeo (Eudamed) y añade sus propios datos al registro.</li>
+</ol>
+<p>Antes de introducir el producto, el importador verifica el marcado CE y la declaración UE de conformidad, que el fabricante está identificado y ha designado representante autorizado, que el etiquetado y las instrucciones son conformes y, en su caso, el identificador único. Si considera que el producto no es conforme, no lo introduce en el mercado hasta que se ponga en conformidad e informa al fabricante y al representante autorizado. ETGOA sigue necesitando licencia previa de funcionamiento de la AEMPS como importador, y desaparece la cuestión del régimen transitorio.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 93/42/CEE, relativa a los productos sanitarios (regla 6 de clasificación, procedimiento de la clase I, número del organismo notificado, información para la reutilización) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (lengua, licencia de importación, obligaciones de importadores y distribuidores) · Reglamento (UE) 2017/745, sobre los productos sanitarios (obligaciones del importador; régimen transitorio) · Reglamento (UE) 2017/745, sobre los productos sanitarios (regla 6 del anexo VIII; procedimiento de la clase I con organismo notificado para los instrumentos reutilizables; número del organismo junto al marcado CE; anexo I, apartado 23.4, instrucciones de esterilización y reutilización; identificación única y sus fechas de aplicación; obligaciones generales de los importadores) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (lengua, licencia de importación).</div>
+</div>
+<h2 class="sec">Cierre · Control inverso de cobertura del modelo</h2>
+<p class="lead">Cada pregunta del ámbito debe poder responderse con el texto del modelo del
+tema, anexos incluidos. Resultado tras esta tarea:</p>
+<table><tr><th>Pregunta</th><th>¿Respondible con el modelo?</th><th>Actuación</th></tr>
+<tr><td>15 de las 17 del ámbito</td><td><span class="tag core">sí</span></td><td>Cubiertas. Dos apoyos que faltaban se han añadido al modelo en esta misma tarea: la <b>etiqueta del envase estéril</b> y el <b>reetiquetado por un distribuidor</b>, en el nuevo <b>Anexo II</b>; y la <b>tarjeta de implante</b> se ha desarrollado en el cuerpo.</td></tr>
+<tr><td><code>2022A·ProdSan·Q82</code> — reconocer un pictograma concreto</td><td><span class="tag gap">no</span></td><td>El modelo lleva una tabla de símbolos de uso frecuente, pero no el de <i>esterilizado mediante procesado aséptico</i>, y <b>la biblioteca no tiene la norma armonizada de símbolos</b>. No se amplía la tabla sin fuente local: ver laguna de abajo.</td></tr>
+<tr><td><code>2022·ProdSan·Q55</code> — tarjeta de implantación del RD 1616/2009</td><td><span class="tag gap">no</span></td><td>Norma <b>derogada</b> por el RD 192/2023. Se conserva como pregunta secundaria de valor histórico; no procede llevar al modelo una norma que ya no está en vigor.</td></tr>
+</table>
+<h2 class="sec">Nota de revisión</h2>
+<p>Informe de primera redacción. En la misma tarea se modificó el modelo del tema para
+que sostenga las respuestas del cuarto ejercicio: se desarrolló la <b>tarjeta de implante e
+información al paciente</b> en el cuerpo, y se añadió un <b>Anexo II</b> con la etiqueta del
+envase que mantiene la esterilidad y con el régimen del reetiquetado y reembalado por un distribuidor o
+importador. El esquema de repaso se había adaptado en la tarea anterior.</p>
+<div class="src"><b>Fuentes.</b> Reglamento (UE) 2017/745 sobre los productos sanitarios (texto consolidado): Anexo I secciones 23.1 a 23.4, Anexo II, Anexo VI partes A, B y C, y artículos sobre etiquetado electrónico, tarjeta de implante, obligaciones aplicables a distribuidores e importadores, trazabilidad, sistema UDI, base de datos UDI, registro de productos, registro de agentes económicos y base de datos europea. Reglamento de Ejecución (UE) 2021/2226 sobre instrucciones de uso en formato electrónico. Real Decreto 192/2023, por el que se regulan los productos sanitarios. Lista resumen de normas armonizadas del MDR (Comisión Europea). Corpus de exámenes: <code>ETGOA/Exa</code> y <code>Examenes_</code>.</div>
+<footer>Tema 88 · ETGOA · Informe de examen EJ1/EJ4 — material de estudio derivado del modelo verificado del tema.</footer>
+</div><script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2024 · Prod. Sanitarios · Q53</div>
+<div class="quiz-q">Indique la respuesta FALSA. Quienes introduzcan en el mercado un sistema o kit para procedimientos conforme al MDR redactarán una declaración en la que indicarán:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Que ha verificado la compatibilidad mutua de los productos según las instrucciones de los fabricantes y que ha actuado con arreglo a ellas</button>
+<button data-opt="B">B) Que ha embalado el sistema o kit y facilitado la información a los usuarios, incorporando la suministrada por los fabricantes</button>
+<button data-opt="C">C) Que todos los productos incluidos son productos sanitarios o PSDIV que lleven el marcado CE</button>
+<button data-opt="D">D) Que el proceso de combinación se ha sometido a métodos adecuados de control interno, verificación y validación</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2024 · Prod. Sanitarios · Q58</div>
+<div class="quiz-q">Indique la respuesta FALSA. Conforme al Anexo I del MDR, los productos con sistemas electrónicos programables o los programas informáticos que constituyan productos por sí mismos:</div>
+<div class="quiz-opts">
+<button data-opt="A">A) Se diseñarán de modo que se garantice la repetibilidad, la fiabilidad y el funcionamiento en consonancia con el uso previsto</button>
+<button data-opt="B">B) Se desarrollarán y fabricarán según el estado actual de la técnica, teniendo en cuenta ciclo de vida, gestión de riesgos, validación y verificación</button>
+<button data-opt="C">C) Los destinados a plataformas informáticas móviles se diseñarán teniendo en cuenta las características de las plataformas móviles y los factores externos de uso</button>
+<button data-opt="D">D) Las instrucciones de uso contendrán información detallada sobre la naturaleza de la radiación emitida y los medios de protección frente a ella</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+</body></html>

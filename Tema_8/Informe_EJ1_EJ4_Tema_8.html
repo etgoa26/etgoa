@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 8 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 8 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«La salud pública en los Tratados de la Unión Europea. Las Normas Comunitarias y la libre circulación de medicamentos, productos sanitarios y cosméticos en la Unión Europea. Programa de salud de la Unión Europea.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Parte común del cuestionario (preguntas 1-50 de 2022A-2024; 1-30 de 2025)</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título. El tema es de <b>parte común</b>: sus preguntas son las mismas en los ocho cuestionarios de cada convocatoria hasta 2024 y ocupan el bloque 1-30 del cuestionario único de 2025. Después analiza el <b>cuarto ejercicio</b> (caso práctico), resuelve con <b>modelo de respuesta fundamentado</b> la única sub-pregunta que toca el tema y <b>comprueba si el modelo de examen permite responderla</b>. Solo se recogen preguntas que caen <b>dentro del título</b>; las de títulos vecinos quedan en la tabla de reparto con su tema dueño.</p>
+
+
+<h2 class="sec">1 · Los tres apartados del título y sus cuatro ejes</h2>
+<p>El título tiene tres apartados. El segundo nombra dos objetos distintos —<b>las normas comunitarias</b> (qué actos adopta la Unión y cómo obligan) y <b>la libre circulación</b> de tres familias de productos— y se desdobla en dos ejes, como hizo el tema 16 con «error aleatorio» y «sesgos». Salen cuatro ejes y una tarjeta transversal; el modelo les dedica cuatro secciones, una por eje, y cada pregunta del informe lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① La salud pública en los Tratados</h4>La Unión se funda en <span class="hl">dos Tratados con el mismo valor jurídico</span>, el TUE y el TFUE (Lisboa, firmado en 2007 y en vigor desde el <b>1 de diciembre de 2009</b>), más la Carta de los Derechos Fundamentales. Cronología: Roma 1957, Acta Única 1986, <b>Maastricht 1992</b> (crea la Unión y prepara la unión monetaria), Ámsterdam 1997, Niza 2001, Lisboa. La salud es <span class="hl2">competencia de apoyo</span> (protección y mejora de la salud humana) y <b>compartida</b> solo en los «asuntos comunes de seguridad en materia de salud pública». El artículo 168 del TFUE (antiguo 152) exige un <b>alto nivel de protección</b> en todas las políticas, encomienda a la Unión <b>complementar</b> las políticas nacionales, habilita medidas de calidad y seguridad de <b>órganos y sangre</b>, <b>veterinarias y fitosanitarias</b> y de <b>medicamentos y productos sanitarios</b>, medidas de fomento sin armonización, y reserva a los <span class="hl3">Estados miembros</span> la organización y prestación de los servicios sanitarios. Siete instituciones (art. 13 TUE): Parlamento, Consejo Europeo, Consejo, Comisión, Tribunal de Justicia, BCE y Tribunal de Cuentas.</div>
+<div class="card t"><h4>② Las normas comunitarias</h4>Artículo 288 del TFUE: <span class="hl">reglamento</span> (alcance general, obligatorio en todos sus elementos, <b>directamente aplicable</b>), <span class="hl">directiva</span> (obliga al Estado en cuanto al <b>resultado</b>, dejándole la forma y los medios: exige <b>transposición</b>), <span class="hl">decisión</span> (obligatoria en todos sus elementos; si designa destinatarios, solo para ellos); <b>recomendaciones y dictámenes no vinculan</b>. Procedimiento legislativo ordinario: Parlamento y Consejo a propuesta de la Comisión. Actos <b>delegados</b> (completan elementos no esenciales) y <b>de ejecución</b> (condiciones uniformes), estos bajo control de comités de representantes de los Estados: la <span class="hl2">comitología</span> (Reglamento 182/2011). Publicación en el <b>DOUE</b> y entrada en vigor a los veinte días si no se fija otra fecha. Jerarquía: Tratados y Carta, acuerdos internacionales, Derecho derivado.</div>
+<div class="card p"><h4>③ Libre circulación de medicamentos, productos sanitarios y cosméticos</h4>Arts. 34-36 TFUE: prohibidas las restricciones cuantitativas y medidas de efecto equivalente, con la <span class="hl">excepción de protección de la salud</span> que no puede ser discriminación arbitraria ni restricción encubierta. Sin armonización rige el <b>reconocimiento mutuo</b> (Cassis de Dijon; Reglamento 2019/515). Con armonización (art. 114, nivel de protección elevado) cada familia tiene su <b>llave de acceso</b> al mercado: <span class="hl2">autorización de comercialización</span> para el medicamento (Directiva 2001/83, Reglamento 726/2004 con validez en toda la Unión, Reglamento 2019/6), <span class="hl2">marcado CE</span> tras evaluación de la conformidad para el producto sanitario (nuevo enfoque: requisitos esenciales obligatorios + normas armonizadas voluntarias con presunción de conformidad; MDR e IVDR con cláusula expresa de libre circulación) y <span class="hl2">persona responsable</span> con notificación previa para el cosmético (Reglamento 1223/2009, cláusula de libre circulación y de salvaguardia). Comercio paralelo como expresión de la libre circulación.</div>
+<div class="card a"><h4>④ Programa de salud de la Unión</h4><span class="hl">UEproSalud (EU4Health) 2021-2027</span>, Reglamento (UE) 2021/522, base art. 168.5 TFUE, sustituye al <b>tercer programa</b> 2014-2020 (Reglamento 282/2014) tras el primero (2003-2008) y el segundo (2008-2013): es el <b>cuarto</b>. <b>Cuatro objetivos generales</b> (mejorar y fomentar la salud; proteger frente a amenazas transfronterizas; medicamentos y productos sanitarios disponibles, accesibles y asequibles; reforzar los sistemas sanitarios) y <b>diez específicos</b>. Presupuesto 2 446 M€ + 2 900 M€ (precios de 2018); 5 300 M€ iniciales, 4 400 M€ tras la revisión del marco financiero. Abierto a terceros países asociados; programas de trabajo anuales. Instrumento de la <span class="hl2">Unión Europea de la Salud</span>: Reglamento 2022/2371 de amenazas transfronterizas (Comité de Seguridad Sanitaria, SAPR), mandato reforzado del ECDC, Reglamento 2022/123 de la EMA en crisis, DG HERA.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Principios de <b>atribución</b>, <b>subsidiariedad</b> y <b>proporcionalidad</b> (art. 5 TUE): la Unión actúa dentro de las competencias atribuidas y, fuera de las exclusivas, solo cuando la escala de la Unión lo hace mejor. Cláusula horizontal de salud (art. 9 TFUE y art. 35 de la Carta). Sedes: Parlamento en Estrasburgo, Consejo y Comisión en Bruselas, Tribunal de Justicia en Luxemburgo, BCE en Fráncfort. Comités científicos consultivos de la Comisión y agencias descentralizadas (EMA, ECDC, ECHA, EFSA) como brazo técnico de la salud pública de la Unión.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible. Las preguntas de <b>parte común</b> de 2022A, 2023 y 2024 se repiten idénticas en los ocho cuestionarios de cada convocatoria: aquí se muestran una sola vez. Las de <b>2025</b> vienen del bloque 1-30 del cuestionario único y pesan más al calibrar. El patrón es claro: <b>cada convocatoria trae entre tres y cinco preguntas del tema</b> en la parte común (Tratados, instituciones, actos jurídicos y programa de salud), y la libre circulación de productos aparece en 2025 con el nuevo enfoque.</p>
+<h3>Eje ① · La salud pública en los Tratados</h3>
+<p>Lo que se mide aquí es el artículo 168 del TFUE (qué garantiza y a quién reserva la organización de los servicios), la cronología y finalidad de los Tratados y el reparto de funciones entre las instituciones.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q45 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">El Tratado de Funcionamiento de la Unión Europea (TFUE) en su artículo 168 establece lo siguiente:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La Unión Europea (UE) trabaja para lograr un mayor nivel de protección de la salud a través de sus políticas y actividades</button>
+<button onclick="qz(this)">B) La libre circulación de mercancías en la Unión Europea</button>
+<button onclick="qz(this)">C) El comercio exterior dentro de la Unión Europea</button>
+<button onclick="qz(this)">D) La estructura de la Agencia Europea de Medicamentos</button>
+</div>
+<div class="qcov">Qué manda el artículo del TFUE dedicado a la salud pública en todas las políticas de la Unión.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q48 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">De acuerdo con el artículo 168 del Tratado de Funcionamiento de la Unión Europea, quién ostenta la responsabilidad de la organización y prestación de servicios sanitarios y atención médica es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Comisión Europea</button>
+<button data-correct="1" onclick="qz(this)">B) Los Estados miembros</button>
+<button onclick="qz(this)">C) El Consejo</button>
+<button onclick="qz(this)">D) El Parlamento Europeo</button>
+</div>
+<div class="qcov">A quién reserva ese mismo artículo la organización y prestación de los servicios sanitarios.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q41 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">Por orden cronológico indique cuál es el tratado de la Unión Europea más reciente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tratado de Niza</button>
+<button data-correct="1" onclick="qz(this)">B) Tratado de Lisboa</button>
+<button onclick="qz(this)">C) Tratado de Roma</button>
+<button onclick="qz(this)">D) Tratado de Ámsterdam</button>
+</div>
+<div class="qcov">Cronología de los Tratados: cuál es el último en vigor.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q44 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">El Tratado de Lisboa:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Tiene por objetivo hacer la Unión Europea (UE) más democrática, más eficiente y mejor capacitada para abordar, con una sola voz, los problemas mundiales, como el cambio climático</button>
+<button onclick="qz(this)">B) También se conoce como Tratado de la UE</button>
+<button onclick="qz(this)">C) Tiene por objetivo preparar la Unión Monetaria Europea</button>
+<button onclick="qz(this)">D) Tiene por objetivo reformar las instituciones para que la UE pudiese funcionar eficientemente tras sumar 25 países miembros</button>
+</div>
+<div class="qcov">Finalidad declarada de cada Tratado según la cronología oficial de la Unión; las otras tres opciones describen otros Tratados.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q28 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span> </div>
+<div class="quiz-q">Cuál de los siguientes Tratados europeos tuvo como objetivo preparar la Unión Monetaria Europea e introducir elementos de unión política (ciudadanía, política común de relaciones exteriores y asuntos internos):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tratado de Ámsterdam</button>
+<button onclick="qz(this)">B) Tratado Constitutivo de la Comunidad Europea del Carbón y del Acero</button>
+<button data-correct="1" onclick="qz(this)">C) Tratado sobre la Unión Europea</button>
+<button onclick="qz(this)">D) Tratado de Niza</button>
+</div>
+<div class="qcov">Qué Tratado preparó la unión monetaria y creó la Unión Europea.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q42 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">Respecto a la Unión Europea, señale la afirmación FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los seis países fundadores de la Unión Europea fueron: Italia, Francia, República Federal Alemana y los países del Benelux (antigua unión aduanera y económica de Bélgica, Holanda y Luxemburgo)</button>
+<button onclick="qz(this)">B) Actualmente, la Unión Europea consta de 27 Estados Miembros</button>
+<button data-correct="1" onclick="qz(this)">C) El primer Tratado adoptado por los Estados fundadores fue el Tratado de Berlín de 1951 que también se denominó Tratado de la Comunidad Europea del Carbón y del Aluminio (CECA)</button>
+<button onclick="qz(this)">D) El Tratado de Lisboa, se firmó en 2007 y entró en vigor en 2009</button>
+</div>
+<div class="qcov">Fundadores, número actual de Estados, primer Tratado (nombre, ciudad y materia) y fechas de Lisboa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q43 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span> </div>
+<div class="quiz-q">Señale la respuesta FALSA en relación con las Instituciones de la Unión Europea:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El Consejo de la Unión Europea junto con la Comisión Europea ejercen el poder legislativo y el Parlamento Europeo ejerce el poder ejecutivo</button>
+<button onclick="qz(this)">B) Los miembros del Parlamento Europeo se denominan Eurodiputados</button>
+<button onclick="qz(this)">C) El Banco Central Europeo tiene su sede en Fráncfort</button>
+<button onclick="qz(this)">D) La Comisión Europea es la institución que representa a la Unión Europea como entidad y defiende sus intereses supranacionales</button>
+</div>
+<div class="qcov">Quién legisla y quién ejecuta; sede del Banco Central Europeo (Protocolo de sedes).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q43 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span> </div>
+<div class="quiz-q">De acuerdo con el Tratado de la Unión Europea, el Consejo de la Unión Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Dará a la Unión los impulsos necesarios para su desarrollo y definirá sus orientaciones y prioridades políticas generales</button>
+<button onclick="qz(this)">B) Tendrá su sede en Estrasburgo</button>
+<button onclick="qz(this)">C) Estará compuesto por los Jefes de Estado o de Gobierno de los Estados miembros</button>
+<button data-correct="1" onclick="qz(this)">D) Ejercerá conjuntamente con el Parlamento Europeo la función legislativa y la función presupuestaria</button>
+</div>
+<div class="qcov">Funciones del Consejo según el TUE, frente a las del Consejo Europeo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q44 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span> </div>
+<div class="quiz-q">De acuerdo a lo establecido en el Tratado de la Unión Europea, el Tribunal de Justicia de la Unión Europea:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Garantizará el respeto del Derecho en la interpretación y aplicación de los Tratados</button>
+<button onclick="qz(this)">B) Efectuará la fiscalización o el control de cuentas de la Unión</button>
+<button onclick="qz(this)">C) Solo se pronunciará sobre recursos interpuestos por una institución de la Unión Europea</button>
+<button onclick="qz(this)">D) Estará compuesto por dos jueces por Estado Miembro</button>
+</div>
+<div class="qcov">Misión y composición del Tribunal de Justicia según el TUE.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q45 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span> </div>
+<div class="quiz-q">Indique la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Parlamento Europeo es el órgano en el que se reúnen los ministros de todos los Estados miembros de la UE para adoptar leyes y coordinar políticas</button>
+<button onclick="qz(this)">B) El Consejo Europeo es el órgano ejecutivo de la UE</button>
+<button data-correct="1" onclick="qz(this)">C) El Consejo Europeo es la institución de la UE que define las orientaciones y prioridades políticas generales de la UE</button>
+<button onclick="qz(this)">D) El Consejo de Europa ejercerá conjuntamente con el Parlamento Europeo la función legislativa y la función presupuestaria</button>
+</div>
+<div class="qcov">Distinguir Parlamento, Consejo, Consejo Europeo y Consejo de Europa (que no es institución de la Unión).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q29 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span> </div>
+<div class="quiz-q">NO es una función de la Comisión Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Proponer legislación al Parlamento Europeo y al Consejo de la Unión Europea</button>
+<button onclick="qz(this)">B) Representar a la Unión Europea fuera de Europa junto con el Servicio Europeo de Acción Exterior</button>
+<button onclick="qz(this)">C) Garantizar, junto con el Tribunal de Justicia, que se cumpla la legislación de la Unión Europea</button>
+<button data-correct="1" onclick="qz(this)">D) Definir la orientación política general y las prioridades de la Unión Europea</button>
+</div>
+<div class="qcov">Funciones de la Comisión según el TUE; la orientación política general es del Consejo Europeo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q46 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de las siguientes afirmaciones es VERDADERA según el Tratado de Funcionamiento de la Unión Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Unión dispondrá de competencia exclusiva en los asuntos comunes de seguridad en materia de salud pública</button>
+<button onclick="qz(this)">B) La acción de los Estados miembros respetará las responsabilidades exclusivas de la Unión por lo que respecta a la definición de las políticas de salud, así como a la organización y prestación de servicios mínimos sanitarios</button>
+<button data-correct="1" onclick="qz(this)">C) La acción de la Unión, que complementará las políticas nacionales, se encaminará a mejorar la salud pública, prevenir las enfermedades humanas y evitar las fuentes de peligro para la salud física y psíquica</button>
+<button onclick="qz(this)">D) Cuando un Estado miembro plantee un problema concreto relacionado con la salud pública en un ámbito que haya sido objeto de medidas de armonización previas, deberá informar de ello al Consejo y al Parlamento, los cuales examinarán inmediatamente la conveniencia de proponer a la Comisión las medidas adecuadas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Las normas comunitarias</h3>
+<p>Definiciones literales del artículo 288 del TFUE y sus consecuencias: qué exige transposición, qué es directamente aplicable, y cómo ejerce la Comisión sus competencias de ejecución.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q44 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">Los actos legislativos vinculantes de la Unión Europea son:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El reglamento, la recomendación y la directiva</button>
+<button data-correct="1" onclick="qz(this)">B) El reglamento, la decisión y la directiva</button>
+<button onclick="qz(this)">C) El reglamento, la decisión y el dictamen</button>
+<button onclick="qz(this)">D) El reglamento, el dictamen y la directiva</button>
+</div>
+<div class="qcov">Los tres actos vinculantes del artículo del TFUE sobre actos jurídicos; recomendaciones y dictámenes no vinculan.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q45 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">Según establece el Tratado de Funcionamiento de la Unión Europea, la Directiva:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tendrá alcance general y será obligatoria en todos sus elementos y directamente aplicable en cada Estado miembro</button>
+<button onclick="qz(this)">B) Obligará al Estado miembro destinatario en cuanto al resultado que deba conseguirse, así como respecto a la forma y los medios por los que se realizará su aplicación</button>
+<button data-correct="1" onclick="qz(this)">C) Obligará al Estado miembro destinatario en cuanto al resultado que deba conseguirse, dejando a las autoridades nacionales la elección de la forma y de los medios</button>
+<button onclick="qz(this)">D) No será de obligado cumplimiento</button>
+</div>
+<div class="qcov">Definición literal de la directiva en el TFUE.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q43 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">En relación con el Derecho Comunitario y el ordenamiento jurídico de los Estados Miembros, señale la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Las Directivas requieren de su transposición a la legislación de los Estados Miembros</button>
+<button onclick="qz(this)">B) Los Reglamentos no gozan de eficacia plena y requieren transposición</button>
+<button onclick="qz(this)">C) Las decisiones no son normas obligatorias</button>
+<button onclick="qz(this)">D) Tanto las Directivas, como los Reglamentos y las Decisiones requieren transposición</button>
+</div>
+<div class="qcov">Qué acto exige transposición y cuál es directamente aplicable.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q46 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">En relación con la Comitología:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se refiere a las estrategias a seguir para asegurar la consecución de una decisión específica por parte de un comité</button>
+<button onclick="qz(this)">B) Es la norma que decide cómo funcionan los diferentes comités</button>
+<button onclick="qz(this)">C) Es la ciencia que estudia las relaciones que se establecen entre los diferentes comités</button>
+<button data-correct="1" onclick="qz(this)">D) Se refiere al conjunto de procedimientos mediante los cuales la Comisión Europea ejerce las competencias de ejecución, con la asistencia de los comités de representantes de los Estados miembros de la UE</button>
+</div>
+<div class="qcov">Actos de ejecución de la Comisión con control de los Estados miembros: el reglamento de comitología.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Q44 · ocho cuestionarios de área (EvalCli, EvalSust, FV, Insp, MedBio, MedVet, ProdSan, Quim) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones sobre los actos delegados es FALSA?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Son actos legislativos de alcance general adoptados por la Comisión después de que esta consulte a los comités de expertos de los países de la UE</button>
+<button onclick="qz(this)">B) No pueden modificar los elementos esenciales de la legislación existente</button>
+<button onclick="qz(this)">C) Los actos legislativos deben haber definido los objetivos, contenido, ámbito de aplicación y duración de la delegación de poderes</button>
+<button onclick="qz(this)">D) El Parlamento y el Consejo pueden revocar la delegación o expresar objeciones al acto delegado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Q44 · parte común (cuestionario de Farmacovigilancia) <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con arreglo al Tratado de Funcionamiento de la Unión Europea cuál de las siguientes afirmaciones en relación a las fuentes del Derecho de la Unión es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los reglamentos, directivas, decisiones, recomendaciones y dictámenes son vinculantes.</button>
+<button onclick="qz(this)">B) Las decisiones, recomendaciones y dictámenes no son vinculantes.</button>
+<button data-correct="1" onclick="qz(this)">C) Las recomendaciones y dictámenes no son vinculantes.</button>
+<button onclick="qz(this)">D) Los reglamentos, directivas, decisiones y recomendaciones son vinculantes.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Libre circulación de medicamentos, productos sanitarios y cosméticos</h3>
+<p>El examen de 2025 pregunta por el <b>nuevo enfoque</b>, la técnica de armonización que sostiene la libre circulación de los productos sanitarios; la pregunta de cosméticos mide la llave de acceso al mercado (persona responsable). Las decenas de preguntas específicas sobre procedimientos de reconocimiento mutuo, comercio paralelo veterinario o marcado CE pertenecen a los temas 23, 26, 82 y 90 y van en la tabla de reparto.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q36 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span> </div>
+<div class="quiz-q">Cuál es una característica del “Nuevo Enfoque” de armonización dentro de la política de libre circulación de mercancías:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Eliminación del reconocimiento mutuo</button>
+<button onclick="qz(this)">B) Armonización exhaustiva de todos los detalles técnicos</button>
+<button data-correct="1" onclick="qz(this)">C) Uso de requisitos esenciales comunes y normas armonizadas voluntarias</button>
+<button onclick="qz(this)">D) Certificación obligatoria de los productos centralizada por la Comisión Europea</button>
+</div>
+<div class="qcov">Principios del nuevo enfoque de armonización técnica (Guía azul).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q37 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span> </div>
+<div class="quiz-q">Qué exige el Reglamento (CE) 1223/2009 (buscar nombre completo) para que un cosmético pueda comercializarse en la Unión Europea (UE):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Aprobación de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button data-correct="1" onclick="qz(this)">B) Una Persona Responsable con sede en la UE</button>
+<button onclick="qz(this)">C) Autorización previa de la Comisión Europea</button>
+<button onclick="qz(this)">D) Certificado de ensayo clínico obligatorio</button>
+</div>
+<div class="qcov">La llave de acceso al mercado de un cosmético en el Reglamento sobre productos cosméticos; el detalle es del tema 90.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<h3>Eje ④ · Programa de salud de la Unión</h3>
+<p>Dos preguntas casi gemelas (2022 y 2023) miden el Reglamento que establece UEproSalud, a qué programa sustituye, su ordinal y su arquitectura de objetivos.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q45 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">El programa EU4HEALTH 2021-2027, que sustituye al Tercer Programa de Salud (2014- 2020), lo regula:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El Reglamento (UE) 2021/522, del Parlamento Europeo y del Consejo</button>
+<button onclick="qz(this)">B) La Directiva (UE) 2020/1201, del Parlamento Europeo y del Consejo</button>
+<button onclick="qz(this)">C) La Directiva (UE) 2022/1012, de la Comisión Europea</button>
+<button onclick="qz(this)">D) El Reglamento Delegado (UE) 2021/252, de la Comisión Europea</button>
+</div>
+<div class="qcov">Norma que establece el programa UEproSalud y a qué programa sustituye.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q46 · parte común (misma pregunta en los ocho cuestionarios) <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> </div>
+<div class="quiz-q">Señale la respuesta FALSA en relación al programa EU4Health 2021-2027:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Es el tercer programa de salud de la Unión Europea</button>
+<button onclick="qz(this)">B) Está regulado por el Reglamento (UE) 2021/522 del Parlamento europeo y el Consejo</button>
+<button onclick="qz(this)">C) Desarrolla cuatro objetivos generales y diez objetivos específicos</button>
+<button onclick="qz(this)">D) Uno de sus objetivos específicos es la promoción de la salud y prevención de enfermedades, en particular el cáncer</button>
+</div>
+<div class="qcov">Ordinal del programa, norma, número de objetivos generales y específicos.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<h3>Reparto por tema de las candidatas que quedan fuera</h3>
+<p>Los aciertos del barrido y las candidatas del emparejador que no miden este título se agrupan por su tema dueño, con el veredicto de si el modelo de aquel tema los cubre (regla del dueño). Los temas <b>7, 10 y 26</b> no tienen modelo todavía.</p>
+<p class="legend">Las preguntas de parte común se citan por el cuestionario EvalCli, que es idéntico a los demás.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th><th>Por qué las arrastra el barrido</th></tr></thead>
+<tbody>
+<tr><td>2022A EvalCli·44 (libre circulación de trabajadores) · 2024 EvalCli·47 (arancel aduanero común, art. 31 TFUE)</td><td><b>7</b> (las cuatro libertades, unión aduanera, barreras técnicas)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente; el 8 enmarca las cuatro libertades en una frase y desarrolla solo la circulación de mercancías aplicada a los tres productos</td><td>«Libre circulación», «Tratado de Funcionamiento»</td></tr>
+<tr><td>2022A EvalCli·46 (Plan de Recuperación, Componente 18)</td><td><b>10</b></td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>«Salud pública» en las opciones</td></tr>
+<tr><td>2022 EvalCli·26 (EDQM) · 2022A EvalCli·27 (Convenio Medicrime) y ·35, 2025·34</td><td><b>9</b> (Consejo de Europa)</td><td><b>Sí</b>: el modelo del 9 trata la EDQM y la red OMCL y el Convenio Medicrime</td><td>«Parlamento Europeo», «Comisión Europea» y «salud pública» en las opciones</td></tr>
+<tr><td>2022 EvalCli·67 · 2022A EvalCli·63 · 2023 EvalCli·68 · 2024 EvalCli·68 · 2023 Quim·52 y ·53 · 2022 Quim·52 y ·53 · 2022A Quim·53 · 2022 MedBio·108 · 2023 MedBio·87 · 2025 Garantías·51 · 2022 MedVet·62 y ·69 · 2022A MedVet·128 · 2023 MedVet·62 · 2024 MedVet·62 y ·64</td><td><b>23</b> (procedimientos centralizado, nacional, descentralizado y de reconocimiento mutuo) y <b>11</b> (CHMP, CMDh)</td><td><b>Sí</b>: el modelo del 23 desarrolla los cuatro procedimientos y sus plazos; el 11, los comités</td><td>«Reconocimiento mutuo», «dictamen», «Decisión»</td></tr>
+<tr><td>2022 MedVet·57, ·84 y ·127 · 2022A MedVet·52 · 2023 MedVet·70 · 2024 MedVet·69 (comercio paralelo veterinario, RD 1157/2021)</td><td><b>26</b> (procedimientos específicos veterinarios, comercio paralelo)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente; el 8 da el concepto de origen común del Reglamento 2019/6 y remite el procedimiento</td><td>«Comercio paralelo»</td></tr>
+<tr><td>2022 ProdSan·58, ·82 y ·126 · 2024 ProdSan·53, ·81 y ·82 · 2022A MedBio·96 y ·102 · 2023 ProdSan·76 · 2025 Garantías·106-·74, 2024E·40, ·42, ·73, ·75, 2025·38, ·70, 2022·37 y ·38</td><td><b>82</b> (marcado CE y evaluación de la conformidad), <b>83</b> (organismos notificados), <b>79</b>, <b>87</b>, <b>99</b></td><td><b>Sí</b>: los modelos de 79, 82, 83, 87 y 99 cubren marcado CE, normas armonizadas, organismos notificados, investigaciones clínicas y vigilancia</td><td>«Marcado CE», «normas armonizadas», «Diario Oficial», «dictamen»</td></tr>
+<tr><td>2022 ProdSan·91 · 2022A ProdSan·99, ·77, 2025·74 (cosméticos: muestreo, buenas prácticas de fabricación, persona responsable, importación)</td><td><b>90</b>, <b>92</b> y <b>93</b></td><td><b>Sí</b>: el 90 desarrolla la persona responsable y las obligaciones; el 92 la fabricación e importación</td><td>«Normas armonizadas», «Comisión Europea»</td></tr>
+<tr><td>2022 EvalSust·55, ·59 y ·97 · 2022A EvalSust·128 · 2023 EvalSust·90, ·91, ·105 y ·107 · 2024 EvalSust·97 y ·112 · 2023 ProdSan·116, ·36 y ·37, 2022·40 y ·41, 2025·41 (REACH, CLP, biocidas, fitosanitarios)</td><td><b>97</b> y <b>98</b> (sustancias químicas, biocidas)</td><td>Biocidas, <b>sí</b> (98); fitosanitarios (Reg. 1107/2009) — <span class="tag gap">NO</span>: ningún modelo desarrolla su reconocimiento mutuo zonal, y el programa ETGOA no lo nombra</td><td>«Reconocimiento mutuo», «comercio paralelo», «EEE», «artículo 34/36» de otros reglamentos</td></tr>
+<tr><td>2022A Insp·76 (confirmación escrita de principios activos importados) · 2024 Insp·107 (red de alerta rápida) · 2023 Insp·126 y 2024 Insp·64 (anexo 14 de las NCF, plasma) · 2024 FV·61 (Reg. 520/2012) · 2025 Garantías·60 (medicamento de referencia del biosimilar autorizado en el EEE)</td><td><b>68</b> y <b>74</b>, <b>73</b>, <b>69</b> y <b>70</b>, <b>57</b> y <b>62</b>, <b>32</b></td><td>Materia presente en esos modelos (<code>grep</code>: confirmación escrita en 68 y 74; alerta en 73; plasma en 69 y 70; Reg. 520/2012 en 57 y 62;</td><td>«Espacio Económico Europeo», «reconocimiento mutuo» de inspecciones, «Comisión Europea»</td></tr>
+<tr><td>2022A Insp·100·38 (PIC/S) · 2022A Insp·101 (control sanitario de productos con destino a Ceuta y Melilla) · 2022A Quim·93 (acreditación de laboratorios por entidad de otro país) · 2022A MedBio·120 (declaración del CHMP sobre Creutzfeldt-Jakob y hemoderivados) · 2023 EvalCli·119 (preclínica de terapia génica antes del primer uso clínico)</td><td>PIC/S: <b>68</b> · Ceuta y Melilla: <b>76</b> o comercio exterior · acreditación: <b>78</b> · CJD: <b>64</b> o <b>70</b> · terapia génica: <b>45</b></td><td><span class="tag gap">NO</span>: ninguno de esos modelos nombra el PIC/S, Ceuta y Melilla, la acreditación de laboratorios, la declaración sobre Creutzfeldt-Jakob ni la guía preclínica de terapia génica (<code>grep</code> sobre sus <code>.tex</code>)</td><td>«Reconocimiento mutuo», «EEE», «Reino Unido», «HERA» como subcadena de «esfera»</td></tr>
+<tr><td>2022A MedBio·110 (liberación oficial de lotes de hemoderivados)</td><td><b>70</b> (OCABR)</td><td>Materia presente en el 70 (liberación oficial de lotes); clave no cotejada</td><td>«Artículo 114» y «reconocimiento mutuo» de los controles</td></tr>
+<tr><td>2022 MedVet·51 · 2025 Garantías·49 y ·50 · 2022 EvalCli·81</td><td><b>21</b> y <b>22</b> (Reglamento 2019/6, expediente), <b>28</b> (PUMA), <b>31</b> y <b>32</b> (base legal de genéricos y biosimilares)</td><td>Materia presente en esos modelos (Reglamento 2019/6 en 21, expediente en 22, PUMA en 28)</td><td>«Mercado interior», «Parlamento Europeo»</td></tr>
+<tr><td>2022 Quim·56 (elaboración de guías de calidad europeas)</td><td><b>11</b> (comités y grupos de trabajo) o <b>43</b></td><td>El 43 trata la Farmacopea y las guías de calidad; el proceso de elaboración de la guía no se ha cotejado</td><td>«Transposición»</td></tr>
+<tr><td> (Directiva 2011/24/UE, asistencia sanitaria transfronteriza y reconocimiento de recetas)</td><td>114 y 168</td><td>«Parlamento Europeo», «Comisión Europea»</td></tr>
+<tr><td> (Decisión 2024/1514, comités científicos consultivos)</td><td>sin dueño en ETGOA (el <b>11</b> cita comités de medicamentos; el <b>94</b> el CCSC)</td><td>El 94 nombra el Comité Científico de Seguridad de los Consumidores; la reestructuración de 2024 — <span class="tag gap">NO</span></td><td>«Decisión», «salud pública»</td></tr>
+<tr><td>2024 EvalCli·10·10 (fuentes del Derecho, Código Civil) · 2025 Garantías·11 (Ley 39/2015, plazos) · 2023 EvalCli·16 (Ley 9/2017, DOUE) · 2024 EvalCli·25 (documentos fundacionales de la ONU) · 2023 EvalCli·24 (regiones de la OMS) · 2022 EvalCli·9, ·17, ·25, ·31, ·33, ·40 · 2022A EvalCli·1, ·38 · 2024 EvalCli·31, ·33, ·39, ·40 · 2025 Garantías·12, ·30, ·33, ·34, ·35, ·11, ·20, ·24, ·25, ·33, ·59-·63, ·114-·118, 2024·20, ·24, ·25, ·28, ·32, ·44, ·118, 2024E·6, ·12, ·31, ·65, ·78, ·114, ·117, 2025·10, ·24, ·32, ·60, ·61, ·85, ·95, ·115-·118, ·120, 2022·45 y ·50</td><td>parte común general y otros temas (1-6, 10, 11, 12, 75, 77): ordenamiento español, Derecho administrativo, OMS y ONU, Sistema Nacional de Salud, consumidores, seguridad alimentaria</td><td>Fuera del ámbito del título; sus temas ETGOA de parte común (1-6) no tienen modelo y se anotan aquí solo como vistas</td><td>Términos de ruido: «Decisión», «Recomendación», «salud pública», «Parlamento Europeo», «proporcionalidad», «DOUE», «Suiza», «artículo 34» de otras leyes</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El cuarto ejercicio es <b>siempre de área</b> y el tema 8 es de parte común, así que no protagoniza ningún caso. El barrido de los 30 casos cargados en <code></code> (2022, 2022A, 2023 y 2024, ocho áreas) por los términos del título encuentra <b>una sola sub-pregunta</b> que pide razonar desde la libre circulación intracomunitaria; el resto de los aciertos («reconocimiento mutuo» en 2022A Quim y 2024 EvalSust, «marcado CE» en 2024 ProdSan) son las sub-preguntas de procedimiento de los temas 23, 97 y 82.</p>
+<table>
+<thead><tr><th>Año · área · caso</th><th>Sub-pregunta que toca el Tema 8</th><th>Eje</th><th>Otras sub-preguntas del caso (otros temas)</th></tr></thead>
+<tbody>
+<tr><td>2022 · Inspección y Control · alerta de calidad por partículas visibles en un medicamento estupefaciente inyectable, fabricado en España para toda Europa</td><td><b>P7</b> «Teniendo en cuenta la libre circulación intracomunitaria, ¿necesitaría el fabricante del medicamento en España algún permiso para el envío del medicamento para su comercialización en Francia?»</td><td>③ (con la excepción de salud del art. 36 TFUE y el régimen especial de los estupefacientes, tema 33)</td><td>P1-P2 alcance del defecto y retirada (tema 73) · P3-P4 clasificación de deficiencias y acciones correctoras (69) · P5 registro del fabricante de principio activo (68) · P6 y P10 estupefacientes (33) · P8 obligaciones del titular respecto al fabricante (77) · P9 notificación de reacciones adversas (58)</td></tr>
+<tr><td>2022A · Química y Tecnología · P5</td><td>— (reconocimiento mutuo con tres Estados concernidos: procedimiento)</td><td>tema 23</td><td>—</td></tr>
+<tr><td>2024 · Sustancias y Mezclas · P3</td><td>— (reconocimiento mutuo de un uso de biocida)</td><td>tema 98</td><td>—</td></tr>
+<tr><td>2024 · Productos Sanitarios · P3</td><td>— (certificado de marcado CE de la Directiva 93/42 en el periodo transitorio)</td><td>tema 82</td><td>—</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Patrón.</b> El tema entra en el caso práctico como <b>armadura de razonamiento</b>, no como pregunta propia: la libre circulación de un medicamento con autorización de comercialización, y la excepción de protección de la salud que justifica un control adicional (estupefacientes, alertas de calidad, cláusulas de salvaguardia). Esa armadura es la que el modelo debe dejar disponible en su sección 3.</div>
+
+<h2 class="sec">4 · Modelo de respuesta a la sub-pregunta EJ4 del tema</h2>
+<p>Respuesta fundamentada en el modelo verificado del tema y en las fuentes locales (ver pie). La única sub-pregunta del tema en los casos cargados es la <b>P7 del caso de Inspección y Control de 2022</b>; el resto de las sub-preguntas de ese caso pertenecen a los temas 33, 58, 68, 69, 73 y 77 y no se resuelven aquí.</p>
+<div class="case-head"><h3>Caso 2022 — Inspección y Control: alerta de calidad de un medicamento estupefaciente inyectable</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>A través del sistema de alerta rápida, Francia emite una alerta de calidad de un <b>medicamento estupefaciente</b> en solución inyectable de 100 mL, comercializado y distribuido en España, por presencia de partículas visibles en varios viales de lotes distintos del mercado francés. El <b>único fabricante del medicamento para toda Europa está en España</b>, autorizado conforme al Real Decreto 824/2010 como laboratorio farmacéutico fabricante e importador, con certificado de normas de correcta fabricación para estériles de preparación aséptica; el fabricante del principio activo estupefaciente está también en España. Los dos lotes distribuidos en España proceden del mismo granel que los lotes con partículas en Francia.</div>
+<div class="ans"><h4>P7 · ¿Necesita permiso el fabricante para enviar el medicamento a Francia?</h4>
+<p><b>Sí.</b> Entre Estados miembros los medicamentos circulan libremente, pero este medicamento es un <b>estupefaciente</b>. Su envío a Francia necesita autorización previa de la AEMPS, un certificado de importación francés y control sanitario a la salida. El Tratado admite estas restricciones porque protegen la salud.</p>
+<p><b>Régimen del estupefaciente</b></p>
+<ol>
+<li><b>Autorización previa española:</b> los estupefacientes que se destinan a otros Estados miembros necesitan autorización previa de la autoridad sanitaria y control aduanero. La ley de estupefacientes somete a autorización toda exportación. La expide el Área de Estupefacientes y Psicótropos de la AEMPS, y la ley de medicamentos fija una tasa propia para autorizar la exportación de medicamentos estupefacientes, también a países de la Unión.</li>
+<li><b>Una autorización por envío:</b> la Convención Única de 1961 sobre Estupefacientes exige una autorización distinta para cada exportación. En ella constan el estupefaciente con su denominación común internacional, la cantidad, el exportador, el importador y el plazo de la operación.</li>
+<li><b>Certificado de importación francés:</b> la autorización española solo se concede si el laboratorio presenta el certificado de importación expedido por la autoridad francesa. Una copia de la autorización viaja con el envío, y Francia la devuelve anotada con la cantidad realmente recibida.</li>
+<li><b>Permiso sanitario y control a la salida:</b> la mercancía se presenta en aduana con el permiso sanitario de salida. Los inspectores farmacéuticos la controlan y certifican al dorso del permiso que coincide con lo autorizado. Es un control sistemático, también en el tráfico intracomunitario, que se documenta con el documento oficial de inspección farmacéutica de exportación.</li>
+</ol>
+<p><b>Lo que sigue aplicándose del régimen general</b></p>
+<ul>
+<li><b>Sin autorización de distribución:</b> la autorización de fabricación incluye la de distribuir al por mayor los propios medicamentos.</li>
+<li><b>Autorización en Francia:</b> ningún medicamento se comercializa en un Estado miembro sin autorización de comercialización. El enunciado la da por existente.</li>
+<li><b>Destinatario legal:</b> solo se envía a quien esté autorizado en Francia para distribuir o dispensar. El director técnico comprueba que lo está.</li>
+<li><b>Sin nuevo análisis:</b> el lote certificado en España entra en Francia sin nuevos controles si lleva el informe de control firmado por la persona cualificada.</li>
+<li><b>Sin notificación previa de envío:</b> la circular de la AEMPS sobre envíos a otros Estados miembros excluye los estupefacientes, que siguen su régimen propio.</li>
+</ul>
+<p><b>En el contexto de la alerta</b>, la persona cualificada no puede certificar ni mantener liberado un lote cuya conformidad está en cuestión, de modo que los lotes afectados no se expiden mientras no se resuelva el defecto.</p>
+<div class="fund"><b>Fundamento:</b> Convención Única de 1961 sobre Estupefacientes (autorización por operación y certificado de importación); Ley por la que se actualizan las normas vigentes sobre estupefacientes (autorización de toda exportación); Real Decreto por el que se somete a ciertas restricciones la circulación de los productos psicotrópicos y estupefacientes (autorización previa, permiso sanitario y certificación de la inspección); Orden por la que se establecen las modalidades de control sanitario a productos de comercio exterior destinados a uso y consumo humano (control sistemático y documento oficial de exportación); texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (tasa de la autorización de exportación de estupefacientes); página de la AEMPS sobre estupefacientes y psicótropos (comercio exterior); Tratado de Funcionamiento de la Unión Europea (excepción de protección de la salud); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (autorización de comercialización, distribución por el fabricante, destinatarios admisibles y exención de controles); Guía de Normas de Correcta Fabricación, Anexo 16 (informe de control y liberación de lotes); Real Decreto de distribución de medicamentos de uso humano (fabricante que distribuye lo suyo y verificación de clientes); Circular de la AEMPS sobre notificación previa de envíos de medicamentos a otros Estados miembros (exclusión de los estupefacientes).</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo verificado (cuerpo de <b>2.994 palabras</b> y anexo de 187, según <code></code>). El anexo cuenta para este control. Las decisiones posibles son <b>cubierta</b>, <b>se añade</b> (con lo que se sustituye), <b>cubierta por eliminación</b> (el modelo desmiente las tres falsas y la correcta es de otro tema) o <b>se descarta</b> (con motivo).</p>
+<table>
+<thead><tr><th>Eje</th><th>Preguntas</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022A EvalCli·45 · 2024 EvalCli·48</td><td><b>Cubiertas</b>: la caja de definición del título de salud pública recoge el alto nivel de protección en todas las políticas, y el apartado 1.3 cierra con la responsabilidad de los Estados miembros en la organización y prestación de los servicios sanitarios.</td></tr>
+<tr><td>①</td><td>2022A EvalCli·41 · 2024 EvalCli·44 · 2025 Garantías·28 · 2022 EvalCli·42</td><td><b>Cubiertas</b>: la cadena de Tratados del apartado 1.1 y el anexo dan el orden (Lisboa como último), la finalidad de Lisboa (más democrática y eficiente, reparto de competencias), la de Maastricht (preparar la Unión Monetaria, elementos de unión política, establece la Unión Europea) y la de Niza (funcionar con veinticinco Estados); la CECA aparece con su nombre y objeto (carbón y acero, 1951), que desmiente el «Tratado de Berlín» del carbón y el aluminio, y las fechas de firma y vigor de Lisboa (2007 y 2009).</td></tr>
+<tr><td>①</td><td>2022 EvalCli·43 · 2023 EvalCli·43 · 2023 EvalCli·44 · 2024 EvalCli·45 · 2025 Garantías·29</td><td><b>Cubiertas</b> (secundarias): lista de las siete instituciones, reparto de la función legislativa entre Parlamento y Consejo, papel del Consejo Europeo (orientaciones y prioridades políticas generales, sin función legislativa), misión y composición del Tribunal de Justicia (un juez por Estado), funciones de la Comisión y sede del Banco Central Europeo en Fráncfort.</td></tr>
+<tr><td>②</td><td>2022 EvalCli·44 · 2023 EvalCli·45 · 2022A EvalCli·43 · 2024 EvalCli·46</td><td><b>Cubiertas</b>: la caja de definición reproduce las definiciones de reglamento, directiva y decisión y el carácter no vinculante de recomendaciones y dictámenes; el párrafo de transposición fija qué acto la exige; la comitología queda definida como control de los Estados sobre los actos de ejecución de la Comisión mediante comités de representantes.</td></tr>
+<tr><td>③</td><td>2025 Garantías·36</td><td><b>Cubierta</b>: la caja de definición del nuevo enfoque (requisitos esenciales obligatorios, normas armonizadas voluntarias, presunción de conformidad) desmiente las tres opciones falsas.</td></tr>
+<tr><td>③</td><td>2025 Garantías·37</td><td><b>Cubierta</b> (secundaria): el apartado 3.5 da la persona responsable en la Unión como condición de introducción en el mercado; el detalle de sus obligaciones es del tema 90.</td></tr>
+<tr><td>④</td><td>2022 EvalCli·45 · 2023 EvalCli·46</td><td><b>Cubiertas</b>: Reglamento (UE) 2021/522 como norma del programa, sustitución del tercer programa 2014-2020 (Reglamento 282/2014), condición de cuarto programa, cuatro objetivos generales y diez específicos con el cáncer entre ellos.</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 18 preguntas ETGOA del ámbito: 13 prioritarias y 5 secundarias, todas <b>cubiertas de forma directa</b>. Ninguna obliga a añadir texto; el anexo de cronología se previó en la fase 0 para absorber las fechas de firma y entrada en vigor sin consumir techo. El modelo de respuesta del cuarto ejercicio (P7 de 2022) se responde con el apartado 3.1 y el 3.3 del modelo más la fuente de estupefacientes, que pertenece al tema 33 y no se ha traído al modelo.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li><b>Temas 7, 10 y 26</b>: sin modelo. Sus preguntas quedan registradas en <code></code> bajo el tema 8 con su dueño: 2 del 7 (libre circulación de trabajadores, arancel aduanero común), 1 del 10 (Plan de Recuperación, Componente 18) y 6 del 26 (comercio paralelo veterinario).</li>
+<li><b>Fitosanitarios (Reglamento 1107/2009)</b>: 2023 EvalSust·105, ·107 y 2024 EvalSust·112 (reconocimiento mutuo zonal, comercio paralelo) no las cubre ningún modelo y el programa ETGOA no nombra la materia; el más próximo es el 97.</li>
+<li><b>Tema 68</b>: el PIC/S no aparece en el modelo del 68.</li>
+<li><b>Tema 76 o comercio exterior</b>: criterios del control sanitario de los productos con destino a Ceuta y Melilla (2022A Insp·101).</li>
+<li><b>Tema 78</b>: acreditación de un laboratorio de ensayo por entidad de otro país según la norma ISO/IEC 17025 (2022A Quim·93).</li>
+<li><b>Temas 64 y 70</b>: declaración del CHMP sobre Creutzfeldt-Jakob y hemoderivados (2022A MedBio·120).</li>
+<li><b>Tema 45</b>: guía de estudios preclínicos antes del primer uso clínico de terapia génica (2023 EvalCli·119).</li>
+<li><b>Tema 94</b>: reestructuración de los comités científicos consultivos por la Decisión (UE) 2024/1514.</li>
+
+</ul></div>
+<div class="note"><b>Nota de construcción.</b> Informe hecho en dos tiempos (sep-2026): partes 1 a 3 antes del modelo, como cierre de la fase 0; partes 4 y 5 sobre el modelo verificado. El segundo tiempo no movió ninguna frontera del primero.</div>
+<div class="src">Carta de los Derechos Fundamentales de la Unión Europea; cronología oficial de los Tratados (european-union.europa.eu); Reglamento (UE) 182/2011; Guía azul de la Comisión de 2022; Reglamento (UE) 2019/515; Directiva 2001/83/CE (consolidada y considerandos); Reglamento (CE) 726/2004; Real Decreto 1785/2000; Real Decreto 1345/2007; Reglamento (UE) 2019/6; Reglamento (UE) 2017/745; Reglamento (UE) 2017/746; Reglamento (CE) 765/2008; Reglamento (CE) 1223/2009; Reglamento (UE) 2021/522 y página de la Comisión sobre UEproSalud; Reglamento (UE) 2022/2371; Reglamento (CE) 851/2004 consolidado; Reglamento (UE) 2022/123; página de la Comisión sobre HERA; Convención Única de 1961 y Ley 17/1967 (solo para el modelo de respuesta del cuarto ejercicio). Claves de las preguntas: plantillas definitivas oficiales de cada convocatoria (<code></code>, <code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 14 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 14 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Bases legales para la investigación con medicamentos veterinarios: proyectos de investigación, estudios con medicamentos veterinarios y otros estudios. Real Decreto 53/2013, de 1 de febrero, por el que se establecen las normas básicas aplicables para la protección de los animales utilizados en experimentación y otros fines científicos, incluyendo la docencia. Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Medicamentos Veterinarios · Tema nuevo, informe en dos tiempos</div>
+</header>
+<p class="lead">Este informe se escribió <b>en dos tiempos</b> (<code>INFORME_EJ1_EJ4.md</code> §1 bis). El primero, <b>antes</b> que el modelo, reúne las <b>preguntas reales del EJ1</b> que miden el tema como quiz interactivo agrupado por eje, declara qué preguntas quedan fuera y <b>a qué tema pertenecen</b>, y levanta el mapa del EJ4. El segundo, sobre el modelo ya verificado, resuelve las sub-preguntas del cuarto ejercicio y comprueba que el modelo responde a cada pregunta del ámbito.</p>
+<p class="legend"><b>Barrido de ámbito (fase 0.5).</b> <code> --corpus ambos</code> en dos pasadas con <b>51 términos</b>: los del título y sus sinónimos regulatorios —1157/2021, 53/2013, investigacion clinica veterinaria, fase de investigacion clinica, ensayo clinico veterinario, ensayos clinicos veterinarios, ensayos clinicos con medicamentos veterinarios, ensayos clinicos sobre los medicamentos veterinarios, uso exclusivo en ensayos clinicos, VICH GL9, GL9, buenas practicas clinicas, estudio posautorizacion, estudios posautorizacion, estudios posteriores a la autorizacion, estudio preclinico, estudios preclinicos, granjas experimentales, Nagoya, experimentacion animal, animales de experimentacion, animales utilizados en experimentacion, fines cientificos, 2010/63, reemplazo, refinamiento, 3R, tres erres, organo habilitado, organos habilitados, comite etico de experimentacion, comite de etica de experimentacion, bienestar de los animales, evaluacion retrospectiva, resumen no tecnico, 32/2007, 566/2015, investigacion y el desarrollo, investigacion y desarrollo, monitor— y, en la segunda, experimentacion, proteccion animal, proteccion de los animales, animales utilizados, promotor, investigador, consentimiento informado, medicamento en investigacion, tiempo de espera, Real Decreto 109/1995, PRE/2938. <b>181 aciertos distintos</b>. Clasificados uno a uno abajo: <b>17 dentro</b>, 164 fuera con motivo y tema dueño. Lagunas heredadas (<code> 14</code>): dos, 2023·MedVet·97 (desde el tema 38) y 2024·MedVet·52 (desde el tema 56); las dos entran.</p>
+
+<h2 class="sec">1 · Los tres ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados: la base legal de la investigación con medicamentos veterinarios, con su tipología de estudios, y las dos normas que la vertebran. Toda pregunta cae en uno de estos ejes.</p>
+<div class="grid">
+<div class="card b"><h4>① Bases legales y mapa de los estudios en animales</h4>El <b>texto refundido de la Ley de garantías</b> define el ensayo clínico en animales como investigación en la <span class="hl">especie de destino</span> y lo somete a autorización de la AEMPS y a la normativa de protección animal. El <b>Reglamento (UE) 2019/6</b> define <span class="hl">ensayo clínico</span> (condiciones de campo) y <span class="hl">estudio preclínico</span> (todo lo demás), fija la decisión en <span class="hl2">sesenta días</span> y remite a las buenas prácticas clínicas de la VICH, pero <b>excluye</b> de su ámbito los medicamentos destinados a la investigación y el desarrollo. La guía del MAPA ordena los estudios en tres tipos: <b>proyectos</b> (Real Decreto 53/2013), <b>estudios con medicamentos veterinarios</b> (preclínicos bajo el Real Decreto 53/2013; ensayos clínicos y posautorización bajo el Real Decreto 1157/2021) y <b>estudios no regulados</b>. Granjas experimentales: preclínico, con condiciones.</div>
+<div class="card t"><h4>② Real Decreto 53/2013</h4>Ámbito: vertebrados vivos, <span class="hl">fetos de mamífero desde el último tercio</span> y cefalópodos; seis exclusiones, entre ellas los <b>estudios veterinarios clínicos</b> para obtener la autorización. Principio de <span class="hl">reemplazo, reducción y refinamiento</span>, con la reducción limitada a que no comprometa los objetivos. <b>Procedimiento</b> y <b>proyecto</b>; severidad <span class="hl3">sin recuperación, leve, moderada, severa</span>. Proyectos de <b>tipo I, II y III</b>; autorización del órgano competente autonómico con evaluación favorable de un <b>órgano habilitado</b>, <span class="hl2">40 días hábiles</span> y validez máxima de <span class="hl2">cinco años</span>; evaluación retrospectiva. Órgano encargado del bienestar animal (<b>comité de ética de experimentación animal</b> en los usuarios), seis funciones de capacitación, Comité español, sanciones de la Ley 32/2007.</div>
+<div class="card p"><h4>③ Real Decreto 1157/2021</h4><b>Complementa</b>, no transpone, el Reglamento (UE) 2019/6. Objeto en nueve materias, con la <b>investigación clínica</b> y sin prescripción, distribución ni dispensación. Capítulo IX: <b>medicamento en fase de investigación clínica veterinaria</b> (tres supuestos de calificación y tres de no calificación; <span class="hl2">15 días</span> de validación, <span class="hl2">60</span> de resolución, validez de <span class="hl2">tres años</span>; modificaciones y suspensión), <b>ensayo clínico</b> (autorización previa de la AEMPS, protocolo, consentimiento informado, seguro, etiqueta «uso exclusivo en ensayos clínicos veterinarios», cadena alimentaria, modificaciones) y <b>estudio posautorización</b> (autorización previa en tres supuestos; el resto se notifica). Definiciones de <span class="hl">promotor</span>, <span class="hl">monitor</span> e <span class="hl">investigador principal</span>.</div>
+<div class="card g"><h4>Conceptos transversales</h4>La <b>directriz VICH GL9</b> de buenas prácticas clínicas: responsabilidades del investigador (incluido el <b>consentimiento del dueño</b>), del promotor y del monitor, que no puede ser a la vez investigador del mismo estudio. El <b>tiempo de espera</b> y la cadena alimentaria. En los <b>biológicos</b>, informe vinculante del Ministerio de Agricultura, Pesca y Alimentación en quince días. El <b>Departamento de Medicamentos Veterinarios</b> de la AEMPS como órgano que autoriza. Las recomendaciones de la AEMPS de 2025 sobre ética y bienestar animal en los ensayos clínicos.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>17 preguntas reales caen dentro del título, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo y se revela la correcta. La clave sale de la <b>plantilla oficial</b> de cada convocatoria y el año va siempre visible.</p>
+<p class="legend">Calibración: el tema entra sobre todo por el cuestionario de <b>Medicamentos Veterinarios</b> (doce preguntas entre 2022 y 2024) y, en <b>2025</b>, por Garantías con la definición de monitor. El principio de las tres erres llega desde <b>Evaluación de Sustancias</b> y <b>Productos Sanitarios</b>: es la pregunta transversal del Real Decreto 53/2013, que el cuestionario veterinario no ha preguntado. El patrón dominante son las <b>definiciones literales</b> del Real Decreto 1157/2021 y los <b>supuestos de calificación</b> del medicamento en investigación, a menudo en formato «señale la FALSA».</p>
+<h3>Eje ① · Bases legales y mapa de los estudios en animales</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q110 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los ensayos clínicos sobre los medicamentos veterinarios, señale cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La solicitud de aprobación de un ensayo clínico en España está regulada por el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente</button>
+<button onclick="qz(this)">B) Los ensayos clínicos se efectuarán teniendo en cuenta las directrices internacionales sobre buenas prácticas clínicas</button>
+<button data-correct="1" onclick="qz(this)">C) Los ensayos clínicos se pueden realizar únicamente con medicamentos en fase de investigación clínica</button>
+<button onclick="qz(this)">D) Los ensayos clínicos se realizarán en las especies a las que vaya destinado el medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: La afirmación falsa se juega en qué medicamentos pueden utilizarse en un ensayo clínico veterinario.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q55 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Es responsabilidad del Departamento de Medicamentos Veterinarios de la AEMPS:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Realizar la inspección de autorización de instalaciones de fabricación de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">B) Autorizar los ensayos clínicos con medicamentos veterinarios en investigación realizados en el territorio nacional</button>
+<button onclick="qz(this)">C) Autorizar el uso confinado de medicamentos veterinarios a base de organismos modificados genéticamente (OMG)</button>
+<button onclick="qz(this)">D) Gestionar el sistema de garantía de calidad de la AEMPS</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Pregunta de reparto de competencias dentro de la Agencia.</div>
+</div>
+<h3>Eje ② · Real Decreto 53/2013: protección de los animales utilizados con fines científicos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Evaluación de Sustancias · Q70 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Desde el punto de vista de la protección de animales de experimentación, NO es un principio de reemplazo, reducción y refinamiento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se utilizarán siempre que sea posible, métodos que no conlleven la utilización de animales vivos</button>
+<button data-correct="1" onclick="qz(this)">B) El número de animales usados se reducirá al mínimo, aunque esto pueda comprometer los objetivos del proyecto</button>
+<button onclick="qz(this)">C) Las actividades de cría, alojamiento y cuidados o los métodos utilizados en los procedimientos se refinarán tanto como sea posible para eliminar o reducir al máximo cualquier posible dolor, sufrimiento, angustia o daño duradero</button>
+<button onclick="qz(this)">D) Los Estados miembros deben velar porque se cumplan los principios de reemplazo, reducción y refinamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Compárese cada opción con la redacción literal del principio en el Real Decreto 53/2013, límite incluido.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Evaluación de Sustancias · Q68 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Desde el punto de vista de la protección de animales de experimentación, cuál de las siguientes ideas NO se corresponde con uno de los principios de las 3R:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Reemplazo</button>
+<button onclick="qz(this)">B) Reducción</button>
+<button data-correct="1" onclick="qz(this)">C) Reabastecimiento</button>
+<button onclick="qz(this)">D) Refinamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Productos Sanitarios · Q107 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El principio de las 3Rs, uno de los ejes básicos del concepto de protección animal, se cimenta en tres ideas, entre las que NO se incluye:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Reeducación</button>
+<button onclick="qz(this)">B) Reemplazo</button>
+<button onclick="qz(this)">C) Reducción</button>
+<button onclick="qz(this)">D) Refinamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Llega desde el cuestionario de Productos Sanitarios: el principio es transversal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Evaluación de Sustancias · Q74 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En lo que se refiere a los métodos alternativos a la experimentación con animales, cuál de los siguientes métodos NO se corresponde con uno de ellos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Métodos in vivo</button>
+<button onclick="qz(this)">B) Métodos in vitro</button>
+<button onclick="qz(this)">C) Agrupación de sustancias y extrapolación de datos</button>
+<button onclick="qz(this)">D) Métodos in silico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Cuestionario de Sustancias Químicas (recorte muy alto): se responde con la definición de reemplazo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Sustancias y Mezclas Químicas · Q69 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el Real Decreto 53/2013, de 1 de febrero, por el que se establecen las normas básicas aplicables para la protección de los animales utilizados en experimentación y otros fines científicos, incluyendo la docencia, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Recoge una referencia específica al principio de reemplazo, reducción y refinamiento</button>
+<button onclick="qz(this)">B) Incluye requisitos adicionales para primates</button>
+<button onclick="qz(this)">C) La práctica agropecuaria no experimental está fuera de su ámbito de aplicación</button>
+<button data-correct="1" onclick="qz(this)">D) La medicina preventiva y forense es una de las finalidades de los procedimientos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Real Decreto 1157/2021: objeto e investigación clínica veterinaria</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q53 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente tiene por objeto:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Transponer a nivel nacional el Reglamento (UE) 2019/6, de 11 de diciembre</button>
+<button data-correct="1" onclick="qz(this)">B) Complementar a nivel nacional el Reglamento (UE) 2019/6, de 11 de diciembre</button>
+<button onclick="qz(this)">C) Establecer los requisitos regulatorios aplicables a radiofármacos</button>
+<button onclick="qz(this)">D) Establecer los requisitos regulatorios aplicables a productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Relación del Real Decreto con el Reglamento europeo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 adicional · Medicamentos Veterinarios · Q52 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes asuntos NO es objeto del Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La investigación clínica con medicamentos veterinarios</button>
+<button onclick="qz(this)">B) La publicidad de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) El comercio paralelo de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) La prescripción veterinaria</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Objeto del Real Decreto 1157/2021 frente al del Real Decreto 666/2023.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q52 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes aspectos NO está regulado en el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El procedimiento de autorización</button>
+<button onclick="qz(this)">B) El mantenimiento en el mercado</button>
+<button data-correct="1" onclick="qz(this)">C) La distribución y la dispensación</button>
+<button onclick="qz(this)">D) La farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Misma frontera que la anterior, formulada desde las actividades.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q54 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el marco de un ensayo clínico veterinario, se considera medicamento en fase de investigación veterinario (MIV):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Al medicamento, calificado o no como tal por la AEMPS, para ser utilizado en el marco de un ensayo clínico veterinario</button>
+<button data-correct="1" onclick="qz(this)">B) Al medicamento calificado como tal por la AEMPS para ser utilizado en el marco de un ensayo clínico veterinario</button>
+<button onclick="qz(this)">C) Al medicamento o medicamentos autorizados, que se utilicen bajo las condiciones de uso indicadas en su ficha técnica, en un estudio pos-autorización</button>
+<button onclick="qz(this)">D) Al medicamento o medicamentos autorizados que se utilicen bajo las condiciones de uso indicadas en su ficha técnica, en un ensayo clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Definición del Real Decreto: una sola palabra separa dos opciones.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q129 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique en cuál de los siguientes casos sería necesaria la calificación de un producto como medicamento en fase de investigación clínica veterinaria (MIV):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un medicamento farmacológico cuyos principios activos estén incluidos en medicamentos veterinarios ya registrados y que no se diferencien sustancialmente de las características autorizadas hasta el momento</button>
+<button data-correct="1" onclick="qz(this)">B) Un compuesto cuyos principios activos químicos o biológicos no estén incluidos como principios activos en ningún medicamento veterinario registrado en España</button>
+<button onclick="qz(this)">C) Un medicamento biológico cuyos principios activos, excipientes y método de fabricación sean iguales a los de algún medicamento veterinario ya registrado en España</button>
+<button onclick="qz(this)">D) Los medicamentos considerados nuevas terapias, en todos los casos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Supuestos de calificación y de no calificación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q52 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Se calificará como medicamento en fase de investigación clínica veterinaria aquel destinado a la investigación y desarrollo cuando:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los principios activos químicos o biológicos de su composición no estén incluidos como principios activos en medicamentos veterinarios registrados en España</button>
+<button onclick="qz(this)">B) Las características solicitadas lo diferencien sustancialmente de los medicamentos autorizados hasta el momento</button>
+<button onclick="qz(this)">C) Así lo establezca excepcionalmente la AEMPS respecto de los medicamentos considerados nuevas terapias</button>
+<button data-correct="1" onclick="qz(this)">D) En los medicamentos biológicos, incluidos los inmunológicos, los principios activos, excipientes y método de fabricación sean iguales a los de medicamentos veterinarios ya registrados en España</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Misma lista, en formato FALSA; heredada del informe del tema 56.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q100 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. La AEMPS podrá suspender o revocar la calificación de un medicamento en fase de investigación clínica veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cuando el medicamento no tenga la composición cuantitativa o cualitativa autorizada o cuando se incumplan las garantías de calidad o cuando no se ejecuten los controles de calidad exigidos</button>
+<button onclick="qz(this)">B) Cuando los datos e informaciones contenidos en la documentación de la solicitud de autorización sean erróneos o incumplan la normativa de aplicación</button>
+<button onclick="qz(this)">C) Cuando se incumpla con los requisitos establecidos en las condiciones de autorización de comercialización en materia de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) Una vez autorizada la calificación de un medicamento en fase de investigación clínica veterinaria, esta autorización no puede ser revocada o suspendida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Causas de suspensión y revocación de la calificación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q42 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">De acuerdo con el Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente, la persona responsable de supervisar un ensayo clínico y de asegurar que se realiza, documenta y se redactan los informes conforme al protocolo del estudio, procedimientos normalizados de trabajo, buenas prácticas clínicas y los requisitos legales exigidos por la normativa es el:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Monitor</button>
+<button onclick="qz(this)">B) Investigador</button>
+<button onclick="qz(this)">C) Promotor</button>
+<button onclick="qz(this)">D) Responsable de farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Definición literal del Real Decreto; la misma que da la directriz VICH GL9.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q105 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con las normas de Buenas Prácticas Clínicas aplicables en los ensayos clínicos veterinarios, la persona responsable de todos los aspectos relacionados con la realización del estudio, incluyendo la dispensación y administración de los productos utilizados, la implementación del protocolo del estudio, la recogida y la comunicación de los datos del estudio y la protección de la salud y bienestar de los animales y el personal participante, se denomina:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Investigador</button>
+<button onclick="qz(this)">B) Monitor</button>
+<button onclick="qz(this)">C) Promotor</button>
+<button onclick="qz(this)">D) Administrador</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Responsabilidades de cada figura según la directriz VICH GL9.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q97 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía VICH GL9 de buenas prácticas clínicas, una de las responsabilidades del monitor de ensayos clínicos es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Asegurarse de que los datos recogidos son correctos y completos</button>
+<button onclick="qz(this)">B) Rellenar el cuaderno de recogida de datos</button>
+<button onclick="qz(this)">C) Administrar la medicación a los animales</button>
+<button onclick="qz(this)">D) Monitorizar a los animales tratados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Responsabilidades del monitor en la directriz VICH GL9; heredada del informe del tema 38.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q104 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía VICH GL9 de buenas prácticas clínicas, el responsable de obtener el consentimiento informado y de informar de todos los aspectos relevantes antes de la participación en un ensayo clínico veterinario, es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Promotor</button>
+<button onclick="qz(this)">B) Monitor</button>
+<button data-correct="1" onclick="qz(this)">C) Investigador</button>
+<button onclick="qz(this)">D) Clinical research organization (CRO)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Nota: Quién obtiene el consentimiento y quién comprueba que se ha obtenido.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q110 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes ensayos clínicos está sometido a autorización previa por parte de la Agencia Española de Medicamentos y Productos Sanitarios:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los que se realicen con una sustancia calificada como producto en fase de investigación clínica</button>
+<button onclick="qz(this)">B) Los que se lleven a cabo con un medicamento ya registrado en España y en las mismas condiciones de uso autorizadas</button>
+<button onclick="qz(this)">C) Los que se realicen en el ámbito laboratorial</button>
+<button onclick="qz(this)">D) Los que se realicen con un medicamento nuevo que no precise calificación como producto en fase de investigación clínica ni identificación del producto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto por tema: las preguntas descartadas y su dueño</h3>
+<p>Las 164 preguntas que el barrido devolvió y que no entran aquí se agrupan por la materia que las gobierna. Cada grupo lleva el tema dueño y el veredicto sobre si aquel modelo las cubre.</p>
+<table>
+<tr><th>Grupo de preguntas descartadas</th><th>Códigos</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th></tr>
+<tr><td><b>Autorización de comercialización y registro</b> de medicamentos veterinarios — ámbito del Reglamento (UE) 2019/6, confidencialidad de la solicitud, causas de denegación, beneficio-riesgo, número de registro, procedimiento centralizado, tipos de solicitud y protección de la documentación</td><td>2022·MedVet·56 · 2023·MedVet·58 · 2024·MedVet·57 · 2023·MedVet·52 · 2024·MedVet·51 · 2022A·MedVet·127 · 2024·MedVet·59 · 2024·MedVet·63 · 2022·MedVet·61 · 2022A·MedVet·90</td><td><b>21</b> (22 los tipos de solicitud; 23 el ámbito del procedimiento centralizado)</td><td><b>En parte.</b> Cubiertas: la denegación por beneficio-riesgo negativo (21), la solicitud por consentimiento informado (22) y el ámbito obligatorio del centralizado, que deja la vía nacional al genérico antimicrobiano (23). <b>No cubiertas</b>: en el 21, la confidencialidad de la solicitud y su documentación aneja, la denegación porque la composición no responde a lo declarado, la regla de un número de registro por composición, forma y dosis, la inclusión de las células y tejidos sometidos a proceso industrial y los cuatro años de protección de los estudios que respaldan ciertas modificaciones; en el 23, la regla de que las nuevas terapias y los biológicos alogénicos obtenidos por ingeniería que consisten exclusivamente en componentes sanguíneos no están obligados al centralizado. La anulada 2022A·MedVet·127 no se juzga. Lagunas reportadas abajo.</td></tr>
+<tr><td><b>Procedimientos específicos veterinarios</b> — registro simplificado especial, comercio paralelo, circunstancias excepcionales</td><td>2022·MedVet·68 · 2024·MedVet·68 · 2023·MedVet·70 · 2022·MedVet·127 · 2024·MedVet·119</td><td><b>26</b></td><td>Sí. El modelo del 26 desarrolla las tres figuras.</td></tr>
+<tr><td><b>Distribución y dispensación</b> citadas por el Real Decreto 109/1995, derogado</td><td>2022·MedVet·70 · 2022A·MedVet·62 · 2022A·MedVet·63</td><td><b>21</b> (Real Decreto 666/2023)</td><td>Descartadas por norma derogada; la materia vigente es la del Real Decreto 666/2023.</td></tr>
+<tr><td><b>Farmacovigilancia veterinaria</b> — fuentes de información, obligaciones de los profesionales, informes preclínicos como fuente</td><td>2022·MedVet·76 · 2023·MedVet·76 · 2024·MedVet·77</td><td><b>60</b></td><td>Sí.</td></tr>
+<tr><td><b>Residuos, límites máximos y tiempos de espera</b></td><td>2022·MedVet·95 · 2022·MedVet·96 · 2022A·MedVet·100 · 2022A·MedVet·103 · 2023·MedVet·74 · 2023·MedVet·88 · 2023·MedVet·92 · 2024·MedVet·92 · 2024·MedVet·93 · 2024·MedVet·96 · 2025·Garantias·49 · 2025·Garantias·66 · 2023·Insp·85</td><td><b>39</b> y <b>40</b></td><td>Sí, según el triaje de sus informes.</td></tr>
+<tr><td><b>Eficacia y seguridad en la especie de destino</b> — documentación preclínica de eficacia, margen de seguridad, ensayos de campo de inmunológicos, control negativo, garantías de seguridad del texto refundido</td><td>2022A·MedVet·108 · 2022A·MedVet·129 · 2022·MedVet·110 · 2024·MedVet·109 · 2025·Garantias·44 · 2023·MedVet·66</td><td><b>33</b>, <b>56</b>, <b>16</b> y <b>38</b></td><td>Sí. El diseño del ensayo es del 16 y del 33, no de las bases legales.</td></tr>
+<tr><td><b>Organismos modificados genéticamente</b> y transferencia génica</td><td>2022·MedVet·112 · 2024·MedBio·56</td><td><b>66</b></td><td>Sí. El modelo de este tema nombra la Ley 9/2003 solo como documento de la solicitud.</td></tr>
+<tr><td><b>Ensayos clínicos con medicamentos de uso humano</b> — buenas prácticas clínicas ICH E6, Comités de Ética de la Investigación con medicamentos, protocolo, multicéntricos, sistemas electrónicos, descentralizados, inspecciones, calidad y etiquetado del medicamento en investigación, análisis intermedios, variables, datos faltantes</td><td>2022A·EvalCli·100 · 2022A·EvalCli·101 · 2022A·EvalCli·108 · 2022A·EvalCli·115 · 2022A·FV·96 · 2022A·Insp·107 · 2022A·Insp·108 · 2022A·Insp·110 · 2022·EvalCli·54 · 2022·EvalCli·56 · 2022·EvalCli·108 · 2022·EvalCli·109 · 2022·Insp·109 · 2022·Insp·110 · 2023·EvalCli·62 · 2023·FV·105 · 2023·FV·120 · 2023·Insp·127 · 2023·Insp·63 · 2024·EvalCli·59 · 2024·Insp·111 · 2024·Insp·112 · 2024·Insp·113 · 2024·Insp·63 · 2025·Garantias·45 · 2025·Garantias·46 · 2022·uim·92 · 2022A·uim·90 · 2023·uim·91 · 2024·uim·93 · 2022·FV·79</td><td><b>15</b>, 16, 17, 18, <b>20</b>, 43 y 69</td><td>Fuera por dominio: el título dice veterinarios. Triadas en sus temas; la composición y funciones del comité ético ya figura como laguna del 15 en el informe del tema 13.</td></tr>
+<tr><td><b>Otras investigaciones con personas</b> — Ley de Investigación biomédica, estudios observacionales, situaciones especiales, productos sanitarios, autonomía del paciente</td><td>2023·Insp·112 · 2024·Insp·110 · 2022·FV·81 · 2023·FV·90 · 2023·FV·92 · 2024·FV·79 · 2024·FV·86 · 2024·EvalCli·77 · 2025·Garantias·56 · 2022A·Insp·82 · 2022A·ProdSan·81 · 2025·Garantias·109</td><td><b>13</b>, <b>28</b>, 62, 63 y <b>87</b></td><td>Sí, según el triaje de sus informes.</td></tr>
+<tr><td><b>Farmacovigilancia de uso humano</b> — Comité de Seguridad y Comité Técnico del sistema español (parte común, repetidas en cada área), módulos de buenas prácticas, medidas adicionales, estudios posautorización de seguridad, modificación de la ficha técnica</td><td>2022A·EvalCli·39 · 2022A·EvalSust·39 · 2022A·FV·39 · 2022A·Insp·39 · 2022A·MedBio·39 · 2022A·MedVet·39 · 2022A·ProdSan·39 · 2022A·uim·39 · 2024·EvalCli·42 · 2024·EvalSust·42 · 2024·FV·42 · 2024·Insp·42 · 2024·MedBio·42 · 2024·MedVet·42 · 2024·ProdSan·42 · 2024·uim·42 · 2022·EvalCli·78 · 2023·FV·58 · 2022A·FV·70 · 2022A·FV·82 · 2024·FV·80 · 2022·Insp·118</td><td><b>57</b> y <b>62</b></td><td>Fuera por dominio. El estudio posautorización veterinario sí es de este tema y no aparece en el corpus.</td></tr>
+<tr><td><b>Estudios preclínicos de uso humano y buenas prácticas de laboratorio</b></td><td>2022·EvalCli·119 · 2023·EvalCli·112 · 2023·EvalCli·118 · 2023·EvalCli·119 · 2024·EvalCli·79 · 2024·EvalCli·97 · 2024·EvalCli·116 · 2024·EvalCli·117 · 2024·EvalCli·119 · 2024·EvalCli·126 · 2024·EvalCli·127 · 2024·Insp·109 · 2025·Garantias·127 · 2022A·Insp·103 · 2023·Insp·108 · 2024·Insp·108</td><td><b>34</b> a <b>37</b>, 32 y 28</td><td>Sí. Las buenas prácticas de laboratorio, humanas y veterinarias, son del 34.</td></tr>
+<tr><td><b>Sustancias y mezclas químicas</b> — REACH, clasificación y etiquetado, agrupación y extrapolación</td><td>2022·EvalSust·60 · 2022·EvalSust·62 · 2022·EvalSust·90 · 2022A·EvalSust·60 · 2022A·EvalSust·78</td><td><b>97</b></td><td>Sí. La experimentación animal aparece allí como último recurso de REACH.</td></tr>
+<tr><td><b>Ruido léxico</b> — «monitor» como monitorizar, «promotor» como potenciador o como organización, «investigador» en estadística: esterilidad y liberación paramétrica, gases medicinales, ICH Q10, NIR, distribución y dispositivos de seguridad, software sanitario, biología molecular, huérfanos, cartera de servicios, derecho humanitario, Formulario Nacional, explotaciones cunícolas</td><td>2022·EvalCli·69 · 2022·Insp·54 · 2022·Insp·68 · 2022·uim·120 · 2022A·Insp·54 · 2022A·Insp·66 · 2022A·Insp·95 · 2022A·Insp·120 · 2022A·Insp·74 · 2022A·ProdSan·65 · 2022A·MedBio·127 · 2023·Insp·54 · 2023·Insp·58 · 2023·Insp·99 · 2023·Insp·80 · 2023·Insp·92 · 2023·Insp·75 · 2024·Insp·55 · 2024·Insp·67 · 2024·Insp·68 · 2025·Garantias·71 · 2025·Garantias·97 · 2025·Garantias·100 · 2024·MedVet·126 · 2023·EvalCli·76</td><td>—</td><td>Sin relación con el título.</td></tr>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El área de Medicamentos Veterinarios tiene cuatro casos disponibles: 2022, 2022 adicional, 2023 y 2024. Tres recorren la vida administrativa de un medicamento ya desarrollado; el de <b>2024</b> abre con un producto en desarrollo y dedica sus dos primeras sub-preguntas a este tema.</p>
+<p class="legend"><b>Comprobación hecha.</b> Búsqueda de «1157/2021», «53/2013», «ensayo clínico veterinario», «fase de investigación clínica veterinaria», «medicamento en investigación», «experimentación animal», «reemplazo», «refinamiento», «VICH GL9», «buenas prácticas clínicas», «posautorización», «estudio preclínico», «granja experimental» y «proyecto» sobre <b>los treinta ficheros de EJ4 de todas las áreas y convocatorias</b> (2022, 2022 adicional, 2023 y 2024). Aciertos fuera del área veterinaria: estudios preclínicos y posautorización de uso humano (Evaluación Clínica y Farmacovigilancia) y el medicamento en investigación de uso humano (Química), todos fuera por dominio. La convocatoria de 2025 no tiene EJ4 en el repositorio.</p>
+<div class="case-head">
+<h3>2022 · Medicamentos Veterinarios · SYNTRAMINK D y SYNTRALEUTIN</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<p>Dos vacunas para perro y visón: procedimiento de autorización en tres Estados, clase de solicitud de un inmunológico, mercados limitados, circunstancias excepcionales, protección de la documentación, nueva especie de destino, uso fuera de la autorización y farmacovigilancia. <b>Ninguna sub-pregunta de este tema</b>; pertenecen a los temas de procedimientos (23), expediente (22), procedimientos específicos (26), modificaciones (25), regulación general (21) y farmacovigilancia (60).</p>
+<div class="case-head">
+<h3>2022 adicional · Medicamentos Veterinarios · FLOXPRIM</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 adicional (PDF)</a>
+</div>
+<p>Enrofloxacino inyectable ya autorizado: Estado miembro de referencia, clase de solicitud, defectos de calidad, prescripción en otras especies, obligaciones de farmacovigilancia, modificaciones, medidas de oficio de la AEMPS y comités de apoyo. El enunciado cita los ensayos clínicos del expediente solo como antecedente. <b>Ninguna sub-pregunta de este tema.</b></p>
+<div class="case-head">
+<h3>2023 · Medicamentos Veterinarios · INTESTIVET y FAGIVET</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<p>Tetraciclina inyectable y terapia de fagos: base legal y procedimiento, documentación del principio activo, bioexención, documentación de seguridad, arbitraje, expediente de una terapia nueva, uso fuera de la autorización, falta de eficacia y nueva especie. <b>Ninguna sub-pregunta de este tema.</b></p>
+<div class="case-head">
+<h3>2024 · Medicamentos Veterinarios · X-CELL y genérico de Ricamed</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<p>Proyecto 1: terapia celular innovadora para regenerar ligamentos en perros, con un principio activo no incluido en ningún medicamento veterinario autorizado. Proyecto 2: genérico de una premezcla de oxitetraciclina para terneros.</p>
+<table>
+<tr><th>Sub-pregunta</th><th>Contenido</th><th>Tema</th></tr>
+<tr><td><b>1</b></td><td>Qué solicitudes presentar antes de un ensayo clínico veterinario en perros de varias clínicas y ante qué autoridad</td><td><b>14</b> · eje ③ (calificación y ensayo) y eje ① (autoridad y norma aplicable)</td></tr>
+<tr><td><b>2</b></td><td>Qué solicitudes presentar para otro ensayo con el mismo medicamento en caballos</td><td><b>14</b> · eje ③ (modificación de la calificación y nuevo ensayo)</td></tr>
+<tr><td>3</td><td>Autorización solo en tres Estados miembros: procedimiento según las características del medicamento</td><td>23</td></tr>
+<tr><td>4</td><td>Huecos del expediente de un biológico no inmunológico de terapia celular</td><td>22 y 56</td></tr>
+<tr><td>5</td><td>Notificación de una reacción alérgica tras la comercialización</td><td>60</td></tr>
+<tr><td>6</td><td>Alternativas al estudio de bioequivalencia <i>in vivo</i> de la premezcla</td><td>31 y 44</td></tr>
+<tr><td>7</td><td>Estabilidad e incorporación de la premezcla al pienso</td><td>44</td></tr>
+<tr><td>8</td><td>Evaluación del riesgo medioambiental de un genérico</td><td>42</td></tr>
+<tr><td>9 y 10</td><td>Indicación preventiva de un antibiótico y plan nacional frente a las resistencias</td><td>12 y 21</td></tr>
+</table>
+<div class="note"><b>Lectura para el estudio.</b> El patrón del EJ4 es la <b>secuencia de solicitudes</b> antes de investigar: calificar el medicamento, autorizar el ensayo, y qué ocurre cuando cambia la especie. Un caso futuro puede añadir el tercer paso del mismo eje, el <b>estudio posautorización</b>, o la pregunta de deslinde que el cuestionario veterinario aún no ha hecho: si un estudio en animales descrito en el enunciado es un proyecto, un estudio preclínico o un ensayo clínico.</div>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Solo el caso de 2024 tiene sub-preguntas de este tema. Las respuestas se apoyan en el modelo verificado y citan al pie la norma que permite darlas.</p>
+<div class="case-head">
+<h3>2024 · Medicamentos Veterinarios · X-CELL · sub-preguntas 1 y 2</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>Un laboratorio quiere solicitar en la Unión la autorización de comercialización de <b>X-CELL</b>, producto innovador <b>basado en terapia celular</b> para medicina regenerativa, con un <b>principio activo no incluido en ningún medicamento veterinario autorizado</b> y una posible indicación en la regeneración de ligamentos en <b>perros</b>. Solo dispone de datos y estudios preliminares de seguridad y eficacia. El propio caso documenta el expediente con los apartados IIIa, los de los <b>biológicos no inmunológicos</b>. La sub-pregunta 1 plantea un <b>ensayo clínico veterinario en España con perros de varias clínicas veterinarias</b>; la 2, otro ensayo con el mismo medicamento en <b>caballos</b>.</div>
+<div class="ans"><h4>P1 · Solicitudes previas al ensayo clínico en perros y autoridad competente</h4>
+<p>El estudio se hace con perros atendidos en clínicas, es decir, en la <b>especie de destino</b> y como parte de <b>prácticas veterinarias normales</b>, para obtener una autorización de comercialización. Es un ensayo clínico en el sentido del Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, y queda fuera del Real Decreto 53/2013, que excluye de su ámbito los estudios veterinarios clínicos necesarios para obtener la autorización.</p>
+<p>Antes de empezar, el promotor presenta <b>dos solicitudes</b>:</p>
+<ul>
+<li><b>Calificación del medicamento.</b> Es la resolución de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) que reconoce a X-CELL como medicamento en fase de investigación clínica veterinaria, es decir, destinado a la investigación y el desarrollo, y fija su composición, las especies de destino y las indicaciones que se investigarán. Procede porque el principio activo de X-CELL no está incluido como tal en ningún medicamento veterinario registrado en España. Con la solicitud, el promotor aporta un resumen de los principales datos y pruebas y el plan de investigación clínica, y la presenta, como tarde, al mismo tiempo que la solicitud de autorización del ensayo.</li>
+<li><b>Autorización del ensayo.</b> Con el protocolo, el modelo de consentimiento informado de los dueños, el documento de aseguramiento del ensayo y, al ser un biológico, la declaración de cumplimiento del Protocolo de Nagoya.</li>
+</ul>
+<p>Los <b>estudios preliminares</b> del enunciado bastan para pedir la calificación si cubren lo esencial, porque la solicitud aporta un resumen de los datos disponibles y no un expediente completo. La extensión de la información depende de la novedad del medicamento, de los riesgos previsibles, de los conocimientos previos y de la indicación, de modo que en X-CELL, terapia celular con un principio activo nuevo, la exigencia es alta. Para un biológico no inmunológico, el resumen reúne:</p>
+<ul>
+<li>la calidad del producto: composición, método de fabricación, controles en proceso y del producto terminado disponibles y certificados de lotes, aunque sean piloto; los estudios de estabilidad no son obligatorios en esta fase;</li>
+<li>la información farmacológica y toxicológica disponible, la seguridad para el usuario y el riesgo medioambiental;</li>
+<li>datos de tolerancia en el perro;</li>
+<li>los datos preclínicos de eficacia y seguridad que avalen la pauta posológica propuesta.</li>
+</ul>
+<p>Lo que falte se completa antes con estudios preclínicos, cuya realización regula y autoriza el Real Decreto 53/2013. Si la AEMPS juzga insuficientes los datos, puede requerir documentación complementaria o aclaraciones, y la resolución desfavorable por esa insuficiencia se comunica antes al laboratorio para que alegue.</p>
+<p>La solicitud va a la autoridad competente del Estado miembro donde se realiza el ensayo. En España se presenta por la sede electrónica del Ministerio de Sanidad y se dirige a la AEMPS, cuyo Departamento de Medicamentos Veterinarios autoriza los ensayos y los productos en fase de investigación clínica. La Agencia admite a trámite en 15 días y resuelve en un máximo de 60 desde la solicitud válida, el mismo plazo que fija el Reglamento. Por tratarse de un biológico, el Ministerio de Agricultura, Pesca y Alimentación emite en 15 días un informe vinculante. La resolución del ensayo se comunica también a las comunidades autónomas donde se desarrolle.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre los medicamentos veterinarios (definición de ensayo clínico; solicitud ante la autoridad del Estado miembro donde se realiza; plazo de decisión) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (calificación del medicamento en fase de investigación clínica veterinaria, autorización del ensayo clínico, documentación, plazos, informe vinculante en biológicos, presentación electrónica) · Real Decreto 53/2013, por el que se establecen las normas básicas aplicables para la protección de los animales utilizados en experimentación y otros fines científicos (exclusión de los estudios veterinarios clínicos) · Real Decreto 1036/2026, por el que se aprueba el Estatuto de la AEMPS (funciones del Departamento de Medicamentos Veterinarios) · Documento de preguntas y respuestas de la AEMPS sobre medicamentos veterinarios en fase de investigación clínica, ensayos clínicos y estudios posautorización (documentación técnica de la calificación) · Guía de evaluación y autorización de estudios en animales del Ministerio de Agricultura, Pesca y Alimentación (estudios preclínicos).</div>
+</div>
+<div class="ans"><h4>P2 · Segundo ensayo con el mismo medicamento en caballos</h4>
+<p>La resolución que califica X-CELL como medicamento en fase de investigación clínica veterinaria especifica las especies de destino, y se concedió para perros. El ensayo en caballos exige <b>dos solicitudes</b> a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS):</p>
+<ul>
+<li><b>Modificación de la calificación.</b> Incorporar el caballo supone la <b>inclusión de una nueva especie de destino</b>, que es una modificación de la calificación sujeta a autorización expresa de la AEMPS.</li>
+<li><b>Nueva solicitud de ensayo.</b> La autorización del ensayo fija las especies y categorías de animales de destino. Los cambios que afectan a las especies y categorías de animales de destino no se tratan como modificación del protocolo autorizado y se consideran objeto de una nueva solicitud de ensayo, de modo que el promotor presenta un expediente completo, con su protocolo, consentimiento informado, seguro y declaración de cumplimiento del Protocolo de Nagoya.</li>
+</ul>
+<p>Si los caballos del ensayo pueden destinarse al consumo humano, la autorización se condiciona a que ni ellos ni sus productos entren en la cadena alimentaria, salvo que la autoridad competente haya establecido un tiempo de espera adecuado. En caballos no destinados al consumo esa condición decae.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (contenido de la resolución de calificación; modificación de la calificación por inclusión de una nueva especie de destino; condiciones de autorización del ensayo; cambio de especie de destino como nueva solicitud de ensayo; documentación de la solicitud) · Reglamento (UE) 2019/6, sobre los medicamentos veterinarios (condición de la cadena alimentaria en la aprobación de los ensayos clínicos).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P1:</b> a) ¿debe calificarse el compuesto como producto en fase de investigación clínica veterinaria? b) en su caso, ¿qué documentación debe remitir el laboratorio?
+</div>
+<div class="ans">
+<h4>P1 · Calificación como medicamento en fase de investigación clínica veterinaria</h4>
+<p><b>a) Sí debe calificarse.</b> El Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente, califica como medicamento en fase de investigación clínica veterinaria el destinado a la investigación y el desarrollo cuando se da alguno de estos supuestos:</p>
+<ul>
+<li>sus principios activos no están incluidos en medicamentos veterinarios registrados en España;</li>
+<li>las características solicitadas lo diferencian sustancialmente de los medicamentos autorizados hasta el momento;</li>
+<li>la AEMPS lo establece excepcionalmente para un medicamento de nuevas terapias.</li>
+</ul>
+<p>El antimicrobiano ya está registrado, pero la nueva especie de destino, no autorizada en ningún medicamento veterinario, y la indicación adicional lo diferencian sustancialmente de lo autorizado. La exclusión solo alcanza a los medicamentos farmacológicos con sustancias activas ya registradas que no se diferencian sustancialmente de las características autorizadas. La calificación se pide a la AEMPS por medios electrónicos, a más tardar junto con la solicitud del ensayo clínico. Se resuelve en 60 días y vale 3 años, renovables.</p>
+<p><b>b) Documentación de la solicitud.</b></p>
+<ol>
+<li>Formulario de solicitud, escrito de presentación y justificante del pago de la tasa.</li>
+<li>Resumen de los principales datos y pruebas que:
+  <ul>
+<li>garanticen la calidad del medicamento;</li>
+<li>permitan establecer el perfil farmacológico y toxicológico, cuando proceda;</li>
+<li>avalen la seguridad para los animales, las personas y el medio ambiente;</li>
+<li>permitan fijar un tiempo de espera si los ensayos se hacen en explotaciones cuyos productos puedan destinarse al consumo humano;</li>
+<li>justifiquen los estudios preclínicos o de eficacia necesarios para la investigación clínica, al menos en la especie de destino.</li>
+</ul></li>
+<li>Plan de investigación clínica con los ensayos que se pretenden hacer en España y, cuando proceda, en otros Estados miembros.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (calificación de medicamento en fase de investigación clínica veterinaria: supuestos y exclusiones, documentación de la solicitud, plazo de resolución y validez; presentación electrónica).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P2:</b> ensayo clínico veterinario en condiciones de campo para valorar la eficacia: a) ¿necesita autorización previa de la AEMPS? b) en su caso, ¿qué documentación?
+</div>
+<div class="ans">
+<h4>P2 · Autorización del ensayo clínico veterinario de campo</h4>
+<p><b>a) Sí.</b> Están sometidos a autorización previa de la AEMPS todos los ensayos clínicos que se realicen en España con un medicamento calificado en fase de investigación clínica veterinaria, o con uno no calificado que vaya a usarse en un ensayo clínico. El Reglamento (UE) 2019/6, sobre medicamentos veterinarios, exige también la aprobación de la autoridad competente del Estado miembro donde se realice el ensayo, que decide en 60 días desde la solicitud válida. Solo se excluyen los ensayos en granjas experimentales con medidas de contención biológica y cuyos animales no se destinen a producir alimentos, que se consideran estudios preclínicos. Un ensayo de campo no entra en esa excepción.</p>
+<p>La aprobación se condiciona a que los animales productores de alimentos del ensayo y sus productos no entren en la cadena alimentaria, salvo que la autoridad haya fijado un tiempo de espera adecuado. El ensayo sigue las directrices internacionales de buenas prácticas clínicas veterinarias.</p>
+<p><b>b) Documentación de la solicitud</b>, por medios electrónicos:</p>
+<ol>
+<li>Formulario de solicitud, escrito de presentación y justificante del pago de la tasa.</li>
+<li>Protocolo del ensayo.</li>
+<li>Modelo de consentimiento informado, o compromiso de presentarlo antes del inicio del ensayo.</li>
+<li>Documento que acredite el aseguramiento del ensayo, o compromiso de presentarlo antes del inicio.</li>
+</ol>
+<p>Como el medicamento requiere calificación, esa solicitud se presenta como muy tarde al mismo tiempo que la del ensayo. La AEMPS comprueba la solicitud en 15 días y resuelve en 60 como máximo.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021 (autorización previa del ensayo clínico, exclusión de las granjas experimentales, documentación, procedimiento y plazos) · Reglamento (UE) 2019/6, sobre medicamentos veterinarios (aprobación de los ensayos clínicos, tiempo de espera de los animales del ensayo, buenas prácticas clínicas).</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Veredicto por pregunta sobre el modelo verificado: 2.928 palabras de cuerpo y 212 de anexo. Todas las preguntas del ámbito resultan <b>respondibles</b> y ninguna ha obligado a añadir texto; no se ha usado el veredicto «cubierta por eliminación».</p>
+<table>
+<tr><th>Pregunta</th><th>Lo que hay que saber</th><th>Veredicto</th></tr>
+<tr><td>2022 adicional · Medicamentos Veterinarios · Q110</td><td>Norma, buenas prácticas, medicamentos utilizables y especie del ensayo clínico veterinario</td><td><b>Cubierta.</b> El apartado del ensayo clínico admite medicamentos calificados y no calificados; la definición del texto refundido fija la especie de destino.</td></tr>
+<tr><td>2023 · Medicamentos Veterinarios · Q55</td><td>Competencias del Departamento de Medicamentos Veterinarios</td><td><b>Cubierta.</b> Objeto y relación con el Reglamento, con la función del Estatuto de la AEMPS.</td></tr>
+<tr><td>2024 · Evaluación de Sustancias · Q70<br/>2023 · Evaluación de Sustancias · Q68<br/>2023 · Productos Sanitarios · Q107<br/>2022 · Evaluación de Sustancias · Q74</td><td>Enunciado y límites del principio de las tres erres</td><td><b>Cubiertas.</b> Caja de definición del principio, con el límite literal de la reducción y el reemplazo por métodos sin animales vivos.</td></tr>
+<tr><td>2023 · Medicamentos Veterinarios · Q53<br/>2022 adicional · Medicamentos Veterinarios · Q52<br/>2022 · Medicamentos Veterinarios · Q52</td><td>Carácter complementario del Real Decreto y sus nueve materias</td><td><b>Cubiertas.</b> Apartado de objeto, con la remisión de distribución, dispensación y prescripción al Real Decreto 666/2023.</td></tr>
+<tr><td>2023 · Medicamentos Veterinarios · Q54<br/>2022 · Medicamentos Veterinarios · Q129<br/>2024 · Medicamentos Veterinarios · Q52</td><td>Definición y supuestos de calificación del medicamento en investigación</td><td><b>Cubiertas.</b> Caja de definición, lista de supuestos de calificación y caso de los biológicos que no se califican.</td></tr>
+<tr><td>2024 · Medicamentos Veterinarios · Q100</td><td>Suspensión y revocación de la calificación</td><td><b>Cubierta.</b> El modelo afirma la potestad de suspender o revocar, que es lo que niega la opción falsa.</td></tr>
+<tr><td>2025 · Garantías · Q42</td><td>Definición de monitor</td><td><b>Cubierta.</b> Caja de figuras del ensayo, con la definición literal del Real Decreto.</td></tr>
+<tr><td>2022 · Medicamentos Veterinarios · Q105<br/>2023 · Medicamentos Veterinarios · Q97<br/>2024 · Medicamentos Veterinarios · Q104</td><td>Responsabilidades del investigador y del monitor según la directriz VICH GL9</td><td><b>Cubiertas.</b> Lista de tareas de la directriz VICH GL9 dentro del apartado del ensayo clínico.</td></tr>
+<tr><td>EJ4 2024 · sub-preguntas 1 y 2</td><td>Secuencia de solicitudes, autoridad y cambio de especie</td><td><b>Cubiertas.</b> Apartados de calificación y de ensayo clínico; la respuesta del bloque 4 no usa contenido ajeno al modelo.</td></tr>
+</table>
+
+<h2 class="sec">6 · Lagunas detectadas en otros temas (se reportan, no se corrigen aquí)</h2>
+<p>La regla del dueño obliga a comprobar que el tema al que se atribuye una pregunta descartada la cubre. Dos comprobaciones han fallado en parte.</p>
+<table>
+<tr><th>Tema</th><th>Materia no cubierta</th><th>Preguntas afectadas</th><th>Propuesta</th></tr>
+<tr><td><b>21</b> · Regulación de los medicamentos veterinarios: Reglamento (UE) 2019/6, Real Decreto 1157/2021 y Real Decreto 666/2023</td><td>Cinco detalles del procedimiento nacional, del ámbito y de la protección: la <b>confidencialidad</b> de la solicitud y de su documentación aneja; la <b>denegación</b> cuando la composición no responde a lo declarado; la regla de que cada <b>número de registro</b> corresponde a una composición, una forma farmacéutica y una dosis, con todos sus formatos; la lista completa de <b>exclusiones</b> del Reglamento, en la que los medicamentos con células o tejidos <i>sometidos</i> a proceso industrial sí quedan dentro; y los <b>cuatro años de protección</b> de los estudios que respaldan determinadas modificaciones.</td><td>2022·MedVet·56 · 2023·MedVet·58 · 2024·MedVet·57 · 2024·MedVet·51 · 2024·MedVet·63</td><td>Añadir al tema 21 una frase por punto, sustituyendo detalle del Real Decreto 666/2023. La denegación por composición ya figuraba como laguna en los informes de los temas 39 y 56. Encargo propio, fuera de este tema.</td></tr>
+<tr><td><b>23</b> · Procedimientos de autorización en la Unión Europea</td><td>La excepción del ámbito obligatorio veterinario del procedimiento centralizado: los medicamentos para nuevas terapias y los biológicos con células o tejidos alogénicos obtenidos por ingeniería que consisten <b>exclusivamente en componentes sanguíneos</b> no están obligados a esa vía.</td><td></td><td>Una frase en el ámbito obligatorio veterinario del tema 23. Encargo propio.</td></tr>
+</table>
+<div class="note"><b>Construcción de este informe.</b> Hecho <b>en dos tiempos</b> por tratarse de un tema nuevo. Primer tiempo, antes de redactar el modelo: mapa de ejes, análisis del primer ejercicio con la tabla de reparto por tema y mapa del cuarto ejercicio. Segundo tiempo, sobre el modelo ya verificado: modelo de respuesta del cuarto ejercicio y control de cobertura, que no obligó a ninguna incorporación. El juicio de ámbito del primer tiempo no se reabrió.</div>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

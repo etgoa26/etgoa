@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 58 ETGOA — Notificación espontánea de sospechas de RAM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 920px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .pill-row { display:flex; flex-wrap:wrap; gap:4px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-note { font-size:0.72rem; color:#92400e; background:#fef3c7; border-radius:5px; padding:6px 9px; margin-top:8px; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+
+.tag-resc{background:#b26a00;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+</style>
+</head>
+<body>
+<h1>💉 Tema 58 — Notificación espontánea de sospechas de RAM (uso humano)</h1>
+<p class="subtitle">Programa de notificación espontánea · Organización en España y en la UE · Bases de datos de sospechas de RAM · Requisitos de notificación y transmisión · <b>Marco:</b> RD 577/2013 · TRLGURMPS (RDL 1/2015) · Reg. (CE) 726/2004 · Reg. (UE) 1235/2010 · Dir. 2010/84/UE · GVP</p>
+<div class="flow-bar">
+<span class="flow-step">Notificación espontánea · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Organización ES/UE · 18'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Bases de datos · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Requisitos y plazos · 16'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<div style="text-align:center;margin:-8px 0 24px;">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_58.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;
+     color:#c2185b;border:1.5px solid #c2185b;border-radius:20px;font-size:.8rem;font-weight:700;
+     padding:7px 16px;" target="_blank">🔍 Informe EJ1/EJ4 — qué se pregunta y modelo de respuesta</a>
+</div>
+<div class="grid">
+<div class="section-divider">I · Programa de notificación espontánea</div>
+<div class="card c-slate">
+<div class="card-header">🎯 Idea-fuerza</div>
+<div class="card-body">
+<div class="kv"><span class="k">Qué es</span><span class="v"><span class="hl">Método de FV</span>: comunicación, recogida, registro y evaluación de sospechas de RAM (RD 577/2013).</span></div>
+<div class="kv"><span class="k">Instrumento</span><span class="v"><span class="hl2">Tarjeta amarilla</span> (papel o electrónica); vía web en ficha técnica y prospecto.</span></div>
+<div class="kv"><span class="k">Por qué importa</span><span class="v">Cubre <b>todos</b> los medicamentos, toda la población y todo el ciclo de vida, a bajo coste.</span></div>
+<div class="mnem"><b>Para el test (2024·58):</b> es <b>eficiente en identificar nuevos riesgos</b> (señales); <b>NO</b> permite cuantificar incidencias ni medidas de asociación. Motivo: <b>no hay tasa verdadera</b> — numerador incompleto (infranotificación) y denominador que no es población observada. La exposición solo se <b>estima</b> (ventas/prescripciones; el IPS incluye la estimación de personas expuestas), lo que contextualiza tasas de notificación pero no da incidencias.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">⚖️ Definiciones clave (RD 577/2013)</div>
+<div class="card-body">
+<div class="kv"><span class="k">RAM</span><span class="v">Respuesta <span class="hl">nociva y no intencionada</span> a un medicamento.</span></div>
+<div class="kv"><span class="k">RAM grave</span><span class="v"><b>M</b>uerte · <b>P</b>eligro vital · <b>H</b>ospitaliza/prolonga · <b>D</b>iscapacidad/invalidez persistente · <b>A</b>nomalía congénita (+ relevante médicamente, transmisión de agente infeccioso).</span></div>
+<div class="kv"><span class="k">RAM inesperada</span><span class="v">No coherente con la <b>ficha técnica</b>.</span></div>
+<div class="kv"><span class="k">Señal</span><span class="v"><span class="hl2">Nueva asociación causal</span> verosímil medicamento–acontecimiento.</span></div>
+<div class="mnem"><b>Mnemo RAM grave "MPHDA":</b> Muerte · Peligro vital · Hospitalización · Discapacidad · Anomalía congénita.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚖️ Fortalezas y limitaciones</div>
+<div class="card-body">
+<div class="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div>
+<p><b>Fortalezas</b></p>
+<ul>
+<li><span class="hl3">Detecta señales</span> y RAM raras/inesperadas.</li>
+<li>Continua; toda la vida del medicamento.</li>
+<li>Toda la población; bajo coste.</li>
+</ul>
+</div>
+<div>
+<p><b>Limitaciones</b></p>
+<ul>
+<li><b>Infranotificación</b> y sesgos.</li>
+<li>No calcula <b>incidencia</b> ni asociación.</li>
+<li>Se complementa con otras fuentes.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">II · Organización en España y en la UE</div>
+<div class="card c-teal full">
+<div class="card-header">🏹 SEFV-H: estructura descentralizada coordinada por la AEMPS</div>
+<div class="card-body">
+<div class="kv"><span class="k">Definición</span><span class="v"><span class="hl">Estructura descentralizada, coordinada por la AEMPS</span>, que recoge, elabora y procesa la información sobre sospechas de RAM.</span></div>
+<div class="kv"><span class="k">Lo integran</span><span class="v"><b>CC.AA.</b> (órganos competentes + CAFV adscritos) · <b>AEMPS</b> · <b>profesionales sanitarios</b> · <b>ciudadanos</b>.</span></div>
+<div class="kv"><span class="k">NO lo integran</span><span class="v">Los <span class="hl2">titulares (TAC)</span> — colaboran, pero quedan fuera del SEFV-H.</span></div>
+<div class="mnem"><b>Trampa frecuente (2022·59):</b> el TAC <b>no</b> forma parte del SEFV-H. Los ciudadanos sí.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🏛️ AEMPS — funciones (FV)</div>
+<div class="card-body">
+<ul>
+<li><b>Coordina y evalúa</b> el SEFV-H; centro de referencia.</li>
+<li><b>Administra FEDRA</b> y la red de datos.</li>
+<li>Transmite a <b>EudraVigilance</b>: graves <span class="hl">15 d</span> / no graves <span class="hl">90 d</span>.</li>
+<li>Secretaría de los comités; colabora en el <b>PRAC</b>.</li>
+<li>Información <span class="hl2">bienal</span> a la Comisión Europea.</li>
+</ul>
+<div class="mnem"><b>Trampa (2023·56 / 2022·55):</b> a la Comisión → <b>bienal</b> (no trienal). "Establecer la red de datos sobre RAM ocurridas en España" SÍ es función AEMPS.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🏚 CC.AA. y CAFV</div>
+<div class="card-body">
+<ul>
+<li>Establecen el <b>programa de notificación espontánea</b>.</li>
+<li><b>CAFV</b> = unidad que <span class="hl">ejecuta el programa</span> de notificación espontánea.</li>
+<li>Registran en <b>FEDRA</b>: graves <span class="hl3">10 d</span> / no graves <span class="hl3">80 d</span>.</li>
+<li>Detectan señales y duplicidades; integran errores de medicación.</li>
+</ul>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🇪🇺 Nivel UE: EMA, PRAC y marco</div>
+<div class="card-body">
+<div class="kv"><span class="k">EMA</span><span class="v">Coordina la red europea de FV.</span></div>
+<div class="kv"><span class="k">PRAC</span><span class="v">Comité de evaluación de riesgos (Reg. (UE) <b>1235/2010</b>): prioriza <b>señales</b> y recomienda; el <b>CHMP</b> decide.</span></div>
+<div class="kv"><span class="k">Reforma</span><span class="v">Dir. <b>2010/84/UE</b> + Reg. (UE) <b>1235/2010</b> → ES: <b>Ley 10/2013</b>, TRLGURMPS, <span class="hl">RD 577/2013</span>.</span></div>
+<div class="kv"><span class="k">Operativa</span><span class="v"><b>GVP</b> de la EMA (soft law).</span></div>
+</div>
+</div>
+<div class="section-divider">III · Bases de datos de sospechas de RAM</div>
+<div class="card c-purple full">
+<div class="card-header">📊 Las tres bases de sospechas de RAM</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Nivel</th><th>Base</th><th>Gestor</th><th>Contenido / clave</th></tr>
+<tr><td>Nacional</td><td><b>FEDRA</b><br/><span style="font-size:0.68rem;color:#777">Farmacovigilancia Española, Datos de Reacciones Adversas</span></td><td>AEMPS</td><td>Sospechas registradas por los CAFV (10/80 d).</td></tr>
+<tr><td>Europeo</td><td><b>EudraVigilance</b></td><td>EMA</td><td>Sospechas de toda la UE; agencias y TAC transmiten (15/90 d). Acceso simultáneo de autoridades; público en formato agregado.</td></tr>
+<tr><td>Internacional</td><td><b>VigiBase</b></td><td>OMS (centro de Uppsala)</td><td>Base mundial del Programa Internacional de FV.</td></tr>
+</table>
+<div class="mnem"><b>Para el test (2023·59):</b> es base de <b>sospechas de RAM</b> → <span class="hl">VigiBase</span>. NO lo son EudraCT (ensayos), WHODrug ni SNOMED (diccionarios/terminologías).</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📚 Fuentes de información en FV (art. 3)</div>
+<div class="card-body">
+<div class="pill-row">
+<span class="tag amber">Notificación espontánea (casos individuales)</span>
+<span class="tag amber">Bases sanitarias informatizadas</span>
+<span class="tag amber">Registros de pacientes</span>
+<span class="tag amber">Estudios (pre/posautorización, metaanálisis)</span>
+<span class="tag amber">Literatura científica</span>
+<span class="tag amber">Uso incorrecto / errores de medicación</span>
+<span class="tag amber">Otras autoridades / OMS</span>
+</div>
+<div class="mnem"><b>Trampa (2023·53):</b> los casos de notificación espontánea y los registros de pacientes <b>SÍ</b> son fuente de información; la AEMPS <b>SÍ</b> puede establecer convenios para compartir bases.</div>
+</div>
+</div>
+<div class="section-divider">IV · Requisitos de notificación y transmisión</div>
+<div class="card c-pink">
+<div class="card-header">🧑‍⚕️ Quién notifica</div>
+<div class="card-body">
+<div class="kv"><span class="k">Profesionales</span><span class="v"><span class="hl">Obligación</span> de notificar al CAFV; priorizar <b>graves/inesperadas</b> y <b>seguimiento adicional</b> (símbolo UE: triángulo negro invertido). Conservar doc. clínica <b>5 años</b>.</span></div>
+<div class="kv"><span class="k">Ciudadanos</span><span class="v">Pueden notificar <b>directamente</b> (formulario web del prospecto) o vía profesional.</span></div>
+<div class="mnem"><b>Trampa (2022·57):</b> la <b>tarjeta amarilla</b> es el formulario del SEFV-H; la notificación del profesional es <b>obligatoria</b>; el ciudadano <b>sí</b> puede notificar directamente.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📅 Obligaciones del TAC</div>
+<div class="card-body">
+<ul>
+<li><b>Registrar</b> electrónicamente todas las sospechas (ES/UE/3º país).</li>
+<li><b>Enviar a EudraVigilance</b>: graves <span class="hl">15 d</span> / no graves <span class="hl">90 d</span>.</li>
+<li>Seguimiento de la <b>bibliografía</b> mundial.</li>
+<li>RAM por <b>uso compasivo</b> → notificar a la AEMPS.</li>
+<li>Identificar <b>errores de medicación</b>; formato <b>ICSR</b> (castellano + resumen en inglés).</li>
+</ul>
+</div>
+</div>
+<div class="card c-slate full">
+<div class="card-header">⏱️ Plazos — mapa único</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Circuito</th><th>Graves</th><th>No graves</th></tr>
+<tr><td>Notificador (profesional/ciudadano) → CAFV</td><td colspan="2">"lo más rápidamente posible"</td></tr>
+<tr><td>CAFV / CC.AA. → <b>FEDRA</b></td><td><span class="hl3">10 d</span> naturales</td><td><span class="hl3">80 d</span> naturales</td></tr>
+<tr><td>AEMPS → <b>EudraVigilance</b></td><td><span class="hl">15 d</span> naturales</td><td><span class="hl">90 d</span> naturales</td></tr>
+<tr><td>TAC → <b>EudraVigilance</b></td><td><span class="hl">15 d</span> naturales</td><td><span class="hl">90 d</span> naturales</td></tr>
+</table>
+<div class="mnem"><b>Mnemo "10-80 / 15-90":</b> a <b>FEDRA</b> 10/80 (más rápido, nivel nacional); a <b>EudraVigilance</b> 15/90 (AEMPS y TAC). ⚠ Error típico de plantilla: aplicar 10/80 al TAC.</div>
+</div>
+</div>
+<div class="card c-green full">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Notificación espontánea</b> (tarjeta amarilla) = columna del sistema; detecta <b>señales</b>.</li>
+<li><b>SEFV-H</b> descentralizado, coordinado por la <b>AEMPS</b>; CAFV ejecutan; TAC fuera del sistema.</li>
+<li>Integrado en la red <b>EMA/PRAC</b>; el <b>CHMP</b> decide.</li>
+<li><b>Bases:</b> FEDRA (ES) · EudraVigilance (UE) · VigiBase (OMS).</li>
+<li><b>Plazos:</b> FEDRA 10/80 · EudraVigilance 15/90 (AEMPS y TAC).</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 58 ETGOA · Tercer ejercicio — Esquema de repaso visual. Preguntas EJ1/EJ4 del área Farmacovigilancia (2022–2024). Fuentes: RD 577/2013; Reg. (CE) 726/2004; Reg. (UE) 1235/2010; Dir. 2010/84/UE; GVP.</p>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  if(opts.getAttribute('data-done'))return;
+  opts.setAttribute('data-done','1');
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.removeAttribute('data-done');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

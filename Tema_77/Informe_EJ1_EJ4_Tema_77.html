@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 77 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:860px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05);font-size:.88rem}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.85rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0;font-size:.89rem}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card.anulada{border-left:4px solid #e53935;opacity:.75}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 77 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Titulares de autorización de comercialización y sus obligaciones: garantías de abastecimiento de medicamentos de uso humano y veterinarios en el mercado. Problemas de suministro e iniciativas de la Unión Europea en este tema. Investigación de defectos de calidad y acciones derivadas. Toma de muestras y campaña de control.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Inspección y Control de Medicamentos</div>
+</header>
+<p class="lead">Este informe hace cuatro cosas. Segundo, deja por escrito <b>qué candidatas se han descartado y por qué</b>, para que no haya que repetir el barrido. Tercero, analiza los <b>tres casos EJ4</b> del área y resuelve, con fundamento normativo por respuesta, las sub-preguntas que tocan el Tema 77. Cuarto, <b>comprueba si el modelo de examen permite responder</b> a todas ellas y decide, pregunta a pregunta, qué se añade y qué se descarta.</p>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene cinco apartados. Toda pregunta cae en uno de estos ejes (más una tarjeta de conceptos transversales), y esa rejilla es la que se usa después para etiquetar cada pregunta del EJ1 y cada sub-pregunta del EJ4.</p>
+<div class="grid">
+<div class="card b"><h4>① El TAC y sus obligaciones</h4>Quién es el titular y qué le exige la ley: personal cualificado, suministrar conforme a la legislación, <span class="hl">tener abastecido el mercado de modo adecuado y continuado</span>, permitir inspecciones, mantener el expediente actualizado. <b>Comercialización efectiva</b>: comunicación <span class="hl">15 días antes</span> y cláusula <i>sunset</i> de <span class="hl">3 años</span>. Autorización de <b>laboratorio TAC</b> cuando almacena en España. En veterinario, mismas obligaciones con base propia (Reg. (UE) 2019/6): el representante no exonera al titular.</div>
+<div class="card t"><h4>② Garantías de abastecimiento</h4><b>Principio de continuidad</b> en la prestación del servicio: alcanza a <span class="hl3">producción, distribución, venta y dispensación</span>, no solo al TAC. Suspensión del abastecimiento solo excepcional y previa autorización de la AEMPS. Obligaciones paralelas de las entidades de distribución (existencias mínimas, plan de emergencia de retirada, guardias). Medidas especiales del Gobierno y régimen económico-fiscal para huérfanos y <b>sin interés comercial</b>.</div>
+<div class="card a"><h4>③ Problemas de suministro e iniciativas UE</h4>Definiciones de <b>escasez</b> y <b>acontecimiento grave</b> (Reg. (UE) 2022/123); <span class="hl">GDEM/MSSG</span> en la EMA, red de <span class="hl">puntos de contacto únicos (SPOC)</span>, listas de medicamentos esenciales, plataforma <span class="hl">ESMP</span>, mecanismo de solidaridad, CHESSMEN. En España: notificación del TAC, publicación en <b>CIMA</b>, Plan de Garantías 2025-2030 y el catálogo de actuaciones de la AEMPS (comercialización y fabricación excepcional, distribución controlada, medicamentos extranjeros, planes de prevención, <span class="hl2">paradas de exportación</span>, sancionadores).</div>
+<div class="card r"><h4>④ Defectos de calidad y acciones derivadas</h4>Defecto = desviación de las <b>especificaciones autorizadas</b>. Quién notifica (TAC; fabricante/importador si no está comercializado en España; también autoridades, profesionales, distribuidores y particulares) y <span class="hl2">quién ordena</span> (la AEMPS, no el titular). Medidas cautelares por riesgo inminente y grave; retirada del lote completo; <b>clases 1/2/3</b> de defecto y <b>Clases I/II/III</b> de alerta y retirada (paciente / farmacia / mayorista), red <b>RAN</b> y sistema <b>RAS</b> con plazo de <span class="hl">24 horas</span>.</div>
+<div class="card p"><h4>⑤ Toma de muestras y campaña de control</h4><b>Acta por triplicado</b> ante el director técnico; muestra en <span class="hl">tres ejemplares</span>, uno queda para la <b>prueba contradictoria</b>; análisis por el LOC de la AEMPS u otro organismo acreditado; <b>tercer análisis dirimente</b>. <b>Plan anual</b> de toma de muestras (AEMPS + CC.AA.), muestras repuestas sin coste por el TAC; Comité Técnico de Inspección; programa anual de muestreo y ensayo de los <b>centralizados</b> (EMA decide, EDQM ejecuta con la red OMCL).</div>
+<div class="card g"><h4>Conceptos transversales</h4>Reparto competencial <b>AEMPS ↔ CC.AA.</b> (quien ordena, quien inspecciona, quien supervisa la eficacia); el <b>EDQM</b> como dirección del Consejo de Europa que coordina la red OMCL; <span class="hl2">laguna terapéutica</span> como límite de la decisión de retirar; <b>niveles de impacto</b> del problema de suministro (0 a 4); engarce con el <b>Módulo 3 del CTD</b> y la <b>Parte 2</b> del expediente veterinario.</div>
+</div>
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Las <b>31 preguntas</b> que miden este tema, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se revela la correcta). Botón <b>↻ Reintentar</b> para repetir. La clave sale de la <b>plantilla definitiva oficial</b> de cada convocatoria y el <b>año va siempre visible</b>, para que detectes normativa modificada después.</p>
+<p class="legend">Calibración: las preguntas de <b>2025</b> (especialidad ya fusionada) pesan más que las de 2022–2024.</p>
+<h3>Eje ① · El TAC y sus obligaciones <span class="tag prior">5 preguntas</span></h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q51 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El titular de autorización de comercialización (TAC) de medicamentos deberá contar con una autorización como laboratorio TAC, siempre que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sea titular de más de una autorización de comercialización de medicamentos</button>
+<button onclick="qz(this)">B) Sólo sea titular de autorización de medicamentos comercializados en España</button>
+<button data-correct="1" onclick="qz(this)">C) Disponga de instalaciones de almacenamiento de medicamentos en España</button>
+<button onclick="qz(this)">D) Disponga de instalaciones de almacenamiento de medicamentos en terceros países</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Art. 37 RD 824/2010: el detonante es <b>almacenar</b> medicamentos en España, no el número de autorizaciones.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q51 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Para obtener la autorización de laboratorio titular de la autorización de comercialización, el solicitante NO deberá:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Especificar los medicamentos de los que sea titular</button>
+<button onclick="qz(this)">B) Especificar los medicamentos que vaya a almacenar</button>
+<button onclick="qz(this)">C) Disponer de locales y medios apropiados para el correcto almacenamiento y distribución de sus medicamentos</button>
+<button data-correct="1" onclick="qz(this)">D) Disponer de forma permanente y continuada de un director técnico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El laboratorio TAC necesita <b>técnico responsable</b>, no director técnico: esa es la trampa del enunciado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q81 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El titular de la autorización de comercialización de un medicamento comunicará de forma expresa a la AEMPS su comercialización efectiva como mínimo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Veinte días antes de efectuarse la comercialización</button>
+<button data-correct="1" onclick="qz(this)">B) Quince días antes de efectuarse la comercialización</button>
+<button onclick="qz(this)">C) Treinta días antes de efectuarse la comercialización</button>
+<button onclick="qz(this)">D) Sesenta días antes de efectuarse esa comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Comercialización efectiva: el modelo da el plazo exacto.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q79 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La autorización de comercialización de un medicamento podrá perder su validez si el titular no procede a la comercialización efectiva del mismo en un plazo de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un año</button>
+<button onclick="qz(this)">B) Dos años</button>
+<button data-correct="1" onclick="qz(this)">C) Tres años</button>
+<button onclick="qz(this)">D) Cinco años</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cláusula <i>sunset</i>: el modelo la desarrolla con su excepción por razón sanitaria.</div>
+</div>
+
+<h3>Eje ② · Garantías de abastecimiento <span class="tag prior">5 preguntas</span></h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Medicamentos Veterinarios &amp;middot; Q76 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los desabastecimientos de medicamentos veterinarios, cuál de las siguientes afirmaciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las entidades de distribución están obligadas a respetar el principio de continuidad en la prestación del servicio</button>
+<button data-correct="1" onclick="qz(this)">B) El responsable de la producción de un medicamento no tiene la obligación de respetar el principio de continuidad en la prestación del servicio pues esta le compete solo al titular de la autorización</button>
+<button onclick="qz(this)">C) Los establecimientos minoristas están obligadas a respetar el principio de continuidad en la prestación del servicio</button>
+<button onclick="qz(this)">D) El importador está obligado a respetar el principio de continuidad en la prestación del servicio</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El principio de continuidad alcanza a <b>producción, distribución, venta y dispensación</b>, no solo al TAC.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Medicamentos Veterinarios &amp;middot; Q84 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el desabastecimiento de los medicamentos veterinarios indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La comunicación de una sospecha de desabastecimiento es responsabilidad del titular de la autorización de comercialización</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización tiene la obligación de tener adecuadamente abastecido el mercado de todas las presentaciones autorizadas</button>
+<button onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios publica la información relativa a los desabastecimientos de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) El comercio paralelo tiene como objetivo la subsanación del desabastecimiento de medicamentos veterinarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El comercio paralelo <b>no</b> figura entre las actuaciones de la AEMPS frente al desabastecimiento.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Medicamentos Veterinarios &amp;middot; Q53 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De las siguientes funciones, indique cuál de ellas NO es competencia del Departamento de Medicamentos Veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Evaluar, autorizar, modificar, renovar, restringir, suspender o revocar la autorización de comercialización de los medicamentos veterinarios elaborados industrialmente</button>
+<button onclick="qz(this)">B) Autorizar medicamentos con autorización temporal de uso</button>
+<button onclick="qz(this)">C) Gestionar las autorizaciones excepcionales de uso por vacío terapéutico</button>
+<button data-correct="1" onclick="qz(this)">D) Gestionar los problemas de suministro de medicamentos en lo que corresponda a la Administración General del Estado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La gestión de los problemas de suministro no cuelga del Departamento de Medicamentos Veterinarios.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q82 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los desabastecimientos de medicamentos veterinarios, cuál de las siguientes afirmaciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los responsables de la producción de medicamentos veterinarios están obligados a respetar el principio de continuidad en la prestación del servicio</button>
+<button data-correct="1" onclick="qz(this)">B) El titular de la autorización, al no ser el fabricante, no tiene la obligación de respetar la continuidad del servicio</button>
+<button onclick="qz(this)">C) Es obligación del titular de la autorización de comercialización tener abastecido el mercado con su medicamento</button>
+<button onclick="qz(this)">D) El Gobierno, para asegurar el abastecimiento de medicamentos, podrá adoptar medidas especiales en relación con su fabricación, importación, distribución y dispensación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Problemas de suministro e iniciativas de la UE <span class="tag prior">5 preguntas</span></h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q83 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes actuaciones NO se considera una medida para evitar o minimizar el impacto de los problemas de suministro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Autorizaciones de comercialización excepcional de medicamentos</button>
+<button onclick="qz(this)">B) Importación de medicamentos extranjeros</button>
+<button data-correct="1" onclick="qz(this)">C) Requerimiento de planes de prevención a oficinas de farmacia, servicios de farmacia de hospitales y centros de salud</button>
+<button onclick="qz(this)">D) Paradas de exportación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Catálogo cerrado de actuaciones de la AEMPS: los planes de prevención se piden al <b>TAC</b>, no a las farmacias.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Medicamentos Veterinarios &amp;middot; Q117 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro de las acciones permitidas en una situación de desabastecimiento de un medicamento veterinario, la AEMPS NO puede:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Otorgar autorizaciones de comercialización excepcional, que supone la puesta en el mercado de un medicamento igual al autorizado en España, pero que esté acondicionado para otros países y, por ello, etiquetado en otro idioma</button>
+<button onclick="qz(this)">B) Otorgar autorizaciones de comercialización excepcional de medicamentos con caducidad inferior a seis meses en el momento de la distribución o bien con especificaciones ligeramente distintas a las registradas</button>
+<button onclick="qz(this)">C) Permitir la importación y gestión de medicamentos extranjeros no autorizados en España, pero legalmente autorizados en otros países</button>
+<button data-correct="1" onclick="qz(this)">D) Permitir la comercialización de medicamentos en fase de investigación todavía no autorizados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Comercialización excepcional y medicamentos extranjeros sí; medicamentos en investigación no.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 &amp;middot; Medicamentos Veterinarios &amp;middot; Q128 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La AEMPS puede limitar la salida del territorio nacional de medicamentos veterinarios en caso de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Problemas de suministro</button>
+<button onclick="qz(this)">B) Nunca. De acuerdo con las normas de libre mercado, una vez concedida la autorización de comercialización, la exportación de un medicamento no puede prohibirse</button>
+<button onclick="qz(this)">C) Cuando se reciba una notificación de reacción adversa grave</button>
+<button onclick="qz(this)">D) Durante la realización de inspecciones de Normas de Correcta Fabricación por parte de un organismo internacional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Paradas de exportación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 &amp;middot; Garant&amp;iacute;as (fusionada) &amp;middot; Q39 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Qué estructura utiliza la Agencia Europea de Medicamentos (EMA de sus siglas en inglés) para recibir información sobre posibles eventos que puedan derivar en situaciones de escasez durante una emergencia sanitaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Comité de Medicamentos de Uso Humano (CHMP) y Comité de Medicamentos Veterinarios (CVMP)</button>
+<button onclick="qz(this)">B) Grupo de Expertos en Productos Sanitarios (MDEG)</button>
+<button data-correct="1" onclick="qz(this)">C) La Red de Puntos Contactos Únicos (SPOC)</button>
+<button onclick="qz(this)">D) Las Autoridades Nacionales Competentes en materia de farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La red que asiste al GDEM/MSSG son los <b>puntos de contacto únicos</b> (SPOC).</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q109 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La notificación de envíos de medicamentos a otros estados miembros de la Unión Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es obligatoria para todos aquellos medicamentos en problema de suministro</button>
+<button onclick="qz(this)">B) Es obligatoria para todos aquellos medicamentos que no tienen alternativa terapéutica en España</button>
+<button data-correct="1" onclick="qz(this)">C) Es obligatoria para los medicamentos incluidos en el listado al que hace referencia la circular 2/2012 sobre notificación previa de envíos de medicamentos a otros estados miembros</button>
+<button onclick="qz(this)">D) Es obligatoria para los medicamentos incluidos en el listado al que hace referencia la circular 1/2015, sobre comercio exterior de medicamentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Investigación de defectos de calidad y acciones derivadas <span class="tag prior">10 preguntas</span></h3>
+<p class="legend">Es el eje más preguntado con diferencia, y casi siempre por el mismo sitio: <b>quién notifica, quién ordena y hasta dónde llega la retirada</b>. Obsérvese cómo 2022·Insp·103 y 2025·Garantías·101 son la misma pregunta con la trampa cambiada de opción.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 &amp;middot; Garant&amp;iacute;as (fusionada) &amp;middot; Q101 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la retirada de medicamentos por problemas de calidad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El titular de la autorización de comercialización deberá notificar inmediatamente a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) cualquier problema de calidad que pudiera llevar a la retirada del medicamento del mercado</button>
+<button onclick="qz(this)">B) La AEMPS ordenará la retirada del medicamento e informará de cualquier deficiencia de un medicamento a las autoridades competentes de las comunidades autónomas y a las autoridades sanitarias de todos los países donde se haya podido distribuir el lote o los lotes afectados</button>
+<button data-correct="1" onclick="qz(this)">C) El titular de la autorización de comercialización del medicamento afectado colaborará con las fuerzas y cuerpos de seguridad del Estado, que coordinarán la supervisión de la eficacia de la retirada</button>
+<button onclick="qz(this)">D) La AEMPS y las autoridades sanitarias competentes de las comunidades autónomas llevarán a cabo las inspecciones oportunas para investigar los problemas de calidad que hayan motivado una retirada del mercado del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reparto de papeles: el TAC notifica y colabora; <b>ordena la AEMPS</b>, que coordina con las CC.AA.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q103 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a las posibles retiradas de medicamentos por problemas de calidad, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El titular de la autorización de comercialización deberá notificar inmediatamente a la AEMPS cualquier problema de calidad que pudiera llevar a la retirada del medicamento del mercado</button>
+<button data-correct="1" onclick="qz(this)">B) El titular de la autorización de comercialización ordenará la retirada del medicamento e informará a la AEMPS de todos los países donde se haya podido distribuir el lote o los lotes afectados</button>
+<button onclick="qz(this)">C) El titular de la autorización de comercialización del medicamento afectado colaborará con la AEMPS, que coordinará con las comunidades autónomas la supervisión de la eficacia de la retirada</button>
+<button onclick="qz(this)">D) La AEMPS y las comunidades autónomas llevarán a cabo las inspecciones oportunas para investigar los problemas de calidad, en sus respectivos ámbitos de competencia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma trampa por el lado contrario: aquí la falsa es la que hace <i>ordenar</i> al titular.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q83 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Las retiradas de lotes de medicamentos del mercado por defectos de calidad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Serán realizadas por el fabricante del medicamento, en cuanto tenga conocimiento de algún defecto de calidad relevante</button>
+<button data-correct="1" onclick="qz(this)">B) Serán siempre ordenadas por la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">C) Podrán ser iniciadas por la autoridad sanitaria de la comunidad autónoma que, en visita de inspección, detecte un defecto de calidad en uno o varios lotes de medicamentos</button>
+<button onclick="qz(this)">D) Serán ordenadas por la Agencia Europea de Medicamentos, para el caso de medicamentos autorizados por procedimiento centralizado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La orden de retirada es siempre de la AEMPS, también en centralizados.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q102 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Para el caso de medicamentos no comercializados en España, su fabricante y/o importador, deberá notificar inmediatamente a la Agencia Española de Medicamentos y Productos Sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todas las detecciones de fuera de especificaciones por producto, con carácter anual</button>
+<button onclick="qz(this)">B) Todas las reclamaciones por producto, con carácter anual</button>
+<button onclick="qz(this)">C) Las retiradas del mercado que realice de sus medicamentos cuando identifique un problema de calidad en los mismos</button>
+<button data-correct="1" onclick="qz(this)">D) Cualquier problema de calidad que pudiera llevar a la retirada del medicamento del mercado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Medicamentos <b>no comercializados</b> en España: notifica el fabricante o importador.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Medicamentos Veterinarios &amp;middot; Q80 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las obligaciones de comunicación de un defecto de calidad de un medicamento centralizado, indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El titular de la autorización de fabricación está obligado a comunicar a las autoridades nacionales competentes cualquier defecto de calidad de un medicamento centralizado que origine una retirada del mercado</button>
+<button onclick="qz(this)">B) El titular de la autorización de comercialización de un medicamento centralizado debe comunicar a la Agencia Europea de Medicamentos cualquier prohibición impuesta por una autorizada nacional competente donde se haya comercializado dicho medicamento</button>
+<button onclick="qz(this)">C) El titular de la autorización de comercialización de un medicamento centralizado debe comunicar a la Agencia Europea de Medicamentos cualquier información que modifique su relación beneficio-riesgo</button>
+<button onclick="qz(this)">D) El titular de la autorización de comercialización de un medicamento centralizado debe comunicar la sospecha de defecto de calidad a las autoridades competentes nacionales donde este se comercialice</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">En centralizados la obligación frente a la EMA es del <b>TAC</b>, no del titular de la autorización de fabricación.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q52 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a las reclamaciones, defectos de calidad y retiradas, acorde a las normas de correcta fabricación, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El fabricante del medicamento debe informar de un defecto de calidad a todas las autoridades competentes concernidas en los casos en que el defecto de calidad puede conllevar una retirada del producto</button>
+<button onclick="qz(this)">B) El personal responsable de la gestión de reclamaciones deberá ser independiente de la organización de ventas y marketing, a menos que se justifique lo contrario</button>
+<button onclick="qz(this)">C) Debe estar disponible personal entrenado y recursos suficientes para la interacción con las autoridades competentes</button>
+<button data-correct="1" onclick="qz(this)">D) Si se descubre un defecto de calidad en un lote concreto, no será necesario comprobar otros lotes, para determinar si se han visto también afectados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Un defecto en un lote obliga a <b>evaluar los demás lotes</b> potencialmente afectados.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q107 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la Red de Alerta Rápida (RAN) para el Intercambio de información urgente sobre defectos de calidad y/o retiradas relacionadas con medicamentos, descrita en el “Compilation of Union procedures on inspections and exchange of information”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La Comisión Europea no forma parte de esta red</button>
+<button onclick="qz(this)">B) Está compuesta únicamente por las autoridades competentes del EEE</button>
+<button onclick="qz(this)">C) No están integradas en la red las autoridades competentes de los países con acuerdos de reconocimiento mutuo (MRA) con la UE</button>
+<button data-correct="1" onclick="qz(this)">D) Está integrada, entre otros, por las autoridades competentes del EEE, la Comisión Europea y las autoridades participantes en la PIC/S</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Composición de la RAN: EEE + Comisión + MRA + PIC/S + organizaciones internacionales.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Medicamentos Veterinarios &amp;middot; Q73 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes defectos de calidad se clasifica como de tipo I:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Etiquetado con indicación errónea de la caducidad</button>
+<button onclick="qz(this)">B) Una contaminación microbiana en un medicamento de administración oral</button>
+<button onclick="qz(this)">C) Una contaminación física por existencia de partículas en un medicamento de administración oral</button>
+<button data-correct="1" onclick="qz(this)">D) Etiquetado con indicación errónea de la concentración del medicamento con consecuencias médicas graves</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Clase 1 = riesgo potencialmente mortal; el error de <b>concentración</b> con consecuencias graves lo es.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 &amp;middot; Medicamentos Veterinarios &amp;middot; Q82 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué clase de notificación de alerta rápida debe enviarse a todos los contactos de la lista de notificación de alerta rápida, independientemente de que el lote se haya exportado o no a ese país:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) I</button>
+<button onclick="qz(this)">B) II</button>
+<button onclick="qz(this)">C) III</button>
+<button onclick="qz(this)">D) IV</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Solo la Clase I se envía a <b>todos</b> los contactos, se haya exportado el lote o no.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q119 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a la adopción de medidas cautelares, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una autoridad sanitaria podrá adoptar medidas cautelares siempre que exista o se sospeche razonablemente la existencia de un riesgo inminente y grave para la salud</button>
+<button data-correct="1" onclick="qz(this)">B) La adopción de medidas cautelares en los laboratorios farmacéuticos corresponde exclusivamente a la AEMPS</button>
+<button onclick="qz(this)">C) La duración de las medidas cautelares no excederá de lo que exija la situación de riesgo inminente y grave</button>
+<button onclick="qz(this)">D) La AEMPS deberá acordar la iniciación del procedimiento de suspensión o del procedimiento de revocación, pronunciándose sobre la confirmación, modificación o levantamiento de las mismas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las medidas cautelares no son monopolio de la AEMPS: también las CC.AA.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q77 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes defectos de calidad se clasifica como de tipo II:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Una contaminación microbiana en un medicamento estéril no inyectable y no de uso oftálmico que puede tener consecuencias nocivas para el animal</button>
+<button onclick="qz(this)">B) Una contaminación microbiana en un medicamento inyectable</button>
+<button onclick="qz(this)">C) Una contaminación microbiana en un medicamento estéril de uso oftálmico</button>
+<button onclick="qz(this)">D) Cuando la información del etiquetado y el contenido real corresponden a medicamentos diferentes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Toma de muestras y campaña de control <span class="tag prior">6 preguntas</span></h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q107 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La toma de muestras de medicamentos por las autoridades sanitarias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se realizará por duplicado, dejando una muestra precintada en el establecimiento inspeccionado</button>
+<button data-correct="1" onclick="qz(this)">B) Se realizará por triplicado, dejando un ejemplar en poder del inspeccionado, y los otros dos ejemplares retirados por el inspector</button>
+<button onclick="qz(this)">C) Será siempre de medicamentos, acompañados de las muestras de los principios activos que formen parte de su composición</button>
+<button onclick="qz(this)">D) La recogida de principios activos se realizará siempre en envases opacos y sin identificación de contenido</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres ejemplares: uno al inspeccionado (contradictorio), dos al inspector.</div>
+</div>
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 extr. &amp;middot; Qu&amp;iacute;mica y Tecnolog&amp;iacute;a &amp;middot; Q92 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La red europea de laboratorios oficiales de control de medicamentos participa en el programa anual de control de calidad de medicamentos autorizados por procedimiento centralizado. ¿Qué organismo decide los medicamentos a incluir en dicho programa?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) EDQM, Dirección Europea para la Calidad de Medicamentos y Cuidado de la Salud</button>
+<button data-correct="1" onclick="qz(this)">B) EMA, Agencia Europea de Medicamentos</button>
+<button onclick="qz(this)">C) OMS, Organización Mundial de la Salud</button>
+<button onclick="qz(this)">D) Un Estado miembro de la Unión Europea que cambia cada año</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Programa anual de los centralizados: decide la <b>EMA</b>; el EDQM lo ejecuta en su nombre con la red OMCL.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 &amp;middot; Parte com&amp;uacute;n &amp;middot; Q26 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La Dirección Europea de la Calidad del Medicamento y la Asistencia Sanitaria (EDQM) es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La dirección del Parlamento Europeo que desarrolla la legislación sobre los medicamentos en la Unión Europea</button>
+<button onclick="qz(this)">B) La dirección del Consejo Europeo responsable de regular la fabricación, comercialización y distribución de los medicamentos y productos sanitarios en la Unión Europea</button>
+<button data-correct="1" onclick="qz(this)">C) La dirección del Consejo de Europa que coordina la red de Laboratorios Oficiales de Control de Medicamentos (OMCL), que verifican de forma independiente la calidad de los medicamentos de uso humano y veterinarios disponibles en el mercado</button>
+<button onclick="qz(this)">D) La dirección de la Comisión Europea que desarrolla la legislación de los productos sanitarios en la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta de parte común repetida en las ocho áreas: el EDQM es del <b>Consejo de Europa</b> y coordina la red OMCL.</div>
+</div>
+<h3>Conceptos transversales <span class="tag sec">1 pregunta</span></h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 &amp;middot; Inspecci&amp;oacute;n y Control &amp;middot; Q41 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con el artículo 7 del Real Decreto 1275/2011, de 16 de septiembre, por el que se crea la Agencia estatal "Agencia Española de Medicamentos y Productos Sanitarios" y se aprueba su Estatuto, NO es competencia de la Agencia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Promover la existencia, pervivencia o rehabilitación de medicamentos de uso humano, veterinario y productos sanitarios por causa de interés sanitario o de elevado interés terapéutico</button>
+<button data-correct="1" onclick="qz(this)">B) Autorizar la publicidad de medicamentos de uso humano, de acuerdo con los requisitos establecidos en el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios</button>
+<button onclick="qz(this)">C) Ejercer las funciones correspondientes a los Laboratorios Oficiales de Control de Medicamentos</button>
+<button onclick="qz(this)">D) Evaluar y gestionar los riesgos derivados de problemas de calidad de los medicamentos autorizados en España</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres de las cuatro opciones son materia de este tema: pervivencia de medicamentos, funciones de LOC y riesgos por problemas de calidad.</div>
+</div>
+<h2 class="sec">3 · Lo que se ha visto y queda fuera del ámbito</h2>
+<p>El barrido por términos del título devuelve mucho ruido: palabras como <i>suministro</i>, <i>alerta</i>, <i>muestreo</i>, <i>retirada</i> o <i>titular de la autorización</i> aparecen en materias que nada tienen que ver con este tema. Este listado es la prueba de que se han leído y de por qué se descartan; sirve para <b>no repetir el barrido</b> en la siguiente revisión.</p>
+<table>
+<tr><th style="width:24%">Grupo de candidatas</th><th style="width:30%">Ejemplos (código)</th><th>Motivo del descarte</th></tr>
+<tr><td><b>Farmacovigilancia del TAC</b></td><td>2023·FV·57; 2022·Insp·119; 2024·Insp·94; 2024·Insp·120; 2025·Garantías·82 y 83; 2025·Garantías·88; 2022A·FV·64/66/67/68; 2023·Insp·117/119</td><td>El emparejador las trae por «titular de la autorización de comercialización», pero miden obligaciones de <b>farmacovigilancia</b> (RD 577/2013, PSMF, Eudravigilance, IPS, inspecciones de FV): temas 57–63, con desarrollo normativo propio. El modelo de este tema lo dice expresamente.</td></tr>
+<tr><td><b>Comercio paralelo y comercio exterior</b></td><td>2023·MedVet·70; 2024·MedVet·69; 2022·MedVet·127; 2022A·MedVet·52; 2022·Insp·76; 2022A·MedVet·77</td><td>El comercio paralelo aparece como <i>opción falsa</i> en una pregunta de desabastecimiento (2022·MedVet·84), pero su régimen —quién puede exportar, etiquetado, autorización de distribuidor paralelo— es materia de <b>distribución y comercio exterior</b> (tema 75 y RD 1785/2000 / Circular 1/2025). Aquí solo entra la <b>parada de exportación</b> como medida frente al desabastecimiento.</td></tr>
+<tr><td><b>Red OMCL: estructura y actividades</b></td><td>2024·Quim·96; 2023·Quim·90; 2023·MedBio·110; 2022·MedBio·111; 2022A·Quim·99; 2023·Insp·27; </td><td>El <b>Tema 54</b> se titula precisamente «Red Europea de Laboratorios Oficiales de Control… principales actividades… programas de control». Quién creó la red, quién hace de secretaría, sus áreas de contribución y su régimen ISO 17025 son de ese tema. Aquí se conserva solo lo que es <b>campaña de control</b>: quién decide el programa anual de los centralizados y qué es el EDQM.</td></tr>
+<tr><td><b>Toma de muestras en fabricación (NCF)</b></td><td>2023·Insp·59; 2022A·Insp·58; 2024·Insp·66; 2023·Insp·65; 2023·Insp·67</td><td>Muestreo de <b>materiales de partida y de acondicionamiento</b>, muestras de referencia y retención del Anexo 19/21, validación de limpieza: son normas de correcta fabricación (temas 69, 72 y 73), no la toma de muestras <b>reglamentaria por la autoridad</b> del RD 824/2010.</td></tr>
+<tr><td><b>Alertas de otros sectores</b></td><td>2022·Insp·102 y 2023·Insp·105 (SEAT/drogas); 2023·EvalSust·66 (SIRIPQ); 2022·ProdSan·93/110, 2024·ProdSan·111 (cosméticos); 2023·Insp·103 (UNODC)</td><td>Redes de alerta que no son la de defectos de calidad de medicamentos: alerta temprana sobre drogas (tema 78), productos químicos (tema 97), cosméticos (tema 99).</td></tr>
+<tr><td><b>Disponibilidad en situaciones especiales</b></td><td>2023·EvalCli·77; 2024·EvalCli·77; 2024·Insp·84; 2025·Garantías·56; </td><td>El RD 1015/2009 se estudia en el <b>tema 28</b>. Aquí solo se usa como <i>instrumento</i> frente al desabastecimiento (importación de medicamentos extranjeros por la aplicación de Medicamentos en Situaciones Especiales), y así se resuelve en el EJ4 de 2024.</td></tr>
+<tr><td><b>Liberación oficial de lotes (OCABR)</b></td><td>2022·MedBio·110; 2023·MedBio·109; 2025·Garantías·80</td><td>Control <b>previo</b> a la comercialización de biológicos (temas 54 y 65). Este tema se ocupa del control del medicamento <b>ya comercializado</b>.</td></tr>
+<tr><td><b>Falsificados</b></td><td>2023·Quim·101; 2022A·Insp·78; </td><td>Definición de medicamento falsificado y prevención de su entrada en la cadena legal: <b>tema 76</b>. Un falsificado no es un defecto de calidad involuntario, que es de lo que trata este tema.</td></tr>
+<tr><td><b>Distribución mayorista y laboratorios</b></td><td>2023·Insp·76; 2023·Insp·80; 2024·Insp·76; 2024·MedVet·71; ; ; 2022A·Insp·129; </td><td>Autorización y funcionamiento de entidades de distribución, BPD y director técnico: temas 68 y 75. Se conserva solo , cuyas cuatro opciones son <b>obligaciones de abastecimiento</b> (existencias mínimas, plan de retirada, guardias).</td></tr>
+<tr><td><b>Muestreo estadístico / analítico y otros falsos amigos</b></td><td>2023·EvalCli·89 (ICH E11); 2023·Quim·81/83; 2023·FV·104; 2022·MedVet·99 (PNIR); Ley 9/2017 («contratos de <i>suministro</i>», Q15/16/19/21 de todas las áreas); AESAN («<i>alerta</i>», Q41–43)</td><td>Homonimia pura. <i>Muestreo</i> farmacocinético o de estabilidad, <i>muestreo</i> de residuos en producción primaria (PNIR, con su propio análisis contradictorio en materia alimentaria), <i>suministro</i> como contrato público y <i>alerta</i> alimentaria no son este tema.</td></tr>
+<tr><td><b>Procedimiento de autorización y renovación</b></td><td>2024·Insp·81; ; 2022A·Insp·115</td><td>Validez y renovación de la autorización, calendarios del reconocimiento mutuo y variaciones urgentes son temas de procedimiento de autorización. Se conserva únicamente 2022·Insp·79, porque la pérdida de validez por <b>no comercializar</b> es la cara negativa de la obligación de abastecer.</td></tr>
+</table>
+<div class="note"><b>Dos decisiones discutibles, explicadas.</b> (1) <b>2022·Insp·26</b> («el EDQM es…») es pregunta de <b>parte común</b>, repetida idéntica en las ocho áreas de 2022; se conserva porque su opción correcta describe justamente la red que ejecuta la campaña de control del mercado, pero su desarrollo pertenece al tema 54. (2) <b>2022·Insp·51</b> y <b>2022A·Insp·51</b> (laboratorio TAC) rozan el tema 68 (autorización de laboratorios); se conservan porque lo que miden es una <b>obligación del titular</b>, que es literalmente el primer apartado del título.</div>
+<h2 class="sec">4 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El área de Inspección y Control tiene <b>tres casos prácticos</b> disponibles (2022, 2023 y 2024; el EJ4 de la convocatoria 2025 aún no se ha celebrado/publicado). Los EJ4 son casos <b>integrados</b>: el tema ocupa solo algunas sub-preguntas y el resto pertenece a otros temas. Este es el reparto.</p>
+<table>
+<tr><th style="width:12%">Caso</th><th style="width:36%">Sub-preguntas del Tema 77</th><th>Sub-preguntas de otros temas (se listan, no se resuelven)</th></tr>
+<tr><td><b>2022 · Insp.</b><br/>Alerta francesa por partículas visibles en un inyectable estupefaciente</td><td><b>P1</b> (¿afecta a los lotes españoles?), <b>P2</b> (¿procede retirar?), <b>P8</b> (requisitos que el TAC debe verificar del fabricante)</td><td>P3 y P4 clasificación de deficiencias NCF y acciones correctoras (temas 68–70); P5, P6 y P10 estupefacientes: autorización de fabricación de la sustancia, adquisición y destrucción (tema 78); P7 envío intracomunitario (comercio exterior); P9 flujo de notificación de reacciones adversas (temas 57–63)</td></tr>
+<tr><td><b>2023 · Insp.</b><br/>Inspección de BPC a un centro de investigación</td><td><span class="tag desc">Ninguna</span> El caso es íntegramente de <b>buena práctica clínica</b>: clasificación de deficiencias de BPC, repercusiones, CAPA y actuaciones de las autoridades sobre un ensayo clínico.</td><td>P1 a P5: inspección de BPC y ensayos clínicos (temas 19–20 y 36)</td></tr>
+<tr><td><b>2024 · Insp.</b><br/>Fallo de simulación aséptica + problema de suministro de un inyectable psicótropo</td><td><b>P1</b> (parcial: acciones inmediatas de contención y notificación), <b>P3</b> (clase de retirada y alerta rápida), <b>P4</b> (nivel de impacto del problema de suministro), <b>P5</b> (quién abastece y qué acciones), <b>P6</b> (medicamento extranjero), <b>P7</b> (mecanismo de solidaridad de la UE)</td><td>P1 y P2 (parte técnica): investigación de causa raíz del APS y requisitos para reanudar la línea (tema 70); P8 y P9 competencia inspectora, autorización de fabricación, certificado NCF y EudraGMDP (tema 68); P10 psicotrópicos (tema 78)</td></tr>
+</table>
+<div class="note"><b>La lectura que deja este reparto.</b> El caso de 2024 es, con diferencia, el más importante para este tema: es el único EJ4 que combina <b>defecto de calidad</b> y <b>problema de suministro</b> en el mismo supuesto y obliga a manejar las dos mitades del título a la vez, incluida la tensión entre retirar y no dejar al mercado sin medicamento. Si has de elegir por dónde empezar, empieza por ahí.</div>
+<h2 class="sec">5 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas breves y razonadas, como pide el enunciado, con su <b>fundamento normativo al pie</b>. Se citan las normas y guías por su nombre, sin número de artículo ni fecha de promulgación.</p>
+<div class="case-head">
+<h3>Caso 2024 · Inspección y control de medicamentos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+<b>VITAEON, S.A.</b>, TAC de <i>Anxioclin 20 mg polvo y disolvente para solución inyectable</i> (uso hospitalario, psicótropo, autorizado por reconocimiento mutuo), notifica a la AEMPS un <b>fallo en la última simulación del proceso aséptico</b> del fabricante <b>Neuropharmex, S.A.</b> (España): 2 unidades contaminadas de 8.500 viales llenados; la última simulación satisfactoria fue de agosto de 2024. Afecta a <b>4 lotes</b>: dos distribuidos en <b>España, Francia e Italia</b> y dos pendientes de liberación. En paralelo notifica un <b>problema de suministro</b>: retraso previsto de <b>4 meses</b>. Es el <b>único medicamento autorizado en España indicado durante la preparación y el desarrollo del parto</b>, aunque existen otros tratamientos para las demás indicaciones. Hay <b>1.500 unidades</b> en stock no afectadas (rotura prevista en 2 meses), <b>300 unidades</b> acondicionadas en alemán y <b>60</b> con 5 meses de caducidad. El servicio de Medicamentos en Situaciones Especiales localiza <b>80 unidades</b> de un medicamento similar registrado en Polonia, no autorizado en España. Un almacén mayorista notifica la <b>exportación de 150 unidades con destino a UK</b>.
+</div>
+<div class="ans">
+<h4>P1 · Cuatro acciones inmediatas del fabricante tras detectar las unidades contaminadas</h4>
+<p>Una sola unidad contaminada convierte la simulación del proceso aséptico en <b>fallida</b>, porque el objetivo es el crecimiento cero. Las cuatro acciones inmediatas del fabricante son:</p>
+<ol>
+<li><b>Cuarentena y bloqueo.</b> Poner en cuarentena todo lo fabricado en la línea después del fallo de la simulación, hasta su resolución satisfactoria. Los dos lotes pendientes no se certifican ni se liberan: permanecen en la planta con garantías físicas o electrónicas que impidan su paso a existencias vendibles, y entran en el alcance de la investigación.</li>
+<li><b>Investigación de la causa raíz.</b> Abrir la investigación de la causa o causas raíz más probables e identificar a nivel de especie los microorganismos aislados en las dos unidades, para orientar la fuente probable del contaminante. La línea no vuelve a producir hasta completar con éxito la revalidación.</li>
+<li><b>Revisión retrospectiva de lotes.</b> Revisar sin demora todos los registros de producción aséptica desde la última simulación satisfactoria —agosto de 2024, unos seis meses de producción— con una evaluación del riesgo de incumplimiento de la esterilidad de los lotes fabricados en ese intervalo, incluidos los dos ya distribuidos en España, Francia e Italia.</li>
+<li><b>Notificación del defecto.</b> Informar a tiempo al titular de la autorización de comercialización y a todas las autoridades competentes concernidas, porque el defecto puede conllevar una retirada y una restricción anormal del suministro. El titular, o el fabricante, lo notifica de inmediato a la AEMPS por el sistema electrónico establecido, con la distribución de los lotes afectados. La persona cualificada que certificó los lotes recibe comunicación formal de la investigación y de las medidas de minimización del riesgo.</li>
+</ol>
+<p>El fabricante deja preparado su sistema de retirada rápida para ejecutarla si la AEMPS la ordena. Si la investigación apunta a un operario, limita su actividad aséptica hasta que vuelva a estar formado y recualificado.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación (NCF), Anexo 1 (fabricación de medicamentos estériles), régimen de la simulación del proceso aséptico fallida e identificación de los microorganismos aislados; Anexo 16 (certificación por la persona cualificada y liberación de lotes: cuarentena y garantías frente al paso a existencias vendibles); Parte I, capítulo 8 (información del defecto al titular, a las autoridades concernidas y a la persona cualificada) · Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (sistema de retirada rápida y notificación de los problemas de calidad).</div>
+</div>
+<div class="ans">
+<h4>P3 · Clase de la retirada y notificación por el sistema de alerta rápida</h4>
+<p><b>Clasificación: Clase I.</b> Un medicamento inyectable cuya esterilidad no puede asegurarse plantea un problema <b>potencialmente mortal</b>, que es la definición de la Clase I. En consecuencia, la retirada debe extenderse hasta el <b>nivel de paciente/usuario</b> y cubrir a todos los agentes de la red de distribución del producto (mayoristas, servicios de farmacia hospitalarios y clínicas), con el alcance que permita la distribución real del lote.</p>
+<p><b>Sí procede notificación por el sistema de alerta rápida (RAS)</b>, y además en su modalidad más amplia: la alerta de Clase I debe enviarse a <b>todos los contactos</b> de la lista de notificación, <b>con independencia de que el lote se haya exportado o no a ese país</b>. La transmisión debe ser concurrente con la actuación nacional y, en todo caso, dentro de las <b>24 horas</b> desde la notificación nacional.</p>
+<p><b>Destinatarios (Red de Alerta Rápida, RAN):</b> autoridades competentes del Espacio Económico Europeo, países en vías de adhesión, países con acuerdo de reconocimiento mutuo, autoridades participantes en el PIC/S, la Comisión Europea, la Agencia Europea de Medicamentos y organizaciones internacionales (Consejo de Europa/EDQM y OMS). Francia e Italia, donde se distribuyeron dos lotes, quedan cubiertas por esa red.</p>
+<div class="fund"><b>Fundamento:</b> <i>Compilation of Union Procedures</i> de la EMA, procedimiento de alertas rápidas derivadas de defectos de calidad (clasificación en Clases I, II y III, alcance de la retirada, composición de la RAN y plazo de 24 horas).</div>
+</div>
+<div class="ans">
+<h4>P4 · Nivel de impacto del problema de suministro</h4>
+<p><b>Impacto mayor, nivel 4 (desabastecimiento temporal), con laguna terapéutica en una indicación.</b> La justificación es doble:</p>
+<ul>
+<li>El medicamento es el <b>único autorizado en España</b> para su uso durante la preparación y el desarrollo del parto: para esa indicación <b>no hay alternativa terapéutica</b>, que es exactamente la definición de laguna terapéutica y sitúa el impacto en el escalón mayor (niveles 3 y 4).</li>
+<li>Se prevé un periodo efectivo <b>sin unidades</b>: la rotura de stock llega en dos meses y el retraso de fabricación es de cuatro; las 300 unidades en alemán, las 60 próximas a caducar y las 80 polacas se declaran insuficientes. Eso lo lleva al <b>nivel 4</b>.</li>
+</ul>
+<p>Convendría matizar en la respuesta que <b>para el resto de indicaciones</b> (ansiedad aguda, sedación de urgencia, alcoholismo) existen otros tratamientos disponibles, de modo que el impacto sería menor: la clasificación de nivel 4 se sostiene por la indicación obstétrica.</p>
+<div class="fund"><b>Fundamento:</b> AEMPS — Problemas de suministro de medicamentos (glosario de niveles de impacto 0 a 4 y definición de laguna terapéutica).</div>
+</div>
+<div class="ans">
+<h4>P5 · Quién debe mantener abastecido el mercado, responsabilidades y cuatro acciones</h4>
+<p><b>Responsable: el titular de la autorización de comercialización, VITAEON.</b> Debe tener abastecido el mercado de modo adecuado y continuado, y solo puede suspender el abastecimiento en casos excepcionales justificados y con autorización de la AEMPS. Informa a la Agencia de las restricciones anormales de suministro en cuanto las detecta y, cuando la falta tiene impacto asistencial, colabora en las medidas para paliarla. Frente a las farmacias, la garantía de abastecimiento la comparte con los almacenes mayoristas, dentro de los límites de la responsabilidad de cada uno.</p>
+<p>Reparto de responsabilidades:</p>
+<ul>
+<li><b>Titular.</b> Notifica, aporta previsiones, ejecuta las medidas acordadas con la Agencia y tramita la variación que añade el fabricante alternativo.</li>
+<li><b>Fabricante.</b> Queda sujeto, como todo responsable de la producción, al principio de continuidad en la prestación del servicio.</li>
+<li><b>Entidades de distribución.</b> Su función prioritaria y esencial es abastecer a las oficinas y servicios de farmacia: mantienen existencias mínimas, cumplen plazos de entrega y una frecuencia mínima de repartos, y disponen de un plan de emergencia para ejecutar cualquier retirada. Su director técnico farmacéutico controla la ejecución urgente de las retiradas y sirve de interlocutor con las autoridades.</li>
+<li><b>AEMPS.</b> Gestiona el problema, autoriza las medidas excepcionales y publica la situación y sus actuaciones en el Centro de Información online de Medicamentos (CIMA). Como el medicamento es el único registrado para una indicación y su falta genera una laguna terapéutica, adopta con las comunidades autónomas las medidas necesarias y puede limitar su salida del territorio nacional.</li>
+</ul>
+<p>Cuatro acciones para reducir el impacto:</p>
+<ol>
+<li><b>Comercialización excepcional.</b> Las 300 unidades acondicionadas para el mercado alemán, etiquetadas en otro idioma, y las 60 unidades con caducidad inferior a seis meses.</li>
+<li><b>Medicamento extranjero.</b> Las 80 unidades registradas en Polonia, importadas por la vía de medicamentos en situaciones especiales.</li>
+<li><b>Distribución controlada.</b> El titular suministra un número máximo de unidades por entidad solicitante, priorizando los centros con atención obstétrica.</li>
+<li><b>Parada de exportación.</b> Las 150 unidades con destino al Reino Unido se destinan al mercado español. El Reino Unido es tercer país, así que el mayorista ha presentado la notificación previa de exportación al Departamento de Inspección y Control de Medicamentos, con al menos tres días hábiles de antelación, y ese plazo permite a la Agencia detener la salida.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (obligación de abastecimiento y principio de continuidad) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (restricciones anormales de suministro y colaboración con la Agencia) · Real Decreto 782/2013, sobre distribución de medicamentos de uso humano (garantía de abastecimiento, función prioritaria y esencial, existencias mínimas, plazos de entrega, plan de emergencia, director técnico farmacéutico y limitación de la salida del territorio) · Circular 1/2025 de la AEMPS sobre comercio exterior de medicamentos (tercer país y notificación previa de la exportación) · AEMPS, Problemas de suministro de medicamentos (catálogo de actuaciones y publicación en CIMA).</div>
+</div>
+<div class="ans">
+<h4>P6 · Trámites para la adquisición del producto extranjero</h4>
+<ol>
+<li><b>Vía aplicable.</b> La AEMPS puede autorizar con carácter excepcional el acceso a medicamentos no autorizados en España cuando aquí no existe uno de igual composición ni una alternativa adecuada. Si el motivo es el desabastecimiento de la alternativa autorizada, como en el caso, puede autorizar la importación sin exigir la documentación clínica ordinaria.</li>
+<li><b>Solicitud de acceso.</b> Se presenta a la Agencia a través de las consejerías de sanidad o los centros que designen, o de la dirección del centro hospitalario, con el número de envases requeridos. En la vía ordinaria se acompaña además de la prescripción con un informe clínico que motive la necesidad y la duración estimada.</li>
+<li><b>Protocolo de utilización.</b> Si se prevé la necesidad para una subpoblación significativa de pacientes, plausible en la indicación obstétrica, la Agencia puede elaborar un protocolo. Los centros piden entonces la cantidad necesaria indicando que el paciente se ajusta a él, sin autorización individual.</li>
+<li><b>Autorización de importación.</b> La emite la AEMPS por vía electrónica en la aplicación de Medicamentos en Situaciones Especiales. La solicita y realiza el titular, su representante local, un laboratorio farmacéutico, un centro sanitario o una entidad de distribución autorizada para distribuir medicamentos sin autorización en el Espacio Económico Europeo. Vale un año, admite varios despachos y los lotes no se someten a recontrol.</li>
+<li><b>Control por ser psicótropo.</b> Aunque procede de otro Estado miembro, su entrada exige autorización previa de la autoridad sanitaria y control por los servicios de aduanas, y se somete a control sanitario sistemático en frontera.</li>
+<li><b>Consentimiento informado.</b> Es imprescindible antes de administrar el medicamento, pero no forma parte de la solicitud. La Agencia pone los protocolos y la información de las autorizaciones individuales a disposición de las comunidades autónomas.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1015/2009, por el que se regula la disponibilidad de medicamentos en situaciones especiales (acceso a medicamentos no autorizados en España, solicitud individualizada, protocolo de utilización y actuaciones de la Agencia) · Circular 1/2025 de la AEMPS sobre comercio exterior de medicamentos (aplicación de situaciones especiales, solicitantes, validez anual y exención de recontrol) · Real Decreto 1573/1993, por el que se somete a ciertas restricciones la circulación de los productos psicotrópicos y estupefacientes, y Orden SPI/2136/2011, de control sanitario de productos de comercio exterior (psicótropos también en tráfico intracomunitario).</div>
+</div>
+<div class="ans">
+<h4>P7 · Mecanismo Voluntario de Solidaridad de la UE: a quién se dirige y si procede</h4>
+<p><b>Grupo europeo:</b> la solicitud se dirige al <b>Grupo Director Ejecutivo sobre Escasez y Seguridad de los Medicamentos (GDEM, en inglés MSSG)</b>, creado dentro de la Agencia Europea de Medicamentos por el Reglamento que refuerza su papel en la preparación y gestión de crisis. Es el MSSG quien puede poner en marcha el mecanismo de solidaridad para que un Estado miembro pida apoyo y reciba unidades de otros. El cauce operativo es la <b>red de puntos de contacto únicos (SPOC)</b> de las autoridades nacionales.</p>
+<p><b>¿Se cumplen los requisitos?</b> El mecanismo se activa ante problemas de suministro que cumplan requisitos de <b>criticidad</b>. A favor: el medicamento carece de alternativa autorizada en España para la indicación obstétrica (laguna terapéutica), el desabastecimiento previsto es de meses y las unidades localizadas —300 en alemán, 60 próximas a caducar y 80 polacas— se declaran insuficientes. En contra: el propio enunciado sitúa el caso <b>antes del escalado europeo</b>, con la AEMPS aún desplegando medidas nacionales, y para el resto de indicaciones sí hay tratamientos disponibles.</p>
+<p><b>Conclusión razonada:</b> la solicitud es defendible por la criticidad de la indicación sin alternativa, pero procede <b>solo si las medidas nacionales resultan insuficientes</b> para cubrir la demanda durante los cuatro meses; conviene decirlo así en el examen, condicionando la activación al agotamiento de las medidas propias.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2022/123, sobre el papel reforzado de la Agencia Europea de Medicamentos en la preparación y gestión de crisis (creación del GDEM y red de puntos de contacto únicos) · AEMPS — Problemas de suministro de medicamentos (mecanismo de solidaridad europeo activado por el MSSG y requisitos de criticidad).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 · Inspección y control de medicamentos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado">
+<div class="etit">Extracto del enunciado</div>
+  Francia emite por el <b>sistema de alerta rápida (RAS)</b> una alerta de calidad de un medicamento <b>estupefaciente</b>, 100 mL solución inyectable, por <b>partículas visibles</b> (500–700 µm, detectables a simple vista) en viales de varios lotes comercializados en Francia. El defecto <b>podría afectar a dos lotes</b> comercializados y distribuidos en España, <b>fabricados con el mismo granel</b> que los lotes franceses. En España <b>no se han detectado partículas ni recibido reclamaciones</b>. La ausencia del medicamento <b>generaría laguna terapéutica</b>: es el único autorizado a nivel nacional con ese principio activo en solución inyectable y no hay unidades libres del riesgo. El único fabricante para toda Europa está en España, autorizado como laboratorio fabricante e importador con certificado de NCF para estériles de preparación aséptica. El <b>TAC está ubicado en Bélgica</b> y ha recibido comunicaciones de reacciones adversas posiblemente relacionadas con el defecto.
+</div>
+<div class="ans">
+<h4>P1 · ¿Pueden estar afectados los lotes distribuidos en España?</h4>
+<p><b>Sí, deben presumirse afectados.</b> El nexo es el <b>granel común</b>: los dos lotes españoles proceden del mismo granel que los lotes franceses en los que se detectaron partículas, y de un mismo lote a granel pueden originarse varios lotes de producto terminado que comparten historia de fabricación. Si el origen de las partículas está en el proceso de fabricación, como indica la compañía, la causa raíz potencial es común a todo lo producido a partir de ese granel.</p>
+<p>Los datos negativos del mercado español carecen de valor probatorio. Que no se hayan detectado partículas ni recibido reclamaciones en España <b>no acredita la ausencia del defecto</b>, y menos cuando la inspección ha demostrado que el control que debía detectarlo, la inspección visual, carecía de procedimiento, de límites de rechazo y de operarios cualificados de forma documentada.</p>
+<p>La extensión del defecto se determina con datos:</p>
+<ul>
+<li>comprobar o ensayar las <b>muestras de referencia y de retención</b> de los lotes;</li>
+<li>revisar el registro de producción del lote, el registro de su certificación y los registros de distribución;</li>
+<li>extender la evaluación a los demás lotes del mismo producto, y en su caso de otros productos, que puedan contener partes del lote defectuoso o verse afectados por la misma causa.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 8 (determinación del alcance del defecto, comprobación de otros lotes y evaluación del riesgo por su gravedad y alcance) y Anexo 16 (varios lotes de producto terminado originados a partir del mismo lote a granel); Compilación de Procedimientos de la Unión, procedimiento de gestión de alertas rápidas derivadas de defectos de calidad (evaluación de otros lotes del mismo producto o de otros productos que puedan estar afectados por el mismo defecto).</div>
+</div>
+<div class="ans">
+<h4>P2 · ¿Deberían retirarse los lotes distribuidos en España?</h4>
+<p>La decisión se adopta por <b>evaluación del riesgo</b>: ha de ser oportuna y proporcionada al nivel de riesgo, y ha de pesar el impacto que la retirada tendría sobre la disponibilidad del medicamento para los pacientes, impacto que se notifica a las autoridades competentes. Aquí los dos riesgos apuntan en sentidos opuestos:</p>
+<ul>
+<li><b>A favor de retirar:</b> se trata de un inyectable de cien mililitros con partículas visibles a simple vista, de 500 a 700 µm, un defecto que compromete un atributo crítico de una forma parenteral, que la propia empresa reconoce como riesgo para la salud y del que ya constan reacciones adversas comunicadas.</li>
+<li><b>En contra de una retirada inmediata:</b> es el único medicamento autorizado en España con ese principio activo en solución inyectable y no hay unidades libres del riesgo, de modo que su retirada abriría una <b>laguna terapéutica</b> de gran impacto asistencial.</li>
+</ul>
+<p>El procedimiento de la Unión plantea la disyuntiva en esos mismos términos: si el problema justifica la retirada aunque deje a los pacientes sin el medicamento, si hay existencias de reemplazo libres del defecto y si el riesgo sería mayor sin el producto que con los envases defectuosos en el mercado. La detectabilidad a simple vista pesa poco, porque profesionales y pacientes llegan a usar productos defectuosos aun cuando el defecto es evidente.</p>
+<p><b>Respuesta razonada:</b> medidas cautelares inmediatas y retirada coordinada con la cobertura de la laguna terapéutica.</p>
+<ol>
+<li><b>Medidas inmediatas:</b> cuarentena preventiva e interina de las unidades en el canal, prevista para cuando falta información para decidir; cese del suministro de unidades adicionales de los lotes afectados; inspección de envases para separar los defectuosos; y comunicación a los profesionales sanitarios con instrucción de inspección visual del vial antes de administrar.</li>
+<li><b>Suministro alternativo:</b> las actuaciones frente a la laguna terapéutica de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), es decir, comercialización excepcional, importación de medicamento extranjero por la vía de medicamentos en situaciones especiales o distribución controlada por el titular.</li>
+<li><b>Retirada:</b> se ejecuta en cuanto el suministro alternativo cubre a los pacientes, o antes si la evaluación confirma un riesgo superior al de la falta del medicamento. La ordena la AEMPS, que informa a las comunidades autónomas y a las autoridades de todos los países donde se hayan distribuido los lotes y coordina con las comunidades autónomas la supervisión de su eficacia. Se clasifica según el procedimiento de la Unión, y en los defectos de alto riesgo alcanza el nivel de paciente o usuario.</li>
+<li><b>Envases recuperados:</b> el mayorista verifica la autenticidad del identificador único de los medicamentos que le devuelven otros mayoristas o los dispensadores, y lo desactiva en los que no puedan reintegrarse a las existencias vendibles y en los destinados a destrucción, de modo que ningún envase retirado reaparezca como auténtico.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 8 (decisiones oportunas y proporcionadas, medidas de minimización del riesgo durante la investigación, impacto de la retirada sobre la disponibilidad y su notificación) y Anexo 1 (envases de pequeño volumen, hasta cien mililitros); Compilación de Procedimientos de la Unión, procedimiento de gestión de alertas rápidas derivadas de defectos de calidad (cuarentena preventiva e interina, cese de suministro, inspección de envases, comunicación a profesionales, continuidad del suministro, detectabilidad y clases de alerta); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (retiradas por problemas de calidad); AEMPS, Problemas de suministro de medicamentos (laguna terapéutica y actuaciones frente a ella); Reglamento Delegado sobre los dispositivos de seguridad que figuran en el envase de los medicamentos de uso humano (verificación y desactivación del identificador único de los envases devueltos).</div>
+</div>
+<div class="ans">
+<h4>P8 · Requisitos que el TAC debe verificar respecto del fabricante</h4>
+<p>El titular de la autorización de comercialización (TAC), establecido en Bélgica, tiene la <b>responsabilidad última</b> sobre el comportamiento del medicamento durante su vida útil, su seguridad, su calidad y su eficacia. La persona cualificada del fabricante español responde de cada lote. Como el TAC no fabrica, las normas de correcta fabricación (NCF) le tratan como <b>contratante</b>, y sus verificaciones se ordenan en tres momentos.</p>
+<p><b>1. Antes de contratar: legalidad, idoneidad y competencia del fabricante</b></p>
+<ul>
+<li><b>Autorización del fabricante:</b> autorización vigente como laboratorio farmacéutico fabricante e importador, que figura en el registro público de laboratorios de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), con un alcance que cubra los estériles de preparación aséptica.</li>
+<li><b>Certificado de NCF:</b> certificado de cumplimiento en vigor, expedido tras la inspección y consignado en la base de datos de la Unión (EudraGMDP), donde constaría también una conclusión de incumplimiento. Las inspecciones son periódicas cada tres años, plazo que se ajusta por riesgo.</li>
+<li><b>Fabricante en el expediente:</b> la planta figura en la autorización de comercialización. El expediente incluye además el documento que acredita que el fabricante del medicamento ha verificado mediante auditorías, con su fecha, el cumplimiento de las NCF por el fabricante del principio activo.</li>
+<li><b>Estupefacientes:</b> autorizaciones específicas del fabricante para esas sustancias.</li>
+</ul>
+<p><b>2. En el contrato</b></p>
+<ul>
+<li><b>Reparto de responsabilidades:</b> contrato escrito entre titular y fabricante que reparta las responsabilidades de cada etapa, como la cadena de suministro, la compra y la liberación de materiales, la producción y los controles de calidad.</li>
+<li><b>NCF y autorización:</b> por contrato, el titular asegura que se siguen las NCF y que todas las operaciones se llevan a cabo conforme a la autorización de comercialización.</li>
+<li><b>Subcontratación:</b> el fabricante no subcontrata ninguna parte del trabajo sin que el titular la haya evaluado y aprobado antes.</li>
+<li><b>Registros, muestras y auditoría:</b> el titular conserva o tiene a su disposición los registros de producción, análisis y distribución y las muestras de referencia, y puede auditar al fabricante. El fabricante permite además a las autoridades el acceso a locales, archivos y documentos.</li>
+<li><b>Defectos y retiradas:</b> el contrato fija el papel de cada parte ante un defecto y cómo contactar con los responsables. El fabricante mantiene un sistema de registro y examen de reclamaciones y sistema eficaz de retirada rápida, y avisa a tiempo al titular de cualquier defecto que pueda llevar a una retirada, para que este informe a la AEMPS con indicación de los países de destino.</li>
+</ul>
+<p><b>3. Durante la vida del producto</b></p>
+<ul>
+<li><b>Supervisión del desempeño:</b> el titular facilita al fabricante la información de la autorización y de los riesgos del producto, controla su desempeño y revisa sus registros y resultados.</li>
+<li><b>Conformidad de cada lote:</b> se asegura, por sí mismo o con la confirmación de la persona cualificada del fabricante, de que lo entregado se ha fabricado conforme a las NCF y a la autorización. La persona cualificada certifica cada lote antes de su liberación y lo deja registrado. Las desviaciones inesperadas solo permiten certificar si se cumplen las especificaciones registradas.</li>
+<li><b>Revisión de la calidad del producto:</b> titular y fabricante evalúan juntos la revisión periódica y deciden las medidas correctoras, según un acuerdo técnico que reparta sus responsabilidades. La revisión incluye la cadena de suministro de los principios activos y el programa de estabilidad en curso.</li>
+<li><b>Expediente al día:</b> el titular mantiene los métodos de fabricación y control al día con los avances científicos y técnicos, mediante las modificaciones que procedan, y comunica de inmediato a la AEMPS cualquier información nueva que afecte al expediente.</li>
+</ul>
+<p>En el caso, esa supervisión habría debido detectar las dos deficiencias de la inspección: un control visual de parenterales sin procedimiento ni cualificación y una liberación de materiales basada solo en el certificado del proveedor.</p>
+<div class="fund"><b>Fundamento:</b> Guía de Normas de Correcta Fabricación, Parte I, capítulo 7 (acuerdos entre titular y fabricante, obligaciones del contratante, contrato, subcontratación, registros y auditoría), capítulo 1 (revisión de la calidad del producto y acuerdo técnico) y capítulo 8 (contrato ante defectos y aviso al titular), y Anexo 16 (responsabilidad última del titular, certificación y desviaciones); Real Decreto por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (responsabilidad del titular, documento de auditoría del fabricante del principio activo y actualización de los métodos); Real Decreto por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación (registro de laboratorios, inspecciones, certificados y base de datos de la Unión, reclamaciones y retiradas, acceso de la inspección); Directiva por la que se establecen los principios y directrices de las prácticas correctas de fabricación de los medicamentos de uso humano (fabricación conforme a la autorización); Directiva por la que se establece un código comunitario sobre medicamentos para uso humano (certificación de cada lote por la persona cualificada).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2023 · Inspección y control de medicamentos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<p>Sin sub-preguntas de este tema. El caso versa íntegramente sobre una <b>inspección de buena práctica clínica</b> a un centro de investigación: clasificación de las deficiencias en críticas, mayores y menores, repercusiones, acciones correctoras del centro y actuaciones de la autoridad inspectora y de las autoridades de los Estados miembros donde están comercializados los medicamentos afectados. Se resuelve con el temario de ensayos clínicos e inspección de BPC. Se deja constancia aquí para que conste que <b>se ha revisado y descartado</b>, no que se haya pasado por alto.</p>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P9:</b> desabastecimiento en España de todos los inhibidores de JAK para la artritis reumatoide.
+</div>
+<div class="ans">
+<h4>P9 · Desabastecimiento de toda la clase de inhibidores de JAK: alternativas</h4>
+<p>Un problema de suministro de toda la clase deja sin alternativa dentro de ella, de modo que se recurre a fármacos de otro mecanismo con indicación en artritis reumatoide, según la situación de cada paciente:</p>
+<ul>
+<li><b>FAME convencionales.</b> Metotrexato oral o subcutáneo, el FAME de referencia; leflunomida; hidroxicloroquina, en combinaciones o en enfermedad menos activa.</li>
+<li><b>FAME biológicos.</b> Antagonistas del TNF, antagonistas del receptor de la IL-6 y anticuerpos anti-CD20, elegidos según el mecanismo de los tratamientos que ya fracasaron.</li>
+<li><b>Glucocorticoides.</b> A dosis bajas, asociados al metotrexato.</li>
+</ul>
+<p>La AEMPS dispone además de medidas propias para evitar o reducir la laguna terapéutica:</p>
+<ul>
+<li><b>Comercialización excepcional.</b> Unidades acondicionadas para otros países.</li>
+<li><b>Medicamentos extranjeros.</b> Importación de los autorizados en otros países a través de Medicamentos en Situaciones Especiales.</li>
+<li><b>Distribución controlada.</b> El titular suministra un número máximo de unidades por entidad.</li>
+<li><b>Paradas de exportación.</b> Las unidades se reservan para el mercado español.</li>
+<li><b>Notas informativas.</b> Elaboradas con las sociedades científicas, señalan las alternativas y los pacientes prioritarios, por ejemplo quienes no pueden recibir biológicos.</li>
+</ul>
+<p>El titular está obligado a comunicar con antelación cualquier restricción anormal del suministro.</p>
+<div class="fund"><b>Fundamento:</b> AEMPS, problemas de suministro de medicamentos (concepto, obligación del titular y actuaciones de la Agencia) · Fichas técnicas autorizadas en España de metotrexato, leflunomida e hidroxicloroquina (indicación en artritis reumatoide) · Ficha técnica de Xeljanz (tofacitinib), clases de biológicos empleados en las enfermedades inflamatorias · Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de la artritis reumatoide, CPMP/EWP/556/95 Rev. 2 (opciones de tratamiento).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ESMACO, vacuna de antígeno frente a SARS-CoV-2</i> (Inspección y control)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>ESMACO S.A.</b> está autorizada como laboratorio titular de autorizaciones de comercialización y como laboratorio fabricante e importador de medicamentos <b>veterinarios</b>; su certificado de normas de correcta fabricación (NCF) cubre estériles de preparación aséptica (soluciones inyectables) y fabrica sustancias activas biológicas. Quiere fabricar en sus instalaciones la sustancia activa, el llenado, el acondicionamiento y la liberación de una <b>vacuna de antígeno frente a SARS-CoV-2</b>, primero en investigación y después para su comercialización. <b>P4:</b> ya autorizada y en el programa nacional de vacunación, se comunican partículas en suspensión en dos viales del lote X388, distribuido en España, Francia, Italia y Canadá.
+</div>
+<div class="ans">
+<h4>P4 · Partículas en dos viales del lote X388: actuaciones del Departamento de Inspección y Control</h4>
+<p>La presencia de partículas en un medicamento inyectable es un <b>defecto de calidad de riesgo alto</b>, potencialmente mortal, que corresponde a la <b>clase I</b>. En la AEMPS el caso lo gestiona el <b>Departamento de Inspección y Control de Medicamentos (DICM)</b>, al que corresponde evaluar y gestionar los riesgos derivados de problemas de calidad de los medicamentos autorizados en España. Las actuaciones, en orden y con su responsable, son estas:</p>
+<ol>
+<li><b>Evaluación y clasificación.</b> <i>DICM, Área de Calidad y Vigilancia.</i> Recibe la comunicación por el buzón de incidencias de calidad, evalúa el riesgo y clasifica el defecto.</li>
+<li><b>Requerimiento al titular.</b> <i>DICM; titular y fabricante.</i> El titular debe notificar de inmediato cualquier problema de calidad que pueda llevar a la retirada, con la distribución del lote. El DICM le exige la investigación, que hace el fabricante: muestras de referencia y retención, registro de fabricación, resultados de la inspección visual del lote, reclamaciones y otros lotes posiblemente afectados.</li>
+<li><b>Análisis oficial.</b> <i>DICM y laboratorio oficial de control.</i> Las muestras con el defecto se remiten al Área de Control del DICM y se analizan en el laboratorio oficial de control. Las vacunas pasan además por la liberación oficial de lotes por un laboratorio oficial (OCABR), cuyo protocolo del lote debe revisarse.</li>
+<li><b>Medida cautelar.</b> <i>AEMPS y comunidades autónomas.</i> Inmovilización y cuarentena del lote X388 en toda la cadena y en los puntos de vacunación; las comunidades autónomas la ejecutan en su territorio con los responsables del programa de vacunación.</li>
+<li><b>Orden de retirada.</b> <i>DICM; titular; comunidades autónomas.</i> Si se confirma, el DICM ordena la retirada hasta el nivel de usuario y la comunica a las comunidades autónomas. El titular la ejecuta, y la AEMPS coordina con las comunidades autónomas la supervisión de su eficacia.</li>
+<li><b>Alerta rápida.</b> <i>AEMPS, como autoridad emisora.</i> El defecto se produjo en España, donde se fabrica la vacuna, así que la AEMPS lidera la investigación y emite la alerta. La de clase I va a todos los contactos de la red, concurrente con la actuación nacional y como máximo en 24 horas. La red incluye Francia e Italia y también Canadá, como país con acuerdo de reconocimiento mutuo.</li>
+<li><b>Coordinación europea.</b> <i>EMA; autoridades de Francia, Italia y Canadá.</i> Por ser una vacuna de autorización centralizada, las medidas propuestas se acuerdan con la Agencia Europea de Medicamentos, que coordina el seguimiento de la retirada. Cada país receptor vigila la retirada que inicia en su territorio.</li>
+<li><b>Causa raíz y acciones correctoras.</b> <i>ESMACO, como fabricante y titular; DICM, como autoridad supervisora.</i> ESMACO investiga la causa raíz del defecto, o la más probable si no puede determinarse, y aplica acciones correctoras y preventivas, cuya eficacia vigila. Como la planta está en España, el DICM investiga en el fabricante las circunstancias del defecto como autoridad supervisora, se asegura de que se adoptan las acciones correctoras y puede inspeccionar.</li>
+<li><b>Continuidad de la vacunación.</b> <i>DICM, con los responsables del programa.</i> Hay que valorar el impacto de la retirada en la disponibilidad y sustituir las dosis por otros lotes conformes y liberados. Se vigilan las sospechas de reacciones adversas de las dosis ya administradas.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Compilación de Procedimientos de la Unión, procedimiento de alertas rápidas derivadas de defectos de calidad (clasificación de riesgo, partículas en inyectables, clase I, responsabilidad del Estado donde se produjo el defecto, productos centralizados, red de alerta y plazo de 24 horas) · Real Decreto 824/2010 (notificación de problemas de calidad por el titular; medidas cautelares; orden y supervisión de la retirada) · Real Decreto 1036/2026, Estatuto de la AEMPS (funciones del DICM) · AEMPS, instrucciones para comunicar incidencias de calidad · Guía de NCF, parte I, capítulo 8 (investigación de defectos, causa raíz, acciones correctoras y preventivas, y retiradas) · EDQM, liberación oficial de lotes de vacunas (OCABR).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 A — FLOXPRIM (Med. Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 A (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+FLOXPRIM 100 mg/ml <b>solución inyectable</b> para bovino y porcino, de enrofloxacino. En una explotación de vacuno de carne aparecen <b>inflamaciones en el punto de inyección y abscesos en el 15 %</b> de los animales tratados; el resumen de las características describe esos signos «en muy raras ocasiones». <b>P3:</b> aspectos de calidad que podrían explicarlos y medidas que adoptaría como titular.</div>
+<div class="ans">
+<h4>P3 · Causas de calidad en el punto de inyección y actuación del titular</h4>
+<p>La frecuencia que declara el resumen de las características procede del estudio de tolerancia en la especie de destino y de los datos de campo. Ese estudio se realiza a la dosis 1X con la duración, las vías, el vehículo y el volumen máximo de inyección propuestos, generalmente con ocho animales por grupo y un control de suero salino del mismo volumen. Una frecuencia del 15 % frente a una reacción descrita como muy rara indica que el producto administrado no se comporta como el lote ensayado. La investigación mide el lote contra las especificaciones aprobadas y contra los requisitos de las preparaciones parenterales.</p>
+<p><b>a) Aspectos de calidad que pueden originar los signos</b></p>
+<ul>
+<li><b>Fallo de esterilidad.</b> Toda preparación parenteral es estéril y cumple el ensayo de esterilidad. Los abscesos orientan sobre todo a una contaminación microbiana del lote: fallo de la esterilización o del llenado aséptico, o pérdida de la estanqueidad del cierre, que debe impedir la entrada de microorganismos y otros contaminantes.</li>
+<li><b>Conservante en envase multidosis.</b> Si FLOXPRIM se presenta en viales multidosis, la inyección acuosa lleva un conservante adecuado salvo que la propia preparación tenga propiedades antimicrobianas suficientes. Un contenido bajo o una eficacia insuficiente permiten que el vial se contamine entre extracciones sucesivas.</li>
+<li><b>Endotoxinas bacterianas.</b> Un lote estéril puede contenerlas. En veterinaria la monografía exige el ensayo de endotoxinas solo cuando la dosis única es de 15 mL o más y equivale a 0,2 mL o más por kilogramo, de modo que puede no figurar en la especificación y conviene investigarlo igualmente.</li>
+<li><b>pH y excipientes.</b> Los excipientes de un parenteral ajustan la tonicidad, el pH o la solubilidad del principio activo, y no deben causar, a la concentración empleada, toxicidad ni irritación local indebida. Un pH fuera de límites o un error en la cantidad o la calidad de un excipiente explican una peor tolerancia local.</li>
+<li><b>Partículas.</b> Las soluciones inyectables están prácticamente exentas de partículas visibles, y el tapón de elastómero deja pasar la aguja sin desprender partículas y, en multidosis, vuelve a sellar al retirarla. La fragmentación del tapón o la precipitación del principio activo aportan partículas al punto de inyección.</li>
+</ul>
+<p>Antes de atribuirlo a la calidad se descartan causas de uso: un volumen por punto de inyección superior al estudiado, una vía distinta de la autorizada o la falta de asepsia en la administración.</p>
+<p><b>b) Medidas como titular de la autorización de comercialización</b></p>
+<ol>
+<li><b>Registrar el acontecimiento adverso.</b> Cada sospecha se registra en la base de datos de farmacovigilancia de la Unión sin demora y no más tarde de <b>30 días</b> desde que se recibe su comunicación, y entra en el proceso de gestión de señales. Si ese proceso detecta un cambio de la relación beneficio-riesgo o un riesgo nuevo, el titular lo notifica a la autoridad competente o a la Agencia sin demora y a más tardar en <b>30 días</b>, y adopta las medidas necesarias. Son dos plazos distintos: el primero corre desde la recepción de cada notificación; el segundo, desde el resultado de la gestión de señales.</li>
+<li><b>Comunicar la sospecha de defecto de calidad.</b> A la AEMPS, de inmediato y en todo caso en un plazo máximo de 10 días.</li>
+<li><b>Investigar con el fabricante.</b> Las buenas prácticas de fabricación de medicamentos veterinarios exigen procedimientos que determinen el alcance del defecto, evalúen sus riesgos e identifiquen su causa o, cuando no pueda determinarse, la razón más probable. Se evalúan las muestras de referencia y para conservación del lote, que se guardan para su evaluación en las investigaciones de calidad. Se estudia si otros lotes o productos están afectados, en especial los que puedan contener partes del lote defectuoso o componentes defectuosos, y se revisan los informes previos de defectos para detectar problemas recurrentes.</li>
+<li><b>Proponer y ejecutar la retirada.</b> Si el defecto se confirma, el titular propone la retirada del lote, con medidas proporcionales al riesgo y la prioridad en la protección de los animales tratados y la seguridad de los usuarios; si es necesario, la recuperación se plantea antes de determinar la causa o la extensión completa del defecto. La decisión es de la AEMPS: ordena la retirada, decreta la alerta e informa a las comunidades autónomas para que supervisen su ejecución. Antes de iniciar la recuperación se informa a todas las autoridades afectadas; solo cuando hay que actuar con urgencia para proteger la salud de los consumidores o de los animales puede iniciarse antes. El titular la ejecuta y comunica a la AEMPS, a las comunidades autónomas y a las autoridades de los países de distribución, exponiendo los motivos, toda acción para retirar un lote. La prohibición de suministro y la retirada pueden limitarse a los lotes objetados.</li>
+<li><b>Acciones correctivas y preventivas.</b> Se aplican y se supervisa su eficacia. Si la causa exige un cambio de especificación fuera de los límites aprobados o de la composición, se solicita la modificación que exige evaluación. Si el riesgo resulta propio del medicamento, se modifica el resumen de las características con los nuevos datos.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, monografía 0520, preparaciones parenterales (excipientes, cierres, conservantes en multidosis, esterilidad, endotoxinas y partículas) · Directriz VICH GL43, seguridad en la especie de destino (estudio del punto de inyección) · Reglamento Delegado (UE) 2021/805, anexo II (tolerancia en la especie animal de destino) · Reglamento (UE) 2019/6, sobre medicamentos veterinarios (registro de sospechas, gestión de señales, prohibición de suministro limitada a lotes, modificaciones) · Real Decreto 1157/2021 (obligaciones del titular: defectos de calidad y retiradas) · Reglamento de Ejecución (UE) 2025/2091, de buenas prácticas de fabricación de medicamentos veterinarios (defectos de calidad, muestras de referencia y para conservación, recuperaciones) · Guía EMA/CMDv/7381/2021 Rev. 5 Corr. 1 (clasificación de las modificaciones que exigen evaluación).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 8: dos años después de comercializarse, un problema en la línea de acondicionamiento deja a HEMO-X temporalmente sin suministro en España; el mismo medicamento está comercializado en otro país de la Unión.</div>
+<div class="ans"><h4>P8.a · Procedimiento para garantizar el suministro en España</h4>
+<p><b>Punto de partida: la notificación del titular.</b> El titular tiene la obligación de tener abastecido el mercado y de informar a la AEMPS de las restricciones anormales de suministro tan pronto como se detecten; y, si la falta tiene impacto asistencial, debe colaborar con la Agencia en las medidas precisas para paliarla.</p>
+<p><b>Medida principal: comercialización excepcional de las unidades del otro país.</b> Supone la puesta en el mercado de un medicamento igual al autorizado en España, pero acondicionado para otros países. El dato del enunciado es el que la hace posible: HEMO-X se autorizó por reconocimiento mutuo, con expediente idéntico y textos armonizados, así que las unidades que se venden en el otro Estado son el mismo medicamento, solo que acondicionado y etiquetado para ese país. La AEMPS lo instrumenta con una de sus «Autorizaciones de comercialización excepcional», que permite poner esas unidades en el mercado español y no sustituye a la autorización de comercialización que HEMO-X ya tiene en España.</p>
+<ul>
+<li><b>Base legal.</b> Cuando existan problemas graves de disponibilidad o el medicamento no se dispense directamente al paciente, la AEMPS puede eximir de hacer figurar determinadas menciones en el etiquetado y el prospecto, y de que estén redactados en castellano. Es la exención del Real Decreto 1345/2007, que incorpora la de la Directiva 2001/83/CE. Aquí concurre la primera condición, y también la segunda si el uso de HEMO-X es hospitalario.</li>
+<li><b>Solicitud del titular.</b> La presenta por vía electrónica en la oficina virtual de la AEMPS, marcando el tipo «medicamentos etiquetados en un idioma distinto del castellano», con su justificación y con el medicamento, la presentación, el lote, la caducidad y las unidades.</li>
+<li><b>Autorización expresa.</b> La exención requiere una solicitud motivada del titular y la autorización expresa de la AEMPS.</li>
+<li><b>Lotes de un hemoderivado.</b> Al ser HEMO-X un hemoderivado, la AEMPS somete a autorización previa cada lote y condiciona su comercialización a ella, también la de los lotes que llegan por esta vía. Como ya están certificados por la autoridad competente del otro Estado miembro, se autorizan sin nuevos análisis, y en ese caso el lote se entiende autorizado si en 5 días la AEMPS no pide subsanar la solicitud, de modo que este requisito no retrasa el suministro.</li>
+</ul>
+<p><b>Si hace falta el etiquetado español: fabricación excepcional.</b> La AEMPS puede conceder al titular una autorización de fabricación excepcional para reacondicionar o reetiquetar el medicamento y adecuarlo a las especificaciones autorizadas. Encaja con el enunciado, porque el fallo está en la línea de acondicionamiento. El envasado y el etiquetado son operaciones de fabricación, y solo puede hacerlas un laboratorio autorizado para ellas.</p>
+<p><b>Medidas sobre las unidades disponibles.</b> Mientras dure la falta, protegen lo que queda en el mercado español y lo que llega por las vías anteriores:</p>
+<ul>
+<li><b>Distribución controlada.</b> El titular suministra un número máximo de unidades por entidad solicitante, en general según su histórico de pedidos, para que el reparto se ajuste a las necesidades.</li>
+<li><b>Parada de exportaciones.</b> Si la falta tiene repercusión asistencial, por ejemplo porque deja una laguna terapéutica, la AEMPS puede limitar la salida del territorio nacional y ordenar que esas unidades cubran el mercado español. Distribuir fuera de España medicamentos con desabastecimiento de repercusión asistencial es una infracción muy grave.</li>
+</ul>
+<p><b>Último recurso: medicamento extranjero.</b> Si no hubiera unidades del mismo medicamento, ante un desabastecimiento la AEMPS puede autorizar la importación de un medicamento no autorizado en España sin la documentación habitual de cada solicitud, y ese suministro se gestiona a través de la aplicación de Medicamentos en Situaciones Especiales.</p>
+<div class="fund"><b>Fundamento:</b> Agencia Española de Medicamentos y Productos Sanitarios, problemas de suministro de medicamentos y guía para la solicitud de una autorización de comercialización excepcional · Real Decreto 1345/2007, de autorización de los medicamentos de uso humano (exención de etiquetado, autorización previa de lotes de hemoderivados y obligaciones del titular) · Directiva 2001/83/CE, código comunitario sobre medicamentos de uso humano · Real Decreto 824/2010, de laboratorios farmacéuticos · Real Decreto 782/2013, sobre distribución de medicamentos de uso humano · Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (infracciones) · Real Decreto 1015/2009, por el que se regula la disponibilidad de medicamentos en situaciones especiales.</div>
+</div>
+<div class="ans"><h4>P8.b · Consideraciones para adoptar medidas cautelares</h4>
+<p>La decisión pondera dos riesgos: el de calidad que crean las deficiencias y el de desabastecimiento que puede crear retirar o dejar de liberar medicamentos estratégicos. Se resuelve en cuatro pasos.</p>
+<p><b>1. Si hay base para una medida cautelar.</b> Las medidas cautelares caben cuando existe o se sospecha razonablemente un riesgo inminente y grave para la salud. Para valorarlo, la inspección analiza cada medicamento fabricado en la planta:</p>
+<ul>
+<li><b>Deficiencias.</b> La evaluación de riesgos de la inspección valora las deficiencias críticas y mayores y el riesgo global para la calidad y para el suministro de cada medicamento afectado.</li>
+<li><b>Lotes en circulación.</b> Se evalúa el impacto en la calidad y la seguridad de los lotes ya en el mercado o pendientes de liberación, para decidir si se retiran o se prohíbe su distribución.</li>
+<li><b>Alcance retrospectivo.</b> Se comprueba si esos riesgos alcanzan también a lotes anteriores a la declaración de incumplimiento.</li>
+</ul>
+<p><b>2. Qué supondría retirar cada medicamento.</b> Retirar un producto o no liberarlo puede hacer más daño al paciente que mantenerlo en el mercado. Por eso cada medicamento se clasifica como crítico o no crítico, y un medicamento es crítico por su uso terapéutico y por la falta de alternativas: otro lugar de fabricación, otras dosis o formulaciones, otra pauta o la restricción a los pacientes de mayor riesgo. Los estratégicos de la AEMPS entran de lleno en esta valoración. Para cada uno se compara el riesgo de dejar sin tratamiento con el de usar el producto afectado, según la probabilidad de exposición a un producto defectuoso y la gravedad de sus consecuencias clínicas, y se valoran las alternativas terapéuticas.</p>
+<p><b>3. Si el suministro puede cubrirse desde otra fuente.</b> Antes de retirar un medicamento estratégico se estudia con el titular cómo reponer las unidades:</p>
+<ul>
+<li><b>Unidades de otro Estado miembro.</b> Se valora si pueden traerse unidades comercializadas en otro Estado miembro, reacondicionadas y reetiquetadas, a los países con escasez. Es comercio intracomunitario, porque la importación, en sentido legal, es la entrada de medicamentos procedentes de terceros países. En España se instrumenta como en la P8.a, con la comercialización excepcional de un medicamento igual al autorizado pero acondicionado para otros países. Esta vía solo sirve si esas unidades se fabrican en otro lugar: las que salen de la misma planta arrastran las mismas deficiencias.</li>
+<li><b>Medicamento extranjero.</b> Si no hay unidades del mismo medicamento, ante un desabastecimiento la AEMPS puede autorizar la importación de un medicamento no autorizado en España, a través de la aplicación de Medicamentos en Situaciones Especiales.</li>
+<li><b>Otros fabricantes y otras presentaciones.</b> Se estudian el uso de fabricantes alternativos, las existencias de otras dosis o formulaciones, las reservas en distribuidores y hospitales y la rotación de existencias entre Estados miembros.</li>
+</ul>
+<p><b>4. Qué medida se adopta.</b> Con las tres valoraciones anteriores se elige la medida y su alcance:</p>
+<ul>
+<li><b>Medida según el riesgo.</b> La evaluación recomienda la medida que corresponde al riesgo: retirada de lotes, prohibición de importación o de suministro, o actuación sobre la autorización de fabricación o de comercialización; en el plano nacional, cuarentena, retirada del mercado, prohibición de uso o suspensión de actividades.</li>
+<li><b>Mantener lo crítico.</b> Si, valorando el riesgo, se decide seguir liberando y distribuyendo lotes de medicamentos críticos de esa planta, puede emitirse junto con la declaración de incumplimiento un certificado de normas de correcta fabricación restringido; si el incumplimiento es parcial, el certificado se limita a lo que sigue conforme. Si se mantiene el suministro del producto afectado, se valora reforzar la farmacovigilancia.</li>
+<li><b>Medidas de acompañamiento.</b> Pueden acompañar a la medida una inspección, variaciones aceleradas, como un nuevo lugar de fabricación o un cambio del periodo de validez de lo disponible, análisis adicionales en la red de laboratorios oficiales de control, la retirada con una estrategia de reposición y la diversificación del suministro.</li>
+<li><b>Duración y comunicación.</b> La duración no excede de lo que exija la situación de riesgo, y la AEMPS da conocimiento de las medidas cautelares a los servicios sanitarios, entidades responsables o público en general, según proceda.</li>
+<li><b>Coordinación europea.</b> El incumplimiento grave se registra en EudraGMDP, y en las autorizaciones por reconocimiento mutuo o descentralizadas el Estado de referencia lidera las medidas sobre la autorización. Según la criticidad del medicamento en cada Estado miembro, pueden ser necesarias actuaciones distintas. Si las medidas fueran a causar escasez en el conjunto de la Unión, se valora elevar la evaluación al nivel europeo para acordar una estrategia armonizada.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (medidas cautelares) · Compilación de procedimientos de la Unión, procedimiento ante incumplimientos graves de las NCF que exigen medidas coordinadas, con los criterios de medicamento crítico · Agencia Europea de Medicamentos, puntos a considerar para evaluar una escasez debida a incumplimientos de las NCF o defectos de calidad (incluidas las preguntas al titular sobre unidades de otros Estados miembros y fuentes alternativas) · Agencia Española de Medicamentos y Productos Sanitarios, problemas de suministro de medicamentos (comercialización excepcional y medicamentos extranjeros) · Real Decreto 1015/2009, por el que se regula la disponibilidad de medicamentos en situaciones especiales · Real Decreto 824/2010, de laboratorios farmacéuticos (definición de importación).</div>
+</div>
+<h2 class="sec">6 · ¿Permite el modelo responder a todas estas preguntas? (control de cobertura)</h2>
+<p>Control inverso: para cada pregunta del ámbito y para cada sub-pregunta EJ4 resuelta, se comprueba si su respuesta correcta es <b>deducible del texto del modelo de examen</b> del tema. El modelo está en <b>2.999 palabras</b> sobre un techo de 3.000, de modo que ningún añadido puede ir al cuerpo: los huecos detectados se han incorporado en un <b>anexo de referencia</b> del modelo, que no cuenta para el techo ni se escribe a mano en el ejercicio, pero deja el dato disponible para el repaso.</p>
+<table>
+<tr><th style="width:30%">Pregunta / sub-pregunta</th><th style="width:16%">Estado</th><th>Decisión</th></tr>
+<tr><td>Eje ② y ③ completos: continuidad, catálogo de actuaciones de la AEMPS, paradas de exportación, comercialización excepcional, GDEM, ESMP, SPOC, CIMA, Plan de Garantías</td><td><span class="tag core">CUBIERTA</span></td><td>El modelo desarrolla los bloques II y III con ese detalle. Nada que añadir.</td></tr>
+<tr><td>Eje ④: quién notifica y quién ordena; medidas cautelares; clases 1/2/3 y I/II/III; alcance paciente/farmacia/mayorista; RAN y 24 h; retirada del lote completo</td><td><span class="tag core">CUBIERTA</span></td><td>Bloque IV del modelo. Es el núcleo más trabajado y responde a las diez preguntas del eje salvo los matices que se listan abajo.</td></tr>
+<tr><td>Eje ⑤: acta por triplicado, tres ejemplares, contradictorio, tercer análisis dirimente, plan anual, sustitución sin coste, Comité Técnico de Inspección, programa anual de centralizados</td><td><span class="tag core">CUBIERTA</span></td><td>Bloque V del modelo.</td></tr>
+<tr><td>2022·Insp·51 y 2022A·Insp·51 — <b>laboratorio TAC</b>: cuándo se exige la autorización y qué requisitos tiene</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: la autorización se exige cuando el titular dispone de instalaciones, propias o contratadas, para almacenar sus medicamentos en España; requisitos: especificar los medicamentos, locales y medios apropiados y <b>técnico responsable</b> permanente (no director técnico).</td></tr>
+<tr><td>2022A·Insp·102 — medicamentos <b>no comercializados en España</b>: quién notifica</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: en ese supuesto la notificación corresponde al <b>fabricante y/o importador</b>, no al titular.</td></tr>
+<tr><td>2022·MedVet·80 — obligaciones frente a la <b>EMA</b> en medicamentos centralizados</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: el TAC de un centralizado informa a la EMA de toda prohibición o restricción de suministro y de la información que modifique la relación beneficio-riesgo; la obligación no recae en el titular de la autorización de fabricación.</td></tr>
+<tr><td>2023·Insp·52 — reclamaciones y defectos según NCF</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: hallado un defecto en un lote, hay que <b>comprobar los demás lotes</b>; el personal de reclamaciones debe ser independiente de ventas y marketing salvo justificación.</td></tr>
+<tr><td>2024·MedVet·82 — a quién se envía cada clase de alerta</td><td><span class="tag gap">LAGUNA</span></td><td><b>Integrado en el cuerpo</b> (lista de clases del sistema de alertas rápidas): Clase I a <b>todos</b> los contactos aunque el lote no se haya exportado a ese país; Clase II a los países de distribución (o a todos si se desconoce); Clase III no se notifica por el sistema.</td></tr>
+<tr><td> — quién analiza las muestras</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: la autoridad inspectora encarga el análisis al LOC de la AEMPS <b>o a otro organismo acreditado</b>; si el interesado renuncia al contradictorio o no aporta su muestra, se está al primer análisis.</td></tr>
+<tr><td> — obligaciones de abastecimiento de las <b>entidades de distribución</b></td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: existencias mínimas que garanticen la continuidad, plan de emergencia para ejecutar retiradas ordenadas y servicios de guardia y prevención de catástrofes.</td></tr>
+<tr><td>2022·Insp·26 — qué es el EDQM</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b> en una línea: dirección del <b>Consejo de Europa</b> que coordina la red OMCL. El desarrollo pertenece al tema 54.</td></tr>
+<tr><td>EJ4 2024 P4 — <b>niveles de impacto</b> del problema de suministro</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: escala 0 a 4 (nulo; menor sustituible por el farmacéutico; medio con intervención del prescriptor; mayor sin alternativas, con el 4 como desabastecimiento temporal).</td></tr>
+<tr><td>EJ4 2024 P6 — trámites del <b>medicamento extranjero</b></td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: vía de situaciones especiales, solicitud por consejería o dirección del centro, dispensa de documentación clínica cuando la causa es el desabastecimiento, y protocolo de utilización para subpoblaciones.</td></tr>
+<tr><td>EJ4 2024 P7 — <b>mecanismo de solidaridad</b> europeo</td><td><span class="tag gap">LAGUNA</span></td><td><b>Se añade al anexo</b>: lo activa el MSSG/GDEM a petición de un Estado miembro para problemas de suministro que cumplan requisitos de criticidad; mención de la Alianza de Medicamentos Críticos.</td></tr>
+<tr><td>2022·MedVet·53 — qué departamento de la AEMPS gestiona los problemas de suministro</td><td><span class="tag desc">SE DESCARTA</span></td><td>Detalle de organigrama interno de la Agencia. No mejora la respuesta escrita del tercer ejercicio y consumiría espacio útil. Se conserva en el quiz como pregunta secundaria.</td></tr>
+<tr><td>EJ4 2022 P1, P2 y P8; EJ4 2024 P1, P3 y P5</td><td><span class="tag core">CUBIERTA</span></td><td>Resolubles con los bloques I, IV y V del modelo más los añadidos anteriores; no requieren contenido nuevo distinto del ya listado.</td></tr>
+</table>
+<div class="note"><b>Resultado del control.</b> Ninguna pregunta del ámbito queda sin decisión escrita. De las 31 preguntas EJ1 y las 9 sub-preguntas EJ4 del tema, <b>10 puntos concretos</b> no eran deducibles del modelo y se han incorporado a su anexo de referencia; <b>1</b> se descarta razonadamente. El cuerpo examinable del modelo no cambia y sigue en 2.999 palabras.</div>
+<h2 class="sec">7 · Síntesis operativa</h2>
+<div class="two">
+<div class="card b"><h4>Qué domina el EJ1</h4><ul>
+<li><b>Quién hace qué en una retirada</b>: el titular notifica, retira materialmente y colabora; <b>ordena la AEMPS</b>, que informa a CC.AA. y a los países de distribución y coordina la supervisión de la eficacia. Es la pregunta más repetida del tema, y en 2025 volvió.</li>
+<li><b>Clases de alerta y alcance</b>: I paciente, II farmacia, III mayorista y sin notificación RAS; Clase I a todos los contactos y en 24 h.</li>
+<li><b>Catálogo cerrado de actuaciones de la AEMPS</b> frente al desabastecimiento: lo que no está en la lista es la opción falsa (comercio paralelo, planes a las farmacias, medicamentos en investigación).</li>
+<li><b>Cifras que caen</b>: 15 días de comercialización efectiva, 3 años de <i>sunset</i>, triplicado de las muestras, plan de muestras anual.</li>
+<li><b>Principio de continuidad</b>: alcanza a toda la cadena, no solo al titular.</li>
+</ul></div>
+<div class="card a"><h4>Qué domina el EJ4</h4><ul>
+<li>El caso tipo del área es un <b>defecto de calidad con alerta europea</b> y, desde 2024, con un <b>problema de suministro</b> encima.</li>
+<li>Hay que saber <b>clasificar</b>: la retirada (Clase I/II/III) y el problema de suministro (nivel 0 a 4, laguna terapéutica).</li>
+<li>Se pide <b>proporcionalidad</b>: retirar frente a dejar el mercado sin alternativa. La respuesta buena nombra la cuarentena como medida interina.</li>
+<li>Se piden <b>acciones concretas</b>, no principios: comercialización excepcional, medicamento extranjero, distribución controlada, parada de exportación.</li>
+<li>Cada respuesta debe llevar su <b>base legal</b>: el enunciado lo exige expresamente.</li>
+</ul></div>
+</div>
+<div class="src">Enunciados de los casos prácticos tomados de los PDF originales en <code>ETGOA/Examenes/</code>.</div>
+<footer>Tema 77 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

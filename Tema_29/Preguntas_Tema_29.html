@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 29 ETGOA — Mecanismos de acción de los medicamentos. Fármaco-receptor. Dianas moleculares</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 92px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .chart-wrap { text-align:center; margin-top:8px; }
+  .chart-cap { font-size:0.7rem; color:#64748b; margin-top:2px; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .quiz-section { margin-top: 40px; max-width:1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.83rem; max-height:360px; overflow-y:auto; }
+</style></head><body>
+<div style="max-width:900px;margin:0 auto;padding:22px 26px 60px">
+<div style="border-bottom:2px solid #1565c0;margin-bottom:18px;padding-bottom:10px">
+<div style="font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.5px;font-weight:700">Tema 29 — Preguntas de examen</div>
+<div style="font-size:.95rem;color:#333;margin-top:4px;line-height:1.4">🧬 Tema 29 — Mecanismos de acción: dianas moleculares e interacción fármaco-receptor</div>
+</div>
+<div class="quiz-section"><h2>Preguntas de examen (EJ1)</h2>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> 2022·EvalCli·82</div>
+<div class="quiz-q">¿En qué apartado de la ficha técnica de un medicamento se incluye la información relativa a las interacciones con otros medicamentos y otras formas de interacción?:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) 4.4</button>
+<button data-opt="B" onclick="ans29(this)">B) 4.5</button>
+<button data-opt="C" onclick="ans29(this)">C) 4.8</button>
+<button data-opt="D" onclick="ans29(this)">D) 4.9</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> 2022·EvalCli·94</div>
+<div class="quiz-q">De los siguientes medicamentos indique cuál es un antagonista de los receptores androgénicos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Mifepristona</button>
+<button data-opt="B" onclick="ans29(this)">B) Bicalutamida</button>
+<button data-opt="C" onclick="ans29(this)">C) Fulvestrant</button>
+<button data-opt="D" onclick="ans29(this)">D) Letrozol</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag-prior">PRIORITARIA</span> 2025·Garantias·57</div>
+<div class="quiz-q">La afinidad de un fármaco por su receptor se define como:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) La capacidad del fármaco para producir una respuesta máxima</button>
+<button data-opt="B" onclick="ans29(this)">B) La fracción de receptores ocupados necesaria para generar un efecto del 50%</button>
+<button data-opt="C" onclick="ans29(this)">C) La fuerza con la que un fármaco se une al receptor</button>
+<button data-opt="D" onclick="ans29(this)">D) La velocidad a la que el receptor cambia de estado inactivo a activo</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> 2022·EvalCli·98</div>
+<div class="quiz-q">Con relación a los principios activos indicados en esclerosis múltiple, ¿qué asociación fármaco-diana es FALSA?:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Fingolimod - modulador del receptor de la esfingosina 1-fosfato (SIP)</button>
+<button data-opt="B" onclick="ans29(this)">B) Alemtuzumab - anticuerpo monoclonal frente a CD52</button>
+<button data-opt="C" onclick="ans29(this)">C) Ocrelizumab - anticuerpo monoclonal frente a CD20</button>
+<button data-opt="D" onclick="ans29(this)">D) Natalizumab - anticuerpo monoclonal frente al receptor de IL-2</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> 2022·MedVet·108</div>
+<div class="quiz-q">Señale la opción FALSA respecto al uso de conservantes en medicamentos veterinarios inmunológicos:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Para la selección del conservante, se debe tener en cuenta la eficacia del mismo frente a los potenciales contaminantes microbianos</button>
+<button data-opt="B" onclick="ans29(this)">B) Los límites máximos de residuos no son aplicables a los conservantes usados en vacunas veterinarias</button>
+<button data-opt="C" onclick="ans29(this)">C) Se debe considerar la posible interacción con la formulación o con el envase del medicamento</button>
+<button data-opt="D" onclick="ans29(this)">D) La experiencia prolongada en el uso de conservantes en numerosos medicamentos similares puede aceptarse como justificación suficiente para su elección</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> 2022·MedVet·113</div>
+<div class="quiz-q">Señale cuál de las siguientes características de los medicamentos veterinarios de terapia celular es FALSA:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Son medicamentos veterinarios no biológicos</button>
+<button data-opt="B" onclick="ans29(this)">B) Contienen o consisten en células o tejidos que han sido objeto de manipulación sustancial en su naturaleza o función</button>
+<button data-opt="C" onclick="ans29(this)">C) Con la manipulación, se han alterado características biológicas, funciones fisiológicas o propiedades estructurales para el uso clínico previsto</button>
+<button data-opt="D" onclick="ans29(this)">D) Las células o tejidos que contienen no están destinados a utilizarse para las mismas funciones esenciales en el receptor que en el donante</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> 2023·MedVet·53</div>
+<div class="quiz-q">El Real Decreto 1157/2021, de 28 de diciembre, por el que se regulan los medicamentos veterinarios fabricados industrialmente tiene por objeto:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Transponer a nivel nacional el Reglamento (UE) 2019/6, de 11 de diciembre</button>
+<button data-opt="B" onclick="ans29(this)">B) Complementar a nivel nacional el Reglamento (UE) 2019/6, de 11 de diciembre</button>
+<button data-opt="C" onclick="ans29(this)">C) Establecer los requisitos regulatorios aplicables a radiofármacos</button>
+<button data-opt="D" onclick="ans29(this)">D) Establecer los requisitos regulatorios aplicables a productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag-sec">SECUNDARIA</span> 2025·Garantias·43</div>
+<div class="quiz-q">En relación con el diseño de un ensayo clínico de Fase I de medicamentos de uso humano:</div>
+<div class="quiz-opts">
+<button data-opt="A" onclick="ans29(this)">A) Los estudios de Fase I se llevan a cabo siempre en voluntarios sanos</button>
+<button data-opt="B" onclick="ans29(this)">B) Incluyen estudios de farmacocinética, farmacodinamia e interacciones con otros medicamentos</button>
+<button data-opt="C" onclick="ans29(this)">C) El objetivo principal de estos estudios es demostrar la eficacia del nuevo medicamento en una indicación concreta</button>
+<button data-opt="D" onclick="ans29(this)">D) El número mínimo de personas sobre las que se realizan estos estudios será de 100</button>
+</div>
+<button class="quiz-reset" onclick="reset29(this)">↺ Reintentar</button>
+</div>
+</div>
+<div class="quiz-section"><h2>Casos prácticos EJ4 (áreas asociadas)</h2>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2022 · Evaluación Clínica y Preclínica de Medicamentos · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+Indique si la compañía podría presentar indistintamente una solicitud de autorización de
+comercialización por vía centralizada, descentralizada o nacional. Justifique su respuesta.
+
+Pregunta 2
+Teniendo en cuenta que Lipipex® se administrará en humanos una vez al día, describa el
+diseño del/los estudio/s de toxicidad a dosis repetida necesarios para la autorización de un
+ensayo clínico de fase I, de 2 semanas de duración, y si fuera necesario, indique qué
+estudios preclínicos de seguridad adicionales se requieren para la autorización de dicho
+ensayo clínico.
+
+Pregunta 3
+Justifique si los estudios preclínicos de seguridad descritos en la pregunta 2 serían
+suficientes para sustentar la autorización de comercialización de Lipipex® o describa
+brevemente qué estudios preclínicos de seguridad adicionales debería realizar la compañía
+farmacéutica antes de solicitar la autorización de comercialización de Lipipex®.
+
+                                             1
+
+                                                          Tribunal del proceso selectivo para ingreso, por el
+                                                          sistema general de acceso libre y promoción interna,
+                                                          en la Escala Técnica de Gestión de Organismos
+          MINISTERIO                                      Autónomos, especialidad de Sanidad y Consumo.
+          DE SANIDAD                                      Resolución de 12 de diciembre de 2022, de la
+                                                          Subsecretaría.
+
+Pregunta 4
+La siguiente gráfica representa los resultados del estudio in vitro de inhibición de los
+canales de potasio hERG (human Ether-à-go-go-Related Gene) realizados con el principio
+activo de Lipipex®.
+
+El control positivo del experimento (terfenadina, 60 nM) inhibió los canales hERG en un
+80%. Si la concentración máxima (Cmax) en humanos del principio activo tras la
+administración de Lipipex es 20µM, ¿Indica este estudio un riesgo potencial para los
+pacientes? ¿Qué estudios preclínicos complementan la evaluación de la relevancia clínica
+de este estudio? Justifique su respuesta.
+
+Pregunta 5
+Explique la variable principal, así como los métodos de evaluación recomendados según
+la guía de la EMA aplicable (Guideline on clinical investigation of medicinal products in the
+treatment of lipid disorders) para evaluar la eficacia de Lipipex®.
+
+Pregunta 6
+Describa el ensayo confirmatorio de eficacia (diseño, comparador y duración) requerido
+para sustentar la indicación descrita en el enunciado.
+
+Pregunta 7
+Enumere qué variables específicas de seguridad incluiría en relación al perfil de reacciones
+adversas esperable para Lipipex®.
+
+                                             2
+
+                                                        Tribunal del proceso selectivo para ingreso, por el
+                                                        sistema general de acceso libre y promoción interna,
+                                                        en la Escala Técnica de Gestión de Organismos
+          MINISTERIO                                    Autónomos, especialidad de Sanidad y Consumo.
+          DE SANIDAD                                    Resolución de 12 de diciembre de 2022, de la
+                                                        Subsecretaría.
+
+Pregunta 8
+Tras llevar este medicamento ocho años en el mercado, otra compañía farmacéutica
+presenta a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) un
+dosier de registro de un genérico de Lipipex® en comprimidos recubiertos con película
+¿Sería válida tal solicitud? Razone la respuesta.
+
+Pregunta 9
+En el caso de que la solicitud del medicamento genérico mencionada en la pregunta
+anterior fuese validada positivamente, explique qué estudio farmacocinético se solicitaría
+para su autorización.
+
+Pregunta 10
+En el caso de que la indicación de Lipipex® estuviera restringida a pacientes en los que
+una estatina se considera inadecuada o no se tolera, justifique qué comparador activo
+utilizaría en el estudio pivotal de eficacia.
+
+                                            3</div>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2022 · Medicamentos Veterinarios · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+Indique qué procedimiento debería escoger el titular para autorizar cada uno de los dos
+medicamentos en España, Italia y Portugal, y razone brevemente la respuesta.
+Pregunta 2
+Explique bajo qué clase o clases de solicitud sería posible autorizar SYNTRAMINK D, teniendo en
+cuenta que se trata de un medicamento inmunológico, y razone por qué.
+Pregunta 3
+Indique si el medicamento SYNTRALEUTIN podría obtener una autorización de acuerdo con el
+artículo 23 (mercados limitados) y en ese caso, qué validez tendría la autorización y si es o no
+renovable. Razone la respuesta.
+Pregunta 4
+Indique si el medicamento SYNTRALEUTIN podría obtener una autorización de acuerdo con el
+artículo 25 (circunstancias excepcionales) del Reglamento (UE) 2019/6 y en ese caso, qué validez
+tendría la autorización y si es o no renovable. Razone la respuesta.
+Pregunta 5
+Indique cuál es el período de protección de datos que tendría cada uno de los dos medicamentos
+en España, Italia y Portugal, una vez autorizados, de acuerdo con las especies a las que van
+destinados.
+Pregunta 6
+Indique qué tipo de modificación plantearía sobre el medicamento SYNTRALEUTIN si quisiera
+añadir los hurones como especie de destino (no se requiere que se indique el código específico de
+la modificación), y si sería necesario aportar todos los estudios de seguridad y eficacia requeridos
+para añadir esta nueva especie. Razone la respuesta.
+Pregunta 7
+En caso de que se añadieran los hurones como especie de destino en el medicamento
+SYNTRALEUTIN, ¿se ampliaría necesariamente el periodo de protección de datos? Razone la
+respuesta.
+Pregunta 8
+¿Podría prescribir un veterinario español SYNTRALEUTIN en hurones si no está autorizado aún
+para esta especie? Razone la respuesta, indicando la base legislativa aplicable.
+Pregunta 9
+Indique qué actuaciones en materia de farmacovigilancia debe llevar a cabo el titular SYNTRA con
+respecto a los abscesos detectados en el punto de inyección en los perros una vez que tiene
+conocimiento de los mismos y cómo debería llevarlas a cabo.
+Pregunta 10
+En relación con los síntomas observados en los perros, indique qué actuaciones debería llevar a
+cabo la Agencia Española de Medicamentos y Productos Sanitarios, si procede, con respecto a las
+medidas de oficio, incluidas las cautelares, y con respecto a la situación administrativa del
+medicamento (suspensión, revocación, modificaciones). Razone la respuesta.
+
+                                                 2</div>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2023 · Evaluación Clínica y Preclínica de Medicamentos · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+a) Indique el tipo de procedimiento de solicitud de autorización de comercialización.
+b) ¿Cuál sería la base legal?
+
+Pregunta 2
+En relación con el Plan de Investigación Pediátrica (ver Tabla 1):
+a) Indique qué estudios han de estar iniciados o finalizados en el momento de la solicitud de
+   autorización de comercialización del medicamento y qué documento, presentado en la solicitud,
+   lo certifica.
+
+b) ¿Qué decisión cree que se ha tomado respecto al grupo de pacientes menores de 6 años?
+   Indique qué supuestos contempla el Reglamento 1901/2006 del Parlamento Europeo y del
+   Consejo, de 12 de diciembre de 2006, sobre medicamentos para uso pediátrico para eximir a las
+   compañías de la realización de estudios en toda o parte de la población pediátrica.
+
+Pregunta 3
+En el módulo 1.6 del Documento Técnico Común la compañía ha presentado una justificación para
+no realizar estudios para la evaluación del riesgo medioambiental. ¿Sería aceptable?
+
+Pregunta 4
+a) Enumere la batería de estudios preclínicos que serían necesarios para obtener la autorización
+   de comercialización del medicamento.
+
+b) ¿En qué apartado de la ficha técnica se incluiría la información correspondiente a los hallazgos
+   preclínicos de seguridad mencionados en el enunciado general?
+
+Pregunta 5
+Describa el ensayo clínico confirmatorio requerido para sustentar la indicación descrita en el
+enunciado general (diseño, población de estudio, comparador y duración) según la guía de la EMA
+aplicable (Guideline on clinical evaluation of medicinal products used in weight management).
+
+Pregunta 6
+Indique la variable principal y variables secundarias recomendadas según la guía de la EMA
+aplicable (Guideline on clinical evaluation of medicinal products used in weight management) para
+evaluar la eficacia de opoglutida en el/los ensayo(s) pivotal(es).
+
+Pregunta 7
+Durante el desarrollo clínico del medicamento se notificaron varios casos de complicaciones de la
+retinopatía diabética en un grupo de pacientes con diabetes tipo 2, considerándose un riesgo
+importante identificado en el plan de gestión de riesgos (PGR) de Rybiko. Indique qué medidas de
+minimización de riesgos podría incluir el PGR en relación con este riesgo.
+
+                                           Página 3 de 4
+
+                                                            Tribunal del proceso selectivo para ingreso, por el
+                                                            sistema general de acceso libre y promoción
+      MINISTERIO
+                                                            interna, en la Escala Técnica de Gestión de
+      DE SANIDAD
+                                                            Organismos Autónomos, especialidad Sanidad y
+                                                            Consumo. Resolución de 20 de diciembre de 2023,
+                                                            de la Subsecretaría.
+
+Pregunta 8
+Una vez autorizado y comercializado el medicamento, un médico decide prescribírselo a un paciente
+con esteatosis hepática (indicación no incluida en la ficha técnica), tras haber agotado las opciones
+terapéuticas disponibles por fracaso a los medicamentos autorizados. Según la normativa vigente:
+a) ¿Qué tipo de uso del medicamento sería?
+b) ¿Estaría justificado este uso en este paciente?
+
+Pregunta 9
+Más adelante, una vez autorizado el medicamento, la compañía farmacéutica decide presentar una
+variación para añadir una nueva indicación (tratamiento de la diabetes tipo 2):
+a) ¿Qué tipo de variación sería?
+b) ¿En el marco de qué tipo de procedimiento se evaluaría?
+
+Pregunta 10
+Una vez vencido el plazo de protección de datos de Rybiko en el tratamiento del control de peso y
+la diabetes tipo 2, otra compañía farmacéutica decide solicitar la autorización de comercialización
+de un medicamento similar a Rybiko, obtenido también mediante tecnología del DNA recombinante.
+a) ¿Cuál sería la base legal de esta solicitud?
+b) En caso de que la compañía presentase únicamente ensayos clínicos en la indicación de control
+de peso, ¿podría solicitar también la indicación de diabetes tipo 2?
+
+                                            Página 4 de 4</div>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2023 · Medicamentos Veterinarios · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+Indique el tipo de solicitud y la base legal del INTESTIVET para su autorización. Si el laboratorio
+quiere que se autorice únicamente en España, Alemania e Italia simultáneamente, ¿qué tipo de
+procedimiento debería utilizar? La documentación técnica del medicamento de referencia indicado
+¿podría ser utilizada para la autorización de INTESTIVET?
+
+Pregunta 2
+Teniendo en cuenta que el fabricante de la tetraciclina de INTESTIVET está situado en la India, ¿de
+qué manera se podría presentar la documentación relativa al control de la calidad del principio activo
+en el expediente de solicitud de autorización de comercialización?
+
+Pregunta 3
+INTESTIVET tiene la misma composición cuali-cuantitativa que el medicamento de referencia tanto
+en principio activo como en excipientes y el solicitante propone acogerse a la bioexención de
+“formulaciones idénticas” para justificar la bioequivalencia entre ambos medicamentos. Explique si
+sería posible.
+
+Pregunta 4
+Una vez demostrada la bioequivalencia de INTESTIVET con el medicamento de referencia y en
+relación a los estudios de seguridad en la parte 3 del expediente ¿qué documentación sería
+necesaria aportar?
+
+                                            Página 1 de 2
+
+                                                            Tribunal del proceso selectivo para ingreso, por el
+                                                            sistema general de acceso libre y promoción
+      MINISTERIO
+                                                            interna, en la Escala Técnica de Gestión de
+      DE SANIDAD
+                                                            Organismos Autónomos, especialidad Sanidad y
+                                                            Consumo. Resolución de 20 de diciembre de 2023,
+                                                            de la Subsecretaría.
+
+Pregunta 5
+En la fase final del procedimiento de autorización de INTESTIVET, España que actúa como Estado
+miembro concernido no está de acuerdo con la evaluación final realizada, ya que considera que
+existe un riesgo potencial grave para la salud humana, ¿qué procedimiento podría solicitar España
+para alcanzar un acuerdo final para la autorización? ¿En el seno de qué organismo se gestiona este
+procedimiento y quién participa? En caso de que no haya un acuerdo final, ¿quién dictará una
+decisión al respecto?
+
+Pregunta 6
+En relación al medicamento FAGIVET, ¿qué tipo de procedimiento de autorización podría utilizarse?
+
+Pregunta 7
+Teniendo en cuenta el tipo de medicamento que es FAGIVET, enumere los apartados que
+comprenden las diferentes partes de su expediente de registro (calidad, seguridad y eficacia).
+Pregunta 8
+Una vez concedida la autorización de comercialización de FAGIVET para su uso en el tratamiento
+de la mastitis bovina, un veterinario desea utilizar este medicamento para tratar un rebaño de ovejas
+diagnosticado de mastitis producida por la misma bacteria, y para la que no existe un medicamento
+autorizado ¿Sería posible su uso? En caso afirmativo, ¿qué tiempo de espera en leche debería
+establecer el veterinario prescriptor, teniendo en cuenta que el tiempo de espera de FAGIVET es
+de 0 días?
+
+Pregunta 9
+Transcurrido un año desde la autorización inicial de FAGIVET, un veterinario detecta falta de
+eficacia del medicamento en un rebaño de vacas en España ¿Tiene la obligación de notificarlo? Y,
+¿qué plazo tendría para ello?
+
+Pregunta 10
+En cuanto a FAGIVET, transcurridos dos años de la autorización inicial, el Titular de la autorización
+de comercialización desea añadir ganado ovino como una nueva especie de destino. Indique qué
+procedimiento de autorización tendría que solicitar.
+
+                            Página 2 de 3</div>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2024 · Evaluación Clínica y Preclínica de Medicamentos · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+
+a) Indique el tipo de procedimiento a utilizar para obtener la autorización de comercialización.
+b) ¿Cuál sería la base legal (tipo de solicitud) según la Directiva 2001/83/CE?
+
+Pregunta 2
+Los estudios de toxicidad presentados por la compañía se realizaron en ratas y monos jóvenes que
+no expresaban placas de beta-amiloide, sin embargo, demostraban reactividad cruzada tisular no
+intencional comparable a la humana ¿Serían aceptables estas especies como relevantes para este
+tipo de estudios?
+
+Pregunta 3
+La batería de estudios de toxicidad consistió en un estudio de dosis única en ratas y dos estudios
+de dosis repetidas de 4 y 40 semanas en monos, además de un estudio de tolerancia local en monos
+¿Considera esta batería apropiada? ¿Considera suficiente la duración de los estudios de dosis
+repetida?
+
+Pregunta 4
+Teniendo en cuenta la indicación del medicamento, la compañía no contempla la realización de
+estudios en niños ¿Cuál sería la justificación en base al Reglamento pediátrico? ¿Qué tipo de
+solicitud debería realizar la compañía y qué Comité de la EMA haría la evaluación de dicha solicitud?
+
+                                            Página 1 de 3
+
+                                                            Tribunal del proceso selectivo para ingreso, por el
+                                                            sistema general de acceso libre y promoción
+      MINISTERIO
+      DE SANIDAD                                            interna, en la Escala Técnica de Gestión de
+                                                            Organismos Autónomos,
+                                                            Organismos    Autónomos, especialidad
+                                                                                      especialidad Sanidad
+                                                                                                    Sanidad yy
+                                                            Consumo. Resolución de 20 de diciembre de 2023,
+                                                            Consumo.
+                                                            de la Subsecretaría.
+                                                            Resolución   de 16 de diciembre de 2024, de la
+                                                            Subsecretaría.
+
+Pregunta 5
+Describa el ensayo clínico confirmatorio requerido para sustentar la indicación descrita en el
+enunciado general (diseño, población de estudio, comparador y duración) según la guía de la EMA
+aplicable (Guideline on the clinical investigation of medicines for the treatment of Alzheimer’s
+disease)
+
+Pregunta 6
+Indique la variable principal y variables secundarias según la guía de la EMA aplicable (Guideline
+on the clinical investigation of medicines for the treatment of Alzheimer’s disease)
+
+Pregunta 7
+El laboratorio decide solicitar una autorización condicional de comercialización, presentando datos
+incompletos de seguridad y eficacia clínica. Si se considerase válida esta solicitud por pertenecer
+el medicamento a una de las categorías descritas en el Reglamento 507/2006 de la Comisión sobre
+la autorización condicional de comercialización de los medicamentos de uso humano ¿Qué
+requisitos deberían cumplirse para su concesión?
+
+Pregunta 8
+Durante el desarrollo clínico del medicamento se notificaron varios casos de anomalías de imagen
+relacionadas con amiloide (ARIA), una reacción adversa grave conocida que implica edema
+(hinchazón) y posibles hemorragias cerebrales. ARIA se manifiesta de dos formas, como ARIA-E
+(edema), que implica la acumulación de líquido en el cerebro, y ARIA-H (hemorragia), que implica
+pequeños sangrados en el cerebro. Puede ocurrir de forma natural en todos los pacientes con
+enfermedad de Alzheimer, pero se exacerba al tomar medicamentos como Cognebi®, es decir,
+anticuerpos dirigidos a la beta amiloide.
+a) Indique de qué manera podría abordarse este hallazgo en el plan de gestión de riesgos y qué
+tipos de medidas de minimización de riesgos podrían tomarse.
+b) Enumere qué otros acontecimientos adversos según la guía de la EMA aplicable (Guideline on
+the clinical investigation of medicines for the treatment of Alzheimer’s disease) deberían tenerse en
+cuenta durante la evaluación de la seguridad del medicamento.
+
+Pregunta 9
+Transcurridos unos años de la autorización de comercialización de Cognebi®, otro laboratorio
+quiere desarrollar un anticuerpo monoclonal similar. Dicho laboratorio no considera necesaria la
+realización de ensayos clínicos confirmatorios de eficacia para establecer que su medicamento es
+biosimilar al de referencia ¿Cuál sería la justificación para ello?
+
+                                                 2
+
+                                                          Tribunal del proceso selectivo para ingreso, por el
+                                                          sistema general de acceso libre y promoción
+      MINISTERIO
+      DE SANIDAD                                          interna, en la Escala Técnica de Gestión de
+                                                          Organismos Autónomos,
+                                                          Organismos    Autónomos, especialidad
+                                                                                    especialidad Sanidad
+                                                                                                  Sanidad yy
+                                                          Consumo. Resolución de 20 de diciembre de 2023,
+                                                          Consumo.
+                                                          de la Subsecretaría.
+                                                          Resolución   de 16 de diciembre de 2024, de la
+                                                          Subsecretaría.
+
+Pregunta 10
+Doce años después de su comercialización, el laboratorio solicita la anulación del medicamento por
+motivos comerciales. Describa brevemente como sería el procedimiento que debería realizar el
+laboratorio para solicitar dicha anulación a la Agencia Española de Medicamentos y Productos
+Sanitarios (AEMPS).
+
+                                                3</div>
+<div class="quiz-meta" style="font-weight:600;margin-top:10px">2024 · Medicamentos Veterinarios · Ejercicio 4 (caso práctico)</div>
+<div class="ej4-card">Pregunta 1
+El laboratorio quiere empezar un ensayo clínico veterinario en España con perros de varias clínicas
+veterinarias. Indique el tipo de solicitud/es qué debería presentar antes de realizar dicho ensayo
+clínico con el medicamento en investigación y a qué autoridad competente debe dirigir la solicitud.
+
+Pregunta 2
+Si el solicitante quiere hacer otro ensayo clínico veterinario con el mismo medicamento en
+investigación, pero en caballos, indique qué tipo de solicitud/es debería presentar.
+
+Pregunta 3
+Una vez finalizado los ensayos clínicos veterinarios con el medicamento en investigación, el
+laboratorio quiere presentar el expediente para solicitar la autorización de comercialización del
+medicamento en perros. Por cuestiones comerciales, el laboratorio solo quiere presentar la solicitud
+de autorización de comercialización en España, Francia y Alemania ¿Podría hacerlo?
+Indique qué tipo de procedimiento de autorización podría utilizarse de acuerdo con las
+características del medicamento.
+
+Pregunta 4
+El laboratorio presenta la tabla 1 resumen (en la página 3) con los apartados que comprenden las
+diferentes partes de su expediente de solicitud de autorización (calidad, seguridad y eficacia).
+Indique que información relevante faltaría en dicha tabla en los huecos marcados, teniendo en
+cuenta el tipo de medicamento que es X-CELL para perros de acuerdo con el Reglamento 6/2019 y
+su Reglamento delegado (UE) 2021/805.
+
+                                                 2
+
+                                                                         Tribunal del proceso selectivo para ingreso, por el
+                                                                         sistema general de acceso libre y promoción
+       MINISTERIO
+                                                                         interna, en la Escala Técnica de Gestión de
+       DE SANIDAD
+                                                                         Organismos Autónomos, especialidad Sanidad y
+                                                                         Consumo. Resolución de 20 de diciembre de 2023,
+                                                                         de la Subsecretaría.
+
+Tabla 1 resumen
+                  CALIDAD                                       SEGURIDAD                                 EFICACIA
+ Parte 2: IIIa.2. Documentación sobre calidad   Parte 3: IIIa.3A. Pruebas de seguridad       Parte 4: Documentación sobre la
+ (información fisicoquímica, biológica o        IIIa.3A1. Identificación exacta del          eficacia (estudios preclínicos y
+ microbiológica                                 medicamento y sus principios activos         ensayos clínicos
+ IIIa.2A. Descripción del producto              IIIa.3A2. Farmacología                       IIIa.4A. Estudios preclínicos
+ IIIa.2A1. Composición cualitativa y            IIIa.3A2.1. Farmacodinamia                   IIIa.4A1. Farmacología IIIa.4A1.1.
+ cuantitativa                                   IIIa.3A2.2. Farmacocinética                  Farmacodinamia
+ IIIa.2A2. Desarrollo farmacéutico              IIIa.3A3. Toxicología                        IIIa.4A1.2. Farmacocinética
+ IIIa.2A3. Caracterización                      IIIa.3A3.1. Toxicidad por dosis única        IIIa.4A3. Determinación y
+ IIIa.2A3.1. Elucidación de la estructura y     IIIa.3A3.2. Toxicidad por administración     confirmación de la dosis
+ otras características                          repetida                                     ------------COMPLETAR------------
+ IIIa.2A3.2. Impurezas                          IIIa.3A3.4. Efectos tóxicos en la función    IIIa.4B. Ensayos clínicos
+ ------------COMPLETAR-----------------         reproductora, incluida la teratogenicidad
+ IIIa.2C. Producción y control de los           IIIa.3A3.5. Genotoxicidad
+ materiales de partida                          IIIa.3A3.6. Carcinogenicidad
+ IIIa.2C1. Materiales de partida descritos en   ------------COMPLETAR---------------
+ las farmacopeas                                IIIa.3A6. Evaluación del riesgo
+ IIIa.2C2. Materiales de partida no descritos   medioambiental
+ en una farmacopea
+ IIIa.2D. Pruebas de control efectuadas
+ durante el proceso de fabricación
+ IIIa.2E. Pruebas de control del producto
+ terminado
+ IIIa.2E2 Descripciones del método y
+ validación de pruebas de liberación
+ IIIa.2E3. Normas o materiales de referencia
+ IIIa.2F. Constancia entre lotes
+ IIIa.2G. Estudios de estabilidad
+
+ Caracterización de la población de células o
+ mezclas de células en cuanto a su
+ identidad, pureza (por ejemplo, agentes
+ extraños y contaminantes celulares),
+ viabilidad, potencia, estudio del cariotipo,
+ tumorigenicidad y adecuación para el uso
+ terapéutico previsto; deberá demostrarse la
+ estabilidad genética de dichas células.
+
+Pregunta 5
+Una vez comercializado el medicamento, un veterinario detecta una reacción alérgica después de
+la administración del medicamento en un perro, en este caso ¿Quién tiene la obligación de
+notificarlo? Indique el plazo y cómo debería notificarlo.
+
+                                                            3
+
+                                                            Tribunal del proceso selectivo para ingreso, por el
+                                                            sistema general de acceso libre y promoción
+      MINISTERIO
+                                                            interna, en la Escala Técnica de Gestión de
+      DE SANIDAD
+                                                            Organismos Autónomos, especialidad Sanidad y
+                                                            Consumo. Resolución de 20 de diciembre de 2023,
+                                                            de la Subsecretaría.
+
+En relación con el proyecto 2 (genérico de Ricamed) conteste a las siguientes preguntas:
+
+Pregunta 6
+Antes de presentar el expediente de solicitud de autorización, el laboratorio solicita una reunión con
+el departamento de medicamentos veterinarios a la que usted acude como técnico de la AEMPS.
+El laboratorio plantea llevar a cabo un estudio in vivo para demostrar la bioequivalencia. Sin
+embargo, le consultan si habría alguna alternativa a este estudio. Proponga una respuesta para el
+laboratorio enumerando en caso necesario los posibles estudios y si la adición del nuevo excipiente
+(cáscara de almendra insoluble) supondría un aumento en los estudios a presentar.
+
+Pregunta 7
+Una vez presentado el expediente de solicitud de autorización, en el apartado de estudios de
+estabilidad de la parte 2 (calidad), además de los estudios correspondientes, el solicitante aporta
+información acerca de la tasa de incorporación e instrucciones de incorporación de la premezcla en
+el pienso.
+Como evaluador/a del expediente ¿Cree que esta información adicional sería suficiente?
+
+Pregunta 8
+En la sección de ecotoxicidad del expediente, el solicitante no aporta información alegando que se
+trata de una solicitud genérica y la bioequivalencia con el medicamento de referencia ha quedado
+demostrada.
+En su labor como evaluador/a del expediente ¿Cree que sería necesario aportar un informe de
+evaluación medioambiental?
+
+Pregunta 9
+La indicación del medicamento de referencia es “Tratamiento y prevención de procesos respiratorios
+causados por Pasteurella multocida y Bordetella bronchiseptica”
+En su labor como evaluador/a del expediente de solicitud ¿Sería aceptable está indicación?
+
+Pregunta 10
+¿En el marco de qué plan nacional puede relacionarse su respuesta a la pregunta 9 basándose en
+un objetivo común?
+¿Existe alguna iniciativa específica dentro de dicho plan con la que relacionar su respuesta?
+
+                                                  4</div>
+</div>
+<p class="footer">Tema 29 ETGOA · Tercer ejercicio · Mecanismos de acción, dianas moleculares e interacción fármaco-receptor</p>
+</div>
+<script>
+function ans29(btn){
+  var card=btn.closest('.quiz-card'); var correct=card.dataset.correct;
+  var btns=card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){b.disabled=true;});
+  if(btn.dataset.opt===correct){ btn.classList.add('correct'); btn.innerHTML+='  \u2713 Correcto'; }
+  else { btn.classList.add('wrong');
+    btns.forEach(function(b){ if(b.dataset.opt===correct) b.classList.add('revealed'); }); }
+}
+function reset29(btn){
+  var card=btn.closest('.quiz-card');
+  card.querySelectorAll('.quiz-opts button').forEach(function(b){
+    b.disabled=false; b.classList.remove('correct','wrong','revealed');
+    b.innerHTML=b.dataset.opt+') '+b.getAttribute('data-label');
+  });
+}
+document.querySelectorAll('.quiz-opts button').forEach(function(b){
+  var t=b.innerHTML; b.setAttribute('data-label', t.replace(/^[A-E]\) /,''));
+});
+</script>
+<p class="footer">Tema 29 ETGOA · Tercer ejercicio · Mecanismos de acción, dianas moleculares e interacción fármaco-receptor</p>
+</body></html>

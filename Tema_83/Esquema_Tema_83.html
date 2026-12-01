@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 83</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 820px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 118px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .pill-row { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0; }
+  .kv .k { max-width: 42%; }
+</style></head>
+<body>
+<h1>🏛️ Tema 83 · Los organismos notificados de productos sanitarios</h1>
+<div class="subtitle"><b>Los organismos notificados (ON)</b> y sus <b>actuaciones</b> · Proceso de <b>designación</b> para productos sanitarios: <b>criterios</b> para su designación y <b>control</b> · Situación en la <b>Unión Europea</b> y en <b>España</b></div>
+<div class="flow-bar">
+<div class="flow-step">Intro · marco (4')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Concepto y requisitos (12')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Actuaciones (18')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Designación y control (14')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · UE y España (10')</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión (2')</div>
+</div>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_83.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué se pregunta y modelo de respuesta
+      <span class="ab-sub"> · 32 preguntas reales del primer ejercicio + las sub-preguntas del cuarto</span>
+</span>
+</a>
+</div>
+<div style="text-align:center;margin:-8px auto 22px;max-width:1100px">
+<a href="../assets/planes_informes_poscomercializacion_MDR.svg" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;background:linear-gradient(135deg,#00897b,#00695c);color:#fff;font-weight:700;font-size:0.8rem;padding:10px 19px;border-radius:24px;box-shadow:0 3px 10px rgba(0,105,92,.28)" target="_blank">
+<span style="font-size:1.05rem">🔄</span>
+<span>Esquema — planes e informes de poscomercialización
+      <span style="font-weight:500;font-size:0.72rem;opacity:.85"> · del plan al informe periódico, al resumen y a Eudamed</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card c-slate">
+<div class="card-header">🎯 Dónde entra el examen</div>
+<div class="card-body">
+<p><b>Primer ejercicio · 32 preguntas</b></p>
+<div class="pill-row"><span class="tag rose">② actuaciones · 14</span> <span class="tag purple">④ UE y España · 9</span> <span class="tag amber">① requisitos · 5</span> <span class="tag teal">③ designación · 4</span></div>
+<p>El tribunal pregunta mucho más <b>qué hace</b> el organismo que <b>cómo se le designa</b>.</p>
+<p><b>Enunciados negativos.</b> Casi la mitad piden la FALSA o lo que <b>NO</b> es competencia: se examina el <span class="hl2">perímetro</span> de cada sujeto: organismo, Grupo de Coordinación de Productos Sanitarios (MDCG), paneles de expertos.</p>
+<div class="mnem"><b>Cuarto ejercicio 2024:</b> <b>solicitud de clase III</b>, tipo de certificado y <b>quién decide la clasificación</b>; número del organismo junto al marcado CE en el etiquetado.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🧭 Marco normativo</div>
+<div class="card-body">
+<div class="kv"><span class="k">Reglamento (UE) 2017/745</span><span class="v">sobre los productos sanitarios (<b>MDR</b>): un capítulo y el <span class="hl">Anexo VII</span> de requisitos, comunes en su lógica al IVDR.</span></div>
+<div class="kv"><span class="k">Reglamento (UE) 2017/746</span><span class="v">sobre los productos sanitarios para diagnóstico in vitro (<b>IVDR</b>): régimen paralelo.</span></div>
+<div class="kv"><span class="k">Real Decreto 192/2023</span><span class="v">de productos sanitarios: desarrollo español.</span></div>
+<div class="kv"><span class="k">Real Decreto 942/2025</span><span class="v">de productos sanitarios para diagnóstico in vitro.</span></div>
+<div class="kv"><span class="k">Reglamento (CE) 765/2008</span><span class="v">sobre acreditación y vigilancia del mercado.</span></div>
+<div class="kv"><span class="k">Reglamento de Ejecución (UE) 2017/2185</span><span class="v"><b>códigos</b> de tipos de producto que fijan el alcance de la designación.</span></div>
+<div class="mnem"><b>Idea fuerza:</b> el MDR y el IVDR sustituyeron la <span class="hl2">confianza</span> por el <span class="hl">control</span> del sistema de organismos notificados.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🔑 Tres sujetos que no confundir</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricante</span><span class="v"><b>demuestra</b> la conformidad de su producto.</span></div>
+<div class="kv"><span class="k">Organismo notificado</span><span class="v"><b>tercero independiente</b> que la <b>evalúa</b> y la <b>certifica</b>.</span></div>
+<div class="kv"><span class="k">Autoridad responsable de los ON</span><span class="v">una por Estado miembro: <b>evaluación, designación, notificación y supervisión</b> de los organismos.</span></div>
+<div class="mnem"><b>Error típico:</b> el organismo notificado no es autoridad ni órgano del fabricante. En España la autoridad responsable es el <span class="hl">Ministerio de Sanidad</span>, no la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).</div>
+</div>
+</div>
+<div class="section-divider">1 · Los organismos notificados: concepto y requisitos</div>
+<div class="card c-teal">
+<div class="card-header">🏛️ ¿Qué es un organismo notificado?</div>
+<div class="card-body">
+<p><span class="hl">Organismo tercero independiente</span> del fabricante y de cualquier otro agente económico con interés en el producto, que lleva a cabo actividades de <b>evaluación de la conformidad</b>.</p>
+<p>Entidad de certificación <b>privada o pública</b> que un Estado miembro <b>designa</b> tras comprobar su aptitud. Su intervención permite estampar el <span class="hl3">marcado CE</span> en los productos de riesgo <b>medio y alto</b>.</p>
+<div class="mnem"><b>Regla:</b> certificador <span class="hl2">vigilado por el poder público</span>; no es autoridad pública.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📋 Anexo VII · cuatro bloques de requisitos</div>
+<div class="card-body">
+<p>Se cumplen <b>permanentemente</b>, no solo al designar:</p>
+<p><span class="tag amber">1</span> <b>Generales y de organización</b>: qué clase de entidad puede ser organismo notificado (detalle abajo).</p>
+<p><span class="tag teal">2</span> <b>Gestión de la calidad</b>: control de documentos y registros, auditorías internas, revisión por la dirección.</p>
+<p><span class="tag purple">3</span> <b>Recursos</b>: personal administrativo, técnico, científico y <b>clínico</b> suficiente y permanente, propio siempre que sea posible.</p>
+<p><span class="tag rose">4</span> <b>Procesos</b>: procedimientos documentados de todas las etapas, desde antes de la solicitud hasta el seguimiento.</p>
+<div class="mnem"><b>Mnemo «O-C-R-P»:</b> <span class="hl">O</span>rganización · <span class="hl">C</span>alidad · <span class="hl">R</span>ecursos · <span class="hl">P</span>rocesos = los criterios de designación.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🚫 Lo que nunca sale fuera del organismo <span class="tag rose" style="background:#fff">EJ1 2023</span></div>
+<div class="card-body">
+<p><b>Recursos</b>: nunca en expertos externos ni subcontratistas:</p>
+<ul>
+<li><b>Definir los criterios de cualificación</b> del personal y autorizar a otros a evaluar.</li>
+<li><b>Responsabilidad general de la revisión final y de la decisión</b> de certificación.</li>
+</ul>
+<p><b>Procesos</b>: actividades internas no subcontratables:</p>
+<ul>
+<li>Examen de las <b>solicitudes</b>.</li>
+<li><b>Asignación de recursos</b>.</li>
+<li>Fases de <b>evaluación y decisión</b>.</li>
+</ul>
+<div class="mnem"><b>Sí externalizable:</b> parte de las <span class="hl3">auditorías</span>. El organismo conserva la competencia interna para <span class="hl">decidir</span>.</div>
+</div>
+</div>
+<div class="full card c-orange">
+<div class="card-header">⚖️ Bloque 1 · generales y de organización</div>
+<div class="card-body">
+<div class="kv"><span class="k">Estatuto jurídico</span><span class="v">establecido conforme al <b>Derecho de un Estado miembro</b> (o de un tercer país con acuerdo con la Unión); titularidad y control documentados.</span></div>
+<div class="kv"><span class="k">Independencia</span><span class="v">ni el organismo ni su personal diseñan, fabrican, suministran, instalan o mantienen lo que evalúan, ni prestan <b>consultoría</b>.</span></div>
+<div class="kv"><span class="k">Cuarentena</span><span class="v">quien fue consultor de un cliente no lo evalúa durante <span class="hl">3 años</span>.</span></div>
+<div class="kv"><span class="k">Remuneración</span><span class="v"><b>no depende del resultado</b> de las evaluaciones; declaraciones de interés públicas.</span></div>
+<div class="kv"><span class="k">Confidencialidad</span><span class="v">secreto profesional, salvo frente a autoridades y Comisión.</span></div>
+<div class="kv"><span class="k">Responsabilidad</span><span class="v"><b>seguro</b> según el riesgo; cubre retirada, restricción o suspensión de certificados.</span></div>
+<div class="kv"><span class="k">Régimen financiero</span><span class="v">viabilidad económica a largo plazo.</span></div>
+<div class="kv"><span class="k">Participación</span><span class="v">en <b>normalización</b> y en el <b>grupo de coordinación de los ON</b>.</span></div>
+<div class="mnem"><b>Por qué:</b> si el sueldo dependiera del número de certificados, el <span class="hl2">incentivo sería certificar</span>.</div>
+</div>
+</div>
+<div class="section-divider">2 · Actuaciones de los organismos notificados</div>
+<div class="card c-indigo">
+<div class="card-header">⚙️ Intervención según la clase <span class="tag rose" style="background:#fff">EJ1 2025</span></div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Clase</th><th>Intervención del organismo</th></tr>
+<tr><td><b>I</b></td><td><b>Sin ON</b>, salvo tres casos, y solo en ese aspecto:
+          <br/>· <b>estéril</b> → esterilidad
+          <br/>· <b>función de medición</b> → metrología
+          <br/>· <b>instrumento quirúrgico reutilizable</b> → reutilización</td></tr>
+<tr><td><b>IIa · IIb · III</b></td><td><b>Obligatoria</b> y creciente (Anexos IX a XI): auditoría del sistema de gestión de la calidad (SGC), examen de la documentación técnica y, en su caso, examen de tipo.</td></tr>
+<tr><td><b>IVDR A–D</b></td><td>Misma lógica: la <b>A</b> se autocertifica salvo que sea <b>estéril</b> → ON solo en esterilidad.</td></tr>
+</table>
+<div class="mnem"><b>Mnemo «E-M-R»:</b> <span class="hl">E</span>stéril · <span class="hl">M</span>edición · <span class="hl">R</span>eutilizable, las tres puertas del organismo en la clase I.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🤝 Elección y cambio de organismo</div>
+<div class="card-body">
+<ul>
+<li><b>Libre elección</b> entre los <span class="hl">designados para ese tipo de producto</span>.</li>
+<li><b>Sin solicitudes en paralelo</b>: declaración escrita de no haberla presentado ante otro.</li>
+<li>El fabricante declara las solicitudes <b>retiradas</b> antes de resolverse y las <b>denegadas</b>; ambas van al <span class="hl2">sistema electrónico europeo</span>, visible para los demás organismos.</li>
+<li><b>Cambio voluntario</b>: <span class="hl">acuerdo escrito</span> entre fabricante, organismo nuevo y, si es posible, el saliente. Fija pérdida de validez de los certificados, transferencia de documentos y <b>último lote</b> del que responde el saliente.</li>
+</ul>
+<div class="mnem"><b>Finalidad:</b> impedir la búsqueda del <span class="hl2">evaluador más complaciente</span>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⛔ Lo que el organismo NO hace <span class="tag rose" style="background:#fff">EJ1 2022 · 2022A · EJ4 2024</span></div>
+<div class="card-body">
+<div class="kv"><span class="k">Requisitos aplicables</span><span class="v">los generales de seguridad y funcionamiento los determina el <b>fabricante</b> en su documentación técnica, justificando las exclusiones; el organismo solo comprueba.</span></div>
+<div class="kv"><span class="k">Clasificación</span><span class="v">la controversia fabricante–organismo la resuelve la <span class="hl">autoridad competente del Estado miembro del domicilio social del fabricante</span>, previa consulta a la que designó al organismo si está en otro Estado.</span></div>
+<div class="mnem"><b>Perímetro:</b> el organismo <span class="hl3">comprueba y certifica</span>; ni fija requisitos ni clasifica.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🛡️ Riesgo alto · productos sanitarios <span class="tag rose" style="background:#fff">EJ1 2024</span></div>
+<div class="card-body">
+<ul>
+<li><b>Consulta de la evaluación clínica</b>: <span class="hl">implantables de clase III</span> y <span class="hl">activos de clase IIb que administran o retiran un medicamento</span>.</li>
+<li>El organismo somete su informe a un <b>panel de expertos</b>: asesores designados por la <b>Comisión</b>, sin instrucciones de organismos ni fabricantes.</li>
+<li><b>Escrutinio</b>: el organismo comunica esos certificados a las autoridades competentes.</li>
+</ul>
+<div class="mnem"><b>Regla:</b> cuanto mayor el riesgo, <span class="hl2">más ojos ajenos</span> revisan el trabajo del organismo.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🧪 Riesgo alto · diagnóstico in vitro <span class="tag rose" style="background:#fff">EJ1 2023 · 2024</span></div>
+<div class="card-body">
+<ul>
+<li><b>Escrutinio</b>: <span class="hl">clase D</span>.</li>
+<li><b>Laboratorio de referencia de la Unión</b> (designado por la Comisión): verifica el funcionamiento declarado, analiza muestras y lotes de clase D y asiste a Comisión, MDCG y organismos.</li>
+<li><b>Pruebas diagnósticas de selección terapéutica</b>: consulta a una autoridad competente de medicamentos o a la Agencia Europea de Medicamentos (EMA).</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">📜 Certificados de conformidad</div>
+<div class="card-body">
+<div class="kv"><span class="k">Validez</span><span class="v">la que indiquen, <b>≤ <span class="hl">5 años</span></b>; prórroga a solicitud por períodos <b>≤ 5 años</b> con nueva evaluación.</span></div>
+<div class="kv"><span class="k">Incumplimiento</span><span class="v"><b>suspende / retira / restringe</b>, salvo acciones correctivas en el plazo que fije el organismo.</span></div>
+<div class="kv"><span class="k">Publicidad</span><span class="v">expedidos, modificados, suspendidos o retirados → <b>Eudamed</b>, accesible al público.</span></div>
+<div class="mnem"><b>Mnemo «5+5»:</b> vale hasta <span class="hl">5 años</span>, prorrogable de <span class="hl">5 en 5</span>.</div>
+</div>
+</div>
+<div class="full card c-teal">
+<div class="card-header">🔁 Seguimiento poscomercialización del organismo</div>
+<div class="card-body">
+<p>Finalidad: garantizar que el fabricante cumple las obligaciones del <b>SGC aprobado</b>. Sostiene el marcado CE durante la vida del producto.</p>
+<div class="kv"><span class="k">Auditoría periódica</span><span class="v">al menos <span class="hl">cada 12 meses</span>: SGC y <b>plan de seguimiento poscomercialización</b>, instalaciones y, en su caso, proveedores y subcontratistas; <b>informe de auditoría de seguimiento</b>.</span></div>
+<div class="kv"><span class="k">Sin previo aviso</span><span class="v">al azar, al menos <span class="hl">1 vez cada 5 años</span>; plan <b>no revelado</b>; <b>ensayos</b> sobre muestra de producción o de procesos, o muestras <b>del mercado</b>.</span></div>
+<div class="kv"><span class="k">Según la clase</span><span class="v"><b>IIa y IIb</b>: documentación técnica de nuevas muestras representativas. <b>III</b>: ensayo de piezas y materiales esenciales. Divergencia con la documentación o el diseño aprobado → <b>suspende / retira / restringe</b>.</span></div>
+<div class="kv"><span class="k">Datos de seguridad</span><span class="v"><b>clase III e implantables</b>: el fabricante presenta el <b>informe periódico de seguridad actualizado (PSUR)</b> por el sistema electrónico; el organismo lo <b>examina</b> y sube su evaluación.</span></div>
+<div class="kv"><span class="k">Incidentes</span><span class="v">valora su repercusión sobre la certificación: puede <b>aumentar la frecuencia</b> de auditorías o adoptar medidas extraordinarias.</span></div>
+<div class="kv"><span class="k">Modificación importante</span><span class="v">del SGC o de la gama → evaluación y <b>suplemento del certificado</b>.</span></div>
+<div class="mnem"><b>Mnemo «12 / 60»:</b> auditoría de seguimiento cada <span class="hl">12 meses</span>; sin previo aviso cada <span class="hl">60 meses</span> como máximo.</div>
+</div>
+</div>
+<div class="section-divider">3 · Proceso de designación: criterios y control</div>
+<div class="card c-rose">
+<div class="card-header">📝 Solicitud y evaluación conjunta <span class="tag rose" style="background:#fff">EJ1 2022</span></div>
+<div class="card-body">
+<p><b>Procedimiento europeo</b>: decide el Estado miembro, pero la Comisión y los demás Estados participan de manera determinante.</p>
+<ul>
+<li><b>Solicitud</b> a la autoridad responsable: actividades, tipos de producto y documentación del Anexo VII.</li>
+<li><b>Acreditación</b> (Reglamento 765/2008) para los requisitos organizativos, generales y de calidad: <span class="hl3">se tiene en cuenta</span>, sin eximir de presentar toda la documentación.</li>
+<li><b>Equipo de evaluación conjunta</b>: examina la documentación y hace la <b>evaluación in situ</b>, dirigida por la autoridad responsable.</li>
+<li>Incumplimientos → <b>plan de acciones correctivas</b> → informe final de la autoridad → <b>dictamen</b> del equipo → <b>recomendación</b> del MDCG.</li>
+</ul>
+<div class="mnem"><b>Equipo conjunto = 3 expertos:</b> 1 de la <span class="hl">Comisión</span> (coordina) + 2 de <span class="hl">Estados miembros distintos</span> del solicitante.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">⏱️ Plazos de la designación</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Hito</th><th>Plazo</th></tr>
+<tr><td>Autoridad: solicitud completa → Comisión</td><td><span class="hl">30 días</span></td></tr>
+<tr><td>Comisión y MDCG nombran el equipo conjunto</td><td><span class="hl">14 días</span></td></tr>
+<tr><td>Examen documental + evaluación in situ</td><td><span class="hl">90 días</span></td></tr>
+<tr><td>Objeciones de Estados o Comisión</td><td><span class="hl">28 días</span></td></tr>
+<tr><td>Publicación en NANDO si no hay objeciones</td><td><span class="hl">42 días</span></td></tr>
+<tr><td>Designación válida</td><td><span class="hl3">día siguiente</span> a la publicación</td></tr>
+</table>
+<div class="mnem"><b>Mnemo «30-14-90 · 28-42»:</b> tres plazos para <span class="hl">evaluar</span>, dos para <span class="hl2">notificar</span>.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">✅ Criterios y alcance</div>
+<div class="card-body">
+<ul>
+<li><b>Criterios</b> = requisitos del <span class="hl">Anexo VII</span>, <b>no discrecionales</b>; solo se dan por cumplidos tras la evaluación conjunta.</li>
+<li><b>Alcance</b> por códigos del Reglamento de Ejecución (UE) 2017/2185, que el organismo usa ya en su solicitud.</li>
+</ul>
+<div class="pill-row"><span class="tag">MDA · activos</span><span class="tag teal">MDN · no activos</span><span class="tag purple">MDS · características específicas</span><span class="tag amber">MDT · tecnologías</span><span class="tag rose">IV · diagnóstico in vitro</span></div>
+<div class="mnem"><b>Regla:</b> solo puede certificar <span class="hl2">aquello para lo que fue designado</span>.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📡 Notificación y número <span class="tag rose" style="background:#fff">EJ1 2025</span></div>
+<div class="card-body">
+<ul>
+<li>El Estado notifica a la Comisión y a los demás Estados por <b>NANDO</b>, la base de datos europea de organismos notificados, con informe final, dictamen y recomendación.</li>
+<li>Solo desde la publicación, al día siguiente, puede actuar como organismo notificado.</li>
+<li>La Comisión asigna un <span class="hl">número de identificación único</span>: el que figura junto al marcado CE, <b>uno solo</b> aunque se le notifique bajo varios actos de la Unión.</li>
+</ul>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🔍 Control · supervisión y reevaluación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Supervisión</span><span class="v">al menos <span class="hl">1 vez al año</span>, con <b>auditoría in situ</b>.</span></div>
+<div class="kv"><span class="k">Reevaluación completa</span><span class="v">a los <span class="hl">5 años</span> de la notificación y cada 5, con equipo conjunto.</span></div>
+<div class="kv"><span class="k">Cambios relevantes</span><span class="v">el organismo los comunica en <span class="hl">15 días</span>.</span></div>
+<div class="kv"><span class="k">Revisión por muestreo</span><span class="v">de sus evaluaciones de documentación técnica y de evaluaciones clínicas, con plan representativo del riesgo.</span></div>
+<div class="kv"><span class="k">Revisión por pares</span><span class="v">de las <b>autoridades responsables</b>, <span class="hl">cada 3 años</span>.</span></div>
+<div class="mnem"><b>Mnemo «1-5-15-3»:</b> supervisión <span class="hl">anual</span> · reevaluación <span class="hl">quinquenal</span> · cambios en <span class="hl">15 días</span> · pares cada <span class="hl">3 años</span>.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">🚨 Control · suspensión, retirada y cese</div>
+<div class="card-body">
+<div class="kv"><span class="k">Incumplimiento</span><span class="v">la autoridad <b>suspende, limita o retira</b> la designación según la gravedad.</span></div>
+<div class="kv"><span class="k">Suspensión</span><span class="v"><b>≤ 1 año</b>, renovable <b>una vez</b>.</span></div>
+<div class="kv"><span class="k">Cese de actividad</span><span class="v">aviso con <span class="hl">1 año</span> de antelación; certificados válidos <span class="hl">9 meses</span> si otro organismo asume por escrito los productos.</span></div>
+<div class="mnem"><b>Por qué el muestreo:</b> detecta al organismo que <span class="hl2">cumple en papel pero evalúa mal</span>. <b>Por qué los 9 meses:</b> que no queden desprotegidos fabricantes ni pacientes.</div>
+</div>
+</div>
+<div class="section-divider">4 · Situación en la Unión Europea y en España</div>
+<div class="full card c-purple">
+<div class="card-header">🇪🇺 Dos planos de cooperación <span class="tag rose" style="background:#fff">EJ1 2022 · 2024</span></div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Entre autoridades · MDCG</h4>
+<ul>
+<li>Cada Estado designa por <b>3 años renovables</b> titular y suplente para productos sanitarios y otros dos para diagnóstico in vitro.</li>
+<li>Lo <b>preside un representante de la Comisión</b>, que <b>no vota</b>.</li>
+<li><b>13 subgrupos</b>, también presididos por la Comisión; el primero, <b>vigilancia de los organismos notificados</b>.</li>
+<li>Interviene en la evaluación conjunta, recomienda y emite guías, pero <span class="hl2">no designa</span>.</li>
+</ul>
+</div>
+<div class="duo-box"><h4>Entre organismos · su grupo de coordinación</h4>
+<ul>
+<li>Lo garantiza la <b>Comisión</b>; <b>único</b> para MDR e IVDR.</li>
+<li>Se reúne <span class="hl">al menos 1 vez al año</span>; participan los organismos designados.</li>
+<li>El <b>Anexo VII</b> hace exigible esa participación, junto con la de normalización.</li>
+<li>El MDCG asesora a la Comisión sobre este grupo cuando se lo pide.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📣 Transparencia y efecto del nuevo marco</div>
+<div class="card-body">
+<div class="kv"><span class="k">NANDO</span><span class="v">número y <b>alcance</b> de cada organismo notificado.</span></div>
+<div class="kv"><span class="k">Eudamed</span><span class="v">certificados expedidos, modificados, suspendidos o retirados.</span></div>
+<div class="kv"><span class="k">Efecto</span><span class="v">requisitos más duros que con las Directivas → <span class="hl2">menos organismos</span> y tensión de la capacidad de certificación europea.</span></div>
+<div class="mnem"><b>No confundir:</b> <span class="hl">NANDO</span> = quién certifica · <span class="hl3">Eudamed</span> = qué se ha certificado.</div>
+</div>
+</div>
+<div class="card c-rose">
+
+<div class="card-body">
+<div class="kv"><span class="k">Autoridad responsable</span><span class="v"><span class="hl">Ministerio de Sanidad</span>, no la AEMPS (Real Decreto 192/2023): designa, notifica a la Comisión y publica en el <b>Boletín Oficial del Estado</b> con el número asignado.</span></div>
+<div class="kv"><span class="k">Designación</span><span class="v"><b>independiente</b> de cualquier certificación o acreditación nacional y <b>no vinculada</b> por ellas.</span></div>
+<div class="kv"><span class="k">Acreditación</span><span class="v"><b>Entidad Nacional de Acreditación (ENAC)</b>, único organismo nacional de acreditación (Reglamento 765/2008): <b>apoyo técnico</b>, prueba parte del Anexo VII, no sustituye a la designación.</span></div>
+<div class="kv"><span class="k">Idioma</span><span class="v">documentación de la evaluación (informes de auditoría, evaluación o inspección) y <b>certificados en castellano</b>.</span></div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🏷️ El único organismo notificado español</div>
+<div class="card-body">
+<p><span class="hl3">Centro Nacional de Certificación de Productos Sanitarios (CNCps) · ON 0318</span>, designado por el Ministerio de Sanidad bajo el <b>MDR y el IVDR</b>.</p>
+<p>Conserva una designación <b>heredada</b> de las Directivas 93/42/CEE y 98/79/CE, limitada al <b>seguimiento</b> de los certificados ya emitidos.</p>
+<p><b>Diagnóstico in vitro</b>: régimen paralelo, IVDR desarrollado por el Real Decreto 942/2025, con idéntico esquema de designación, criterios y control.</p>
+<div class="mnem"><b>Dato de examen:</b> el 0318 es el <span class="hl">CNCps</span>, no la AEMPS; designan y controlan el Ministerio de Sanidad.</div>
+</div>
+</div>
+<div class="full card c-slate">
+<div class="card-header">🎯 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Organismo notificado</b> = tercero independiente que sostiene el <b>marcado CE</b> de los productos de riesgo.</li>
+<li>Designación por <b>evaluación conjunta europea</b>; criterios tasados del <b>Anexo VII</b>.</li>
+<li>Control: supervisión <b>anual</b> + reevaluación <b>quinquenal</b>; suspensión, limitación o retirada si incumple.</li>
+<li>En España designa y controla el <b>Ministerio de Sanidad</b>; único organismo, el <b>CNCps 0318</b>.</li>
+</ul>
+</div>
+</div>
+<div class="full card c-cyan">
+<div class="card-header">📎 Anexo de repaso · los trece subgrupos del MDCG</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><ul>
+<li><b>Vigilancia de los organismos notificados</b> (NBO)</li>
+<li>Normas</li>
+<li>Investigación y evaluación clínica; estudios y evaluación del funcionamiento (CIEPSE)</li>
+<li>Seguimiento poscomercialización y vigilancia (PMSV)</li>
+<li>Control del mercado (MS)</li>
+</ul></div>
+<div class="trio-box"><ul>
+<li>Productos frontera y clasificación (B&amp;C)</li>
+<li>Nuevas tecnologías</li>
+<li>Eudamed</li>
+<li>Identificación única del producto (UDI)</li>
+</ul></div>
+<div class="trio-box"><ul>
+<li>Asuntos internacionales</li>
+<li>Productos sanitarios para diagnóstico in vitro (IVD)</li>
+<li>Nomenclatura</li>
+<li>Productos del Anexo XVI</li>
+</ul></div>
+</div>
+<div class="mnem">No hay subgrupo de <b>inteligencia artificial</b>: esa materia la lleva <span class="hl">nuevas tecnologías</span>. Miembros designados por los Estados por 3 años; preside la Comisión.</div>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 83 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (UE) 2017/745 (MDR) · Reglamento (UE) 2017/746 (IVDR) · Reglamento de Ejecución (UE) 2017/2185 · Reglamento (CE) 765/2008 · Real Decreto 192/2023 · Real Decreto 942/2025.</p>
+</body></html>

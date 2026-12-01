@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 55 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 55 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Medicamentos de uso humano: hemoderivados, inmunológicos y radiofármacos. Normativa y aspectos diferenciales.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Medicamentos Biológicos</div>
+</header>
+<p class="lead">Tres cosas. Segundo, analiza los <b>cuatro casos EJ4</b> del área y resuelve, con fundamento normativo, las sub-preguntas que tocan el Tema 55. Tercero, comprueba si el <b>modelo de examen permite responderlas</b> y evalúa qué preguntas de años anteriores siguen siendo válidas con el temario actual.</p>
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados. Toda pregunta cae en uno de estos ejes (más los transversales); sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Hemoderivados</h4>Origen <span class="hl">altruista y no remunerado</span> del plasma y autoabastecimiento; <span class="hl">PMF</span> (dossier independiente, certificación <b>EMA</b>, <span class="hl2">recertificación anual</span>); fraccionamiento de <span class="hl">Cohn-Oncley</span> (etanol + temperatura, <b>nunca acetona</b>); <span class="hl3">seguridad viral</span>: al menos <b>dos pasos complementarios</b>, uno eficaz frente a virus no envueltos, validados según <b>CPMP/BWP/268/95</b> (no ICH Q5A); reducción <span class="hl">≥ 4 log</span>.</div>
+<div class="card t"><h4>② Inmunológicos</h4>Definición legal: <span class="hl">vacunas, toxinas, sueros y alergenos</span>; son <b>biológicos</b> por el Anexo I de la Directiva. <span class="hl">VAMF</span>: parte independiente del expediente, certificada por la <b>EMA</b>, común a varias vacunas, <span class="hl2">excepción de la gripe humana</span>. Preparación individualizada de vacunas y alérgenos exceptuada del régimen industrial.</div>
+<div class="card p"><h4>③ Radiofármacos</h4>Las <span class="hl">cuatro definiciones</span> (radiofármaco / generador / equipo reactivo / precursor) se preguntan casi literales. Autorización exigida a generadores, equipos, precursores e industriales; <span class="hl2">exención de la preparación extemporánea</span> en centro asistencial autorizado (incluye PET). Diferenciales: <b>radioprotección</b>, caducidad ultracorta por el <span class="hl3">período de semidesintegración</span>, <b>no</b> hay liberación oficial de lotes.</div>
+<div class="card a"><h4>④ Normativa y aspectos diferenciales</h4>Tronco común (TRLGURMPS, Dir. 2001/83/CE, RD 1345/2007). <span class="hl">Liberación oficial de lotes</span>: la Directiva <b>faculta</b>, España <b>obliga</b> para hemoderivados y vacunas. Plazos: <span class="hl2">5 d</span> sin análisis / <span class="hl2">60 d</span> con análisis; gripe estacional <span class="hl2">2 d / 30 d</span>. <b>OCABR</b> por la red <b>OMCL</b> de la <b>EDQM</b> (Consejo de Europa) con reconocimiento mutuo.</div>
+<div class="card g"><h4>☉ Transversales</h4>Frontera con la <b>Dir. 2002/98/CE</b> (sangre y componentes lábiles quedan fuera del concepto de medicamento). Procedimiento <b>centralizado obligatorio</b> del Reg. 726/2004 para biotecnológicos. EET/vCJD en plasma (CPMP/BWP/5136/03). NCF Anexo 2 (biológicos) y Anexo 3 (radiofármacos).</div>
+</div>
+<h2 class="sec">2 · Análisis del 1.<sup>er</sup> ejercicio (test)</h2>
+<p class="lead">Responde haciendo clic: verde = acierto, rojo = fallo y se revela la correcta. Cada tarjeta lleva su <b>año visible</b>, porque un acierto de 2022 puede haber cambiado de norma.</p>
+<div class="note">El eje que más cae es <b>hemoderivados</b> (PMF + seguridad viral + fraccionamiento), seguido de <b>liberación de lotes</b>.</div>
+<h3>Eje ① — Hemoderivados: origen, PMF, fraccionamiento y seguridad viral</h3>
+<p>Es el eje <b>más preguntado con diferencia</b>. Tres sub-focos se repiten año tras año: el <b>PMF</b> (qué es, quién lo certifica, cada cuánto), el <b>fraccionamiento de Cohn-Oncley</b> (etanol y temperatura, nunca acetona) y la <b>seguridad viral</b> (doble paso complementario, guía aplicable, virus modelo).</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (fusionada) · Q81 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span><span class="tag y2025">2025</span></div>
+<div class="quiz-q">Qué es el Archivo Principal sobre Plasma (Plasma Master File - PMF) y con qué frecuencia debe actualizarse:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un documento que se requiere para el plasma importado de países fuera de la UE y se actualiza con cada importación</button>
+<button onclick="qz(this)">B) Es un registro de pacientes que han recibido hemoderivados y se actualiza cada 5 años</button>
+<button onclick="qz(this)">C) Es un manual de instrucciones para médicos sobre el uso de factores de coagulación</button>
+<button data-correct="1" onclick="qz(this)">D) Es una documentación científica detallada sobre todo el proceso de obtención y control del plasma inicial que se utiliza en la fabricación de medicamentos hemoderivados, y debe actualizarse anualmente</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El modelo lo cubre: dossier independiente, certificación centralizada EMA, actualización anual.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q101 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto al archivo principal de plasma o Plasma Master File (PMF):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los fraccionadores de plasma deben tener una certificación de PMF emitida por la EMA para poder fraccionar el plasma</button>
+<button onclick="qz(this)">B) Una vez autorizado tiene validez durante todo el tiempo de vida de los medicamentos a los que aplique</button>
+<button data-correct="1" onclick="qz(this)">C) Se trata de un dossier independiente del dossier del medicamento y puede ser común a varios medicamentos hemoderivados</button>
+<button onclick="qz(this)">D) No recopila la información relativa al análisis de las mezclas de plasma, ya que esto tiene que ser parte del dossier de cada medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q101 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA en relación con el PMF (archivo principal de plasma):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La autorización de un medicamento hemoderivado por la autoridad competente requiere siempre la expedición previa por la EMA de un certificado de PMF</button>
+<button onclick="qz(this)">B) El PMF consta de una parte abierta y de una parte cerrada con información confidencial para el titular del medicamento, pero no para las autoridades sanitarias</button>
+<button data-correct="1" onclick="qz(this)">C) El certificado de PMF será renovado anualmente, y es aplicable a todos los medicamentos obtenidos del plasma recogido en el PMF</button>
+<button onclick="qz(this)">D) Los medicamentos derivados del plasma en investigación están exentos de presentar un PMF correspondiente al plasma usado como material de partida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ojo al matiz: el PMF <i>no</i> tiene parte abierta/cerrada —eso es el ASMF—, y sí se exige para medicamentos en investigación derivados del plasma.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q70 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El método de Cohn-Oncley de fraccionamiento de plasma humano para fabricar medicamentos hemoderivados se basa principalmente en:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El paso del plasma por columnas cromatográficas de afinidad</button>
+<button onclick="qz(this)">B) El paso del plasma por nanofiltros</button>
+<button data-correct="1" onclick="qz(this)">C) La precipitación de las proteínas del plasma controlando la concentración de etanol y la temperatura</button>
+<button onclick="qz(this)">D) La precipitación de las proteínas del plasma tras realizar una ultrafiltración tangencial del plasma</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q70 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes procesos NO se realiza en el fraccionamiento industrial del plasma para la fabricación de medicamentos hemoderivados:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Crioprecipitación y centrifugación en frio</button>
+<button data-correct="1" onclick="qz(this)">B) Precipitación de distintas proteínas de forma escalonada dependiendo de la concentración de acetona</button>
+<button onclick="qz(this)">C) Purificación a través de cromatografía de intercambio iónico, cromatografía de interacción hidrofóbica y/o cromatografía de afinidad</button>
+<button onclick="qz(this)">D) Las diferentes fracciones se obtienen con ajustes de pH, fuerza iónica o temperatura</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Biológicos · Q105 <span class="tag core">EJE ①</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA con respecto a la obtención de los medicamentos hemoderivados a partir de plasma humano por fraccionamiento industrial:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los productos obtenidos son para un uso de reposición de carencias de una proteína específica</button>
+<button onclick="qz(this)">B) El método de fraccionamiento original de Cohn-Oncley se basa en precipitación escalonada de las proteínas en base a la concentración de acetona</button>
+<button onclick="qz(this)">C) El plasma se congela a –65ºC/-70ºC</button>
+<button onclick="qz(this)">D) En el proceso de fraccionamiento el crioprecipitado es lo primero que se separa tras la descongelación a 4ºC que se usa para obtener albúmina</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Acetona vs. etanol: el distractor clásico de este eje.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q102 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes pasos de fabricación que se pueden emplear en la fabricación de un medicamento hemoderivado NO contribuye a mejorar su seguridad viral:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Pasteurización</button>
+<button onclick="qz(this)">B) Tratamiento con pH bajo</button>
+<button onclick="qz(this)">C) Tratamiento con solvente detergente</button>
+<button data-correct="1" onclick="qz(this)">D) Filtración esterilizante con filtro de 0,22 micras</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La filtración de 0,22 µm es esterilizante, no antiviral: los virus la atraviesan. La nanofiltración (15–35 nm) sí retiene virus.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q102 <span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La guía de la EMA Guideline on plasma-derived medicinal products, EMA/CHMP/BWP/706271/2010, respecto a la seguridad viral de los hemoderivados indica que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los procesos de fabricación de hemoderivados deberán incorporar un paso de pasteurización para garantizar la seguridad viral</button>
+<button onclick="qz(this)">B) La estrategia se concentrará en eliminar o inactivar HIV, HBV y HCV, ya que estos son los únicos virus para los que existe riesgo de transmisión por el uso de hemoderivados</button>
+<button onclick="qz(this)">C) Para pasos de demostrada eficacia en la eliminación de posibles virus como la nanofiltración, no se requiere que se realicen estudios de validación viral</button>
+<button data-correct="1" onclick="qz(this)">D) Los procesos de fabricación deberán incorporar pasos que garanticen la eliminación o inactivación efectiva de un amplio rango de virus</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Biológicos · Q103 <span class="tag core">EJE ①</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Los principios generales de la evaluación de riesgo para los productos hemoderivados descritos en la Guideline of plasma derived products EMA/CHMP/BWP/706271/2010 consideran varios factores, indique cuál de los siguientes NO es uno de ellos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Pruebas de detección de marcadores virales</button>
+<button onclick="qz(this)">B) Pasos de inactivación/eliminación de virus en el proceso de fabricación</button>
+<button onclick="qz(this)">C) Rendimiento y nivel potencial de partículas de virus infecciosos en una dosis de producto final</button>
+<button data-correct="1" onclick="qz(this)">D) Sistema de información posterior a la recogida: recopilación de las reacciones adversas graves causadas por una donación y notificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Biológicos · Q104 <span class="tag core">EJE ①</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Para garantizar la seguridad de los materiales de partida biológicos empleados en la fabricación de medicamentos se utilizan una serie de medidas adicionales que NO incluyen una de las siguientes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Como medida final añadida de seguridad, las autoridades competentes nacionales pueden someter al proceso de liberación de lote por un OMCL a vacunas y hemoderivados</button>
+<button onclick="qz(this)">B) En el caso de los animales, el criterio general para el material de partida es que se deben utilizar animales sanos, que puedan considerarse aptos para el consumo humano</button>
+<button onclick="qz(this)">C) En determinadas circunstancias, como xenotrasplantes, y vacunas se requiere que se trate de animales que provengan de entornos especialmente controlados, como SPF (specified pathogen free)</button>
+<button data-correct="1" onclick="qz(this)">D) La fabricación de medicamentos biológicos en una planta multiproducto no es aceptable por el riesgo aumentado de contaminación cruzada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q103 <span class="tag core">EJE ①</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según se recoge en la guía de la EMA Guideline on the Investigation of Manufacturing Processes for Plasma-derived Medicinal Products with regard to vCJD risk, CPMP/BWP/CPMP/5136/03:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se concluye que el plasma de donantes en Francia no se fracciona porque el beneficio/riesgo no se considera favorable</button>
+<button onclick="qz(this)">B) Los fabricantes tendrán que aportar una estimación de la capacidad de sus procesos de fabricación de reducir el riesgo de transmisión de encefalopatías espongiformes (TSE) por el uso de hemoderivados</button>
+<button onclick="qz(this)">C) En el análisis de riesgo se considerarán, entre otros, el tipo de material (agente TSE) empleado en los estudios, el tipo de ensayos estudiados o el escalado del proceso</button>
+<button onclick="qz(this)">D) Los principios de la Note for Guidance CPMP/BWP/268/95 para estudios de validación de la seguridad viral se aplicarán en la medida de lo posible para los estudios de eliminación del riesgo de transmisión de encefalopatías espongiformes por el uso de hemoderivados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Guía vCJD CPMP/BWP/5136/03. Detalle fino: el plasma que no se fracciona es el del Reino Unido, no el de Francia.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q104 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la guía EMA/CHMP/BWP/303353/2010 sobre la enfermedad de Creutzfeldt- Jakob y medicamentos derivados del plasma y orina, se debería considerar la retirada de lotes de hemoderivados si se encuentra que un donante del plasma de partida ha desarrollado:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Enfermedad de Creutzfeldt-Jakob esporádica</button>
+<button data-correct="1" onclick="qz(this)">B) Enfermedad de Creutzfeldt-Jakob variante</button>
+<button onclick="qz(this)">C) Enfermedad de Creutzfeldt-Jakob genética</button>
+<button onclick="qz(this)">D) Enfermedad de Creutzfeldt-Jakob iatrogénica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q103 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar qué etapa de inactivación o eliminación viral NO se encuentra entre las recomendaciones indicadas en la guía de EMA/CHMP/BWP/706271/2010, sobre medicamentos derivados del plasma:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Radiación gamma</button>
+<button onclick="qz(this)">B) Pasteurización</button>
+<button onclick="qz(this)">C) Tratamiento solvente / detergente</button>
+<button onclick="qz(this)">D) Precipitación con etanol</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q102 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía EMEA/CHMP/BWP/3794/03 Rev.1, cuál de las siguientes afirmaciones sobre lo que debe contener el Archivo Principal de Plasma (o Plasma Master File, PMF) es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Información de los centros de donación donde se recoge el plasma</button>
+<button onclick="qz(this)">B) Información sobre los criterios de selección y exclusión de donantes</button>
+<button onclick="qz(this)">C) Listado de los medicamentos, productos sanitarios y medicamentos en investigación para los que el PMF es válido</button>
+<button data-correct="1" onclick="qz(this)">D) Procesos de fabricación y llenado del producto final a partir del pool de plasma</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q101 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de medicamentos hemoderivados (EMA/CHMP/BWP/706271/2010), para nuevas solicitudes de hemoderivados es necesario presentar una evaluación del riesgo viral para HIV, HBV, HCV, B19 y HAV, excepto en el caso de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Inmunoglobulina</button>
+<button data-correct="1" onclick="qz(this)">B) Albúmina</button>
+<button onclick="qz(this)">C) Antitrombina III</button>
+<button onclick="qz(this)">D) Factor VIII</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q74 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El factor VIII es una proteína que circula en plasma principalmente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Como cadena sencilla no glicosilada</button>
+<button onclick="qz(this)">B) Como dos cadenas glicosiladas de igual longitud unidas por metales divalentes</button>
+<button onclick="qz(this)">C) Como una cadena pesada y una cadena ligera no glicosiladas unidas por puentes disulfuro</button>
+<button data-correct="1" onclick="qz(this)">D) Como una cadena pesada y una cadena ligera glicosiladas unidas por metales divalentes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q73 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la monografía de la Farmacopea Europea 01/2012:0918 acerca de inmunoglobulina humana normal para administración intravenosa, ésta se prepara a partir de material procedente de como mínimo:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 120 donantes</button>
+<button onclick="qz(this)">B) 200 donantes</button>
+<button onclick="qz(this)">C) 500 donantes</button>
+<button data-correct="1" onclick="qz(this)">D) 1000 donantes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q72 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar la opción VERDADERA sobre el fraccionamiento industrial del plasma basado en el método de Cohn:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las inmunoglobulinas inespecíficas se obtienen por purificación de la fracción II + III, mientras que las específicas se obtienen a partir de la fracción IV</button>
+<button onclick="qz(this)">B) El método se basa en la separación de diferentes proteínas por centrifugación</button>
+<button data-correct="1" onclick="qz(this)">C) A partir del crioprecipitado, se obtienen por purificación posterior concentrados de factor VIII y factor von Willebrand</button>
+<button onclick="qz(this)">D) A partir de la fracción II se obtiene la albúmina, por ser una de las proteínas más solubles del plasma</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q55 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señalar la respuesta FALSA en cuanto al plasma rico en plaquetas (PRP):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es considerado como un medicamento de dispensación bajo prescripción médica restringida</button>
+<button data-correct="1" onclick="qz(this)">B) Está permitido cualquier tipo de publicidad destinada al público general</button>
+<button onclick="qz(this)">C) Cabe considerar la aplicación del PRP como un medicamento de uso humano</button>
+<button onclick="qz(this)">D) No cabe considerarlo como medicamento de terapia avanzada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q128 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Anexo 14 de las Normas de Correcta Fabricación de medicamentos de la Unión Europea, sobre fabricación de medicamentos derivados de sangre o plasma humanos, NO aplica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A los medicamentos derivados de la sangre y plasma humanos fraccionados o importados en la UE/EEE</button>
+<button onclick="qz(this)">B) A los materiales de partida usados para la fabricación de medicamentos derivados de la sangre y plasma humano</button>
+<button onclick="qz(this)">C) A los derivados estables de la sangre o plasma humanos que se incorporan a los productos sanitarios</button>
+<button data-correct="1" onclick="qz(this)">D) A los componentes sanguíneos para transfusión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Inspección y Control · Q65 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes aspectos NO es obligatorio que se recoja en el contrato entre el fabricante de medicamentos hemoderivados y los centros de transfusión sanguínea proveedores, acorde a las Normas de Correcta Fabricación:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Criterios de selección de donantes y análisis</button>
+<button onclick="qz(this)">B) Requisitos para la separación de sangre en plasma y componentes sanguíneos, congelación, almacenamiento y transporte del plasma</button>
+<button onclick="qz(this)">C) Trazabilidad e información tras la donación/extracción</button>
+<button data-correct="1" onclick="qz(this)">D) Medicamentos para los que va destinado el plasma humano</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② — Inmunológicos: concepto, VAMF y particularidades</h3>
+<p>Lo verdaderamente examinable aquí es el <b>VAMF</b> y la definición legal de medicamento inmunológico.</p>
+
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica · Q130 <span class="tag core">EJE ②</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La evaluación del riesgo medioambiental de un medicamento (ERA por sus siglas en inglés) puede consistir en una justificación de que, por su naturaleza, no supone un peligro. Es el caso de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Vacunas</button>
+<button onclick="qz(this)">B) Productos de terapia génica</button>
+<button onclick="qz(this)">C) Radiofármacos</button>
+<button onclick="qz(this)">D) Antibióticos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+
+
+<h3>Eje ③ — Radiofármacos: definiciones, autorización y aspectos diferenciales</h3>
+<p>Alrededor orbitan preguntas de NCF (Anexo 3), estabilidad y especificaciones que pertenecen a otros temas.</p>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnol. · Q88 <span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones sobre los radiofármacos es FALSA?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los radiofármacos son productos farmacéuticos que, cuando están listos para usar, contienen 1 o más radionucleidos incorporados con fines médicos</button>
+<button onclick="qz(this)">B) Los generadores de radionucleidos son cualquier sistema que incorpora un radionucleido padre determinado, a partir del cual se produce un radionucleido hijo, que se separa por elución o por cualquier otro método y se utiliza en una preparación radiofarmacéutica</button>
+<button data-correct="1" onclick="qz(this)">C) Los precursores químicos son sustancias radiactivas destinadas a combinarse con un radionucleido</button>
+<button onclick="qz(this)">D) Los kits para preparación radiofarmacéutica son preparaciones que deben reconstituirse o combinarse con radionucleidos en la preparación radiofarmacéutica final, generalmente antes de su administración</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El precursor es un <b>radionucleido</b> destinado a marcar otras sustancias, no una sustancia no radiactiva que se combine con un radionucleido.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Química y Tecnol. · Q86 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Las especificaciones establecidas para un radiofármaco NO deben incluir:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Identidad radioquímica</button>
+<button onclick="qz(this)">B) Pureza radioquímica</button>
+<button onclick="qz(this)">C) Radioactividad específica</button>
+<button data-correct="1" onclick="qz(this)">D) Caracterización microscópica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnol. · Q81 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con los estudios de estabilidad que debe presentar un radiofármaco:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No deben presentar estudios de estabilidad debido a su naturaleza específica</button>
+<button onclick="qz(this)">B) Para los kits de radiofármacos solo se debe establecer un plazo de validez para el producto reconstituido radiomarcado</button>
+<button onclick="qz(this)">C) Los estudios de estabilidad se deben realizar siempre en condiciones refrigeradas</button>
+<button data-correct="1" onclick="qz(this)">D) Los estudios de estabilidad en condiciones forzadas, tal como se describen generalmente, no son aplicables a los radiofármacos, excepto para los kits</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Estabilidad: pertenece al Tema 23, pero el matiz radiofármaco es diferencial.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q56 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la producción de radiofármacos recogida en el anexo 3 de las NCF:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los nuevos procesos de fabricación deberán seguir una validación retrospectiva</button>
+<button onclick="qz(this)">B) Con el fin de minimizar el riesgo de contaminación cruzada radioactiva o de mezcla, se evitará la producción de distintos productos radioactivos en la misma área, salvo que se justifique en base a un análisis de riesgo</button>
+<button onclick="qz(this)">C) Los parámetros críticos deben identificarse siempre antes de la validación</button>
+<button data-correct="1" onclick="qz(this)">D) Las etiquetas de los viales estériles vacíos y cerrados pueden contener información parcial antes del llenado, siempre que esto no comprometa la esterilidad o impida el control visual del vial una vez lleno</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">NCF Anexo 3: contenido propio del Tema 69, se lista por contexto.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q55 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la fabricación de radiofármacos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los radiofármacos emisores de positrones nunca deben liberarse al mercado hasta que se completen todos los análisis de control de calidad</button>
+<button onclick="qz(this)">B) La producción del reactor/ciclotrón para la fabricación de un radiofármaco emisor de positrones debe cumplir normas de correcta fabricación</button>
+<button onclick="qz(this)">C) No se recirculará el aire extraído de lugares en los que se manipulen radiofármacos emisores de positrones</button>
+<button data-correct="1" onclick="qz(this)">D) Es aceptable ambiente grado C si se utilizan sistemas cerrados y automáticos para la síntesis química, purificación y filtración esterilizante para la fabricación de radiofármacos emisores de positrones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Ídem — grado C con sistemas cerrados y automáticos (Anexo 3).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica · Q129 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la afirmación FALSA en relación con el medicamento “SomaKit TOC 40 microgramos equipo de reactivos para preparación radiofarmacéutica” para marcaje radiactivo con solución de cloruro de galio (68Ga):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El SomaKit TOC marcado radiactivamente con (68Ga) es adecuado para la obtención de imágenes en exploraciones médicas mediante PET (Tomografía por emisión de positrones)</button>
+<button data-correct="1" onclick="qz(this)">B) El SomaKit TOC marcado radiactivamente con (68Ga) es adecuado para uso terapéutico en el tratamiento de tumores gastroenteropancreáticos</button>
+<button onclick="qz(this)">C) El SomaKit TOC marcado radiactivamente con (68Ga) es útil en pacientes con tumores neuroendocrinos gastroenteropancreáticos para la localización de tumores primarios y sus metástasis</button>
+<button onclick="qz(this)">D) Las imágenes de la PET con galio (68Ga)-edotreotida reflejan la presencia de receptores de somatostatina en los tejidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">SomaKit TOC: radiofármaco PET diagnóstico, no terapéutico.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnol. · Q66 <span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique para cuál de los siguientes tipos de sustancias activas es aplicable la “ICH Q 6 A Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Radiofármacos</button>
+<button data-correct="1" onclick="qz(this)">B) Péptidos de bajo peso molecular de origen sintético</button>
+<button onclick="qz(this)">C) Productos de fermentación</button>
+<button onclick="qz(this)">D) Oligonucleótidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">ICH Q6A no aplica a radiofármacos ni a biológicos: útil para el contraste del tema.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q89 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a los Radiofármacos, indique la afirmación FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los radiofármacos tienen un contenido de radioactividad decreciente con el tiempo, como consecuencia de su naturaleza radiactiva</button>
+<button onclick="qz(this)">B) Deberán cumplir con las características técnicas de calidad exigidas en la Farmacopea Europea para Radiofármacos</button>
+<button onclick="qz(this)">C) Algunos radiofármacos pueden tener que ser distribuidos y utilizados en base a la evaluación de la documentación del lote, antes de que todos los análisis químicos y/o microbiológicos hayan concluido</button>
+<button data-correct="1" onclick="qz(this)">D) La radiación tiene un efecto microbicida, por lo que no es necesario realizar la monitorización microbiológica de las zonas de fabricación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q101 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes anticuerpos marcado con Ytrio-90 (90Y) tiene entre sus indicaciones autorizadas el tratamiento de pacientes adultos con linfoma no Hodgkin folicular de células B CD20+ en recaída o refractario a rituximab?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Ibritumomab tiuxetan</button>
+<button onclick="qz(this)">B) Brentuximab vedotina</button>
+<button onclick="qz(this)">C) Nivolumab</button>
+<button onclick="qz(this)">D) Ipilimumab</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ — Liberación oficial de lotes, OCABR y red OMCL</h3>
+<p>El eje que <b>más ha subido</b> en la convocatoria fusionada: dos preguntas del examen 2025 caen aquí. Hay que dominar tres planos: la Directiva 2001/83/CE <b>faculta</b> (no obliga), el RD 1345/2007 lo hace <b>obligatorio</b> en España para hemoderivados y vacunas, y la <b>red OMCL de la EDQM</b> ejecuta el OCABR con reconocimiento mutuo del certificado.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (fusionada) · Q80 <span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span><span class="tag y2025">2025</span></div>
+<div class="quiz-q">Qué afirmación es correcta sobre el procedimiento OCABR (Official Control Authority Batch Release) para medicamentos de uso humano, coordinado por el EDQM del Consejo de Europa:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Solo se aplica a medicamentos de síntesis química</button>
+<button data-correct="1" onclick="qz(this)">B) Implica el control de calidad de cada lote de ciertos productos biológicos (vacunas y derivados de sangre) antes de su puesta en el mercado</button>
+<button onclick="qz(this)">C) Es un procedimiento obligatorio para todos los Estados miembros</button>
+<button onclick="qz(this)">D) No requiere ensayos de laboratorio, solo revisión de documentos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Doble trampa: el OCABR alcanza a biológicos (vacunas y derivados de sangre), no a los de síntesis, y la Directiva faculta, no obliga.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q109 <span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué es un Certificado Oficial Europeo de Liberación de lote de un medicamento?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Es un documento emitido por un laboratorio oficial de control de medicamentos (OMCL) confirmando que un determinado lote de medicamento inmunológico o hemoderivado cumple las especificaciones de la autorización de comercialización de la UE</button>
+<button onclick="qz(this)">B) Es un documento que certifica la correcta fabricación del medicamento</button>
+<button onclick="qz(this)">C) Es un documento que certifica la ausencia de riesgo de contaminación por N-nitrosaminas</button>
+<button onclick="qz(this)">D) Es un documento que acredita que dicho lote puede ser usado como Estándar Biológico Internacional</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q110 <span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA respecto al procedimiento de liberación previa de lotes de medicamentos hemoderivados establecido en el artículo 114 de la Directiva 2001/83/CE, por el que un laboratorio de un Estado miembro analiza cada lote antes de su puesta en el mercado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La Directiva obliga a todos los países de la Unión Europea a implementar el procedimiento</button>
+<button onclick="qz(this)">B) La Directiva permite, pero no obliga, a los países a la Unión Europea a implementar el procedimiento</button>
+<button onclick="qz(this)">C) En España se hace obligatorio el procedimiento de liberación previa de lotes de hemoderivados, según se estipula el RD 1345/2007</button>
+<button onclick="qz(this)">D) Se trata de un procedimiento de reconocimiento mutuo, por lo que si un país de la red emite un certificado de liberación de lote, éste será reconocido por los demás países</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La clave del eje: la Directiva <b>permite</b>, no obliga; España sí lo hace obligatorio por el RD 1345/2007.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q110 <span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El procedimiento europeo de liberación oficial de lotes de medicamentos hemoderivados incluye:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una declaración del fabricante de los países donde el lote va a ser comercializado</button>
+<button onclick="qz(this)">B) Una declaración de cumplimiento de NCF</button>
+<button data-correct="1" onclick="qz(this)">C) Un análisis de marcadores virales de todas las mezclas de plasma utilizados en la producción de dicho medicamento derivado de sangre y plasma humano, según lo prescrito en las directrices específicas del producto</button>
+<button onclick="qz(this)">D) Un Certificado que incluya que los análisis cumplen requisitos de ensayo según la norma ISO 9001</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Biológicos · Q118 <span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a la liberación oficial de lotes de medicamentos hemoderivados indique qué afirmación es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El producto se ha analizado por un laboratorio oficial que verifica que el producto cumple con la monografía de la Farmacopea Europea</button>
+<button onclick="qz(this)">B) El producto se ha analizado por un laboratorio oficial y cumple con las especificaciones de su expediente de registro</button>
+<button data-correct="1" onclick="qz(this)">C) Un laboratorio oficial ha analizado todas las especificaciones de liberación de producto terminado aprobadas y son conformes</button>
+<button onclick="qz(this)">D) Un laboratorio oficial ha analizado los parámetros del producto de acuerdo con las guías oficiales de procedimiento de liberación de lotes y son conformes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El OMCL no reanaliza <b>todas</b> las especificaciones de liberación: ensaya los parámetros de las guías de procedimiento frente a monografía y expediente.</div>
+</div>
+
+
+<h3>Ruido descartado (y por qué)</h3>
+<p>Dejar constancia del descarte importa tanto como el acierto: evita que en el repaso vuelvas a «estudiar» preguntas que no son de este tema.</p>
+<table><tr><th>Grupo</th><th>Preguntas</th><th>Motivo del descarte</th></tr>
+<tr><td><b>Análisis térmico / DSC</b></td><td>2022·Quim·109, 2023·Quim·107, 2024·Quim·119, 2024·Quim·128</td><td>Nada que ver: son del Tema 47.</td></tr>
+<tr><td><b>NCF de medicamentos en investigación</b></td><td>2022·Insp·64, 2025·Garantías·94</td><td>Entran por la mención a radiofármacos en una opción. Materia del Tema 71.</td></tr>
+<tr><td><b>Módulo 3 del expediente</b></td><td>2022·Quim·52</td><td>Cita hemoderivados y radiofármacos como ejemplos. Materia del Tema 22.</td></tr>
+<tr><td><b>Veterinario</b></td><td>2023·MedVet·53, 2024·MedVet·87, 2022A·MedVet·117, 2025·Garantías·54</td><td>El título del Tema 55 dice expresamente <b>«de uso humano»</b>. Fuera.</td></tr>
+<tr><td><b>Otros falsos positivos</b></td><td>2022·ProdSan·76 (mascarillas), 2022A·ProdSan·58 (ISO 14644), 2022A·EvalCli·67 (EPOC), 2022A·FV·111</td><td>Solape léxico puro.</td></tr>
+
+</table>
+<h2 class="sec">3 · Análisis del 4.<sup>o</sup> ejercicio (caso práctico)</h2>
+<p class="lead">Los EJ4 del área de Medicamentos Biológicos son <b>casos integrados</b>: un único laboratorio ficticio plantea diez consultas que recorren varios temas. El Tema 55 <b>nunca ocupa el caso entero</b>; ocupa entre dos y tres sub-preguntas. Saber cuáles son es la mitad del ejercicio.</p>
+<table>
+<tr><th>Año</th><th>Escenario</th><th>Sub-preguntas del Tema 55</th><th>Sub-preguntas de otros temas</th></tr>
+<tr><td><b>2024</b></td><td>Nagarlabs: albúmina y Factor VIII de plasma humano + mAb + antiviral + antibiótico</td><td><span class="hl3">P1</span> seguridad viral de hemoderivados · <span class="hl3">P2</span> PMF de tercer país · <span class="hl3">P3</span> liberación de lote fabricado en India</td><td>P4 validación ICH Q2 · P5 vía de autorización/NAS · P6-P7 especificaciones y conservantes · P8 estabilidad ICH Q5C · P9 esterilización · P10 impurezas de antibióticos</td></tr>
+<tr><td><b>2023</b></td><td>VACUNATE: vacuna de adenovirus atenuado por ingeniería genética</td><td><span class="hl3">P6</span> qué guía de seguridad viral aplica · <span class="hl3">P10</span> ¿procede liberación de lote? · <span class="hl">P2</span> vacunas con adenovirus autorizadas (parcial)</td><td>P1 clasificación ATMP · P3 banco celular ICH Q5B · P4 validación ICH Q2 · P5 OMG · P7 estabilidad · P8 título vírico · P9 comparabilidad de escala</td></tr>
+<tr><td><b>2022</b></td><td>Anticuerpo monoclonal biosimilar citotóxico</td><td><span class="hl">P4</span> validación viral con dos virus envueltos (parcial) · <span class="hl">P9</span> EET del suero bovino (parcial)</td><td>P1-P3, P5-P8, P10 → Tema 32 (biosimilares) y Tema 45</td></tr>
+<tr><td><b>2022 (ac.)</b></td><td>Vacuna de ARNm frente al VRS</td><td><span class="hl">P1</span> materiales de partida · <span class="hl">P2</span> qué es principio activo y qué excipiente (parcial)</td><td>P3-P10 → tecnología ARNm/LNP, <i>rolling review</i>, nitrosaminas, estabilidad</td></tr>
+</table>
+<div class="note"><b>Patrón que se repite.</b> En los cuatro casos, lo que el tribunal mide del Tema 55 es siempre lo mismo: <b>¿qué guía de seguridad viral aplica a este producto concreto?</b> y <b>¿este producto necesita liberación oficial de lote, y quién puede certificar qué?</b> Si dominas esas dos preguntas, tienes cubierta la parte del tema en cualquier caso práctico del área.</div>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del tema</h2>
+<div class="case-head">
+<h3>2024 · Medicamentos Biológicos · Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  La compañía <b>Nagarlabs</b> fabrica medicamentos biológicos, antimicrobianos y antivirales en Europa. Es titular de <b>Nagar-ALB</b> (solución inyectable de <b>albúmina humana obtenida de plasma humano</b>, ya registrado en Europa) y solicita nuevos registros para <b>Nagar-FVIII</b> (<b>Factor VIII de coagulación de plasma humano</b>), Nagar-antiHIV, Nagar-MAB (anticuerpo monoclonal recombinante) y Nagar-ANTIBIOT. Plantea una asesoría a la AEMPS.
+</div>
+<h4>P1 · Seguridad viral de Nagar-FVIII: por qué no bastan los ensayos</h4>
+<div class="ans">
+<p><b>No es suficiente.</b> El capítulo 5.1.7 de la Farmacopea Europea y la Nota orientativa sobre los estudios de validación viral (CPMP/BWP/268/95) basan la seguridad viral en <b>tres medidas complementarias</b>, y la nota añade que ninguna de ellas da por sí sola un nivel suficiente de garantía. Nagarlabs propone solo la tercera. Los ensayos tienen límites propios: ninguno puede demostrar la presencia de todos los virus conocidos, todo sistema necesita un nivel mínimo de contaminación para dar positivo y el muestreo está sujeto a límites estadísticos.</p>
+<p>Las tres medidas que Nagarlabs debe combinar son:</p>
+<ul>
+<li><b>Selección y control del material de partida.</b> Solo se admite plasma de donantes cuidadosamente seleccionados, y cada donación se analiza frente a anticuerpos anti-VIH-1 y anti-VIH-2, antígeno de superficie de la hepatitis B y anticuerpos frente al virus de la hepatitis C. La primera mezcla homogénea de plasma se analiza además frente al antígeno de superficie y a los anticuerpos anti-VIH, y frente al ARN del virus de la hepatitis C por una técnica validada de amplificación de ácidos nucleicos. Todo ello se documenta en el archivo principal sobre plasma.</li>
+<li><b>Validación de la reducción viral.</b> Es la medida que falta y la decisiva. Se añade deliberadamente virus a una versión a escala reducida del proceso, en un laboratorio separado, y se mide cuánto elimina o inactiva cada etapa. Para un hemoderivado, el panel incluye al menos el VIH-1, el virus de la diarrea vírica bovina como modelo de peor caso del virus de la hepatitis C y un virus ADN envuelto, como un herpesvirus (pseudorrabia); al ser un factor de coagulación, incluye también el virus de la hepatitis A y un modelo del parvovirus B19. Una reducción del orden de cuatro logaritmos o más indica un efecto claro, aunque el número de logaritmos no es la única medida de la eficacia de una etapa.</li>
+<li><b>Ensayos en las etapas apropiadas.</b> Son los que propone Nagarlabs, y quedan como complemento de las otras dos medidas.</li>
+</ul>
+<p>La monografía del factor VIII de coagulación humano exige que el método de preparación incluya una o varias etapas que hayan demostrado eliminar o inactivar los agentes infecciosos conocidos, con una purificación posterior validada que reduzca a un nivel adecuado las sustancias usadas para inactivar virus. La guía de los medicamentos derivados del plasma considera deseable, en la mayoría de los casos, incorporar <b>dos etapas eficaces y distintas</b> que se complementen en su modo de acción, al menos una de ellas eficaz frente a virus no envueltos. En el factor VIII, el gran tamaño de la molécula hace menos viable la separación por tamaño; por eso al menos una etapa ha de ser eficaz frente al virus de la hepatitis A por inactivación, y el parvovirus B19 se inactiva con tratamientos térmicos cuidadosamente diseñados o se elimina por filtración vírica cuando el tamaño de poro es aplicable al factor.</p>
+<p>Por partir de plasma, el fabricante estima además, con un enfoque escalonado, la capacidad del proceso para reducir la infectividad de la variante de la enfermedad de Creutzfeldt-Jakob, centrándose en las etapas de eliminación o partición, como el fraccionamiento con etanol frío. Sobre todo ello actúa el control oficial. Los procedimientos de fabricación de un hemoderivado deben estar validados y garantizar, en la medida en que lo permita el estado de la técnica, la ausencia de contaminación vírica específica, y la autoridad competente puede exigir que cada lote se examine en un laboratorio oficial antes de su puesta en circulación. En España, la Agencia Española de Medicamentos y Productos Sanitarios somete a autorización previa cada lote de hemoderivado.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo 5.1.7, seguridad viral, y monografías 0853, plasma humano para fraccionamiento, y 0275, factor VIII de coagulación humano · Nota orientativa CPMP/BWP/268/95 sobre los estudios de validación viral (tres enfoques, límites de los ensayos, diseño e interpretación) · Guía EMA/CHMP/BWP/706271/2010 sobre los medicamentos derivados del plasma (dos etapas complementarias, panel de virus, factor VIII) · Guía CPMP/BWP/5136/03 sobre la investigación de los procesos de fabricación de hemoderivados frente al riesgo de variante de la enfermedad de Creutzfeldt-Jakob · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (validación de los procesos y examen oficial de lotes de hemoderivados) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (autorización previa de lotes de hemoderivados).</div>
+</div>
+<h4>P2 · Archivo principal sobre plasma certificado fuera de la Unión</h4>
+<div class="ans">
+<p><b>No.</b> Los requisitos del módulo 3 sobre materiales de partida derivados de sangre o plasma humanos pueden sustituirse por un <b>archivo principal sobre plasma</b> (PMF, por sus siglas en inglés), pero solo si está <b>certificado con arreglo a la legislación de la Unión</b>. Un certificado expedido por la autoridad de un tercer país, como Nueva Zelanda, no produce ese efecto en un registro europeo.</p>
+<p>La evaluación válida corresponde a dos organismos:</p>
+<ul>
+<li><b>Agencia Europea de Medicamentos.</b> Hace la evaluación científica y técnica del archivo. La evaluación positiva da lugar a un certificado de cumplimiento de la legislación de la Unión, acompañado del informe de evaluación y válido en toda la Unión. El archivo se actualiza y se certifica de nuevo cada año.</li>
+<li><b>Autoridad nacional competente.</b> Evalúa el archivo cuando este corresponde únicamente a medicamentos cuya autorización de comercialización se limita a un solo Estado miembro. En España es la Agencia Española de Medicamentos y Productos Sanitarios.</li>
+</ul>
+<p>Nagarlabs tiene dos caminos:</p>
+<ul>
+<li><b>Certificación del archivo.</b> El centro de fraccionamiento prepara y mantiene al día el archivo: origen del plasma, con los centros de recogida y de análisis, su inspección y aprobación, los datos epidemiológicos de infecciones transmisibles, los criterios de selección y exclusión de donantes y la trazabilidad de cada donación hasta el producto terminado y a la inversa; calidad y seguridad del plasma; y la lista de los medicamentos para los que es válido. El solicitante o el titular lo presenta a la Agencia, los expedientes de Nagar-ALB y Nagar-FVIII remiten a él, y la autoridad que concede o concedió cada autorización tiene en cuenta la certificación.</li>
+<li><b>Información en el propio expediente.</b> Sin certificación, la misma información se incluye en el módulo 3, sección 3.2.S, de cada medicamento, y se actualiza y se presenta para su aprobación cada año.</li>
+</ul>
+<p>El plasma neozelandés sigue siendo utilizable. Los criterios de selección y exclusión de donantes de la Directiva 2002/98/CE, que el Reglamento (UE) 2024/1938 deroga con efectos a partir del 7 de agosto de 2027, se aplican también al plasma importado de terceros países, y el plasma debe cumplir la monografía de la Farmacopea Europea de plasma humano para fraccionamiento. En España, además, el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios faculta a la Administración para denegar o revocar la importación y la autorización como medicamento de los hemoderivados cuyo plasma no proceda de donaciones altruistas realizadas en centros de Estados miembros de la Unión Europea que reúnan las debidas garantías. En todo caso, el solicitante o titular de la autorización asume la responsabilidad del medicamento aunque no sea el titular del archivo.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, anexo I, parte III, archivo principal sobre plasma (sustitución del módulo 3, contenido, presentación, evaluación, certificación y recertificación anual, excepción nacional) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, anexo I, parte III (transposición) · Guía EMA/CHMP/BWP/706271/2010 sobre los medicamentos derivados del plasma (alternativa del módulo 3, donantes de plasma importado) · Directiva 2002/98/CE, sobre normas de calidad y de seguridad para la extracción, verificación, tratamiento, almacenamiento y distribución de sangre humana y sus componentes · Reglamento (UE) 2024/1938, sobre normas de calidad y seguridad de las sustancias de origen humano destinadas a su aplicación en el ser humano · Farmacopea Europea, monografía 0853, plasma humano para fraccionamiento · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (medicamentos de origen humano).</div>
+</div>
+<h4>P3 — ¿Puede liberar lotes en la UE con los resultados analíticos del fabricante indio?</h4>
+<div class="ans">
+<p><b>No, salvo que exista un acuerdo de reconocimiento mutuo (ARM) con ese tercer país.</b> La <b>persona cualificada</b> que certifica el producto terminado responde de que cada lote se haya fabricado conforme a las Normas de Correcta Fabricación y a la autorización de comercialización; y, a falta de ARM, responde también de que el lote haya sido sometido <b>en un Estado miembro</b> a un <b>análisis cualitativo completo</b>, a un <b>análisis cuantitativo de al menos todos los principios activos</b> y a los demás ensayos necesarios para garantizar la calidad conforme a la autorización. La India no tiene ARM aplicable a estos productos.</p>
+<p>El muestreo sí admite flexibilidad: puede tomarse tras la llegada a la UE o en el emplazamiento del tercer país, siempre que exista una justificación técnica documentada y un proceso formal de gestión del riesgo de calidad; las muestras tomadas fuera de la UE deben transportarse en condiciones equivalentes a las del lote. Lo que no se puede es <b>sustituir el reanálisis en la UE</b> por el certificado de análisis del fabricante indio.</p>
+<p>Matiz específico del tema: para Nagar-ALB y Nagar-FVIII esta certificación de la persona cualificada <b>no agota el control</b>. Al ser hemoderivados, cada lote debe superar además la <b>autorización previa de lote</b> por la autoridad competente antes de comercializarse. Son dos capas distintas: la certificación de la persona cualificada es responsabilidad del fabricante; la liberación oficial es un control público independiente.</p>
+<div class="fund"><b>Fundamento:</b> EudraLex Vol. 4, Anexo 16 (certificación por la persona cualificada y liberación de lotes), con base en la Directiva 2001/83/CE; Real Decreto 1345/2007 para la autorización previa de lote de hemoderivados.</div>
+</div>
+<div class="case-head">
+<h3>2023 · Medicamentos Biológicos · Ejercicio 4</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  La compañía <b>VACUNATE</b> desarrolla una <b>vacuna de uso humano consistente en un adenovirus atenuado</b>, generado por <b>ingeniería genética</b> mediante mutaciones en el genoma vírico que lo atenúan. El adenovirus se crece en cultivo de células de mamífero. La compañía plantea consultas a la AEMPS de cara a la solicitud de autorización de comercialización.
+</div>
+<h4>P6 · Aplicabilidad de ICH Q5A(R2) y CPMP/BWP/268/95 a una vacuna viva atenuada</h4>
+<div class="ans">
+<p>Ninguna de las dos guías es aplicable como programa de validación del aclaramiento viral, porque ambas excluyen expresamente este tipo de producto:</p>
+<ul>
+<li><b>ICH Q5A(R2).</b> Cubre los productos biotecnológicos derivados de líneas celulares y ciertos vectores víricos modificados genéticamente, siempre que admitan aclaramiento viral sin efecto negativo sobre el producto. Excluye las vacunas víricas inactivadas y las vivas atenuadas que contienen agentes autorreplicativos.</li>
+<li><b>CPMP/BWP/268/95.</b> Se aplica a la validación de la inactivación o eliminación de virus en todas las categorías de medicamentos biológicos de uso humano, salvo las vacunas víricas vivas, incluidos los vectores vivos modificados genéticamente.</li>
+</ul>
+<p>La razón de fondo es que el principio activo es un virus vivo, y una etapa de inactivación o eliminación viral destruiría el propio medicamento. La seguridad frente a agentes extraños descansa por eso en el control del material de partida y del proceso, que VACUNATE debe documentar así:</p>
+<ul>
+<li><b>Lotes de siembra y bancos celulares.</b> Producción basada en un sistema de lotes de siembra víricos y bancos celulares maestro y de trabajo, sometidos a ensayos que demuestren que están libres de agentes extraños, sin superar el número de pases de la vacuna que resultó satisfactoria en los ensayos clínicos.</li>
+<li><b>Sustrato celular y agentes extraños.</b> Requisitos de la Farmacopea Europea sobre sustratos celulares para la producción de vacunas de uso humano y ensayos de agentes extraños en vacunas víricas de uso humano.</li>
+<li><b>Materiales de origen humano o animal.</b> Si se emplean, se aplican los requisitos generales de seguridad viral de la Farmacopea Europea.</li>
+</ul>
+<p>La información se presenta en la evaluación de la seguridad respecto a los agentes extraños, entre los anexos del módulo 3 del expediente. Del anexo 6 de la ICH Q5A(R2), sobre vectores víricos modificados genéticamente, solo pueden tomarse principios, porque su ámbito son los productos que admiten aclaramiento viral.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q5A(R2), EMA/CHMP/ICH/804363/2022, sobre la evaluación de la seguridad viral de los productos biotecnológicos derivados de líneas celulares de origen humano o animal (ámbito, exclusiones y anexo 6) · Nota orientativa CPMP/BWP/268/95 sobre los estudios de validación viral (ámbito y exclusión de las vacunas víricas vivas) · Farmacopea Europea, monografía 0153, vacunas para uso humano (sistema de lote de siembra, número de pases y remisión a los capítulos 5.1.7, 5.2.3 y 2.6.16) · Guía de normas de correcta fabricación de la Unión Europea, anexo 2 (sistema de lotes de siembra y bancos celulares) · Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, anexo I, módulo 3 (agentes extraños en los medicamentos biológicos).</div>
+</div>
+<h4>P10 · Liberación oficial de los lotes de la vacuna según la legislación europea y española</h4>
+<div class="ans">
+<p><b>Sí</b>, en dos planos:</p>
+<ul>
+<li><b>Plano europeo.</b> La Directiva 2001/83/CE permite a un Estado miembro, cuando lo considere necesario por interés de la salud pública, exigir al titular que someta al control de un laboratorio oficial muestras de cada lote de granel o de medicamento antes de su comercialización. El supuesto incluye expresamente las vacunas vivas. El control no se exige si la autoridad de otro Estado miembro ya ha examinado el lote y lo ha declarado conforme, y el examen debe concluir en 60 días desde la recepción de las muestras. Se articula mediante la liberación oficial de lotes por la autoridad de control (OCABR), cuya red coordina la Dirección Europea de Calidad del Medicamento: un laboratorio oficial de control de medicamentos ensaya el lote y emite un certificado reconocido en la Unión Europea, en el Espacio Económico Europeo y en los Estados con acuerdo de reconocimiento mutuo que lo cubra.</li>
+<li><b>Plano español.</b> El texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios faculta a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) para someter a autorización previa cada lote de producto terminado de los productos biológicos cuando lo exija la salud pública. El Real Decreto 1345/2007 lo concreta para las vacunas: la AEMPS somete a autorización previa cada lote y condiciona su comercialización a esa conformidad, con revisión de los protocolos de producción y control y, en su caso, ensayos analíticos.</li>
+</ul>
+<p>Si se acredita que la autoridad de otro Estado miembro ha certificado el lote, la AEMPS otorga la autorización sin nuevos análisis, y tampoco analiza cuando así lo decide con base en un análisis de riesgos. Sin análisis, el lote se entiende autorizado si en cinco días la AEMPS no pide subsanación; con análisis, se resuelve en sesenta días como máximo. En la vacuna de la gripe estacional los plazos son de dos y treinta días.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano (control oficial de lotes de vacunas vivas) · Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (autorización previa de lotes de productos biológicos) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (autorización previa de lotes de vacunas, reconocimiento y plazos) · Dirección Europea de Calidad del Medicamento, liberación oficial de lotes de biológicos humanos por la autoridad de control.</div>
+</div>
+<div class="case-head">
+<h3>2022 · Medicamentos Biológicos · Ejercicio 4 (sub-preguntas parciales)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  Solicitud de asesoramiento científico previa a la autorización de un <b>anticuerpo monoclonal biosimilar</b> dirigido a una molécula de superficie de células cancerosas, con mecanismo de acción citotóxico.
+</div>
+<h4>P4 · Validación vírica con dos virus modelo envueltos, uno de ARN y otro de ADN</h4>
+<div class="ans">
+<p><b>No es aceptable.</b> Un anticuerpo monoclonal producido en cultivo celular entra en el ámbito de la guía ICH Q5A(R2), y el diseño propuesto falla en tres puntos:</p>
+<ul>
+<li><b>Número de virus.</b> Para caracterizar la capacidad general del proceso, la guía pide en general al menos tres virus modelo inespecíficos con características distintas; dos no alcanzan ese mínimo.</li>
+<li><b>Virus no envueltos.</b> El panel debe abarcar estructuras fisicoquímicas diversas: un virus pequeño, no envuelto y resistente, como un parvovirus o un poliomavirus, junto a virus envueltos de ARN y de ADN. La guía pide prestar especial atención a los no envueltos, más resistentes a los tratamientos fisicoquímicos, y un panel solo de envueltos sobreestima la capacidad del proceso.</li>
+<li><b>Virus modelo específico.</b> Si la línea celular es de roedor, como las CHO, NS0 o SP2/0 habituales, y solo se detecta un retrovirus de roedor, debe añadirse la evaluación con un virus modelo específico, como el virus de la leucemia murina.</li>
+</ul>
+<p>El estudio se realiza a escala reducida en un laboratorio separado, porque las normas de correcta fabricación impiden introducir virus en la planta, y conforme a las buenas prácticas de laboratorio. Se recomiendan dos etapas de eliminación complementarias, una de ellas eficaz frente a virus no envueltos. Una etapa eficaz logra de forma reproducible reducciones del orden de 4 log10 o más en al menos dos estudios independientes, y las reducciones de 1 log o menos se ignoran.</p>
+<p>Los medicamentos derivados del plasma siguen la misma lógica a través de su guía propia, que pide dos etapas complementarias, al menos una eficaz frente a virus no envueltos.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q5A(R2) sobre la evaluación de la seguridad vírica de los productos biotecnológicos derivados de líneas celulares de origen humano o animal (ámbito, elección de virus, casos de la evaluación y etapas eficaces) · Nota orientativa CPMP/BWP/268/95 sobre los estudios de validación vírica (laboratorio separado, escala reducida e interpretación de la reducción) · Guía EMA/CHMP/BWP/706271/2010 sobre los medicamentos derivados del plasma (dos etapas complementarias).</div>
+</div>
+<h4>P9 — Seguridad frente a EET del suero bovino del banco celular maestro</h4>
+<div class="ans">
+<p><b>No es aceptable omitir la documentación.</b> Los agentes de las encefalopatías espongiformes transmisibles <b>quedan fuera del ámbito de ICH Q5A</b> —que trata de virus— y se abordan por la vía específica de EET: todo material de origen bovino empleado en la producción exige documentación de cumplimiento, con país de origen, categoría de riesgo geográfico y trazabilidad del lote. El razonamiento causal es directo: los priones <b>no se inactivan</b> con los procedimientos diseñados frente a virus, de modo que la garantía se desplaza por completo al <b>control del origen</b> del material.</p>
+<div class="fund"><b>Fundamento:</b> ICH Q5A(R2) (exclusión expresa de los agentes de EET de su alcance); nota explicativa de la EMA sobre minimización del riesgo de transmisión de agentes de EET por medicamentos (EMA/410/01 rev. 3); capítulo 5.2.8 de la Farmacopea Europea.</div>
+</div>
+<div class="case-head">
+<h3>2022 adicional (convocatoria de marzo) · Medicamentos Biológicos · Ejercicio 4 (parcial)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a>
+</div>
+<div class="enunciado">
+<div class="etit">Enunciado (extracto)</div>
+  Vacuna basada en <b>ARN mensajero</b> frente al virus respiratorio sincitial, obtenida por transcripción in vitro a partir de un plásmido linealizado y administrada encapsulada en una <b>nanopartícula lipídica</b> de cuatro lípidos.
+</div>
+<h4>P1 · Materiales de partida de una vacuna de ARNm</h4>
+<div class="ans">
+<p>La guía de la Agencia Europea de Medicamentos sobre la calidad de las vacunas de ARNm, todavía en borrador, define el material de partida como todo componente, reactivo o material usado en la fabricación que forma parte de la sustancia activa final. Son, por tanto:</p>
+<ul>
+<li><b>Nucleótidos.</b> Los que se incorporan al ARNm durante la transcripción in vitro.</li>
+<li><b>Caperuza 5'.</b> La caperuza o sus reactivos de encapuchado.</li>
+<li><b>Molde de ADN lineal.</b> Aunque no forma parte de la sustancia activa, se considera material de partida porque define la secuencia del ARNm. Se documentan su origen, su fabricación y su caracterización, la secuencia completa con todos los elementos anotados y justificados y, si procede, la línea celular huésped que lo produce; la Farmacopea Europea le dedica el capítulo general 5.40.</li>
+</ul>
+<p>De los nucleótidos y de la caperuza se indican los proveedores y las especificaciones, con al menos identidad y pureza, y se aportan certificados de análisis. Los lípidos de la nanopartícula quedan fuera de esta lista porque no forman parte de la sustancia activa: son excipientes del producto terminado. Los demás reactivos del proceso, como la ARN polimerasa T7, la desoxirribonucleasa o los tampones, no se incorporan a la sustancia activa y son materias primas: se declaran con su especificación y certificado de análisis, su eliminación se demuestra (la proteína residual, que incluye las enzimas, se ensaya en la liberación) y, si son de origen biológico, cumplen la nota EMA/410/01 y los documentos de seguridad viral.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/BWP/82416/2025 de la Agencia Europea de Medicamentos sobre la calidad de las vacunas de ARNm, en borrador (sustancia activa y control de materiales) · Farmacopea Europea, capítulo general 5.40 sobre los moldes de ADN para la preparación de sustancias de ARNm.</div>
+</div>
+<div class="ans">
+<h4>P2 · Consideración del ARNm y de los lípidos en la composición del producto final</h4>
+<p>El <b>ARNm es la sustancia activa</b>, y solo él, según la guía de calidad de las vacunas de ARNm. Los <b>lípidos de la nanopartícula son excipientes</b>: figuran en la composición cualitativa y cuantitativa con su cantidad por dosis, su función y la referencia a su norma de calidad. Su condición de excipientes no los saca del control, porque el tamaño y la polidispersión de la nanopartícula, la eficiencia de encapsulación y la identidad y el contenido de cada lípido son atributos críticos de calidad del producto terminado. Los lípidos que se usan por primera vez en un medicamento o por esa vía son excipientes nuevos y se documentan con el formato de una sustancia activa.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/BWP/82416/2025 de la Agencia Europea de Medicamentos sobre la calidad de las vacunas de ARNm, en borrador (sustancia activa, composición, atributos críticos y control de excipientes).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>PANAMED, medicamento de tres componentes frente al virus XM-37</i> (Medicamentos biológicos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>PANAMED</b> desarrolla un medicamento frente a un virus emergente, <b>XM-37</b>, con tropismo hepático y capaz de causar carcinoma hepatocelular. Tiene tres componentes: un <b>adenovirus tipo 5 recombinante no replicativo</b> que expresa antígenos del virus, una <b>inmunoglobulina</b> neutralizante y un <b>antiviral de síntesis química</b>. <b>P7:</b> opciones terapéuticas o tipos de producto que podrían emplearse como inmunoglobulina neutralizante de XM-37.
+</div>
+<div class="ans">
+<h4>P7 · Opciones para el anticuerpo neutralizante de XM-37</h4>
+<ul>
+<li><b>Inmunoglobulina humana específica.</b> Hemoderivado obtenido de plasma de donantes seleccionados o inmunizados que tienen anticuerpos frente al agente, como la inmunoglobulina de la hepatitis B. Para XM-37 los donantes serían convalecientes o vacunados. Su potencia se determina comparando el título de anticuerpos con una preparación de referencia mediante un inmunoensayo.</li>
+<li><b>Inmunoglobulina humana normal.</b> Contiene los anticuerpos IgG de sujetos normales. Frente a un virus emergente aportaría pocos anticuerpos específicos, por lo que su utilidad sería escasa.</li>
+<li><b>Anticuerpo monoclonal.</b> Inmunoglobulina o fragmento de especificidad definida producido por un único clon de células, a partir de linfocitos B inmortalizados o de líneas celulares obtenidas por ADN recombinante. Permite elegir un epítopo neutralizante y producir sin depender de donantes. Al obtenerse por el método del hibridoma o del anticuerpo monoclonal, su autorización es centralizada obligatoria.</li>
+<li><b>Plasma de convalecientes.</b> Plasma de donantes recuperados transfundido como tal. No es un medicamento, porque la normativa de medicamentos excluye la sangre completa, el plasma y las células sanguíneas de origen humano, salvo el plasma elaborado mediante un proceso industrial.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, monografías de inmunoglobulina humana de la hepatitis B (definición y potencia) y de anticuerpos monoclonales para uso humano (definición) · Reglamento (CE) 726/2004 (autorización centralizada obligatoria de los medicamentos obtenidos por hibridoma y anticuerpo monoclonal) · Directiva 2001/83/CE (exclusión de la sangre y el plasma, salvo el elaborado industrialmente).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>PANAMED, medicamento de tres componentes frente al virus XM-37</i> (Medicamentos biológicos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>PANAMED</b> desarrolla un medicamento frente a un virus emergente, <b>XM-37</b>, con tropismo hepático y capaz de causar carcinoma hepatocelular. Tiene tres componentes: un <b>adenovirus tipo 5 recombinante no replicativo</b> que expresa antígenos del virus, una <b>inmunoglobulina</b> neutralizante y un <b>antiviral de síntesis química</b>. <b>P8:</b> si la inmunoglobulina derivase de plasma humano, ¿debería someterse a liberación de lotes según el artículo 114 de la Directiva 2001/83/CE?
+</div>
+<div class="ans">
+<h4>P8 · Liberación oficial de los lotes de la inmunoglobulina de plasma humano</h4>
+<p><b>Sí</b>, una vez autorizada, porque la inmunoglobulina obtenida de plasma humano es un medicamento derivado de la sangre o del plasma humanos:</p>
+<ul>
+<li><b>Directiva 2001/83/CE.</b> Por razones de salud pública, el Estado miembro puede exigir al titular que presente muestras de cada lote de granel o de producto acabado para su examen por un laboratorio oficial de control antes de su puesta en circulación. Se exceptúa el lote ya examinado y declarado conforme por otro Estado miembro. El examen se completa en 60 días desde la recepción de las muestras.</li>
+<li><b>España.</b> La AEMPS somete a autorización previa cada lote de producto terminado de hemoderivados y condiciona su comercialización a la conformidad. La autorización supone revisar los protocolos de producción y control y, si procede, analizar el lote. Si el lote lo ha certificado la autoridad de otro Estado miembro, se autoriza sin nuevos análisis.</li>
+<li><b>Plazos.</b> Sin análisis, el lote se entiende autorizado si la AEMPS no requiere subsanación en 5 días. Con análisis, la solicitud se resuelve en 60 días como máximo.</li>
+<li><b>Certificado europeo.</b> El certificado de liberación oficial de lotes (OCABR) lo emite un laboratorio oficial y confirma que el lote cumple las especificaciones de la autorización.</li>
+</ul>
+<p>Durante el desarrollo no se aplica, porque la autorización previa de lotes excluye los productos en fase de ensayos clínicos. En España también se somete a autorización previa cada lote de vacunas, lo que alcanzaría a Ad5-VAC.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE (control de lotes de los medicamentos derivados de sangre o plasma humanos por un laboratorio oficial) · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (autorización previa de lotes de hemoderivados y de vacunas) · EDQM, preguntas y respuestas sobre la liberación oficial de lotes (OCABR).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>PANAMED, medicamento de tres componentes frente al virus XM-37</i> (Medicamentos biológicos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>PANAMED</b> desarrolla un medicamento frente a un virus emergente, <b>XM-37</b>, con tropismo hepático y capaz de causar carcinoma hepatocelular. Tiene tres componentes: un <b>adenovirus tipo 5 recombinante no replicativo</b> que expresa antígenos del virus, una <b>inmunoglobulina</b> neutralizante y un <b>antiviral de síntesis química</b>. <b>P9:</b> XM-37 es un virus envuelto presente en la sangre de los infectados; método para inactivarlo en las mezclas de plasma para hemoderivados.
+</div>
+<div class="ans">
+<h4>P9 · Inactivación de un virus envuelto en las mezclas de plasma</h4>
+<p>Para un virus envuelto, el método de referencia es el <b>tratamiento con disolvente y detergente</b>. Un disolvente como el fosfato de tri-n-butilo, combinado con un detergente no iónico como el Tritón X-100 o el polisorbato 80, inactiva los virus envueltos y es un procedimiento consolidado. Sus condiciones son estas:</p>
+<ul>
+<li><b>Sin agregados.</b> La disolución debe estar libre de agregados que protejan el virus, lo que se consigue filtrando antes de añadir los reactivos.</li>
+<li><b>Mezcla y temperatura.</b> La validación física demuestra que la mezcla es homogénea y que la temperatura se controla en todo el volumen durante la incubación.</li>
+<li><b>Controles en proceso.</b> Se comprueba que se han añadido las cantidades correctas de disolvente y detergente.</li>
+<li><b>Residuos.</b> Los niveles residuales se reducen en el proceso y se controlan en el producto final.</li>
+<li><b>Validación.</b> La cinética de inactivación se estudia en el peor caso (límites inferiores de concentración de reactivos y de temperatura), considerando el contenido lipídico del intermedio.</li>
+</ul>
+<p>El tratamiento no inactiva los virus sin envoltura. Por eso conviene incorporar dos etapas eficaces y complementarias, al menos una eficaz frente a virus sin envoltura. Otras etapas eficaces frente a virus envueltos son la pasteurización en solución a 60 °C durante 10 horas y, en las inmunoglobulinas, el pH bajo, en torno a 4. Un virus emergente como XM-37 ilustra por qué el proceso debe inactivar o eliminar el espectro de virus más amplio posible.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/BWP/706271/2010 de la Agencia Europea de Medicamentos sobre medicamentos derivados del plasma (etapas eficaces de inactivación o eliminación vírica, tratamiento con disolvente y detergente, calentamiento en solución, pH bajo).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 4: una vez autorizado en España, ¿debe someterse cada lote a autorización previa?</div>
+<div class="ans"><h4>P4.b · Autorización previa de cada lote de HEMO-X en España</h4>
+<p><b>Sí, en España es obligatoria.</b> Por motivos de salud pública, la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) somete a autorización previa cada lote de fabricación de producto terminado de medicamentos hemoderivados y condiciona su comercialización a su conformidad. La Directiva 2001/83/CE deja la decisión en manos de cada Estado: las autoridades pueden exigir muestras de cada lote para su examen por un laboratorio oficial de control antes de su puesta en circulación, y España ha ejercido esa facultad.</p>
+<ul>
+<li><b>Contenido.</b> Revisión de los protocolos de producción y control y, en su caso, ensayos analíticos.</li>
+<li><b>Lote certificado en otro Estado.</b> Si el lote ya ha sido certificado por la autoridad competente de otro Estado miembro, se autoriza sin nuevos análisis; es el caso de la liberación oficial europea, en la que un laboratorio oficial confirma que el lote de un medicamento derivado de sangre humana cumple las especificaciones autorizadas.</li>
+<li><b>Plazo.</b> Si no hacen falta análisis, el lote se entiende autorizado cuando la AEMPS no pide subsanar la solicitud en 5 días; si la solicitud exige analizar el lote, se resuelve en un máximo de 60 días desde su presentación.</li>
+<li><b>Excepciones.</b> Quedan fuera los derivados del plasma usados como excipiente o reactivo y los productos en ensayo clínico.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente (autorización previa de lotes de hemoderivados) · Directiva 2001/83/CE (control oficial de lotes) · Dirección Europea de la Calidad del Medicamento, liberación oficial de lotes (OCABR).</div>
+</div>
+<h2 class="sec">5 · Control de cobertura: ¿permite el modelo responder a todo esto?</h2>
+<p class="lead">Control inverso obligatorio: no basta con que cada afirmación del modelo tenga fuente; el modelo debe <b>permitir responder</b> a las preguntas prioritarias y a las sub-preguntas EJ4 del tema.</p>
+<table>
+<tr><th>Contenido exigido</th><th>Origen</th><th>Estado</th><th>Decisión</th></tr>
+<tr><td>PMF: dossier independiente, común a varios medicamentos, certificación EMA, actualización anual</td><td>EJ1 ×4 + EJ4 2024 P2</td><td><span class="tag core">CUBIERTA</span></td><td>Ya en el bloque I del modelo.</td></tr>
+<tr><td>Fraccionamiento de Cohn-Oncley (etanol y temperatura)</td><td>EJ1 ×3</td><td><span class="tag core">CUBIERTA</span></td><td>Con el matiz de la acetona como distractor.</td></tr>
+<tr><td>Doble paso de inactivación viral, uno frente a no envueltos; 268/95 vs. ICH Q5A; 4 log</td><td>EJ1 ×3 + EJ4 2024 P1, 2022 P4</td><td><span class="tag core">CUBIERTA</span></td><td>Ya en el bloque I.</td></tr>
+<tr><td>Liberación oficial de lotes: la Directiva faculta, España obliga; plazos 5/60 y 2/30; reconocimiento mutuo; OCABR y red OMCL</td><td>EJ1 ×6 + EJ4 2023 P10</td><td><span class="tag core">CUBIERTA</span></td><td>Ya en el bloque IV.</td></tr>
+<tr><td>Cuatro definiciones de radiofármacos y exención extemporánea</td><td>EJ1 ×3</td><td><span class="tag core">CUBIERTA</span></td><td>Ya en el bloque III.</td></tr>
+<tr><td>VAMF: parte independiente, certificación EMA, excepción de la gripe</td><td><span class="tag core">CUBIERTA</span></td><td>Ya en el bloque II.</td></tr>
+<tr><td><b>Trípode de la seguridad viral</b>: tres enfoques complementarios y ninguno suficiente por sí solo</td><td>EJ4 2024 P1</td><td><span class="tag gap">LAGUNA</span></td><td><b>Añadido</b> al modelo (anexo A, no examinable).</td></tr>
+<tr><td><b>Ámbito de las dos guías</b>: exclusión de vacunas víricas vivas de 268/95 y de vivas atenuadas de Q5A</td><td>EJ4 2023 P6</td><td><span class="tag gap">LAGUNA</span></td><td><b>Añadido</b> al modelo (anexo B).</td></tr>
+<tr><td><b>Emisor del certificado PMF</b> y excepción del Estado miembro único</td><td>EJ4 2024 P2</td><td><span class="tag gap">LAGUNA</span></td><td><b>Añadido</b> al modelo (anexo C).</td></tr>
+<tr><td><b>Alcance del certificado OCABR</b>: monografía y expediente, no todas las especificaciones</td><td>EJ1 2022A·MedBio·118</td><td><span class="tag gap">LAGUNA</span></td><td><b>Añadido</b> al modelo (anexo D).</td></tr>
+<tr><td>Certificación por persona cualificada y reanálisis en la UE sin ARM</td><td>EJ4 2024 P3</td><td><span class="tag desc">DESCARTADA</span></td><td>Materia del Tema 73 (liberación de lotes y persona cualificada). Se responde en este informe, pero no se lleva al modelo del 55: inflaría el tema sin ser suyo.</td></tr>
+<tr><td>NCF Anexo 3 de radiofármacos; estabilidad; especificaciones radioquímicas</td><td>EJ1 ×4</td><td><span class="tag desc">DESCARTADA</span></td><td>Materia de los Temas 69 y 23. En el 55 basta el aspecto diferencial (radioprotección y caducidad corta).</td></tr>
+<tr><td>Guía vCJD (CPMP/BWP/5136/03), plasma del Reino Unido</td><td>EJ1 2024·MedBio·103</td><td><span class="tag desc">DESCARTADA</span></td><td>Detalle hipertécnico de una sola pregunta. Se menciona en el informe; no entra en un modelo de 60 minutos.</td></tr>
+</table>
+<div class="note"><b>Resultado.</b> Cuatro lagunas detectadas, <b>las cuatro ya incorporadas al modelo</b> en un anexo envuelto en <code>%%NOTRACE</code>: material de referencia que no cuenta para el techo de 3.000 palabras ni entra en la trazabilidad, pero que deja el dato disponible para el repaso. El cuerpo examinable del modelo <b>no ha crecido</b>.</div>
+<h2 class="sec">6 · ¿Sirven las preguntas de años anteriores con el temario actual?</h2>
+<p class="lead">Es la pregunta que de verdad decide cuánto tiempo merece cada pregunta antigua. Hay que cruzar dos cosas: de qué <b>especialidad de origen</b> venía la pregunta y <b>cuánto se recortó</b> esa materia al fusionarse en ETGOA.</p>
+<table>
+<tr><th>Origen de las preguntas</th><th>Recorte en ETGOA</th><th>¿Responde el modelo actual?</th><th>Valor de repaso</th></tr>
+<tr><td><b>Medicamentos Biológicos</b> (2022, 2022A, 2023, 2024) — 13 preguntas del núcleo</td><td>Moderado-alto: de un temario propio completo a los temas 32, 45, 55, 64, 65, 66 y 70</td><td><b>Sí, casi íntegramente.</b> Las 11 del núcleo hemoderivados y liberación de lotes se responden con el modelo; las dos restantes, con el anexo añadido</td><td><span class="tag core">ALTO</span> Es la fuente más fiel: mismo enunciado, misma norma, mismo enfoque</td></tr>
+<tr><td><b>Examen 2025 «Garantías»</b> — 2 preguntas (OCABR y PMF)</td><td>Ninguno: es ya la especialidad fusionada</td><td><b>Sí</b>, ambas</td><td><span class="tag y2025">MÁXIMO</span> Única muestra real del examen actual. Ambas caen en los ejes ① y ④, lo que confirma dónde está el peso</td></tr>
+<tr><td><b>Química y Tecnología Farmacéutica</b> — definiciones y especificaciones de radiofármacos</td><td>Moderado: temas 43 y 46-54</td><td><b>Parcialmente.</b> Las definiciones sí; las especificaciones radioquímicas y la estabilidad, no (son de otros temas)</td><td><span class="tag sec">MEDIO</span> Útil solo la parte de definiciones</td></tr>
+<tr><td><b>Inspección y Control</b> — NCF Anexo 3 de radiofármacos</td><td>Moderado: temas 68-78</td><td><b>No</b>, ni debe: es contenido del Tema 69</td><td><span class="tag desc">BAJO</span> No estudiar desde el Tema 55</td></tr>
+<tr><td><b>Medicamentos Veterinarios</b></td><td>Integrado y transversal</td><td><b>No aplica.</b> El título dice «de uso humano»</td><td><span class="tag desc">NULO</span></td></tr>
+
+</table>
+<div class="note"><b>Deriva normativa a vigilar.</b> Las preguntas viejas envejecen por la norma, no por el enunciado. Tres puntos de este tema donde conviene comprobar la vigencia antes de dar por buena una respuesta de 2022: <b>(1)</b> el <b>Reglamento (UE) 2024/1938</b>, sobre normas de calidad y seguridad de las <b>sustancias de origen humano</b>, <b>deroga la Directiva 2002/98/CE</b> —justo la norma que marca la frontera del eje ①— y será <b>aplicable a partir del 7 de agosto de 2027</b>; conviene tenerlo presente sin dejar de estudiar la Directiva, que sigue siendo el derecho vigente hasta esa fecha. <b>(2)</b> La guía <b>ICH Q5A pasó a la revisión R2</b>, que amplía el alcance a vectores víricos modificados genéticamente y a productos derivados de ellos e incorpora la secuenciación de nueva generación: una respuesta de 2022 sobre el alcance de Q5A puede haber cambiado de matiz. <b>(3)</b> El código comunitario de medicamentos de uso humano, del que cuelga todo el tema, está sometido a un proceso de revisión en la Unión; comprobar la vigencia de los artículos citados antes de dar por buena una respuesta antigua.</div>
+<div class="gapbox"><h4>Punto ciego del sistema de minado que este informe corrige</h4>
+
+<p>Se ha añadido la entrada <code>"55": ["II-18", "III-59"]</code> al mapa de equivalencias, pero <b>eso por sí solo no basta</b>: comprobado en ejecución, el script sigue devolviendo ruido (preguntas del Consejo Interterritorial y de la Ley General de Salud Pública).</p>
+</div>
+<div class="src">1.4, 1.6-1.9, 6.2, 7, 109, 110, 114, 115 y Anexo I Partes I y III) · Directiva 2002/98/CE · Real Decreto Legislativo 1/2015 (TRLGURMPS) · Real Decreto 1345/2007 · Real Decreto 1088/2005 · Reglamento (CE) 726/2004 · CPMP/BWP/268/95 · EMA/CHMP/BWP/706271/2010 · CPMP/BWP/5136/03 · ICH Q5A(R2) · EMA/410/01 rev. 3 · EudraLex Vol. 4 Anexos 2, 3 y 16 · EDQM (red OMCL / GEON).</div>
+<footer>Tema 55 ETGOA · Informe de análisis EJ1/EJ4 · Medicamentos de uso humano: hemoderivados, inmunológicos y radiofármacos</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

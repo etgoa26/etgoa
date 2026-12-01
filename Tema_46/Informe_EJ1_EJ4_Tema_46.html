@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 46 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 46 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Control de la esterilidad de los medicamentos de uso humano y veterinarios. Calidad microbiológica de los medicamentos no estériles. Métodos de control según Farmacopea Europea.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Química y Tecnología Farmacéutica</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido por palabra clave. Segundo, analiza el <b>EJ4</b> (caso práctico) y resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 46. Tercero, <b>comprueba si el modelo de examen permite responder</b> a esas preguntas: las tres lagunas detectadas <b>ya se han incorporado</b> al modelo. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas en el triaje con su motivo.</p>
+
+<h2 class="sec">1 · Los ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Control de la esterilidad (Ph. Eur. 2.6.1)</h4>Qué formas <b>deben</b> ser estériles (parenterales, oftálmicas, irrigación); ensayo con <b>dos medios</b> (<span class="hl">tioglicolato</span> 30–35 °C anaerobias / <span class="hl">soja-caseína</span> 20–25 °C hongos y aerobias); <span class="hl">filtración por membrana ≤ 0,45 µm</span> (preferente) vs. inoculación directa (≤ 10 %); <b>growth promotion</b> ≠ <b>idoneidad del método</b> (≤ 100 UFC); incubación <span class="hl">≥ 14 días</span>; causas de invalidación; interpretación estadística.</div>
+<div class="card a"><h4>② Calidad microbiológica de no estériles (5.1.4)</h4><b>Recuento (2.6.12)</b>: <span class="hl">TAMC</span> (TSA, 30–35 °C, 3–5 d) y <span class="hl">TYMC</span> (Sabouraud, 20–25 °C, 5–7 d); técnicas: membrana / placa / NMP. <b>Especificados (2.6.13)</b>: <i>E. coli, Salmonella, P. aeruginosa, S. aureus…</i> Criterios <span class="hl3">por vía de administración</span>; plantas medicinales orales en <b>5.1.8</b>.</div>
+<div class="card p"><h4>③ Métodos de control según la Farmacopea Europea</h4>Los métodos son los capítulos generales de los ejes ① y ②; aquí queda su <span class="hl">naturaleza jurídica vinculante</span> (Convenio ETS 50; Directiva 2001/83/CE y Reg. (UE) 2019/6). El sistema que la elabora y aplica (<b>Comisión</b>, <b>EDQM</b>, <b>CEP</b>, red <b>OMCL</b>) es de los <b>temas 9 y 43</b>.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Qué garantiza y qué no el ensayo final (<span class="hl2">limitación estadística</span>) y qué lo puede sustituir; <b>métodos alternativos</b> admitidos con equivalencia demostrada; número máximo de <b>subcultivos</b> de las cepas de referencia (<span class="hl">5 pases</span>); ensayo de <b>fertilidad</b> del medio frente a <b>idoneidad</b> del método.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 46, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<p class="legend">Calibración: las preguntas de <b>2025</b> (especialidad ya fusionada) pesan más. <b>Solo entran preguntas del ámbito del título.</b> Quedan fuera, con su motivo en <code></code>: liberación paramétrica (tema 73) y procesos de esterilización (tema 70); especificaciones de la forma farmacéutica e ICH Q6A; calidad microbiológica de cosméticos (tema 93); endotoxinas bacterianas (2.6.14); y la esterilidad de producto sanitario del marco de productos sanitarios. También las de radiofármacos y Normas de Correcta Fabricación que arrastra el buscador por la palabra «estéril».</p>
+<h3>Eje ① · Ensayo de esterilidad (2.6.1)</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Inspección · Q96 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación a los eventos en que el test de esterilidad de medicamentos puede ser invalidado:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los resultados del control microbiológico de la instalación durante la realización del test muestran un fallo</button>
+<button data-correct="1" onclick="qz(this)">B) No se encuentra crecimiento microbiano en el control negativo</button>
+<button onclick="qz(this)">C) Al determinar la identidad de los microorganismos aislados de la prueba, el crecimiento se debe al fallo en el material usado durante el test</button>
+<button onclick="qz(this)">D) La revisión del procedimiento del test utilizado durante el test revela un defecto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección · Q99 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación al test de esterilidad de medicamentos, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) No requiere condiciones específicas en cuanto a instalaciones o equipos para su realización</button>
+<button onclick="qz(this)">B) Las condiciones de trabajo son monitorizadas regularmente</button>
+<button onclick="qz(this)">C) Un resultado satisfactorio solo indica que no se ha encontrado contaminación microbiológica en la muestra analizada en las condiciones del test</button>
+<button onclick="qz(this)">D) Puede ser invalidado si existe crecimiento microbiano en el control negativo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q113 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué afirmación es FALSA sobre el ensayo de esterilidad, según el apartado 2.6.1. de Farmacopea Europea?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El medio de enriquecimiento tioglicolato es uno de los medios utilizados para detectar el crecimiento de bacterias anaerobias fundamentalmente, aunque también se pueden detectar bacterias aerobias</button>
+<button data-correct="1" onclick="qz(this)">B) El medicamento analizado cumple con el ensayo de esterilidad si se observa turbidez en el medio de caseína y soja antes de 14 días de incubación</button>
+<button onclick="qz(this)">C) Para neutralizar las propiedades antimicrobianas de ciertos antibióticos se puede calentar la muestra a temperaturas entre 45-50 ºC</button>
+<button onclick="qz(this)">D) Si el medicamento enturbia el medio de cultivo nada más inocularlo, a los 14 días de incubación se debe realizar una resiembra a otro medio e incubarlo durante 4 días adicionales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q112 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro del ensayo de esterilidad según el Capítulo 2.6.1. de la Farmacopea Europea, ¿qué afirmación es FALSA respecto a la promoción del crecimiento?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El estudio de la promoción del crecimiento es parte del control de los medios de cultivo implicados en el ensayo</button>
+<button onclick="qz(this)">B) Sirve para comprobar si los medios de cultivo implicados en el ensayo son capaces de permitir el crecimiento de los microorganismos</button>
+<button data-correct="1" onclick="qz(this)">C) Permite comprobar la idoneidad del método en presencia del producto analizado</button>
+<button onclick="qz(this)">D) Para este estudio se debe inocular a cada medio de cultivo menos de 100 ufc de cada uno de los microorganismos indicados en Farmacopea Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Inspección · Q99 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el ensayo de esterilidad descrito en la monografía 2.6.1 “Sterility” de la Farmacopea Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El medio líquido con tioglicolato está destinado principalmente al cultivo de bacterias aerobias</button>
+<button onclick="qz(this)">B) Si el ensayo se declara inválido, en su repetición se debe incrementar el número de unidades a analizar con respecto a las del ensayo original</button>
+<button data-correct="1" onclick="qz(this)">C) Independientemente de la técnica elegida para la realización del ensayo, debe incluirse controles negativos apropiados</button>
+<button onclick="qz(this)">D) La realización del ensayo de promoción de crecimiento de cada lote de medio de cultivo empleado, no es aplicable a los medios que se adquieren listos para su uso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q113 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El capítulo 2.6.1 de Farmacopea Europea respecto al control de la esterilidad de los medicamentos indica que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El test de esterilidad se lleva a cabo en condiciones asépticas</button>
+<button onclick="qz(this)">B) Una sustancia es estéril si no se detecta el crecimiento de microorganismos en este ensayo a los 3 días para el caso de bacterias y a los 5 en el caso de hongos</button>
+<button onclick="qz(this)">C) Para el test de idoneidad se emplearán no más de 10000 unidades formadoras de colonia del microorganismo viable</button>
+<button onclick="qz(this)">D) Para el recuento total de mohos y levaduras se incubarán las placas 5 días a 20-25ºC</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q72 <span class="tag core">EJE ①</span> <span class="tag y2025">2025</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál es el número máximo de subcultivos permitidos para los microorganismos de referencia utilizados para la idoneidad y promoción de crecimiento en los ensayos de esterilidad y recuento microbiano según farmacopea europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 2 pases</button>
+<button data-correct="1" onclick="qz(this)">B) 5 pases</button>
+<button onclick="qz(this)">C) 10 pases si se conservan en frío</button>
+<button onclick="qz(this)">D) No hay límite siempre que la morfología sea típica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta tras la actualización del modelo (límite de 5 pases a partir del lote de siembra primario).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q114 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según describe la Farmacopea Europea, ¿cuál de las siguientes opciones sobre la idoneidad del método usado en el ensayo de esterilidad es FALSA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se realiza cuando la prueba de esterilidad tiene que llevarse a cabo en un nuevo producto</button>
+<button onclick="qz(this)">B) Se realiza siempre que hay un cambio en las condiciones experimentales de la prueba</button>
+<button onclick="qz(this)">C) Puede realizarse simultáneamente con la prueba de esterilidad del producto a examinar</button>
+<button data-correct="1" onclick="qz(this)">D) Si se demuestra que el método es idóneo significa que el medicamento tiene propiedades antimicrobianas y por tanto se garantiza su esterilidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Calidad microbiológica de no estériles (5.1.4 / 2.6.12 / 2.6.13 / 5.1.8)</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q114 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro de los métodos para el recuento de microorganismos aerobios totales, los siguientes están descritos en el capítulo 2.6.12. de Farmacopea Europea, indicar la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Vertido en placa</button>
+<button onclick="qz(this)">B) Filtración por membrana</button>
+<button data-correct="1" onclick="qz(this)">C) Cámara de Neubauer</button>
+<button onclick="qz(this)">D) Número más probable</button>
+</div>
+<div class="qcov">El modelo enumera las tres técnicas del capítulo: filtración por membrana, recuento en placa y número más probable.</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Biológicos · Q127 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Sobre los ensayos de recuento microbiológico de microorganismos, según el Capítulo 2.6.12 de la Farmacopea Europea:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En el recuento total de microorganismos aerobios (TAMC) se deben descartar los posibles mohos aislados en el medio de triptona soja</button>
+<button data-correct="1" onclick="qz(this)">B) En el recuento total de mohos y levaduras (TYMC) se deben incluir las posibles bacterias aisladas en el medio Sabouraud-dextrosa</button>
+<button onclick="qz(this)">C) En el recuento total de mohos y levaduras (TYMC) es necesario identificar previamente la especie de microorganismo aislado para incluirlos en el contaje final</button>
+<button onclick="qz(this)">D) En el recuento total de microorganismos aerobios (TAMC) se pueden utilizar medios de cultivo sólidos con indicador que permitan identificar los posibles microorganismos aislados a incluir en el contaje final</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q74 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con al texto general de Farmacopea Europea 5.1.4 “Microbiological Quality of Non-Sterile Pharmaceutical Preparations and Substances for Pharmaceutical Use” el criterio de aceptación del recuento de microorganismos aerobios totales (TAMC) para una preparación no acuosa para uso oral es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) 102 UFC/g</button>
+<button onclick="qz(this)">B) Debe demostrarse ausencia</button>
+<button onclick="qz(this)">C) 101 UFC/g</button>
+<button data-correct="1" onclick="qz(this)">D) 103 UFC/g</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química · Q55 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La calidad microbiológica de una sustancia vegetal utilizada en la producción de un preparado vegetal:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe cumplir el texto general de Farmacopea Europea 5.1.4 “Microbiological Quality of Non- Sterile Pharmaceutical Preparations and Substances for Pharmaceutical Use”</button>
+<button onclick="qz(this)">B) Debe cumplir el texto general de Farmacopea Europea 5.1.8 “Microbiological Quality of Herbal Medicinal Products for Oral Use and Extracts Used in their Preparation”</button>
+<button onclick="qz(this)">C) Generalmente no se requiere un control rutinario porque la pureza microbiana está relacionada con la producción y el almacenamiento</button>
+<button data-correct="1" onclick="qz(this)">D) Generalmente se requiere como control rutinario porque la pureza microbiana está relacionada con la producción y el almacenamiento y con la contaminación por micotoxinas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química · Q92 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué control se considera esencial en los estudios de estabilidad en condiciones aceleradas e intermedias de un medicamento tradicional a base de plantas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Micotoxinas</button>
+<button data-correct="1" onclick="qz(this)">B) Calidad microbiológica</button>
+<button onclick="qz(this)">C) Disolución</button>
+<button onclick="qz(this)">D) Esterilidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Biológicos · Q114 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El medio agar cetrimida:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un medio de enriquecimiento que, por su composición, permite detectar microorganismos de lento crecimiento tras 14 días de incubación</button>
+<button onclick="qz(this)">B) Es un medio utilizado para el control de la esterilidad de los medicamentos</button>
+<button onclick="qz(this)">C) Es el medio que indica la Farmacopea Europea para realizar el ensayo de recuento total de mohos y levaduras</button>
+<button data-correct="1" onclick="qz(this)">D) Es un medio selectivo que permite detectar el crecimiento de Pseudomonas aeruginosa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta tras la actualización: el modelo nombra el agar cetrimida como medio selectivo de <i>P. aeruginosa</i>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Biológicos · Q87 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Dentro del control de la calidad microbiológica de medicamentos no estériles, según Farmacopea Europea, es VERDADERO que:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Para el ensayo de investigación de Escherichia coli, la muestra a analizar se debe preparar del mismo modo que para los test de recuento de microorganismos</button>
+<button onclick="qz(this)">B) Los métodos descritos para la investigación de Staphylococcus aureus son: vertido en placa y recuento por el número más probable</button>
+<button onclick="qz(this)">C) El ensayo de ausencia de Candida albicans en 25 gramos figura entre los requerimientos de calidad microbiológica para medicamentos de uso oral</button>
+<button onclick="qz(this)">D) Para los test de recuento de microorganismos se debe analizar un mínimo de 20 envases por ensayo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química · Q74 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Se puede utilizar un método distinto a los descritos en Farmacopea Europea para el control microbiológico de un medicamento no estéril?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Sí, siempre que se demuestre que el método propuesto es equivalente al descrito en farmacopea europea</button>
+<button onclick="qz(this)">B) Sí, se puede utilizar cualquier método sin demostrar equivalencia con Farmacopea Europea</button>
+<button onclick="qz(this)">C) En general no. Sólo para la determinación de salmonela</button>
+<button onclick="qz(this)">D) No, en ningún caso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">✓ Cubierta tras la actualización: el modelo menciona los métodos alternativos validados (equivalencia demostrada).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q116 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes métodos NO corresponden al ensayo de detección de endotoxinas en medicamentos?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Método de recuento en placa</button>
+<button onclick="qz(this)">B) Método cinético turbidimétrico</button>
+<button onclick="qz(this)">C) Método Gel-clot cuantitativo</button>
+<button onclick="qz(this)">D) Método Gel-clot semicuantitativo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q115 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según describe la Farmacopea Europea, cuál de los métodos de recuperación de microorganismos en presencia de producto, tiene menor precisión y exactitud:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Filtración por membrana</button>
+<button data-correct="1" onclick="qz(this)">B) Método del número más probable (NMP)</button>
+<button onclick="qz(this)">C) Método de vertido en placa</button>
+<button onclick="qz(this)">D) Método de extensión en superficie</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El tema aparece en los casos de <b>Química y Tecnología Farmacéutica</b> y de <b>Medicamentos biológicos</b>. Son <b>casos integrados</b>: un medicamento ficticio del que se recorre el expediente de calidad, y el Tema 46 <b>no ocupa el caso entero</b>. Aparece cuando una especificación incluye <b>control microbiológico (TAMC/TYMC)</b>, <b>endotoxinas</b> o <b>esterilidad</b>, o cuando se pregunta por un método de control de la Farmacopea Europea. El resto de sub-preguntas pertenece a otros temas.</p>
+<table>
+<thead><tr><th>Año · área · medicamento</th><th>Sub-preguntas que tocan el Tema 46</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2019</b> · Med. Biológicos · PANAMED (antiviral)</td><td><b>P13</b> — límites de TAMC y TYMC propuestos para la sustancia activa del antiviral.</td><td>②</td></tr>
+<tr><td><b>2022</b> · Química · Aempsina (comprimidos de liberación prolongada)</td><td><b>P5</b> — evaluación de la especificación de producto terminado. La parte del tema es el control microbiológico (<span class="hl">TAMC ≤ 10³, TYMC ≤ 10², ausencia de <i>E. coli</i></span>); el resto, temas 51 y 52.</td><td>②</td></tr>
+<tr><td><b>2022</b> · Med. Biológicos · anticuerpo monoclonal</td><td><b>P10</b> — liberación con un método rápido de esterilidad invocando el capítulo 2.6.27. Respuesta común con el tema 70.</td><td>①</td></tr>
+<tr><td><b>2023</b> · Química · Alzheimina HCl (comprimidos, EFG)</td><td><b>P3</b> — evaluar si el resto de parámetros de la especificación de la sustancia activa son adecuados: la especificación incluye <span class="hl">TYMC ≤ 100 UFC/g y TAMC ≤ 1000 UFC/g (Ph. Eur. 2.6.12)</span>. Respuesta común con los temas 51 y 52.</td><td>②</td></tr>
+<tr><td><b>2023</b> · Med. Biológicos · VACUNATE (vacuna de adenovirus)</td><td><b>P4</b> — documentación del ensayo de endotoxinas con monografía y validación sin monografía. Respuesta común con el tema 48.</td><td>③</td></tr>
+<tr><td><b>2024</b> · Med. Biológicos · Nagar-antiHIV (antiviral)</td><td><b>P6 a)</b> — parámetros de la especificación de la sustancia activa propios de la formulación inyectable: endotoxinas bacterianas y esterilidad. El apartado b), sobre impurezas, es de otro tema.</td><td>①</td></tr>
+</tbody>
+</table>
+<p class="legend">El grueso de cada caso (CEP y calidad de la sustancia activa, disolventes residuales clase 2/3, nitrosaminas, ICP-MS, validación ICH Q2, estabilidad ICH Q1, disolución Ph. Eur. 2.9.3, ISO/IEC 17025, estándares primario/secundario) pertenece a <b>otros temas</b> y se lista pero no se resuelve aquí. La Química de <b>2024</b> (Luverter) no trae control microbiológico ni en el enunciado ni en las preguntas.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales (ver pie). Cada respuesta cita, al pie, la norma o guía habilitante.</p>
+<div class="case-head">
+<h3>Caso 2023 · Química y tecnología farmacéutica — Alzheimina HCl 10 mg comprimidos (EFG)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Solicitud de autorización por procedimiento nacional de <b>Alzheimina hidrocloruro 10 mg comprimidos recubiertos</b> (EFG). En el módulo 3 (3.2.S.4.1) se presenta la especificación de la <b>sustancia activa</b>, que incluye —entre descripción, identificación, agua, sustancias relacionadas, disolventes residuales y valoración— dos parámetros microbiológicos: <b>TYMC ≤ 100 UFC/g</b> y <b>TAMC ≤ 1000 UFC/g</b>, ambos por método <b>Ph. Eur. 2.6.12</b>. La sub-pregunta P3 pide evaluar si el resto de parámetros controlados son adecuados o si procede su revisión.</div>
+<div class="ans"><h4>P3 · Evaluación del resto de parámetros de la especificación de la sustancia activa</h4>
+<p>Con una dosis máxima diaria de 20 mg, los umbrales de la guía ICH Q3A(R2) son: notificación 0,05 %, identificación 0,10 % y cualificación 0,15 %. Sobre esa base, la evaluación es:</p>
+<ul>
+<li><b>Sustancias relacionadas: incompletas.</b> Faltan un criterio general para cualquier impureza no especificada, no superior al umbral de identificación (0,10 %), y un criterio de impurezas totales. El límite de la impureza A (0,15 %) coincide con el umbral de cualificación sin superarlo y no exige estudios de cualificación. B y C, al 0,10 %, están identificadas, y todos los criterios deben justificarse con datos de lotes y consideraciones de seguridad.</li>
+<li><b>Pureza quiral: adecuada y necesaria.</b> La forma activa es la R, y la S se controla como una impureza más, aunque quede fuera de los umbrales de la guía. La identificación por infrarrojo no distingue enantiómeros, de modo que el ensayo quiral la completa.</li>
+<li><b>Polimorfismo: no procede ensayo.</b> La forma sólida solo se especifica si las formas difieren en propiedades que afectan al comportamiento, la biodisponibilidad o la estabilidad del producto, y aquí todos los polimorfos tienen la misma solubilidad, estabilidad y punto de fusión.</li>
+<li><b>Valoración por titulación: aceptable.</b> Es un método no específico, admisible porque se combina con un ensayo adecuado de impurezas por cromatografía de líquidos.</li>
+<li><b>Calidad microbiológica: adecuada.</b> Para sustancias para uso farmacéutico se admiten un recuento de microorganismos aerobios totales de 10³ y de levaduras y mohos de 10², con recuentos máximos aceptables de 2000 y 200; los límites de 1000 y 100 UFC/g por el capítulo 2.6.12 quedan dentro.</li>
+<li><b>Evaluaciones que faltan.</b> Debe aportarse la evaluación de las impurezas mutágenas reales y potenciales de la síntesis, con su clasificación y su estrategia de control, y la evaluación del riesgo de impurezas elementales, que considera la sustancia activa como fuente.</li>
+</ul>
+<p>Descripción, identificación por infrarrojo y de cloruros, agua y cenizas sulfatadas completan los ensayos universales y los específicos que proceden.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q3A(R2) sobre impurezas en nuevas sustancias activas (umbrales, contenido de la especificación, cualificación y exclusiones) · Guía ICH Q6A sobre especificaciones (ensayos universales, polimorfismo, sustancias quirales y valoración no específica) · Guía ICH M7(R2) sobre impurezas mutágenas · Guía ICH Q3D(R2) sobre impurezas elementales · Farmacopea Europea, capítulo 2.6.12 y texto 5.1.4 (calidad microbiológica de las sustancias para uso farmacéutico).</div></div>
+<div class="case-head">
+<h3>Caso 2022 · Química — Aempsina 0,4 mg comprimidos de liberación prolongada (EFG)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La especificación del <b>producto terminado</b> incluye, a liberación y al final del periodo de validez, control microbiológico por los capítulos <b>2.6.12 y 2.6.13</b>: <b>TAMC ≤ 10³ UFC/g</b>, <b>TYMC ≤ 10² UFC/g</b> y <b>ausencia de <i>Escherichia coli</i> en 1 g</b>. <b>P5</b> pide evaluar la aceptabilidad de las especificaciones; el resto de parámetros pertenece a los temas 51 y 52.</div>
+<div class="ans"><h4>P5 · Control microbiológico en la especificación de producto terminado</h4>
+<p><b>Adecuado.</b> Un comprimido es una preparación no acuosa para uso oral, y para ella la Farmacopea Europea fija un recuento de microorganismos aerobios totales de 10³ UFC/g, uno de levaduras y mohos de 10² UFC/g y la ausencia de <i>Escherichia coli</i> en 1 g. Los tres criterios propuestos coinciden.</p>
+<ul>
+<li><b>Interpretación.</b> Un criterio de 10³ admite un recuento máximo de 2000, y uno de 10², de 200.</li>
+<li><b>Métodos.</b> El examen microbiológico de los productos no estériles se hace con los métodos de los capítulos 2.6.12 y 2.6.13, que son los declarados.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, texto 5.1.4 sobre calidad microbiológica de las preparaciones no estériles (criterios por vía de administración, interpretación y métodos aplicables) y capítulos generales 2.6.12 y 2.6.13.</div></div>
+<div class="note"><b>Nota de calibración EJ4.</b> El área de Química es intensiva en <b>calidad de la sustancia activa y validación analítica</b>; el control microbiológico aparece como <b>un parámetro más</b> de la especificación, casi nunca como sub-pregunta autónoma. Dominar la Tabla 5.1.4 (criterios por vía) es lo que permite resolverlo con solvencia cuando cae.</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>PANAMED, medicamento de tres componentes frente al virus XM-37</i> (Medicamentos biológicos)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>PANAMED</b> desarrolla un medicamento frente a un virus emergente, <b>XM-37</b>, con tropismo hepático y capaz de causar carcinoma hepatocelular. Tiene tres componentes: un <b>adenovirus tipo 5 recombinante no replicativo</b> que expresa antígenos del virus, una <b>inmunoglobulina</b> neutralizante y un <b>antiviral de síntesis química</b>. <b>P10</b> precisa que la sustancia activa del antiviral <b>no tiene monografía</b> en la Farmacopea Europea. <b>P13:</b> requisitos propuestos para la calidad microbiológica de esa sustancia: TAMC 1000 UFC/g y TYMC 100 UFC/g.
+</div>
+<div class="ans">
+<h4>P13 · Límites de recuento microbiano para la sustancia activa del antiviral</h4>
+<p><b>No bastan por sí solos.</b> TAMC 10<sup>3</sup> UFC/g y TYMC 10<sup>2</sup> UFC/g son la recomendación general de la Farmacopea Europea para sustancias no estériles, y el antiviral no tiene monografía que fije otros. Pero esta sustancia se destina a un liofilizado en vial, es decir, a un producto estéril de fabricación aséptica.</p>
+<ul>
+<li><b>Sin monografía propia.</b> Las monografías individuales fijan su propio criterio de calidad microbiológica cuando ese control es necesario, y una sustancia con monografía podría tener límites distintos. El antiviral no la tiene, de modo que la referencia es la recomendación de alcance general de la Tabla 5.1.4.-2, a la que remite la monografía general Sustancias para uso farmacéutico.</li>
+<li><b>Destino estéril.</b> En las materias primas, la evaluación tiene en cuenta el procesado posterior del producto, y en un producto de fabricación aséptica debe especificarse la calidad microbiológica de la sustancia activa. El límite tiene que ser coherente con el control de biocarga previo a la filtración esterilizante, donde la solución suele limitarse a 10 UFC/100 mL; ese valor es de la solución, no de la sustancia, y no se traslada sin más. Lo decisivo es que un criterio de biocarga alto no se justifica por la capacidad del proceso de esterilización: el solicitante debe justificar 10<sup>3</sup>/10<sup>2</sup> frente a ese proceso o proponer límites más estrictos.</li>
+<li><b>Endotoxinas.</b> Si el liofilizado es inyectable, la sustancia cumple además el ensayo de endotoxinas bacterianas cuando no hay un procedimiento posterior adecuado para eliminarlas.</li>
+<li><b>Interpretación.</b> Un criterio de 10<sup>3</sup> admite un recuento máximo de 2000, y uno de 10<sup>2</sup>, de 200.</li>
+<li><b>Métodos.</b> Los recuentos se hacen con los métodos de la Farmacopea Europea de recuento microbiano y de microorganismos especificados.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo 5.1.4 sobre calidad microbiológica de las preparaciones no estériles y de las sustancias para uso farmacéutico (criterios de aceptación e interpretación) · Guía EMA/CHMP/QWP/545525/2017 Rev. 2 sobre la documentación de calidad química y farmacéutica de los medicamentos en investigación (calidad microbiológica de la sustancia activa en productos de fabricación aséptica) · Guía EMA/CHMP/CVMP/QWP/850374/2015 sobre la esterilización del medicamento, la sustancia activa, el excipiente y el envase primario (criterios de biocarga antes de la esterilización y límite antes de la filtración esterilizante) · Farmacopea Europea, monografía general Sustancias para uso farmacéutico (calidad microbiológica y endotoxinas bacterianas).</div>
+<div class="note"><b>Cobertura en el modelo.</b> Los requisitos de la sustancia según su destino, no estéril o estéril con o sin esterilización posterior, están en el apartado «Sustancias y materias primas» de la Sección 2.</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2023 · Med. Biológicos — VACUNATE, ensayo de endotoxinas de la vacuna de adenovirus</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>VACUNATE</b> presenta la validación del <b>ensayo de endotoxinas</b>, que forma parte del proceso de fabricación y tiene monografía de la Farmacopea Europea. <b>P4:</b> qué documentación debe presentar sobre ese ensayo en la solicitud de autorización de comercialización, y qué parámetros de validación exige la guía ICH Q2 para un ensayo cuantitativo que no tenga monografía.
+</div>
+<div class="ans"><h4>P4 · Documentación del ensayo de endotoxinas con monografía y parámetros de validación sin monografía</h4>
+<p><b>Un método de la Farmacopea llega ya validado.</b> Los procedimientos analíticos recogidos en una monografía se han validado conforme a la práctica científica aceptada y a las recomendaciones sobre validación analítica, de modo que, salvo que la propia monografía o el capítulo general correspondiente digan otra cosa, el usuario no tiene que validarlos. Lo que sí le corresponde es evaluar, al implementar el procedimiento, si ha de demostrar su aptitud en las condiciones reales de uso y en qué medida.</p>
+<p>La documentación que acompaña a este ensayo es por tanto una <b>verificación de aptitud</b> y no un estudio completo de validación: referencia al capítulo general y a la monografía aplicados, con el límite adoptado y su justificación, y los datos que acreditan que el método se comporta sobre esta muestra en el laboratorio del solicitante.</p>
+<p><b>Dónde va en el expediente.</b> El ensayo es un control del proceso, así que sus ensayos y criterios de aceptación se presentan con las etapas críticas, en el apartado 3.2.P.3.4 del módulo 3, con la justificación y los datos experimentales que los sostienen. Cuando el ensayo forma parte de la especificación, el procedimiento va en el apartado 3.2.P.5.2 y su validación en el 3.2.P.5.3; los apartados equivalentes de la sustancia activa son el 3.2.S.4.2 y el 3.2.S.4.3.</p>
+<p><b>Parámetros exigibles a un ensayo cuantitativo sin monografía.</b> La guía ICH Q2(R2) llama a estos parámetros características de desempeño y los reparte según lo que mide el procedimiento. Para una valoración de contenido o potencia:</p>
+<ul>
+<li><b>Especificidad o selectividad.</b> Exigible a cualquier procedimiento, y demostrada por ausencia de interferencia o por comparación con un procedimiento ortogonal.</li>
+<li><b>Rango.</b> Intervalo entre el resultado más bajo y el más alto en que el procedimiento mantiene respuesta, exactitud y precisión adecuadas, validado con un modelo de calibrado lineal, no lineal o multivariante.</li>
+<li><b>Exactitud.</b> Proximidad entre el valor hallado y el de referencia.</li>
+<li><b>Precisión.</b> Repetibilidad y precisión intermedia.</li>
+</ul>
+<p>Si el ensayo cuantifica impurezas en lugar de valorar contenido, se añade el <b>límite de cuantificación</b> como límite inferior del rango; en el ensayo límite de impurezas bastan la especificidad y el límite de detección. La <b>robustez</b> y la aptitud del sistema no figuran en esa tabla porque se establecen antes, en el desarrollo del procedimiento descrito en la guía ICH Q14.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, Notas generales, apartado 1.1.2.4 sobre la validación y la implementación de los procedimientos analíticos de la Farmacopea · Guía ICH M4Q(R1) sobre el documento técnico común, módulo de calidad (controles de las etapas críticas e intermedios, procedimientos analíticos y su validación) · Guía ICH Q2(R2) sobre la validación de procedimientos analíticos (características de desempeño por tipo de ensayo, rango y modelo de calibrado, robustez en el desarrollo) · Guía ICH Q14 sobre el desarrollo de procedimientos analíticos.</div>
+</div>
+<div class="case-head">
+<h3>Caso 2022 · Med. Biológicos — anticuerpo monoclonal, liberación con un método rápido de esterilidad</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El laboratorio pregunta si puede <b>liberar el anticuerpo</b> con una especificación de esterilidad que utilice un <b>método rápido</b> según el capítulo 2.6.27 de la Farmacopea Europea, sobre el control microbiológico de los productos celulares. <b>P10</b> pide señalar si sería aceptable.</div>
+<div class="ans"><h4>2022 · P10 · Liberar con especificación de esterilidad por un método microbiológico rápido</h4>
+<p><b>Es aceptable siempre que el método alternativo esté validado y demuestre equivalencia</b> con el ensayo farmacopeico de referencia. Los métodos microbiológicos rápidos pueden sustituir al ensayo clásico de esterilidad si su idoneidad se establece conforme al capítulo general de métodos alternativos de la Farmacopea Europea, que mantiene el método farmacopeico como <b>método de referencia</b>. El capítulo <b>Ph. Eur. 2.6.27</b> que invoca el laboratorio tiene otro ámbito: las <b>preparaciones basadas en células</b> cuyo periodo de validez, de pocos días, impide completar el ensayo de esterilidad antes de administrarlas; para un anticuerpo monoclonal la vía es el ensayo de esterilidad de la Farmacopea Europea con un método alternativo validado. La liberación exige, además, que el resultado sea coherente con la <b>estrategia global de control</b> del proceso (la esterilidad se construye en el proceso, no solo en el ensayo final).</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea 2.6.27 «Microbiological examination of cell-based preparations» (ámbito: preparaciones basadas en células) y capítulo general 5.1.6 de métodos alternativos (el método farmacopeico es el de referencia; justificación por análisis riesgo-beneficio); Anexo 1 de las normas de correcta fabricación (el ensayo de esterilidad es el último de una serie de controles críticos y no asegura por sí solo la esterilidad).</div>
+<div class="note"><b>Cobertura en el modelo.</b> El modelo recoge que la revisión del capítulo 5.1.9 admite métodos alternativos conforme al capítulo general que los regula. El ámbito del capítulo 2.6.27 y el método farmacopeico como referencia están en el anexo «Apoyo al cuarto ejercicio».</div></div>
+<div class="case-head">
+<h3>Caso 2024 · Med. Biológicos — Nagar-antiHIV, especificación de la sustancia activa (inyectable frente a oral)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Nagarlabs ha desarrollado dos formulaciones del antiviral <b>Nagar-antiHIV</b>, una <b>inyectable</b> y otra <b>oral</b>. <b>P6 a)</b> pide dos parámetros que deberían figurar en la especificación de la sustancia activa empleada en el inyectable y que podrían omitirse en la empleada en la formulación oral. El apartado b), sobre el control de cualquier impureza no especificada, pertenece a los temas de impurezas y no se resuelve aquí.</div>
+<div class="ans"><h4>P6 a) · Parámetros de la sustancia activa propios de la formulación inyectable</h4>
+<p>Los dos parámetros son las <b>endotoxinas bacterianas</b> y la <b>esterilidad</b>, y ambos dependen del uso previsto de la sustancia:</p>
+<ul>
+<li><b>Endotoxinas bacterianas.</b> La sustancia cumple el ensayo de endotoxinas si se destina a fabricar preparaciones parenterales sin un procedimiento posterior adecuado de eliminación de endotoxinas. Si la monografía no fija el límite, se determina con las recomendaciones del capítulo general 5.1.10.</li>
+<li><b>Esterilidad.</b> La sustancia cumple el ensayo de esterilidad si se destina a fabricar formas estériles sin una esterilización posterior adecuada, como ocurre cuando el inyectable se fabrica de forma aséptica.</li>
+</ul>
+<p>La guía ICH Q6A lo traslada a la especificación de la sustancia activa: el ensayo de endotoxinas puede ser apropiado para las sustancias usadas en un inyectable, y el de esterilidad para las fabricadas como estériles. En la sustancia destinada a la forma oral pueden omitirse los dos, pero no el control de la calidad microbiológica por recuento, porque los criterios de la Farmacopea Europea para sustancias no estériles siguen siendo aplicables.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, monografía general Sustancias para uso farmacéutico (esterilidad, endotoxinas bacterianas y calidad microbiológica) · Guía ICH Q6A sobre especificaciones (límites microbianos de la sustancia activa) · Farmacopea Europea, capítulo general 5.1.10 sobre el uso del ensayo de endotoxinas bacterianas.</div>
+<div class="note"><b>Cobertura en el modelo.</b> Los dos requisitos están en el apartado «Sustancias y materias primas» de la Sección 2 del modelo.</div></div>
+<h2 class="sec">5 · ¿Permite el modelo actual responder a estas preguntas? (control de cobertura, §5.10)</h2>
+<p>Se contrasta cada eje con el <b>modelo de examen vigente</b> (<code></code>) usando solo las preguntas del <b>ámbito del título</b>. Veredicto global: el modelo <b>cubre todo el tema</b> (ensayo 2.6.1, recuento 2.6.12/2.6.13, criterios 5.1.4, plantas 5.1.8, sustancias según su destino y naturaleza jurídica de la Ph. Eur.). El sistema de la Farmacopea (Comisión, EDQM, CEP y OMCL) salió del modelo el 17-11-2026: es materia de los temas 9 y 43. Las <b>tres lagunas</b> detectadas en la primera versión —una de ellas preguntada en 2025— <b>ya se han incorporado al modelo</b> (verificadas contra fuente local).</p>
+<table>
+<thead><tr><th>Aspecto preguntado</th><th>Preguntas</th><th>¿Cubierto por el modelo?</th></tr></thead>
+<tbody>
+<tr><td>Formas que deben ser estériles; ensayo 2.6.1, medios y temperaturas, filtración/inoculación, idoneidad ≤ 100 UFC, 14 días, invalidación, interpretación estadística</td><td>2022·Insp·96 · 2023·Insp·99 · 2022·MedBio·113 · 2023·MedBio·112 · 2024·Insp·99 · 2024·MedBio·113</td><td><span class="tag core">CUBIERTA</span> Sección 1 del modelo lo desarrolla íntegro.</td></tr>
+<tr><td>Recuento 2.6.12 (TAMC/TYMC, técnicas), especificados 2.6.13, criterios 5.1.4 por vía, plantas 5.1.8</td><td>2023·MedBio·127 · 2023·Quim·74 · 2023·Quim·55 · 2024·Quim·92</td><td><span class="tag core">CUBIERTA</span> Sección 2 + tabla de criterios.</td></tr>
+<tr><td>Naturaleza jurídica vinculante de la Ph. Eur.</td><td>2025·Garantias·38</td><td><span class="tag core">CUBIERTA</span> Introducción.</td></tr>
+<tr><td>Comisión de la Farmacopea y EDQM; red OMCL; CEP</td><td>2022·Quim·94 · 2023·Quim·90 · 2022·Quim·26 · 2023·Quim·27 · 2022·Quim·59</td><td>FUERA DEL TEMA. Dueños: tema 9 (Consejo de Europa, EDQM y red OMCL) y tema 43 (CEP y Farmacopea Europea), que las recogen.</td></tr>
+<tr><td><b>Máximo de subcultivos</b> de las cepas de referencia (5 pases)</td><td>2025·Garantias·72</td><td><span class="tag core">AÑADIDA</span> «No más de 5 pases a partir del lote de siembra primario original» (Ph. Eur. 2.6.1).</td></tr>
+<tr><td><b>Agar cetrimida</b> como medio selectivo de <i>P. aeruginosa</i></td><td>2024·MedBio·114</td><td><span class="tag core">AÑADIDA</span> Nombrado como medio selectivo en la Sección 2 (Ph. Eur. 2.6.13).</td></tr>
+<tr><td><b>Métodos alternativos validados</b> al farmacopeico</td><td>2022A·MedBio·87 · 2022A·Quim·74</td><td><span class="tag core">AÑADIDA</span> Admisibilidad de métodos alternativos equivalentes (Ph. Eur. 2.6.12).</td></tr>
+<tr><td><b>Ámbito del capítulo 2.6.27</b> (preparaciones basadas en células) y método farmacopeico como referencia frente a un método rápido de esterilidad</td><td>2022·MedBio·EJ4·P10</td><td><span class="tag core">AÑADIDA</span> Anexo «Apoyo al cuarto ejercicio» del modelo (Ph. Eur. 2.6.27 y 5.1.6).</td></tr>
+<tr><td><b>Endotoxinas bacterianas y esterilidad</b> en la especificación de la sustancia activa destinada a un inyectable</td><td>2024·MedBio·EJ4·P6</td><td><span class="tag core">AÑADIDA</span> Sección 2, apartado «Sustancias y materias primas» (monografía general Sustancias para uso farmacéutico; guía ICH Q6A).</td></tr>
+<tr><td><b>Requisitos microbiológicos de la sustancia o materia prima según su destino</b>: forma no estéril, estéril con esterilización posterior (biocarga antes de esterilizar, 10 UFC/100 mL antes de la filtración, endotoxinas) y estéril sin esterilización posterior (esterilidad)</td><td>2019·MedBio·EJ4·P13</td><td><span class="tag core">AÑADIDA</span> Sección 2, apartado «Sustancias y materias primas» (Farmacopea Europea 5.1.4 y monografía general; guía EMA sobre esterilización).</td></tr>
+</tbody>
+</table>
+<div class="ans"><h4>✓ Actualización aplicada (principio de sustitución, §2.5)</h4>
+<p>Las adiciones ya se han incorporado al modelo verificado del tema (cuerpo actual: <b>2.685 palabras</b>, dentro del techo de 3.000), con respaldo literal en la copia local de la Farmacopea Europea:</p>
+<ul>
+<li><b>Cepas de referencia</b> — «no más de <b>5 pases</b> a partir del lote de siembra primario original», donde se explica la promoción del crecimiento / idoneidad.</li>
+<li><b>Agar cetrimida</b> — nombrado como medio selectivo de <i>P. aeruginosa</i> en 2.6.13; y admisibilidad de <b>métodos alternativos validados</b> (equivalencia demostrada, 2.6.12).</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Ph. Eur. 2.6.1 (5 pases; «not more than 5 passages removed from the original master seed-lot»), 2.6.13 (cetrimide agar → <i>P. aeruginosa</i>) y 2.6.12 (métodos alternativos equivalentes).</div></div>
+
+<div class="note"><b>Nota de revisión (17-11-2026) — cuarto ejercicio.</b> Revisados los 37 exámenes del cuarto ejercicio y su asignación al programa de cada convocatoria. Se añaden dos preguntas que el informe no recogía: la P10 de 2022 de Medicamentos biológicos (método rápido de esterilidad, respuesta común con el tema 70) y la P6 a) de 2024 de Medicamentos biológicos (endotoxinas y esterilidad de la sustancia activa para un inyectable). El bloque genérico de los casos de Química de 2022 y 2024 se sustituye por la respuesta a la P5 de 2022, porque el caso de 2024 no trae control microbiológico. El modelo gana el anexo «Apoyo al cuarto ejercicio». En la misma fecha se retira del modelo la sección sobre el sistema de la Farmacopea (Comisión, EDQM, CEP y OMCL), que pertenece a los temas 9 y 43, y con ella seis tarjetas del eje ③ (2022·Quim·94 y 59, 2023·Quim·90, 2022·Q26, 2023·Q27·Q81), anotadas en <code></code>. También, la Sección 2 del modelo incorpora el apartado «Sustancias y materias primas», con los requisitos según el destino de la sustancia, y la respuesta a la P13 de 2019 corrige la justificación de los límites frente a la esterilización y añade las endotoxinas.</div>
+<div class="note"><b>Nota de revisión (ago-2026) — depuración por ámbito.</b> El informe contenía 36 tarjetas; se han retirado <b>13</b> que medían materia de otro título, todas ellas ya anotadas en <code></code> con su motivo: cuatro de <b>liberación paramétrica y procesos de esterilización</b> (temas 73 y 70), ocho de <b>especificaciones de la forma farmacéutica</b> (ICH Q6A y batería de soluciones orales, parche transdérmico) y la anulada de <b>esterilidad de producto sanitario</b> del marco de productos sanitarios. Las cinco tarjetas que vivían en un bloque aparte —red OMCL, secretaría de la red, EDQM y CEP— se han integrado en el <b>eje ③</b>, que es al que pertenecen. Se ha suprimido también la síntesis operativa final, redundante con el propio informe. El párrafo de <b>liberación paramétrica del modelo se mantiene</b>: fija el límite del ensayo final, aunque sus preguntas pertenezcan a los temas 73 y 70.</div>
+<div class="src">Respuestas EJ4 fundamentadas en el modelo verificado del tema y en estas fuentes.<br/>
+<b>Preguntas EJ1/EJ4:</b> <code>ETGOA/Exa</code> (convocatorias 2022–2025, plantillas oficiales) y <code>Examenes_</code>, vía <code> 46</code>.</div>
+<footer>Tema 46 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

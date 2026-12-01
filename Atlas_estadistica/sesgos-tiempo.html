@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tiempo inmortal, usuarios prevalentes y mala clasificación</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Tema 63 · ETGOA · Sesgos</span>
+<nav aria-label="Pasos" class="rail" id="rail"></nav>
+</header>
+<div class="titlerow"><span class="stepno num" id="stepno">00</span><h1 id="title">—</h1></div>
+<div class="card">
+<svg aria-label="Tiempo inmortal, usuarios prevalentes y mala clasificación" id="plot" role="img" viewbox="0 0 1000 400">
+<g class="lay" id="Ltl"><line stroke="#16283F" stroke-width="1.4" x1="170" x2="830" y1="330" y2="330"></line><line stroke="#16283F" x1="170" x2="170" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="170" y="352">0</text><line stroke="#16283F" x1="280" x2="280" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="280" y="352">2</text><line stroke="#16283F" x1="390" x2="390" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="390" y="352">4</text><line stroke="#16283F" x1="500" x2="500" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="500" y="352">6</text><line stroke="#16283F" x1="610" x2="610" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="610" y="352">8</text><line stroke="#16283F" x1="720" x2="720" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="720" y="352">10</text><line stroke="#16283F" x1="830" x2="830" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="830" y="352">12</text><text class="cap" text-anchor="middle" x="500" y="374">meses desde el diagnóstico (entrada en la cohorte)</text><text font-size="13.5" x="70" y="71">paciente 1</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="830" y1="66" y2="66"></line><line stroke="#16283F" stroke-width="2" x1="830" x2="830" y1="58" y2="74"></line><path d="M390,51 l-7,-11 l14,0 Z" fill="#6D4AA8"></path><text font-size="13.5" x="70" y="115">paciente 2</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="830" y1="110" y2="110"></line><line stroke="#16283F" stroke-width="2" x1="830" x2="830" y1="102" y2="118"></line><path d="M500,95 l-7,-11 l14,0 Z" fill="#6D4AA8"></path><text font-size="13.5" x="70" y="159">paciente 3</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="775" y1="154" y2="154"></line><path d="M768,147 L782,161 M768,161 L782,147" stroke="#C0392B" stroke-width="3"></path><path d="M610,139 l-7,-11 l14,0 Z" fill="#6D4AA8"></path><text font-size="13.5" x="70" y="203">paciente 4</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="335" y1="198" y2="198"></line><path d="M328,191 L342,205 M328,205 L342,191" stroke="#C0392B" stroke-width="3"></path><text font-size="13.5" x="70" y="247">paciente 5</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="830" y1="242" y2="242"></line><line stroke="#16283F" stroke-width="2" x1="830" x2="830" y1="234" y2="250"></line><text font-size="13.5" x="70" y="291">paciente 6</text><line stroke="#65788F" stroke-opacity=".55" stroke-width="5" x1="170" x2="665" y1="286" y2="286"></line><path d="M658,279 L672,293 M658,293 L672,279" stroke="#C0392B" stroke-width="3"></path><text class="cap" fill="#6D4AA8" style="fill:#6D4AA8" text-anchor="end" x="830" y="30">▼ empieza el tratamiento</text></g>
+<g class="lay" id="Lmal"><line stroke="#6D4AA8" stroke-width="5" x1="170" x2="830" y1="66" y2="66"></line><line stroke="#6D4AA8" stroke-width="5" x1="170" x2="830" y1="110" y2="110"></line><line stroke="#6D4AA8" stroke-width="5" x1="170" x2="775" y1="154" y2="154"></line><path d="M850,56 h8 v108 h-8" fill="none" stroke="#6D4AA8" stroke-width="1.6"></path><text fill="#6D4AA8" font-size="13" font-weight="600" style="fill:#6D4AA8" x="866" y="115">usuarios</text><path d="M850,188 h8 v108 h-8" fill="none" stroke="#65788F" stroke-width="1.6"></path><text fill="#65788F" font-size="13" font-weight="600" style="fill:#65788F" x="866" y="247">no usuarios</text></g>
+<g class="lay" id="Linm"><rect fill="#C0392B" fill-opacity=".18" height="24" rx="3" stroke="#C0392B" stroke-width="1.4" width="220" x="170" y="54"></rect><rect fill="#C0392B" fill-opacity=".18" height="24" rx="3" stroke="#C0392B" stroke-width="1.4" width="330" x="170" y="98"></rect><rect fill="#C0392B" fill-opacity=".18" height="24" rx="3" stroke="#C0392B" stroke-width="1.4" width="440" x="170" y="142"></rect><text fill="#C0392B" font-size="12.5" font-weight="600" style="fill:#C0392B" x="176" y="184">tiempo inmortal: tenían que seguir vivos para llegar a tratarse</text></g>
+<g class="lay" id="Lbien"><line stroke="#6D4AA8" stroke-width="5" x1="390" x2="830" y1="66" y2="66"></line><line stroke="#6D4AA8" stroke-width="5" x1="500" x2="830" y1="110" y2="110"></line><line stroke="#6D4AA8" stroke-width="5" x1="610" x2="775" y1="154" y2="154"></line><text fill="#0E7C66" font-size="12.5" font-weight="600" style="fill:#0E7C66" x="176" y="184">antes de empezar, el tiempo cuenta como no expuesto</text><text fill="#6D4AA8" font-size="12.5" style="fill:#6D4AA8" x="850" y="71">expuesto</text><text fill="#65788F" font-size="12.5" style="fill:#65788F" x="850" y="87">no expuesto</text></g>
+<g class="lay" id="Lprevu"><line stroke="#16283F" stroke-width="2" x1="520" x2="520" y1="40" y2="335"></line><text font-size="13" font-weight="600" text-anchor="middle" x="520" y="30">inicio del estudio</text><rect fill="#2B5FA8" fill-opacity=".05" height="295" width="340" x="520" y="40"></rect><text class="cap" text-anchor="middle" x="690.0" y="360">periodo observado</text><text class="cap" text-anchor="middle" x="335.0" y="360">antes del estudio (no observado)</text><text class="cap" fill="#6D4AA8" style="fill:#6D4AA8" x="60" y="160">usuarios</text><text class="cap" fill="#6D4AA8" style="fill:#6D4AA8" x="60" y="176">prevalentes</text><path d="M190,57 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><line stroke="#6D4AA8" stroke-width="5" x1="190" x2="840" y1="70" y2="70"></line><path d="M250,97 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><line stroke="#6D4AA8" stroke-width="5" x1="250" x2="300" y1="110" y2="110"></line><path d="M293,103 L307,117 M293,117 L307,103" stroke="#C0392B" stroke-width="3"></path><text fill="#C0392B" font-size="12.5" style="fill:#C0392B" x="314" y="115">reacción: abandona</text><path d="M300,137 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><line stroke="#6D4AA8" stroke-width="5" x1="300" x2="840" y1="150" y2="150"></line><path d="M330,177 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><line stroke="#6D4AA8" stroke-width="5" x1="330" x2="370" y1="190" y2="190"></line><path d="M363,183 L377,197 M363,197 L377,183" stroke="#C0392B" stroke-width="3"></path><text fill="#C0392B" font-size="12.5" style="fill:#C0392B" x="384" y="195">reacción: abandona</text><path d="M420,217 l-6,-10 l12,0 Z" fill="#6D4AA8"></path><line stroke="#6D4AA8" stroke-width="5" x1="420" x2="840" y1="230" y2="230"></line><text fill="#6D4AA8" font-size="12.5" font-weight="600" style="fill:#6D4AA8" text-anchor="end" x="850" y="256">entran solo los que toleraron</text></g>
+<g class="lay" id="Lnuevos"><text fill="#0E7C66" font-size="13" font-weight="600" style="fill:#0E7C66" text-anchor="end" x="508" y="300">usuarios nuevos</text><path d="M560,272 l-6,-10 l12,0 Z" fill="#0E7C66"></path><line stroke="#0E7C66" stroke-width="5" x1="560" x2="610" y1="285" y2="285"></line><path d="M603,278 L617,292 M603,292 L617,278" stroke="#C0392B" stroke-width="3"></path><text fill="#0E7C66" font-size="12.5" style="fill:#0E7C66" x="624" y="290">la reacción temprana se registra</text><path d="M660,306 l-6,-10 l12,0 Z" fill="#0E7C66"></path><line stroke="#0E7C66" stroke-width="5" x1="660" x2="840" y1="319" y2="319"></line></g>
+<g class="lay" id="Lmc1"><rect fill="#fff" height="190" stroke="#16283F" stroke-opacity=".25" width="420" x="60" y="40"></rect><text fill="#0E7C66" font-size="14" font-weight="700" style="fill:#0E7C66" x="74" y="66">exposición verdadera</text><text class="cap" text-anchor="middle" x="310" y="94">personas</text><text class="cap" text-anchor="middle" x="380" y="94">casos</text><text class="cap" text-anchor="middle" x="445" y="94">riesgo</text><text font-size="13.5" x="74" y="128">expuestos</text><text class="num" font-size="13.5" text-anchor="middle" x="310" y="128">1.000</text><text class="num" font-size="13.5" text-anchor="middle" x="380" y="128">40</text><text class="num" font-size="13.5" text-anchor="middle" x="445" y="128">4,0 %</text><text font-size="13.5" x="74" y="164">no expuestos</text><text class="num" font-size="13.5" text-anchor="middle" x="310" y="164">1.000</text><text class="num" font-size="13.5" text-anchor="middle" x="380" y="164">20</text><text class="num" font-size="13.5" text-anchor="middle" x="445" y="164">2,0 %</text><text fill="#0E7C66" font-size="15" font-weight="700" style="fill:#0E7C66" x="74" y="212">RR = 2,0</text></g>
+<g class="lay" id="Lmc2"><rect fill="#fff" height="190" stroke="#16283F" stroke-opacity=".25" width="420" x="520" y="40"></rect><text fill="#6D4AA8" font-size="14" font-weight="700" style="fill:#6D4AA8" x="534" y="66">exposición registrada (S 80 %, E 90 %)</text><text class="cap" text-anchor="middle" x="770" y="94">personas</text><text class="cap" text-anchor="middle" x="840" y="94">casos</text><text class="cap" text-anchor="middle" x="905" y="94">riesgo</text><text font-size="13.5" x="534" y="128">registrados expuestos</text><text class="num" font-size="13.5" text-anchor="middle" x="770" y="128">900</text><text class="num" font-size="13.5" text-anchor="middle" x="840" y="128">34</text><text class="num" font-size="13.5" text-anchor="middle" x="905" y="128">3,8 %</text><text font-size="13.5" x="534" y="164">registrados no exp.</text><text class="num" font-size="13.5" text-anchor="middle" x="770" y="164">1.100</text><text class="num" font-size="13.5" text-anchor="middle" x="840" y="164">26</text><text class="num" font-size="13.5" text-anchor="middle" x="905" y="164">2,4 %</text><text fill="#6D4AA8" font-size="15" font-weight="700" style="fill:#6D4AA8" x="534" y="212">RR = 1,6</text></g>
+<g class="lay" id="Lnulo"><line stroke="#16283F" stroke-width="1.4" x1="150.0" x2="850.0" y1="330" y2="330"></line><line stroke="#16283F" x1="150.0" x2="150.0" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="150.0" y="354">0,8</text><line stroke="#16283F" x1="237.5" x2="237.5" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="237.5" y="354">1,0</text><line stroke="#16283F" x1="325.0" x2="325.0" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="325.0" y="354">1,2</text><line stroke="#16283F" x1="412.5" x2="412.5" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="412.5" y="354">1,4</text><line stroke="#16283F" x1="500.0" x2="500.0" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="500.0" y="354">1,6</text><line stroke="#16283F" x1="587.5" x2="587.5" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="587.5" y="354">1,8</text><line stroke="#16283F" x1="675.0" x2="675.0" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="675.0" y="354">2,0</text><line stroke="#16283F" x1="762.5" x2="762.5" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="762.5" y="354">2,2</text><line stroke="#16283F" x1="850.0" x2="850.0" y1="330" y2="336"></line><text class="tick" text-anchor="middle" x="850.0" y="354">2,4</text><line stroke="#16283F" stroke-width="2" x1="237.5" x2="237.5" y1="270" y2="330"></line><text font-size="12.5" text-anchor="middle" x="237.5" y="262">sin asociación</text><circle cx="675.0" cy="300" fill="#0E7C66" r="8"></circle><text fill="#0E7C66" font-size="12.5" font-weight="600" style="fill:#0E7C66" text-anchor="middle" x="675.0" y="282">verdadero 2,0</text><circle cx="500.00000000000006" cy="300" fill="#6D4AA8" r="8"></circle><text fill="#6D4AA8" font-size="12.5" font-weight="600" style="fill:#6D4AA8" text-anchor="middle" x="500.00000000000006" y="282">observado 1,6</text><line stroke="#16283F" stroke-width="1.6" x1="663.0" x2="516.0" y1="300" y2="300"></line><path d="M512.0,300 l10,-5 l0,10 Z" fill="#16283F"></path><text class="cap" text-anchor="middle" x="500.00000000000006" y="390">la estimación se desplaza hacia el 1</text></g>
+</svg>
+</div>
+<div class="grid">
+<div class="prose" id="prose"></div>
+<div class="side">
+<div class="chips" id="chips"></div>
+<div class="legend"><i>dato ilustrativo</i><i class="c">sale del cálculo</i></div>
+</div>
+</div>
+<footer>
+<button class="ctl" id="prev">← Anterior</button>
+<button class="ctl primary" id="next">Siguiente →</button>
+<button class="ctl" id="play">Reproducir</button>
+<button class="ctl" id="reset">Reiniciar</button>
+<button class="ctl fu" id="btnfu">Fuentes (7)</button>
+<span class="hint">← → · espacio · inicio/fin</span>
+</footer>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FICHA={"id": "sesgos-tiempo", "steps": [{"t": "Una cohorte que empieza en el diagnóstico", "p": "<p>Seis pacientes entran en la cohorte el día del diagnóstico y se siguen doce meses. Tres empiezan un tratamiento en los meses 4, 6 y 8; los otros tres no lo reciben nunca, y dos de ellos mueren pronto.</p><p>La pregunta es si el tratamiento reduce la mortalidad. En esta ilustración, por construcción, no la cambia en absoluto.</p>", "on": ["Ltl"], "r": [1, 7]}, {"t": "El análisis ingenuo: usuarios frente a no usuarios", "p": "<p>Si los pacientes 1 a 3 se cuentan como usuarios <b>desde el día del diagnóstico</b>, se les atribuye un tiempo en el que no podían morir: para empezar el tratamiento en el mes 6 había que seguir vivo hasta el mes 6. Es el <b>tiempo inmortal</b>.</p><p>En una cohorte de 200 pacientes con las mismas proporciones, la mortalidad de los usuarios sale en 0,54 por 100 personas-mes y la de los no usuarios en 1,57: razón de tasas <b>0,34</b>, una ilusión de efectividad.</p>", "on": ["Ltl", "Lmal", "Linm"], "r": [1, 7]}, {"t": "El análisis correcto: la exposición cuando ocurre", "p": "<p>El tiempo previo a la primera dosis se clasifica como <b>no expuesto</b>, y cada paciente pasa a expuesto el día en que empieza. Los datos se analizan tal como ocurrieron, sin mirar al futuro.</p><p>Con ese reparto la mortalidad es 1,10 en el tiempo expuesto y 1,05 en el no expuesto: razón de tasas <b>1,04</b>. El beneficio desaparece.</p>", "on": ["Ltl", "Lbien"], "r": [2, 7], "ex": "La guía de la ENCePP pide revisar los estudios observacionales con efectos sorprendentemente beneficiosos para descartar este sesgo, frecuente al comparar usuarios con no usuarios. Tema 63, apartado 1.5 del modelo."}, {"t": "Usuarios prevalentes", "p": "<p>Otro estudio incluye a quienes <b>ya tomaban</b> el medicamento al empezar el seguimiento. Los que sufrieron una reacción temprana lo abandonaron antes, y no llegan a la cohorte: es el agotamiento de susceptibles.</p><p>Los usuarios prevalentes son <b>supervivientes</b> de la etapa inicial del tratamiento, y el riesgo que se mide en ellos sale menor que el real. Es un sesgo de selección, porque la relación entre exposición y desenlace difiere entre quienes participan y todos los que podían haber participado. Además, sus covariables al entrar ya están influidas por el medicamento.</p>", "on": ["Lprevu"], "r": [4, 3]}, {"t": "Usuarios nuevos y comparador activo", "p": "<p>El remedio es restringir el estudio a los <b>usuarios nuevos</b>, observados desde la primera dosis, de modo que las reacciones tempranas quedan dentro del análisis.</p><p>El diseño rinde más con un <b>comparador activo</b>: pacientes con la misma indicación que inician tratamientos distintos. Así se reduce además la confusión por indicación, por fragilidad y el efecto del usuario sano.</p>", "on": ["Lprevu", "Lnuevos"], "r": [4, 5]}, {"t": "Mala clasificación no diferencial", "p": "<p>Ahora el error está en el dato. La exposición se registra con una sensibilidad del 80 % y una especificidad del 90 %, <b>igual en casos y en no casos</b>: la mala clasificación es no diferencial, porque medir la exposición no depende del desenlace real.</p><p>Los grupos registrados mezclan expuestos y no expuestos, sus riesgos se acercan entre sí y el riesgo relativo cae de <b>2,0 a 1,6</b>.</p>", "on": ["Lmc1", "Lmc2"], "r": [6, 7]}, {"t": "Hacia el nulo, con excepciones", "p": "<p>La mala clasificación no diferencial suele desplazar la estimación <b>hacia la ausencia de asociación</b>. La guía de la ENCePP matiza la regla:</p><ul><li><b>No siempre es conservadora:</b> diluir la asociación puede ocultar una señal de seguridad real.</li><li><b>Tiene excepciones:</b> si el desenlace se mide con especificidad perfecta, el riesgo relativo no se sesga.</li></ul><p>En la diferencial, como el sesgo de memoria, el error de una variable depende de la otra: las madres de niños con malformaciones recuerdan más medicamentos tomados en el embarazo.</p>", "on": ["Lmc1", "Lmc2", "Lnulo"], "dim": ["Lmc1", "Lmc2"], "r": [6, 7], "ex": "Examen 2022A, pregunta 111: es falso que los errores de clasificación no diferenciales de la exposición sean impredecibles, porque sesgan hacia la hipótesis nula."}], "chips": [["Ingenuo", "razón de tasas 0,34", "calc", 1], ["Dependiente del tiempo", "razón de tasas 1,04", "calc", 2], ["Remedio del prevalente", "usuarios nuevos", "dato", 4], ["Verdad", "RR 2,0", "dato", 5], ["Registrado", "RR 1,6", "calc", 5], ["Sentido del sesgo", "hacia el 1", "calc", 6]], "fuentes": [[1, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.1.3, sesgo de tiempo inmortal)", "«Immortal time bias refers to a period of cohort follow-up time during which death (or an outcome that determines end of follow-up) cannot occur (…) Immortal time bias can arise when the period between cohort entry and date of first exposure to a drug, during which the event of interest has not occurred, is either misclassified or simply excluded and not accounted for in the analysis. (…) which can generate an illusion of treatment effectiveness. This is frequently found in studies that compare groups of ‘users’ against ‘non-users’. Observational studies with surprisingly beneficial drug effects should therefore be re-assessed to account for this type of bias.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.1.3, cómo se evita)", "«It is asserted that immortal time bias arises by conditioning on future exposure and that it can be avoided by analysing the data as if the exposures and outcomes were included as they developed, without ever looking into the future.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.1.1, sesgo de selección)", "«The common element of such biases is that the relation between exposure and disease is different for those who participate and for all those who should have been theoretically eligible for study, including those who do not participate. (…) Lack of representativeness of exposure or outcome pattern alone is not sufficient to cause selection bias.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [4, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.1.1, usuarios prevalentes)", "«Prevalence bias may occur when prevalent drug users are included in an observational study, i.e., patients already taking a therapy for some time before study follow-up began. This can cause two types of bias. Firstly, prevalent users are ‘survivors’ (healthy-users) of the early period of pharmacotherapy, which can introduce substantial selection bias if the risk varies with time, as seen in safety studies with unwanted exclusion from a safety assessment of persons discontinuing treatments following early adverse reactions (‘depletion of susceptibles’). (…) Secondly, covariates for drug use at study entry are often influenced by the previous intake of the drug.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [5, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.3.2, comparador activo)", "«The main purpose of using an active comparator is to reduce confounding by indication and by disease severity. Its use is optimal in the context of the new user design (see Chapter 6.1.1), where patients with the same indication initiating different treatments are compared (…) Active comparators implicitly restrict comparisons to patients with an indication for treatment who are actually receiving treatment. Therefore, use of an active comparator not only reduces confounding by indication, but also confounding by frailty and healthy user bias.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [6, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 5.4.1, mala clasificación)", "«Misclassification of exposure is non-differential if the assessment of exposure does not depend on the true outcome status and misclassification of outcome is non-differential if the assessment of the outcome does not depend on exposure status. (…) emphasises that bias towards the null is not always “conservative” but might mask important safety signals and discusses seven exceptions to the epidemiologic ‘mantra’ about non-differential misclassification bias resulting in estimates towards the null. One important exception is outcome measurement with perfect specificity which results in unbiased estimates of the risk ratio.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [7, "Cálculo propio: cohorte de 200 pacientes y tabla con mala clasificación", "Cohorte ilustrativa de 200 pacientes seguidos 12 meses desde el diagnóstico, con una mortalidad de alrededor del 1 % mensual y un medicamento sin efecto alguno. Meses 0 a 6: mueren 12 pacientes (a mitad de periodo, 36 personas-mes) y 188 aportan 6 meses (1.128): 1.164 personas-mes sin tratar. En el mes 6, 94 de los 188 supervivientes empiezan el tratamiento. Meses 6 a 12, en cada grupo de 94: mueren 6 (a mitad de periodo) y 88 completan el seguimiento: 88 × 6 + 6 × 3 = 546 personas-mes. Análisis ingenuo (usuarios desde el día 0): usuarios 6 muertes / (94 × 6 + 546 = 1.110) = 0,54 por 100 personas-mes; no usuarios 18 / (36 + 564 + 546 = 1.146) = 1,57; razón de tasas 0,34. Análisis con la exposición dependiente del tiempo: expuesto 6 / 546 = 1,10; no expuesto 18 / (1.164 + 546 = 1.710) = 1,05; razón de tasas 1,04. Mala clasificación no diferencial de la exposición: verdad, 1.000 expuestos con 40 casos (4,0 %) y 1.000 no expuestos con 20 (2,0 %), RR 2,0. Con sensibilidad del 80 % y especificidad del 90 %, iguales en casos y no casos: clasificados expuestos 0,8 × 1.000 + 0,1 × 1.000 = 900, con 0,8 × 40 + 0,1 × 20 = 34 casos (3,78 %); clasificados no expuestos 200 + 900 = 1.100, con 8 + 18 = 26 casos (2,36 %); RR = 3,78 / 2,36 = 1,60.", ""]]};</script>
+<script>
+(function{
+  "use strict";
+  var D=window.FICHA, $=function(id){return document.getElementById(id);};
+  var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
+  var LAYERS=[].slice.call(document.querySelectorAll('#plot g.lay')).map(function(g){return g.id;});
+  var i=0, timer=null;
+  // magnitudes
+  var chipsEl=$("chips");
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<div class="chip" data-kind="'+c[2]+'"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join("");
+  var chipNodes=chipsEl.querySelectorAll(".chip");
+  // fuentes
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=f[3]==="";
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrirFuentes(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
+  // raíl
+  var rail=$("rail");
+  rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
+  function render{
+    var s=STEPS[i];
+    $("stepno").textContent=String(i).padStart(2,"0");
+    $("title").textContent=s.t;
+    var h=(s.p.charAt(0)==="<"?s.p:"<p>"+s.p+"</p>");
+    if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
+    if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
+    $("prose").innerHTML=h;
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    LAYERS.forEach(function(id){
+      var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
+    });
+    chipNodes.forEach(function(el,k){ el.classList.toggle("on", i>=CHIPS[k][3]); });
+    rail.querySelectorAll("button").forEach(function(b,k){ b.setAttribute("aria-current",k===i?"true":"false"); b.classList.toggle("done",k<i); });
+    document.body.classList.toggle("dense", !!s.dense);
+    $("prev").disabled=(i===0); $("next").disabled=(i===STEPS.length-1);
+    // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
+    try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
+  }
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
+  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function{stop; go(i+1);});
+  $("prev").addEventListener("click",function{stop; go(i-1);});
+  $("play").addEventListener("click",play);
+  $("reset").addEventListener("click",function{stop; go(0);});
+  document.addEventListener("keydown",function(e){
+    if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
+    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+  });
+  var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
+  render;
+});
+</script>
+</body>
+</html>

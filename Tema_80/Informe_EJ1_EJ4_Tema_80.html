@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 80 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 80 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Concepto de producto sanitario y de producto sanitario para diagnóstico in vitro. Criterios de cualificación y reglas de clasificación. Las fronteras entre productos sanitarios, medicamentos y otros productos. Directrices y manuales europeos.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Productos Sanitarios y Cosméticos</div>
+</header>
+<p class="lead">Tres cosas. Segundo, analiza el <b>EJ4</b> del área y resuelve, con fundamento normativo, las sub-preguntas que caen bajo el Tema 80. Tercero, comprueba que <b>el modelo de examen permite responderlas</b>.</p>
+
+<h2 class="sec">1 · Los cinco ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados. Cada pregunta del EJ1 y cada sub-pregunta del EJ4 cae en uno de estos ejes (más una tarjeta de conceptos transversales), y esa rejilla es la que se usa para etiquetar todo lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Concepto de PS y de PSDIV</h4>Definición del MDR con sus <span class="hl">finalidades médicas</span> y el <b>criterio negativo</b> (no farmacológico, inmunológico ni metabólico). Definición del IVDR y su nota distintiva, el <span class="hl">examen in vitro</span>. Figuras propias: <b>autodiagnóstico</b>, <b>lugar de asistencia</b>, <b>selección terapéutica</b>. <b>Accesorio</b>, <b>recipientes para muestras</b> y productos <span class="hl2">sin finalidad médica del Anexo XVI</span>.</div>
+<div class="card t"><h4>② Criterios de cualificación</h4>La <span class="hl">finalidad prevista</span> declarada por el fabricante cruzada con el <b>mecanismo de acción</b>. Cualificación del <b>software</b> (MDCG 2019-11: procesar o analizar información médica con un propósito médico, no meramente almacenar o transferir). Mecanismo del <b>art. 4 MDR</b>: la Comisión decide por acto de ejecución, previa consulta al MDCG.</div>
+<div class="card p"><h4>③ Reglas de clasificación</h4><b>MDR</b>: clases <span class="hl">I, IIa, IIb, III</span>; duración, invasividad y carácter activo; <span class="hl">22 reglas</span> en cuatro grupos; normas de aplicación (finalidad prevista, regla más estricta, accesorios por sí mismos, <b>software que maneja un producto va en su misma clase</b>). <b>IVDR</b>: clases <span class="hl2">A, B, C, D</span>; siete reglas; <b>calibradores en la clase de su producto</b>; varias finalidades, clase superior.</div>
+<div class="card r"><h4>④ Fronteras</h4>Con el <b>medicamento</b>: mecanismo de acción principal; productos combinados (<span class="hl">accesoria → PS</span>, <span class="hl2">principal → medicamento</span>) y producto integrado no reutilizable. Con el <b>cosmético</b> (Manual de fronteras: piel no intacta, vía nasal o vaginal fuera). Con el <b>biocida</b> (TP 1 y TP 2, competencia de la AEMPS). Con el <b>EPI</b> (a quién se protege).</div>
+<div class="card a"><h4>⑤ Directrices y manuales europeos</h4><b>MDCG</b>: creado por el art. 103 MDR, presidido por la <span class="hl">Comisión</span>, con subgrupos. Guías <b>MDCG 2021-24</b> (clasificación MDR), <b>2020-16</b> (clasificación IVDR), <b>2022-5</b> (frontera con medicamentos), <b>2019-11</b> y <b>2024-11</b> (software e IVD). <b>Manual de fronteras y clasificación</b>. Serie <b>MEDDEV</b> residual. Base <b>NANDO</b>.</div>
+<div class="card g"><h4>⑥ Transversales</h4>Consecuencia de la clase: <span class="hl3">a mayor clase, mayor intervención del organismo notificado</span> (clase I sin ON salvo estéril, con función de medición o instrumento quirúrgico reutilizable). Desarrollo nacional: <b>RD 192/2023</b> y <b>RD 942/2025</b>, con la AEMPS como autoridad competente y la prohibición de venta al público de implantables.</div>
+</div>
+<h2 class="sec">2 · Análisis del 1.<sup>er</sup> ejercicio (EJ1)</h2>
+<p>Filtrado ese ruido, lo que el tribunal mide de verdad se concentra en dos sitios: <b>las reglas de clasificación</b> —de largo el eje más preguntado— y <b>las fronteras</b>, casi siempre resueltas con el Manual de fronteras o con la finalidad declarada.</p>
+<table>
+<tr><th>Eje</th><th>Preguntas en el quiz</th><th>Qué mide en la práctica</th></tr>
+<tr><td>① Concepto</td><td>3</td><td>Definiciones literales del art. 2 del IVDR y del MDR; qué cae y qué no cae bajo cada reglamento.</td></tr>
+<tr><td>② Cualificación</td><td>3</td><td>Software, sobre todo. Es el terreno donde el tribunal usa guías MDCG y no el articulado.</td></tr>
+<tr><td>③ Clasificación</td><td>9</td><td><b>El eje dominante.</b> Cálculo de clase con una regla concreta, y las normas de aplicación (accesorios, calibradores, software, regla más estricta).</td></tr>
+<tr><td>④ Fronteras</td><td>8</td><td>Medicamento, cosmético y biocida. Los tipos de producto biocida TP 1/TP 2 aparecen todos los años.</td></tr>
+<tr><td>⑤ Directrices</td><td>3</td><td>Composición y presidencia del MDCG, subgrupos, NANDO. Preguntas de dato, fáciles de asegurar.</td></tr>
+</table>
+<div class="note"><b>Dos avisos de calibración.</b> Las preguntas del <b>examen 2025</b> (especialidad ya fusionada) pesan más que las de 2022–2024, y las cuatro que caen en este tema son de <b>frontera y de clase</b>, no de detalle procedimental: confirma dónde está el núcleo. Y el <b>RD 1662/2000</b>, sobre el que se preguntaba en 2022–2024, ha sido derogado por el <b>RD 942/2025</b>: esas preguntas ya no se repetirán en sus términos, pero el contenido migró al nuevo real decreto.</div>
+<h3>Eje ① · Concepto de producto sanitario y de PSDIV</h3>
+<p>Preguntas de definición literal. Se responden con el art. 2 de cada reglamento; el error típico es dar por buena una definición retocada.</p>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ①</span><span class="tag prior">PRIORITARIA</span> 2024 · Prod. Sanitarios y Cosméticos · Q63</div><div class="quiz-q">Indique la respuesta FALSA. En relación con los productos para autodiagnóstico o pruebas diagnósticas en el lugar de asistencia al paciente conforme al Reglamento IVDR:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Se diseñarán y fabricarán de forma que funcionen según su finalidad prevista, teniendo en cuenta las habilidades y los medios a disposición del usuario previsto y la influencia de las variaciones que cabe anticipar en la técnica y el entorno del usuario previsto</button><button onclick="qz(this)" type="button">B) La información y las instrucciones que proporciona el fabricante serán de fácil comprensión y aplicación para que el usuario previsto pueda interpretar correctamente el resultado proporcionado por el producto y para evitar información que se preste a confusión</button><button onclick="qz(this)" type="button">C) Dispondrán, cuando sea factible, de un procedimiento por el que el usuario previsto reciba una advertencia si el dispositivo no ha dado un resultado válido</button><button data-correct="1" onclick="qz(this)" type="button">D) En el caso de productos para autodiagnóstico, la información y las instrucciones facilitadas por el fabricante deberán precisar el nivel de formación, cualificaciones y/o experiencia requerida por el usuario</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: el modelo define autodiagnóstico y prueba en el lugar de asistencia y remite su trato reforzado al Anexo IX. El matiz de la opción D (nivel de formación exigible al usuario) es del Anexo I, no del concepto.</div></div>
+
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ①③</span><span class="tag prior">PRIORITARIA</span> 2022 · Prod. Sanitarios y Cosméticos · Q60</div><div class="quiz-q">Todos los productos no invasivos consistentes en una sustancia o mezcla de sustancias destinada a ser usada in vitro en contacto directo con células, tejidos u órganos extraídos del cuerpo humano o usados in vitro con embriones humanos antes de su implantación o administración en el cuerpo se clasifican como:</div><div class="quiz-opts"><button data-correct="1" onclick="qz(this)" type="button">A) Clase III según el Reglamento 2017/745, de 5 de abril</button><button onclick="qz(this)" type="button">B) Clase IIb según el Reglamento 2017/745, de 5 de abril</button><button onclick="qz(this)" type="button">C) Clase B según el Reglamento 2017/746, de 5 de abril</button><button onclick="qz(this)" type="button">D) Clase C según el Reglamento 2017/746, de 5 de abril</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: regla 3, segundo párrafo — sustancias usadas in vitro en contacto con células, tejidos u órganos extraídos o con embriones, clase III.</div></div>
+<h3>Eje ② · Criterios de cualificación</h3>
+<p>Aquí el tribunal pregunta casi siempre por <b>software</b>, y lo hace desde las guías MDCG, no desde el articulado.</p>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ②</span><span class="tag prior">PRIORITARIA</span> 2024 · Prod. Sanitarios y Cosméticos · Q79</div><div class="quiz-q">De acuerdo con la guía MDCG 2019-11 sobre la cualificación y clasificación de un software, señale cuál de los siguientes procesos debería llevar a cabo un software para ser cualificado como producto sanitario o producto sanitario de diagnóstico in vitro:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Realizar búsquedas simples</button><button data-correct="1" onclick="qz(this)" type="button">B) Procesar, analizar, crear o modificar información médica con un propósito médico previsto</button><button onclick="qz(this)" type="button">C) Envío de correos electrónicos, mensajería web o de voz, análisis de datos, procesamiento de texto y copias de seguridad</button><button onclick="qz(this)" type="button">D) Transferir, almacenar, convertir, formatear o archivar datos</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: el modelo cualifica el programa informático por su finalidad (fin médico propio frente a soporte administrativo).</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ②③</span><span class="tag prior">PRIORITARIA</span> 2023 · Prod. Sanitarios y Cosméticos · Q79</div><div class="quiz-q">Según el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, una aplicación indicada para el apoyo a la concepción, que calcula mediante un algoritmo validado, el estado de fertilidad de la usuaria a partir de sus datos de temperatura corporal basal y días de menstruación, se consideraría:</div><div class="quiz-opts"><button data-correct="1" onclick="qz(this)" type="button">A) Producto sanitario de clase I</button><button onclick="qz(this)" type="button">B) Producto sanitario de clase IIa</button><button onclick="qz(this)" type="button">C) Producto sanitario de clase IIb</button><button onclick="qz(this)" type="button">D) Un software sin consideración de producto sanitario</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta por la regla 11: los demás programas informáticos, clase I. La app calcula fertilidad pero no sostiene una decisión diagnóstica o terapéutica.</div></div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q72 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una centrífuga de hematocrito destinada específicamente a llevar a cabo determinaciones de hematocrito en muestras procedentes del cuerpo humano:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un equipo de uso de laboratorio y por tanto no puede tener la consideración de producto sanitario ni de producto sanitario para diagnóstico in vitro</button>
+<button onclick="qz(this)">B) Es un producto sanitario regulado por la Directiva 93/42/CEE</button>
+<button data-correct="1" onclick="qz(this)">C) Es un producto sanitario de diagnóstico in vitro</button>
+<button onclick="qz(this)">D) Es un producto del anexo XVI del Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button>
+</div>
+<h3>Eje ③ · Reglas de clasificación (MDR e IVDR)</h3>
+<p>El eje dominante. Dos formatos: <b>calcular la clase</b> de un producto concreto aplicando una regla, y <b>las normas de aplicación</b> del Anexo VIII, donde se concentran las trampas (accesorios sí se clasifican solos, calibradores no).</p>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2024 · Prod. Sanitarios y Cosméticos · Q60</div><div class="quiz-q">Indique la respuesta FALSA. Según el Anexo VIII sobre las reglas de clasificación del Reglamento MDR:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Si un producto en cuestión se destina a utilizarse en combinación con otro producto, las reglas de clasificación se aplicarán a cada uno de los productos por separado</button><button data-correct="1" onclick="qz(this)" type="button">B) Los programas informáticos que sirvan para manejar un producto o tengan influencia en su utilización se clasificarán por sí mismos</button><button onclick="qz(this)" type="button">C) Los accesorios para un producto sanitario serán clasificados por sí mismos por separado del producto con el que se utilicen</button><button onclick="qz(this)" type="button">D) Si un producto no se destina a utilizarse exclusiva o principalmente en una parte específica del cuerpo, se considerará para la clasificación su utilización especificada más crítica</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: normas de aplicación del Anexo VIII. El software que maneja un producto se incluye en la misma clase que este, no se clasifica por sí mismo.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2022 · Prod. Sanitarios y Cosméticos · Q79</div><div class="quiz-q">Según el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios, un programa informático que sirva para manejar un producto o tenga influencia en su utilización:</div><div class="quiz-opts"><button data-correct="1" onclick="qz(this)" type="button">A) Se incluirá en la misma clase que el producto</button><button onclick="qz(this)" type="button">B) Es de clase I según la regla 11</button><button onclick="qz(this)" type="button">C) Es de clase IIa según la regla 11</button><button onclick="qz(this)" type="button">D) Es de clase IIb según la regla 11</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Misma norma de aplicación, formulada en positivo.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2023 · Prod. Sanitarios y Cosméticos · Q60</div><div class="quiz-q">Según el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, los productos invasivos por orificio corporal que no sean quirúrgicos y estén destinados a la administración de un medicamento mediante inhalación para el tratamiento de afecciones que suponen un riesgo vital, se clasifican en:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Clase I</button><button onclick="qz(this)" type="button">B) Clase IIa</button><button data-correct="1" onclick="qz(this)" type="button">C) Clase IIb</button><button onclick="qz(this)" type="button">D) Clase III</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Regla 20: inhalación, IIa; IIb si el modo de acción es decisivo o la afección supone riesgo vital. En el modelo, dentro de las reglas especiales.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2023 · Prod. Sanitarios y Cosméticos · Q130</div><div class="quiz-q">Según el Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, los productos destinados al registro de imágenes de diagnóstico generadas por radiación de rayos X se clasifican en:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Clase I</button><button data-correct="1" onclick="qz(this)" type="button">B) Clase IIa</button><button onclick="qz(this)" type="button">C) Clase IIb</button><button onclick="qz(this)" type="button">D) Clase III</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Regla 17: registro de imágenes de rayos X, IIa. Es la trampa clásica: se confunde con la regla 10 (radiología intervencionista, IIb).</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag sec">SECUNDARIA</span> 2024 · Prod. Sanitarios y Cosméticos · Q52</div><div class="quiz-q">En relación con los productos implantables activos de acuerdo con el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios (MDR):</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Se clasifican en la clase IIb conforme a la regla 8 de clasificación</button><button data-correct="1" onclick="qz(this)" type="button">B) El fabricante proporcionará una tarjeta de implante junto con el producto</button><button onclick="qz(this)" type="button">C) El fabricante preparará un informe periódico actualizado de seguridad (PSUR) y lo actualizará cuando sea necesario, y como mínimo cada dos años</button><button onclick="qz(this)" type="button">D) En la etiqueta se incluirá necesariamente la mención “producto implantable activo”</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">La opción A es falsa por la regla 8: los implantables activos son clase III, no IIb.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag y2025">EXAMEN 2025</span> 2025 · Garantías (fusionada) · Q105</div><div class="quiz-q">De acuerdo con lo establecido en el Reglamento 2017/745, de 5 de abril, sobre los productos sanitarios, los productos sanitarios de la clase I requieren la participación de un organismo notificado:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) En ningún caso, ya que todos los productos de clase I se pueden poner en el mercado únicamente mediante la emisión de una declaración UE de conformidad por parte del fabricante</button><button onclick="qz(this)" type="button">B) En todos los casos, siempre que no sean productos a medida o en investigación</button><button data-correct="1" onclick="qz(this)" type="button">C) Solamente si tales productos se introducen en el mercado en condiciones estériles, tienen funciones de medición o son instrumentos quirúrgicos reutilizables</button><button onclick="qz(this)" type="button">D) Solamente si tales productos se introducen en el mercado en condiciones estériles</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta indirectamente: a mayor clase, mayor intervención del organismo notificado. La clase I solo lo requiere si es estéril, tiene función de medición o es instrumento quirúrgico reutilizable.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2024 · Prod. Sanitarios y Cosméticos · Q61</div><div class="quiz-q">De acuerdo con la regla 3 de clasificación del Anexo VIII del Reglamento IVDR, los productos destinados al cribado para detectar trastornos congénitos en el embrión o en el feto, se clasifican en la clase:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) A</button><button onclick="qz(this)" type="button">B) B</button><button data-correct="1" onclick="qz(this)" type="button">C) C</button><button onclick="qz(this)" type="button">D) D</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: el modelo resuelve este mismo cálculo con la trisomía 21.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2022 · Prod. Sanitarios y Cosméticos · Q61</div><div class="quiz-q">Según las reglas de clasificación del Reglamento (UE) nº 2017/746, de 5 de abril sobre los productos sanitarios para diagnóstico in vitro, los productos destinados a la detección prenatal de trisomía 21, se clasifican como:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Clase B por regla 6</button><button onclick="qz(this)" type="button">B) Clase C por regla 6</button><button data-correct="1" onclick="qz(this)" type="button">C) Clase C por regla 3</button><button onclick="qz(this)" type="button">D) Clase B por regla 3</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta literalmente: clase C por la regla 3.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2023 · Prod. Sanitarios y Cosméticos · Q61</div><div class="quiz-q">Señale la respuesta FALSA. Según establecen las normas de aplicación de las reglas de clasificación del Reglamento (UE) 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) La aplicación de las reglas de clasificación se regirá por la finalidad prevista de los productos</button><button onclick="qz(this)" type="button">B) Los accesorios para un producto sanitario para diagnóstico in vitro serán clasificados por sí mismos por separado del producto con el que se utilicen</button><button data-correct="1" onclick="qz(this)" type="button">C) Los calibradores destinados a utilizarse con un producto serán clasificados por sí mismos por separado del producto con el que se utilicen</button><button onclick="qz(this)" type="button">D) Cada una de las reglas de clasificación se aplicará a los ensayos de primera línea, confirmatorios y suplementarios</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: los calibradores NO se clasifican por sí mismos, van en la misma clase que su producto (a diferencia de los accesorios).</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ③</span><span class="tag prior">PRIORITARIA</span> 2022A · Prod. Sanitarios y Cosméticos · Q77</div><div class="quiz-q">De conformidad con el Reglamento 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro, los calibradores destinados a utilizarse con un producto sanitario para diagnóstico in vitro:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Se clasifican en la clase A</button><button onclick="qz(this)" type="button">B) Se clasifican en la clase B</button><button onclick="qz(this)" type="button">C) Se clasifican por si mismos por separado del producto sanitario para diagnóstico in vitro con el que se utilicen</button><button data-correct="1" onclick="qz(this)" type="button">D) Se incluyen en la misma clase que el producto sanitario para diagnóstico in vitro con el que se utilizan</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Misma regla, en positivo. Es el punto que más se repite del IVDR.</div></div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q74 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según el Reglamento 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro, un producto destinado al diagnóstico del cáncer se clasifica en la clase:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A</button>
+<button onclick="qz(this)">B) B</button>
+<button data-correct="1" onclick="qz(this)">C) C</button>
+<button onclick="qz(this)">D) D</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q73 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Los productos destinados específicamente al registro de imágenes radiográficas de diagnóstico se clasifican en la clase:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) I</button>
+<button data-correct="1" onclick="qz(this)">B) IIa</button>
+<button onclick="qz(this)">C) IIb</button>
+<button onclick="qz(this)">D) III</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q64 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un programa informático para el archivo y consulta de las historias clínicas de los pacientes en un centro sanitario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es un producto sanitario de clase I por la Regla 12 del Anexo IX de la Directiva 93/42/CEE</button>
+<button onclick="qz(this)">B) Es un producto sanitario de clase IIa por la Regla 10 del Anexo IX de la Directiva 93/42/CEE</button>
+<button onclick="qz(this)">C) Es un producto sanitario de clase IIa por la Regla 11 del Anexo VIII del Reglamento 2017/745</button>
+<button data-correct="1" onclick="qz(this)">D) No es un producto sanitario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button>
+</div>
+<h3>Eje ④ · Fronteras con medicamentos y otros productos</h3>
+<p>Se responden con el mecanismo de acción principal, con la finalidad declarada o con el Manual de fronteras. Los tipos de producto biocida aparecen en casi todas las convocatorias.</p>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag y2025">EXAMEN 2025</span> 2025 · Garantías (fusionada) · Q103</div><div class="quiz-q">Según el artículo 1 del Reglamento 745/2017, de 5 de abril, sobre los productos sanitarios, en relación con productos que incorporen como parte integrante una sustancia que, utilizada por separado, se consideraría un medicamento:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) El producto integrado deberá ser evaluado con arreglo al Reglamento 745/2017 independientemente de que la sustancia tenga una acción accesoria o principal a la del producto</button><button data-correct="1" onclick="qz(this)" type="button">B) El producto integrado deberá ser evaluado con arreglo al Reglamento 745/2017 cuando la sustancia tenga una acción accesoria a la del producto</button><button onclick="qz(this)" type="button">C) El producto sanitario deberá ser evaluado con arreglo al Reglamento 745/2017 y la sustancia deberá ser evaluada y autorizada con arreglo a la Directiva 2001/83/CE o el Reglamento (CE) 726/2004 independientemente de que la sustancia tenga una acción accesoria o principal a la del producto</button><button onclick="qz(this)" type="button">D) El producto integrado deberá ser evaluado y autorizado con arreglo a la Directiva 2001/83/CE o el Reglamento (CE) n.726/2004 aunque la sustancia tenga una acción accesoria a la del producto</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: acción accesoria, producto sanitario por el MDR; acción principal, medicamento.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span> 2022 · Prod. Sanitarios y Cosméticos · Q58</div><div class="quiz-q">Según lo establecido en el Reglamento (UE) nº 2017/745, de 5 de abril, sobre los productos sanitarios, si un producto destinado a administrar un medicamento y un medicamento se introducen en el mercado de modo que constituyen un único producto integrado destinado a ser utilizado exclusivamente como tal y que no sea reutilizable:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) El producto único integrado es un producto sanitario de clase III</button><button onclick="qz(this)" type="button">B) El organismo notificado deberá comunicar a la autoridad competente la emisión de su certificado de marcado CE</button><button data-correct="1" onclick="qz(this)" type="button">C) Se aplicarán los requisitos generales de seguridad y funcionamiento pertinentes del anexo I del Reglamento 745/2017 en lo tocante a la seguridad y el funcionamiento de la parte que constituye un producto sanitario del producto único integrado</button><button onclick="qz(this)" type="button">D) El organismo notificado, una vez verificada la utilidad de la sustancia como parte del producto y teniendo en cuenta la finalidad prevista de este, pedirá un dictamen científico a una de las autoridades competentes designadas por los Estados miembros conforme a la Directiva 2001/83/CE o a la Agencia Europea de Medicamentos (EMA)</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Producto integrado no reutilizable, regulado como medicamento, pero se le siguen aplicando los requisitos del Anexo I a la parte que es producto sanitario.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④⑤</span><span class="tag prior">PRIORITARIA</span> 2022A · Prod. Sanitarios y Cosméticos · Q74</div><div class="quiz-q">Según la última versión del Manual de productos frontera y clasificación, una lámpara ultravioleta germicida con la indicación de disminuir la carga microbiológica en los quirófanos:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Es un producto sanitario</button><button onclick="qz(this)" type="button">B) Es un accesorio</button><button data-correct="1" onclick="qz(this)" type="button">C) No es un producto sanitario</button><button onclick="qz(this)" type="button">D) Es un producto del anexo XVI Reglamento 2017/745, de 5 de abril de 2017, sobre los productos sanitarios</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Manual de fronteras: la lámpara UV germicida de quirófano actúa sobre el ambiente, no sobre el paciente. No es producto sanitario.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag y2025">EXAMEN 2025</span> 2025 · Garantías (fusionada) · Q113</div><div class="quiz-q">Se considera un producto cosmético un producto destinado a:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Tratar enfermedades dermatológicas</button><button onclick="qz(this)" type="button">B) Eliminación de tatuajes</button><button data-correct="1" onclick="qz(this)" type="button">C) Modificar el aspecto de la piel</button><button onclick="qz(this)" type="button">D) Inyectarse bajo la piel para eliminar arrugas o aportar volumen</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: decide la finalidad. Modificar el aspecto, cosmético; tratar enfermedad, medicamento; inyectar relleno, Anexo XVI del MDR.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span> 2023 · Prod. Sanitarios y Cosméticos · Q91</div><div class="quiz-q">Según el Manual del Grupo de Trabajo en Productos Cosméticos (Subgrupo productos frontera) sobre el alcance de la aplicación del Reglamento 1223/2009, de 30 de noviembre de 2009, sobre los productos cosméticos:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Los productos vaginales tienen la consideración de cosméticos, si tienen una función de limpieza</button><button onclick="qz(this)" type="button">B) Los productos que se aplican por vía nasal tienen la consideración de cosméticos, si tienen una función de limpieza</button><button onclick="qz(this)" type="button">C) Los productos con función de alivio muscular pueden ser productos cosméticos</button><button data-correct="1" onclick="qz(this)" type="button">D) Los productos para el tratamiento de la piel no intacta después de un tatuaje no tienen la consideración de producto cosmético</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Manual de fronteras de cosméticos: piel no intacta queda fuera del concepto de cosmético.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag y2025">EXAMEN 2025</span> 2025 · Garantías (fusionada) · Q120</div><div class="quiz-q">Según el Anexo V del Reglamento 528/2012 del Parlamento Europeo y del Consejo, de 22 de mayo de 2012, relativo a la comercialización y el uso de los biocidas, el tipo de producto 2 son:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Conservantes para los productos durante su almacenamiento</button><button data-correct="1" onclick="qz(this)" type="button">B) Desinfectantes y alguicidas no destinados a la aplicación directa a personas o animales</button><button onclick="qz(this)" type="button">C) Insecticidas, acaricidas y productos para controlar otros artrópodos</button><button onclick="qz(this)" type="button">D) Productos antimoho</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Cubierta: TP 2, desinfectantes no destinados a la aplicación directa sobre personas o animales.</div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ④</span><span class="tag prior">PRIORITARIA</span> 2022 · Prod. Sanitarios y Cosméticos · Q117</div><div class="quiz-q">Los desinfectantes clasificados como Tipo de producto 2 (TP2) conforme al Anexo V del Reglamento (UE) nº 528/2012, de 22 de mayo, relativo a la comercialización y el uso de los biocidas serán:</div><div class="quiz-opts"><button onclick="qz(this)" type="button">A) Los empleados para desinfección de superficies, materiales, equipos y muebles que se utilizan en contacto directo con alimentos o piensos</button><button onclick="qz(this)" type="button">B) Los utilizados para la desinfección del agua destinada al consumo humano o animal</button><button data-correct="1" onclick="qz(this)" type="button">C) Los empleados para la desinfección de las paredes y suelos de lugares privados o públicos, zonas industriales y otras zonas destinadas a actividades profesionales</button><button onclick="qz(this)" type="button">D) Los detergentes líquidos de limpieza sin efecto biocida</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">Mismo TP 2, desde el ámbito de uso (paredes y suelos, zonas profesionales).</div></div>
+
+<h3>Eje ⑤ · Directrices y manuales europeos</h3>
+<p>Preguntas de dato puro sobre el MDCG y las bases de datos de la Comisión. Baratas de asegurar.</p>
+
+
+<div class="quiz-card"><div class="quiz-meta"><span class="tag core">EJE ⑤</span><span class="tag y2025">EXAMEN 2025</span> 2025 · Garantías (fusionada) · Q106</div><div class="quiz-q">La Comisión Europea publica la lista completa de organismos notificados designados para el Reglamento 2017/746 de 5 de abril, sobre los productos sanitarios para diagnóstico in vitro:</div><div class="quiz-opts"><button data-correct="1" onclick="qz(this)" type="button">A) En el sistema NANDO (New Approach Notified and Designated Organisations)</button><button onclick="qz(this)" type="button">B) En la página web del NBOG (Notified Body Operations Group)</button><button onclick="qz(this)" type="button">C) En el Diario Oficial de la Unión Europea (DOUE)</button><button onclick="qz(this)" type="button">D) En la página web de la autoridad responsable de los organismos notificados</button></div><button class="quiz-reset" onclick="qzr(this)" type="button">↺ Reintentar</button><div class="qcov">NANDO es la base de datos de la Comisión donde se publican los organismos notificados designados.</div></div>
+<h2 class="sec">3 · Análisis del 4.<sup>o</sup> ejercicio (EJ4)</h2>
+<p>Los casos prácticos del área son <b>casos integrados</b> sobre una empresa distribuidora ficticia: el Tema 80 nunca ocupa el caso entero, sino la <b>primera sub-pregunta</b> —casi siempre «justifique la clasificación del producto»— y las de <b>frontera</b> cuando el caso mete un cosmético o un biocida. El resto (etiquetado, vigilancia, Eudamed, evaluación clínica, inspección) pertenece a otros temas.</p>
+<table>
+<tr><th>Año · caso</th><th>Producto del enunciado</th><th>Sub-preguntas del Tema 80</th><th>Sub-preguntas de otros temas</th></tr>
+<tr><td><b>2022</b> · ProdSan</td><td>DIU contraconceptivo</td><td><b>P1</b> — clasificación justificada y procedimientos de evaluación de la conformidad</td><td>P2 declaración UE de conformidad; P3 vigilancia; P4-P5 cosméticos e inspección</td></tr>
+<tr><td><b>2022A</b> · ProdSan</td><td>Tensiómetro digital de brazo; gel hidroalcohólico importado de China</td><td><b>P1</b> — clasificación del tensiómetro y procedimientos · <b>P6 y P9</b> — cualificación del gel: ¿cosmético o biocida?</td><td>P2 etiquetado; P3 evaluación clínica y equivalencia; P4 Eudamed; P5 certificados falsificados; P7-P8 riesgo grave y calidad microbiológica</td></tr>
+<tr><td><b>2023</b> · ProdSan</td><td>Implante de relleno con lidocaína para lipodistrofia</td><td><b>P5</b> — venta online de implantes de relleno (cualificación + prohibición de venta al público)</td><td>P1 etiquetado; P2 documentos al inspector; P3 agrupación; P4 vigilancia; resto, cosméticos</td></tr>
+<tr><td><b>2024</b> · ProdSan</td><td>Cemento quirúrgico con gentamicina, clase III</td><td><b>P1-P2</b> (parte) — por qué es clase III y qué consulta adicional exige la sustancia medicinal</td><td>P1 deficiencias de etiquetado; P2 procedimiento del Anexo IX; resto del caso</td></tr>
+</table>
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas del tema</h2>
+<p class="legend">Cada respuesta cierra con la línea <b>Fundamento</b>, que nombra la norma o guía que permite responderla. Las respuestas se apoyan en el modelo de examen verificado del tema y en las fuentes oficiales locales.</p>
+<div class="case-head">
+<h3>2022 · P1 — Dispositivo intrauterino contraconceptivo (DIU)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La empresa <b>ETGOAS S.A.</b>, con sede en Madrid, distribuye productos sanitarios, cosméticos y productos de cuidado personal. Uno de los productos sanitarios que distribuye es un <b>dispositivo intrauterino contraconceptivo (DIU)</b>. Se pide indicar de forma justificada la clasificación del producto y explicar los procedimientos de evaluación de la conformidad aplicables según el MDR.</div>
+<div class="ans">
+<h4>P1 · Clasificación del DIU y procedimientos de evaluación de la conformidad</h4>
+<p>El DIU es un <b>producto sanitario</b>: el Reglamento (UE) 2017/745 incluye expresamente entre ellos los productos de control o apoyo a la concepción. Su régimen depende de la composición:</p>
+<ul>
+<li><b>DIU inerte.</b> La regla 15 del anexo VIII clasifica los anticonceptivos en la clase IIb, salvo que sean implantables o invasivos de uso prolongado, en cuyo caso son clase III. El DIU permanece en el útero mucho más de treinta días: clase III.</li>
+<li><b>DIU de cobre o plata.</b> La guía MDCG 2022-5 lo cita como producto que incorpora como parte integrante una sustancia medicinal de acción accesoria, de modo que se le aplica también la regla 14, que conduce igualmente a la clase III. Cuando concurren varias reglas se aplica la más estricta.</li>
+<li><b>DIU que libera progestágenos.</b> La misma guía lo sitúa entre las combinaciones integrales que se regulan como medicamento, fuera del reglamento de productos sanitarios.</li>
+</ul>
+<p>Un producto de clase III que no es a medida ni en investigación se evalúa siempre con un organismo notificado, por una de estas vías:</p>
+<ul>
+<li><b>Anexo IX.</b> Sistema de gestión de la calidad (capítulo I), evaluación de la documentación técnica de cada producto (capítulo II) y disposiciones administrativas (capítulo III).</li>
+<li><b>Anexos X y XI.</b> Examen UE de tipo junto con la verificación de la conformidad del producto.</li>
+</ul>
+<p>En el DIU de cobre o plata, cuya sustancia tiene acción accesoria, antes de expedir el certificado de evaluación de la documentación técnica el organismo notificado pide un dictamen científico sobre la calidad y la seguridad de la sustancia a una autoridad de medicamentos o a la Agencia Europea de Medicamentos. El DIU encaja además en la definición de <b>producto implantable</b>, porque se introduce en el cuerpo mediante intervención médica y permanece tras ella al menos treinta días. Como implantable de clase III, el organismo sigue el procedimiento de consulta de la evaluación clínica ante un panel de expertos y comunica el certificado a las autoridades con su informe de evaluación y el resumen sobre seguridad y funcionamiento clínico. El certificado vale como máximo cinco años, prorrogables, y la documentación se conserva al menos quince años desde que se introdujo en el mercado el último producto.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, sobre los productos sanitarios (productos de control de la concepción, producto implantable, reglas 14 y 15 del anexo VIII y regla más estricta, procedimientos de los anexos IX, X y XI, consulta sobre la sustancia accesoria, consulta de la evaluación clínica, comunicación de certificados, validez y conservación de la documentación) · Guía MDCG 2022-5 Rev. 1 sobre la frontera entre productos sanitarios y medicamentos (DIU de cobre o plata y DIU con progestágenos).</div>
+</div>
+<div class="case-head">
+<h3>2022A · P1 — Tensiómetro digital de brazo</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La distribuidora <b>ETGOA, S.L.</b> (Zaragoza) distribuye en España <b>tensiómetros digitales de brazo</b> fabricados por <b>Blaspital, S.A.</b>, además de cosméticos y biocidas. Se pide justificar la clasificación de los tensiómetros e indicar los procedimientos de evaluación de la conformidad aplicables, conforme al MDR.</div>
+<div class="ans">
+<h4>P1 · Tensiómetro digital de brazo: clasificación, procedimientos y requisitos de seguridad</h4>
+<p>El tensiómetro tiene finalidad médica, el diagnóstico y el seguimiento de la presión arterial, y es un <b>producto activo</b> no invasivo, porque funciona con una fuente de energía distinta de la generada por el cuerpo humano o por la gravedad.</p>
+<p>Es de <b>clase IIa por la regla 10</b>: los productos activos con fines de diagnóstico y vigilancia que permiten un diagnóstico directo o la vigilancia de procesos fisiológicos vitales son de clase IIa. Pasan a IIb solo los destinados específicamente a vigilar parámetros fisiológicos vitales cuyas variaciones puedan suponer un peligro inmediato para el paciente, como el funcionamiento cardíaco o la respiración, lo que no corresponde a un tensiómetro de brazo de uso doméstico.</p>
+<p>Para la clase IIa interviene siempre un organismo notificado. En las dos vías el fabricante elabora la <b>documentación técnica</b> de los anexos II y III, obligatoria para todo producto que no sea a medida; las vías difieren en el modo en que el organismo notificado comprueba la conformidad. El fabricante elige entre:</p>
+<ul>
+<li><b>Anexo IX, capítulos I y III.</b> El organismo notificado audita el sistema de gestión de la calidad en todo su alcance y lo somete después a seguimiento:
+<ul>
+<li><b>Diseño.</b> Incluye la estrategia de cumplimiento normativo, con la clasificación y la elección del procedimiento de evaluación de la conformidad, la gestión de riesgos y la evaluación clínica con su seguimiento clínico poscomercialización.</li>
+<li><b>Fabricación.</b> Comprende las técnicas de verificación y de garantía de calidad de la producción, en especial la esterilización.</li>
+<li><b>Control del producto.</b> Abarca los exámenes y ensayos antes, durante y después de la fabricación.</li>
+<li><b>Seguimiento.</b> Consiste en auditorías periódicas, al menos cada 12 meses, del sistema aprobado y del plan de seguimiento poscomercialización, y en auditorías sin previo aviso al menos cada 5 años.</li>
+</ul>
+Dentro de esa auditoría evalúa la documentación técnica de al menos un producto representativo de cada categoría, con los criterios de evaluación del capítulo II. El capítulo II como procedimiento propio, con evaluación de cada producto y certificado UE de evaluación de la documentación técnica, está reservado a la clase III y a la IIb implantable, salvo las tecnologías asentadas.</li>
+<li><b>Anexo XI, sección 10 o sección 18.</b> La documentación técnica de los anexos II y III ocupa el lugar del certificado de examen UE de tipo como referencia frente a la que se comprueba la fabricación. Por la sección 10, garantía de calidad de la producción, el organismo notificado audita el sistema de calidad de la fabricación y evalúa la documentación técnica de una muestra representativa; por la sección 18, verificación de los productos, examina y ensaya los productos fabricados frente a esa documentación.</li>
+</ul>
+<p>El tensiómetro tiene función de medición, pero la limitación de la intervención del organismo notificado a los aspectos metrológicos rige para la clase I; en la clase IIa el procedimiento es el completo.</p>
+<p><b>Requisitos de seguridad que debe acreditar.</b></p>
+<p>El tensiómetro digital es un <b>producto activo</b> con <b>función de medición</b>. Su expediente debe acreditar
+los requisitos generales de seguridad y funcionamiento del Anexo I del MDR que le resultan aplicables —selección que
+corresponde hacer y documentar al propio fabricante—, y en particular tres bloques:</p>
+<ul>
+<li><b>Función de medición.</b> Debe proporcionar exactitud, precisión y constancia suficientes para la finalidad
+prevista, con los límites de exactitud indicados por el fabricante.</li>
+<li><b>Seguridad eléctrica.</b> Al llevar incorporado un sistema electrónico programable, debe garantizar
+repetibilidad, fiabilidad y funcionamiento conformes al uso previsto, con medidas apropiadas ante
+<b>condiciones de primer fallo</b>; y, como producto activo, evitar en la medida de lo posible el riesgo de
+<b>descargas eléctricas accidentales</b> en uso normal y en primer fallo. Al depender su seguridad de una fuente de
+energía interna, debe incorporar un medio para determinar el estado de la fuente y una advertencia antes de que
+alcance un nivel crítico. La norma de referencia es la <b>UNE-EN 60601-1</b>, hoy armonizada, de la que derivan los
+ensayos de partes accesibles, corrientes de fuga, aislamiento y temperaturas.</li>
+<li><b>Compatibilidad electromagnética.</b> Debe reducirse al mínimo la creación de interferencias que afecten al
+propio producto o a otros del entorno previsto, y acreditarse un nivel de <b>inmunidad intrínseca</b> suficiente para
+funcionar según lo previsto; además de reducir los riesgos por influencias externas —campos magnéticos, efectos
+electromagnéticos, descargas electrostáticas, interferencias de radio—. Se acredita con la colateral
+<b>UNE-EN 60601-1-2</b>, ensayando por puertos (envolvente, alimentación y entrada/salida de señal) en el
+<b>entorno de asistencia domiciliaria</b>, que es el más exigente y el que corresponde a un tensiómetro de uso
+particular.</li>
+<li><b>Seguridad biológica.</b> El manguito contacta con <b>piel intacta</b> y con duración de
+<b>exposición limitada</b> (no mayor de 24 h). Conforme a la ISO 10993-1, el conjunto de datos exigible se reduce a
+la información física y química previa más <b>citotoxicidad, sensibilización e irritación</b>; no procede exigir
+hemocompatibilidad ni ensayos de implantación.</li>
+</ul>
+<p>Un punto de deslinde nacional: al tratarse de un producto cuya conformidad se determina conforme al MDR,
+<b>no le resulta de aplicación el Real Decreto 186/2016</b> de compatibilidad electromagnética de los equipos
+eléctricos y electrónicos. Toda la CEM se resuelve dentro del MDR.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745 del Parlamento Europeo y del Consejo, sobre los productos sanitarios (producto activo, regla 10 del anexo VIII y procedimientos de evaluación de la conformidad de la clase I con función de medición y de la clase IIa) · Reglamento (UE) 2017/745, Anexo I —requisitos generales, productos con función
+de diagnóstico o de medición, sistemas electrónicos programables, productos activos y productos conectados a ellos,
+y fabricación de productos e interacción con su entorno—; normas UNE-EN 60601-1 y UNE-EN 60601-1-2;
+UNE-EN ISO 10993-1; Real Decreto 192/2023, por el que se regulan los productos sanitarios.</div>
+</div>
+<div class="case-head">
+<h3>2022A · P6 y P9 — Gel hidroalcohólico: ¿cosmético, biocida o producto sanitario?</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>ETGOA S.L. importa directamente de China y almacena en España un <b>gel hidroalcohólico</b> (alcohol etílico 70 %, agua, glicerina, fenoxietanol, sorbato de potasio, propilenglicol, carbómero y perfume con linalol y citronelol declarados como alérgenos), notificado —según la empresa— como <b>cosmético</b>, aunque no ha realizado la notificación al CPNP por considerarse exenta al fabricarse fuera de la Unión. La P9 pregunta qué pasos debería seguir para comercializarlo <b>como biocida</b>.</div>
+<div class="ans">
+<h4>P6 · Comercialización y etiquetado del gel hidroalcohólico importado de China</h4>
+<p>La comercialización <b>no es correcta</b>. SANITIL se presenta para limpiar las manos sin agua («vous permet de vous nettoyer les mains sans eau»), y con esa finalidad principal es un cosmético: su composición, con etanol al 70 %, no lo impide. Las deficiencias son de tres órdenes:</p>
+<ul>
+<li>una etiqueta que mezcla la finalidad cosmética con reivindicaciones que un cosmético no puede llevar</li>
+<li>las obligaciones que ETGOA ha incumplido, porque como importadora directa es la persona responsable y no una mera distribuidora</li>
+<li>una composición y un etiquetado que no cumplen el Reglamento de cosméticos</li>
+</ul>
+<p><b>Frontera con el biocida.</b> Un gel hidroalcohólico es cosmético si su finalidad principal es limpiar la piel sin aclarado, y biocida del tipo de producto 1 si contiene una sustancia activa y su finalidad principal es desinfectarla. La decide el conjunto del producto, con un peso decisivo de las reivindicaciones, entre las que cuentan los nombres, las marcas y las imágenes. La etiqueta de SANITIL lleva varios elementos que las autoridades consideran engañosos en un gel cosmético, porque sugieren una función biocida:</p>
+<ul>
+<li>«Manos seguras»</li>
+<li>«70 % etanol», es decir, el porcentaje de alcohol</li>
+<li>el pictograma de llama del Reglamento sobre clasificación, etiquetado y envasado</li>
+<li>la cruz roja con connotación sanitaria</li>
+<li>la marca SANITIL, que evoca la higienización</li>
+</ul>
+<p>ETGOA tiene dos salidas: retirar esas menciones y mantener el producto como cosmético, o reivindicar la desinfección y comercializarlo como antiséptico de piel sana, con autorización previa de la Agencia mientras el etanol siga en revisión, que es lo que plantea la pregunta 9. Tal como está, ni cumple como cosmético ni está autorizado como biocida. El pictograma de peligro sobra además por otra razón: el Reglamento sobre clasificación, etiquetado y envasado no se aplica a los cosméticos terminados.</p>
+<p><b>Deficiencias de comercialización.</b></p>
+<ul>
+<li><b>Persona responsable.</b> Solo pueden introducirse en el mercado cosméticos con una persona responsable establecida en la Unión; en los importados lo es cada importador, salvo mandato escrito aceptado por otra persona.</li>
+<li><b>Notificación omitida.</b> Fabricar fuera de la Unión no exime de notificar en el portal europeo antes de la comercialización; la notificación incluye precisamente el país de origen y el Estado miembro de comercialización, y debe actualizarse al distribuir en Francia.</li>
+<li><b>Declaración responsable.</b> Los importadores de cosméticos de terceros países la presentan ante la Agencia antes de iniciar la actividad, y la Inspección Farmacéutica la verifica en el control en frontera.</li>
+<li><b>Expediente en chino.</b> Debe estar en una lengua fácilmente comprensible para la autoridad del Estado donde se custodia; en España, en español, admitiéndose documentación científica en francés o inglés. Incluye el informe de seguridad elaborado por un evaluador cualificado.</li>
+<li><b>Conservante por encima del límite.</b> El sorbato de potasio al 2 % equivale a cerca de un 1,5 % de ácido sórbico, por encima del máximo del 0,6 %, expresado como ácido, del anexo V. El fenoxietanol al 0,3 % respeta su límite del 1 %.</li>
+</ul>
+<p><b>Deficiencias del etiquetado.</b></p>
+<ul>
+<li><b>Reivindicaciones.</b> Hay dos clases de incumplimiento:
+<ul>
+<li><b>Ajenas al cosmético.</b> «Manos seguras», «70 % etanol», la cruz roja, el pictograma y la marca SANITIL atribuyen al gel una protección frente a microorganismos, función que no forma parte de la finalidad de un cosmético. El Reglamento de cosméticos prohíbe usar textos, denominaciones, marcas o imágenes para atribuir al producto funciones de las que carece, y las autoridades las recogen como reivindicaciones impropias de los geles hidroalcohólicos cosméticos. No se corrigen matizándolas: o se retiran, o el producto pasa a ser un biocida.</li>
+<li><b>Contrarias a los criterios comunes.</b> Las reivindicaciones propiamente cosméticas deben respetar los criterios del Reglamento (UE) n.º 655/2013. «Aloe Vera» incumple el de veracidad: si se reivindica que el producto contiene un ingrediente, este tiene que estar presente de forma deliberada, y la fórmula no lo incluye. «Especial piel dañada. Efecto calmante» incumple el de datos que sustentan la reivindicación, que exige elementos de prueba apropiados y verificables, y el de honradez, porque el efecto anunciado no puede ir más allá de esas pruebas. Contradice además el modo de uso, que indica aplicarlo sobre piel sana, y por eso tampoco cumple el de toma de decisiones con conocimiento de causa, que pide reivindicaciones claras y comprensibles para el usuario final medio.</li>
+</ul></li>
+<li><b>Origen falso.</b> La etiqueta dice «Origen: Francia», y el producto procede de China: en los cosméticos importados debe figurar el país de origen.</li>
+<li><b>Persona responsable incompleta.</b> Figura ETGOA, S.L. sin dirección; la etiqueta debe llevar el nombre o razón social y la dirección de la persona responsable.</li>
+<li><b>Lista de ingredientes.</b> Debe ir precedida del término «ingredients», con los nombres comunes del glosario, basado en la nomenclatura INCI, y por orden decreciente de importancia ponderal: el alcohol, al 70 %, va antes que el agua. Los compuestos perfumantes se mencionan como «parfum», y el linalol y el citronelol, que faltan, se indican además expresamente al superar el 0,001 % en un producto que no se aclara.</li>
+<li><b>Menciones ausentes.</b> No figuran la fecha de duración mínima o el plazo después de la apertura ni las precauciones particulares de empleo; el contenido nominal y el lote sí aparecen.</li>
+<li><b>Lengua.</b> La denominación y la función figuran solo en francés en la cara principal; el contenido nominal, la fecha de duración mínima, las precauciones y la función deben figurar en castellano en España, y en la lengua que exija Francia para lo que se venda allí.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (CE) n.º 1223/2009 del Parlamento Europeo y del Consejo, sobre los productos cosméticos (definición, persona responsable, evaluación de la seguridad, expediente, notificación, etiquetado, glosario y anexos III y V) · Reglamento (UE) n.º 655/2013, sobre los criterios comunes de las reivindicaciones de los productos cosméticos · Reglamento (UE) n.º 528/2012, relativo a la comercialización y el uso de los biocidas (definición de biocida y tipo de producto 1) · Reglamento (CE) n.º 1272/2008, sobre clasificación, etiquetado y envasado (ámbito) · Guía de la Comisión sobre limpiadores y desinfectantes de manos sin aclarado y documento técnico sobre reivindicaciones de geles hidroalcohólicos · preguntas y respuestas de la AEMPS sobre geles hidroalcohólicos para manos · Real Decreto 85/2018, por el que se regulan los productos cosméticos (declaración responsable, control en frontera y lengua) · Orden SPI/2136/2011 (control sanitario en frontera).</div>
+</div>
+<div class="ans">
+<h4>P9 · Pasos para comercializar el gel como biocida en España</h4>
+<p>Para venderse como biocida, el gel debe reivindicar la desinfección de la piel sana: es un biocida del <b>tipo de producto 1</b>, higiene humana. El Reglamento de biocidas no se aplica a lo que cae en el ámbito del Reglamento de productos cosméticos salvo para los fines que este no contemple, de modo que el producto deja de presentarse como cosmético con esa reivindicación. Como el etanol sigue en revisión, rige el régimen transitorio: España aplica su sistema nacional, el del Real Decreto 3349/1983, por el que se aprueba la Reglamentación técnico-sanitaria para la fabricación, comercialización y utilización de plaguicidas, y la competencia sobre los biocidas del tipo 1 con sustancias en revisión es de la Agencia Española de Medicamentos y Productos Sanitarios. Ese régimen solo permite comercializar los plaguicidas inscritos en el registro que les corresponde, de modo que el gel necesita una <b>autorización sanitaria de comercialización</b> de la Agencia, que se obtiene en estos pasos:</p>
+<ol>
+<li><b>Requisitos previos.</b> ETGOA, como responsable de la puesta en el mercado, designa un técnico responsable y fija los usos que va a reivindicar (frotado higiénico, lavado higiénico, frotado quirúrgico o lavado quirúrgico de manos), porque de ellos dependen los ensayos y las instrucciones de uso. Comprueba además que el proveedor del etanol figura en la lista de proveedores de la Agencia Europea de Sustancias y Mezclas Químicas para el tipo de producto 1: sin esa inclusión el biocida no puede comercializarse.</li>
+<li><b>Documentación técnica.</b> La Agencia fija la que acompaña a la solicitud de un antiséptico de piel sana:
+<ul>
+<li><b>Composición</b>: certificado de la composición cuantitativa completa firmado por el técnico responsable, con el número CAS y la función de cada componente, certificados de análisis de las materias primas y del producto terminado y especificaciones de liberación del lote.</li>
+<li><b>Eficacia</b>: ensayos con el producto terminado conforme a la norma marco UNE-EN 14885, como mínimo una norma de fase 2, etapa 2, según el uso, y dos de fase 2, etapa 1, una bactericida y otra levuricida, en laboratorio acreditado por la Entidad Nacional de Acreditación u otro organismo europeo o que cumpla las buenas prácticas de laboratorio.</li>
+<li><b>Estabilidad</b>: estudios acelerado y a tiempo real en el envase de venta, de los que sale el periodo de caducidad; en un registro nuevo basta el acelerado con el compromiso firmado de aportar el de tiempo real.</li>
+<li><b>Peligrosidad</b>: fichas de datos de seguridad de los componentes y del formulado, informe de clasificación conforme al Reglamento sobre clasificación, etiquetado y envasado, y el identificador único de fórmula asignado.</li>
+<li><b>Etiquetado</b>: el boceto en castellano de cada formato, con las menciones obligatorias del Reglamento de biocidas, entre ellas la sustancia activa y su concentración, el número de autorización y los usos autorizados, y las que concreta la Agencia: la denominación «denominación comercial + antiséptico para piel sana», las instrucciones de uso conforme a los ensayos y los elementos de peligro. El pictograma de llama, impropio del gel como cosmético, aquí es obligatorio, porque el Reglamento sobre clasificación, etiquetado y envasado solo excluye a los cosméticos terminados.</li>
+</ul></li>
+<li><b>Solicitud.</b> Se presenta por la aplicación de registro de productos e instalaciones de biocidas y productos de cuidado personal, que cobra en el mismo trámite la tasa de autorización de un producto nuevo.</li>
+<li><b>Resolución.</b> La Agencia resuelve en el plazo de 6 meses desde la admisión de la solicitud, conforme a la Ley del Procedimiento Administrativo Común de las Administraciones Públicas, y concede una autorización de 5 años. La inscribe en el registro nacional que el Real Decreto 3349/1983 reserva a los plaguicidas de uso en higiene personal y a los desinfectantes de ambientes clínicos y quirúrgicos, atribuido entonces a la Dirección General de Farmacia y Productos Sanitarios y gestionado hoy por la Agencia, y el número, con el formato «Nº Reg. AEMPS: XXX-DES», pasa a la etiqueta.</li>
+<li><b>Obligaciones posteriores.</b> Facilitar la composición a los centros de información toxicológica y, si el producto está clasificado por peligros físicos o para la salud, indicar en la etiqueta el identificador único de fórmula, obligatorio desde el 1 de enero de 2025. Todo cambio de etiquetado, composición, formatos o marca exige una solicitud de modificación. La revalidación se pide en el último semestre de vigencia y supone revisar el expediente completo; si no se pide, la autorización decae.</li>
+<li><b>Paso al régimen europeo.</b> Aprobado el etanol para el tipo de producto 1, la solicitud de autorización conforme al Reglamento de biocidas se presenta a más tardar en la fecha de aprobación, ante la Dirección General de Salud Pública del Ministerio de Sanidad, autoridad competente para todos los tipos de producto una vez aprobada la sustancia, y el producto deja el registro nacional de plaguicidas para inscribirse en el Registro Oficial de Biocidas.</li>
+</ol>
+<p>La importación y el almacenamiento del gel requieren además la autorización de la instalación por la Agencia, trámite que el enunciado deja fuera.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) n.º 528/2012, relativo a la comercialización y el uso de los biocidas (definición, ámbito, autorización, etiquetado, medidas transitorias, lista de proveedores y anexo V) · Real Decreto 3349/1983, por el que se aprueba la Reglamentación técnico-sanitaria para la fabricación, comercialización y utilización de plaguicidas (registros) · Real Decreto 1054/2002, por el que se regula el proceso de evaluación para el registro, autorización y comercialización de biocidas (registros durante el periodo transitorio) · Reglamento (CE) n.º 1272/2008, sobre clasificación, etiquetado y envasado (ámbito) · Agencia Española de Medicamentos y Productos Sanitarios: procedimiento de autorización, modificación y revalidación de biocidas de su competencia, documentación técnica de los antisépticos de piel sana y preguntas y respuestas sobre biocidas · Norma UNE-EN 14885 · Ministerio de Sanidad, autoridades competentes y registros de biocidas.</div>
+</div>
+<div class="case-head">
+<h3>2023 · P5 — Venta online de implantes de relleno</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>FARMAETGOAS S.L. distribuye un <b>implante de relleno con lidocaína</b>, certificado como producto sanitario bajo el MDR para el tratamiento de la <b>lipodistrofia</b>. Se consulta a la AEMPS sobre la <b>venta online</b> de implantes de relleno; se pide la respuesta razonada que se daría como técnico de la Agencia.</div>
+<div class="ans">
+<h4>P5 · Respuesta de la AEMPS sobre la venta en línea de implantes de relleno</h4>
+<p>El Reglamento (UE) 2017/745 somete a sus reglas el producto ofrecido mediante servicios de la sociedad de la información a personas establecidas en la Unión, igual que el vendido presencialmente, y permite a los Estados miembros exigir por motivos de salud pública que un prestador cese su actividad. La respuesta la da el <b>Real Decreto 192/2023</b>:</p>
+<ul>
+<li><b>Venta al público prohibida.</b> Queda prohibida la venta al público de los productos sanitarios implantables y de los destinados a ser utilizados o aplicados exclusivamente por profesionales sanitarios. El implante de relleno cumple ambas condiciones.</li>
+<li><b>Venta telemática prohibida.</b> Se prohíbe la venta al público por correspondencia y por procedimientos telemáticos de los productos sujetos a prescripción, categoría que incluye los destinados a ser utilizados o aplicados exclusivamente por profesionales sanitarios.</li>
+<li><b>Rellenos sin finalidad médica.</b> Los productos de relleno dérmico inyectables figuran en el anexo XVI del Reglamento, y la prohibición alcanza también a los productos de ese anexo aplicados exclusivamente por profesionales.</li>
+</ul>
+<p>La AEMPS respondería que la venta en línea al público no es posible. La empresa puede seguir distribuyendo los implantes a centros y profesionales sanitarios, que pueden venderlos al público previa comprobación de la prescripción, siempre que haya comunicado el inicio de su actividad a la comunidad autónoma y figure en el Registro de comercialización de la AEMPS.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (venta a distancia y anexo XVI) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (distribución y venta, productos sujetos a prescripción, Registro de comercialización).</div>
+</div>
+<div class="case-head">
+<h3>2024 · P1-P2 — Cemento quirúrgico con gentamicina</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso</a>
+</div>
+<div class="enunciado"><div class="etit">Extracto del enunciado</div>La distribuidora comercializa el <b>cemento quirúrgico OSTEOBOND 1G</b> (fabricante Osteofabrics, S.L.) para cementaciones y fijaciones óseas de prótesis. El producto <b>incorpora gentamicina como sustancia medicinal</b> y está certificado como producto sanitario de <b>clase III</b> bajo el MDR. Se esteriliza por óxido de etileno con doble sistema de barrera estéril. Las sub-preguntas del tema son las que justifican <i>por qué</i> es clase III y qué consulta añade la sustancia.</div>
+<div class="ans">
+<h4>P2 · Procedimiento de evaluación de la conformidad y controversia de clasificación</h4>
+<p><b>a) Solicitud por los capítulos I y III del anexo IX.</b> La solicitud está incompleta, y el organismo notificado debe exigir que se complete. Los capítulos I y III cubren el sistema de gestión de la calidad y las disposiciones administrativas, que es el esquema de la clase IIb, con evaluación de la documentación técnica de un producto representativo por grupo genérico. La clase III exige el anexo IX completo, con el capítulo II, que evalúa la documentación técnica de cada producto; la alternativa es el examen UE de tipo del anexo X junto con la verificación de la conformidad del anexo XI. Al examinar la solicitud, el organismo notificado debe comprobar que el procedimiento elegido es aplicable al producto, y esa comprobación es una actividad interna que no puede subcontratar.</p>
+<p>Completada la solicitud, el organismo emitiría dos certificados, cada uno con una validez máxima de cinco años:</p>
+<ul>
+<li><b>Gestión de la calidad.</b> Certificado UE de sistema de gestión de la calidad, resultado del capítulo I.</li>
+<li><b>Documentación técnica.</b> Certificado UE de evaluación de la documentación técnica, resultado del capítulo II, con las conclusiones de la evaluación, las condiciones de validez y los datos que identifican el diseño aprobado.</li>
+</ul>
+<p>Antes de expedir el segundo, el organismo sigue dos consultas propias de este producto:</p>
+<ul>
+<li><b>Sustancia medicinal.</b> Por incorporar gentamicina con acción accesoria, pide un dictamen científico a una autoridad competente designada conforme a la Directiva 2001/83/CE o a la Agencia Europea de Medicamentos (EMA) sobre la calidad y la seguridad de la sustancia, incluida la relación beneficio-riesgo de su incorporación.</li>
+<li><b>Evaluación clínica.</b> Por ser un implantable de clase III, elabora un informe de examen de la evaluación clínica, que la Comisión transmite al panel de expertos, salvo las excepciones del Reglamento: renovación del certificado, modificación de un producto propio sin efecto en la relación beneficio-riesgo o especificación común aplicable.</li>
+</ul>
+<p><b>b) Quién decide la clasificación.</b> Toda controversia entre el fabricante y el organismo notificado sobre la aplicación de las reglas de clasificación se somete a la <b>autoridad competente del Estado miembro del domicilio social del fabricante</b>. Osteofabrics, S.L. está establecida en España, de modo que decide la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), a la que la reglamentación española atribuye decidir sobre la aplicación a un producto de las definiciones y de los criterios de clasificación, con consulta potestativa al Comité de Productos Sanitarios y a expertos. Si el organismo notificado estuviera establecido en otro Estado miembro, la AEMPS decidiría previa consulta a la autoridad que lo designó, y notificaría su decisión al Grupo de Coordinación de Productos Sanitarios y a la Comisión. El organismo notificado comprueba la clasificación al examinar la solicitud, pero no la decide.</p>
+<p>Si el nuevo producto incorpora una sustancia medicinal de acción accesoria, el criterio del organismo es el correcto. Cuando varias reglas son aplicables rige la más estricta, y la regla 14 clasifica en clase III todo producto que incorpore como parte integrante una sustancia que por separado sería un medicamento con acción accesoria; la propia regla 8 eleva a clase III los implantables que ejercen un efecto biológico o administran medicamentos. Ese carácter accesorio es también el que somete el conjunto al Reglamento de productos sanitarios.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (procedimientos de evaluación de la conformidad de las clases IIb y III; anexo IX, con la consulta sobre la sustancia medicinal y la consulta de la evaluación clínica; examen de las solicitudes y actividades no subcontratables del organismo notificado; validez de los certificados; productos con sustancia medicinal accesoria; reglas 8 y 14 del anexo VIII y regla más estricta; resolución de controversias de clasificación) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (decisión de la AEMPS sobre definiciones y clasificación).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — kit de autodiagnóstico de gripe A/B</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Pregunta 9: el fabricante consulta a la AEMPS el marco regulatorio para comercializar en la Unión un kit de autodiagnóstico de gripe A/B por antígeno rápido, con tres elementos: casete inmunocromatográfico, hisopo estéril para la muestra nasal y tubo con solución de extracción.</div>
+<div class="ans"><h4>P9.a · Marco regulatorio del kit y marcado CE de sus componentes</h4>
+<p><b>El kit es un producto sanitario para diagnóstico in vitro.</b> El Reglamento (UE) 2017/746 define como tal cualquier producto sanitario que consista, entre otros, en un reactivo o un kit, destinado por el fabricante a ser utilizado in vitro para el estudio de muestras procedentes del cuerpo humano, con el fin de proporcionar información relativa a un proceso o estado fisiológico o patológico. El kit estudia in vitro una muestra nasal para detectar la gripe A/B, y al estar destinado a profanos es además un producto para autodiagnóstico. Un kit es un conjunto de componentes envasados juntos para realizar un examen diagnóstico in vitro concreto, es en sí mismo un producto para diagnóstico in vitro y lleva el marcado CE en el embalaje exterior.</p>
+<p><b>Criterio para calificar los componentes.</b> Envasar productos juntos no los convierte en uno solo: los productos sanitarios envasados con un producto para diagnóstico in vitro sin formar un objeto único se califican por separado y cumplen cada uno su Reglamento. Lo que decide es la finalidad de cada componente:</p>
+<ul>
+<li><b>Estudio de la muestra fuera del cuerpo.</b> Es diagnóstico in vitro, y también lo son los recipientes destinados a contener y conservar la muestra para su examen.</li>
+<li><b>Obtención de la muestra sobre el cuerpo.</b> Los productos invasivos o aplicados directamente al cuerpo humano para obtener una muestra se consideran productos sanitarios del Reglamento (UE) 2017/745.</li>
+</ul>
+<p><b>Marcado CE propio: solo el hisopo.</b></p>
+<ul>
+<li><b>Casete y tubo de extracción.</b> Son componentes de diagnóstico in vitro del kit: el dispositivo inmunocromatográfico y el reactivo de extracción. Forman parte del producto para diagnóstico in vitro que es el kit, que lleva el marcado CE en su embalaje exterior, y por eso no necesitan uno propio. La guía de cualificación admite que los componentes de un kit formado solo por productos para diagnóstico in vitro no lleven marcado CE individual y, cuando el kit incluye además un producto sanitario, exige el marcado CE propio de este.</li>
+<li><b>Hisopo estéril.</b> Se introduce en la nariz para tomar la muestra, así que es un producto sanitario. El marcado CE del kit se obtiene con el Reglamento de diagnóstico in vitro y no alcanza a un producto que se rige por otro Reglamento: el hisopo, aunque vaya dentro del kit, debe llevar su propio marcado CE conforme al Reglamento (UE) 2017/745.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico in vitro · Reglamento (UE) 2017/745, sobre los productos sanitarios · Guía MDCG 2024-11, sobre la cualificación de los productos sanitarios para diagnóstico in vitro.</div>
+</div>
+<h2 class="sec">5 · Control de cobertura del modelo de examen</h2>
+<p>Comprobación inversa: para cada pregunta del ámbito, si su respuesta correcta es deducible del texto del modelo verificado del Tema 80.</p>
+<table>
+<tr><th>Contenido que el ámbito exige</th><th>Estado en el modelo</th></tr>
+<tr><td>Definiciones del MDR y del IVDR, criterio negativo, accesorio, recipientes para muestras, Anexo XVI</td><td><span class="tag core">CUBIERTO</span> Sección I, con las definiciones literales.</td></tr>
+<tr><td>Autodiagnóstico, prueba en el lugar de asistencia, selección terapéutica</td><td><span class="tag core">CUBIERTO</span> Añadidas en viñetas con su definición del IVDR y su trato reforzado en la evaluación de la conformidad.</td></tr>
+<tr><td>Cualificación por finalidad prevista; software; mecanismo del art. 4</td><td><span class="tag core">CUBIERTO</span> Sección II, apartado de cualificación.</td></tr>
+<tr><td>Reglas MDR más representativas por grupo (1-4, 5-8, 9-13, 14-22)</td><td><span class="tag core">CUBIERTO</span> <b>Incorporado en esta revisión</b>: recorrido por grupos con las reglas 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18 y 20.</td></tr>
+<tr><td>Normas de aplicación (finalidad prevista, regla más estricta, accesorios)</td><td><span class="tag core">CUBIERTO</span> En viñetas propias.</td></tr>
+<tr><td>Software que maneja un producto: misma clase que el producto</td><td><span class="tag gap">MATIZ</span> El modelo cualifica el software y da la regla 11, pero no enuncia esta norma de aplicación. Se pregunta en 2022 y 2024: conviene retenerla del informe.</td></tr>
+<tr><td>Clases y siete reglas del IVDR; calibradores; varias finalidades</td><td><span class="tag core">CUBIERTO</span> Sección II, con el cálculo resuelto de la trisomía 21.</td></tr>
+<tr><td>Fronteras con medicamento, cosmético, biocida y EPI</td><td><span class="tag core">CUBIERTO</span> Sección III, con TP 1 y TP 2 y la competencia de la AEMPS.</td></tr>
+<tr><td>MDCG, guías de clasificación y Manual de fronteras</td><td><span class="tag core">CUBIERTO</span> Sección IV.</td></tr>
+<tr><td>Presidencia y subgrupos del MDCG; base NANDO</td><td><span class="tag desc">FUERA</span> Dato de organización institucional, no de cualificación ni clasificación. Se descarta del modelo y se retiene aquí.</td></tr>
+<tr><td>Prohibición de venta al público de implantables (RD 192/2023)</td><td><span class="tag desc">FUERA</span> Materia del tema de comercialización y distribución. Necesaria para el EJ4 de 2023, se retiene en este informe.</td></tr>
+</table>
+
+<footer>Tema 80 ETGOA · Informe EJ1/EJ4 · Las respuestas correctas del quiz proceden de las plantillas definitivas oficiales. El año de cada pregunta se muestra siempre.</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2023 · Prod. Sanitarios y Cosméticos · Q59</div>
+<div class="quiz-q">El Reglamento (UE) 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro, es aplicable a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Los productos invasivos de toma de muestras o los productos que se aplican directamente al cuerpo humano con el fin de obtener una muestra</button>
+<button onclick="qz(this)"><b>B)</b> El material de referencia certificado internacionalmente</button>
+<button onclick="qz(this)"><b>C)</b> El material utilizado para los programas de evaluación externa de la calidad</button>
+<button data-correct="1" onclick="qz(this)"><b>D)</b> Pruebas diagnósticas para la selección terapéutica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2023 · Prod. Sanitarios y Cosméticos · Q81</div>
+<div class="quiz-q">Según el Anexo VIII del Reglamento (UE) 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro, los productos destinados a la determinación de los marcadores del sistema Kell se clasifican en la:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> 10 días</button>
+<button onclick="qz(this)"><b>B)</b> 15 días</button>
+<button data-correct="1" onclick="qz(this)"><b>C)</b> 5 días</button>
+<button onclick="qz(this)"><b>D)</b> Una semana</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2024 · Prod. Sanitarios y Cosméticos · Q57</div>
+<div class="quiz-q">De acuerdo con el Real Decreto 1662/2000, de 29 de septiembre, sobre productos sanitarios para diagnóstico in vitro, qué producto de autodiagnóstico necesita prescripción para su compra en una oficina de farmacia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Pruebas de la COVID-19</button>
+<button onclick="qz(this)"><b>B)</b> Pruebas para la detección del VIH</button>
+<button onclick="qz(this)"><b>C)</b> Pruebas para la determinación de la glucemia</button>
+<button data-correct="1" onclick="qz(this)"><b>D)</b> Pruebas para la determinación de la colesterolemia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+</body>
+</html>

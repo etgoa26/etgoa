@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 17 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 17 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Evaluación de ensayos clínicos en medicamentos de uso humano y veterinarios: interpretación de resultados; variables de eficacia clínicas y subrogadas; variables combinadas; análisis por intención de tratar; análisis por protocolo; análisis de sensibilidad.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Evaluación Clínica y Preclínica de Medicamentos</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separando el núcleo del ruido por palabra clave. Después analiza el <b>cuarto ejercicio</b> (caso práctico), resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 17 y <b>comprueba si el modelo de examen permite responderlas</b>. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+
+<h2 class="sec">1 · Los seis apartados del título y sus cinco ejes</h2>
+<p>El título tiene seis apartados. El modelo les dedica seis secciones, una por apartado; para el reparto de palabras, la intención de tratar y el análisis por protocolo se miden como <b>un solo eje</b>, porque ICH E9 los define juntos como los dos conjuntos de análisis y su sentido está en el contraste entre ambos. Salen cinco ejes, más una tarjeta de conceptos transversales. Toda pregunta del informe lleva la etiqueta del apartado que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Interpretación de resultados</h4>El resultado de un ensayo se lee con tres piezas: la <span class="hl">estimación del efecto</span> con su <b>intervalo de confianza</b> (precisión), el <b>valor p</b> (probabilidad de un resultado al menos tan extremo si la hipótesis nula fuera cierta; depende del tamaño muestral; se comunica exacto, «p = 0,034») y la <span class="hl">relevancia clínica</span>, que la significación no garantiza. Medidas del efecto: diferencia de medias, reducción absoluta y relativa del riesgo, número necesario a tratar, razón de riesgos. Análisis de <b>respondedores</b> para expresar la relevancia. Solo el análisis previsto en el protocolo es <b>confirmatorio</b>; el <b>análisis a ciegas</b> (blind review) fija el plan antes de abrir el ciego. Con <b>un solo estudio pivotal</b> se exige evidencia excepcionalmente convincente (p muy por debajo de 0,05, consistencia interna, sin centro dominante). El expediente vuelca esa lectura en la <b>visión general clínica</b> del módulo 2.5 del CTD; en veterinaria, en la evaluación estadística de resultados del anexo II del Reglamento (UE) 2019/6.</div>
+<div class="card t"><h4>② Variables clínicas y subrogadas</h4>La <span class="hl">variable principal</span> es única salvo justificación, la más relevante y convincente para el objetivo primario, <b>validada</b>, definida con precisión en el protocolo (no basta «mortalidad»), y la que dimensiona la <b>muestra</b>; redefinirla tras abrir el ciego es inaceptable. Suele ser de eficacia, pero puede ser de seguridad, calidad de vida o farmacoeconomía. Las <b>secundarias</b> apoyan o responden a objetivos secundarios y son pocas. La <span class="hl">variable clínica</span> mide cómo el paciente se siente, funciona o sobrevive (mortalidad, fracturas, síntomas); la <span class="hl2">subrogada</span> es una medida indirecta cuando la clínica no es practicable (colesterol LDL, carga viral, presión intraocular, supervivencia libre de progresión), con dos riesgos: no predecir el resultado clínico y no ser ponderable frente a los efectos adversos. Su validez descansa en la <b>plausibilidad biológica</b>, el <b>valor pronóstico</b> y la <b>correspondencia</b> entre efectos sobre la subrogada y sobre la clínica en ensayos; no se transfiere entre mecanismos de acción. Guías de patología: fractura frente a densidad ósea, colesterol LDL con indicación restringida, pérdida de peso del 5 % a 12 meses.</div>
+<div class="card p"><h4>③ Variables combinadas</h4>Cuando no puede elegirse una sola medida, se integran varias en una <span class="hl">variable combinada</span> con algoritmo prefijado: una <b>escala</b> (artritis, psiquiatría) o un <b>tiempo hasta el primero</b> de varios acontecimientos (muerte, infarto, ictus). Resuelve la <b>multiplicidad sin ajustar el error de tipo I</b> y eleva la potencia al aumentar los pacientes con evento. Exige: interpretar la escala en términos de beneficio clínicamente relevante; componentes que el tratamiento afecte <b>en el mismo sentido</b>; analizar los componentes por separado; que el componente más grave (mortalidad) <b>no empeore</b>; y no reclamar en la indicación un componente poco frecuente. Frente a ella, las <b>variables coprimarias</b> exigen decidir por adelantado si deben ser significativas todas o algunas; si todas, no hay ajuste del error de tipo I, pero sí impacto en el error de tipo II. En ICH E9(R1) la estrategia de variable compuesta incorpora el acontecimiento intercurrente (abandono por toxicidad = fracaso) a la propia variable.</div>
+<div class="card a"><h4>④ ⑤ Intención de tratar y por protocolo</h4>El <span class="hl">principio de intención de tratar</span>: el efecto de una política de tratamiento se estima según el tratamiento asignado, no el recibido; todo aleatorizado se sigue, evalúa y analiza en su grupo. Su realización práctica es el <b>conjunto de análisis completo</b> (full analysis set), del que solo cabe excluir con justificación: incumplimiento de un criterio mayor de entrada medido antes de aleatorizar y detectado objetivamente, ninguna dosis, ningún dato tras la aleatorización. Preserva la aleatorización, evita el sesgo y da una estimación <b>conservadora</b> y más parecida a la práctica. El <span class="hl2">conjunto por protocolo</span> (casos válidos, evaluables): exposición mínima, variable principal disponible, sin violaciones mayores; maximiza la ocasión de mostrar eficacia y refleja el modelo científico, pero el sesgo puede ser grave porque la adhesión se relaciona con tratamiento y desenlace. Papeles: en <b>superioridad</b> el análisis primario usa el conjunto completo; en <b>no inferioridad o equivalencia</b> el completo no es conservador y ambos deben conducir a la misma conclusión. En infecciones bacterianas: ITT con variable clínica, <b>ITT microbiológica</b> con variable microbiológica o combinada. Veterinaria: mismas reglas en la guía del CVMP, más el <b>conjunto de seguridad</b> (toda dosis recibida, según tratamiento real).</div>
+<div class="card r"><h4>⑥ Análisis de sensibilidad</h4>ICH E9(R1): el <span class="hl">estimando</span> describe con precisión el efecto que se quiere estimar (tratamiento, población, variable, manejo de los <b>acontecimientos intercurrentes</b> y resumen poblacional); cinco estrategias frente a los intercurrentes (política de tratamiento, hipotética, variable compuesta, mientras dura el tratamiento, estrato principal). El <b>estimador principal</b> descansa en supuestos; el <span class="hl2">análisis de sensibilidad</span> es el conjunto de análisis, dirigidos al <b>mismo estimando</b>, que comprueban la <b>robustez</b> de la estimación frente a desviaciones de esos supuestos (por ejemplo, el <b>análisis de punto de inflexión</b>); se <b>preespecifica</b> en protocolo y plan de análisis para todos los estimandos que sostienen la decisión reguladora y la ficha técnica. Los <b>datos faltantes</b> son su caso clásico. Se distingue del <b>análisis suplementario</b>, que explora otros aspectos y pesa menos. En ICH E9 clásica: robustez de las conclusiones frente a la elección del conjunto de sujetos, del método de imputación y del tratamiento de los valores atípicos; los análisis de sensibilidad no se ajustan por multiplicidad.</div>
+<div class="card g"><h4>Conceptos transversales</h4>El <b>protocolo</b> del Reglamento (UE) 536/2014 especifica los criterios de valoración principales y secundarios, los métodos estadísticos, el nivel de significación, el tratamiento de los datos perdidos y <b>la selección de los sujetos que se incluirán en el análisis</b>; el resumen de resultados que va a la base de datos de la Unión desglosa cada criterio de valoración con su análisis estadístico. La Directiva 2001/83/CE exige en el protocolo los métodos estadísticos, el tamaño y el nivel de significación, y en el expediente una <b>evaluación estadística de los resultados</b>. El <b>plan de análisis estadístico</b> se cierra antes de abrir el ciego. En veterinaria, el anexo II del Reglamento (UE) 2019/6 impone principios estadísticos establecidos según las directrices de la Agencia y una evaluación estadística de los resultados del ensayo.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible: una pregunta antigua puede haber quedado desfasada por un cambio normativo. La de <b>2025</b> es la única del cuestionario único de la especialidad fusionada y pesa más al calibrar.</p>
+<h3>Eje ① · Interpretación de resultados</h3>
+<p>Lo que se mide aquí es la lectura correcta del valor p, del intervalo de confianza y de las medidas del efecto, y la distinción entre significación estadística y relevancia clínica.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q97 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un estudio sobre la eficacia de un medicamento llega a la conclusión de que este es mejor que el placebo con una significación p=0.02. ¿Cuál es la interpretación correcta de este resultado?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Con toda seguridad, el tratamiento es mejor que el placebo</button>
+<button data-correct="1" onclick="qz(this)">B) Si el tratamiento no fuese eficaz, existe menos del 5% de probabilidad de observar unas muestras tan contrarias a dicha hipótesis como las obtenidas</button>
+<button onclick="qz(this)">C) El tratamiento es un 95% más efectivo que el placebo</button>
+<button onclick="qz(this)">D) La probabilidad de que el placebo sea mejor que el nuevo fármaco es menor de 5%</button>
+</div>
+<div class="qcov">Qué afirma y qué no afirma un valor p (ICH E9 §5.5; principios estadísticos del contraste).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q105 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el p-valor:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Depende del tamaño muestral del estudio</button>
+<button onclick="qz(this)">B) Si es inferior a 0.05 se asume que es relevante desde un punto de vista clínico</button>
+<button onclick="qz(this)">C) Es estadísticamente significativo si es igual a 1</button>
+<button onclick="qz(this)">D) Permite calcular el intervalo de confianza</button>
+</div>
+<div class="qcov">De qué depende el valor p y qué no dice sobre la relevancia clínica (ICH E9 §5.5; guía del CVMP §7.6.3).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q117 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cómo se interpreta un intervalo de confianza del 95% para la tasa de incidencia de una reacción adversa?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El valor real de la tasa de incidencia, se encuentra dentro del rango proporcionado, con un 95% de certeza</button>
+<button onclick="qz(this)">B) El estudio tiene un 95% de validez</button>
+<button onclick="qz(this)">C) El 95% de los casos que han desarrollado la reacción adversa, se encuentran dentro del intervalo</button>
+<button onclick="qz(this)">D) El 5% de los casos que han desarrollado la reacción adversa, se encuentran dentro del intervalo</button>
+</div>
+<div class="qcov">Lectura de un intervalo de confianza del 95 % (guía del CVMP §7.6.2; ICH E9 §5.5).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q120 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El NNT o número de pacientes que deben recibir tratamiento para conseguir que uno de ellos presente el acontecimiento de interés se calcula:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Obteniendo el inverso de la reducción absoluta del riesgo</button>
+<button onclick="qz(this)">B) Obteniendo el inverso de la reducción relativa del riesgo</button>
+<button onclick="qz(this)">C) Dividiendo por dos la disminución del riesgo relativo</button>
+<button onclick="qz(this)">D) Dividiendo por dos la reducción absoluta del riesgo</button>
+</div>
+<div class="qcov">Medidas del efecto en un ensayo: reducción absoluta y relativa del riesgo y número necesario a tratar. Conocimiento estadístico asentado, ilustrado en el modelo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q90 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de la EMA en vigor “Guideline on clinical investigation of medicinal products in the treatment of depression”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No es adecuado el uso de placebo en los ensayos clínicos</button>
+<button data-correct="1" onclick="qz(this)">B) Los estudios deben incorporar un análisis de respondedores para evaluar la relevancia clínica de los resultados</button>
+<button onclick="qz(this)">C) No es adecuado el diseño de retirada aleatorizada para la demostración del mantenimiento del efecto</button>
+<button onclick="qz(this)">D) Los pacientes con depresión resistente a la monoterapia son los adecuados para un estudio de un nuevo medicamento para su uso en asociación a ese antidepresivo</button>
+</div>
+<div class="qcov">El análisis de respondedores como instrumento de relevancia clínica (puntos a considerar sobre multiplicidad, §5); el resto de opciones son diseño (tema 16) y guía de patología.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q53 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA respecto al Intervalo de Confianza (IC) de la diferencia entre dos tratamientos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cuanto más estrecho es el IC mayor información tenemos sobre la magnitud del efecto</button>
+<button onclick="qz(this)">B) La información que proporciona el IC ayuda a valorar la importancia clínica del efecto</button>
+<button onclick="qz(this)">C) Si el IC incluye el valor de cero, el efecto no es significativo</button>
+<button data-correct="1" onclick="qz(this)">D) Si el IC incluye el valor de cero, el efecto es significativo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q52 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La prueba de significación (P) arroja un valor estadísticamente significativo en una prueba de contraste de hipótesis para determinar la diferencia entre dos tratamientos. Indique la respuesta VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cuanto mayor sea el valor de P mayor es el efecto del nuevo tratamiento</button>
+<button onclick="qz(this)">B) Cuanto más pequeño sea el valor de P mayor es el efecto del nuevo tratamiento</button>
+<button data-correct="1" onclick="qz(this)">C) Se rechaza la hipótesis nula</button>
+<button onclick="qz(this)">D) No se rechaza la hipótesis nula</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Variables de eficacia clínicas y subrogadas</h3>
+<p>Dos capas: el concepto (variable principal única, validada y prefijada; secundarias; qué es una subrogada y qué la valida) y su aplicación en las guías de patología de la Agencia Europea de Medicamentos, que el tribunal pregunta cada año con un ejemplo distinto. El modelo cubre la primera capa y fija el criterio para la segunda: la variable clínica mide lo que el paciente siente, funciona o sobrevive; la subrogada la sustituye cuando la clínica no es practicable.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a las variables principales de los ensayos clínicos confirmatorios señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La variable principal puede ser compuesta</button>
+<button onclick="qz(this)">B) La variable principal condiciona el tamaño de la muestra</button>
+<button data-correct="1" onclick="qz(this)">C) La variable principal siempre es de eficacia ya que el objetivo principal de los ensayos confirmatorios es proporcionar evidencias científicas sólidas sobre la eficacia del tratamiento</button>
+<button onclick="qz(this)">D) Las medidas de la calidad de vida relacionadas con la salud son un ejemplo de variable principal</button>
+</div>
+<div class="qcov">Rasgos de la variable principal en un confirmatorio (ICH E9 §2.2.2 y §2.2.3).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q59 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes NO es una variable subrogada:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Supervivencia libre de progresión</button>
+<button data-correct="1" onclick="qz(this)">B) Supervivencia global</button>
+<button onclick="qz(this)">C) Carga viral</button>
+<button onclick="qz(this)">D) Presión intraocular</button>
+</div>
+<div class="qcov">Qué variables son subrogadas y cuál es clínica (ICH E9 §2.2.6; guía de lípidos y ejemplos del modelo).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q59 <span class="tag core">EJE ②</span> <span class="tag anul">ANULADA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las variables en un ensayo clínico de fase III:</div>
+<div class="quiz-opts">
+<button disabled="" onclick="qz(this)">A) La variable mortalidad puede considerarse una variable clínica robusta</button>
+<button disabled="" onclick="qz(this)">B) Las variables subrogadas minimizan el tiempo de exposición de los pacientes</button>
+<button disabled="" onclick="qz(this)">C) La variable carga viral del VIH es una variable subrogada</button>
+<button disabled="" onclick="qz(this)">D) Podemos elegir el número de variables primarias que sean necesarias para confirmar la eficacia y la seguridad del medicamento en investigación</button>
+</div>
+<div class="qcov">Anulada en la plantilla oficial; se conserva porque sus tres primeras opciones son el núcleo del eje (robustez de la mortalidad, ventaja de la subrogada, carga viral como subrogada; ICH E9 §2.2.2 y §2.2.6).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q111 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué variable principal recomienda la guía de la EMA “Guideline on the evaluation of medicinal products in the treatment of primary osteoporosis” en los ensayos pivotales para estudiar la eficacia de un nuevo medicamento para el tratamiento de la osteoporosis en mujeres?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Incidencia de pacientes con nuevas fracturas</button>
+<button onclick="qz(this)">B) Incremento de densidad mineral ósea</button>
+<button onclick="qz(this)">C) Cambios en los niveles de osteocalcina</button>
+<button onclick="qz(this)">D) Mejora del dolor medido con escalas validadas</button>
+</div>
+<div class="qcov">El caso de manual de variable clínica frente a subrogada en la misma patología (fractura frente a densidad mineral ósea o marcador bioquímico); guía de osteoporosis.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q130 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía de la EMA aplicable, señale la respuesta FALSA respecto a la evaluación de los tratamientos para las dislipemias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En pacientes con hipercolesterolemia, es aceptable una variable primaria de reducción relativa del colesterol LDL, si la indicación se restringe al efecto hipolipemiante</button>
+<button onclick="qz(this)">B) No es aceptable el uso de placebo en estudios en monoterapia en pacientes de alto riesgo cardiovascular para demostrar disminución de la mortalidad</button>
+<button onclick="qz(this)">C) Se recomienda que el efecto sobre la morbilidad y la mortalidad cardiovascular, se mida mediante una variable compuesta de eventos cardiovasculares mayores</button>
+<button data-correct="1" onclick="qz(this)">D) En la actualidad, debido al avance de las técnicas de imagen, demostrar un beneficio sobre el daño vascular es suficiente para registrar un medicamento para el tratamiento de las dislipemias en adultos</button>
+</div>
+<div class="qcov">Subrogada aceptada con indicación restringida, variable compuesta de acontecimientos mayores y límite de la imagen (guía de lípidos, Rev. 3).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q70 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Como variable primaria de eficacia en ensayos clínicos con medicamentos para la pérdida de peso se utiliza una pérdida de peso de al menos el:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) 5% al cabo de un año</button>
+<button onclick="qz(this)">B) 5% al cabo de 6 meses</button>
+<button onclick="qz(this)">C) 3% al cabo de un año</button>
+<button onclick="qz(this)">D) 3% al cabo de 6 meses</button>
+</div>
+<div class="qcov">Criterio primario de eficacia en control de peso: umbral y plazo (guía de control de peso).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la evaluación clínica de un medicamento para el tratamiento del cáncer, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Supervivencia libre de progresión es una variable principal de eficacia recomendada en los estudios confirmatorios</button>
+<button data-correct="1" onclick="qz(this)">B) Los ensayos clínicos deben ser siempre doble ciego</button>
+<button onclick="qz(this)">C) Para la elección de la terapia de referencia debe darse prioridad a los regímenes con duraciones de ciclo similares</button>
+<button onclick="qz(this)">D) Los biomarcadores permiten identificar a los pacientes que se espera que se beneficien más de un determinado tratamiento</button>
+</div>
+<div class="qcov">Supervivencia libre de progresión como variable principal y biomarcadores de selección (guía de oncología); el ciego es del tema 16.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q111 <span class="tag core">EJE ②</span> <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de la EMA en vigor “Guideline on clinical investigation of new medicinal products for the treatment of acute coronary syndrome”:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La evaluación de la mortalidad en los estudios confirmatorios debe incluir tanto la mortalidad cardiovascular como la mortalidad por todas las causas</button>
+<button onclick="qz(this)">B) No se incluirán pacientes por encima de 70 años de edad en los ensayos clínicos</button>
+<button onclick="qz(this)">C) Los estudios de rango de dosis deben realizarse utilizando diseños no controlados</button>
+<button onclick="qz(this)">D) No se recomienda el uso de variables compuestas como variable principal de eficacia en los estudios confirmatorios</button>
+</div>
+<div class="qcov">Mortalidad en el síndrome coronario agudo y variables compuestas en los confirmatorios (guía de la patología).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q56 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En los ensayos clínicos pivotales de eficacia de los fármacos anti-anginosos se considera como variable principal:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El estudio del dolor anginoso</button>
+<button onclick="qz(this)">B) La calidad de vida relacionada con la salud</button>
+<button onclick="qz(this)">C) La morbi-mortalidad</button>
+<button data-correct="1" onclick="qz(this)">D) El cambio en la medida de la capacidad total de ejercicio desde la línea base</button>
+</div>
+<div class="qcov">Variable principal en angina estable (guía de antianginosos).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q95 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la guía de la EMA en vigor “Guideline on the clinical investigation of anti- anginal medicinal products in stable angina pectoris”, NO es una variable de eficacia en la evaluación clínica de los medicamentos antianginosos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tiempo hasta la disminución del segmento ST</button>
+<button onclick="qz(this)">B) Capacidad total de ejercicio</button>
+<button onclick="qz(this)">C) Tiempo hasta la aparición de la angina</button>
+<button data-correct="1" onclick="qz(this)">D) Frecuencia cardiaca en reposo</button>
+</div>
+<div class="qcov">Qué no es variable de eficacia en angina estable (guía de antianginosos).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q88 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De entre las siguientes variables de eficacia utilizadas en estudios clínicos de medicamentos anti anginosos, señale cuál de ellas se considera una variable secundaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Capacidad de ejercicio</button>
+<button onclick="qz(this)">B) Tiempo hasta el inicio de la angina</button>
+<button data-correct="1" onclick="qz(this)">C) Consumo de nitratos de acción corta</button>
+<button onclick="qz(this)">D) Tiempo hasta la depresión del segmento ST</button>
+</div>
+<div class="qcov">Variable secundaria en angina (guía de antianginosos).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q107 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según las guías de la EMA aplicables, señale la respuesta VERDADERA sobre la variable principal de eficacia recomendada en los ensayos clínicos para el tratamiento de la artritis reumatoide:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Baja actividad de la enfermedad a los 3 o 6 meses en pacientes sin tratamiento previo</button>
+<button onclick="qz(this)">B) Mejora del dolor medida por escala de medición de dolor validadas (ej.: VAS)</button>
+<button data-correct="1" onclick="qz(this)">C) Baja actividad de la enfermedad a los 3 o 6 meses en pacientes no respondedores a otros tratamientos antirreumáticos</button>
+<button onclick="qz(this)">D) Mejora de la calidad de vida medida por escalas validadas (ej.: SF-36)</button>
+</div>
+<div class="qcov">Variable principal en artritis reumatoide según la población (guía de la patología).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q91 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes instrumentos de medida es aceptable como variable principal de eficacia en ensayos clínicos para apoyar una indicación de tratamiento de esquizofrenia, según la guía aplicable de la EMA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) BPRS (Brief Psychiatric Rating Scale)</button>
+<button onclick="qz(this)">B) MCCB (MATRICS Consensus Cognitive Battery)</button>
+<button onclick="qz(this)">C) CGI-S (Clinical Global Impression-Severity)</button>
+<button onclick="qz(this)">D) CRDPSS (Clinician-Related Dimensions of Psychosis Symptom Severity)</button>
+</div>
+<div class="qcov">Escala aceptable como variable principal en esquizofrenia (guía de la patología).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q100 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de la EMA en vigor “Guideline on the clinical investigation of medicinal products for the treatment of asthma” NO es una variable de eficacia en la evaluación clínica de los medicamentos para el tratamiento del asma:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Función pulmonar mediante pruebas espirométricas</button>
+<button onclick="qz(this)">B) Escalas de síntomas, evaluación de los síntomas durante el día y durante la noche</button>
+<button onclick="qz(this)">C) Uso de medicación de rescate</button>
+<button data-correct="1" onclick="qz(this)">D) Nivel sérico de creatinina</button>
+</div>
+<div class="qcov">Qué no es variable de eficacia en asma (guía de la patología).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q94 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a los ensayos clínicos de medicamentos para el tratamiento de la artrosis, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El dolor y la discapacidad funcional son variables importantes en los ensayos clínicos de fármacos modificadores de los síntomas</button>
+<button data-correct="1" onclick="qz(this)">B) Para la medida del dolor se prefiere la escala numérica (NRS) sobre la escala visual analógica (EVA)</button>
+<button onclick="qz(this)">C) El dolor en movimiento y el dolor en reposo deben medirse de forma separada</button>
+<button onclick="qz(this)">D) En ensayos clínicos con medicamentos dirigidos a retrasar o prevenir daños estructurales se aceptan medidas de resonancia magnética como variable subrogada si se ha demostrado su relevancia clínica</button>
+</div>
+<div class="qcov">Escalas de dolor y subrogada de imagen en artrosis (guía de la patología).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q74 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un ensayo clínico que estudia el beneficio terapéutico de los antihipertensivos sobre la morbimortalidad cardiovascular, que tipo de variable es la determinación de la presión arterial:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Una variable subrogada</button>
+<button onclick="qz(this)">B) Una variable clínica</button>
+<button onclick="qz(this)">C) Un variable combinada</button>
+<button onclick="qz(this)">D) No es una variable del ensayo clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q127 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA respecto a los estudios de nuevos anticonceptivos esteroídicos según la guía de la EMA aplicable:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La duración de los estudios de eficacia debe ser de 6 meses a un año o más</button>
+<button onclick="qz(this)">B) Para los estudios de eficacia de un nuevo anticonceptivo deben incluirse al menos 400 mujeres y haber completado un año de tratamiento</button>
+<button data-correct="1" onclick="qz(this)">C) Para los estudios de seguridad se deben incluir al menos 200 mujeres que hayan sido tratadas durante seis meses</button>
+<button onclick="qz(this)">D) Para los estudios de eficacia no se suele requerir un comparador activo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q108 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según las guías de la EMA aplicables, señale cuál de los siguientes compuestos NO se utiliza como marcador bioquímico en los estudios con medicamentos para el tratamiento de la osteoporosis:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Hidroxiapatita</button>
+<button onclick="qz(this)">B) C-telopéptido del colágeno tipo I</button>
+<button onclick="qz(this)">C) Osteocalcina</button>
+<button onclick="qz(this)">D) Fosfatasa alcalina ósea específica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q91 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía de la EMA aplicable, señale la respuesta FALSA respecto a la evaluación de medicamentos para el tratamiento de la hipertensión arterial pulmonar (HAP):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El objetivo del nuevo tratamiento debería ser prolongar la supervivencia, reducir la morbilidad, aliviar los síntomas y mejorar la calidad de vida</button>
+<button data-correct="1" onclick="qz(this)">B) La duración de los estudios confirmatorios para evaluar el retraso del deterioro clínico es inferior a 2 meses</button>
+<button onclick="qz(this)">C) Entre las variables a estudiar se encuentran la mortalidad por cualquier causa y la morbilidad relacionada con la HAP</button>
+<button onclick="qz(this)">D) Si la indicación que se busca es la mejoría de la capacidad de ejercicio, la variable principal recomendada es el test de los 6 minutos (6MWT)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q90 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál es el criterio mayor de eficacia utilizado en la evaluación de medicamentos antianginosos en la angina de pecho estable de acuerdo a la guía de la EMA aplicable?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La medida de la capacidad para hacer un ejercicio estandarizado</button>
+<button onclick="qz(this)">B) Las medidas en la calidad de vida</button>
+<button onclick="qz(this)">C) Una mejoría en los síntomas de la angina</button>
+<button onclick="qz(this)">D) La mortalidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q61 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un ensayo clínico, la variable que proporciona una medida indirecta del efecto clínico en situaciones donde la medida directa de ese efecto no puede realizarse o no es práctico, se conoce como:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Variable secundaria</button>
+<button onclick="qz(this)">B) Variable compuesta</button>
+<button onclick="qz(this)">C) Variable principal</button>
+<button data-correct="1" onclick="qz(this)">D) Variable subrogada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Variables combinadas</h3>
+<p>Qué es una variable combinada, por qué se usa (potencia sin ajuste del error de tipo I) y qué exige a cambio (componentes en el mismo sentido, análisis separado, sin ocultar un efecto adverso en el componente grave). Se contrasta con las variables coprimarias, que sí obligan a decidir por adelantado cuántas deben ser significativas.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q129 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique qué característica se refiere a las variables combinadas para el análisis de resultados de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No permiten valorar el efecto neto (beneficios y riesgos potenciales) de una intervención</button>
+<button onclick="qz(this)">B) Su interpretación es sencilla si hay heterogeneidad en la relevancia de los componentes</button>
+<button onclick="qz(this)">C) No son aplicables a productos con diferentes mecanismos de acción</button>
+<button data-correct="1" onclick="qz(this)">D) Abordan el problema de la multiplicidad sin requerir un ajuste del error de tipo I</button>
+</div>
+<div class="qcov">Propiedad definitoria de la variable combinada (ICH E9 §2.2.3).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q98 <span class="tag core">EJE ③</span> <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Qué variable principal recomienda la guía de la EMA “Guideline on the development of new medicinal products for the treatment of Crohn’s Disease” en los ensayos clínicos pivotales de un nuevo medicamento para tratar la enfermedad de Crohn?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Una variable co-primaria que evalúe remisión sintomática y endoscópica</button>
+<button onclick="qz(this)">B) El índice CDAI (Crohn’s Disease Activity Index) que combina datos reportados por el paciente y marcadores de inflamación</button>
+<button onclick="qz(this)">C) Marcadores de inflamación como proteína C reactiva y calprotectina fecal</button>
+<button onclick="qz(this)">D) Proporción de pacientes que han alcanzado la remisión</button>
+</div>
+<div class="qcov">Variables coprimarias en enfermedad de Crohn (ICH E9 §2.2.5); los dominios concretos los fija la guía de la patología, que el modelo no desarrolla.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q106 <span class="tag core">EJE ③</span> <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la guía de la EMA en vigor “Guideline on the evaluation of medicinal products indicated for treatment of bacterial infections”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para la indicación neumonía adquirida en la comunidad es posible realizar un estudio de no inferioridad con un margen de no inferioridad de -10%</button>
+<button onclick="qz(this)">B) Para la indicación infecciones complicadas del tracto urinario la variable primaria de eficacia puede ser una variable combinada clínica y microbiológica</button>
+<button data-correct="1" onclick="qz(this)">C) Si hay limitación en los datos clínicos se debe incluir en la sección 4.1 de la ficha técnica</button>
+<button onclick="qz(this)">D) Para la indicación de sinusitis bacteriana aguda se recomienda realizar un estudio de superioridad</button>
+</div>
+<div class="qcov">Variable combinada clínica y microbiológica y margen de no inferioridad en infecciones (guía de infecciones bacterianas, Rev. 3); la opción correcta es de ficha técnica.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q116 <span class="tag core">EJE ③</span> <span class="tag anul">ANULADA</span></div>
+<div class="quiz-q">La guía de la EMA de evaluación clínica de medicamentos para el tratamiento del tromboembolismo venoso recomienda que la variable primaria de los ensayos confirmatorios de no inferioridad para el tratamiento del tromboembolismo venoso sea una variable compuesta. Indique cuál de los siguientes factores NO forma parte de esta variable compuesta:</div>
+<div class="quiz-opts">
+<button disabled="" onclick="qz(this)">A) Recurrencia de trombosis venosa superficial sintomática</button>
+<button disabled="" onclick="qz(this)">B) Recurrencia de trombosis venosa profunda sintomática</button>
+<button disabled="" onclick="qz(this)">C) Muerte asociada a tromboembolismo venoso</button>
+<button disabled="" onclick="qz(this)">D) Recurrencia de edema pulmonar sintomático, no mortal</button>
+</div>
+<div class="qcov">Anulada; se conserva como ejemplo de variable compuesta de acontecimientos en tromboembolismo venoso.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q60 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con la multiplicidad estadística, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las variables combinadas abordan el problema de la multiplicidad sin requerir un ajuste del error de tipo I</button>
+<button onclick="qz(this)">B) Los procedimientos estadísticos para evitar la multiplicidad deben estar totalmente detallados en el protocolo del ensayo o en el plan de análisis estadístico</button>
+<button onclick="qz(this)">C) No se requiere ajuste del valor alfa cuando todas las comparaciones tienen que mostrar significación estadística para que el estudio se declare positivo</button>
+<button data-correct="1" onclick="qz(this)">D) La multiplicidad puede tener un efecto importante en la tasa de conclusiones falsamente negativas</button>
+</div>
+<div class="qcov">Su primera opción repite la propiedad de la variable combinada; la clave está en la multiplicidad, materia del tema 18.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Ejes ④ y ⑤ · Análisis por intención de tratar y análisis por protocolo</h3>
+<p>El bloque más preguntado del título, y el único con pregunta en el cuestionario único de 2025. Qué sujetos entran en cada conjunto, qué exclusiones respetan el principio, qué papel juega cada uno en superioridad y en no inferioridad, y cómo lo aplica la guía de infecciones bacterianas con sus poblaciones ITT, ITT microbiológica y evaluable.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (cuestionario único) · Q45 <span class="tag core">EJE ⑤</span> <span class="tag y2025">2025</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En base a la guía de la EMA ICH E9 “Statistical Principles for Clinical Trials” sobre el análisis por protocolo en la evaluación de resultados de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se valoran los resultados de todos los pacientes que fueron asignados a cada grupo del ensayo</button>
+<button data-correct="1" onclick="qz(this)">B) Se valoran los resultados de aquellos pacientes que han cumplido con la totalidad del ensayo y lo han finalizado</button>
+<button onclick="qz(this)">C) Es el más adecuado para evaluar la efectividad real de una intervención en condiciones de práctica clínica habitual</button>
+<button onclick="qz(this)">D) Se valoran los resultados de los pacientes que han tomado el medicamento en investigación, pero no de los que tomaron el placebo o el medicamento control</button>
+</div>
+<div class="qcov">Conjunto por protocolo según ICH E9 §5.2.2.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q58 <span class="tag core">EJE ④</span> <span class="tag core">EJE ⑤</span> <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con el análisis de los resultados de un ensayo clínico, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En el análisis por intención de tratar se incluye a los participantes aleatorizados en el estudio según su grupo original de asignación, independientemente de que cumplieran o no el protocolo</button>
+<button onclick="qz(this)">B) En el análisis por protocolo se incluye solo al subgrupo de sujetos que cumplieron suficientemente con el protocolo</button>
+<button data-correct="1" onclick="qz(this)">C) En los ensayos de superioridad se debe utilizar el análisis por protocolo como análisis principal</button>
+<button onclick="qz(this)">D) Los análisis de sensibilidad sirven para comprobar la robustez de los resultados obtenidos en el análisis principal</button>
+</div>
+<div class="qcov">Conjuntos de análisis y análisis de sensibilidad en una sola pregunta (ICH E9 §5.2 y §5.2.3; E9(R1) A.5.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q59 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿A cuál de los siguientes conceptos se refiere la expresión “análisis por protocolo” en un ensayo clínico?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) A analizar solamente los sujetos que cumplan todos los requisitos establecidos por los criterios del protocolo</button>
+<button onclick="qz(this)">B) A analizar solamente los sujetos asignados al grupo que ha recibido el comparador activo</button>
+<button onclick="qz(this)">C) A analizar los sujetos en el grupo al que han sido asignados, independientemente del tratamiento que han recibido</button>
+<button onclick="qz(this)">D) A analizar solamente los sujetos asignados al grupo que ha recibido el tratamiento experimental</button>
+</div>
+<div class="qcov">Definición del análisis por protocolo (ICH E9 §5.2.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q104 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre el análisis por intención de tratar de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los participantes que no cumplan los criterios de inclusión pueden ser excluidos del análisis</button>
+<button data-correct="1" onclick="qz(this)">B) Los participantes que no asistan a una consulta de seguimiento serán excluidos del análisis</button>
+<button onclick="qz(this)">C) Los participantes que no tomen la medicación pueden ser excluidos del análisis</button>
+<button onclick="qz(this)">D) Los participantes que reciban el medicamento equivocado serán incluidos en el análisis</button>
+</div>
+<div class="qcov">Exclusiones compatibles e incompatibles con el conjunto de análisis completo (ICH E9 §5.2.1).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q115 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En los ensayos clínicos con frecuencia se analizan los datos según el principio de "análisis por intención de tratar". Señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Se excluyen a los pacientes que abandonan el estudio por cualquier motivo antes de finalizar el estudio</button>
+<button onclick="qz(this)">B) Este tipo de análisis siempre obtiene resultados más conservadores, que son subestimaciones del efecto real</button>
+<button onclick="qz(this)">C) Mantiene la premisa inicial de la aleatoriedad</button>
+<button onclick="qz(this)">D) Se analizan los datos de todos los pacientes como pertenecientes al grupo al que fueron asignados, con independencia del tratamiento que hayan recibido</button>
+</div>
+<div class="qcov">Qué implica el principio de intención de tratar y qué no (ICH E9 §5.2.1 y glosario).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q83 <span class="tag core">EJE ④</span> <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes métodos NO limita los sesgos en un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ocultación de secuencia de aleatorización</button>
+<button onclick="qz(this)">B) Cegamiento</button>
+<button onclick="qz(this)">C) Análisis por intención de tratar</button>
+<button data-correct="1" onclick="qz(this)">D) Análisis por protocolo</button>
+</div>
+<div class="qcov">Cuál de los dos conjuntos protege frente al sesgo y cuál puede introducirlo (ICH E9 §5.2.1 y §5.2.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q84 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes métodos es de elección a la hora de realizar un ensayo clínico:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La aleatorización, ya que busca minimizar sesgos de selección y errores sistemáticos</button>
+<button onclick="qz(this)">B) El enmascaramiento, ya que únicamente previene sesgos en el análisis de los resultados</button>
+<button onclick="qz(this)">C) La realización de ensayos cruzados, ya que busca evitar errores sistemáticos al incluir a diferentes participantes en cada brazo del estudio</button>
+<button onclick="qz(this)">D) La intención de tratar, ya que busca minimizar el error aleatorio al excluir a los pacientes que no completan el tratamiento asignado</button>
+</div>
+<div class="qcov">Su última opción define mal la intención de tratar; la clave es la aleatorización, materia del tema 16.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q101 <span class="tag core">EJE ④</span> <span class="tag core">EJE ⑤</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en cuanto a las recomendaciones generales sobre la evaluación clínica de los medicamentos antibacterianos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En los ensayos clínicos que tienen una variable principal de respuesta clínica, el análisis principal debe realizarse en toda la población aleatorizada (intención de tratar, ITT)</button>
+<button onclick="qz(this)">B) En los ensayos que tienen una variable principal de respuesta microbiológica, el análisis principal debe realizarse en los pacientes aleatorizados en los que se haya detectado al menos un patógeno relevante para el tipo de infección objeto de estudio (población microbiológica por intención de tratar)</button>
+<button data-correct="1" onclick="qz(this)">C) En los ensayos que tienen una variable principal combinada de respuesta clínica y microbiológica, el análisis principal debe realizarse en los pacientes que terminen el tratamiento y cumplan el protocolo (análisis por protocolo)</button>
+<button onclick="qz(this)">D) En los ensayos de no inferioridad, los pacientes en los que se haya detectado inicialmente un patógeno resistente al comparador, no deben incluirse en el análisis primario</button>
+</div>
+<div class="qcov">Población del análisis primario según el tipo de variable principal en infecciones bacterianas (guía Rev. 3, §5.5).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q109 <span class="tag core">EJE ④</span> <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en referencia a la evaluación de la eficacia de acuerdo a la guía de la EMA para la evaluación de medicamentos indicados para el tratamiento de infecciones bacterianas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En los estudios que tienen una variable principal clínica, el análisis primario se debe realizar en toda la población aleatorizada (ITT; análisis por intención de tratar)</button>
+<button onclick="qz(this)">B) En los estudios que tienen una variable principal de respuesta combinada clínica y microbiológica (se deben cumplir los dos criterios para considerar el éxito del tratamiento), el análisis primario se debe realizar en la población ITT microbiológica</button>
+<button data-correct="1" onclick="qz(this)">C) En los estudios que tienen una variable principal microbiológica, el análisis primario se debe realizar en toda la población aleatorizada (ITT)</button>
+<button onclick="qz(this)">D) En los estudios de no-inferioridad cualquier paciente con un patógeno en el basal resistente al comparador debe ser eliminado de la población para el análisis primario antes de la rotura del ciego</button>
+</div>
+<div class="qcov">La misma guía preguntada al año siguiente con otra opción falsa (guía de infecciones bacterianas, §5.5).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q61 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Con respecto a los ensayos de no-inferioridad:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La selección del margen de no-inferioridad se basa en una combinación de razones estadísticas y juicio clínico</button>
+<button onclick="qz(this)">B) El análisis por intención de tratar tiene más importancia que el análisis por protocolo</button>
+<button onclick="qz(this)">C) Los ensayos de bioequivalencia son ensayos de no-inferioridad</button>
+<button onclick="qz(this)">D) Cuánto más amplio es el margen de no inferioridad, mayor debe ser el tamaño muestral del ensayo para concluir la no inferioridad</button>
+</div>
+<div class="qcov">Su segunda opción invierte el papel de los conjuntos en no inferioridad (ICH E9 §5.2.3); la clave, el margen, es del tema 19.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q82 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿En qué consiste el análisis por intención de tratar en un ensayo clínico aleatorizado?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) En analizar los datos de los pacientes de acuerdo al grupo al que fueron aleatoriamente asignados</button>
+<button onclick="qz(this)">B) Este análisis no es aplicable en los ensayos clínicos, solo se usa en los estudios observacionales no intervencionales de seguridad</button>
+<button onclick="qz(this)">C) En analizar los datos de acuerdo con el tratamiento que el paciente realmente ha recibido</button>
+<button onclick="qz(this)">D) Es el único análisis que no requiere el consentimiento informado del paciente antes de empezar el ensayo clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q60 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA sobre cómo se analizarían los resultados de un sujeto asignado aleatoriamente al tratamiento A pero que finalmente recibe el tratamiento B, si seguimos los principios del análisis por intención a tratar (ITT) de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El sujeto se excluye del análisis</button>
+<button data-correct="1" onclick="qz(this)">B) El sujeto se incluye en el análisis asignando sus resultados al tratamiento A</button>
+<button onclick="qz(this)">C) El sujeto se incluye en el análisis asignando sus resultados al tratamiento B</button>
+<button onclick="qz(this)">D) Se considera una pérdida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 extraordinaria · Farmacovigilancia · Q72 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En los ensayos clínicos con frecuencia se analizan los datos según el principio de “análisis por intención de tratar” lo que significa que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se analizan sólo los datos de los pacientes que terminan el estudio</button>
+<button onclick="qz(this)">B) Se analizan sólo los datos de los pacientes que cumplen el protocolo</button>
+<button onclick="qz(this)">C) Se excluyen del análisis a los pacientes que abandonan el estudio por presentar efectos adversos</button>
+<button data-correct="1" onclick="qz(this)">D) Se analizan los datos de todos los pacientes como pertenecientes al grupo al que fueron asignados, con independencia del tratamiento que hayan recibido</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑥ · Análisis de sensibilidad</h3>
+<p>Concepto de ICH E9(R1): análisis dirigidos al mismo estimando que comprueban si la estimación principal resiste desviaciones de sus supuestos. Preespecificados, no alternativos a la variable secundaria y distintos de los análisis suplementarios.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q58 <span class="tag core">EJE ⑥</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según la guía ICH Topic E9 (R1) “Addendum on estimands and sensitivity analysis in clinical trials to the guideline on statistical principles for clinical trials” en relación con el análisis de sensibilidad de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Evalúan la robustez de los resultados en distintos escenarios</button>
+<button onclick="qz(this)">B) Están relacionados con el análisis de la variable secundaria</button>
+<button onclick="qz(this)">C) Se consideran análisis útiles una vez autorizado el medicamento</button>
+<button onclick="qz(this)">D) No es necesario que estén preespecificados porque solo se realizan si los resultados principales son inconsistentes</button>
+</div>
+<div class="qcov">Función y requisitos del análisis de sensibilidad (ICH E9(R1) A.5.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q105 <span class="tag core">EJE ⑥</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes acciones ayuda a minimizar el sesgo de información?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Realizar análisis de sensibilidad</button>
+<button onclick="qz(this)">B) Utilizar técnicas estadísticas como el análisis de covarianza o el de regresión</button>
+<button data-correct="1" onclick="qz(this)">C) Validar los instrumentos utilizados para la recogida de información</button>
+<button onclick="qz(this)">D) Evitar el cegamiento (blinding) entre el personal investigador y los participantes</button>
+</div>
+<div class="qcov">Su primera opción atribuye al análisis de sensibilidad un papel que no tiene frente al sesgo de información; la clave es de farmacoepidemiología (tema 63).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Reparto por tema de las candidatas que quedan fuera</h3>
+<p>Los aciertos del barrido y las candidatas del emparejador que no miden este título se agrupan por su tema dueño, con el veredicto de si el modelo de aquel tema los cubre (regla del dueño). Los temas <b>18, 19, 33, 38, 40, 60 y 63</b> no tienen modelo todavía: sus preguntas quedan registradas aquí como trabajo pendiente de aquellos temas.</p>
+<p class="legend">La <b>A</b> tras el año marca la convocatoria adicional; la <b>E</b>, la extraordinaria.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th><th>Por qué las arrastra el barrido</th></tr></thead>
+<tbody>
+<tr><td>2024 EvalCli·60 (subgrupos) · 2023 EvalCli·60 (multiplicidad; su primera opción sí está en este tema) · 2022A EvalCli·106 (ajuste del error de tipo I) · 2022 EvalCli·60 (imputación de datos faltantes por patología) · 2025 Garantías·46 (guía de datos faltantes) · 2022A FV·101 (razón de riesgos instantáneos y regresión de Cox)</td><td><b>18</b> (análisis de supervivencia, subgrupos, covariables, multiplicidad, datos faltantes)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>«Análisis primario», «análisis de sensibilidad», «datos faltantes» y «hazard ratio» son términos del título del 17 aplicados a materia del 18</td></tr>
+<tr><td>2025 Garantías·47 · 2023 EvalCli·61 (clave: elección del margen; su opción sobre los conjuntos de análisis sí se responde aquí)</td><td><b>19</b> (superioridad, no inferioridad, margen)</td><td><span class="tag gap">SIN MODELO</span>; el anexo del <b>15</b> cubre la relación entre margen y tamaño muestral</td><td>«Endpoint», «intención de tratar» y «por protocolo» aparecen en las opciones sobre no inferioridad</td></tr>
+<tr><td>2022A EvalCli·108 · 2023 EvalCli·62 (análisis intermedios)</td><td><b>15</b></td><td><b>Sí</b>, y ya están en su informe</td><td>«Análisis» y «protocolo» en los análisis intermedios</td></tr>
+<tr><td>2022 FV·87 y ·88 · 2023 FV·114 y ·115 · 2022A FV·97 · 2022A FV·129 · 2024 FV·92 y ·103 · 2023 FV·62 · 2023 EvalCli·65 · 2022 FV·107</td><td><b>63</b> (farmacoepidemiología: cohortes, casos y controles, riesgo relativo y odds ratio, jerarquía de la evidencia, estadística descriptiva)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>«Riesgo relativo», «odds ratio», «intervalo de confianza» y «relevancia clínica» en estudios observacionales; la 2023 FV·105 (sesgo de información) se conserva en el eje ⑥ por eliminación y su clave es también del 63</td></tr>
+<tr><td>2022A EvalCli·81 · 2023 EvalCli·86 (intervalo de confianza del 90 % en bioequivalencia)</td><td><b>31</b></td><td><b>Sí</b>, y ya están en su informe</td><td>«Intervalo de confianza»</td></tr>
+<tr><td>2024 MedVet·120 · 2022 MedVet·118 (variable principal y umbrales de eficacia en varroosis) · 2022A MedVet·103 (datos de seguridad y residuos)</td><td><b>33</b> (evaluación de la eficacia de los veterinarios) y <b>40</b> (residuos)</td><td><span class="tag gap">SIN MODELO</span> temas pendientes. El 17 fija el criterio general (variable principal única y validada, común a humano y veterinario); el umbral de eficacia por especie es de la guía de la patología veterinaria</td><td>«Variable principal» y «evaluación de la eficacia» en el cuestionario veterinario</td></tr>
+<tr><td>2022 EvalSust·73 · 2022 Insp·104 (desviación del protocolo en buenas prácticas de laboratorio)</td><td><b>34</b> (buenas prácticas de laboratorio) o <b>38</b></td><td>El modelo del 34 no define la desviación del protocolo — <span class="tag gap">NO</span>; el 38 no tiene modelo</td><td>«Protocolo»</td></tr>
+<tr><td>2024 Insp·112 (ensayos descentralizados) · 2024 Insp·114 (inspecciones de BPC)</td><td><b>20</b></td><td>La 114, <b>sí</b>; la guía de elementos descentralizados no está en el modelo del 20 — <span class="tag gap">NO</span></td><td>«ITT» como subcadena y «protocolo»</td></tr>
+<tr><td>2022A EvalCli·89 (genotoxicidad) · 2023 EvalCli·116 (fotoseguridad) · 2023 EvalCli·89 (farmacocinética pediátrica, ICH E11) · 2023 FV·85 (biológicos e inmunogenicidad)</td><td><b>36</b> · <b>34</b> · <b>28</b> · <b>32</b></td><td>36 y 34, <b>sí</b>; la 2023 EvalCli·89 (medidas de la ICH E11 para facilitar la farmacocinética pediátrica) no está en el modelo del 28 — <span class="tag gap">NO</span>; la 2023 FV·85, <b>sí</b> (inmunogenicidad en el 32)</td><td>Solape de «evaluación», «relevancia clínica» y «variable» con guías preclínicas y de población</td></tr>
+<tr><td>2023 ProdSan·110 («probado bajo supervisión médica»)</td><td><b>95</b> (reivindicaciones de cosméticos)</td><td>El modelo del 95 trata las reivindicaciones pero no esa definición del criterio común — <span class="tag gap">NO</span></td><td>«Evaluación de la eficacia» en las reivindicaciones cosméticas</td></tr>
+<tr><td>2022A Quim·95 (no conformidad menor de ENAC)</td><td>sin dueño claro (acreditación de laboratorios de ensayo)</td><td>Ningún modelo trata la clasificación de no conformidades de ENAC — <span class="tag gap">NO</span></td><td>«Protocolo» y «resultados»</td></tr>
+<tr><td>2022 EvalCli·109 (evaluación clínica de agentes de diagnóstico)</td><td>ninguno del programa lo nombra; más próximo el <b>16</b> (placebo, evaluador externo)</td><td>El 16 cubre el evaluador ciego y el placebo; el estándar de verdad no está en ningún modelo — <span class="tag gap">NO</span></td><td>«Evaluación de la eficacia»</td></tr>
+<tr><td>2022 EvalCli·80 (gestión de señales) · 2023 FV·65 (arbitrajes) · 2024 MedBio·93 · 2022A Quim·60 y ·77 (certificados de la Farmacopea y encefalopatías) · 2022A ProdSan·65 (programas informáticos) · 2022A EvalCli·109 · 2022A FV·117 · 2024 ProdSan·59 (valor predictivo) · 2022 Insp·91 · 2022 MedVet·87 · 2022 Quim·78 y ·86 · 2022A Insp·94 · 2022A MedBio·89 · 2022A MedVet·92 · 2023 Quim·97 · 2024 MedVet·86 (robustez de métodos analíticos) · 2022 EvalSust·103 y ·119 · 2023 EvalSust·86 y ·129 (guías de EFSA) · las «Q47» de farmacoeconomía de 2023 en todas las áreas, ·65 y ·74 · 2024·31 y ·60 · 2024E·31, ·50 y ·68 · 2025·68 y ·117</td><td>ruido</td><td>—</td><td>Falsos amigos: «ITT» como subcadena, «robustez» de la validación analítica, «análisis de sensibilidad» farmacoeconómico (tema 67, que sí lo cubre), «valor p» dentro de «valor predictivo», «reducción del riesgo» en declaraciones de salud</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El caso de Evaluación Clínica y Preclínica es siempre un <b>caso integrado</b>: un medicamento ficticio del que se recorre todo el expediente. El Tema 17 aparece, <b>todos los años</b>, en la sub-pregunta que pide <b>la variable principal y las secundarias</b> del ensayo pivotal según la guía de la Agencia Europea de Medicamentos de la patología, y en 2022A también la <b>relevancia clínica</b>. El eje que el tribunal mide ahí es el ② (clínica o subrogada, validada, prefijada), el ③ cuando la guía pide una compuesta o coprimarias, y el ④ cuando la guía dice qué hacer con los abandonos. El diseño del ensayo es del tema 16 y el margen de no inferioridad, del 19. Los casos de Farmacovigilancia y de Medicamentos Veterinarios no preguntan por las variables del ensayo.</p>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 17</th><th>Eje</th><th>Otras sub-preguntas del caso (otros temas)</th></tr></thead>
+<tbody>
+<tr><td>2022A · avantina de liberación prolongada (neuralgia postherpética)</td><td><b>P3</b> estudios clínicos necesarios: <b>variable principal, relevancia clínica</b> (junto con criterios de inclusión y diseño)</td><td>② ①</td><td>P1 base legal y procedimiento · P2 farmacocinética/bioequivalencia · P3 diseño (tema 16) · P4 plan pediátrico · P5 farmacovigilancia · P6 ficha técnica · P7 riesgo medioambiental · P8 preclínica pediátrica · P9 variación · P10 anulación</td></tr>
+<tr><td>2022 · Lipipex® (hipolipemiante oral)</td><td><b>P5</b> <b>variable principal y métodos de evaluación</b> según la guía de trastornos lipídicos</td><td>② ③</td><td>P1 procedimiento · P2-P4 preclínica y hERG · P6 ensayo confirmatorio y P10 comparador (tema 16) · P7 seguridad · P8-P9 genérico</td></tr>
+<tr><td>2023 · opoglutida/Rybiko® (control de peso)</td><td><b>P6</b> <b>variable principal y secundarias</b> según la guía de control de peso</td><td>② ① ④</td><td>P1 procedimiento y base legal · P2 plan pediátrico · P3 riesgo medioambiental · P4 preclínica y ficha técnica · P5 ensayo confirmatorio (tema 16) · P7 plan de gestión de riesgos · P8 uso fuera de ficha · P9 variación · P10 biosimilar</td></tr>
+<tr><td>2024 · Cognebi® (anticuerpo anti-amiloide, Alzheimer)</td><td><b>P6</b> <b>variable principal y secundarias</b> según la guía de enfermedad de Alzheimer</td><td>② ③</td><td>P1 procedimiento · P2-P3 especies y batería de toxicidad · P4 pediatría · P5 ensayo confirmatorio (tema 16) · P7 autorización condicional · P8 plan de gestión de riesgos · P9 biosimilar · P10 anulación</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Patrón constante.</b> La sub-pregunta se responde con la misma armadura, que es la del Tema 17: <b>una variable principal</b>, prefijada en el protocolo, validada, <b>clínica</b> si es practicable y <b>subrogada aceptada</b> si no lo es, con la <b>relevancia clínica</b> expresada por un umbral o un análisis de respondedores; <b>secundarias</b> que apoyan la principal y responden a los objetivos secundarios; y la regla de la guía sobre <b>quién entra en el análisis</b> (los que abandonan, como no respondedores). La guía de la patología pone el nombre de la variable y el umbral.</div>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales (ver pie). La armadura sale de ICH E9 (variable principal única, prefijada y validada; secundarias; subrogada y combinada); el nombre de la variable y el umbral, de la guía de la Agencia Europea de Medicamentos (EMA) de cada patología, descargada y verificada. El diseño del ensayo se deja al tema 16 y solo se nombra.</p>
+<div class="case-head"><h3>Caso 2022 adicional — avantina de liberación prolongada (neuralgia postherpética)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022A (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Avantina (ficticio) se une a la subunidad α2δ de los canales de calcio y está comercializada desde 2000 como liberación inmediata para el dolor neuropático periférico en adultos. Progrentix quiere autorizar una <b>nueva formulación de liberación prolongada</b> (300 y 600 mg) con la indicación de <b>neuralgia postherpética en adultos</b>, para mejorar la adhesión y evitar fluctuaciones de exposición.</div>
+<div class="ans"><h4>P3 · Estudios clínicos de la avantina de liberación prolongada y tratamiento de los abandonos</h4>
+<p>Una forma de liberación modificada desarrollada después de la de liberación inmediata necesita, como principio, datos clínicos comparativos de eficacia y seguridad además de los farmacocinéticos, salvo que se cumpla alguna de las condiciones de exención de la guía de liberación modificada, como la bioequivalencia en estado estacionario sin relevancia clínica de la forma del perfil. El programa clínico descansa en dos tipos de ensayo:</p>
+<ul>
+<li><b>Comparación con la liberación inmediata.</b> Ensayos sobre la base de una exposición equivalente, planteados para demostrar no inferioridad o equivalencia según la dirección del efecto o del problema de seguridad; si eficacia y seguridad están estrechamente ligadas, se exige equivalencia. Un brazo de placebo, o uno activo de dosis menor, es obligatorio si la sensibilidad del ensayo no está garantizada, y los márgenes se definen y justifican siempre.</li>
+<li><b>Eficacia en el dolor.</b> Ensayo confirmatorio aleatorizado, doble ciego, de grupos paralelos, controlado con placebo y de superioridad, porque la respuesta al placebo en dolor es alta y variable. Un brazo con comparador activo de eficacia conocida, como la avantina de liberación inmediata, da contexto a la diferencia frente a placebo y aporta evidencia interna de sensibilidad. Si las formulaciones no pueden igualarse, se usa la doble simulación.</li>
+</ul>
+<p>Los elementos del ensayo de eficacia son:</p>
+<ul>
+<li><b>Población.</b> Homogénea en diagnóstico e intensidad: adultos con neuralgia postherpética de intensidad al menos moderada, típicamente escala analógica visual ≥ 40 mm o numérica ≥ 4, con dolor de más de tres meses. Al estudiar un solo modelo de dolor, la indicación quedará limitada a esa condición.</li>
+<li><b>Variable principal.</b> Una sola, comunicada por el paciente: la intensidad del dolor en una escala validada, numérica de 0 a 10 o analógica visual de 10 cm, analizada como cambio respecto al basal de la media semanal de la puntuación diaria. El protocolo fija cómo se tratan los acontecimientos posteriores a la aleatorización, en particular el uso de rescate. En dolor neuropático, una escala multidimensional como la NPS o la NPSI se especifica al menos como secundaria clave.</li>
+<li><b>Relevancia clínica.</b> Un análisis de respondedores preespecificado con una reducción del 30 o del 50 % de la intensidad respecto al basal, en el que abandonar antes de tiempo o exceder el rescate prefijado cuenta como no respuesta. Una vez lograda la significación en la variable principal, este análisis establece la relevancia, pero no rescata un resultado negativo.</li>
+<li><b>Rescate.</b> Medicación de rescate de eficacia conocida siempre disponible, preespecificada y con su consumo registrado.</li>
+<li><b>Duración.</b> Al menos doce semanas de tratamiento, sin contar la titulación, para demostrar un efecto sostenido en dolor crónico.</li>
+</ul>
+<p><b>Tratamiento de los abandonos.</b></p>
+<p>Un ensayo de dolor crónico acumula abandonos. Tres decisiones se preespecifican en el protocolo o en el plan de análisis estadístico:</p>
+<ul>
+<li><b>Prevención.</b> Se sigue recogiendo la intensidad del dolor después de que el paciente cese el tratamiento; ese <i>abandono recuperado</i> es la mejor aproximación al conjunto de análisis completo y suele ser base sólida del análisis principal.</li>
+<li><b>Imputación.</b> En dolor crónico es razonable suponer que, al retirarse el paciente, el dolor vuelve a su nivel basal, y el <b>valor basal arrastrado</b> es la imputación simple que la guía admite en este escenario. El último valor arrastrado sería aquí demasiado optimista. La imputación simple estrecha el intervalo de confianza, de modo que se acompaña de imputación múltiple o de modelos mixtos para medidas repetidas.</li>
+<li><b>Análisis de respondedores.</b> Cuando la relevancia clínica se expresa como proporción de pacientes que alcanzan una reducción predefinida del dolor, lo normal es contar como <b>fracaso</b> a quien se retira prematuramente.</li>
+</ul>
+<p>El análisis de sensibilidad se preespecifica con supuestos distintos de los del análisis principal —no basta repetir métodos que comparten supuestos— y el <b>análisis del peor caso</b> marca el extremo: mejor desenlace posible a los faltantes del control y peor a los del brazo experimental.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/EWP/280/96 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación farmacocinética y clínica de las formas de liberación modificada (estudios terapéuticos, su exención y estudios comparativos) · Guía EMA/CHMP/970057/2011 sobre el desarrollo clínico de los medicamentos para el tratamiento del dolor (diseño, comparador, población, escalas, variable principal, respondedores, rescate y duración) · Guías ICH E9 (grupos paralelos, doble simulación, variable principal y variables categorizadas) e ICH E10 (tres brazos y sensibilidad del ensayo) · Puntos a considerar CPMP/EWP/908/99 sobre multiplicidad (análisis de respondedores) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: recogida continuada tras el cese del tratamiento; el valor basal arrastrado en el ensayo de dolor crónico; la imputación simple sesga a la baja el error estándar; el retirado cuenta como fracaso en el análisis de respondedores; análisis del peor caso) y <b>puntos a considerar de la EMA sobre multiplicidad</b> (el análisis de respondedores establece la relevancia clínica una vez lograda la significación, y no rescata un resultado negativo).</div>
+</div>
+<div class="case-head"><h3>Caso 2022 — Lipipex® (hipolipemiante oral, monoterapia)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Lipipex® (ficticio): nuevo principio activo de síntesis química, inhibidor de la ATP-citrato liasa que reduce el C-LDL, en cápsulas de gelatina blanda, una vez al día, para <b>monoterapia de la hipercolesterolemia primaria</b> (familiar heterocigótica y no familiar).</div>
+<div class="ans"><h4>P5 · Variable principal de eficacia de Lipipex: elección y análisis</h4>
+<p>La guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre los trastornos lipídicos acepta como <b>variable principal</b> la reducción relativa del colesterol de lipoproteínas de baja densidad (C-LDL) en la hipercolesterolemia primaria, siempre que la indicación se limite al efecto hipolipemiante. Es una variable subrogada; para reclamar un beneficio sobre la morbimortalidad cardiovascular, la variable preferida es una combinación de acontecimientos cardiovasculares mayores.</p>
+<p>Los métodos de evaluación son:</p>
+<ul>
+<li><b>Cambio pre y postratamiento.</b> El efecto se documenta como el cambio de los lípidos entre antes y después del tratamiento.</li>
+<li><b>Condiciones estandarizadas.</b> Todas las determinaciones en ayunas, tras un periodo de preinclusión dietética, con o sin lavado según la terapia previa.</li>
+<li><b>Variables secundarias.</b> La respuesta según criterios internacionales, como los de la Sociedad Europea de Aterosclerosis, los cambios de triglicéridos y colesterol HDL y, en ciertas condiciones, el colesterol no HDL.</li>
+</ul>
+<p><b>Análisis de la variable principal.</b></p>
+<p>La variable principal es la <b>reducción del colesterol de lipoproteínas de baja densidad respecto al valor basal</b>, una medida continua. Esa forma obliga a una decisión de análisis: tanto si se declara como variable principal el valor bruto al final del tratamiento como si se declara el cambio respecto al basal, <b>el valor basal entra en el modelo como covariable</b>. El cambio respecto al basal con ajuste es más preciso que sin ajuste, y con un modelo lineal ordinario la estimación del efecto es idéntica en ambas formulaciones, de modo que elegir entre una y otra pasa a ser solo una cuestión de interpretabilidad.</p>
+<p>Junto al valor basal entran en el análisis principal, y solo ellos, los <b>factores de estratificación</b> de la aleatorización que no sean puramente administrativos —en esta indicación, típicamente la presencia de hipercolesterolemia familiar heterocigótica y el tratamiento hipolipemiante de base— y las covariables preespecificadas con asociación fuerte o moderada con el resultado. Quedan fuera el cumplimiento y el uso de medicación de rescate, medidos después de aleatorizar.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (variable principal, morbimortalidad, medición de los lípidos y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables subrogadas) · <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013: el valor basal de una variable continua se incluye siempre como covariable; los factores de estratificación no administrativos se llevan al análisis principal; las covariables medidas después de aleatorizar quedan fuera) e <b>ICH E9</b> (identificar antes del ensayo las covariables con influencia importante y llevar al análisis los factores usados para estratificar).</div>
+</div>
+<div class="case-head"><h3>Caso 2023 — opoglutida/Rybiko® (agonista de GLP-1, control de peso)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Rybiko® (ficticio), jeringa precargada subcutánea semanal durante al menos 12 meses, para el <b>control de peso</b> como complemento a dieta hipocalórica y aumento de actividad física en adultos con obesidad o sobrepeso; principio activo nuevo (opoglutida), péptido agonista del receptor de GLP-1 producido por ADN recombinante.</div>
+<div class="ans"><h4>P6 · Variables de eficacia del ensayo de control de peso y multiplicidad</h4>
+<p>La <b>variable principal</b> es la reducción del peso corporal, documentada corregida por placebo como pérdida absoluta (kg) y relativa (%) frente al peso en la aleatorización y como análisis de respondedores:</p>
+<ul>
+<li><b>Criterio primario válido.</b> Pérdida de peso corregida por placebo, estadísticamente significativa, de al menos el 5 % del peso basal tras doce meses de tratamiento.</li>
+<li><b>Respondedores.</b> Pacientes con pérdidas de al menos el 5 % y el 10 % al final de doce meses. Quien abandona el ensayo antes cuenta como no respondedor, y se aportan análisis alternativos que tratan como falta de respuesta otros eventos posteriores a la aleatorización.</li>
+<li><b>Seguimiento.</b> El protocolo precisa cómo se mide el efecto ante la retirada del tratamiento y las pérdidas de seguimiento, y se intenta seguir a todos los pacientes durante todo el ensayo con independencia de su adherencia.</li>
+</ul>
+<p>Se documenta además el valor predictivo de la pérdida a corto plazo, por ejemplo tras doce semanas a la dosis objetivo, para identificar a la población con beneficio a largo plazo y fijar reglas de interrupción en los no respondedores.</p>
+<p>Las variables secundarias se agrupan en tres bloques:</p>
+<ul>
+<li><b>Relacionadas con el peso.</b> Adiposidad central, como el perímetro de cintura o el cociente cintura-cadera, y composición corporal por métodos validados (absorciometría de rayos X de doble energía, resonancia magnética o tomografía computarizada) para demostrar que se pierde grasa y no músculo o agua. También el mantenimiento del peso reducido tras una dieta muy baja en calorías.</li>
+<li><b>Riesgo cardiovascular.</b> Glucemia, presión arterial, frecuencia cardiaca y lípidos, presentables como respondedores. El efecto sobre el riesgo de desarrollar diabetes de tipo 2 es una secundaria importante, y de un fármaco nuevo se espera un efecto neutro o beneficioso sobre estos parámetros.</li>
+<li><b>Comorbilidades y calidad de vida.</b> Apnea del sueño, dolor articular, incontinencia urinaria, fertilidad, depresión, ansiedad y limitación funcional, con variables y escalas validadas, y calidad de vida medida con escalas validadas.</li>
+</ul>
+<p>Para reclamar en la indicación un efecto sobre una variable secundaria, el contraste confirmatorio sigue un orden jerárquico preespecificado una vez demostrado el objetivo principal.</p>
+<p><b>Multiplicidad.</b> La guía de control de peso plantea la eficacia con más de una medida —pérdida de peso corregida por placebo y proporción de respondedores por encima de umbrales predefinidos—. Si el protocolo exige significación en <b>todas</b> las variables principales, no hace falta ajuste formal del error de tipo I, porque no hay ocasión de elegir el resultado más favorable; lo que se infla es el error de tipo II, que en el peor caso es la suma de los individuales, y eso se tiene en cuenta al calcular el tamaño muestral. Si en cambio bastara con una de ellas, o si se quisiera reclamar en la indicación un efecto sobre una variable secundaria, haría falta una estrategia jerárquica preespecificada.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (variable principal, criterio del 5 %, respondedores, seguimiento, valor predictivo y variables secundarias) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (variable principal y variables categorizadas) · Documento CPMP/EWP/908/99 de la Agencia Europea de Medicamentos sobre la multiplicidad en los ensayos clínicos (orden jerárquico de las variables secundarias) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99: varias variables principales que deban ser todas significativas no exigen ajuste formal pero inflan el error de tipo II; procedimiento jerárquico para las secundarias; el análisis de respondedores establece la relevancia clínica).</div>
+</div>
+<div class="case-head"><h3>Caso 2024 — Cognebi® (anticuerpo anti-β-amiloide, enfermedad de Alzheimer temprana)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Cognebi® (ficticio): anticuerpo monoclonal humanizado IgG1 recombinante contra formas solubles y agregadas de β-amiloide, en perfusión intravenosa, para adultos con <b>deterioro cognitivo leve debido a la enfermedad de Alzheimer y enfermedad de Alzheimer en etapa temprana</b>; reduce las placas y aspira a retrasar la progresión.</div>
+<div class="ans"><h4>P6 · Variables de eficacia en alzhéimer y multiplicidad</h4>
+<p>La guía evalúa la eficacia en <b>tres dominios</b>: cognición, medida con pruebas objetivas; función, a través de las actividades (instrumentales) de la vida diaria; e impresión clínica global. Ningún instrumento se ha impuesto como técnica de referencia, de modo que la elección de las escalas queda abierta siempre que se justifique. Sobre esa base:</p>
+<ul>
+<li><b>Variable principal.</b> En la enfermedad de Alzheimer leve a moderada, el efecto sobre la cognición debe ser clínicamente significativo y su relevancia se confirma con un efecto sobre la función o sobre la impresión clínica global, en un planteamiento de <b>variables coprimarias</b>. Como ambas deben ser significativas, el error de tipo I no se ajusta, pero sí se tienen en cuenta el error de tipo II y el tamaño de la muestra. En el deterioro cognitivo leve debido a Alzheimer las dos coprimarias pueden ser difíciles con los instrumentos disponibles, y la guía admite como variable principal única una <b>escala compuesta</b> que combine la cognición y su impacto en la vida diaria; si se usa, cada componente se cuantifica por separado. En los dos casos hay que demostrar la relevancia clínica del resultado.</li>
+<li><b>Variables secundarias.</b> Medidas de cognición, función, actividades instrumentales, funciones ejecutivas y calidad de vida relacionada con la salud; en la demencia establecida se añaden los síntomas conductuales y psiquiátricos.</li>
+<li><b>Biomarcadores.</b> El enlentecimiento del declive clínico debe acompañarse de un programa de biomarcadores que muestre el retraso de la neurodegeneración. Ninguno está validado todavía como variable de resultado, así que la elección del biomarcador y del análisis queda abierta. La reducción de las placas es un <b>biomarcador de apoyo</b>, no una variable subrogada validada: acompaña a la demostración del beneficio clínico y no la sustituye. En un anticuerpo antiamiloide muestra sobre todo que el fármaco alcanza su diana, y la guía da más peso a los biomarcadores que reflejan un efecto sobre los mecanismos posteriores de la enfermedad, como los de neurodegeneración.</li>
+</ul>
+<ul>
+<li><b>Multiplicidad.</b> Con un planteamiento coprimario cognitivo y funcional, en el que ambas variables deben alcanzar significación, <b>no hace falta ajustar el error de tipo I</b>; el precio es el error de tipo II y un tamaño muestral mayor. Cualquier reclamación adicional sobre variables secundarias exige orden jerárquico preespecificado.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: instrumentos de medida del desenlace; variables de eficacia en la demencia y en la fase prodrómica, con coprimarias, escala compuesta y variables secundarias; programa de biomarcadores en los tratamientos modificadores de la enfermedad) · ICH E9 (varias variables principales y variables subrogadas) · <i>Points to consider on multiplicity issues in clinical trials</i> (CPMP/EWP/908/99, que cita la nota orientativa de Alzheimer como ejemplo del supuesto sin ajuste).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P3:</b> diseño, variables, comparador y duración de los estudios pivotales según la guía de la EMA.
+</div>
+<div class="ans">
+<h4>P3 · Ensayos pivotales en artritis reumatoide: diseño, variables, comparador y duración</h4>
+<p>La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para la artritis reumatoide fija los elementos del programa confirmatorio:</p>
+<ul>
+<li><b>Número y población.</b> Al menos dos ensayos confirmatorios. Para una indicación general de artritis reumatoide de moderada a grave hacen falta datos en pacientes sin tratamiento previo con fármacos antirreumáticos modificadores de la enfermedad (FAME) y en pacientes con respuesta inadecuada a uno o más FAME, porque la población elegida delimita la indicación.</li>
+<li><b>Diseño.</b> Aleatorizado, doble ciego y de grupos paralelos, con placebo o comparador activo y medicación de rescate estandarizada. El placebo se mantiene poco tiempo por razones éticas, de 6 a 12 semanas en pacientes sin tratamiento previo y no más de 3 meses en pacientes con respuesta inadecuada, y después se cambia a tratamiento activo sin romper el ciego. En un ensayo de no inferioridad conviene incluir un brazo placebo para demostrar la sensibilidad del ensayo; si no se incluye, hay que justificarla.</li>
+<li><b>Comparador.</b> En pacientes sin tratamiento previo, el <b>metotrexato</b>, FAME de referencia: superioridad frente a él en monoterapia, o combinación con metotrexato frente a metotrexato con doble simulación. En pacientes con respuesta inadecuada, un comparador activo en al menos uno de los ensayos y el FAME convencional previo como tratamiento de base estable.</li>
+<li><b>Variable principal.</b> Un estado diana medido con un índice compuesto (DAS28-VSG o DAS28-PCR, SDAI o CDAI): la <b>remisión a los 3 a 6 meses</b> en pacientes sin tratamiento previo y la <b>baja actividad a los 3 o 6 meses</b> en pacientes con respuesta inadecuada. Los puntos de corte son DAS28 &lt; 2,6, SDAI ≤ 3,3 y CDAI ≤ 2,8 para la remisión, y DAS28 &lt; 3,2, SDAI ≤ 11 y CDAI ≤ 10 para la baja actividad. En pacientes que han fracasado con varios FAME biológicos de al menos dos clases puede aceptarse como variable principal la respuesta ACR20 en lugar de la baja actividad.</li>
+<li><b>Variables secundarias.</b> Las respuestas ACR20, ACR50 y ACR70; el daño estructural radiológico (puntuación de Sharp-van der Heijde); la función física (HAQ-DI); y la remisión o baja actividad con los otros índices. Como variables de apoyo, la proteína C reactiva, el dolor, la calidad de vida, la fatiga, la ecografía y la resonancia magnética.</li>
+<li><b>Duración.</b> Evaluaciones al inicio y como mínimo a 1, 3 y 6 meses. El mantenimiento de la eficacia se demuestra en un estudio aleatorizado de larga duración, con ciego y control activo durante 12 meses en total, y antes de la autorización debe haber datos de seguridad a 12 meses.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de la artritis reumatoide, CPMP/EWP/556/95 Rev. 2 (indicaciones, variables principales y secundarias, diseño de los ensayos confirmatorios, poblaciones, mantenimiento de la eficacia y seguridad a largo plazo) · ICH E10 (elección del grupo control).</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo verificado (cuerpo de <b>2.994 palabras</b> y anexo de 221, según <code></code>). El anexo cuenta para este control. Las decisiones posibles son <b>cubierta</b>, <b>se añade</b> (con lo que se sustituye), <b>cubierta por eliminación</b> (el modelo desmiente las tres falsas y la correcta es de otro tema) o <b>se descarta</b> (con motivo).</p>
+<table>
+<thead><tr><th>Eje</th><th>Preguntas</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022A EvalCli·97 · 2024 FV·105 · 2023 FV·117 · 2022A FV·120 · 2024 EvalCli·90</td><td><b>Cubiertas</b>: lectura del valor p y de su dependencia del tamaño muestral, intervalo de confianza del 95 %, número necesario a tratar como inverso de la reducción absoluta, análisis de respondedores como instrumento de relevancia clínica.</td></tr>
+<tr><td>②</td><td>2022A EvalCli·105 · 2023 EvalCli·59 · 2024 EvalCli·59 (anulada) · 2022A EvalCli·130 · 2022A EvalCli·70 · 2022 EvalCli·111</td><td><b>Cubiertas</b>: rasgos de la variable principal (única, dimensiona la muestra, puede ser compuesta, no siempre de eficacia, calidad de vida), subrogadas frente a clínica (supervivencia libre de progresión, carga viral, presión intraocular; supervivencia global y mortalidad), colesterol LDL con indicación restringida y compuesta de acontecimientos mayores, 5 % a doce meses. La de osteoporosis (2022 EvalCli·111) se responde con el criterio general del modelo, variable clínica cuando es practicable (fractura) frente a subrogada (densidad ósea, marcador), sin haber descargado la guía de la patología.</td></tr>
+<tr><td>②</td><td>2022 EvalCli·105</td><td><b>Cubierta por eliminación</b>: el modelo da la supervivencia libre de progresión como variable principal y los biomarcadores como selección; la opción correcta (el doble ciego no es siempre obligatorio) es del tema 16, que la cubre.</td></tr>
+<tr><td>②</td><td>2024 EvalCli·111 · 2022A EvalCli·56 · 2024 EvalCli·95 · 2022 EvalCli·88 · 2022 EvalCli·107 · 2023 EvalCli·91 · 2024 EvalCli·100 · 2023 EvalCli·94 · 2023 EvalCli·98</td><td><b>Secundarias, se descarta el detalle</b>: el nombre de la variable y la escala de cada patología (angina, artritis reumatoide, esquizofrenia, asma, artrosis, Crohn, síndrome coronario agudo) son de la guía correspondiente, no descargada; el modelo fija el criterio con el que se leen (clínica, subrogada, combinada o coprimaria) y el anexo trae las tres guías del cuarto ejercicio.</td></tr>
+<tr><td>③</td><td>2022 EvalCli·129 · 2024 EvalCli·106 · 2022A EvalCli·116 (anulada) · 2023 EvalCli·60</td><td><b>Cubiertas</b>: la variable combinada aborda la multiplicidad sin ajuste del error de tipo I; combinada clínica y microbiológica en infecciones; compuesta de acontecimientos en tromboembolismo (mismo tipo que la de acontecimientos cardiovasculares). La clave de 2023 EvalCli·60 y el margen de 2024 EvalCli·106 son de los temas 18 y 19.</td></tr>
+<tr><td>④⑤</td><td>2025 Garantías·45 · 2023 EvalCli·58 · 2022 EvalCli·59 · 2022A EvalCli·104 · 2022A FV·115 · 2024 FV·83 · 2022 EvalCli·101 · 2023 EvalCli·109</td><td><b>Cubiertas</b>: definición de ambos conjuntos, exclusiones admisibles y no admisibles (la visita perdida no excluye), la intención de tratar como estrategia conservadora que preserva la aleatorización, el conjunto por protocolo como fuente de sesgo, papeles en superioridad y no inferioridad, poblaciones ITT, ITT microbiológica y evaluables de la guía de infecciones bacterianas. Sobre 2022A FV·115: el modelo dice que el conjunto completo «suele ser» conservador, lo que desmiente el «siempre» de la opción B; la opción correcta A (excluir a los que abandonan) se desmiente directamente.</td></tr>
+<tr><td>④⑤</td><td>2024 FV·84 · 2023 EvalCli·61</td><td><b>Cubiertas por eliminación</b>: el modelo desmiente la definición errónea de la intención de tratar y la primacía del conjunto completo en no inferioridad; las claves (aleatorización, margen de no inferioridad) son de los temas 16 y 19.</td></tr>
+<tr><td>⑥</td><td>2024 EvalCli·58</td><td><b>Cubierta</b>: robustez frente a desviaciones de los supuestos, preespecificación, distinción de la variable secundaria y del análisis suplementario, utilidad para la decisión reguladora.</td></tr>
+<tr><td>⑥</td><td>2023 FV·105</td><td><b>Cubierta por eliminación</b>: el modelo define el análisis de sensibilidad como prueba de robustez frente a supuestos, no como remedio del sesgo de información; la clave (validar los instrumentos) es del tema 63.</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 37 preguntas ETGOA del ámbito: 17 prioritarias, todas <b>cubiertas de forma directa</b>; 2 anuladas cuyas opciones válidas cubre el modelo; y 18 secundarias, de las que 5 quedan cubiertas, 4 cubiertas por eliminación (con la clave en los temas 16, 19 y 63) y 9 se descartan en su detalle de guía de patología. Ninguna prioritaria queda sin decisión ni obliga a añadir texto: el anexo de poblaciones y variables de las guías se previó en la fase 0.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li><b>Temas 18, 19, 33, 38, 40, 60 y 63</b>: sin modelo. Sus preguntas quedan registradas en <code></code> bajo el tema 17 con su dueño: 6 del 18 (subgrupos, multiplicidad, datos faltantes, regresión de Cox), 2 del 19 (margen de no inferioridad), 3 del 33 y del 40 (eficacia y residuos veterinarios), 12 del 63 (medidas de asociación, intervalos en estudios observacionales, medicina basada en la evidencia).</li>
+<li><b>Tema 34</b>: no define la desviación del protocolo de las buenas prácticas de laboratorio (2022 EvalSust·73, 2022 Insp·104); el 38, dueño alternativo, no tiene modelo.</li>
+<li><b>Tema 20</b>: la guía de elementos descentralizados en ensayos clínicos (2024 Insp·112) no está en su modelo.</li>
+<li><b>Tema 28</b>: las medidas de la ICH E11 para facilitar la farmacocinética pediátrica (2023 EvalCli·89) no están en su modelo.</li>
+<li><b>Tema 95</b>: la definición del criterio común «probado bajo supervisión médica» (2023 ProdSan·110) no está en su modelo.</li>
+<li><b>Sin dueño</b>: la clasificación de no conformidades de ENAC (2022A Quim·95) y la evaluación clínica de agentes de diagnóstico con estándar de verdad (2022 EvalCli·109) no las cubre ningún modelo.</li>
+<li><b>Tema 16</b>: las cinco preguntas que su informe atribuyó al 17 (2022 EvalCli·59, 2022A EvalCli·104, 2022A FV·115, 2022 EvalCli·101, 2023 EvalCli·109) quedan cubiertas aquí; su registro en el triaje del 16 se ha anotado como resuelto.</li>
+</ul></div>
+<div class="note"><b>Nota de construcción.</b> Informe hecho en dos tiempos (sep-2026): partes 1 a 3 antes del modelo, como cierre de la fase 0; partes 4 y 5 sobre el modelo verificado. El segundo tiempo no movió ninguna frontera del primero; solo rebajó a secundaria la pregunta de Crohn (2023 EvalCli·98), cuya clave depende de una guía de patología que el modelo no desarrolla.</div>
+<div class="src">Directiva 2001/83/CE, anexo I; Reglamento (UE) 2019/6, anexo II; ICH E9 e ICH E9(R1); puntos a considerar de la EMA sobre multiplicidad (CPMP/EWP/908/99) y sobre metaanálisis y un solo estudio pivotal (CPMP/EWP/2330/99); guía del CVMP de principios estadísticos para ensayos veterinarios; guías de la EMA sobre infecciones bacterianas (CPMP/EWP/558/95 Rev. 3), trastornos lipídicos (EMA/CHMP/748108/2013 Rev. 3), control de peso (EMA/CHMP/311805/2014), enfermedad de Alzheimer (CPMP/EWP/553/95 Rev. 2) y dolor (EMA/CHMP/970057/2011). Claves del primer ejercicio: plantillas definitivas oficiales de cada convocatoria (<code></code>, <code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 48 — Validación de métodos analíticos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .tl { display: flex; align-items: flex-start; gap: 0; margin: 8px 0 4px; overflow-x: auto; }
+  .tl-item { flex: 1; min-width: 70px; text-align: center; border-top: 3px solid #2563eb; padding-top: 5px; position: relative; }
+  .tl-item::before { content: ''; position: absolute; top: -7px; left: 0; width: 8px; height: 8px; background: #2563eb; border-radius: 50%; border: 2px solid #fff; }
+  .tl-item .tl-dia { color: #e11d48; font-weight: 700; font-size: 0.72rem; }
+  .tl-item .tl-desc { font-size: 0.67rem; color: #334155; line-height: 1.3; }
+
+  .quiz-section { margin-top: 40px; max-width:1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; font-size:0.9rem; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+</style></head>
+<body>
+<h1>🧪 Tema 48 — Validación de métodos analíticos</h1>
+<div class="subtitle">Validación de métodos analíticos · Nomenclatura y metodología · Normas de referencia aplicables a medicamentos de uso humano y veterinarios · <i>ETGOA · Tercer ejercicio</i></div>
+<div class="flow-bar">
+<div class="flow-step">1 · Validación · 22'</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Nomenclatura y metodología · 20'</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Normas de referencia · 14'</div><div class="flow-arrow">→</div>
+<div class="flow-step">Conclusión · 4'</div>
+</div>
+<div style="text-align:center;margin:-8px 0 24px">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_48.html" rel="noopener" style="display:inline-block;text-decoration:none;background:#fff;color:#1565c0;border:1.5px solid #1565c0;border-radius:20px;font-size:.82rem;font-weight:700;padding:7px 16px" target="_blank">
+     🔍 Informe EJ1/EJ4 — preguntas del primer y del cuarto ejercicio</a>
+
+     📚 Anexo didáctico — apartado 2 (nomenclatura y metodología)
+</div>
+<div class="grid">
+<div class="section-divider">1 · Validación de métodos analíticos</div>
+<div class="card c-blue">
+<div class="card-header">🎯 Concepto y lugar en el expediente</div>
+<div class="card-body">
+      Demostrar con datos experimentales documentados que el método es <span class="hl">adecuado para el fin previsto</span> (<i>fit for purpose</i>).
+      <div class="kv"><span class="k">Validación</span><span class="v"><b>ICH Q2(R2)</b>, que sustituye a la Q2(R1)</span></div>
+<div class="kv"><span class="k">Desarrollo</span><span class="v"><b>ICH Q14</b>, que se aplica junto con ella</span></div>
+<div class="kv"><span class="k">Alcance de Q2(R2)</span><span class="v">valoración, potencia, pureza, impurezas e identidad, con ejemplo específico para <b>ensayos biológicos</b></span></div>
+<div class="kv"><span class="k">Especificaciones</span><span class="v"><b>Q6A</b> sustancias químicas · <b>Q6B</b> biotecnológicos y biológicos</span></div>
+<div class="mnem"><b>Por qué importa:</b> la especificación es una lista de ensayos con sus procedimientos y criterios de aceptación, y solo tiene valor probatorio si el procedimiento que la mide está validado. La validación es el respaldo experimental que convierte la especificación en criterio aprobado en la autorización.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">📋 Dónde vive la validación en el CTD</div>
+<div class="card-body">
+      El formato lo fija <b>ICH M4Q</b>, «El documento técnico común: calidad». Todo en el <b>Módulo 3</b>:
+      <div class="kv"><span class="k">Sustancia activa</span><span class="v">especificación <b>3.2.S.4.1</b> · procedimientos <b>3.2.S.4.2</b> · <b>validación 3.2.S.4.3</b></span></div>
+<div class="kv"><span class="k">Producto terminado</span><span class="v">validación en <b>3.2.P.5.3</b></span></div>
+<div class="mnem"><b>Serie 4 de la S:</b> qué exijo (S.4.1) → con qué lo mido (S.4.2) → con qué pruebo que el método sirve (S.4.3).</div>
+</div>
+</div>
+<div class="card c-teal full">
+<div class="card-header">📊 Características de desempeño (Q2(R2))</div>
+<div class="card-body">
+      La versión anterior las llamaba características de validación.
+      <div class="kv"><span class="k">Especificidad y selectividad</span><span class="v">Capacidad de distinguir el analito de impurezas, productos de degradación, excipientes y matriz. La <b>selectividad</b> es gradual; la <b>especificidad</b> es su caso límite, con discriminación total. Cuando un procedimiento no basta, se combinan dos o más</span></div>
+<div class="kv"><span class="k">Rango</span><span class="v">Intervalo entre las concentraciones inferior y superior con respuesta, exactitud y precisión adecuadas</span></div>
+<div class="kv"><span class="k">Respuesta</span><span class="v">Señal relacionada con la concentración o la actividad por una función matemática conocida; se valida como <b>modelo de calibrado</b>: lineal, no lineal o multivariante</span></div>
+<div class="kv"><span class="k">Exactitud</span><span class="v">Proximidad entre el valor hallado y el verdadero o de referencia</span></div>
+<div class="kv"><span class="k">Precisión</span><span class="v">Concordancia entre medidas repetidas, en tres niveles</span></div>
+<div class="kv"><span class="k">Límite de detección (DL)</span><span class="v">Menor cantidad detectable aunque no cuantificable</span></div>
+<div class="kv"><span class="k">Límite de cuantificación (QL)</span><span class="v">Menor cantidad cuantificable con exactitud y precisión aceptables</span></div>
+<div class="kv"><span class="k">Robustez</span><span class="v">Resistencia a variaciones pequeñas y deliberadas de las condiciones</span></div>
+<div class="mnem"><b>⚠ Cambio más visible de la Q2(R2):</b> la <span class="hl2">linealidad deja de ser parámetro independiente</span> y se integra en el <span class="hl">rango</span>, porque la respuesta puede ser <b>no lineal o multivariante</b>.</div>
+<div class="mnem"><b>Cómo se determinan DL y QL:</b> por evaluación visual; por relación señal/ruido, habitualmente 3:1 para el DL y al menos 10:1 para el QL; o a partir de la desviación estándar de la respuesta y la pendiente del calibrado, <b>DL = 3,3 σ/S</b> y <b>QL = 10 σ/S</b>.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🎲 Los tres niveles de precisión</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box"><h4>Repetibilidad</h4>mismas condiciones, intervalo corto</div>
+<div class="trio-box"><h4>Precisión intermedia</h4>mismo laboratorio: días, analistas, equipos</div>
+<div class="trio-box"><h4>Reproducibilidad</h4>entre laboratorios distintos</div>
+</div>
+<div class="mnem"><b>R-I-R:</b> <b>R</b>epetibilidad · <b>I</b>ntermedia · <b>R</b>eproducibilidad. De dentro hacia fuera del laboratorio.</div>
+</div>
+</div>
+<div class="card c-indigo full">
+<div class="card-header">✅ Características exigibles según el tipo de ensayo (Q2(R2), Tabla 1)</div>
+<div class="card-body">
+      El alcance de la validación escala con la <span class="hl">información que el resultado debe aportar</span>.
+      <table class="via-table">
+<tr><th>Característica</th><th>Identificación</th><th>Valoración (contenido o potencia)</th><th>Cuantificación de impurezas</th><th>Ensayo límite</th></tr>
+<tr><td><b>Especificidad</b></td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td>Respuesta en el rango</td><td>–</td><td>+</td><td>+</td><td>–</td></tr>
+<tr><td>Exactitud</td><td>–</td><td>+</td><td>+</td><td>–</td></tr>
+<tr><td>Repetibilidad</td><td>–</td><td>+</td><td>+</td><td>–</td></tr>
+<tr><td>Precisión intermedia</td><td>–</td><td>+</td><td>+</td><td>–</td></tr>
+<tr><td>Límite inferior</td><td>–</td><td>–</td><td><b>QL</b></td><td><b>DL</b></td></tr>
+</table>
+<ul>
+<li><b>Especificidad siempre:</b> una señal ajena podría deberse a una interferencia, de modo que es condición previa de cualquier otra propiedad. Si falta, se compensa con procedimientos analíticos de apoyo.</li>
+<li><b>Identificación:</b> respuesta binaria; no mide cantidad, así que exactitud, precisión, rango y límites carecen de objeto.</li>
+<li><b>Valoración:</b> decide conformidad frente a una especificación, en torno al <b>80–120 %</b> de lo declarado; se trabaja cerca del <b>100 %</b>, en concentraciones altas, y por eso el límite inferior queda fuera.</li>
+<li><b>Cuantificación de impurezas:</b> mide frente a un criterio en concentraciones muy bajas; el <b>QL</b> fija el límite inferior del rango.</li>
+<li><b>Ensayo límite:</b> decide si la impureza supera un umbral, sin cuantificarla; lo crítico es detectarla, papel del <b>DL</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🔄 Validar, verificar, transferir</div>
+<div class="card-body">
+<div class="kv"><span class="k">Validación</span><span class="v">método propio: completa, conforme a <b>Q2(R2)</b></span></div>
+<div class="kv"><span class="k">Verificación</span><span class="v">método de monografía de la <b>Farmacopea Europea</b>, ya validado en su elaboración: se confirma su aptitud en las condiciones de uso del laboratorio</span></div>
+<div class="kv"><span class="k">Transferencia</span><span class="v">entre laboratorios: cambio del ciclo de vida (<b>Q14</b>), con revalidación parcial o total o análisis comparativo de muestras</span></div>
+<div class="kv"><span class="k">Revalidación</span><span class="v">parcial o total según las características de desempeño afectadas por el cambio</span></div>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">🐄 Especificidades veterinarias: VICH GL1, GL2 y GL49</div>
+<div class="card-body">
+<div class="kv"><span class="k">GL1 y GL2</span><span class="v">Definición y metodología, desarrolladas sobre las guías ICH de la misma materia: mismos parámetros y mismos cuatro tipos de ensayo. <span class="hl2">Siguen el esquema de la antigua Q2(R1) y conservan la linealidad como parámetro independiente</span></span></div>
+<div class="kv"><span class="k">VICH GL49</span><span class="v">Métodos de los estudios de <b>depleción de residuos</b> en animales productores de alimentos —tejidos, leche, huevos y miel—, que sustentan los <b>límites máximos de residuos</b> y los <b>tiempos de espera</b>; se realizan bajo <b>buenas prácticas de laboratorio</b></span></div>
+<p>Tres cambios que introduce la adaptación a la matriz biológica:</p>
+<ul>
+<li><b>Precisión intralaboratorio</b> — sustituye la reproducibilidad entre laboratorios por precisión intra e inter-serie.</li>
+<li><b>Criterios por concentración</b> — la exactitud admite de −50 a +20 % por debajo de <b>1 µg/kg</b> y se estrecha a −20 y +10 % por encima de <b>100 µg/kg</b>.</li>
+<li><b>Controles de matriz</b> — selectividad frente a interferencias endógenas, estabilidad en matriz y estabilidad de la muestra procesada.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">2 · Nomenclatura y metodología</div>
+<div class="card c-purple">
+<div class="card-header">📝 Metodología del estudio de validación</div>
+<div class="card-body">
+<div class="kv"><span class="k">Protocolo</span><span class="v">se redacta <b>antes</b>: propósito previsto y características de desempeño que se van a estudiar, con sus criterios</span></div>
+<div class="kv"><span class="k">Informe</span><span class="v">recoge después los resultados</span></div>
+<div class="kv"><span class="k">Enfoque combinado</span><span class="v"><b>exactitud y precisión</b> sobre las mismas series de medidas, para ganar eficiencia</span></div>
+<div class="mnem">Diseño <span class="hl">integrado</span> que cubre todo el intervalo de trabajo: protocolo → experimentos → informe.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">📏 Rango notificable y métodos indicadores de estabilidad</div>
+<div class="card-body">
+<div class="kv"><span class="k">Rango notificable</span><span class="v"><i>reportable range</i>: intervalo derivado habitualmente de la <b>especificación</b> y dependiente del uso previsto, con respuesta, exactitud y precisión aceptables; <span class="hl">debe incluir los límites superior e inferior de la especificación</span></span></div>
+<div class="kv"><span class="k">Indicador de estabilidad</span><span class="v">detecta los cambios de calidad del producto durante su conservación</span></div>
+<div class="mnem"><b>Métodos indicadores de estabilidad:</b> exigen <span class="hl3">especificidad frente a los productos de degradación relevantes</span>, con muestras enriquecidas, sometidas a estrés o envejecidas; de otro modo el método confundiría el principio activo con aquello en lo que se descompone.</div>
+</div>
+</div>
+<div class="card c-cyan full">
+<div class="card-header">🔬 Nomenclatura del ciclo de vida: desarrollo del método (ICH Q14)</div>
+<div class="card-body">
+      La Q14 ordena y nombra el desarrollo, complementa a la Q2 y traslada al laboratorio la lógica de calidad por diseño de la <b>ICH Q8</b>. Su nomenclatura forma una <b>cadena temporal</b>, y en ese orden se recorre.
+      <div class="kv"><span class="k">1 · ATP</span><span class="v"><b>Perfil Analítico Objetivo</b> (<i>Analytical Target Profile</i>): qué debe medir el método y con qué calidad —propósito previsto, atributos que deben medirse y características de desempeño con sus criterios—. Se fija <b>antes de elegir la técnica</b>; documentarlo es <span class="hl">opcional</span></span></div>
+<div class="kv"><span class="k">2 · Elección de técnica</span><span class="v">varias pueden satisfacer un mismo perfil; el ATP permite sustituir una por otra sin cambiar el objetivo de la medida</span></div>
+<div class="kv"><span class="k">3 · Desarrollo</span><span class="v">enfoque mínimo o ampliado, combinables entre sí</span></div>
+<div class="kv"><span class="k">4 · Validación</span><span class="v">criterios derivados del propio ATP, conforme a la <b>Q2(R2)</b></span></div>
+<div class="kv"><span class="k">5 · PAR y MODR</span><span class="v">márgenes probados de aptitud</span></div>
+<div class="kv"><span class="k">6 · Condiciones establecidas</span><span class="v">qué cambios hay que notificar, en línea con la <b>ICH Q12</b></span></div>
+<div class="duo">
+<div class="duo-box"><h4>Enfoque mínimo</h4>Lo imprescindible: identificar los atributos que medir; elegir técnica y equipo; estudiar especificidad, exactitud y precisión en el rango notificable y robustez; documentar el método con su estrategia de control. Las condiciones establecidas tienden a ser numerosas y los parámetros quedan fijados</div>
+<div class="duo-box"><h4>Enfoque ampliado</h4>Añade estudio sistemático: análisis de riesgos y experimentos, a menudo multivariantes, para identificar qué parámetros influyen en el resultado y en qué márgenes sigue siendo fiable. Permite un conjunto de condiciones establecidas más ajustado y mayor margen de maniobra</div>
+</div>
+<div class="kv"><span class="k">PAR</span><span class="v"><i>proven acceptable range</i>, rango aceptable probado: margen de <b>un</b> parámetro, con los demás fijos, en que se siguen cumpliendo los criterios de desempeño</span></div>
+<div class="kv"><span class="k">MODR</span><span class="v"><i>method operable design region</i>, región operativa de diseño: combinación de rangos de <b>dos o más</b> parámetros dentro de la cual queda asegurada la calidad del resultado</span></div>
+<div class="kv"><span class="k">Condiciones establecidas (EC)</span><span class="v">elementos del método <b>jurídicamente vinculantes</b>; cambiarlos obliga a presentar una <b>variación</b> a la autoridad</span></div>
+<div class="mnem"><b>Utilidad regulatoria:</b> moverse dentro de un PAR o una MODR ya aprobados <span class="hl">no exige notificar el cambio</span>, lo que da flexibilidad para ajustar el método sin reabrir el expediente; tocar una condición establecida, sí.</div>
+<div class="mnem"><b>Mnemotécnico:</b> «<b>A</b>ntes de <b>P</b>robar <b>M</b>árgenes, <b>E</b>stablece condiciones» (ATP → PAR → MODR → EC). Y para no confundir los márgenes: <b>PAR</b> es una recta, un parámetro; <b>MODR</b> es una región, varios parámetros combinados.</div>
+</div>
+</div>
+<div class="section-divider">3 · Normas de referencia (uso humano y veterinario)</div>
+<div class="card c-green">
+<div class="card-header">⚖️ Legislación vinculante</div>
+<div class="card-body">
+<div class="kv"><span class="k">España</span><span class="v"><b>Real Decreto Legislativo 1/2015</b>, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios</span></div>
+<div class="kv"><span class="k">Unión Europea</span><span class="v"><b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos de uso humano, y <b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios</span></div>
+<div class="kv"><span class="k">Efecto común</span><span class="v">mantienen el <span class="hl">carácter obligatorio de las monografías de la Farmacopea Europea</span></span></div>
+<div class="mnem"><b>Veterinario en España:</b> ningún medicamento elaborado industrialmente puede comercializarse sin autorización previa de la <b>Agencia Española de Medicamentos y Productos Sanitarios</b> e inscripción en el <b>Registro de Medicamentos</b>.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📕 Farmacopeas: los métodos oficiales</div>
+<div class="card-body">
+<div class="kv"><span class="k">Farmacopea Europea</span><span class="v">sus métodos se consideran validados durante la elaboración de la monografía; el usuario practica <span class="hl3">verificación</span></span></div>
+<div class="kv"><span class="k">Real Farmacopea Española</span><span class="v">establece la calidad de principios activos y excipientes de medicamentos de uso humano y veterinarios; sus especificaciones son <b>exigencias mínimas de obligado cumplimiento</b></span></div>
+<div class="mnem"><b>Ambas son comunes</b> a uso humano y veterinario: el sistema de normas de referencia es el mismo y solo se desdobla en las guías técnicas.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🌍 Guías y directrices por sector</div>
+<div class="card-body">
+<div class="kv"><span class="k">Uso humano (ICH)</span><span class="v"><b>Q2(R2)</b> validación · <b>Q14</b> desarrollo · <b>ICH Q6A</b> y <b>Q6B</b> especificaciones · <b>M4Q</b> formato del expediente</span></div>
+<div class="kv"><span class="k">Uso veterinario (VICH)</span><span class="v"><b>VICH GL1</b> y <b>GL2</b> validación · <b>VICH GL49</b> métodos de residuos</span></div>
+<p>Consejo Internacional para la Armonización (ICH) y Cooperación Internacional para la Armonización de los Requisitos Técnicos para el Registro de Medicamentos Veterinarios (VICH). La obligación de validar deriva de la ley; el <i>cómo</i> técnico lo fijan las guías adoptadas en la Unión Europea por la <b>Agencia Europea de Medicamentos</b>.</p>
+</div>
+</div>
+<div class="card c-purple full">
+<div class="card-header">🏁 Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Validar</b> es demostrar que el método es adecuado para su fin: de ahí la fiabilidad del control de calidad.</li>
+<li><b>Q2(R2)</b>: características de desempeño y exigencias por tipo de ensayo; la linealidad se integra en el rango.</li>
+<li><b>Q14</b>: cadena ATP → técnica → desarrollo → validación → PAR y MODR → condiciones establecidas.</li>
+<li><b>Normas de referencia</b> comunes a uso humano y veterinario: ley, farmacopeas y guías ICH o VICH según el sector.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 48 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: ICH Q2(R2), Q14, Q6A, Q6B, M4Q, Q8 y Q12 · VICH GL1, GL2 y GL49 · Real Decreto Legislativo 1/2015 · Directiva 2001/83/CE · Reglamento (UE) 2019/6 · Farmacopea Europea y Real Farmacopea Española.</p>
+</body></html>

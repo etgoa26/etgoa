@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 70 — Esquema Visual (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+</style>
+</head>
+<body>
+<h1>🧫 TEMA 70 — Estériles, esterilización y biológicos</h1>
+<p class="subtitle">Normas de correcta fabricación aplicables a la fabricación de medicamentos estériles de uso humano y veterinarios · Procesos de esterilización de medicamentos y principios activos · Normas de correcta fabricación de sustancias activas biológicas y medicamentos biológicos de uso humano</p>
+<div class="flow-bar">
+<span class="flow-step">Intro: marco (~4')</span><span class="flow-arrow">→</span>
+<span class="flow-step">I. Estériles: CCS + grados (~10')</span><span class="flow-arrow">→</span>
+<span class="flow-step">I. Terminal/aséptico + APS (~12')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II. Métodos esterilización (~12')</span><span class="flow-arrow">→</span>
+<span class="flow-step">II. Registro/paramétrica (~6')</span><span class="flow-arrow">→</span>
+<span class="flow-step">III. Biológicos: Anexo 2 (~14')</span>
+</div>
+<div style="text-align:center;margin:-8px 0 22px;">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_70.html" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;color:#1565c0;border:1.5px solid #1565c0;border-radius:20px;font-size:.82rem;font-weight:700;padding:7px 16px;" target="_blank">
+     🔍 Informe EJ1/EJ4 + modelo de respuesta</a>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · Marco normativo</div>
+<div class="card c-slate">
+<div class="card-header">⚖️ Marco normativo (por rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Vinculante humano</span><span class="v">Directiva 2001/83/CE · Directiva (UE) <span class="hl">2017/1572</span> (NCF de uso humano) · <span class="hl">RD 824/2010</span> de laboratorios farmacéuticos (mod. RD 258/2019)</span></div>
+<div class="kv"><span class="k">Vinculante veterinario</span><span class="v">Reglamento (UE) <span class="hl">2019/6</span> · Reglamento de Ejecución (UE) <span class="hl">2025/2091</span> (aplicable 16-jul-2026), con anexos propios de estériles, biológicos y origen vegetal</span></div>
+<div class="kv"><span class="k">Detalle técnico</span><span class="v">EudraLex Vol. 4: Parte I (NCF generales), <span class="hl2">Parte II</span> (principios activos), <span class="hl2">Anexo 1</span> (estériles), <span class="hl2">Anexo 2</span> (biológicos), Anexo 17 (liberación paramétrica)</span></div>
+<div class="kv"><span class="k">Guías</span><span class="v">Guía de esterilización de la <span class="hl3">EMA</span> (QWP/850374/2015) · ICH <span class="hl3">Q10</span> (sistema de calidad) · ICH <span class="hl3">Q9</span> (gestión de riesgos) · ICH <span class="hl3">Q5A</span> (seguridad viral) · Ph. Eur. 5.1.1 y 5.1.5</span></div>
+<div class="mnem"><b>Idea rectora:</b> la esterilidad y la calidad biológica se <b>construyen en el diseño y el control del proceso</b>, no se demuestran con el ensayo del producto acabado.</div>
+</div>
+</div>
+<div class="section-divider">I · NCF de medicamentos estériles (Anexo 1)</div>
+<div class="card c-blue">
+<div class="card-header">🛡️ Estrategia de Control de la Contaminación (CCS)</div>
+<div class="card-body">
+<p>Se implanta <b>en toda la instalación</b>: define los puntos críticos de control y evalúa la eficacia de los controles (diseño, técnicos, de procedimiento y de organización) y de las medidas de seguimiento.</p>
+<ul>
+<li>Gobernada por la <span class="hl">gestión de riesgos para la calidad (QRM)</span>, armonizada en ICH Q9; integrada en el sistema de calidad farmacéutico (ICH Q10).</li>
+<li>Se revisa activamente e impulsa la <b>mejora continua</b>; su efectividad entra en la revisión periódica por la dirección.</li>
+<li>Riesgos que gestiona: contaminación microbiana, por partículas y por <b>endotoxinas o pirógenos</b>.</li>
+</ul>
+<div class="mnem"><b>Orden de prelación:</b> diseño de instalaciones, equipos y procesos → procedimientos → monitorización. La monitorización <b>por sí sola no proporciona garantía de esterilidad</b>: solo demuestra que lo anterior funciona.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🌡️ Grados de sala — partículas ≥0,5 µm por m³</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Sala</th><th>En reposo</th><th>En funcionamiento</th></tr>
+<tr><td><b>Grado A</b></td><td>3.520</td><td>3.520</td></tr>
+<tr><td><b>Grado B</b></td><td>3.520</td><td>352.000</td></tr>
+<tr><td><b>Grado C</b></td><td>352.000</td><td>3.520.000</td></tr>
+<tr><td><b>Grado D</b></td><td>3.520.000</td><td>no predeterminado (lo fija el fabricante por análisis de riesgos)</td></tr>
+</table>
+<div class="mnem"><b>Grado A</b> = zona crítica (llenado, conexiones asépticas), con flujo unidireccional · <b>Grado B</b> = fondo del grado A en procesamiento aséptico. La clasificación <b>no depende de la vía</b>: alcanza por igual a la terminal y a la aséptica; lo que cambia es el grado exigido a cada operación.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🔀 Terminal frente a aséptico (grados de llenado)</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Esterilización terminal</h4>
+<p>Producto esterilizado <b>ya envasado</b> en su recipiente final.<br/>Componentes y materiales ≥ <span class="hl">grado D</span><br/>Llenado ≥ <span class="hl">grado C</span></p>
+<p style="margin-top:4px"><b>Vía preferente:</b> mayor garantía de esterilidad.</p>
+</div>
+<div class="duo-box"><h4>Procesamiento aséptico</h4>
+<p>Cada componente se esteriliza por separado y se ensambla y llena estéril, <b>sin paso posterior</b> corrector.<br/>Montaje de línea y llenado en <span class="hl2">grado A con fondo B</span></p>
+<p style="margin-top:4px">Solo si el producto no resiste la esterilización final.</p>
+</div>
+</div>
+<div class="mnem"><b>Lectura del dato:</b> la diferencia de grado (C en la terminal frente a A/B en la aséptica) traduce el distinto <b>margen de seguridad</b> de cada vía.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🧪 Simulación del proceso aséptico (APS o media fill)</div>
+<div class="card-body">
+<ul>
+<li><b>Qué es:</b> sustituye el producto por un <b>medio de cultivo nutritivo estéril</b> e imita lo más fielmente posible el proceso rutinario.</li>
+<li><b>Medio no selectivo:</b> capaz de hacer crecer un grupo designado de <span class="hl3">microorganismos de referencia</span>.</li>
+<li><b>Frecuencia:</b> inicial, <span class="hl">tres</span> simulaciones consecutivas satisfactorias; revalidación <span class="hl">dos veces al año</span> (aproximadamente cada seis meses) por proceso, línea de llenado y turno; cada operario, <span class="hl">al menos una APS satisfactoria al año</span>.</li>
+<li><b>Nº de unidades:</b> llena envases reales; normalmente entre 5.000 y <span class="hl2">10.000 unidades</span>, y en lotes pequeños (menos de 5.000) iguala al menos el tamaño del lote de producción.</li>
+<li><b>Fallo:</b> objetivo de crecimiento cero. Cualquier unidad contaminada la convierte en fallida → investigar la causa raíz, poner en cuarentena lo fabricado tras el fallo, revisar los registros desde la última APS satisfactoria y revalidar con tres APS consecutivas satisfactorias.</li>
+</ul>
+<div class="mnem"><b>Trampa de examen:</b> un medio selectivo para patógenos es <b>falso</b>; la APS debe demostrar que crecería <i>cualquier</i> contaminante.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐄 Estériles veterinarios</div>
+<div class="card-body">
+<p>El Reglamento de Ejecución (UE) <span class="hl">2025/2091</span> incorpora su <b>Anexo I</b>, sobre productos estériles y fabricación aséptica: mismos requisitos especiales frente a contaminación microbiana, por partículas y por endotoxinas, con la misma lógica de grados y control que el Anexo 1 humano.</p>
+<div class="mnem"><b>Clave:</b> el estándar técnico de los estériles es <b>común</b> a uso humano y veterinario.</div>
+</div>
+</div>
+<div class="full card c-slate">
+<div class="card-header">🧱 Las capas de la CCS y la prueba de su eficacia (llenado aséptico)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Capa</th><th>Medida concreta</th><th>Con qué se demuestra que es eficaz</th></tr>
+<tr><td><b>Diseño</b></td><td>Aislador o barrera de acceso restringido (RABS); flujo unidireccional en el grado A</td><td>Cualificación de sala y equipo de aire: integridad de filtros, volumen y velocidad de aire, diferencias de presión, visualización del flujo, recuperación</td></tr>
+<tr><td><b>Técnico</b></td><td>Aire filtrado; presión positiva de al menos 10 pascales entre salas de distinto grado; monitorización de partículas</td><td>Recualificación periódica: máximo 6 meses en grados A y B, 12 meses en grados C y D; también tras acciones correctoras y cambios significativos</td></tr>
+<tr><td><b>Procedimiento</b></td><td>Vestuario y esclusas; límite de intervenciones manuales; APS</td><td>El propio resultado de la APS: crecimiento cero</td></tr>
+<tr><td><b>Organización</b></td><td>Formación y cualificación; participación anual del operario en una APS</td><td>Niveles de alerta fijados desde la cualificación y revisados con los datos de tendencias</td></tr>
+<tr><td><b>Seguimiento</b></td><td>Programa integral de monitorización ambiental por evaluación de riesgos</td><td>Revisión periódica de esas evaluaciones y análisis de tendencias de la planta</td></tr>
+</table>
+<div class="mnem"><b>Cómo leerlo:</b> ninguna capa basta por sí sola; la CCS gana robustez al combinar <b>barreras independientes</b> y medir si cada una sigue funcionando (CAPA y mejora continua).</div>
+</div>
+</div>
+<div class="section-divider">II · Procesos de esterilización (guía EMA, Anexo 1 y Anexo 17)</div>
+<div class="card c-rose">
+<div class="card-header">🎯 Jerarquía de vías · SAL ≤ 10⁻⁶</div>
+<div class="card-body">
+<p><b>Ámbito de la guía de esterilización de la EMA:</b> producto terminado, sustancia activa, excipientes y envases primarios estériles.</p>
+<ul>
+<li><b>Preferencia:</b> esterilización terminal antes que filtración esterilizante o procesamiento aséptico, por ser letal y permitir <span class="hl">calcular, validar y controlar el SAL</span> con margen de seguridad.</li>
+<li><b>Objetivo:</b> nivel de garantía de esterilidad <span class="hl2">SAL ≤ 10⁻⁶</span> (probabilidad de unidad no estéril).</li>
+<li><b>Elección:</b> primer método viable del árbol de decisión, de mayor a menor letalidad.</li>
+</ul>
+<div class="mnem"><b>Consecuencia:</b> por ser validada y medible, la terminal es la <b>única vía</b> que admite liberación paramétrica.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">♨️ Métodos y condiciones de referencia (Ph. Eur. 5.1.1)</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Método y equipo</th><th>Condición de referencia</th></tr>
+<tr><td><b>Calor húmedo</b> · autoclave</td><td>Mínimo F₀ ≥ <span class="hl">8 min</span> y ≥110 °C · referencia <span class="hl">≥121 °C durante ≥15 min</span></td></tr>
+<tr><td><b>Calor seco</b> · horno o túnel</td><td>Referencia <span class="hl">≥160 °C durante ≥2 h</span> · por encima de 220 °C esteriliza y despirogena vidrio (reducción de 3 log de endotoxinas)</td></tr>
+<tr><td><b>Irradiación</b> · irradiador</td><td>Dosis absorbida de referencia <span class="hl">≥25 kGy</span> (termolábiles)</td></tr>
+<tr><td><b>Gas</b> · cámara de óxido de etileno</td><td>Último recurso, solo si no hay otro método; esteriliza superficies y exige aireación posterior</td></tr>
+<tr><td><b>Filtración</b> · filtro en línea</td><td>Poro nominal máximo <span class="hl">0,22 µm</span>; retira el microorganismo sin inactivarlo → <b>no es esterilización terminal</b> y va seguida de llenado aséptico</td></tr>
+</table>
+<div class="mnem"><b>Solo el calor seco despirogena:</b> vapor, irradiación, gas y filtración esterilizan, pero no destruyen las endotoxinas ya formadas, termorresistentes. Mnemotecnia <b>«8-121-15 / 160-2 / 25 / 0,22»</b>. Usar las condiciones de referencia exime de aportar los datos de validación del ciclo en el expediente de registro. <b>Terminal</b> = producto cerrado en su envase final, por calor húmedo, calor seco o radiación ionizante; el gas actúa sobre superficies.</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">📐 SAL y F₀: qué cuantifica cada uno</div>
+<div class="card-body">
+<div class="kv"><span class="k">SAL</span><span class="v">Probabilidad de que sobrevivan microorganismos en una unidad tras el proceso; <span class="hl2">10⁻⁶</span> = no más de una unidad no estéril por cada millón de unidades esterilizadas. Cuanto <b>menor</b> el número, más garantía.</span></div>
+<div class="kv"><span class="k">Valor D</span><span class="v">Tiempo para reducir la población a la décima parte (1 log); la muerte por calor sigue una cinética logarítmica, y por eso la letalidad es predecible.</span></div>
+<div class="kv"><span class="k">F₀</span><span class="v">Tiempo equivalente, <b>en minutos, a 121 °C</b> que el ciclo entrega, con valor z de <span class="hl">10 °C</span>; integra rampas de calentamiento y enfriamiento. Ph. Eur. 5.1.5 (conceptos F en la esterilización por calor), que para el calor seco usa el índice <b>F<sub>H</sub></b>.</span></div>
+<div class="mnem"><b>Cadena del razonamiento:</b> F₀ cuantifica la dosis letal → la dosis letal hace calculable el SAL → un SAL calculable es lo que hace preferente la esterilización terminal.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🔬 Filtros que retienen microorganismos (anexo común)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Esterilizante</span><span class="v">Hasta <span class="hl">0,22 µm</span>: filtrado estéril, llenado aséptico (Ph. Eur. 5.1.1, Anexo 1, guía EMA).</span></div>
+<div class="kv"><span class="k">Ensayo y recuento</span><span class="v">Membrana hasta <span class="hl">0,45 µm</span>: retiene bacterias para cultivarlas o contarlas (Ph. Eur. 2.6.1 esterilidad y 2.6.12 recuento microbiano).</span></div>
+<div class="kv"><span class="k">Nanofiltro vírico</span><span class="v"><span class="hl">15–20 nm</span>: retira virus por tamaño en hemoderivados (guía EMA de derivados del plasma).</span></div>
+<div class="mnem"><b>Mnemotecnia «22 esteriliza · 45 cuenta · 20 nm quita virus»</b>: la filtración tamiza y retiene; el poro fija el corte.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">📋 Registro y liberación paramétrica</div>
+<div class="card-body">
+<ul>
+<li><b>Registro de cada ciclo</b> de esterilización, con <span class="hl">identificador único</span>; su conformidad se revisa y aprueba en la certificación o liberación del lote.</li>
+<li><b>Liberación paramétrica</b> (Anexo 17): libera revisando los parámetros críticos del proceso en lugar del ensayo de esterilidad del producto acabado.</li>
+<li><b>Solo</b> para productos esterilizados <span class="hl2">en su envase final por calor húmedo, calor seco o radiación ionizante</span>.</li>
+<li>Nunca vale para la vía aséptica ni para el gas, y requiere <b>autorización previa de la autoridad</b>.</li>
+</ul>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">⚗️ Esterilización de principios activos</div>
+<div class="card-body">
+<p>La fabricación de principios activos sigue la <b>Parte II</b>, que en los estériles se aplica <b>solo hasta el punto inmediatamente anterior</b> a aquel en que se obtiene la sustancia activa ya estéril.</p>
+<div class="mnem"><b>Dónde cae la fase estéril:</b> la esterilización y el proceso aséptico quedan <b>fuera del ámbito de la Parte II</b> y se realizan conforme a los principios de la Parte I, incluido el Anexo 1: heredan la lógica de grados, APS y métodos.</div>
+</div>
+</div>
+<div class="section-divider">III · NCF de biológicos (Anexo 2)</div>
+<div class="card c-pink">
+<div class="card-header">🧬 «El proceso es el producto»</div>
+<div class="card-body">
+<p>La fabricación de sustancias activas biológicas emplea <b>cultivo de células o extracción de organismos vivos</b>, con <span class="hl2">variabilidad inherente</span>.</p>
+<ul>
+<li>Los principios de <b>gestión de riesgos</b> son particularmente importantes y los <b>controles en proceso</b> adquieren especial relevancia.</li>
+<li>Muchos productos no pueden esterilizarse → el control se desplaza a <b>toda la cadena</b>.</li>
+<li><b>Medicamento biológico</b> = principio activo biológico: se produce o extrae de una fuente biológica y su calidad exige <span class="hl">ensayos fisicoquímicos y biológicos junto con el proceso de producción y su control</span>.</li>
+<li><b>Ámbito del Anexo 2:</b> proteínas recombinantes, vacunas, hemoderivados… todo el rango de biológicos <span class="hl2">salvo las terapias avanzadas</span>, que tienen guía propia.</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🏦 Lotes de siembra y bancos de células</div>
+<div class="card-body">
+<ul>
+<li><b>Dos niveles:</b> banco maestro (MCB) y banco de trabajo (WCB); para virus, siembra vírica maestra (MVS) y de trabajo. Evitan la deriva por subcultivos.</li>
+<li><b>Qué guarda cada uno:</b> el banco de células conserva el sustrato celular; el lote de siembra, el agente que se propaga.</li>
+<li><b>Edad in vitro:</b> generaciones (duplicaciones o pases) acumuladas desde el banco maestro hasta la recogida del biorreactor de producción (ICH Q5D); el constructo de expresión, en ICH Q5B.</li>
+</ul>
+<div class="mnem"><b>Dato estrella:</b> el número de generaciones desde el banco o lote de siembra hasta la sustancia activa y el producto terminado <span class="hl3">es una especificación de la autorización</span> de comercialización o de ensayo clínico, no un parámetro libre.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🚶 Personal, instalaciones y multiproducto</div>
+<div class="card-body">
+<ul>
+<li><b>Circulación del personal:</b> no debe pasar de zonas con exposición a microorganismos vivos, organismos modificados genéticamente o toxinas a zonas de otros productos, productos inactivados u organismos distintos.</li>
+<li><b>Multiproducto:</b> <span class="hl">puede aceptarse</span> cuando forme parte de una estrategia de control eficaz frente a la contaminación cruzada (contención, sistemas cerrados, campañas) → no siempre exige instalaciones dedicadas.</li>
+<li><b>Monitorización ambiental:</b> se complementa con métodos para detectar microorganismos específicos <span class="hl2">cuando lo indique la gestión de riesgos</span>, no de forma incondicional.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🦠 Materiales de partida, trazabilidad y seguridad viral</div>
+<div class="card-body">
+<ul>
+<li><b>Procesar antes de resultados:</b> admisible, con la liberación del producto terminado <b>condicionada</b> a resultados satisfactorios.</li>
+<li><b>Antibióticos:</b> reducir la carga microbiana de células y tejidos vivos puede exigirlos en fases tempranas; evitarlos y, si son necesarios, justificarlos y <b>eliminarlos</b> en la fase que fije la autorización.</li>
+<li><b>Trazabilidad de donante humano:</b> completa desde los materiales de partida hasta la recepción en el punto de uso; registros conservados <span class="hl">30 años</span> tras la caducidad.</li>
+<li><b>Seguridad viral:</b> el material que no puede esterilizarse se procesa <b>asépticamente</b>; la validación de la eliminación o inactivación de virus sigue las directrices del Comité de Medicamentos de Uso Humano (CHMP).</li>
+</ul>
+</div>
+</div>
+<div class="full card c-indigo">
+<div class="card-header">🗺️ Dónde viven las NCF de biológicos: reparto y frontera del concepto</div>
+<div class="card-body">
+<p><b>El reparto.</b> El Anexo 2 <b>complementa</b> a la Parte I y a la Parte II, y qué manda depende de la <b>fase</b> y del <b>tipo</b> (Tabla 1 del Anexo 2): hasta el punto anterior a la obtención estéril de la sustancia activa, Parte II; las etapas posteriores del medicamento, Parte I; el Anexo 2 se superpone en toda la cadena. Su Parte A da orientación general y su Parte B, orientación específica por tipos de producto; el detalle exigido aumenta desde las etapas tempranas hasta las finales.</p>
+<div class="duo">
+<div class="duo-box"><h4>Biotecnología (cultivo celular)</h4>
+<p>Células u organismos creados o modificados por ADN recombinante o hibridoma → proteínas y polipéptidos de elevado peso molecular.<br/><b>Sí</b> es medicamento biológico · banco patrón y de trabajo (dos niveles) · <span class="hl">mayor grado de control</span>.</p>
+</div>
+<div class="duo-box"><h4>Fermentación clásica</h4>
+<p>Microorganismos naturales o modificados por métodos convencionales → antibióticos, aminoácidos, vitaminas, hidratos de carbono.<br/><b>No</b> es medicamento biológico · un solo nivel de banco · va por la <span class="hl2">Parte II</span>, no por el Anexo 2.</p>
+</div>
+</div>
+<div class="mnem"><b>La frontera no la fija la técnica, sino la caracterizabilidad:</b> una molécula pequeña de estructura definida se caracteriza por fisicoquímica aunque proceda de una fermentación; el biológico necesita ensayos fisicoquímicos y biológicos junto con el proceso de producción y su control.</div>
+</div>
+</div>
+<div class="full card c-rose">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>Esterilidad y calidad biológica = <b>diseño y control del proceso</b>, no ensayo final.</li>
+<li><b>Estériles:</b> CCS · grados A, B, C y D · terminal (C y D) frente a aséptico (A con fondo B) · APS dos veces al año.</li>
+<li><b>Esterilización:</b> terminal preferente · SAL ≤ 10⁻⁶ · vapor 121 °C y 15 min, seco 160 °C y 2 h, 25 kGy, 0,22 µm · paramétrica solo en terminal.</li>
+<li><b>Biológicos:</b> el proceso es el producto · bancos de dos niveles · generaciones como especificación · multiproducto posible · trazabilidad de donante 30 años · terapias avanzadas fuera del Anexo 2.</li>
+<li>Marco <b>común a uso humano y veterinario</b>.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 70 — ETGOA · Tercer Ejercicio (desarrollo escrito) · Esquema de repaso visual. Fuentes: EudraLex Vol. 4, Parte I, Parte II, Anexo 1 (estériles, rev. 2022), Anexo 2 (biológicos) y Anexo 17; guía de esterilización de la EMA (QWP/850374/2015); Ph. Eur. 5.1.1 y 5.1.5; ICH Q5A, Q5B, Q5D, Q9 y Q10; Directiva 2001/83/CE; Directiva (UE) 2017/1572; RD 824/2010; Reglamento (UE) 2019/6; Reglamento de Ejecución (UE) 2025/2091.</p>
+</body>
+</html>

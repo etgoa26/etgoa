@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Esquema — Tema 11</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style></head>
+<body>
+<h1>🇪🇺 Tema 11 · La Agencia Europea de Medicamentos</h1>
+<div class="subtitle">Base jurídica, estructura y funciones · Coordinación con las autoridades de los Estados miembros · Bases de datos de la Agencia Europea de Medicamentos · Comités y grupos de trabajo de la Comisión Europea relacionados con medicamentos</div>
+<div class="flow-bar">
+<div class="flow-step">Introducción · base jurídica (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">1 · Estructura y funciones (12')</div><div class="flow-arrow">→</div>
+<div class="flow-step">2 · Comités científicos (16')</div><div class="flow-arrow">→</div>
+<div class="flow-step">3 · Coordinación con los Estados (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">4 · Bases de datos (8')</div><div class="flow-arrow">→</div>
+<div class="flow-step">5 · Comités de la Comisión y conclusión (8')</div>
+</div>
+<div class="grid">
+<div class="section-divider">Introducción · concepto y base jurídica</div>
+<div class="card c-blue">
+<div class="card-header">🏛️ Qué es la Agencia</div>
+<div class="card-body">
+<p>La regulación de los medicamentos en la <b>Unión Europea</b> descansa en un <b>sistema en red</b> formado por las instituciones europeas, las agencias nacionales y, como pieza central de coordinación científica, la <b>Agencia Europea de Medicamentos</b> (EMA, <i>European Medicines Agency</i>).</p>
+<ul>
+<li><b>Naturaleza:</b> agencia descentralizada de la Unión, con personalidad jurídica propia.</li>
+<li><b>Sede:</b> Ámsterdam (Países Bajos).</li>
+<li><b>Cometido:</b> coordinar los recursos científicos que los Estados miembros ponen a su disposición para la <span class="hl">evaluación</span>, el <span class="hl">control</span> y la <span class="hl">farmacovigilancia</span> de los medicamentos de uso humano y veterinario.</li>
+</ul>
+<div class="mnem"><b>Idea eje:</b> la Agencia <b>dictamina</b> —el dictamen es científico—; la <b>Comisión decide</b> —la decisión es jurídicamente vinculante para todos los Estados miembros—.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">⚖️ Base jurídica, por rangos</div>
+<div class="card-body">
+<div class="kv"><div class="k">Norma matriz</div><div class="v"><b>Reglamento (CE) 726/2004</b>, por el que se establecen procedimientos comunitarios para la autorización y el control de los medicamentos de uso humano y veterinario y por el que se crea la Agencia Europea de Medicamentos</div></div>
+<div class="kv"><div class="k">Veterinario</div><div class="v"><b>Reglamento (UE) 2019/6</b>, sobre medicamentos veterinarios: crea el comité veterinario en la Agencia</div></div>
+<div class="kv"><div class="k">Crisis</div><div class="v"><b>Reglamento (UE) 2022/123</b>: refuerza el papel de la Agencia en la preparación y gestión de crisis y crea en su seno el <b>Grupo Director Ejecutivo sobre Escasez y Seguridad de los Medicamentos</b> y el <b>Grupo de Trabajo sobre Emergencias</b></div></div>
+<p>Normas sectoriales en que se apoyan los comités especializados: <b>Reglamento (CE) 141/2000</b> (huérfanos), <b>Reglamento (CE) 1901/2006</b> (pediátricos), <b>Reglamento (CE) 1394/2007</b> (terapias avanzadas) y <b>Directiva 2001/83/CE</b>, código comunitario sobre medicamentos para uso humano (base del comité de plantas).</p>
+</div>
+</div>
+<div class="section-divider">1 · Estructura y funciones</div>
+<div class="card c-teal">
+<div class="card-header">🏢 Órganos de gobierno</div>
+<div class="card-body">
+<div class="kv"><div class="k">Director Ejecutivo</div><div class="v">representante legal y responsable de la gestión diaria; lo nombra el Consejo de Administración a propuesta de la Comisión, por <span class="hl">cinco años</span> renovable una vez, tras comparecer ante el Parlamento Europeo; prepara el proyecto de programa de trabajo anual y el de informe de actividades</div></div>
+<div class="kv"><div class="k">Consejo de Administración</div><div class="v">un representante por Estado miembro, dos de la Comisión y dos del Parlamento Europeo, más dos de organizaciones de pacientes, uno de médicos y uno de veterinarios; mandato de <span class="hl">tres años</span> renovable; elige a su Presidente por tres años renovable una vez y decide por <span class="hl">dos tercios</span>; aprueba presupuesto, programa de trabajo e informe anual y nombra al Director Ejecutivo</div></div>
+<div class="kv"><div class="k">Secretaría</div><div class="v">apoyo técnico, científico y administrativo a los comités y al Grupo de Coordinación, y coordinación entre ellos</div></div>
+<div class="mnem"><b>Cifras de gobierno:</b> Director <b>5</b> años · Consejo decide por <b>2/3</b> · mandatos de <b>3</b> años en el Consejo y en los comités.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">⚙️ Cometido de la Agencia</div>
+<div class="card-body">
+<ul>
+<li><b>Asesoramiento científico:</b> prestar a la Unión y a los Estados miembros el mejor asesoramiento posible sobre calidad, seguridad y eficacia.</li>
+<li><b>Evaluación coordinada:</b> coordinar la evaluación científica de los medicamentos.</li>
+<li><b>Reacciones adversas:</b> garantizar una base de datos de reacciones adversas.</li>
+<li><b>Control del cumplimiento:</b> coordinar el de las buenas prácticas de fabricación, de laboratorio y clínicas, y el de la farmacovigilancia.</li>
+<li><b>Registro:</b> llevar el de las autorizaciones concedidas.</li>
+</ul>
+<div class="mnem"><b>Dos planos que no se confunden:</b> la Agencia <b>no autoriza</b>; sus comités emiten <b>dictámenes científicos</b> y la <b>Comisión Europea</b> adopta la decisión de autorización en el procedimiento centralizado, mediante actos de ejecución, en <span class="hl2">quince días</span> tras el dictamen del Comité Permanente de Medicamentos de Uso Humano.</div>
+</div>
+</div>
+<div class="section-divider">2 · Los siete comités científicos</div>
+<div class="card c-purple">
+<div class="card-header">🧬 Panorámica y regla general</div>
+<div class="card-body">
+<p>Los comités científicos emiten los dictámenes en que se fundan las decisiones de la Comisión. La Agencia cuenta con <span class="hl">siete</span>, cada uno especializado en un ámbito.</p>
+<ul>
+<li><b>Composición tipo:</b> un miembro con suplente por Estado miembro, elegidos por su experiencia en evaluación.</li>
+<li><b>Expertos:</b> los miembros pueden acompañarse de ellos.</li>
+<li><b>Independencia:</b> sus miembros carecen de intereses económicos en la industria farmacéutica.</li>
+</ul>
+<div class="mnem"><b>Los siete:</b> CHMP, CVMP y PRAC —humano, veterinario y seguridad— más COMP, CAT, PDCO y HMPC.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">👤 Medicamentos de uso humano (CHMP)</div>
+<div class="card-body">
+<p>Comité <b>principal</b>: evalúa las solicitudes de autorización por procedimiento centralizado, sus variaciones, suspensiones y retiradas, y actúa como instancia de <span class="hl">arbitraje</span> en los desacuerdos de interés comunitario.</p>
+<div class="kv"><div class="k">Composición</div><div class="v">un titular y un suplente por Estado miembro, nombrados por tres años renovable, con hasta <span class="hl">cinco</span> miembros cooptados por su competencia científica</div></div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🐄 Medicamentos veterinarios (CVMP)</div>
+<div class="card-body">
+<p>Homólogo veterinario, creado dentro de la Agencia por el <b>Reglamento (UE) 2019/6</b>. Crea un <b>grupo de trabajo permanente de farmacovigilancia veterinaria</b>.</p>
+<div class="kv"><div class="k">Composición</div><div class="v">un miembro y un suplente por Estado miembro, tres años renovable, y hasta cinco cooptados</div></div>
+<div class="mnem"><b>Sin comité veterinario de farmacovigilancia:</b> el propio <b>CVMP</b> asume esa función, a diferencia del ámbito humano.</div>
+</div>
+</div>
+<div class="card c-rose">
+<div class="card-header">⚠️ Evaluación de Riesgos en Farmacovigilancia (PRAC)</div>
+<div class="card-body">
+<p>Evalúa la <b>seguridad</b> de los medicamentos de uso humano. Su composición es singular:</p>
+<ul>
+<li>un miembro y un suplente por Estado miembro;</li>
+<li><span class="hl">seis</span> miembros nombrados por la Comisión, con conocimientos en farmacología clínica y farmacoepidemiología;</li>
+<li>un miembro y un suplente de los profesionales de la salud;</li>
+<li>otros dos de las organizaciones de pacientes.</li>
+</ul>
+<p>Mandato de <b>tres años</b> prorrogable una vez. Su ámbito abarca la detección, evaluación, minimización y comunicación del riesgo de reacciones adversas, los estudios de seguridad posautorización y las auditorías de farmacovigilancia.</p>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🌐 Medicamentos Huérfanos (COMP)</div>
+<div class="card-body">
+<p>Examina las solicitudes de <b>declaración</b> de medicamento huérfano, propia de las enfermedades raras. No autoriza.</p>
+<div class="kv"><div class="k">Composición</div><div class="v">un miembro por Estado miembro, tres nombrados por la Comisión en representación de las asociaciones de pacientes y tres nombrados por la Comisión previa recomendación de la Agencia</div></div>
+<div class="mnem"><b>Plazos de la declaración:</b> dictamen del Comité en <span class="hl2">90 días</span> desde la solicitud válida y decisión de la Comisión en <span class="hl2">30 días</span> desde la recepción del dictamen.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🧫 Terapias Avanzadas (CAT)</div>
+<div class="card-body">
+<p>Evalúa los medicamentos de terapia avanzada: terapia génica, terapia celular e ingeniería tisular. Elabora un <b>proyecto de dictamen que aprueba definitivamente el CHMP</b>.</p>
+<div class="kv"><div class="k">Composición</div><div class="v">cinco miembros del CHMP, un miembro por cada Estado miembro no representado por aquellos, dos de la Comisión para médicos y personal hospitalario y dos para las asociaciones de pacientes</div></div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">👶 Comité Pediátrico (PDCO)</div>
+<div class="card-body">
+<p>Evalúa y aprueba los <b>Planes de Investigación Pediátrica</b>, requisito previo de determinadas autorizaciones.</p>
+<div class="kv"><div class="k">Composición</div><div class="v">cinco miembros del CHMP, un miembro por cada Estado miembro no representado, tres nombrados por la Comisión en representación de los profesionales de la salud y tres en representación de las asociaciones de pacientes</div></div>
+<div class="mnem"><b>Patrón común de CAT y PDCO:</b> arrancan con <b>cinco miembros del CHMP</b> más uno por Estado miembro no representado, y se separan en los representantes externos —<b>dos</b> pares en el CAT, <b>tres</b> en el PDCO—.</div>
+</div>
+</div>
+<div class="card c-slate">
+<div class="card-header">🌿 Medicamentos a base de Plantas (HMPC)</div>
+<div class="card-body">
+<p>Armoniza la evaluación de los medicamentos a base de plantas. Creado por la <b>Directiva 2001/83/CE</b> como parte de la Agencia.</p>
+<ul>
+<li><b>Monografías comunitarias</b> de plantas medicinales;</li>
+<li><b>lista</b> de sustancias y preparados vegetales.</li>
+</ul>
+<p>Ambas simplifican el registro nacional de uso tradicional. Composición: un miembro y un suplente por Estado miembro, tres años renovable, y hasta cinco cooptados.</p>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">📊 Composición comparada de los siete comités</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Comité</th><th>Miembros por Estado miembro</th><th>Miembros adicionales o externos</th><th>Mandato</th><th>Base jurídica</th></tr>
+<tr><td><b>CHMP</b> · uso humano</td><td><b>1</b> por Estado (con suplente)</td><td>hasta <b>5</b> cooptados por competencia científica</td><td>3 años renovable</td><td>Reglamento (CE) 726/2004</td></tr>
+<tr><td><b>CVMP</b> · veterinarios</td><td><b>1</b> por Estado (con suplente)</td><td>hasta <b>5</b> cooptados</td><td>3 años renovable</td><td>Reglamento (UE) 2019/6</td></tr>
+<tr><td><b>PRAC</b> · riesgos en farmacovigilancia</td><td><b>1</b> por Estado (con suplente)</td><td><b>6</b> de la Comisión (farmacología clínica y farmacoepidemiología) + 1 de profesionales de la salud + 2 de pacientes</td><td>3 años prorrogable una vez</td><td>Reglamento (CE) 726/2004</td></tr>
+<tr><td><b>COMP</b> · huérfanos</td><td><b>1</b> por Estado</td><td>3 de la Comisión (asociaciones de pacientes) + 3 de la Comisión previa recomendación de la Agencia</td><td>3 años renovable</td><td>Reglamento (CE) 141/2000</td></tr>
+<tr><td><b>CAT</b> · terapias avanzadas</td><td><b>5 del CHMP</b> + 1 por Estado no representado</td><td>2 de la Comisión (médicos y personal hospitalario) + 2 de pacientes</td><td>3 años renovable</td><td>Reglamento (CE) 1394/2007</td></tr>
+<tr><td><b>PDCO</b> · pediátrico</td><td><b>5 del CHMP</b> + 1 por Estado no representado</td><td>3 de la Comisión (profesionales de la salud) + 3 de pacientes</td><td>3 años renovable</td><td>Reglamento (CE) 1901/2006</td></tr>
+<tr><td><b>HMPC</b> · plantas</td><td><b>1</b> por Estado (con suplente)</td><td>hasta <b>5</b> cooptados</td><td>3 años renovable</td><td>Directiva 2001/83/CE</td></tr>
+</table>
+<div class="mnem"><b>Cómo se lee la tabla:</b> CHMP, CVMP y HMPC comparten el molde «uno por Estado más cinco cooptados»; el PRAC le añade sus <b>seis</b> de la Comisión; el COMP prescinde de los cooptados; CAT y PDCO parten de <b>cinco miembros del CHMP</b> y completan con los Estados no representados.</div>
+</div>
+</div>
+<div class="section-divider">3 · Coordinación con las autoridades de los Estados miembros</div>
+<div class="card c-teal">
+<div class="card-header">🕸️ Red Europea de Regulación de Medicamentos</div>
+<div class="card-body">
+<p>La Agencia integra la <b>Red Europea de Regulación de Medicamentos</b> (<i>European Medicines Regulatory Network</i>), formada por ella misma, la <b>Comisión Europea</b> y las <b>agencias nacionales competentes</b>; en España, la <b>Agencia Española de Medicamentos y Productos Sanitarios</b> (AEMPS).</p>
+<ul>
+<li><b>Función de la red:</b> poner en común recursos y experiencia científica para evitar duplicidades y armonizar los estándares en el Espacio Económico Europeo.</li>
+<li><b>Coordinación estructural:</b> los miembros de los comités representan a las autoridades nacionales competentes y velan por la coordinación entre las tareas de la Agencia y el trabajo de esas autoridades.</li>
+<li><b>Base de la evaluación:</b> la científica se apoya en los recursos de las agencias nacionales.</li>
+</ul>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🤝 Jefes de Agencias y Grupos de Coordinación</div>
+<div class="card-body">
+<div class="kv"><div class="k">Jefes de Agencias</div><div class="v"><b>Jefes de Agencias de Medicamentos</b> (<i>Heads of Medicines Agencies</i>): foro que define la estrategia conjunta y reparte las tareas de evaluación e inspección</div></div>
+<div class="kv"><div class="k">CMDh y CMDv</div><div class="v">Grupos de Coordinación de los procedimientos de reconocimiento mutuo y descentralizado, humano y veterinario; son <b>foros intergubernamentales</b> de los Estados miembros a los que la secretaría de la Agencia presta apoyo</div></div>
+<div class="mnem"><b>Los Grupos de Coordinación quedan fuera de los comités de la Agencia.</b> Surgido un desacuerdo en reconocimiento mutuo o en descentralizado, el grupo intenta el acuerdo y, de no lograrlo, la cuestión se remite en <b>arbitraje</b> al CHMP o al CVMP.</div>
+</div>
+</div>
+<div class="section-divider">4 · Bases de datos de la Agencia</div>
+<div class="card c-blue">
+<div class="card-header">📊 Las cuatro grandes plataformas</div>
+<div class="card-body">
+<div class="kv"><div class="k">EudraVigilance</div><div class="v">base europea de <b>reacciones adversas</b>; la Agencia garantiza la recogida y difusión de la información sobre sospechas mediante una base que todos los Estados miembros consultan de forma permanente, y sobre ella el <b>PRAC</b> detecta señales de seguridad</div></div>
+<div class="kv"><div class="k">Artículo 57</div><div class="v">base de todos los medicamentos autorizados en la Unión; la Agencia mantiene una base de medicamentos de uso humano <b>accesible al público</b>, gestionada con independencia de las empresas farmacéuticas</div></div>
+<div class="kv"><div class="k">EudraGMDP</div><div class="v">autorizaciones de <b>fabricación e importación</b> y de <b>distribución al por mayor</b>, certificados de cumplimiento de las <b>Normas de Correcta Fabricación</b> y de las <b>Buenas Prácticas de Distribución</b>, y registro de fabricantes e importadores de principios activos; verifica la cadena de suministro legal</div></div>
+<div class="kv"><div class="k">CTIS</div><div class="v">portal único de la Unión para la presentación de datos de <b>ensayos clínicos</b>, previsto por el <b>Reglamento (UE) 536/2014</b> sobre ensayos clínicos, con una base de datos de la Unión gestionada por la Agencia que identifica cada ensayo con un número único</div></div>
+<div class="mnem"><b>Calendario del CTIS:</b> el Reglamento se aplica a los seis meses del aviso de plena funcionalidad, con régimen transitorio de hasta <b>tres años</b> para los ensayos iniciados bajo la Directiva anterior; el sistema es obligatorio para todos los ensayos desde el <b>31 de enero de 2025</b>.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🔑 Datos maestros y base veterinaria</div>
+<div class="card-body">
+<p>El sistema <b>SPOR</b> gestiona los <b>datos maestros</b> del sistema regulatorio para la identificación unívoca de medicamentos, en cuatro dominios:</p>
+<ul>
+<li>sustancias;</li>
+<li>productos;</li>
+<li>organizaciones;</li>
+<li>datos de referencia.</li>
+</ul>
+<p>En el ámbito veterinario existe además la <b>base de datos de productos</b> (<i>Union Product Database</i>) del <b>Reglamento (UE) 2019/6</b>.</p>
+</div>
+</div>
+<div class="section-divider">5 · Comités y grupos de trabajo de la Comisión Europea</div>
+<div class="card c-slate">
+<div class="card-header">🏛️ Comité Permanente y comitología</div>
+<div class="card-body">
+<p>El <b>Comité Permanente de Medicamentos de Uso Humano</b>, y su homólogo veterinario, asiste a la Comisión. Fue creado en virtud de la <b>Directiva 2001/83/CE</b> y es un comité en el sentido del <b>Reglamento (UE) 182/2011</b>.</p>
+<div class="mnem"><b>Comitología:</b> conjunto de modalidades de control por los Estados miembros del ejercicio de las competencias de ejecución de la Comisión, ejercidas con la asistencia de comités de representantes de los Estados miembros. A través de ese comité la Comisión adopta las decisiones de autorización por actos de ejecución.</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📄 Grupo Farmacéutico y grupos de trabajo</div>
+<div class="card-body">
+<div class="kv"><div class="k">Grupo Farmacéutico</div><div class="v"><i>Pharmaceutical Committee</i>: grupo <b>consultivo de la Comisión</b>, integrado por representantes de los Estados miembros, que asesora sobre cuestiones estratégicas de política farmacéutica</div></div>
+<div class="kv"><div class="k">Grupos de trabajo</div><div class="v"><i>Working Parties</i>: grupos de expertos que los propios <b>comités científicos</b> están facultados para crear, permanentes o temporales, para apoyo técnico especializado —biológicos, calidad, seguridad, farmacocinética— y para preparar propuestas de guías científicas</div></div>
+<div class="kv"><div class="k">Emergencias</div><div class="v"><b>Grupo de Trabajo sobre Emergencias</b>, creado por el <b>Reglamento (UE) 2022/123</b> dentro de la Agencia, que se activa ante emergencias de salud pública</div></div>
+<div class="mnem"><b>Deslinde que se pregunta:</b> el <b>Grupo Farmacéutico</b> pertenece a la <b>Comisión</b>; el <b>Grupo de Trabajo sobre Emergencias</b> vive dentro de la <b>Agencia</b>.</div>
+</div>
+</div>
+<div class="card full c-purple">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li>La Agencia es el <b>eje científico</b> del sistema europeo: dictamina, y la Comisión decide por acto de ejecución.</li>
+<li><b>Siete comités científicos</b>: CHMP, CVMP y PRAC, más COMP, CAT, PDCO y HMPC.</li>
+<li>Funciona <b>en red</b> con las agencias nacionales; los Grupos de Coordinación son foros de los Estados miembros.</li>
+<li>Bases interconectadas: EudraVigilance, artículo 57, EudraGMDP, CTIS y SPOR.</li>
+<li>El <b>Reglamento (UE) 2022/123</b> reforzó su papel en crisis y escasez.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">ETGOA · Tema 11 · Tercer ejercicio (desarrollo) · Esquema de repaso visual, ~60 min. Normativa: Reglamento (CE) 726/2004 · Reglamento (UE) 2019/6 · Reglamento (UE) 2022/123 · Reglamento (CE) 141/2000 · Reglamento (CE) 1901/2006 · Reglamento (CE) 1394/2007 · Reglamento (UE) 536/2014 · Reglamento (UE) 182/2011 · Directiva 2001/83/CE.</p>
+</body></html>

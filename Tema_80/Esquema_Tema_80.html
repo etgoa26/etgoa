@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 80 — Esquema Visual (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+  .pill-row { display:flex; gap:4px; flex-wrap:wrap; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+</style>
+</head>
+<body>
+<h1>🩺 Tema 80 — Producto sanitario y PSDIV: concepto, cualificación, clasificación y fronteras</h1>
+<p class="subtitle">Concepto de producto sanitario y de producto sanitario para diagnóstico in vitro · Criterios de cualificación y reglas de clasificación · Las fronteras entre productos sanitarios, medicamentos y otros productos · Directrices y manuales europeos</p>
+<div class="flow-bar">
+<span class="flow-step">Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Concepto PS y PSDIV · 13'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Cualificación + clasificación · 20'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Fronteras · 12'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Directrices europeas · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_80.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card full c-slate">
+<div class="card-header">⚖️ Marco normativo (de mayor a menor rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Unión Europea</span><span class="v"><span class="hl">Reglamento (UE) 2017/745, sobre los productos sanitarios (MDR)</span>  |  <span class="hl">Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico in vitro (IVDR)</span> — aplicación directa</span></div>
+<div class="kv"><span class="k">España</span><span class="v"><span class="hl2">Real Decreto 192/2023</span> (productos sanitarios) · <span class="hl2">Real Decreto 942/2025</span> (PSDIV, deroga el Real Decreto 1662/2000) — autoridad competente: <b>Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)</b></span></div>
+<div class="kv"><span class="k">Guías europeas</span><span class="v">Guías del <b>Grupo de Coordinación de Productos Sanitarios (MDCG)</b> · <b>Manual europeo de fronteras y clasificación</b></span></div>
+<div class="mnem"><b>Regla de oro:</b> la <b>obligación</b> nace de los dos Reglamentos de la Unión; el <b>criterio interpretativo</b> lo fijan las guías del MDCG, no vinculantes.</div>
+</div>
+</div>
+<div class="section-divider">I · Concepto de PS y de PSDIV</div>
+<div class="card c-blue">
+<div class="card-header">🩺 Producto sanitario (MDR)</div>
+<div class="card-body">
+      Instrumento, equipo, programa informático, implante, reactivo o material destinado por el fabricante a una <b>finalidad médica específica</b>:
+      <ul>
+<li>diagnóstico, prevención, seguimiento, predicción, pronóstico, tratamiento o alivio de una <b>enfermedad</b>;</li>
+<li>diagnóstico, seguimiento, tratamiento, alivio o compensación de una <b>lesión</b> o <b>discapacidad</b>;</li>
+<li>investigación, sustitución o modificación de la <b>anatomía</b> o de un proceso fisiológico o patológico;</li>
+<li>obtención de información mediante el <b>examen in vitro</b> de muestras.</li>
+</ul>
+<div class="mnem"><b>Criterio negativo (FIM):</b> no ejerce su acción principal por mecanismos <span class="hl2">farmacológico, inmunológico ni metabólico</span>, aunque estos puedan contribuir. Acción principal FIM → <b>medicamento</b>.</div>
+<div style="margin-top:6px">Asimilados: productos de <span class="hl">control o apoyo a la concepción</span> y de <span class="hl">limpieza, desinfección o esterilización</span> de productos sanitarios.</div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🧪 PSDIV (IVDR)</div>
+<div class="card-body">
+      Reactivo, calibrador, material de control, kit, instrumento o programa informático para el <b>examen <i>in vitro</i> de muestras</b> del cuerpo humano. No actúa sobre el cuerpo, sino sobre la <span class="hl3">muestra</span>. Informa del proceso o estado fisiológico o patológico, deficiencias congénitas, predisposición, compatibilidad con receptores, predicción de la respuesta y supervisión del tratamiento.
+      <ul>
+<li><b>Autodiagnóstico</b>: destinado a ser utilizado por profanos.</li>
+<li><b>Lugar de asistencia</b>: pruebas fuera del laboratorio, cerca del paciente, por un profesional sanitario (<i>point-of-care</i>).</li>
+<li><b>Selección terapéutica</b>: indispensable para usar con seguridad y eficacia un medicamento determinado (<i>companion diagnostic</i>).</li>
+</ul>
+<div class="mnem"><b>Trato reforzado de las tres:</b> autodiagnóstico y lugar de asistencia exigen la evaluación de la documentación técnica del Anexo IX; en selección terapéutica el organismo notificado consulta a una autoridad del medicamento o a la <b>EMA</b>. Los <span class="hl3">recipientes para muestras</span> también son PSDIV.</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">🧩 Accesorios y productos sin finalidad médica</div>
+<div class="card-body">
+<div class="kv"><span class="k">Accesorio</span><span class="v">No es producto sanitario por sí mismo, pero permite o contribuye específica y directamente a la funcionalidad médica de uno. Se <b>clasifica por separado</b>.</span></div>
+<div class="kv"><span class="k">Anexo XVI</span><span class="v">Productos <b>sin finalidad médica</b> sometidos al MDR por su perfil de riesgo análogo: lentes de contacto cosméticas, rellenos dérmicos, equipos de liposucción, láseres depilatorios.</span></div>
+</div>
+</div>
+<div class="section-divider">II · Cualificación y reglas de clasificación</div>
+<div class="card c-purple">
+<div class="card-header">🔍 Cualificación (¿es PS o PSDIV?)</div>
+<div class="card-body">
+      Decidir si un producto <b>entra</b> en el ámbito del MDR o del IVDR. Se rige por la <span class="hl">finalidad prevista</span> declarada por el fabricante —etiquetado, instrucciones, publicidad— cruzada con el mecanismo de acción.
+      <ul>
+<li><b>Programa informático</b>: producto sanitario si tiene un fin médico propio; queda fuera si solo da soporte administrativo.</li>
+<li><b>Caso dudoso</b>: a solicitud justificada de un Estado miembro y previa consulta al MDCG, la Comisión decide mediante acto de ejecución si responde o no a la definición.</li>
+</ul>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">📊 Clasificación de productos sanitarios — I · IIa · IIb · III</div>
+<div class="card-body">
+      Por <b>riesgo creciente</b>: la clase I agrupa el riesgo más bajo y la III el más alto (implantables críticos, contacto con el sistema circulatorio o nervioso central). Tres criterios combinados y <span class="hl4">22 reglas</span> del Anexo VIII.
+      <table class="via-table">
+<tr><th>Criterio</th><th>Categorías</th></tr>
+<tr><td>Duración del uso</td><td>Pasajero &lt; 60 min · corto plazo de 60 min a 30 días · prolongado &gt; 30 días</td></tr>
+<tr><td>Carácter invasivo</td><td>Invasivo · invasivo de tipo quirúrgico · implantable (permanencia de al menos 30 días)</td></tr>
+<tr><td>Carácter activo</td><td>Funcionamiento dependiente de una fuente de energía distinta de la del cuerpo o la gravedad</td></tr>
+</table>
+<div class="mnem"><b>Dos normas de aplicación:</b> si concurren varias reglas o subreglas se aplica la <span class="hl">más estricta</span>, la que dé la clase más elevada; los <b>accesorios</b> se clasifican por sí mismos.</div>
+</div>
+</div>
+<div class="card full c-amber">
+<div class="card-header">📐 Las 22 reglas del MDR, familia por familia</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>No invasivos · reglas 1 a 4</h4>
+<ul>
+<li><b>Regla 1.</b> Clase I por defecto.</li>
+<li><b>Regla 2.</b> IIa para conducir o almacenar sangre y líquidos destinados a introducirse en el cuerpo; las bolsas de sangre, IIb.</li>
+<li><b>Regla 3.</b> IIb si se modifica la composición biológica o química de la sangre; III las sustancias usadas in vitro en contacto directo con células, tejidos u órganos extraídos o con embriones.</li>
+<li><b>Regla 4.</b> Piel o mucosa lesionadas, de I (barrera mecánica) a IIb (lesión que rompe la dermis).</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>Invasivos · reglas 5 a 8</h4>
+<ul>
+<li><b>Regla 5.</b> Por orificio corporal: I en uso pasajero, IIa a corto plazo, IIb prolongado.</li>
+<li><b>Regla 6.</b> Quirúrgicos de uso pasajero, IIa; III en contacto directo con el corazón, el sistema circulatorio central o el sistema nervioso central; <span class="hl">I los instrumentos quirúrgicos reutilizables</span>.</li>
+<li><b>Regla 7.</b> Quirúrgicos de uso a corto plazo, IIa, con las mismas excepciones de contacto; <span class="hl">IIb los que administran medicamentos</span>.</li>
+<li><b>Regla 8.</b> Implantables y quirúrgicos de uso prolongado, IIb; III los implantables activos, los implantes mamarios, las mallas quirúrgicas y las prótesis articulares.</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>Activos · reglas 9 a 13</h4>
+<ul>
+<li><b>Regla 9.</b> Terapéuticos que administran energía, IIa; IIb si esta es potencialmente peligrosa.</li>
+<li><b>Regla 10.</b> De diagnóstico y vigilancia, IIa; IIb si vigilan parámetros vitales cuya variación suponga peligro inmediato.</li>
+<li><b>Regla 11.</b> Programas informáticos, IIa si sostienen decisiones diagnósticas o terapéuticas, IIb o III según la gravedad del daño posible, I los demás.</li>
+<li><b>Regla 13.</b> Los demás activos, clase I.</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>Especiales · reglas 14 a 22</h4>
+<ul>
+<li><b>Regla 14.</b> Sustancia medicamentosa accesoria incorporada, III.</li>
+<li><b>Regla 15.</b> Anticoncepción, IIb; III si es implantable o invasiva de uso prolongado.</li>
+<li><b>Regla 16.</b> Desinfección de productos sanitarios, IIa; IIb la de productos invasivos.</li>
+<li><b>Regla 17.</b> Registro de imágenes de rayos X, IIa.</li>
+<li><b>Regla 18.</b> Células o tejidos inviables de origen humano o animal, III.</li>
+<li><b>Regla 20.</b> Administración de medicamentos por inhalación, IIa; IIb si el modo de acción es decisivo o la afección supone riesgo vital.</li>
+</ul>
+</div>
+</div>
+<div class="mnem"><b>Cuatro tramos que se memorizan solos:</b> no invasivos <span class="hl">1 a 4</span> · invasivos <span class="hl">5 a 8</span> · activos <span class="hl">9 a 13</span> · especiales <span class="hl">14 a 22</span>.</div>
+</div>
+</div>
+<div class="card full c-rose">
+<div class="card-header">🧬 Clasificación de los PSDIV — A · B · C · D</div>
+<div class="card-body">
+      Sistema <b>basado en el riesgo</b>, que sustituyó a las listas de la Directiva 98/79/CE. Se valora en dos planos: <span class="hl2">riesgo individual</span> para el paciente y <span class="hl2">riesgo para la salud pública</span>. La clase A es la de menor riesgo y la D la de mayor. Siete reglas del Anexo VIII.
+      <table class="via-table">
+<tr><th>Clase</th><th>Regla</th><th>Contenido</th></tr>
+<tr><td><b>D</b></td><td style="white-space:nowrap"><b>Regla 1</b></td><td>Agentes transmisibles en sangre u órganos destinados a transfusión o trasplante; agentes causantes de enfermedades potencialmente mortales con riesgo elevado de propagación.</td></tr>
+<tr><td><b>C</b> → <b>D</b></td><td style="white-space:nowrap"><b>Regla 2</b></td><td>Grupo sanguíneo e histotipado para transfusión, trasplante o administración de células; los marcadores <span class="hl3">AB0, Rhesus, Kell, Kidd y Duffy</span> suben a clase D.</td></tr>
+<tr><td><b>C</b></td><td style="white-space:nowrap"><b>Regla 3</b></td><td>Agentes de transmisión sexual, cribado, diagnóstico o estadificación del cáncer, pruebas genéticas humanas, selección terapéutica y cribado de trastornos congénitos en el feto o en el recién nacido.</td></tr>
+<tr><td><b>C</b> · <b>B</b></td><td style="white-space:nowrap"><b>Regla 4</b></td><td>Autodiagnóstico, clase C, con dos grupos exceptuados en clase B.</td></tr>
+<tr><td><b>A</b></td><td style="white-space:nowrap"><b>Regla 5</b></td><td>Productos de uso general de laboratorio, instrumentos y recipientes para muestras.</td></tr>
+<tr><td><b>B</b></td><td style="white-space:nowrap"><b>Regla 6</b></td><td>Carácter residual: los productos no cubiertos por las reglas anteriores.</td></tr>
+<tr><td><b>B</b></td><td style="white-space:nowrap"><b>Regla 7</b></td><td>Material de control sin valores asignados.</td></tr>
+</table>
+<div class="mnem"><b>Excepciones de la regla 4</b>, en clase B y en dos grupos distintos:
+        <ul>
+<li>detección del embarazo, pruebas de fertilidad y nivel de <span class="hl3">colesterol</span>;</li>
+<li>detección de glucosa, eritrocitos, leucocitos y bacterias <span class="hl3">en la orina</span>.</li>
+</ul>
+</div>
+<div class="mnem"><b>Dos reglas de aplicación:</b> los <b>calibradores</b> y el <b>material de control con valores asignados</b> van en la misma clase que el producto con el que se usan; si se declaran <b>varias finalidades</b>, se toma la <span class="hl2">clase superior</span>.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">🎯 Ejemplo de cualificación y clase</div>
+<div class="card-body">
+<div class="kv"><span class="k">Trisomía 21</span><span class="v">Producto para la detección prenatal → <span class="hl3">clase C</span> por la <b>regla 3</b>, cribado de trastornos congénitos en el feto.</span></div>
+<div class="kv"><span class="k">Calibradores</span><span class="v">Misma clase que el producto con el que se usan.</span></div>
+<div style="margin-top:4px">A mayor clase, mayor intervención del <b>organismo notificado</b> en la evaluación de la conformidad.</div>
+</div>
+</div>
+<div class="section-divider">III · Fronteras PS / medicamentos / otros</div>
+<div class="card c-cyan">
+<div class="card-header">💊 Frontera con el medicamento</div>
+<div class="card-body">
+      Criterio decisivo: <span class="hl2">mecanismo de acción principal</span>. Acción física o mecánica → producto sanitario; acción farmacológica, inmunológica o metabólica → medicamento de la Directiva 2001/83/CE, aunque esos mecanismos contribuyan de forma accesoria.
+      <div class="duo">
+<div class="duo-box"><h4>Sustancia incorporada</h4>Acción <b>accesoria</b> → producto sanitario. Acción <b>principal</b> → medicamento. <i>Ej.: el stent liberador de fármaco es producto sanitario.</i></div>
+<div class="duo-box"><h4>Producto que administra</h4>Regla general → producto sanitario. Producto integrado único, de uso exclusivo y <b>no reutilizable</b> → medicamento. <i>Ej.: jeringa precargada.</i></div>
+</div>
+</div>
+</div>
+<div class="card c-orange">
+<div class="card-header">🚧 Exclusiones tasadas del MDR</div>
+<div class="card-body">
+<div class="pill-row">
+<span class="tag rose">Cosméticos · Reglamento (CE) 1223/2009</span>
+<span class="tag purple">Terapia avanzada · Reglamento (CE) 1394/2007</span>
+<span class="tag amber">Sangre, hemoderivados, plasma y células sanguíneas</span>
+<span class="tag teal">Tejidos o células humanos o animales</span>
+<span class="tag green">Alimentos · Reglamento (CE) 178/2002</span>
+</div>
+<div class="mnem">Más allá de estas exclusiones, la cualificación frente a cosméticos, biocidas y equipos de protección individual se resuelve por la <span class="hl">finalidad prevista</span> declarada por el fabricante: un mismo objeto cambia de régimen según el fin que se le asigne. Reparto interno: el MDR actúa <b>sobre el cuerpo</b>, el IVDR examina <b>muestras</b>.</div>
+</div>
+</div>
+<div class="card full c-pink">
+<div class="card-header">🧴 Cosmético, biocida y equipo de protección individual: qué decide en cada frontera</div>
+<div class="card-body">
+<div class="trio">
+<div class="trio-box">
+<h4>Cosmético · decide la finalidad</h4>
+          Reglamento (CE) 1223/2009: sustancia destinada a las partes superficiales del cuerpo —epidermis, sistema piloso, uñas, labios y genitales externos—, dientes y mucosas bucales, con el fin de limpiarlos, perfumarlos, protegerlos, mantenerlos en buen estado, modificar su aspecto o corregir los olores corporales.
+          <ul>
+<li><b>Finalidad médica</b>: producto sanitario.</li>
+<li><b>Finalidad cosmética</b>: fuera del MDR.</li>
+<li><b>Anexo XVI</b>: rellenos dérmicos, láseres depilatorios y lentes cosméticas, bajo el MDR pese a no tener finalidad médica.</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>Biocida · decide el objeto</h4>
+          Reglamento (UE) 528/2012, de comercialización y uso de biocidas: destruir, contrarrestar o neutralizar organismos nocivos por cualquier medio que no sea una mera acción física o mecánica.
+          <ul>
+<li><b>Superficies y equipos</b>: biocida, <span class="hl">tipo de producto 2</span>.</li>
+<li><b>Instrumental sanitario</b>: producto sanitario, por asimilación del propio MDR.</li>
+<li><b>Antiséptico de piel sana</b>: biocida, <span class="hl">tipo de producto 1</span> de higiene humana; autoriza la <b>AEMPS</b>.</li>
+<li><b>Tejido vivo lesionado</b>: piel lesionada o mucosas con fin terapéutico, medicamento.</li>
+</ul>
+</div>
+<div class="trio-box">
+<h4>Protección individual · decide a quién protege</h4>
+          Reglamento (UE) 2016/425, de equipos de protección individual: equipo llevado puesto o sostenido por una persona para protegerse de riesgos para su salud o seguridad.
+          <ul>
+<li><b>Mascarilla quirúrgica</b>: evita que el portador contamine al paciente, producto sanitario.</li>
+<li><b>Respirador FFP2/FFP3</b>: protege al portador, equipo de protección individual.</li>
+<li><b>Doble protección</b>: cumple ambos reglamentos.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section-divider">IV · Directrices y manuales europeos</div>
+<div class="card full c-blue">
+<div class="card-header">📚 Guías MDCG y Manual de fronteras</div>
+<div class="card-body">
+      El <b>Grupo de Coordinación de Productos Sanitarios (MDCG)</b>, creado por el propio MDR e integrado por expertos de los Estados miembros, asesora a la Comisión y publica guías <b>no vinculantes</b> que son referencia obligada para autoridades, organismos notificados y fabricantes; la AEMPS las asume como criterio.
+      <div class="trio">
+<div class="trio-box"><h4>MDCG 2021-24</h4>Clasificación de productos sanitarios: explica regla por regla el Anexo VIII del MDR, con diagramas de flujo y ejemplos.</div>
+<div class="trio-box"><h4>MDCG 2020-16</h4>Reglas de clasificación de los PSDIV.</div>
+<div class="trio-box"><h4>MDCG 2022-5</h4>Frontera entre productos sanitarios y medicamentos.</div>
+</div>
+<div class="mnem"><b>Manual de fronteras y clasificación:</b> documento operativo de cabecera bajo los Reglamentos (UE) 2017/745 y 2017/746, recopila los <b>casos límite consensuados</b> por el grupo de trabajo de fronteras. Las antiguas guías <b>MEDDEV</b> conservan valor histórico y las sustituye progresivamente la serie MDCG.</div>
+</div>
+</div>
+<div class="card full c-slate">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Cualificar</b>: finalidad prevista y <b>mecanismo de acción</b> deciden si es producto sanitario, PSDIV o medicamento.</li>
+<li><b>Clasificar</b> por riesgo: <b>I a III</b> en el MDR con 22 reglas; <b>A a D</b> en el IVDR con 7 reglas.</li>
+<li>La clase fija el <b>rigor del control</b> y la intervención del organismo notificado.</li>
+<li><b>Guías MDCG y Manual de fronteras</b> garantizan una aplicación uniforme en la Unión.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 80 · ETGOA — Especialidad de Garantías · Esquema de repaso para el Tercer Ejercicio (desarrollo escrito ~60 min)</p>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Lectura de una cohorte por dosis: tasas, razón de tasas, HR ajustado e intervalos</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Tema 63 · ETGOA · Lectura de los resultados de un estudio de cohortes</span>
+<nav aria-label="Pasos" class="rail" id="rail"></nav>
+</header>
+<div class="titlerow"><span class="stepno num" id="stepno">00</span><h1 id="title">—</h1></div>
+<div class="card">
+<svg aria-label="Lectura de una cohorte por dosis: tasas, razón de tasas, HR ajustado e intervalos" id="plot" role="img" viewbox="0 0 1000 470">
+<g class="lay" id="Ltabla"><rect fill="#fff" height="234" stroke="#16283F" stroke-opacity=".25" width="520" x="20" y="14"></rect><text class="cap" text-anchor="middle" x="300" y="44">pacientes-año</text><text class="cap" text-anchor="middle" x="395" y="44">casos</text><text class="cap" text-anchor="middle" x="485" y="32">tasa por 100.000</text><text class="cap" text-anchor="middle" x="485" y="45">pacientes-año</text><text font-size="13" font-weight="700" x="30" y="70">&lt; 500 mg/día (ref.)</text><text class="num" font-size="13" text-anchor="middle" x="300" y="70">439.949</text><text class="num" font-size="13" text-anchor="middle" x="395" y="70">20</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="70">4,5</text><text font-size="13" x="30" y="96">≥ 500 mg/día</text><text class="num" font-size="13" text-anchor="middle" x="300" y="96">288.544</text><text class="num" font-size="13" text-anchor="middle" x="395" y="96">69</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="96">23,9</text><text font-size="13" x="30" y="122">acumulada 0,5-1 g</text><text class="num" font-size="13" text-anchor="middle" x="300" y="122">53.744</text><text class="num" font-size="13" text-anchor="middle" x="395" y="122">2</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="122">3,7</text><text font-size="13" x="30" y="148">acumulada 1-1,5 g</text><text class="num" font-size="13" text-anchor="middle" x="300" y="148">79.202</text><text class="num" font-size="13" text-anchor="middle" x="395" y="148">6</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="148">7,6</text><text font-size="13" x="30" y="174">acumulada 1,5-2 g</text><text class="num" font-size="13" text-anchor="middle" x="300" y="174">115.594</text><text class="num" font-size="13" text-anchor="middle" x="395" y="174">30</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="174">26,0</text><text font-size="13" x="30" y="200">acumulada 2-2,5 g</text><text class="num" font-size="13" text-anchor="middle" x="300" y="200">29.390</text><text class="num" font-size="13" text-anchor="middle" x="395" y="200">16</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="200">54,4</text><text font-size="13" x="30" y="226">acumulada ≥ 2,5 g</text><text class="num" font-size="13" text-anchor="middle" x="300" y="226">11.615</text><text class="num" font-size="13" text-anchor="middle" x="395" y="226">15</text><text class="num" fill="#6D4AA8" font-size="13" style="fill:#6D4AA8" text-anchor="middle" x="485" y="226">129,1</text></g>
+<g class="lay" id="Lbars"><text class="cap" x="580" y="44">tasa por 100.000 pacientes-año</text><rect fill="#2B5FA8" fill-opacity=".8" height="18" width="12.5" x="580" y="56"></rect><text class="num" font-size="12.5" x="598.5" y="70">4,5</text><rect fill="#C0392B" fill-opacity=".8" height="18" width="65.7" x="580" y="82"></rect><text class="num" font-size="12.5" x="651.7" y="96">23,9</text><rect fill="#6D4AA8" fill-opacity=".8" height="18" width="10.2" x="580" y="108"></rect><text class="num" font-size="12.5" x="596.2" y="122">3,7</text><rect fill="#6D4AA8" fill-opacity=".8" height="18" width="20.9" x="580" y="134"></rect><text class="num" font-size="12.5" x="606.9" y="148">7,6</text><rect fill="#6D4AA8" fill-opacity=".8" height="18" width="71.5" x="580" y="160"></rect><text class="num" font-size="12.5" x="657.5" y="174">26,0</text><rect fill="#6D4AA8" fill-opacity=".8" height="18" width="149.6" x="580" y="186"></rect><text class="num" font-size="12.5" x="735.6" y="200">54,4</text><rect fill="#6D4AA8" fill-opacity=".8" height="18" width="355.0" x="580" y="212"></rect><text class="num" font-size="12.5" x="941.0" y="226">129,1</text><line stroke="#2B5FA8" stroke-dasharray="4 3" x1="592.5" x2="592.5" y1="50" y2="232"></line><line stroke="#16283F" x1="580" x2="580" y1="50" y2="232"></line></g>
+<g class="lay" id="Lexceso"><line stroke="#B7791F" stroke-width="3" x1="592.5" x2="645.7" y1="91" y2="91"></line><text fill="#B7791F" font-size="12.5" font-weight="600" style="fill:#B7791F" x="700" y="108">exceso 19,4 / 100.000 pacientes-año</text><text fill="#B7791F" font-size="12.5" font-weight="600" style="fill:#B7791F" x="600" y="246">129 / 100.000 pacientes-año = 0,13 % al año</text></g>
+<g class="lay" id="Lforest"><text class="cap" x="20" y="262">razón frente a la referencia (escala logarítmica)  ■ sin ajustar   □ ajustada (HRa)</text><text font-size="12.5" x="30" y="290">≥ 500 mg/día</text><line stroke="#6D4AA8" stroke-width="2.2" x1="621.1" x2="712.7" y1="282" y2="282"></line><rect fill="#6D4AA8" height="10" width="10" x="661.1" y="277"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="641.8" x2="736.3" y1="292" y2="292"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="683.2" y="287"></rect><text font-size="12.5" x="30" y="318">acumulada 0,5-1 g</text><line stroke="#6D4AA8" stroke-width="2.2" x1="364.2" x2="629.4" y1="310" y2="310"></line><rect fill="#6D4AA8" height="10" width="10" x="487.7" y="305"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="401.8" x2="660.6" y1="320" y2="320"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="517.2" y="315"></rect><text font-size="12.5" x="30" y="346">acumulada 1-1,5 g</text><line stroke="#6D4AA8" stroke-width="2.2" x1="480.3" x2="644.1" y1="338" y2="338"></line><rect fill="#6D4AA8" height="10" width="10" x="557.5" y="333"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="503.6" x2="672.9" y1="348" y2="348"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="581.4" y="343"></rect><text font-size="12.5" x="30" y="374">acumulada 1,5-2 g</text><line stroke="#6D4AA8" stroke-width="2.2" x1="621.1" x2="727.6" y1="366" y2="366"></line><rect fill="#6D4AA8" height="10" width="10" x="669.6" y="361"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="632.0" x2="739.6" y1="376" y2="376"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="680.3" y="371"></rect><text font-size="12.5" x="30" y="402">acumulada 2-2,5 g</text><line stroke="#6D4AA8" stroke-width="2.2" x1="682.4" x2="804.2" y1="394" y2="394"></line><rect fill="#6D4AA8" height="10" width="10" x="738.6" y="389"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="676.2" x2="800.6" y1="404" y2="404"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="733.0" y="399"></rect><text font-size="12.5" x="30" y="430">acumulada ≥ 2,5 g</text><line stroke="#6D4AA8" stroke-width="2.2" x1="761.1" x2="885.4" y1="422" y2="422"></line><rect fill="#6D4AA8" height="10" width="10" x="818.4" y="417"></rect><line stroke="#0E7C66" stroke-width="2.2" x1="733.8" x2="862.9" y1="432" y2="432"></line><rect fill="#fff" height="10" stroke="#0E7C66" stroke-width="2" width="10" x="793.4" y="427"></rect><line stroke="#16283F" x1="300.0" x2="940.0" y1="444" y2="444"></line><line stroke="#16283F" x1="300.0" x2="300.0" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="300.0" y="462">0,1</text><line stroke="#16283F" x1="364.2" x2="364.2" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="364.2" y="462">0,2</text><line stroke="#16283F" x1="449.1" x2="449.1" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="449.1" y="462">0,5</text><line stroke="#16283F" x1="513.3" x2="513.3" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="513.3" y="462">1</text><line stroke="#16283F" x1="577.6" x2="577.6" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="577.6" y="462">2</text><line stroke="#16283F" x1="662.4" x2="662.4" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="662.4" y="462">5</text><line stroke="#16283F" x1="726.7" x2="726.7" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="726.7" y="462">10</text><line stroke="#16283F" x1="790.9" x2="790.9" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="790.9" y="462">20</text><line stroke="#16283F" x1="875.8" x2="875.8" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="875.8" y="462">50</text><line stroke="#16283F" x1="940.0" x2="940.0" y1="444" y2="449"></line><text class="tick" text-anchor="middle" x="940.0" y="462">100</text><line stroke="#C0392B" stroke-dasharray="5 4" stroke-width="1.4" x1="513.3" x2="513.3" y1="272" y2="444"></line></g>
+<g class="lay" id="Lnull"><rect fill="#C0392B" fill-opacity=".08" height="26" width="950" x="22" y="300"></rect><text fill="#C0392B" font-size="12" font-weight="600" style="fill:#C0392B" text-anchor="end" x="968" y="318">incluye el 1</text><rect fill="#C0392B" fill-opacity=".08" height="26" width="950" x="22" y="328"></rect><text fill="#C0392B" font-size="12" font-weight="600" style="fill:#C0392B" text-anchor="end" x="968" y="346">incluye el 1</text></g>
+<g class="lay" id="Lgrad"><polyline fill="none" points="492.7,310.0 562.5,338.0 674.6,366.0 743.6,394.0 823.4,422.0" stroke="#B7791F" stroke-dasharray="7 5" stroke-width="2.4"></polyline><text fill="#B7791F" font-size="12.5" font-weight="600" style="fill:#B7791F" x="783.4" y="452.0">gradiente</text></g>
+<g class="lay" id="Ltiempo"><rect fill="#FFF8E6" height="210" stroke="#B7791F" stroke-opacity=".6" width="425" x="560" y="28"></rect><text fill="#B7791F" font-size="13" font-weight="600" style="fill:#B7791F" x="574" y="50">un paciente atraviesa las categorías</text><rect fill="#E7DDF5" height="28" width="76.0" x="580.0" y="80"></rect><text fill="#16283F" font-size="11.5" style="fill:#16283F" text-anchor="middle" x="618.0" y="99">0,5-1 g</text><rect fill="#D4C3EE" height="28" width="76.0" x="656.0" y="80"></rect><text fill="#16283F" font-size="11.5" style="fill:#16283F" text-anchor="middle" x="694.0" y="99">1-1,5 g</text><rect fill="#BCA3E3" height="28" width="76.0" x="732.0" y="80"></rect><text fill="#16283F" font-size="11.5" style="fill:#16283F" text-anchor="middle" x="770.0" y="99">1,5-2 g</text><rect fill="#9F7DD3" height="28" width="76.0" x="808.0" y="80"></rect><text fill="#fff" font-size="11.5" style="fill:#fff" text-anchor="middle" x="846.0" y="99">2-2,5 g</text><rect fill="#6D4AA8" height="28" width="76.0" x="884.0" y="80"></rect><text fill="#fff" font-size="11.5" style="fill:#fff" text-anchor="middle" x="922.0" y="99">≥ 2,5 g</text><line stroke="#16283F" x1="580" x2="960" y1="122" y2="122"></line><text class="cap" text-anchor="end" x="960" y="138">tiempo de tratamiento →</text><text font-size="12.5" x="574" y="166">solo llega a ≥ 2,5 g quien acumula tratamiento</text><text font-size="12.5" x="574" y="184">sin sufrir antes el desenlace</text><text fill="#C0392B" font-size="12.5" style="fill:#C0392B" x="574" y="214">contarlo en ≥ 2,5 g desde el inicio = tiempo inmortal</text></g>
+</svg>
+</div>
+<div class="grid">
+<div class="prose" id="prose"></div>
+<div class="side">
+<div class="chips" id="chips"></div>
+<div class="legend"><i>dato de la tabla del enunciado</i><i class="c">sale del cálculo</i></div>
+</div>
+</div>
+<footer>
+<button class="ctl" id="prev">← Anterior</button>
+<button class="ctl primary" id="next">Siguiente →</button>
+<button class="ctl" id="play">Reproducir</button>
+<button class="ctl" id="reset">Reiniciar</button>
+<button class="ctl fu" id="btnfu">Fuentes (12)</button>
+<span class="hint">← → · espacio · inicio/fin</span>
+</footer>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local. Las tarjetas sin enlace son cálculos propios, con su procedimiento.</p>
+<div id="fulist"></div>
+</div></div>
+<script>window.FICHA={"id": "cohorte-dosis", "steps": [{"t": "Una cohorte sobre bases sanitarias", "p": "<p>La tabla procede de un <b>estudio de cohortes</b>, muy probablemente retrospectivo sobre bases de datos sanitarias. Cada paciente aporta su tiempo de seguimiento, y la suma de pacientes-año es el denominador de las tasas.</p><p>La comparación es interna: cada categoría de dosis se compara con la de menos de 500 mg/día, la <b>categoría de referencia</b>.</p>", "on": ["Ltabla"], "r": [1, 2], "ex": "Cuarto ejercicio 2019, farmacovigilancia, pregunta 4.1: qué diseño se ha seguido."}, {"t": "Tasas por 100.000 pacientes-año", "p": "<p>Cada tasa divide los casos entre los pacientes-año de su categoría: 20 / 439.949 son <b>4,5 casos por 100.000 pacientes-año</b> en la referencia, y 69 / 288.544 son <b>23,9</b> con 500 mg/día o más.</p><p>Con la dosis acumulada, la tasa sube de 3,7 a 129,1.</p>", "on": ["Ltabla", "Lbars"], "r": [3, 12]}, {"t": "La «RR» de la tabla es una razón de tasas", "p": "<p>Con pacientes-año en el denominador, el cociente que la tabla rotula «RR» es una <b>razón de tasas</b>: 23,9 / 4,5 = 5,3, que la tabla, con sus redondeos, da como 23,8 / 4,5 = 5,2.</p><p>Su intervalo se reproduce con el logaritmo de la razón y el número de casos de los dos grupos: de 3,2 a 8,6, igual que en la tabla. Todas las filas comparan con la misma referencia.</p>", "on": ["Ltabla", "Lbars", "Lforest"], "dim": ["Lbars"], "r": [4, 12]}, {"t": "El intervalo frente al 1", "p": "<p>El intervalo del 95 % corresponde al umbral de p = 0,05 y recoge los valores compatibles con los datos:</p><ul><li><b>Excluye el 1:</b> la asociación es estadísticamente significativa, como en 500 mg/día o más y en las acumuladas desde 1,5 g.</li><li><b>Incluye el 1:</b> los datos son compatibles con la ausencia de efecto, como entre 0,5 y 1,5 g acumulados.</li></ul>", "on": ["Lforest", "Lnull"], "r": [5], "ex": "Pregunta 4.2: interpretar los estimadores del riesgo."}, {"t": "El gradiente dosis-respuesta", "p": "<p>Con la dosis acumulada la razón crece de forma ordenada: 0,8, 1,7, 5,7, 12,0 y 28,4. Un gradiente así apoya que la relación es causal, y la <b>relación dosis-reacción</b> figura entre los elementos con que se evalúa una señal.</p><p>También orienta la minimización: la dosis eficaz más baja y una vigilancia hematológica más estrecha a medida que crece la dosis acumulada.</p>", "on": ["Lforest", "Lgrad"], "r": [6]}, {"t": "Sin ajustar frente a ajustada", "p": "<p>La columna rotulada «RR» es la razón de tasas <b>sin ajustar</b>: sale de las tasas de la tabla, sin ninguna otra variable. La <b>HRa</b> sale de un modelo de Cox que incluye además los factores de confusión medidos.</p><p>Con un acontecimiento raro, la razón de tasas sin ajustar y el HR estiman casi lo mismo, así que lo que separa las dos columnas es el ajuste:</p><ul><li><b>500 mg/día o más:</b> 5,2 sin ajustar y 6,6 ajustada. El ajuste no explica la asociación; si acaso, los factores medidos ocultaban parte de ella.</li><li><b>Categoría acumulada máxima:</b> 28,4 sin ajustar y 21,7 ajustada. Parte de la asociación sin ajustar se debía a esos factores, y la asociación se mantiene.</li></ul><p>Cómo se calcula el HR y cómo entra la confusión: ficha «Razón de riesgos instantáneos (HR)».</p>", "on": ["Lforest"], "r": [7, 8]}, {"t": "Pocos casos, intervalo ancho", "p": "<p>La anchura del intervalo depende sobre todo del número de casos. Con 69 casos el intervalo de 500 mg/día o más va de 3,2 a 8,6. Las categorías altas, con 15 y 16 casos, abarcan de 14,5 a 55,5 y de 6,2 a 23,1.</p><p>Un intervalo ancho indica una estimación poco precisa, aunque siga excluyendo el 1.</p>", "on": ["Lforest", "Ltabla"], "dim": ["Ltabla"], "r": [5, 12]}, {"t": "Razón alta, diferencia absoluta pequeña", "p": "<p>La resta de las tasas es la <b>diferencia de tasas</b>, el exceso absoluto que añade la exposición: 23,9 − 4,5 = 19,4 casos por 100.000 pacientes-año. En la categoría máxima, la tasa de 129 por 100.000 pacientes-año corresponde, por ser un acontecimiento raro, a un riesgo anual de alrededor del 0,13 %.</p><p>Una razón de 28 puede convivir con una diferencia absoluta pequeña. Las dos cifras se dan juntas al valorar el beneficio-riesgo.</p>", "on": ["Ltabla", "Lbars", "Lexceso"], "r": [9, 12]}, {"t": "La dosis acumulada cambia con el tiempo", "p": "<p>La dosis acumulada crece mientras el paciente sigue en tratamiento, así que la exposición se analiza como variable que cambia con el tiempo. Solo llega a 2,5 g quien ha acumulado tratamiento sin sufrir antes el desenlace.</p><p>Los estudios sobre duración y dosis acumulada sufren a menudo sesgo de selección, y contar al paciente en la categoría alta desde el inicio crea tiempo inmortal.</p>", "on": ["Ltiempo", "Ltabla", "Lforest"], "dim": ["Ltabla", "Lforest"], "r": [10, 11], "ex": "Tema 63, apartado 1.7 del modelo (lectura de los resultados) y apartado 1.5 (tiempo inmortal)."}], "chips": [["Tasa de referencia", "4,5 / 100.000 p-a", "calc", 1], ["Tasa con ≥ 500 mg/día", "23,9 / 100.000 p-a", "calc", 1], ["Razón de tasas", "5,3 (3,2-8,6)", "calc", 2], ["Incluyen el 1", "0,5-1 g y 1-1,5 g", "dato", 3], ["Máxima: sin ajustar / HRa", "28,4 / 21,7", "dato", 5], ["Diferencia de tasas", "19,4 / 100.000 p-a", "calc", 7]], "fuentes": [[1, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.1, cohortes en bases existentes)", "«although use of existing electronic healthcare databases allow to retrospectively observe and analyse large cohorts»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.1, cohortes)", "«The amount of follow-up of each subject in the cohorts is counted and the total person-time experience serves as the denominator for the calculation of the incidence rate of the outcome of interest. (…) The population of a cohort may also be called dynamic (or open) if it can gain and lose members who contribute to the person-time experience for the duration of their presence in the cohort.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.2, tasa de incidencia)", "«Incidence rate or person-time rate is a measure of incidence that incorporates time directly into the denominator. (…) Typically, each person is observed from an established starting time until one of four “end points” is reached: onset of disease, death, migration out of the study (“lost to follow-up”), or the end of the study. (…) One person followed for 5 years without developing disease is said to contribute 5 person-years of follow-up.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"], [4, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.5, razón de tasas)", "«A rate ratio compares the incidence rates, person-time rates, or mortality rates of two groups. (…) a rate ratio of 1.0 indicates equal rates in the two groups, a rate ratio greater than 1.0 indicates an increased risk for the group in the numerator, and a rate ratio less than 1.0 indicates a decreased risk for the group in the numerator.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"], [5, "CDC — Principles of Epidemiology in Public Health Practice (lección 6.2, intervalo de confianza)", "«A 95% confidence interval, the interval used most commonly by epidemiologists, corresponds to a p=0.05 cut-off. In non-technical terms, a confidence interval for a risk ratio is the range of values of the risk ratio consistent with the data in a study. A wide confidence interval indicates that the study is consistent with a wide range of values, i.e., the study is not very precise in describing the strength of the association (risk ratio) between exposure and disease. (…) it does not include the null hypothesis value of 1.0.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson6/section2.html"], [6, "GVP Módulo IX, gestión de señales (EMA/827661/2011 Rev. 1) (apartado IX.B.4, evaluación de la señal)", "«dose-reaction relationship; (…) possible mechanism based on a biological and pharmacological plausibility;»", "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-1_en.pdf"], [7, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.2, confusión)", "«Confounding occurs when the estimate of measure of association is distorted by the presence of another risk factor. For a variable to be a confounder, it must be associated with both the exposure and the outcome, without being in the causal pathway.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [8, "Cochrane Handbook for Systematic Reviews of Interventions, capítulo 6 (medidas del efecto) (apartado 6.8.2, estimación por log-rank y por Cox)", "«Cox models produce direct estimates of the log hazard ratio and its SE (…) The log hazard ratio (experimental relative to comparator) is estimated by (O−E)/V, which has SE=1/√V, where O is the observed number of events on the experimental intervention, E is the log-rank expected number of events on the experimental intervention, O−E is the log-rank statistic and V is the variance of the log-rank statistic»", "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06"], [9, "CDC — Principles of Epidemiology in Public Health Practice (lección 3.6, diferencia de riesgos)", "«the numerator (risk among unvaccinated − risk among vaccinated) is sometimes called the risk difference or excess risk.»", "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section6.html"], [10, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (duración del tratamiento y dosis acumulada)", "«to overcome bias in studies on the effect of treatment duration (and cumulative dose), that are often impaired by selection bias»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [11, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.1.3, sesgo de tiempo inmortal)", "«Immortal time bias refers to a period of cohort follow-up time during which death (or an outcome that determines end of follow-up) cannot occur (…) Immortal time bias can arise when the period between cohort entry and date of first exposure to a drug, during which the event of interest has not occurred, is either misclassified or simply excluded and not accounted for in the analysis. (…) which can generate an illusion of treatment effectiveness. This is frequently found in studies that compare groups of ‘users’ against ‘non-users’. Observational studies with surprisingly beneficial drug effects should therefore be re-assessed to account for this type of bias.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [12, "Cálculo propio: tabla de la pregunta 4 (EJ4 2019, farmacovigilancia)", "Tasas por 100.000 pacientes-año = casos / pacientes-año × 100.000: referencia (< 500 mg/día) 20 / 439.949 = 4,55; ≥ 500 mg/día 69 / 288.544 = 23,9 (la tabla da 23,8); dosis acumulada 0,5-1 g 2 / 53.744 = 3,7; 1-1,5 g 6 / 79.202 = 7,6; 1,5-2 g 30 / 115.594 = 26,0; 2-2,5 g 16 / 29.390 = 54,4; ≥ 2,5 g 15 / 11.615 = 129,1. Razón de tasas frente a la referencia: 23,9 / 4,55 = 5,26; intervalo del 95 % = exp(ln 5,26 ± 1,96 × √(1/69 + 1/20)) = 3,2 a 8,6, igual que la tabla. Con el mismo cálculo salen todas las «RR» de la tabla: 0,82 (0,19-3,5); 1,67 (0,67-4,1); 5,71 (3,2-10,1); 11,98 (6,2-23,1); 28,4 (14,5-55,5). Diferencia de tasas: 23,9 − 4,55 = 19,4 casos por 100.000 pacientes-año; en la categoría máxima, 129,1 − 4,55 = 124,6. 129 casos por 100.000 pacientes-año equivalen a un 0,13 % anual.", ""]]};</script>
+<script>
+(function{
+  "use strict";
+  var D=window.FICHA, $=function(id){return document.getElementById(id);};
+  var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
+  var LAYERS=[].slice.call(document.querySelectorAll('#plot g.lay')).map(function(g){return g.id;});
+  var i=0, timer=null;
+  // magnitudes
+  var chipsEl=$("chips");
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<div class="chip" data-kind="'+c[2]+'"><span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>';}).join("");
+  var chipNodes=chipsEl.querySelectorAll(".chip");
+  // fuentes
+  $("fulist").innerHTML=FU.map(function(f){
+    var calc=f[3]==="";
+    return '<div class="card-f'+(calc?' calc':'')+'" id="fu'+f[0]+'"><span class="n">'+f[0]+'</span><div class="nm">'+f[1]+'</div><blockquote>'+f[2]+'</blockquote>'
+      +(calc?'':'<a href="'+f[3]+'" target="_blank" rel="noopener">'+f[3]+'</a>')+'</div>';
+  }).join("");
+  function abrirFuentes(n){
+    $("fuentes").classList.add("open");
+    [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
+    if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
+  }
+  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
+  // raíl
+  var rail=$("rail");
+  rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
+  function render{
+    var s=STEPS[i];
+    $("stepno").textContent=String(i).padStart(2,"0");
+    $("title").textContent=s.t;
+    var h=(s.p.charAt(0)==="<"?s.p:"<p>"+s.p+"</p>");
+    if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
+    if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
+    $("prose").innerHTML=h;
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    LAYERS.forEach(function(id){
+      var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
+    });
+    chipNodes.forEach(function(el,k){ el.classList.toggle("on", i>=CHIPS[k][3]); });
+    rail.querySelectorAll("button").forEach(function(b,k){ b.setAttribute("aria-current",k===i?"true":"false"); b.classList.toggle("done",k<i); });
+    document.body.classList.toggle("dense", !!s.dense);
+    $("prev").disabled=(i===0); $("next").disabled=(i===STEPS.length-1);
+    // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
+    try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
+  }
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
+  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function{stop; go(i+1);});
+  $("prev").addEventListener("click",function{stop; go(i-1);});
+  $("play").addEventListener("click",play);
+  $("reset").addEventListener("click",function{stop; go(0);});
+  document.addEventListener("keydown",function(e){
+    if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
+    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+  });
+  var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
+  render;
+});
+</script>
+</body>
+</html>

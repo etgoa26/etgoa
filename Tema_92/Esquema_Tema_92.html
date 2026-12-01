@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 92 ETGOA — Cosméticos y productos de cuidado personal: acceso, obligaciones y BPF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 850px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; max-width:1100px; margin-left:auto; margin-right:auto; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+
+.tag-resc{background:#b26a00;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;}
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<h1>🧼 Tema 92 — Cosméticos y productos de cuidado personal: acceso, obligaciones y BPF</h1>
+<p class="subtitle">Requisitos para la fabricación e importación de productos cosméticos y de cuidado personal en España · Obligaciones de los agentes económicos · Buenas prácticas de fabricación de productos cosméticos · Papel de la norma UNE-EN ISO 22716</p>
+<div class="flow-bar">
+<span class="flow-step">Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Agentes: acceso y obligaciones · 34'</span><span class="flow-arrow">→</span>
+<span class="flow-step">BPF · 10'</span><span class="flow-arrow">→</span>
+<span class="flow-step">UNE-EN ISO 22716 · 8'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 3'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_92.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="section-divider">Marco normativo</div>
+<div class="card c-slate">
+<div class="card-header">🎯 Normas (por rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Reg. (CE) 1223/2009</span><span class="v">Norma matriz UE, directamente aplicable: definiciones, persona responsable, notificación, evaluación de seguridad y BPF.</span></div>
+<div class="kv"><span class="k">RD 85/2018</span><span class="v">Desarrollo en España: autoridades competentes, declaración responsable de fabricación e importación y certificado de BPF.</span></div>
+<div class="kv"><span class="k">RD 1599/1997</span><span class="v">Pervive solo para <b>productos de cuidado personal</b>: condiciones generales, confidencialidad, inspección, etiquetado, publicidad y autorización de actividades.</span></div>
+<div class="kv"><span class="k">Orden SPI/2136/2011</span><span class="v">Modalidades del control sanitario en frontera por la Inspección Farmacéutica.</span></div>
+<div class="kv"><span class="k">UNE-EN ISO 22716</span><span class="v">Norma armonizada de BPF de cosméticos → presunción de conformidad.</span></div>
+<div class="mnem"><b>Idea clave:</b> la <b>actividad</b> va por <span class="hl">declaración responsable</span> en ambos productos; el <b>producto</b> se separa — cosmético sin autorización previa, cuidado personal con <span class="hl2">autorización de comercialización</span>.</div>
+</div>
+</div>
+<div class="section-divider">I · Los agentes económicos: acceso a la actividad y obligaciones</div>
+<div class="card c-purple">
+<div class="card-header">👤 Agentes y persona responsable</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricante</span><span class="v">Fabrica o manda fabricar y <b>comercializa con su nombre o marca</b>. Quien solo fabrica materialmente por encargo ajeno <b>no</b> es fabricante ni persona responsable, pero <span class="hl">sí presenta DR de fabricación</span>.</span></div>
+<div class="kv"><span class="k">Importador</span><span class="v">Establecido en la UE, introduce cosmético de tercer país.</span></div>
+<div class="kv"><span class="k">Distribuidor</span><span class="v">En la cadena, distinto de los anteriores; comercializa.</span></div>
+<div class="mnem"><b>¿Quién es PR?</b> Fabricado en UE → el <b>fabricante</b> UE · Importado → cada <b>importador</b> · Distribuidor → solo si usa <b>su nombre/marca</b> o <b>modifica</b> el producto. Traslado por <b>mandato escrito</b> aceptado por escrito.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📝 Declaración responsable (cosméticos)</div>
+<div class="card-body">
+<ul>
+<li>Fabricar, acondicionar, envasar, etiquetar o <b>importar</b> de terceros países → <span class="hl">declaración responsable ante la AEMPS, antes del inicio</span>.</li>
+<li>Su presentación <b>habilita</b> y tiene eficacia en todo el territorio nacional; se inicia desde la fecha de presentación.</li>
+<li>Inspección de la DR: <span class="hl3">Inspección Farmacéutica</span> (Áreas de Sanidad de Delegaciones/Subdelegaciones del Gobierno); también la frontera.</li>
+</ul>
+<div class="mnem"><b>Modificación sustancial</b> (nueva DR): <span class="hl">T</span>raslado · nuevas <span class="hl">P</span>lantas/ampliación · nuevas <span class="hl">F</span>ormas cosméticas → <b>"TPF"</b>.</div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📋 Contenido y comprobación de la DR</div>
+<div class="card-body">
+<div class="kv"><span class="k">Datos</span><span class="v">Titular, persona cualificada de contacto, actividades, instalaciones, categorías/formas, fecha de inicio.</span></div>
+<div class="kv"><span class="k">Manifiesta</span><span class="v">Que cumple los requisitos de fabricación e importación del <b>anexo del RD 85/2018</b>, que tiene la documentación y que se compromete a mantenerlo.</span></div>
+<div class="kv"><span class="k">Plazos</span><span class="v"><span class="hl2">10 días</span> para datos que falten · <span class="hl2">15 días</span> para la documentación acreditativa.</span></div>
+<div class="mnem"><b>Sin DR</b> (cuatro exenciones tasadas): distribuidor que solo traduce/modifica etiqueta · subcontratado de almacén/control · <b>oficina de farmacia</b> que elabora para venta propia · fraccionadores.</div>
+</div>
+</div>
+<div class="card c-cyan">
+<div class="card-header">🏥 Oficina de farmacia</div>
+<div class="card-body">
+<ul>
+<li>Elabora cosméticos <b>solo para venta en la propia oficina</b>.</li>
+<li><span class="hl3">No</span> necesita declaración responsable…</li>
+<li>…pero <span class="hl">SÍ cumple los requisitos del anexo relativos a la fabricación</span>.</li>
+<li>El titular tiene la consideración de <b>persona responsable</b>.</li>
+</ul>
+<div class="mnem"><b>Trampa de examen:</b> "no DR <u>pero sí</u> requisitos de fabricación del anexo". (2022·Q103)</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">✅ Deberes de la persona responsable</div>
+<div class="card-body">
+<ul>
+<li><b>Evaluación de seguridad</b> + informe sobre la seguridad del producto cosmético (tema 94).</li>
+<li><b>PIF</b> (expediente de información): conservar <span class="hl2">10 años</span>; incluye declaración de conformidad con BPF.</li>
+<li><b>Notificación</b> previa a la Comisión → portal <span class="hl">CPNP</span>.</li>
+<li><b>BPF</b> en la fabricación.</li>
+<li>Si no conforme: corregir, retirar o recuperar; informar si hay riesgo.</li>
+</ul>
+<div class="mnem"><b>"E-N-P-B":</b> Evaluación · Notificación CPNP · PIF · BPF. ⚠️ El <b>certificado de BPF NO</b> es obligación de la PR (es voluntario). (2025·Q112)</div>
+</div>
+</div>
+<div class="card c-amber">
+<div class="card-header">🚚 Control en frontera (importación)</div>
+<div class="card-body">
+<p>Cosméticos de terceros países → Orden SPI/2136/2011. La Inspección Farmacéutica verifica <b>cuatro extremos</b>:</p>
+<ul>
+<li>DR de importación <b>o</b> autorización de actividades en vigor;</li>
+<li><b>persona responsable establecida en la UE</b>;</li>
+<li>conservación y transporte sin riesgo para la salud;</li>
+<li>graneles, intermedios y materias primas vegetales → destinados a empresa con <b>DR de fabricación</b>.</li>
+</ul>
+<p>Si falla alguno → <span class="hl2">rechazo de la mercancía</span>. La notificación en el <b>CPNP no</b> se comprueba en frontera.</p>
+<table class="via-table">
+<tr><th>Control</th><th>Qué es</th></tr>
+<tr><td><b>Documental</b></td><td>Examen de certificados/documentos. <span class="hl3">Siempre (sistemático)</span>.</td></tr>
+<tr><td><b>Identidad</b></td><td>Concordancia producto–documentos y marcados (inspección ocular).</td></tr>
+<tr><td><b>Físico</b></td><td>El propio producto: etiquetado, instrucciones, embalajes, conservación; toma de muestras.</td></tr>
+</table>
+<div class="mnem"><b>"DIF":</b> Documental (sistemático) → Identidad → Físico. La <b>frecuencia</b> de identidad y físico = según <span class="hl">riesgo sanitario</span>. (2022·Q88, 2023·Q129)</div>
+</div>
+</div>
+<div class="card c-indigo">
+<div class="card-header">📦 Distribuidor y trazabilidad</div>
+<div class="card-body">
+<ul>
+<li>Antes de comercializar verifica: etiquetado obligatorio, lengua, fecha de duración mínima.</li>
+<li>Si sospecha no conformidad: no comercializa; informa a PR y autoridades si hay riesgo.</li>
+<li><b>Identificación en la cadena</b>: el deber subsiste <span class="hl2">3 años</span> desde la puesta a disposición del lote; la <b>entrega</b> de la información se produce <span class="hl">a petición de las autoridades</span> (de quién recibe y a quién entrega).</li>
+</ul>
+<div class="mnem">España: comunicación de riesgos y de efectos graves no deseados → <b>Sistema Español de Cosmetovigilancia</b> (coordina la AEMPS).</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">🥩 Productos de cuidado personal</div>
+<div class="card-body">
+<p>= <b>productos de higiene personal</b>: sin ser cosmético, medicamento, biocida ni producto sanitario, se aplican sobre piel, dientes o mucosas (dentífricos, productos de estética como tintas de tatuaje, pediculicidas, productos de higiene).</p>
+<ul>
+<li><b>Actividad</b> de fabricar o importar → <span class="hl">declaración responsable ante la AEMPS</span> (tarjeta siguiente); del RD 1599/1997 perviven las condiciones generales del producto, la confidencialidad, la inspección, el etiquetado, la publicidad y las actividades.</li>
+<li><b>Producto</b> → <span class="hl2">autorización sanitaria de comercialización</span> de la AEMPS, validez <span class="hl2">5 años</span>, revalidable a solicitud del responsable de la puesta en el mercado en el <b>último semestre</b>.</li>
+</ul>
+<div class="mnem"><b>Clave:</b> cosmético = sin registro de producto; cuidado personal = <b>sí</b> (autorización 5 años). Importar = declaración responsable, <u>no</u> licencia ni notificación a Salud Pública.</div>
+</div>
+</div>
+<div class="card c-pink">
+<div class="card-header">📝 Declaración responsable del cuidado personal</div>
+<div class="card-body">
+<div class="kv"><span class="k">Sujetos</span><span class="v">quien fabrica, acondiciona, envasa o etiqueta en territorio nacional, <b>aunque subcontrate</b> parte de esas actividades, y el <b>importador</b> de terceros países.</span></div>
+<div class="kv"><span class="k">Contenido</span><span class="v">datos del titular y de quien firma (titular o <b>representante legal</b>) · técnico responsable con su titulación · actividades <b>propias y subcontratadas</b> (granel, acondicionado —envasado, etiquetado—, almacenaje, control) · instalaciones con sus <b>categorías</b> y <b>formas de presentación</b> · fecha de inicio.</span></div>
+<div class="kv"><span class="k">Regla del impreso</span><span class="v">entre las <b>propias</b> ha de figurar al menos una de las tres de fabricación: <span class="hl">granel, envasado o etiquetado</span>; en las subcontratadas no hay restricción.</span></div>
+<div class="kv"><span class="k">Técnico responsable</span><span class="v">cualificación adecuada: basta un <b>título universitario</b> relacionado con la actividad.</span></div>
+<div class="kv"><span class="k">Requisitos</span><span class="v">estructura de calidad, <b>áreas diferenciadas</b> de fabricación, control y almacenamiento, y procedimientos escritos con trazabilidad.</span></div>
+<div class="kv"><span class="k">Manifiesta</span><span class="v">que cumple la Reglamentación española de cuidado personal y los requisitos del <b>anexo del modelo de declaración</b> —réplica de los del cosmético, <span class="hl">sin remisión a la norma armonizada</span>—, que dispone de la documentación acreditativa y que se compromete a mantenerlos.</span></div>
+<div class="kv"><span class="k">Comprobación</span><span class="v">la AEMPS puede requerir documentación de las actividades <b>propias y subcontratadas</b>.</span></div>
+<div class="kv"><span class="k">Tres supuestos</span><span class="v"><b>inicio</b> de la actividad · <b>modificación sustancial</b> (traslado, nuevas plantas o ampliación, nuevas <span class="hl2">formas de presentación</span> —no formas cosméticas—) · <b>comunicación sin tasa</b> para lo no sustancial (titular, domicilio, persona cualificada de contacto, categorías).</span></div>
+<div class="mnem"><b>Técnico responsable frente a persona cualificada de contacto:</b> el <b>técnico responsable</b> es figura propia del cuidado personal; en el cosmético la declaración solo designa una <b>persona cualificada de contacto</b>.</div>
+</div>
+</div>
+<div class="card c-pink full">
+<div class="card-header">🥩 Lo propio del agente del cuidado personal</div>
+<div class="card-body">
+<div class="duo">
+<div class="duo-box"><h4>Responsable de la puesta en el mercado</h4>Ocupa el lugar de la persona responsable: pide la autorización con la <b>documentación técnica de su tipo</b>, aporta el <b>contrato con el fabricante material</b>, el informe de seguridad de una persona cualificada y la <b>evaluación de eficacia</b>; pide modificación y revalidación (expediente completo); figura en la etiqueta con el nº de registro. <b>Sin</b> expediente de información, <b>sin</b> notificación al portal europeo, <b>sin</b> cosmetovigilancia.</div>
+<div class="duo-box"><h4>Habilitación y canal</h4><b>Habilitación específica</b> de fabricantes e importadores para estos productos, salvo la <b>oficina de farmacia</b> que los elabora para dispensar en la propia oficina. <b>Distribuidor</b>: su única obligación propia nace de la autorización, que puede reservar el canal —odontólogos en blanqueadores y dentífricos hiperfluorados, médicos especialistas en mascarillas de abrasión química—; el deber de diligencia del Reglamento no le alcanza.</div>
+</div>
+<div class="mnem"><b>Trampa:</b> al distribuidor de cuidado personal <u>no</u> le alcanza el deber de diligencia del Reglamento; su única carga propia nace de la <b>reserva de canal</b> que imponga la autorización del producto.</div>
+</div>
+</div>
+<div class="section-divider">II · Buenas prácticas de fabricación</div>
+<div class="card c-green">
+<div class="card-header">🏭 BPF: obligación y presunción</div>
+<div class="card-body">
+<p>El Reglamento <b>obliga</b> a fabricar conforme a BPF y <b>no describe su contenido</b>. Ese contenido está en dos textos que dicen lo mismo con distinto detalle:</p>
+<div class="duo">
+<div class="duo-box"><b>UNE-EN ISO 22716</b><br/>Norma armonizada; desarrolla las BPF sección por sección. Ajustarse a ella da la <span class="hl3">presunción de conformidad</span>.</div>
+<div class="duo-box"><b>Anexo del RD 85/2018</b><br/>Enumera resumidos los requisitos exigibles en España: los que el operador <b>declara cumplir</b> en la DR y comprueba la inspección.</div>
+</div>
+<ul>
+<li><b>Fabricante</b>: sistema de calidad, estructura organizativa, personal cualificado (una es persona de contacto), formación e higiene, instalaciones y equipos que eviten contaminación cruzada, <span class="hl">sistema de obtención y tratamiento del agua</span> de producción, equipos calibrados, procedimientos escritos, registros de trazabilidad de lotes.</li>
+<li><b>Importador</b>: compra, recepción, liberación y almacenamiento con archivo de certificados de análisis; reetiquetado y traducción sin afectar a la calidad; registros de trazabilidad. Si es <b>persona responsable</b>, evalúa a los fabricantes y archiva las certificaciones de BPF.</li>
+<li><b>Producto de cuidado personal</b>: su fabricante declara <b>esos mismos requisitos</b>, con técnico responsable, <span class="hl">sin remisión al Reglamento ni a la norma armonizada</span>: mismas BPF por vía administrativa, sin presunción de conformidad.</li>
+</ul>
+<div class="mnem"><b>Quien aplica la norma armonizada</b> se tiene por cumplidor ante la inspección; quien va por otra vía <span class="hl">ha de probar el cumplimiento por sí mismo</span>.</div>
+</div>
+</div>
+<div class="card c-green">
+<div class="card-header">📄 Certificado de conformidad de BPF</div>
+<div class="card-body">
+<ul>
+<li><span class="hl">Voluntario</span>: a petición de los interesados (no obligatorio).</li>
+<li>Validez <span class="hl2">no superior a 3 años</span>; refleja la situación de las plantas en la fecha de inspección.</li>
+<li>Supervisan las BPF y expiden el certificado la <b>AEMPS</b> y las <b>autoridades sanitarias de las CCAA</b>, cada una en su ámbito; se <b>informan mutuamente</b> de los certificados emitidos.</li>
+<li>Las <b>actuaciones inspectoras de la DR</b> pueden servir para <b>verificar las BPF</b>.</li>
+</ul>
+<div class="mnem"><b>Datos de oro:</b> certificado BPF = <b>voluntario</b> + <b>máx. 3 años</b>. (2024·Q100, 2022·Q104, 2023·Q99)</div>
+</div>
+</div>
+<div class="section-divider">III · Papel de la norma UNE-EN ISO 22716</div>
+<div class="card c-teal full">
+<div class="card-header">📑 Papel de la UNE-EN ISO 22716</div>
+<div class="card-body">
+<p>Aplicación <b>voluntaria</b>; su efecto es la presunción de conformidad. Aporta el <b>«cómo» técnico</b> de una obligación que ya existe, sin crear obligaciones nuevas.</p>
+<ul>
+<li><b>Objeto</b>: producción, control, almacenamiento y expedición.</li>
+<li><b>Fuera de su alcance</b>: <span class="hl2">investigación y desarrollo</span>, <span class="hl2">distribución del producto acabado</span> y <span class="hl2">seguridad del personal y medio ambiente</span>.</li>
+<li>Estructura por <b>flujo del producto</b>: <b>15 secciones</b>, cada una abierta por un <b>«principio»</b>.</li>
+<li><b>Trampa de examen</b>: la presunción nace de <b>ajustarse</b> a la norma; <span class="hl2">no se exige acreditación ni certificación</span> conforme a ella. </li>
+</ul>
+<table class="via-table">
+<tr><th>Bloque</th><th>Secciones</th><th>Exigencia nuclear</th></tr>
+<tr><td><b>Recursos</b></td><td>Personal · Locales · Equipos</td><td><b>Locales</b>: diseñados, construidos y mantenidos de modo que <span class="hl">impidan el acceso de insectos, aves, roedores y otros animales</span>, con programa de control de plagas.</td></tr>
+<tr><td><b>Materiales</b></td><td>Materias primas · Material de acondicionamiento</td><td>Identificados según su situación: <span class="hl">aceptados, rechazados o en cuarentena</span>.</td></tr>
+<tr><td><b>Transformación</b></td><td>Producción · Productos acabados</td><td>La <b>liberación</b> la efectúa <span class="hl">personal autorizado responsable de la calidad</span>: quien produce no aprueba lo que produce.</td></tr>
+<tr><td><b>Garantía</b></td><td>Control de calidad · Fuera de especificaciones · Residuos · Subcontratación · Desviaciones · Reclamaciones y retiradas · Control de cambios · Auditoría interna · Documentación</td><td><b>Subcontratación</b>: <span class="hl">contrato o acuerdo por escrito</span>, controlado y confirmado mutuamente, que cubra las actividades subcontratadas.</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-rose full">
+<div class="card-header">⏱️ Plazos y cifras clave del tema</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Dato</th><th>Cifra</th><th>Norma</th></tr>
+<tr><td>DR: aportar datos que falten</td><td><b>10 días</b></td><td>RD 85/2018</td></tr>
+<tr><td>DR: aportar documentación acreditativa</td><td><b>15 días</b></td><td>RD 85/2018</td></tr>
+<tr><td>Identificación en la cadena (trazabilidad)</td><td><b>3 años</b></td><td>Reg. 1223/2009</td></tr>
+<tr><td>Certificado de BPF (validez máxima)</td><td><b>3 años</b></td><td>RD 85/2018</td></tr>
+<tr><td>Autorización producto de cuidado personal</td><td><b>5 años</b></td><td>RD 1599/1997</td></tr>
+<tr><td>Expediente de información (PIF): conservación</td><td><b>10 años</b></td><td>Reg. 1223/2009</td></tr>
+</table>
+<div class="mnem"><b>Cadena de plazos:</b> 10–15 (DR) · 3 (trazabilidad) · 3 (cert. BPF) · 5 (cuidado personal) · 10 (PIF).</div>
+</div>
+</div>
+<div class="section-divider">Anexo · Quién es la persona responsable</div>
+<div class="card c-purple full">
+<div class="card-header">👤 La regla y sus tres matices</div>
+<div class="card-body">
+<p><b>Regla:</b> «fabricante» = fabrica o manda fabricar <b>y</b> comercializa con su nombre o marca (las dos condiciones); para el cosmético fabricado en la Unión y no reexportado, la persona responsable es el <b>fabricante establecido en la Unión</b>.</p>
+<div class="trio">
+<div class="trio-box"><b>1 · Mandato escrito</b><br/>El fabricante (y también el importador) puede designar a otra persona establecida en la Unión, que acepta por escrito. Es persona responsable <b>salvo que delegue</b>.</div>
+<div class="trio-box"><b>2 · Fabricante fuera de la Unión</b><br/>Producto fabricado en la Unión por un fabricante establecido fuera: designa obligatoriamente a una persona responsable en la Unión.</div>
+<div class="trio-box"><b>3 · Exportado y reimportado</b><br/>Sale de la regla del fabricante: entra por la vía del <b>importador</b>, que es la persona responsable.</div>
+</div>
+<div class="mnem"><b>Trampa:</b> «el fabricante de la Unión es <u>siempre</u> la persona responsable» es falso; la formulación segura lleva «salvo designación por mandato escrito». El <b>distribuidor</b> solo lo es si usa su marca o modifica el producto; <b>traducir no es modificar</b>.</div>
+</div>
+</div>
+<div class="section-divider">Conclusión visual</div>
+<div class="card c-slate full">
+<div class="card-header">💡 En una frase</div>
+<div class="card-body">
+<ul>
+<li><b>Actividad</b> = declaración responsable ante la AEMPS, igual en cosméticos y en cuidado personal.</li>
+<li><b>Producto</b> = persona responsable garante del cosmético, que entra sin autorización previa; el de cuidado personal necesita autorización de comercialización (5 años).</li>
+<li><b>Frontera</b> = controles DIF (documental sistemático; frecuencia según riesgo) y cuatro extremos verificados.</li>
+<li><b>BPF</b> obligatorias, con el contenido en la <b>UNE-EN ISO 22716</b> y en el <b>anexo del RD 85/2018</b>; certificado voluntario (máx. 3 años).</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 92 ETGOA · Tercer ejercicio (desarrollo escrito) · Esquema de repaso visual — fuentes: Reg. (CE) 1223/2009, RD 85/2018, RD 1599/1997, Orden SPI/2136/2011, norma UNE-EN ISO 22716 y modelo e instrucciones de la declaración responsable de la AEMPS · ~60 min de repaso. Las preguntas de examen y el caso práctico viven en el informe EJ1/EJ4 del tema.</p>
+</body>
+</html>

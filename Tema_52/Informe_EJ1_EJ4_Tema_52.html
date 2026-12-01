@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 52 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:860px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.access-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:var(--blue);color:#fff;border-radius:20px;font-size:.8rem;font-weight:700;
+  padding:8px 16px;margin:4px 6px 4px 0;transition:background .12s}
+.access-btn:hover{background:var(--blue-d)}
+.access-btn.g{background:var(--green)} .access-btn.g:hover{background:#1b5e20}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card.anulada{border-left:4px solid #e53935;opacity:.8}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 52 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Tecnologías aplicadas a la obtención de formas sólidas orales para medicamentos de uso humano y veterinarios. Validación del proceso de producción. Especificaciones. Métodos de control.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área de procedencia: Química y Tecnología Farmacéutica</div>
+</header>
+<p style="margin-top:14px">
+<a class="access-btn" href="Tema_52_Modelo_Examen.pdf" target="_blank">📄 Abrir modelo (PDF)</a>
+<a class="access-btn" href="Esquema_Tema_52.html" target="_blank">🗺️ Esquema visual</a>
+</p>
+<p class="lead">Este informe hace tres cosas. Segundo, analiza el <b>EJ4</b> (caso práctico de Química) y resuelve, con <b>modelo de respuesta fundamentado</b>, las sub-preguntas que tocan el Tema 52. Tercero, responde a la pregunta que planteaste: <b>¿se pueden contestar las preguntas de otros años con el modelo actual?</b>, cruzando el temario vigente con la especialidad de procedencia de cada pregunta (sección 5).</p>
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene cuatro apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Tecnologías de obtención</h4>Cápsulas (duras/blandas, <span class="hl">Scherer</span>, Globex), <b>comprimidos</b> (compresión directa vs. <span class="hl">granulación</span> húmeda/seca; excipientes: diluyentes, aglutinantes, disgregantes, lubricantes), granulados; <b>procesos estándar vs. no estándar</b> (Anexo II de la guía EMA de validación: formas especializadas —<span class="hl2">liberación modificada</span>, bajo contenido <span class="hl2">≤ 2 %</span>—, nueva tecnología, esterilización no estándar; <b>todo biológico es no estándar</b>); <span class="hl">calidad por diseño (QbD, ICH Q8)</span>: QTPP → CQA → CPP → espacio de diseño.</div>
+<div class="card t"><h4>② Validación del proceso</h4><b>Anexo 15, «Cualificación y validación»</b>, de la Guía de NCF + guía EMA de validación de procesos; enfoques (tradicional/concurrente/<span class="hl2">retrospectiva ya no válida</span>/verificación continua); normalmente a escala de producción, <span class="hl">≥ 3 lotes</span> en el expediente si el proceso es no estándar; <b>lote piloto</b> = 10 % o 100.000 uds; protocolo (a priori) / informe (a posteriori); <b>CAPA</b> (ICH Q10). La <b>cualificación DQ·IQ·OQ·PQ</b> y la validación de la limpieza se desarrollan en el <b>tema 72</b> (y en el 85 para productos sanitarios).</div>
+<div class="card p"><h4>③ Especificaciones</h4><b>ICH Q6A</b> (humano) y <b>VICH GL39</b> (veterinario); ensayos <span class="hl">universales</span> (descripción, identificación, valoración, impurezas) vs. <span class="hl">específicos</span> (tamaño de partícula, polimorfismo, quiralidad, agua); criterios justificados con datos de desarrollo y estabilidad; disolventes residuales (ICH Q3C).</div>
+<div class="card a"><h4>④ Métodos de control</h4>Capítulos generales Ph. Eur.: <span class="hl">uniformidad</span> (2.9.40 AV / 2.9.5 masa), <b>disgregación</b> (2.9.1), <span class="hl">disolución</span> (2.9.3: S1 cada ≥ Q+5 %; retardada fase ácida ≤ 10 %), <b>friabilidad</b> (2.9.7 ≤ 1 %), dureza; técnicas HPLC/UV/IR y <span class="hl2">NIR (PAT)</span>.</div>
+<div class="card g"><h4>Conceptos transversales</h4><b>CEP</b> para avalar la sustancia activa; <span class="hl">bioexención BCS</span> (sólo liberación inmediata); parches transdérmicos y otras formas de la misma área; equivalencia <b>humano ⇄ veterinario</b> (ICH/VICH, misma Farmacopea); envases plásticos de formas orales; ensayo de <b>fraccionabilidad</b> de comprimidos ranurados.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Preguntas reales que miden el Tema 52, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se revela la correcta). Botón <b>↺ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el <b>año va siempre visible</b> para detectar normativa cambiada después.</p>
+<p class="legend">Calibración: las preguntas de <b>2025</b> (especialidad ya fusionada) y las del <b>área Química y Tecnología Farmacéutica</b> (procedencia directa del tema) son núcleo.</p>
+<h3>Eje ① · Tecnologías de obtención y QbD</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farm. · Q127 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">La «calidad por diseño» en la industria farmacéutica:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Da especial importancia a la forma y el color de los medicamentos, de forma que no sean confundibles y resulten atractivos.</button>
+<button onclick="qz(this)">B) Es una rama de la ingeniería que se ocupa de la fabricación de equipos industriales ajustados a formas específicas.</button>
+<button onclick="qz(this)">C) Se asegura de que el acondicionamiento secundario incluya la información exigida por ley y resulte atractivo.</button>
+<button data-correct="1" onclick="qz(this)">D) Pretende un conocimiento exhaustivo del proceso de fabricación que, idealmente, haga innecesaria la comprobación de las especificaciones del producto.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cubierta (§1.3): la calidad por diseño persigue un conocimiento del proceso que reduzca la dependencia del control final.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farm. · Q83 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación a una forma farmacéutica sólida de administración oral gastrorresistente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La especificación de disolución se define con un punto de muestreo.</button>
+<button onclick="qz(this)">B) Siempre se debe realizar un estudio de estabilidad en uso.</button>
+<button data-correct="1" onclick="qz(this)">C) Su proceso de fabricación es considerado un proceso no estándar.</button>
+<button onclick="qz(this)">D) Su proceso de fabricación es considerado un proceso estándar.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov"><b>Cubierta (§2.2)</b>: el Anexo II de la guía EMA de validación de procesos incluye las <b>preparaciones de liberación modificada</b> entre las formas «especializadas», y por eso su proceso es <b>no estándar</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q89 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale el enunciado FALSO en relación con la fabricación de medicamentos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los procesos de fabricación se clasifican en estándar o no estándar.</button>
+<button onclick="qz(this)">B) La designación como no estándar depende de factores como la naturaleza del principio activo o del producto terminado.</button>
+<button data-correct="1" onclick="qz(this)">C) La fabricación de formas «especializadas» (p. ej. liberación modificada) se considera un proceso estándar.</button>
+<button onclick="qz(this)">D) Incorporar nueva tecnología a un proceso convencional lo convierte en no estándar.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov"><b>Cubierta (§2.2)</b>: los distractores salen del Anexo II —factores de la designación, formas especializadas (liberación modificada) e incorporación de nueva tecnología a un proceso convencional—. La declaración estándar/no estándar va en la sección 2.B del expediente veterinario (3.2.P.3.5 en humano).</div>
+</div>
+
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q83 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes procesos de fabricación NO se considera un proceso de fabricación no estándar:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Aquellos procesos en los que se realiza una liofilización</button>
+<button onclick="qz(this)">B) La fabricación de formas farmacéuticas especiales</button>
+<button onclick="qz(this)">C) La fabricación de suspensiones, emulsiones u otras formas líquidas dispersas</button>
+<button data-correct="1" onclick="qz(this)">D) La fabricación de soluciones orales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q66 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el enfoque de la “calidad por diseño”, indique la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un parámetro de proceso crítico (critical process parameter ó CPP) es una propiedad o característica física, química, biológica o microbiológica que debe mantenerse en un límite, rango o distribución adecuados para asegurar la calidad del producto</button>
+<button data-correct="1" onclick="qz(this)">B) Habitualmente, un riesgo se define como la combinación de la probabilidad de que ocurra un daño y la severidad de dicho daño; también puede considerarse la capacidad para detectar el daño</button>
+<button onclick="qz(this)">C) Un atributo crítico de calidad (critical quality attribute ó CQA) es aquel atributo de calidad cuya variabilidad tiene impacto en un parámetro de proceso crítico y por tanto debe ser controlado para asegurar que el proceso produce la calidad deseada</button>
+<button onclick="qz(this)">D) El diseño de experimentos es la herramienta estadística más utilizada para ordenar en una escala los riesgos asociados a un proceso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ② · Validación del proceso de producción</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farm. · Q82 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En el expediente de unos comprimidos recubiertos de liberación inmediata ¿deben presentarse datos de validación del proceso a escala de producción?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sí, siempre deben presentarse resultados de al menos 3 lotes a escala de producción.</button>
+<button onclick="qz(this)">B) Sí, ya que se trata de comprimidos recubiertos.</button>
+<button data-correct="1" onclick="qz(this)">C) Sí, a menos que se justifique lo contrario, cuando el contenido en principio activo sea menor del 2 %.</button>
+<button onclick="qz(this)">D) No, ya que se trata de una forma muy convencional.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov"><b>Cubierta (§2.2)</b>: el Anexo II lista como forma «especializada» —y por tanto proceso <b>no estándar</b>— las <b>unidades con principio activo en bajo contenido (≤ 2 % de la composición)</b>, que exigen datos a escala de producción salvo justificación. Es la fuente literal de esta pregunta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 (reserva) · Química y Tecnología Farm. · Q83 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo con la directriz «Guideline on process validation for finished products», sobre la validación del proceso:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La validación retrospectiva sigue siendo un enfoque aceptable por defecto.</button>
+<button data-correct="1" onclick="qz(this)">B) El enfoque tradicional exige un número predefinido de lotes a escala de producción; la verificación continua es una alternativa para productos desarrollados por QbD.</button>
+<button onclick="qz(this)">C) Basta la validación a escala piloto para liberar el producto al mercado.</button>
+<button onclick="qz(this)">D) El protocolo de validación se aprueba después de obtener los resultados.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cubierta (§2.1–2.3): tradicional vs. verificación continua y retrospectiva descartada (§2.1); validación completa en piloto no útil (§2.2); protocolo aprobado a priori (§2.3). <i>(Reconstrucción del sentido de la pregunta; la respuesta correcta oficial es la opción que refleja el enfoque tradicional/continuo.)</i></div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Productos Sanitarios · Q71 <span class="tag core">EJE ② (transversal)</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el procesado aséptico de productos sanitarios, se define como cualificación operacional (OQ):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La obtención y documentación de evidencia de que el equipo instalado opera dentro de los límites predeterminados cuando se usa según sus procedimientos.</button>
+<button onclick="qz(this)">B) Un proceso documentado para garantizar la fiabilidad del equipo antes de aprobarlo.</button>
+<button onclick="qz(this)">C) La evidencia de que el equipo funciona coherentemente y genera producto conforme (eso es la PQ).</button>
+<button onclick="qz(this)">D) La evidencia de que el equipo se ha instalado según su especificación (eso es la IQ).</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Fuera del modelo del tema 52 por decisión de alcance. Dueño: <b>tema 85</b> (esterilización de productos sanitarios), que define las cualificaciones de instalación, operacional y de funcionamiento; el <b>tema 72</b> desarrolla las etapas del Anexo 15.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (esp. fusionada) · Q108 <span class="tag y2025">2025</span> <span class="tag core">EJE ② (transversal)</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según UNE-EN ISO 11135:2015 (esterilización por óxido de etileno), la cualificación del funcionamiento (PQ) es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Evidencia de que el equipo instalado funciona dentro de los límites cuando se usa según sus procedimientos (eso es la OQ).</button>
+<button onclick="qz(this)">B) Evidencia de que el equipo se ha proporcionado e instalado según su especificación (eso es la IQ).</button>
+<button data-correct="1" onclick="qz(this)">C) Evidencia de que el equipo, instalado y utilizado según los procedimientos, funciona de forma coherente según criterios predeterminados y genera producto conforme.</button>
+<button onclick="qz(this)">D) La relación entre los valores indicados por un instrumento y los obtenidos con patrones (eso es la calibración).</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Dueño: <b>tema 85</b> (normas ISO de esterilización de productos sanitarios), que la cubre. Ojo a la trampa de nombres que recoge el <b>tema 72</b>: el Anexo 15 llama «del funcionamiento» a la OQ, y el reglamento veterinario y estas normas, a la PQ. Par con la anterior; al ser de 2025 pesa más.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Inspección y Control · Q65 <span class="tag core">EJE ② (transversal)</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Respecto a la validación de la limpieza en el proceso de fabricación, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es aceptable una verificación tras cada lote en medicamentos en investigación.</button>
+<button onclick="qz(this)">B) En producción por campañas, la duración máxima de la campaña es la base de la validación de la limpieza.</button>
+<button onclick="qz(this)">C) El muestreo se hace por torundas y/o aclarado u otros medios según el equipo.</button>
+<button data-correct="1" onclick="qz(this)">D) Se acepta repetir la limpieza y reanalizar hasta obtener resultados de residuos aceptables.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Fuera del modelo del tema 52: la validación de la limpieza es materia del <b>tema 72</b>, que la cubre (campañas, muestreo por torundas o aclarado).</div>
+</div>
+
+<h3>Eje ③ · Especificaciones</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (esp. fusionada) · Q78 <span class="tag y2025">2025</span> <span class="tag core">EJE ③/④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con el ensayo de fraccionabilidad de comprimidos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La fraccionabilidad debe ser evaluada y autorizada por la autoridad competente.</button>
+<button data-correct="1" onclick="qz(this)">B) Es un ensayo obligatorio para todos los comprimidos de liberación prolongada.</button>
+<button onclick="qz(this)">C) Durante el desarrollo debe evaluarse la eficacia de las ranuras en cuanto a uniformidad de masa de las fracciones.</button>
+<button onclick="qz(this)">D) Se describe en la monografía general de comprimidos de la Farmacopea Europea.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov"><b>Cubierta (§3.5)</b>: el modelo responde a las tres preguntas que resuelven las opciones. <b>Cuándo</b>: durante el desarrollo, por la uniformidad de masa de las fracciones. <b>Quién</b>: la autoridad competente la evalúa y la autoriza si la subdivisión sirve a la posología. <b>Dónde</b>: apartado de producción de la monografía general de Comprimidos, con los datos en el desarrollo farmacéutico del expediente (3.2.P.2 / 2A2). Y añade que las formas de liberación prolongada, en general, no deben llevar ranura.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q105 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la ICH Topic Q 6 A (Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances), ¿cuál de las siguientes afirmaciones es FALSA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La identificación de una sustancia activa únicamente mediante un tiempo de retención en cromatografía no se considera específica</button>
+<button onclick="qz(this)">B) Cuando una nueva sustancia activa es una sal, debe aplicarse un método de identificación específico para los iones individuales</button>
+<button data-correct="1" onclick="qz(this)">C) En ningún caso es posible emplear el mismo procedimiento para determinar la cuantificación de la sustancia activa y la cuantificación de las impurezas</button>
+<button onclick="qz(this)">D) Una combinación de HPLC / UV matriz de diodos puede considerarse específica como prueba de identificación de una sustancia activa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q80 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones en relación al ensayo de fraccionabilidad de comprimidos es VERDADERA?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se describe en la Guía de Desarrollo Farmacéutico (ICH Q8)</button>
+<button onclick="qz(this)">B) Se describe en la Guía europea de fabricación de medicamentos (CPMP/QWP/486/95)</button>
+<button onclick="qz(this)">C) Se describe en el Anexo I de la Directiva 2001/83, por la que se establece un código comunitario sobre medicamentos para uso humano</button>
+<button data-correct="1" onclick="qz(this)">D) Se describe en la monografía general de comprimidos de Farmacopea Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q74 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las especificaciones de un medicamento, indique cuál de las siguientes afirmaciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El criterio de aceptación del ensayo de potencia incluido en la especificación de todo medicamento debe ser 95-105% a liberación y a plazo de validez</button>
+<button data-correct="1" onclick="qz(this)">B) “Conforme a especificaciones” significa que el medicamento analizado con el método de análisis incluido en la especificación cumple las especificaciones aprobadas</button>
+<button onclick="qz(this)">C) Las especificaciones del producto terminado deben permitir la caracterización completa del mismo</button>
+<button onclick="qz(this)">D) Todos los medicamentos del mismo principio activo y una misma forma farmacéutica han de tener las mismas especificaciones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q62 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la ICH Topic Q 6 A (Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances) ¿cúal es la técnica físico química menos idónea para determinar si existen distintas formas polimórficas en una sustancia activa?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) IR de estado sólido</button>
+<button onclick="qz(this)">B) Difracción de polvo de rayos X</button>
+<button onclick="qz(this)">C) Microscopía óptica</button>
+<button data-correct="1" onclick="qz(this)">D) Ensayo de disolución</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q119 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a lo establecido en la guía ICH Q6A de especificaciones, procedimientos y criterios de aceptación para nuevas sustancias activas y medicamentos, se entiende por especificaciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La confirmación de que el procedimiento analítico utilizado para una prueba en concreto es adecuado para el uso previsto</button>
+<button onclick="qz(this)">B) Los límites numéricos que se establecen para el control de una sustancia</button>
+<button data-correct="1" onclick="qz(this)">C) Una lista de parámetros referenciado a unos procedimientos analíticos y con unos criterios de aceptación</button>
+<button onclick="qz(this)">D) Identificación de las características críticas de una materia prima para asegurar la calidad de un producto terminado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Biológicos · Q64 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las especificaciones para comprimidos orales antimicrobianos ¿cuál de los siguientes parámetros NO es necesario que esté incluido cómo especificación?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Identidad</button>
+<button onclick="qz(this)">B) Control de productos de degradación</button>
+<button data-correct="1" onclick="qz(this)">C) Esterilidad</button>
+<button onclick="qz(this)">D) Disolución</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Eje ④ · Métodos de control (Farmacopea Europea)</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farm. · Q129 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Según Ph. Eur. 2.9.3, la especificación del primer estadio (A1) de la etapa ácida del ensayo de disolución de formas de <b>liberación retardada</b> es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ningún valor individual es menor del Q + 5 %.</button>
+<button onclick="qz(this)">B) Ningún valor individual es menor del 10 % disuelto.</button>
+<button onclick="qz(this)">C) Ningún valor individual excede del Q + 5 %.</button>
+<button data-correct="1" onclick="qz(this)">D) Ningún valor individual excede del 10 % disuelto.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cubierta literalmente (anexo de disolución y disgregación): en la etapa ácida de la liberación retardada, <b>ningún valor individual superior al 10 % disuelto</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farm. · Q109 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Especificación de disolución en el primer estadio (S1) para formas orales sólidas de <b>liberación inmediata</b> (Ph. Eur. 2.9.3):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para 6 comprimidos, cada valor no es menor de Q.</button>
+<button data-correct="1" onclick="qz(this)">B) Para 6 comprimidos, cada valor no es menor de Q + 5 %.</button>
+<button onclick="qz(this)">C) Para 6 comprimidos, cada valor no es menor de Q + 10 %.</button>
+<button onclick="qz(this)">D) Para 6 comprimidos, cada valor no es menor de Q + 15 %.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cubierta literalmente (anexo de disolución y disgregación): en S1 ninguna de las 6 unidades por debajo de <b>Q + 5 %</b>.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Química y Tecnología Farm. · Q72 <span class="tag core">EJE ④ (transversal)</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la guía EMA de bioequivalencia (CPMP/EWP/QWP/1401/98), la bioexención por Sistema de Clasificación Biofarmacéutica (BCS) se aplica en productos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De estrecho margen terapéutico.</button>
+<button onclick="qz(this)">B) Con sustancia activa de baja solubilidad e incompleta absorción.</button>
+<button data-correct="1" onclick="qz(this)">C) Sólidos orales de liberación inmediata.</button>
+<button onclick="qz(this)">D) Sólidos orales de liberación modificada.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Parcial: la bioexención BCS enlaza disolución con biodisponibilidad (§3.1 y sustitución por disgregación en §3.2), pero la bioequivalencia es materia del Tema 31/48. Se conserva por su conexión disolución↔biodisponibilidad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farm. · Q80 <span class="tag core">EJE ④ (envases)</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Sobre la calidad de los materiales plásticos de los envases de formas orales sólidas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sólo se aceptan los que cumplan el cap. 3.1 «Materials Used for the Manufacture of Containers».</button>
+<button onclick="qz(this)">B) Sólo se aceptan los que cumplan el cap. 3.2.2 «Plastic Containers and Closures».</button>
+<button onclick="qz(this)">C) Sólo se aceptan los que cumplan el cap. 3.1.11 (PVC no plastificado para formas sólidas orales).</button>
+<button data-correct="1" onclick="qz(this)">D) Los materiales que cumplan la legislación alimentaria de la UE sobre plásticos en contacto con alimentos se consideran aceptables.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Parcial: materia limítrofe con el tema de envases; útil porque conecta con la P5 del EJ4 2024 (envase de solución oral y legislación alimentaria).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Química y Tecnología Farm. · Q85 (= 2022 · Insp · Q90) <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA sobre los parches transdérmicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es una forma con un reservorio de principio activo que se libera lentamente al aplicarlo sobre la piel.</button>
+<button onclick="qz(this)">B) Su objetivo es que el fármaco pase a la circulación sistémica a través de la piel.</button>
+<button onclick="qz(this)">C) Se incluye el ensayo de disolución en sus especificaciones.</button>
+<button data-correct="1" onclick="qz(this)">D) Se aplican sobre piel lesionada para una acción local.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Parcial: los transdérmicos no son formas sólidas orales, pero la pregunta cae en el área Química y aparece dos veces (Quim y Insp). Su punto útil: la disolución también entra en sus especificaciones.</div>
+</div>
+
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q108 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En la elección del ensayo de la velocidad de disolución de la sustancia activa(s) de una forma de dosificación sólida, se deben tener en cuenta una serie de requisitos; ¿cuál de los siguientes requisitos es FALSO?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El aparato que se utiliza</button>
+<button data-correct="1" onclick="qz(this)">B) La elección de un aparato no depende de las características físico-químicas de la forma de dosificación</button>
+<button onclick="qz(this)">C) La composición, el volumen y la temperatura del medio de disolución</button>
+<button onclick="qz(this)">D) La velocidad de rotación o la velocidad de flujo del medio de disolución</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q82 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a la normativa europea relativa a las formas de liberación modificada, las pruebas de liberación in vitro deberán realizarse bajo condiciones “sink”. En estas condiciones, la cantidad de sustancia disuelta al final del ensayo de disolución NO excede:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Del 10% de la dosis etiquetada</button>
+<button data-correct="1" onclick="qz(this)">B) Del 30% de la concentración de saturación</button>
+<button onclick="qz(this)">C) Del 80% de la concentración de saturación</button>
+<button onclick="qz(this)">D) Del 40% de la concentración de saturación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q81 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a las especificaciones de un medicamento que es una forma farmacéutica sólida de administración oral, ¿cuál de los siguientes parámetros NO tendría que ser incluido en las especificaciones propuestas para su control?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Identidad</button>
+<button onclick="qz(this)">B) Impurezas</button>
+<button data-correct="1" onclick="qz(this)">C) Esterilidad</button>
+<button onclick="qz(this)">D) Disolución</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q92 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes ensayos analíticos sería necesario incluir en las especificaciones de un medicamento veterinario en forma de comprimido:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) pH</button>
+<button onclick="qz(this)">B) Esterilidad</button>
+<button onclick="qz(this)">C) Contenido del conservante antimicrobiano</button>
+<button data-correct="1" onclick="qz(this)">D) Disolución y/o disgregación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<h3>Guía transversal · EMA sobre fabricación de la forma farmacéutica terminada</h3>
+<p>La <b>Guideline on manufacture of the finished dosage form</b> (EMA/CHMP/QWP/245074/2015) es la norma matriz de <b>cómo se describe y documenta el proceso de fabricación en el expediente</b>: sigue la estructura del <span class="hl">Módulo 3, sección 3.2.P.3 del CTD</span> y sustituye a la antigua nota CPMP/QWP/486/95. <b>Ninguna pregunta la cita por su código</b>, pero varias caen de lleno en su contenido. El modelo la <b>cita en la introducción</b>.</p>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farm. · Q91 <span class="tag core">§4.4 Etapas críticas</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En el dosier de un medicamento en investigación con una sustancia de origen químico usado en un ensayo clínico fase II, ¿hay que presentar información sobre el control de pasos críticos e intermedios?</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Si se trata del proceso de fabricación de un producto estéril, hay que presentarla.</button>
+<button onclick="qz(this)">B) Si en la fabricación se han identificado pasos críticos, debe documentarse su control, así como los posibles intermedios.</button>
+<button onclick="qz(this)">C) Nunca hay que presentar esta información.</button>
+<button onclick="qz(this)">D) Sólo si en el proceso de fabricación hay algún intermedio.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Materia del §4.4 de la guía (controles de etapas críticas e intermedios), aquí en su versión reducida para medicamentos en investigación. Pregunta contraintuitiva: la plantilla oficial da <b>A</b>, no la B que «suena» mejor.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Química y Tecnología Farm. · Q70 <span class="tag core">§4.2 Fórmula del lote</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la ICH Q8(R2), cualquier sobredosificación (<i>overage</i>) debe justificarse considerando seguridad y eficacia. En general se puede sobredosificar la sustancia activa:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Para compensar la degradación durante la fabricación del medicamento.</button>
+<button onclick="qz(this)">B) Para aumentar el plazo de validez del medicamento.</button>
+<button onclick="qz(this)">C) Si no aparece en la formulación final, no debe justificarse.</button>
+<button data-correct="1" onclick="qz(this)">D) Para compensar pérdidas de fabricación esperadas y documentadas.</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">La pregunta cita ICH Q8, pero es el §4.2 de esta guía el que obliga a declarar las sobredosificaciones <b>en términos cuantitativos</b> y justificarlas en el desarrollo farmacéutico (3.2.P.2).</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Análisis Químico · Q64 <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La guía referida a desarrollo farmacéutico (ICH guideline Q8 (R2) on pharmaceutical development) a cuál de los siguientes contenidos NO aplica:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) A la documentación referida a las presentaciones de los medicamentos durante las fases de investigación clínica de desarrollo de fármacos</button>
+<button onclick="qz(this)">B) A la documentación referida a la compatibildad de la sustancia activa y excipientes</button>
+<button onclick="qz(this)">C) A la documentación referida a la elección y concentración de los excipientes elegidos</button>
+<button onclick="qz(this)">D) A la documentación referida a una sobredosificación de la sustancia activa debida a la pérdida durante la fabricación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<p class="legend">Tercera pregunta de su órbita: <b></b> (lote piloto 10 % / 100.000 uds), ya incluida en el eje ②.</p>
+<div class="note">Se descartan por pertenecer a otros temas del temario vigente: <b>Medicamentos Biológicos/Biotecnológicos</b> (ICH Q5A/Q6B, seguridad viral, ADN residual, impurezas del proceso → Temas 64/65) — 2024·MedBio·77/88/95/96/97, 2022·MedBio·129, 2023·MedBio·77/88, 2024·MedBio·87, 2022A·MedBio·55/92/105; <b>Productos Sanitarios</b> (RD 192/2023, MDR, reprocesamiento → Temas 79–96) — 2024·ProdSan·53/55/58, 2022·ProdSan·72; <b>Inspección</b> (cremas, gases, radiofármacos, med. en investigación → Temas 68–78) — 2022/2023·Insp·60, 2023·Insp·58/63, 2024·Insp·55/56/67; <b>Evaluación de Sustancias</b> ((Q)SAR → Tema 97) — 2024·EvalSust·88; <b>Med. Veterinarios inmunológicos</b> (adyuvantes/conservantes en vacunas → Tema 56) — 2024·MedVet·107.</div>
+
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card" data-correct="D">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2022·Quim·127</div>
+<div class="quiz-q">La “calidad por diseño” en la industria farmacéutica:</div>
+<div class="quiz-opts">
+<button data-letter="A">A) Da especial importancia a la forma y el color de los medicamentos, de forma que éstos no sean confundibles entre sí y, al mismo tiempo, resulten atractivos para el paciente</button>
+<button data-letter="B">B) Es una rama de la ingeniería que se ocupa de la fabricación de equipos industriales perfectamente ajustados a la producción de formas farmacéuticas específicas</button>
+<button data-letter="C">C) Se asegura de que el acondicionamiento secundario del producto medicinal incluya toda la información exigida por ley además de que el aspecto del embalaje resulte atractivo</button>
+<button data-letter="D">D) Pretende un conocimiento exhaustivo del proceso de fabricación que, idealmente, haga innecesaria la comprobación de las especificaciones del producto</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2022·Quim·120</div>
+<div class="quiz-q">El Infrarrojo cercano (NIR) NO se usa para:</div>
+<div class="quiz-opts">
+<button data-letter="A">A) Análisis del polimorfismo</button>
+<button data-letter="B">B) Monitorización de operaciones como control en proceso</button>
+<button data-letter="C">C) Obtención directa del peso molecular</button>
+<button data-letter="D">D) Identificación de sustancias activas</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2023·Quim·82</div>
+<div class="quiz-q">En el expediente de la solicitud de autorización de comercialización de unos comprimidos recubiertos de liberación inmediata ¿deben presentarse datos de validación del proceso de fabricación a escala de producción?:</div>
+<div class="quiz-opts">
+<button data-letter="A">A) Si, siempre deben presentarse resultados de al menos 3 lotes a escala de producción</button>
+<button data-letter="B">B) Si, ya que se trata de comprimidos recubiertos</button>
+<button data-letter="C">C) Si, a menos que se justifique lo contrario, cuando el contenido en principio activo sea menor del 2 %</button>
+<button data-letter="D">D) No, ya que se trata de una forma muy convencional</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2023·Quim·118</div>
+<div class="quiz-q">Indique la opción FALSA en relación con la técnica de espectrofotometría de infrarrojo cercano (NIR):</div>
+<div class="quiz-opts">
+<button data-letter="A">A) Permite realizar medidas en el proceso de fabricación de medicamentos</button>
+<button data-letter="B">B) Para la identificación de sustancias activas puede requerir el uso de métodos quimiométricos adecuados</button>
+<button data-letter="C">C) Las condiciones ambientales, como la temperatura y la humedad, pueden afectar a la respuesta espectral</button>
+<button data-letter="D">D) La técnica permite realizar análisis cualitativos, pero no cuantitativos</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="A">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2023·Quim·129</div>
+<div class="quiz-q">Según el capítulo general de Farmacopea Europea, 2.9.3. “Dissolution Test for Solid Dosage Forms”, la especificación del primer estadio (A1) de la etapa ácida del ensayo de disolución de formas farmacéuticas orales sólidas de liberación retardada es:</div>
+<div class="quiz-opts">
+<button data-letter="A">A) Ningún valor individual es menor del Q + 5 %</button>
+<button data-letter="B">B) Ningún valor individual es menor del 10% disuelto</button>
+<button data-letter="C">C) Ningún valor individual excede del Q + 5 %</button>
+<button data-letter="D">D) Ningún valor individual excede del 10% disuelto</button>
+</div>
+<button class="quiz-reset">↺ Reintentar</button>
+<div style="font-size:0.72rem;color:#92400e;background:#fef3c7;border-radius:5px;padding:6px 8px;margin-top:6px;">Nota Ph. Eur. 2.9.3: en la <b>etapa ácida</b> (Tabla 2.9.3.-3, A1) el criterio literal es «ningún valor excede del 10 % disuelto» (opción D). «No menor de Q+5 %» corresponde a la <b>etapa tampón</b> (B1). La clave oficial marca A; estúdialo con cautela.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span style="background:#00897b;color:#fff;border-radius:3px;padding:1px 5px;font-size:0.7rem;margin-right:4px;">2025</span>2025·Garantias·Q96</div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la validación del proceso de fabricación de un medicamento:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los proveedores de materias primas críticas deben cualificarse previamente a la fabricación de los lotes de validación</button>
+<button data-correct="1" onclick="qz(this)">B) Los lotes fabricados para la validación del proceso no podrán liberarse al mercado</button>
+<button onclick="qz(this)">C) Los procesos de producción pueden utilizar un enfoque tradicional o un enfoque de verificación continua</button>
+<button onclick="qz(this)">D) El número de lotes de validación podría reducirse utilizando el “bracketing” para las diferentes concentraciones, tamaños de lote, presentaciones y tipos de envases</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Cubierta por el <b>tema 72</b> (proveedores críticos, liberación de los lotes de validación y estudio de extremos); el modelo del 52 solo permite confirmar la opción de los enfoques (§2.1).</div>
+</div>
+
+
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4): cómo entra el tema en el caso práctico</h2>
+<p>Los EJ4 de Química son <b>casos integrados</b> de registro/control de un medicamento ficticio (siempre un <b>comprimido</b> genérico): un dosier de autorización con sus especificaciones, su validación, su estabilidad y su control de mercado. El Tema 52 ocupa las sub-preguntas de <b>tecnología, validación del proceso, especificaciones y disolución</b>; el resto (análisis instrumental, estabilidad, estándares de referencia, ISO 17025, nitrosaminas, variaciones) pertenece a otros temas y se lista sin resolver.</p>
+<table>
+<tr><th>Caso (medicamento)</th><th>Sub-preguntas del Tema 52 (se resuelven)</th><th>Sub-preguntas de otros temas (solo se listan)</th></tr>
+<tr><td><b>2022 · Aempsina</b><br/>comprimidos LP EFG</td><td><span class="hl">P4</span> validación del proceso · <span class="hl">P5</span> especificaciones + control enantiomérico · <span class="hl">P6</span> disolución de monografía Ph. Eur. · <span class="hl3">P2 (parcial)</span> CEP/sustancia activa</td><td>P1 estabilidad/validez, P3 ICP-MS, P7 variaciones, P8 nitrosaminas, P9 estándares, P10 identificación (análisis)</td></tr>
+<tr><td><b>2023 · Alzheimina</b><br/>comprimidos EFG</td><td><span class="hl">P2</span> especificación SA + disolventes residuales · <span class="hl">P3</span> adecuación de parámetros · <span class="hl3">P1 (parcial)</span> CEP en fase I</td><td>P4 validación método (Q2), P5-P6 estabilidad, P7-P8-P9-P10 ISO 17025 / idoneidad sistema / ICH Q3B / no conformidad</td></tr>
+<tr><td><b>2024 · Luverter</b><br/>comprimidos recubiertos</td><td><span class="hl">P2</span> diferencias de especificaciones SA vs. PT · <span class="hl">P10</span> evaluación de resultados de disolución (2.9.3) · <span class="hl3">P6 (parcial)</span> validación del método de disolución (Q2)</td><td>P1 sitios/QP, P3 nitrosaminas, P4 variación de forma, P5 envase, P7 condiciones cromatográficas, P8-P9 ISO 17025 / estándar CRS</td></tr>
+</table>
+
+<h2 class="sec">4 · Modelo de respuesta EJ4 (sub-preguntas del Tema 52)</h2>
+
+<div class="case-head">
+<h3>Caso 2022 · Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada EFG</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2022</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado general (resumen)</div>
+El laboratorio DORVIR presenta a la AEMPS, por procedimiento nacional, <b>Aempsina Dorvir 0,4 mg comprimidos de liberación prolongada EFG</b>. La calidad de la sustancia activa (Aempsina, síntesis química, <b>un único enantiómero</b>) se avala con un <b>CEP</b> que incluye tests adicionales de paladio (NMT 10 ppm) y de metanol. Las especificaciones del producto terminado incluyen apariencia, pérdida por desecación, identificación (HPLC/UV), <b>uniformidad de dosis unitaria (2.9.40, AV NMT 15,0)</b>, valoración, sustancias relacionadas, <b>disolución (Q=10-30 % en 2 h; Q=80 % en 24 h)</b> y control microbiológico.</div>
+<div class="ans">
+<h4>P4 · ¿Es aceptable el protocolo de validación del proceso presentado?</h4>
+<p>El enunciado llama protocolo al plan de validación que se presenta en el expediente. Conviene distinguir dos documentos:</p>
+<ul>
+<li><b>Esquema de validación.</b> Es el plan de validación que la guía de la EMA pide en el expediente cuando no se aportan datos a escala de producción. Es lo que aquí se evalúa.</li>
+<li><b>Protocolo de validación.</b> Es el documento de la planta que exigen las normas de correcta fabricación (Anexo 15), con los parámetros críticos del proceso, los atributos críticos de calidad y sus criterios de aceptación.</li>
+</ul>
+<p><b>Contenido del esquema.</b> Según la guía de la EMA, el esquema de validación presentado en el expediente es aceptable en su contenido si recoge, como mínimo:</p>
+<ul>
+<li>una descripción breve del proceso con el resumen de las etapas críticas o de los parámetros críticos que se vigilarán;</li>
+<li>la especificación de liberación del producto terminado;</li>
+<li>los métodos analíticos;</li>
+<li>los controles en proceso con sus criterios de aceptación;</li>
+<li>los ensayos adicionales previstos;</li>
+<li>el plan de muestreo: dónde, cuándo y cómo se toman las muestras;</li>
+<li>los métodos de registro y evaluación de los resultados;</li>
+<li>el calendario propuesto.</li>
+</ul>
+<p>Los estudios se harán en lotes a escala de producción, normalmente un mínimo de 3 consecutivos.</p>
+<p><b>Suficiencia.</b> Depende del tipo de proceso:</p>
+<ul>
+<li><b>Proceso estándar.</b> El plan basta para la solicitud. La validación se ejecuta después, y el informe de los lotes queda disponible para la inspección.</li>
+<li><b>Proceso no estándar.</b> El plan no basta. El expediente debe aportar, antes de la autorización, los resultados de lotes consecutivos a escala de producción: al menos 3, salvo justificación, o 1 o 2 si se apoyan en lotes a escala piloto y se justifica.</li>
+</ul>
+<p>Aempsina Dorvir es un comprimido de liberación prolongada, y la guía de la EMA considera las preparaciones de liberación modificada un ejemplo de proceso no estándar. Por eso el plan presentado <b>no es aceptable por sí solo</b>: faltan los datos de validación a escala de producción. La objeción solo se salva si el solicitante justifica que, en su planta, el proceso es estándar, teniendo en cuenta el riesgo para el paciente.</p>
+<div class="fund"><b>Fundamento:</b> Guía de la EMA sobre validación de procesos de productos terminados (esquema de validación, procesos no estándar, datos antes de la autorización y número de lotes) y Anexo 15, «Cualificación y validación», de la Guía de Normas de Correcta Fabricación de Medicamentos de Uso Humano y Veterinario.</div>
+</div>
+<div class="ans">
+<h4>P5 · Aceptabilidad de las especificaciones del producto terminado y control enantiomérico</h4>
+<p>La especificación se evalúa frente a varias referencias, cada una para una parte:</p>
+<ul>
+<li><b>Guía ICH Q6A.</b> Da el marco general: exige los ensayos universales, es decir, descripción, identificación, valoración e impurezas, y los específicos de la forma farmacéutica, cada uno con un criterio justificado por los datos de desarrollo, de los lotes clínicos y de estabilidad.</li>
+<li><b>Guía ICH Q3B(R2).</b> Fija los umbrales de los productos de degradación y qué debe recoger la especificación sobre ellos.</li>
+<li><b>Guía de la EMA sobre formas orales de liberación modificada.</b> Fija los puntos de la especificación de disolución.</li>
+<li><b>Farmacopea Europea.</b> Aporta los ensayos y criterios de la monografía de la forma farmacéutica y de los capítulos generales, como el de calidad microbiológica de las preparaciones no estériles.</li>
+</ul>
+<p>El pliego recoge los ensayos universales y los específicos, y el control microbiológico coincide con los criterios de la Farmacopea Europea para preparaciones orales no acuosas. Presenta, sin embargo, varios puntos que objetar:</p>
+<ul>
+<li><b>Disolución con dos puntos.</b> En una forma oral de liberación prolongada la especificación debe incluir en general al menos tres puntos: uno temprano que descarte la liberación masiva de la dosis, típicamente del 20 al 30 % disuelto, otro que asegure la forma del perfil, en torno al 50 %, y otro que asegure la liberación de la mayor parte, Q = 80 %. Falta el punto intermedio.</li>
+<li><b>Umbrales de degradación.</b> Con una dosis diaria máxima de 0,4 mg, la guía ICH Q3B fija 0,1 % para notificar y 1,0 % para identificar y cualificar, porque el 1,0 % de 0,4 mg, 4 µg, es inferior a 5 µg y a 50 µg. El umbral de notificación no es un límite: marca el nivel a partir del cual un resultado debe comunicarse. El criterio general para los productos de degradación no especificados debe ser igual o inferior al umbral de identificación, de modo que el límite de 0,2 % para cada impureza desconocida es aceptable y no plantea objeción de seguridad.</li>
+<li><b>Ningún producto de degradación especificado.</b> La especificación incluye el criterio general para cualquier producto de degradación no especificado (0,2 %) y el de los totales (0,5 %), pero no lista ninguno con su propio criterio. Puede aceptarse si se justifica: la selección se basa en los productos de degradación hallados en los lotes del proceso comercial y en los estudios de estabilidad, y el solicitante debe razonar la inclusión o exclusión de cada uno. Procede pedirle ese perfil de degradación. En el producto terminado se controlan los productos de degradación, y no las impurezas de síntesis ya controladas en la sustancia activa.</li>
+<li><b>Mismos límites a liberación y caducidad.</b> Los productos de degradación pueden aumentar durante el periodo de validez. Por eso el criterio de cada uno se fija teniendo en cuenta su aumento durante los estudios de estabilidad, y en la Unión Europea se exigen especificaciones distintas de liberación y de caducidad cuando los criterios difieren, con un límite de liberación más estricto que deja margen para ese aumento. Proponer el mismo límite en los dos momentos supone que la degradación no aumenta, y solo es aceptable si los datos de estabilidad lo demuestran.</li>
+</ul>
+<p>La <b>ausencia del control enantiomérico</b> puede aceptarse con condiciones. Las impurezas enantioméricas quedan fuera de las guías ICH Q3A y Q3B, y la guía ICH Q6A exige controlar el otro enantiómero en el medicamento salvo que se haya demostrado que la racemización es insignificante durante la fabricación y el almacenamiento. Si la especificación de la sustancia activa incluye la determinación enantioselectiva y los datos de fabricación y estabilidad descartan la racemización, el control en el producto terminado puede omitirse; en caso contrario debe incluirse.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q6A sobre especificaciones (ensayos universales, disolución de las formas de liberación prolongada, justificación de la especificación y sustancias quirales) · Guía EMA/CHMP/QWP/428693/2013 de la Agencia Europea de Medicamentos sobre la calidad de las formas orales de liberación modificada (especificación de disolución) · Guías ICH Q3B(R2) y Q3A(R2) sobre impurezas en nuevos medicamentos y en nuevas sustancias activas (ámbito, umbrales y contenido de la especificación) · Farmacopea Europea, calidad microbiológica de las preparaciones no estériles.</div>
+</div>
+<div class="ans">
+<h4>P6 · Documentación para avalar el ensayo de disolución de la monografía</h4>
+<p>Un procedimiento descrito en una monografía de la Farmacopea Europea se considera validado, de modo que el solicitante no aporta un expediente de validación completo. Debe aportar:</p>
+<ul>
+<li><b>Verificación.</b> La demostración de que el método es adecuado en sus condiciones reales de uso y para su producto: que los excipientes no interfieren, que dispone de los patrones de referencia necesarios y que se cumplen los ensayos de idoneidad del sistema. Los ajustes de las condiciones cromatográficas solo caben dentro de los márgenes del capítulo general; fuera de ellos el procedimiento exige revalidación.</li>
+<li><b>Justificación de los criterios.</b> Los tiempos de muestreo y los valores de Q son propios del producto y se justifican con los datos de desarrollo y con los lotes de comportamiento in vivo aceptable. Sin correlación in vitro-in vivo, la tolerancia en cada punto no debería superar ±10 % del contenido declarado, salvo que un estudio de bioequivalencia respalde un intervalo mayor.</li>
+<li><b>Poder discriminante.</b> La especificación se fija con un método de disolución discriminante, lo que el desarrollo farmacéutico debe demostrar para esta formulación.</li>
+</ul>
+<p>La justificación se recoge en el desarrollo farmacéutico y en la justificación de la especificación. Con dos puntos de muestreo, la especificación queda además por debajo de los tres que la guía de liberación modificada pide en general para una forma de liberación prolongada.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, ensayo de disolución de las formas sólidas y técnicas de separación cromatográfica (ajustes admisibles) · Documento de la red de Laboratorios Oficiales de Control de Medicamentos sobre validación y verificación de procedimientos analíticos · Guía ICH Q6A sobre especificaciones (procedimientos farmacopeicos, disolución y justificación de criterios) · Guía EMA/CHMP/QWP/428693/2013 sobre la calidad de las formas orales de liberación modificada (especificación de disolución).</div>
+</div>
+<div class="ans">
+<h4>P2 · Cómo avalar la calidad de la sustancia activa con el CEP y qué documentar</h4>
+<p>El instrumento es correcto: el <b>certificado de conformidad con las monografías de la Farmacopea Europea</b> acredita que la monografía pertinente, completada cuando es necesario con requisitos adicionales, controla adecuadamente la calidad de la sustancia, y sustituye los datos correspondientes del módulo de calidad. En el expediente se aporta copia de la versión vigente del certificado con la declaración de acceso a favor del solicitante, en la sección de información regional. En cada apartado de la sustancia activa en el que no se añade información se declara que coincide con el certificado, citando su número y su revisión. Los puntos del enunciado se resuelven así:</p>
+<ul>
+<li><b>Metanol.</b> El ensayo figura como requisito adicional del certificado y se ejecuta con el método allí descrito, de modo que basta la remisión al certificado.</li>
+<li><b>Paladio.</b> El método interno del fabricante del producto terminado queda fuera de la evaluación del certificado. Debe describirse en el apartado de procedimientos analíticos de la sustancia activa y aportarse su validación en el apartado de validación, que demuestre que es adecuado para controlar el límite de 10 ppm.</li>
+<li><b>Polimorfismo.</b> El certificado no acredita ninguna forma polimórfica, de modo que esa parte corresponde al solicitante. Debe caracterizar las formas con técnicas como la difracción de rayos X en polvo y, si la forma afecta al comportamiento del medicamento, a su biodisponibilidad o a su estabilidad, especificar la forma sólida adecuada con un método propio descrito y validado.</li>
+<li><b>Periodo de recontrol.</b> Si el certificado no lo indica, el solicitante aporta datos de estabilidad propios o declara que analiza la sustancia frente a la especificación aprobada inmediatamente antes de usarla.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Preguntas y respuestas de la Agencia Europea de Medicamentos sobre el uso de un certificado de conformidad en una solicitud o modificación de autorización · Certificación de conformidad de la Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria (alcance) · Directiva 2001/83/CE del Parlamento Europeo y del Consejo, anexo I (certificado de idoneidad, descripción y validación de los métodos) · Guía ICH M4Q sobre el documento técnico común, calidad (procedimientos analíticos y validación de la sustancia activa) · Guía ICH Q6A sobre especificaciones (formas polimórficas).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2023 · Alzheimina hidrocloruro OPOS 10 mg comprimidos EFG</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2023</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado general (resumen)</div>
+Comprimidos de <b>Alzheimina hidrocloruro 10 mg EFG</b> (dosis máxima diaria 20 mg). La sustancia activa tiene un <b>centro quiral</b> (la forma R es la activa) y <b>polimorfismo</b>, aunque todos los polimorfos tienen igual solubilidad, estabilidad y punto de fusión. Síntesis en 3 etapas con disolventes <b>acetona, metanol, etanol y tolueno</b>. La especificación del principio activo (módulo 3.2.S.4.1) controla descripción, identificación, agua, cenizas sulfatadas, sustancias relacionadas, <b>pureza quiral (S-Alzheimina &lt; 0,15 %)</b>, disolventes residuales (acetona, etanol, tolueno y <b>benceno como ensayo límite</b>), valoración y carga microbiana.</div>
+<div class="ans">
+<h4>P2 · Disolventes residuales de la especificación de la sustancia activa</h4>
+<p>La guía ICH Q3C(R9) sobre disolventes residuales clasifica los disolventes por su toxicidad y fija los límites de cada clase:</p>
+<ul>
+<li><b>a) Acetona y etanol: aceptable.</b> Son disolventes de clase 3, de baja toxicidad, con exposición diaria permitida de 50 mg o más. Hasta 5000 ppm (0,5 %) se aceptan sin justificación, de modo que el límite de 1000 ppm es más estricto de lo necesario. La cromatografía de gases es el método adecuado: un método no específico, como la pérdida por desecación, solo cabe si únicamente hay disolventes de clase 3, y aquí se usan también metanol y tolueno, de clase 2.</li>
+<li><b>b) Metanol: omisión justificable con datos.</b> Es un disolvente de clase 2, que debe limitarse, con exposición diaria permitida de 30 mg y límite de 3000 ppm. Se usa en la primera etapa, de modo que solo puede considerarse no presente si las etapas posteriores lo eliminan de forma consistente mediante un proceso validado. La ausencia de control se justifica con resultados de lotes representativos que lo sitúen sistemáticamente muy por debajo del límite, presentados en la justificación de la especificación; sin esos datos, el ensayo debe incluirse.</li>
+<li><b>c) Benceno: inclusión y criterio inadecuados.</b> Es un disolvente de clase 1, que no debe emplearse en la fabricación por su toxicidad inaceptable. No figura en el esquema de síntesis, de modo que su control solo procedería si se justificara su presencia probable, por ejemplo como contaminante de otro disolvente. En ese caso el criterio sería de 2 ppm, el límite de la guía, y no 1000 ppm.</li>
+</ul>
+<p>El límite del tolueno, 890 ppm, coincide con el límite de concentración de la guía.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q3C(R9) sobre disolventes residuales (clases 1, 2 y 3, tablas de límites, procedimientos analíticos y criterio de probable presencia) · Guía ICH Q6A sobre especificaciones (justificación de la especificación).</div>
+</div>
+<div class="ans">
+<h4>P3 · Evaluación del resto de parámetros de la especificación de la sustancia activa</h4>
+<p>Con una dosis máxima diaria de 20 mg, los umbrales de la guía ICH Q3A(R2) son: notificación 0,05 %, identificación 0,10 % y cualificación 0,15 %. Sobre esa base, la evaluación es:</p>
+<ul>
+<li><b>Sustancias relacionadas: incompletas.</b> Faltan un criterio general para cualquier impureza no especificada, no superior al umbral de identificación (0,10 %), y un criterio de impurezas totales. El límite de la impureza A (0,15 %) coincide con el umbral de cualificación sin superarlo y no exige estudios de cualificación. B y C, al 0,10 %, están identificadas, y todos los criterios deben justificarse con datos de lotes y consideraciones de seguridad.</li>
+<li><b>Pureza quiral: adecuada y necesaria.</b> La forma activa es la R, y la S se controla como una impureza más, aunque quede fuera de los umbrales de la guía. La identificación por infrarrojo no distingue enantiómeros, de modo que el ensayo quiral la completa.</li>
+<li><b>Polimorfismo: no procede ensayo.</b> La forma sólida solo se especifica si las formas difieren en propiedades que afectan al comportamiento, la biodisponibilidad o la estabilidad del producto, y aquí todos los polimorfos tienen la misma solubilidad, estabilidad y punto de fusión.</li>
+<li><b>Valoración por titulación: aceptable.</b> Es un método no específico, admisible porque se combina con un ensayo adecuado de impurezas por cromatografía de líquidos.</li>
+<li><b>Calidad microbiológica: adecuada.</b> Para sustancias para uso farmacéutico se admiten un recuento de microorganismos aerobios totales de 10³ y de levaduras y mohos de 10², con recuentos máximos aceptables de 2000 y 200; los límites de 1000 y 100 UFC/g por el capítulo 2.6.12 quedan dentro.</li>
+<li><b>Evaluaciones que faltan.</b> Debe aportarse la evaluación de las impurezas mutágenas reales y potenciales de la síntesis, con su clasificación y su estrategia de control, y la evaluación del riesgo de impurezas elementales, que considera la sustancia activa como fuente.</li>
+</ul>
+<p>Descripción, identificación por infrarrojo y de cloruros, agua y cenizas sulfatadas completan los ensayos universales y los específicos que proceden.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH Q3A(R2) sobre impurezas en nuevas sustancias activas (umbrales, contenido de la especificación, cualificación y exclusiones) · Guía ICH Q6A sobre especificaciones (ensayos universales, polimorfismo, sustancias quirales y valoración no específica) · Guía ICH M7(R2) sobre impurezas mutágenas · Guía ICH Q3D(R2) sobre impurezas elementales · Farmacopea Europea, capítulo 2.6.12 y texto 5.1.4 (calidad microbiológica de las sustancias para uso farmacéutico).</div>
+</div>
+<div class="ans">
+<h4>P1 · El certificado de idoneidad en un ensayo de fase I y las demás vías para la sustancia activa</h4>
+<p><b>a) Sí.</b> El ensayo de bioequivalencia es un ensayo clínico, y la calidad de la sustancia activa se documenta en el expediente del medicamento en investigación. La guía de la Agencia Europea de Medicamentos sobre la documentación de calidad de los medicamentos en investigación admite la remisión a un archivo maestro de la sustancia activa o a un certificado de idoneidad de la Dirección Europea de Calidad del Medicamento, sin distinguir por fase, y reconoce que el certificado demuestra la idoneidad de las monografías de la Farmacopea Europea. Si el certificado no incluye fecha de recontrol, el promotor aporta datos de estabilidad y propone el periodo.</p>
+<p><b>b) Otras vías.</b> Son las mismas que en una solicitud de autorización de comercialización:</p>
+<ul>
+<li><b>Información completa en el expediente.</b> El solicitante describe en la sección de la sustancia activa la fabricación, el control de materiales, las impurezas, la especificación, los métodos y la estabilidad.</li>
+<li><b>Archivo maestro de la sustancia activa.</b> El fabricante entrega al solicitante la parte del solicitante, con información suficiente para que asuma la responsabilidad sobre la idoneidad de la especificación, y remite a la autoridad la parte restringida, con el detalle de las etapas de fabricación y su validación. El procedimiento se aplica también a los ensayos clínicos.</li>
+<li><b>Otra farmacopea.</b> Si la sustancia no está descrita en la Farmacopea Europea ni en la de un Estado miembro, puede aceptarse el cumplimiento de la monografía de la farmacopea de un tercer país.</li>
+</ul>
+<p>Por regla general no se admite remitir a la vez a un archivo maestro y a un certificado para una misma sustancia activa en una misma solicitud.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/QWP/545525/2017 Rev. 2 de la Agencia Europea de Medicamentos sobre los requisitos de la documentación de calidad química y farmacéutica de los medicamentos en investigación en ensayos clínicos · Guía CHMP/QWP/227/02 Rev 4 de la Agencia Europea de Medicamentos sobre el procedimiento de archivo maestro de la sustancia activa · Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, anexo I (certificado de idoneidad y farmacopeas).</div>
+</div>
+
+<div class="case-head">
+<h3>Caso 2024 · Luverter 100 mg comprimidos recubiertos con película</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> PDF del caso 2024</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado general (resumen)</div>
+<b>Luverter 100 mg comprimidos recubiertos con película</b>, por procedimiento nacional. La sustancia activa se avala con un <b>CEP</b> (incluye un fabricante de intermedio y otro de la sustancia activa). El solicitante añade documentación del <b>controlador del polimorfo</b> y del <b>micronizador</b>. Se comparan las especificaciones del <b>fabricante de la sustancia activa</b> (las del CEP) frente a las del <b>solicitante/fabricante del producto terminado</b>: este añade <b>polimorfismo (forma B, DRX)</b> y <b>tamaño de partícula (D90 ≤ 10 µm)</b>, y omite solubilidad y disolventes residuales.</div>
+<div class="ans">
+<h4>P2 · Diferencias entre la especificación del certificado y la del solicitante</h4>
+<p>Las diferencias son <b>aceptables</b>. El certificado de conformidad con las monografías de la Farmacopea Europea (CEP) sustituye los datos correspondientes del expediente, y el solicitante, responsable de la especificación de la sustancia activa que emplea, añade los ensayos que la monografía no cubre. Las diferencias van en los dos sentidos:</p>
+<ul>
+<li><b>Solubilidad omitida.</b> Es una propiedad fisicoquímica de caracterización, que se declara en el apartado de propiedades generales de la sustancia activa y no se controla lote a lote.</li>
+<li><b>Disolventes residuales omitidos.</b> Los controla el fabricante de la sustancia activa con el método interno descrito en el certificado, con los límites de la guía del Consejo Internacional para la Armonización (ICH) Q3C. La opción 1 de esa guía supone una ingesta de 10 g de producto al día y calcula la concentración como 1000 × exposición diaria permitida (mg/día) / 10 g:
+<ul>
+<li>metanol, de clase 2, con exposición de 30,0 mg/día: 1000 × 30,0 / 10 = 3000 ppm;</li>
+<li>tolueno, de clase 2, con exposición de 8,9 mg/día: 1000 × 8,9 / 10 = 890 ppm;</li>
+<li>acetona, de clase 3: se admiten sin justificación 50 mg/día, es decir, 5000 ppm, y el límite de 1000 ppm queda por debajo.</li>
+</ul>
+Los tres criterios coinciden con los de la guía, y con una dosis de 100 mg, muy inferior a 10 g, la opción 1 cubre el caso sin más cálculo. Cuando el solicitante no añade información a la del certificado, lo declara en el apartado correspondiente y remite al número y la revisión del certificado.</li>
+<li><b>Forma polimórfica añadida.</b> El certificado no lleva subtítulo y no acredita la forma cristalina, y en la cadena interviene un controlador del polimorfo. Cuando la forma sólida condiciona el comportamiento del producto, la biodisponibilidad o la estabilidad, la especificación fija la forma adecuada, aquí la forma B.</li>
+<li><b>Tamaño de partícula añadido.</b> Por la misma razón, y porque interviene un micronizador. En una forma sólida, el tamaño de partícula puede condicionar la velocidad de disolución, la biodisponibilidad o la estabilidad, y la especificación incluye su ensayo con criterios de aceptación.</li>
+<li><b>Sustancias relacionadas coincidentes.</b> Con una dosis máxima diaria de 100 mg, inferior a 2 g, la tabla de umbrales de la guía ICH Q3A da tres valores; en los dos últimos rige el menor entre el porcentaje y 1,0 mg/día, que sobre 100 mg equivale al 1 %:
+<ul>
+<li>notificación: 0,05 %;</li>
+<li>identificación: 0,10 % frente al 1 %, luego 0,10 %, es decir, 0,10 mg/día;</li>
+<li>cualificación: 0,15 % frente al 1 %, luego 0,15 %, es decir, 0,15 mg/día.</li>
+</ul>
+El límite de 0,10 % para cualquier impureza no especificada coincide con el umbral de identificación, como exige la guía, y las impurezas A y B, a 0,15 % (0,15 mg/día), quedan en el umbral de cualificación, que solo obliga a cualificar por encima de ese valor.</li>
+</ul>
+<p>Los dos ensayos añadidos emplean métodos internos, que se describen y validan en el expediente, y sus criterios se justifican con los datos de desarrollo y con los lotes empleados en los estudios clínicos. La especificación del solicitante puede sumar ensayos o endurecer criterios; lo inaceptable sería rebajar un criterio del certificado o suprimir un control que este no cubre.</p>
+<div class="fund"><b>Fundamento:</b> Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, anexo I (el certificado sustituye los datos pertinentes del módulo de calidad) · Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria (EDQM), certificación de conformidad · Preguntas y respuestas EMA/CHMP/CVMP/QWP/5/2024 de la Agencia Europea de Medicamentos sobre el uso de un CEP en una solicitud o una modificación de autorización · ICH M4Q(R1), propiedades generales de la sustancia activa · ICH Q6A, ensayos específicos y justificación de la especificación · ICH Q3A(R2), umbrales de identificación y cualificación · ICH Q3C(R9), disolventes de clases 2 y 3.</div>
+</div>
+<div class="ans">
+<h4>P10 · Evaluación de los resultados de disolución en S1</h4>
+<p>En las formas de liberación inmediata, el primer nivel (S1) ensaya 6 unidades y exige que <b>cada una</b> sea igual o mayor que Q + 5 %. Con Q = 75 %, el umbral individual es 80 %, y la media no interviene.</p>
+<p>Dos unidades quedan por debajo de 80 %, la del vaso 2 (79,0 %) y la del vaso 6 (76,8 %), de modo que <b>S1 no se cumple</b>, aunque la media sea 81,4 %. La secuencia de actuación es esta:</p>
+<ol>
+<li><b>Nivel S2.</b> Se ensayan 6 unidades más. Se cumple si la media de las 12 es igual o mayor que Q (75 %) y ninguna es inferior a Q − 15 % (60 %). Las seis primeras superan ya el 60 %, y el resultado depende de las nuevas unidades y de la media conjunta.</li>
+<li><b>Nivel S3.</b> Si S2 no se cumple, se ensayan 12 unidades más. Se cumple si la media de las 24 es igual o mayor que Q, no más de 2 son inferiores a Q − 15 % (60 %) y ninguna es inferior a Q − 25 % (50 %).</li>
+<li><b>Resultado final.</b> El ensayo recorre los tres niveles salvo que los resultados cumplan en S1 o en S2; si tampoco cumplen en S3, el producto no satisface el ensayo.</li>
+</ol>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, capítulo general 2.9.3, ensayo de disolución de las formas farmacéuticas sólidas (criterios de aceptación de las formas de liberación inmediata; interpretación).</div>
+</div>
+<div class="ans">
+<h4>P6 · Parámetros de validación del método de disolución según ICH Q2(R2)</h4>
+<p>El ensayo de disolución cuantifica por cromatografía líquida el principio activo liberado: es un <b>procedimiento cuantitativo</b>, que la guía del Consejo Internacional para la Armonización (ICH) Q2(R2), de validación de procedimientos analíticos, trata como una valoración. Su ejemplo para la disolución de una forma de liberación inmediata concreta estos parámetros:</p>
+<ul>
+<li><b>Especificidad o selectividad.</b> Los excipientes y el medio de disolución no interfieren en la cuantificación del principio activo.</li>
+<li><b>Rango.</b> Validación del modelo de calibración, con su linealidad, desde Q − 45 % de la dosis más baja hasta el 130 % de la más alta si la especificación es de un punto; con Q = 75 %, del 30 % al 130 %. En la guía revisada, la respuesta dentro del rango engloba la antigua linealidad.</li>
+<li><b>Exactitud.</b> Recuperación de cantidades conocidas del material de referencia añadidas al vaso con la mezcla de excipientes en el medio de disolución.</li>
+<li><b>Precisión.</b> Repetibilidad y precisión intermedia sobre una muestra homogénea, por ejemplo varias alícuotas del mismo vaso con el comprimido ya disuelto.</li>
+</ul>
+<p>Los límites de detección y de cuantificación se validan solo si se esperan concentraciones próximas al límite de cuantificación. La robustez, incluida la estabilidad de las preparaciones de muestra y de los reactivos, se evalúa habitualmente durante el desarrollo, antes del estudio de validación.</p>
+<div class="fund"><b>Fundamento:</b> ICH Q2(R2), validación de procedimientos analíticos (características de una valoración; intervalo para la disolución; ejemplo de la tabla 5, disolución con cromatografía líquida de una forma de liberación inmediata; robustez).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>ETGOsartan comprimidos recubiertos con película</i> (Química y tecnología farmacéutica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+El titular de la autorización de comercialización de <b>ETGOsartan comprimidos recubiertos con película</b>, comercializado en España, detecta la impureza <b>N-nitrosodimetilamina (NDMA)</b> en un lote y lo comunica a la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS). El titular decide formular la sustancia activa en <b>comprimidos gastrorresistentes</b> (P8) y propone una <b>ranura</b> para dividirlos en dosis iguales (P10).
+</div>
+<div class="ans">
+<h4>P8 · Especificación de disolución de un comprimido gastrorresistente</h4>
+<p>La especificación lleva <b>al menos dos puntos</b>:</p>
+<ol>
+<li><b>Fase ácida.</b> Un punto temprano que excluya la liberación en medio ácido: menos del 10 % disuelto tras <b>2 horas</b> en ácido clorhídrico 0,1 M. La gastrorresistencia debe demostrarse durante 2 horas o más.</li>
+<li><b>Fase tampón.</b> Un punto que asegure que la mayor parte del principio activo se libera en medio próximo a la neutralidad, en tampón de fosfatos de pH 6,8. Salvo otra especificación, Q es el 75 % de lo declarado, sumando lo disuelto en ambas fases, y el ensayo dura 45 minutos o el tiempo especificado.</li>
+</ol>
+<p>Se usa el aparato de paletas o de cestillo con el método A o B de las formas de liberación retardada. La interpretación sigue los niveles de la Farmacopea:</p>
+<ul>
+<li><b>Fase ácida, A1 a A3.</b> En A1 ninguna unidad supera el 10 %. En A2 y A3 la media no supera el 10 % y ninguna unidad supera el 25 %.</li>
+<li><b>Fase tampón, B1 a B3.</b> En B1 ninguna unidad es inferior a Q + 5 %. En B2 y B3 la media alcanza Q, con los límites individuales de Q − 15 % y Q − 25 %.</li>
+</ul>
+<p>Si la ficha técnica permite tomarlo con alimentos, la gastrorresistencia se prueba también a pH 3 a 5, representativo del estómago con comida.</p>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la calidad de los medicamentos orales de liberación modificada, EMA/CHMP/QWP/428693/2013 (formas de liberación retardada: especificaciones) · Farmacopea Europea, capítulo general 2.9.3, ensayo de disolución de las formas farmacéuticas sólidas (formas de liberación retardada: fases ácida y tampón; criterios de aceptación).</div>
+</div>
+<div class="ans">
+<h4>P10 · Ranura en un comprimido gastrorresistente: datos del expediente y ficha técnica</h4>
+<p><b>a) Datos que deben aportarse.</b> El desarrollo farmacéutico (3.2.P.2) debe demostrar dos cosas:</p>
+<ol>
+<li><b>Que la división da dosis iguales.</b> Se valida la eficacia de la ranura con el ensayo de uniformidad de masa de las partes de la Farmacopea Europea. Se parten a mano 30 comprimidos, se pesa una parte de cada uno y cumplen si no más de una masa queda fuera del 85-115 % de la media y ninguna fuera del 75-125 %.</li>
+<li><b>Que la división no altera la liberación retardada.</b> Toda recomendación de dividir una forma de liberación modificada exige justificar científicamente, con datos in vitro y, si procede, in vivo, que la división no afecta a la liberación. Las mitades deben superar la disolución en fase ácida y en fase tampón como el comprimido entero.</li>
+</ol>
+<p>Si el comprimido es una unidad recubierta, partirlo rompe el recubrimiento gastrorresistente. La propuesta solo es viable si el comprimido se fabrica con gránulos o partículas ya recubiertos, la forma de unidades múltiples que la guía prefiere.</p>
+<p><b>b) Ficha técnica.</b> En la <b>sección 3</b>, forma farmacéutica, se declara que se ha demostrado la división reproducible: «El comprimido se puede dividir en dosis iguales». Si no se hubiera demostrado, figuraría que la ranura solo sirve para facilitar la deglución. La <b>sección 4.2</b> recoge la posología con medio comprimido cuando proceda.</p>
+<div class="fund"><b>Fundamento:</b> Farmacopea Europea, monografía general de comprimidos (división de comprimidos: uniformidad de masa de las partes; comprimidos gastrorresistentes) · Agencia Europea de Medicamentos, guía sobre la calidad de los medicamentos orales de liberación modificada, EMA/CHMP/QWP/428693/2013 (división de formas de liberación modificada; formas de unidades múltiples) · Comisión Europea, guía sobre el resumen de las características del producto, rev. 2 (sección 3, comprimidos ranurados).</div>
+</div>
+
+<h2 class="sec">5 · ¿Se pueden responder las preguntas de otros años con el modelo actual?</h2>
+<p class="lead">Tu pregunta cruza dos cosas: el <b>temario vigente</b> (la lista fusionada de 100 temas ETGOA) y la <b>especialidad de procedencia</b> de cada pregunta antigua. La respuesta corta: <b>sí para el núcleo, con matices</b>. El desglose:</p>
+<div class="two">
+<div class="card g"><h4>✅ Preguntas del área Química y Tecnología Farmacéutica (2022–2024)</h4>
+<p>Proceden de la <b>misma especialidad que alimenta el Tema 52</b> (Química y Tecnología Farmacéutica, recorte <b>moderado</b>). Hay <b>continuidad directa</b>: el título del tema no cambió de contenido sustantivo. Todas las preguntas núcleo de disolución (2.9.3), especificaciones (Q6A), validación (3 lotes, lote piloto), QbD, uniformidad y proceso estándar/no estándar <b>son respondibles con el modelo</b>, que las cubre expresamente.</p></div>
+<div class="card p"><h4>✅ Preguntas de 2025 (especialidad ya fusionada)</h4>
+<p>Son el <b>formato real actual</b>. La de fraccionabilidad (Q78) es respondible con el §3.5, que desarrolla el ensayo de la monografía general de Comprimidos. La de cualificación en esterilización de productos sanitarios (Q108) la cubre el <b>tema 85</b>, y la de requisitos de los lotes de validación (Q96), el <b>tema 72</b>.</p></div>
+</div>
+<div class="two" style="margin-top:14px">
+<div class="card a"><h4>⚠️ Preguntas limítrofes (materia de temas vecinos)</h4>
+<p>Algunas caen en el área Química pero en la <b>frontera con otros temas</b> del temario vigente: <b>envases plásticos</b> (2023·80 → materiales de acondicionamiento), <b>bioexención BCS</b> (2024·72 → bioequivalencia, Tema 31/48), <b>parches transdérmicos</b> (2022·85/90 → otras formas farmacéuticas). El modelo permite <b>encuadrarlas</b> (conecta disolución↔biodisponibilidad y cita envases), pero el desarrollo pleno vive en esos otros temas.</p></div>
+<div class="card r"><h4>❌ Preguntas de otras especialidades (ruido)</h4>
+<p>Las 18 descartadas (MedBio, ProdSan, Inspección, EvalSust, MedVet inmunológico) <b>no proceden de la especialidad del Tema 52</b> y <b>no deben responderse con este modelo</b>: pertenecen a temas propios del temario vigente (biotecnológicos 64/65, productos sanitarios 79–96, inspección/NCF 68–78, sustancias químicas 97, biológicos veterinarios 56).</p></div>
+</div>
+<div class="note"><b>Conclusión de continuidad temario.</b> El Tema 52 es un caso <b>favorable</b>: su especialidad de procedencia (Química y Tecnología Farmacéutica) tuvo <b>recorte moderado</b> y el título se mantiene, así que los exámenes antiguos <b>del área Química</b> conservan casi toda su validez y el modelo actual los responde. El riesgo no es la obsolescencia del contenido, sino la <b>atribución cruzada</b>: preguntas de otras áreas que el buscador asigna al tema por palabras clave. Calibración práctica: prioriza las de <b>Química (todos los años) y las de 2025</b>; usa las limítrofes para conectar temas; ignora el ruido de otras especialidades. La única normativa a vigilar por posible cambio es la de <b>NCF veterinarias</b> (Reglamento de Ejecución (UE) 2025/2091, aplicable desde el 16 de julio de 2026), ya recogida en el modelo.</div>
+<div class="gapbox"><h4>Lagunas del modelo detectadas</h4>
+<p><b>Laguna mayor detectada y ya subsanada:</b> el modelo no desarrollaba la clasificación <b>estándar / no estándar</b> del Anexo II de la guía EMA de validación de procesos, pese a que <b>tres preguntas</b> la miden directamente (2022·Quim·83, 2022·MedVet·89 y 2023·Quim·82). Está en el §2.2 con los factores de la designación, las categorías de proceso no estándar, la regla de que todo biológico es no estándar y la obligación de declararlo en el expediente. Este informe daba antes esas tres por «cubiertas»: era inexacto y queda corregido.</p>
+<p>Quedan <b>dos lagunas menores</b> en el cuerpo, que se proponen sin ejecutar:</p>
+<ul>
+<li><b>Procesos complejos del Anexo II</b>: el §2.2 no enumera la categoría de procesos especializados o complejos, con el procesado aséptico como ejemplo. Coste: un elemento de lista, unas doce palabras.</li>
+<li><b>Tipología RFE de granulados</b>: efervescentes, recubiertos, gastrorresistentes y de liberación modificada, que podrían añadirse en §1.3. Coste: una frase.</li>
+</ul>
+<p>Ninguna cambia el veredicto de cobertura del EJ4.</p>
+</div>
+<div class="gapbox"><h4>Nota de revisión (11-09-2026)</h4>
+<p>Reanotadas las coberturas tras la revisión del modelo de ese día: el apartado de cualificación salió del tema 52 y sus preguntas quedan atribuidas a sus dueños según el reparto del informe del tema 72: OQ y PQ al tema 85, y validación de la limpieza y requisitos de los lotes de validación al tema 72; las referencias pasan a la numeración vigente (§1.3, §2.1–2.3, §3.1–3.6 y anexos); el anexo de disolución incorpora el criterio de la etapa ácida y los tres puntos de la liberación prolongada; retirada la trampa de las dos cifras de 100.000, cuyo lote comercial ya no figura en el modelo, y el botón al fichero de preguntas retirado.</p>
+</div>
+<div class="src">Eur. 2.9.3 (disolución), Anexo 15 de la Guía de Normas de Correcta Fabricación, guía de la EMA sobre calidad de las formas orales de liberación modificada (EMA/CHMP/QWP/428693/2013), <b>Guideline on process validation for finished products</b> (EMA/CHMP/CVMP/QWP/BWP/70278/2012-Rev1, Corr.1 — también citada por su código de pie de página EMA/CHMP/CVMP/QWP/749073/2016; §8 y <b>Anexo II</b> estándar/no estándar, lote piloto, mínimo de 3 lotes), <b>Guideline on manufacture of the finished dosage form</b> (EMA/CHMP/QWP/245074/2015 — §4.2 fórmula del lote y tamaño de lote comercial, §4.3 nivel de detalle del proceso, §4.4 etapas críticas), procedimiento CEP/ASMF (EDQM/EMA), Reglamento de Ejecución (UE) 2025/2091 (NCF veterinarias). Coincide con el modelo verificado del Tema 52 y su <code>Trazabilidad_Tema_52.html</code>.</div>
+<footer>Tema 52 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura del modelo · Tercer proceso ETGOA (Garantías de calidad, seguridad, eficacia e información)</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

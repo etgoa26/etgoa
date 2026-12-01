@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 79 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+<style>
+.tag.anul{background:#eceff1;color:#455a64;border:1px solid #b0bec5}
+.qretry{margin-top:8px;background:none;border:none;color:#5a6572;font-size:.78rem;cursor:pointer;padding:0}
+.qretry:hover{color:#1565c0;text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.86rem}
+th,td{border:1px solid #e2e6ec;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:#0d47a1;font-weight:700}
+.pdf-btn{display:inline-block;background:#1565c0;color:#fff;text-decoration:none;padding:6px 12px;
+  border-radius:6px;font-size:.8rem;font-weight:600;margin:6px 0 10px}
+.pdf-btn:hover{background:#0d47a1}
+.caso{margin:18px 0 26px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.caso p{margin:10px 0}
+h3{font-size:1.02rem;color:var(--slate);margin:22px 0 8px;border-left:4px solid var(--blue);padding-left:9px}
+ol,ul{margin:10px 0 10px 20px}
+ol li,ul li{margin:5px 0;font-size:.9rem}
+.fund{margin-top:8px;padding:7px 10px;background:#f1f8e9;border-left:3px solid #2e7d32;font-size:.85rem}
+.warn{padding:9px 12px;background:#fff8e1;border-left:3px solid #b8860b;font-size:.87rem;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 79 · Regulación de los productos sanitarios y de los PSDIV</h1>
+<div class="subt">«La regulación de los productos sanitarios y de los productos sanitarios para diagnóstico in vitro en la Unión Europea. Aplicación de las medidas europeas en España. Aspectos adicionales contemplados en la reglamentación española. Competencias de las administraciones públicas.»</div>
+<div class="meta">ETGOA · Informe de examen EJ1 / EJ4 · Preguntas y respuestas correctas de las plantillas oficiales</div>
+</header>
+<h2 class="sec">Los cinco ejes que el tema puede preguntar</h2><div class="grid">
+<div class="card b"><h4>① La regulación en la Unión Europea</h4>Dos reglamentos de aplicación directa: <span class="hl">MDR (UE) 2017/745</span>, aplicable desde el 26 de mayo de 2021, e <span class="hl">IVDR (UE) 2017/746</span>, desde el 26 de mayo de 2022. Qué sustituyeron (Directivas 93/42/CEE, 90/385/CEE y 98/79/CE), por qué se elevó el rango a reglamento y qué añadieron. Nuevo Enfoque: requisitos generales vinculantes más <span class="hl2">normas armonizadas voluntarias</span> con presunción de conformidad.</div>
+<div class="card t"><h4>② Aplicación de las medidas europeas en España</h4>Los reglamentos <b>no se transponen</b>. España designa autoridad competente y ejerce las <span class="hl">opciones reservadas al Derecho nacional</span>: fabricación en centros sanitarios («in house»), <span class="hl">reprocesamiento de productos de un solo uso</span> y venta a distancia. Instrumentos: <span class="hl2">RD 192/2023</span> y <span class="hl2">RD 942/2025</span>, que sustituyó al RD 1662/2000.</div>
+<div class="card p"><h4>③ Aspectos adicionales de la reglamentación española</h4>Lo que carece de anclaje en el MDR y el IVDR porque estos regulan el producto, no la instalación ni el comercio interior: <span class="hl">licencia previa de funcionamiento</span>, <span class="hl">registro de comercialización (RECOPS)</span>, régimen de venta y prohibición de venta ambulante, publicidad, y garantías en pruebas genéticas con consejo genético.</div>
+<div class="card a"><h4>④ Competencias de las administraciones públicas</h4>Tres planos. La <span class="hl">Comisión</span> no autoriza productos: adopta especificaciones comunes, gestiona Eudamed y NANDO, cierra la designación de organismos notificados y designa paneles de expertos y laboratorios de referencia. El <span class="hl">MDCG</span> interpreta. En España, <span class="hl2">AEMPS</span> autoridad competente, <span class="hl2">Ministerio de Sanidad</span> autoridad responsable de los organismos notificados y frontera, <span class="hl2">comunidades autónomas</span> distribución y venta.</div>
+<div class="card r"><h4>⑤ Conceptos transversales</h4>Agente económico y sus cuatro figuras; clases de riesgo I/IIa/IIb/III y A/B/C/D; marcado CE y declaración UE de conformidad; UDI y Eudamed; plazos de vigilancia (<span class="hl">15 días / 2 días / 10 días</span>). Cada uno se desarrolla en su tema, pero el 79 los enmarca.</div>
+</div>
+<h2 class="sec">Qué mide el primer ejercicio — quiz</h2>
+<p class="legend">Responde haciendo clic. El año va siempre visible: parte de estas preguntas se resolvieron con normas hoy sustituidas.</p>
+<h3>Eje ① La regulación en la Unión Europea</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q51 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Una de las novedades legislativas del Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios, con respecto a la Directiva 93/42/CEE, de 14 de junio de 1993, relativa a los productos sanitarios es la inclusión dentro de su ámbito de aplicación de:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los productos sin finalidad médica prevista recogidos en su Anexo XVI</button>
+<button onclick="qz(this)">B) Productos que se compongan de material biológico viable u organismos viables</button>
+<button onclick="qz(this)">C) Productos que contengan o se compongan de órganos, tejidos o células de origen animal</button>
+<button onclick="qz(this)">D) Productos que contengan o se compongan de órganos, tejidos o células de origen humano</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Novedades del MDR frente a la Directiva 93/42/CEE: es el eje ① en estado puro.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q59 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El Reglamento (UE) 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro, es aplicable a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los productos invasivos de toma de muestras o los productos que se aplican directamente al cuerpo humano con el fin de obtener una muestra</button>
+<button onclick="qz(this)">B) El material de referencia certificado internacionalmente</button>
+<button onclick="qz(this)">C) El material utilizado para los programas de evaluación externa de la calidad</button>
+<button data-correct="1" onclick="qz(this)">D) Pruebas diagnósticas para la selección terapéutica</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q59 <span class="tag core">EJE ①⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Tiene la consideración de producto sanitario para diagnóstico in vitro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Productos que entran en contacto con el cuerpo humano con el fin de obtener muestras para un diagnóstico</button>
+<button data-correct="1" onclick="qz(this)">B) Sistema para la determinación de la concentración bacteriana en componentes sanguíneos</button>
+<button onclick="qz(this)">C) Discos con pilocarpina que se colocan en contacto con la piel y sirven para estimular el sudor, que será posteriormente recogido con el fin de realizar un diagnóstico de fibrosis quística</button>
+<button onclick="qz(this)">D) El material de referencia certificado internacionalmente</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Frontera con el Tema 80 (concepto y cualificación). Se conserva aquí solo como repaso del ámbito del IVDR.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q120 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuando será aplicable el Reglamento 2017/746, de 5 de abril de 2017, sobre los productos sanitarios para diagnóstico in vitro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A partir del 26 de mayo de 2020</button>
+<button data-correct="1" onclick="qz(this)">B) A partir del 26 de mayo de 2022</button>
+<button onclick="qz(this)">C) A partir del 26 de mayo de 2024</button>
+<button onclick="qz(this)">D) A partir del 26 de mayo de 2025</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q81 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Una norma armonizada es una norma europea adoptada a raíz de una petición de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El Comité Europeo de Normalización</button>
+<button onclick="qz(this)">B) El Comité Económico y Social Europeo</button>
+<button data-correct="1" onclick="qz(this)">C) La Comisión Europea</button>
+<button onclick="qz(this)">D) El Consejo de la Unión Europea</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q67 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las características del nuevo enfoque en el que se basan las Directivas que regulan los productos sanitarios, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La determinación de requisitos esenciales</button>
+<button onclick="qz(this)">B) La referencia a normas técnicas</button>
+<button onclick="qz(this)">C) La libre circulación de productos con marcado CE</button>
+<button data-correct="1" onclick="qz(this)">D) La evaluación de los productos por las autoridades sanitarias</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② Aplicación de las medidas europeas en España</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q55 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA sobre lo que dispone el Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios sobre la fabricación de productos por hospitales para su uso exclusivo por el propio centro:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Para llevar a cabo esta actividad, los hospitales deberán solicitar licencia previa de funcionamiento a la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) Los hospitales no podrán subcontratar ninguna de las actividades de fabricación</button>
+<button onclick="qz(this)">C) No se permitirá la venta al público de productos fabricados en hospitales</button>
+<button onclick="qz(this)">D) No se permitirá para productos sanitarios de clase IIb, III e implantables</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Fabricación en hospitales: la excepción es europea, el límite (clases IIb, III e implantables) es español.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q72 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En cuanto al reprocesamiento de los productos sanitarios y de acuerdo a lo establecido en el artículo 17 del Reglamento 2017/745, de 5 de abril, relativo a los productos sanitarios, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La persona física o jurídica que reprocesen un producto sanitario de un solo uso será considerada fabricante del producto reprocesado</button>
+<button onclick="qz(this)">B) Los Estados miembros podrán exigir que los centros sanitarios proporcionen a los pacientes información sobre el uso de productos reprocesados</button>
+<button data-correct="1" onclick="qz(this)">C) Los requisitos relativos a la notificación de incidentes y trazabilidad de los productos reprocesados están excluidos de las especificaciones comunes para el reprocesamiento</button>
+<button onclick="qz(this)">D) El reprocesamiento y la nueva utilización de productos sanitarios de un solo uso podrá llevarse a cabo solo cuando la legislación nacional del Estado miembro lo permite</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q72 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA sobre lo que dispone el Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios sobre el reprocesamiento de los productos sanitarios de un solo uso:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las personas físicas y jurídicas que reprocesen productos de un solo uso para hacerlos aptos para una nueva utilización dentro de la Unión serán consideradas fabricantes del producto reprocesado y asumirán las obligaciones que incumben a los fabricantes</button>
+<button data-correct="1" onclick="qz(this)">B) Esta actividad solo podrá ser llevada a cabo por centros sanitarios</button>
+<button onclick="qz(this)">C) Se prohíbe el reprocesamiento de productos sanitarios de un solo uso de clase I</button>
+<button onclick="qz(this)">D) Se prohíbe el reprocesamiento de productos sanitarios de un solo uso que emitan radiación</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios y Cosméticos · Q72 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el capítulo III del Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios, el reprocesamiento y nueva utilización de productos de un solo uso:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No se podrán reprocesar los productos de un solo uso que incorporen sustancias medicinales</button>
+<button data-correct="1" onclick="qz(this)">B) Los hospitales podrán entregar el producto reprocesado a un tercero siempre y cuando sea otro hospital</button>
+<button onclick="qz(this)">C) Los fabricantes de productos reprocesados solo podrán distribuir los productos directamente a hospitales</button>
+<button onclick="qz(this)">D) No se permite la venta al público de productos reprocesados</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Tres años seguidos preguntando reprocesamiento: es la opción nacional más rentable del tema.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q57 <span class="tag core">EJE ②③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA, según lo establecido en el Real Decreto 1662/2000, de 29 de septiembre, sobre productos sanitarios para diagnóstico in vitro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se prohíbe la venta al público de los productos sanitarios para diagnóstico in vitro</button>
+<button onclick="qz(this)">B) Se prohíbe la venta por procedimientos telemáticos de los productos sanitarios para diagnóstico in vitro de cualquier clase</button>
+<button onclick="qz(this)">C) Para la venta al público de los productos sanitarios de diagnóstico in vitro se exigirá la correspondiente prescripción</button>
+<button data-correct="1" onclick="qz(this)">D) Por razones de salud pública, no se pondrán a disposición del público los productos para el diagnóstico genético</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Del RD 1662/2000, <b>derogado por el RD 942/2025</b>: se estudia por el régimen, no por el texto.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q57 <span class="tag core">EJE ②③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA según lo establecido en el Real Decreto 1662/2000, de 29 de septiembre, sobre productos sanitarios para diagnóstico in vitro:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La distribución y la venta al público estarán sometidas a la vigilancia e inspección de las autoridades sanitarias de la comunidad autónoma correspondiente</button>
+<button onclick="qz(this)">B) La venta al público de los productos para autodiagnóstico se realizará exclusivamente a través de las oficinas de farmacia</button>
+<button data-correct="1" onclick="qz(this)">C) Se permite la venta ambulante de productos sanitarios para diagnóstico «in vitro», siempre que no resulte perjudicada la integridad y seguridad del producto</button>
+<button onclick="qz(this)">D) Por razones de salud pública, no se pondrán a disposición del público los productos para el diagnóstico genético</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Mismo aviso: el RD 1662/2000 solo pervive en los preceptos de su disposición transitoria novena.</div>
+</div>
+<h3>Eje ③ Aspectos adicionales de la reglamentación española</h3>
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q56 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">A efectos del Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios, NO se consideran productos sanitarios sujetos a prescripción:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los productos fabricados en serie mediante procesos de fabricación industrial con arreglo a las prescripciones escritas de cualquier persona autorizada</button>
+<button data-correct="1" onclick="qz(this)">B) Todos los productos del Anexo XVI del Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios</button>
+<button onclick="qz(this)">C) Los productos a medida</button>
+<button onclick="qz(this)">D) Los que requieran adaptación individualizada</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Productos sujetos a prescripción: la lista que después sostiene la prohibición de venta a distancia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Prod. Sanitarios y Cosméticos · Q85 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la respuesta VERDADERA según lo establecido en el capítulo VII del Real Decreto 1662/2000, de 29 de septiembre, sobre productos sanitarios para diagnóstico in vitro: Publicidad y exhibiciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los mensajes publicitarios y/o promocionales dirigidos al público de los productos sanitarios para diagnóstico in vitro serán objeto de comunicación previa ante las autoridades sanitarias de las Comunidades Autónomas</button>
+<button data-correct="1" onclick="qz(this)">B) Los medios de información y promoción utilizados como soporte ya sean escritos, audiovisuales o de otra naturaleza, tendrán carácter básicamente científico y estarán dirigidos y se distribuirán con carácter general a profesionales sanitarios</button>
+<button onclick="qz(this)">C) Se permite la utilización de productos que no cumplan con el Real Decreto 1660/2000 sobre muestras procedentes de participantes en ferias, exposiciones y demostraciones siempre que, en un cartel suficientemente visible, colocado en los propios productos o junto a ellos, se indique claramente que dichos productos no pueden comercializarse</button>
+<button onclick="qz(this)">D) Queda prohibido efectuar publicidad dirigida al público de los productos de autodiagnóstico para la detección del VIH</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Publicidad de PSDIV: los arts. 25 y 27 del RD 1662/2000 siguen vigentes hasta su legislación específica.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Prod. Sanitarios y Cosméticos · Q85 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Real Decreto 1662/2000, de 29 de septiembre, sobre productos sanitarios para diagnóstico in vitro establece la prohibición de realizar publicidad dirigida al público de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Pruebas de autodiagnóstico de la Covid 19</button>
+<button data-correct="1" onclick="qz(this)">B) Productos de autodiagnóstico para el control de la glucemia</button>
+<button onclick="qz(this)">C) Productos de autodiagnóstico destinados al diagnóstico de la fertilidad</button>
+<button onclick="qz(this)">D) Todos los productos de autodiagnóstico</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosméticos · Q83 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En la publicidad de los productos sanitarios dirigida al público se prohíbe cualquier mención que haga referencia a una autoridad sanitaria o a recomendaciones de personas que por su notoriedad puedan incitar a su utilización, excepto en el caso de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Publicidad de productos de autodiagnóstico</button>
+<button onclick="qz(this)">B) Publicidad de productos de clase I</button>
+<button data-correct="1" onclick="qz(this)">C) Publicidad promovida por las Administraciones públicas</button>
+<button onclick="qz(this)">D) Publicidad de productos no financiados por el Sistema Nacional de Salud</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Publicidad de productos sanitarios dirigida al público: la prohibición de invocar autoridades sanitarias o recomendaciones de científicos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q71 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En España está prohibido efectuar publicidad dirigida al público de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Todos los productos sanitarios de diagnóstico in vitro</button>
+<button onclick="qz(this)">B) Los productos de autodiagnóstico para la detección del VIH</button>
+<button onclick="qz(this)">C) Los productos de autodiagnóstico para el diagnóstico del embarazo</button>
+<button data-correct="1" onclick="qz(this)">D) Los productos para el diagnóstico genético</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Prod. Sanitarios y Cosméticos · Q55 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a los productos de diagnóstico del COVID-19 en España, señale la opción VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los reactivos de uso profesional ostentan el marcado CE de acuerdo a un procedimiento de evaluación de la conformidad con intervención de un organismo notificado</button>
+<button data-correct="1" onclick="qz(this)">B) Los reactivos de autodiagnóstico se pueden dispensar en farmacia con prescripción médica</button>
+<button onclick="qz(this)">C) Los reactivos de autodiagnóstico con marcado CE se pueden vender por internet</button>
+<button onclick="qz(this)">D) Los reactivos de uso profesional que ostentan el marcado CE han seguido un procedimiento especial con intervención de las autoridades competentes</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ Competencias de las administraciones públicas</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Prod. Sanitarios y Cosméticos · Q117 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar la opción FALSA. Serán competencia de la Agencia Española de Medicamentos y Productos Sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Biocidas para la higiene humana cuyas sustancias no han sido revisadas</button>
+<button onclick="qz(this)">B) Plaguicidas de uso en higiene personal cuyas sustancias no han sido revisadas</button>
+<button data-correct="1" onclick="qz(this)">C) Los plaguicidas de uso ganadero cuyas sustancias no han sido revisadas</button>
+<button onclick="qz(this)">D) Desinfectantes de ambientes clínicos y quirúrgicos cuyas sustancias no han sido revisadas</button>
+</div>
+<button class="qretry" onclick="qzr(this)">↺ Reintentar</button>
+<div class="qcov">Competencias de la AEMPS por exclusión: lo que <b>no</b> le corresponde es designar organismos notificados.</div>
+</div>
+
+
+
+<h2 class="sec">Calibración del ámbito — tabla de reparto por tema</h2>
+<p>El barrido por ámbito devolvió muchas preguntas que citan el MDR, el IVDR o el RD 192/2023 sin
+medir este tema. Cada descarte se cierra con el número del tema dueño y con el veredicto de si aquel
+modelo la cubre (regla del dueño).</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Materia</th><th>Tema dueño</th><th>¿La cubre su modelo?</th></tr></thead>
+<tbody>
+<tr><td>2022 · Q53 · 2022A · Q65, Q75, Q76 · 2023 · Q58</td><td>Producto a medida, <i>software</i>, reglas de clasificación, Anexo XVI</td><td>80</td><td>Sí</td></tr>
+<tr><td>2025 · Garantías · Q104</td><td>Requisitos generales de seguridad y funcionamiento del Anexo I</td><td>81</td><td>Sí</td></tr>
+<tr><td>2025 · Garantías · Q105</td><td>Procedimientos de evaluación de la conformidad y marcado CE</td><td>82</td><td>Sí</td></tr>
+<tr><td>2024 · Q64, Q88 · 2025 · Garantías · Q106</td><td>Designación, supervisión y auditoría de organismos notificados</td><td>83</td><td>Q64 y Q88, <b>no</b>: laguna reportada</td></tr>
+<tr><td>2022 · Q67 · 2022A · Q56, Q57 · 2023 · Q67 · 2024 · Q67 · 2025 · Garantías · Q107, Q130</td><td>Gestión de riesgos y UNE-EN ISO 14971</td><td>84</td><td>Sí (se incorporan a su informe)</td></tr>
+<tr><td>2022 · Q69, Q70, Q71 · 2022A · Q58, Q78, Q79 · 2023 · Q69, Q70, Q71 · 2024 · Q69, Q70, Q71 · 2025 · Garantías · Q108</td><td>Esterilización, salas limpias y procesado aséptico</td><td>85</td><td><b>No</b>: el tema 85 no está elaborado. Laguna mayor del bloque</td></tr>
+<tr><td>2022 · Q128 y serie Q73–Q78 de todos los años</td><td>Seguridad biológica, eléctrica y compatibilidad electromagnética</td><td>86</td><td>Sí</td></tr>
+<tr><td>2025 · Garantías · Q109</td><td>Investigaciones clínicas y consentimiento informado</td><td>87</td><td>Sí</td></tr>
+<tr><td>2024 · Q84, Q129 · 2025 · Garantías · Q110, Q129</td><td>Etiquetado, UDI, Eudamed y registros de implantes</td><td>88</td><td>Q84 y Q129, <b>no</b>: lagunas reportadas</td></tr>
+<tr><td>2022 · Q56 · 2022A · Q72, Q73, Q83, Q85, Q88 · 2023 · Q87 · 2024 · Q56, Q85, Q87</td><td>Licencia previa, obligaciones de importador y distribuidor, venta</td><td>89</td><td>Sí (se incorporan a su informe)</td></tr>
+<tr><td>2022 · Q86, Q130 · 2023 · Q86, Q128 · 2024 · Q54, Q86, Q127 · 2025 · Garantías · Q102</td><td>Vigilancia, incidentes graves y PSUR</td><td>99</td><td>Sí (se incorporan a su informe)</td></tr>
+<tr><td>2022 · Q88 · 2022A · Q87 · 2023 · Q129 · 2024 · Q120</td><td>Control sanitario en frontera</td><td>100</td><td>Sí, en el eje de productos sanitarios</td></tr>
+<tr><td>2022 · Q80 · 2022A · Q66 · 2023 · Q80 · 2024 · Q59, Q80</td><td>Técnicas analíticas y parámetros diagnósticos (PCR, valor predictivo, proteínas)</td><td>—</td><td><b>Sin dueño</b> en el temario vigente: proceden de la especialidad amputada. Se descartan</td></tr>
+</tbody>
+</table>
+<p class="legend">Barrido declarado: 47 términos (producto sanitario, diagnóstico in vitro, MDR, IVDR,
+organismo notificado, marcado CE, UDI, Eudamed, gestión de riesgos, estéril, sala limpia,
+óxido de etileno, biocompatibilidad, implantable, incidente grave, licencia previa de funcionamiento,
+representante autorizado, producto a medida, Anexo XVI, 2017/745, 2017/746, 192/2023, 1591/2009, 1662/2000,
+942/2025, cosmetovigilancia…) sobre los dos corpus completos, con normalización sin tildes y
+búsqueda también en las opciones.</p>
+<h2 class="sec">Cómo aparece el tema en el cuarto ejercicio</h2>
+<p>Los cuatro casos publicados del área de productos sanitarios son casos integrados de empresa. El Tema 79
+no ocupa un bloque propio: aparece en las sub-preguntas donde la respuesta depende de <b>qué norma se
+aplica</b> —régimen transitorio, opción nacional, reparto competencial— antes que del
+requisito técnico concreto.</p>
+<table>
+<thead><tr><th>Año · caso</th><th>Sub-preguntas que tocan el Tema 79</th><th>Sub-preguntas de otros temas</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · DIU contraconceptivo</td><td><b>P5</b> — folleto publicitario de un producto de autodiagnóstico en una farmacia y necesidad de autorización</td><td>P1 clasificación y conformidad (80, 82); P2 declaración UE (82); P3 vigilancia (99); P4 reetiquetado por el distribuidor (89)</td></tr>
+<tr><td><b>2022A</b> · tensiómetros digitales</td><td>Toque marginal en <b>P4</b> (obligatoriedad de Eudamed y módulos), que resuelve el Tema 88</td><td>P1 (80, 82); P2 etiquetado (88); P3 evaluación clínica y equivalencia (87); P5 certificados falsificados (83, 89); P6 frontera cosmético-biocida (80, 90)</td></tr>
+<tr><td><b>2023</b> · implante de relleno</td><td><b>P5</b> — venta <i>online</i> de implantes de relleno, en su vertiente de opción nacional sobre venta a distancia</td><td>P1 etiquetado (88); P2 documentos al inspector (89); P3 agrupación (89); P4 notificación del profesional sanitario (99); P6–P10 cosméticos y biocidas (90–96, 98, 99)</td></tr>
+<tr><td><b>2024</b> · cemento quirúrgico con gentamicina</td><td><b>P3</b> — validez de un certificado emitido conforme a la Directiva 93/42/CEE y condiciones para seguir introduciendo el producto</td><td>P1 etiquetado del estuche y del envase estéril (88, 85); P2 evaluación de la conformidad y decisión de clasificación (82, 83, 80); P4 notificaciones del distribuidor (89); P5 medidas ante pérdida de esterilidad (99); P6–P7 cosméticos y biocidas</td></tr>
+</tbody>
+</table>
+<h2 class="sec">Modelo de respuesta del cuarto ejercicio</h2>
+<div class="caso">
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank">📄 Abrir caso EJ4 2024 (PDF)</a>
+<div class="enunciado"><div class="etit">P3 · Respuesta del organismo notificado sobre el certificado vencido</div>
+El cemento quirúrgico OSTEOBOND 1G, producto de clase III que incorpora gentamicina como sustancia
+medicinal, está amparado por un certificado de marcado CE conforme a la Directiva 93/42/CEE válido
+hasta el 30 de marzo de 2024. El fabricante pregunta al organismo notificado si puede seguir introduciendo el
+producto en el mercado una vez superada esa fecha y qué condiciones debe cumplir.</div>
+<p>El organismo notificado respondería que OSTEOBOND 1G <b>puede seguir introduciéndose en el mercado hasta el 31 de diciembre de 2027</b>, al amparo del régimen transitorio del Reglamento (UE) 2017/745, sobre los productos sanitarios, en la redacción dada por el Reglamento (UE) 2023/607. Los certificados expedidos conforme a la Directiva 93/42/CEE a partir del 25 de mayo de 2017, que seguían siendo válidos el 26 de mayo de 2021 y no se han retirado después, siguen siendo válidos una vez concluido el periodo que indican, hasta la fecha que corresponde a la clase de riesgo:</p>
+<ul>
+<li><b>31 de diciembre de 2027.</b> Todos los productos de clase III, entre ellos este cemento, y los implantables de clase IIb, salvo una lista tasada: material de sutura, grapas, materiales de obturación dental, aparatos de ortodoncia, coronas dentales, tornillos, cuñas, placas, cables, alfileres, clips y dispositivos de conexión.</li>
+<li><b>31 de diciembre de 2028.</b> El resto de la clase IIb, la clase IIa y la clase I introducida en el mercado en condiciones estériles o con función de medición.</li>
+</ul>
+<p>La prórroga exige cinco condiciones acumulativas:</p>
+<ol>
+<li>el producto sigue cumpliendo la Directiva 93/42/CEE;</li>
+<li>no hay cambios significativos en su diseño ni en su finalidad prevista;</li>
+<li>el producto no presenta un riesgo inaceptable para la salud o la seguridad de pacientes, usuarios u otras personas;</li>
+<li>a más tardar el 26 de mayo de 2024, el fabricante ha puesto en marcha un sistema de gestión de la calidad conforme al Reglamento;</li>
+<li>a más tardar el 26 de mayo de 2024, el fabricante ha presentado al organismo notificado una solicitud formal de evaluación de la conformidad del producto, o del destinado a sustituirlo, y a más tardar el 26 de septiembre de 2024 ambos han firmado el acuerdo escrito.</li>
+</ol>
+<p>Durante la transición se aplican al producto los requisitos del Reglamento sobre seguimiento poscomercialización, control del mercado, vigilancia y registro de agentes económicos y de productos, en lugar de los de la Directiva. El organismo que expidió el certificado sigue siendo responsable del seguimiento, salvo que el fabricante acuerde que lo asuma un organismo designado conforme al Reglamento; desde el 26 de septiembre de 2024 responde del seguimiento el organismo que firmó el acuerdo escrito. La respuesta advierte de que el incumplimiento de cualquiera de las condiciones hace decaer la cobertura.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios, disposiciones transitorias en la redacción dada por el Reglamento (UE) 2023/607, y anexo VII (solicitud formal y acuerdo escrito con el organismo notificado).</div>
+</div>
+<div class="caso">
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank">📄 Abrir caso EJ4 2023 (PDF)</a>
+<div class="enunciado"><div class="etit">P5 · Respuesta de la AEMPS sobre la venta en línea de implantes de relleno</div>
+Una empresa consulta a la AEMPS si puede vender <i>online</i> al público implantes de relleno. Se pide la
+respuesta razonada que se daría como técnico de la Agencia.</div>
+<p>El Reglamento (UE) 2017/745 somete a sus reglas el producto ofrecido mediante servicios de la sociedad de la información a personas establecidas en la Unión, igual que el vendido presencialmente, y permite a los Estados miembros exigir por motivos de salud pública que un prestador cese su actividad. La respuesta la da el <b>Real Decreto 192/2023</b>:</p>
+<ul>
+<li><b>Venta al público prohibida.</b> Queda prohibida la venta al público de los productos sanitarios implantables y de los destinados a ser utilizados o aplicados exclusivamente por profesionales sanitarios. El implante de relleno cumple ambas condiciones.</li>
+<li><b>Venta telemática prohibida.</b> Se prohíbe la venta al público por correspondencia y por procedimientos telemáticos de los productos sujetos a prescripción, categoría que incluye los destinados a ser utilizados o aplicados exclusivamente por profesionales sanitarios.</li>
+<li><b>Rellenos sin finalidad médica.</b> Los productos de relleno dérmico inyectables figuran en el anexo XVI del Reglamento, y la prohibición alcanza también a los productos de ese anexo aplicados exclusivamente por profesionales.</li>
+</ul>
+<p>La AEMPS respondería que la venta en línea al público no es posible. La empresa puede seguir distribuyendo los implantes a centros y profesionales sanitarios, que pueden venderlos al público previa comprobación de la prescripción, siempre que haya comunicado el inicio de su actividad a la comunidad autónoma y figure en el Registro de comercialización de la AEMPS.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2017/745, sobre los productos sanitarios (venta a distancia y anexo XVI) · Real Decreto 192/2023, por el que se regulan los productos sanitarios (distribución y venta, productos sujetos a prescripción, Registro de comercialización).</div>
+</div>
+<div class="caso">
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank">📄 Abrir caso EJ4 2022 (PDF)</a>
+<div class="enunciado"><div class="etit">P5 · Folleto publicitario de autodiagnóstico en una farmacia</div>
+En una inspección a una farmacia de Madrid se encuentra en el mostrador, para los clientes, un folleto de ETGOAS S.A., con sede social en Madrid: «Ofertas Verano 2023 · Test de autodiagnóstico · 9,99 €». Anuncia el <b>Test Clam</b>, para la detección de clamidia, y el <b>Test VIH 3000</b>, para la detección del VIH, con tres reclamos: «Resultados inmediatos», «Recomendados por la Sociedad Española de Ginecología» y «100% fiabilidad». Al pie: «Productos certificados por la AEMPS», con el logotipo de la Agencia. Se pide valorar el contenido y si necesita autorización.</div>
+<p>El folleto es publicidad dirigida al público de dos productos de autodiagnóstico, y <b>no es adecuado</b>. Falla en tres planos: qué productos anuncia, qué dice de ellos y la falta de autorización.</p>
+<p><b>1. Qué productos pueden anunciarse al público.</b> Está prohibida la publicidad dirigida al público de los productos de autodiagnóstico, con excepción de los destinados al diagnóstico del embarazo y de la fertilidad, de los de detección del VIH y de las pruebas de COVID-19. De ahí salen dos resultados distintos:</p>
+<ul>
+<li><b>Test Clam.</b> La clamidia no está entre las excepciones, de modo que su publicidad al público está prohibida y ningún texto la haría autorizable.</li>
+<li><b>Test VIH 3000.</b> Está entre las excepciones y puede anunciarse al público, pero solo con un contenido conforme y con autorización previa.</li>
+</ul>
+<p><b>2. Qué dice el folleto.</b> Ninguno de los tres reclamos ni el pie son admisibles:</p>
+<ul>
+<li><b>«100% fiabilidad».</b> Ofrece expectativas de éxito asegurado y atribuye al producto una propiedad que no posee: ninguna prueba está libre de resultados falsos.</li>
+<li><b>«Recomendados por la Sociedad Española de Ginecología».</b> En la publicidad dirigida al público está prohibida toda mención a recomendaciones de científicos, profesionales de la salud u otras personas que por su notoriedad puedan incitar a la utilización.</li>
+<li><b>«Productos certificados por la AEMPS» y su logotipo.</b> La misma norma prohíbe cualquier mención que haga referencia a una autoridad sanitaria.</li>
+<li><b>«Resultados inmediatos», sin advertencias.</b> Los textos de publicidad deben reflejar la exactitud de los datos y las limitaciones, restricciones o advertencias necesarias. En un autodiagnóstico eso significa decir cómo actuar ante un resultado positivo, negativo o indeterminado, advertir de los límites del ensayo y de la posibilidad de resultados falsos, y dejar claro que no deben adoptarse decisiones médicas sin consultar al profesional sanitario. El folleto calla todo eso y presenta el resultado como definitivo.</li>
+</ul>
+<p>El Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico in vitro, prohíbe además en la publicidad los textos que induzcan a error al usuario atribuyendo al producto funciones y propiedades que no posee o creando una falsa impresión sobre el diagnóstico. «100% fiabilidad» y «resultados inmediatos» sin advertencias caen de lleno en esa prohibición.</p>
+<p><b>3. Autorización.</b> Los mensajes publicitarios dirigidos al público de los productos para diagnóstico in vitro requieren autorización previa de la autoridad sanitaria de la comunidad autónoma. Basta una sola autorización: la de la comunidad donde tenga su domicilio la empresa del producto anunciado, aquí la Comunidad de Madrid, salvo que la publicidad se destine solo al territorio de otra. El folleto no podía autorizarse tal como está: la parte de la clamidia nunca, y la del VIH solo después de retirar los reclamos y añadir las advertencias.</p>
+<p><b>Conclusión.</b> El folleto debe retirarse del mostrador. ETGOAS podría difundir otro limitado al Test VIH 3000, con información exacta y las advertencias del autodiagnóstico, sin menciones a la AEMPS ni a sociedades científicas, y con la autorización previa de la Comunidad de Madrid.</p>
+<div class="fund">Fundamento: Real Decreto 1662/2000, sobre productos sanitarios para diagnóstico in vitro, capítulo de publicidad, promoción y patrocinio —vigente pese a la derogación general operada por el Real Decreto 942/2025, hasta el desarrollo de su legislación específica— (publicidad al público del autodiagnóstico, exactitud y advertencias, menciones prohibidas, expectativas de éxito asegurado y autorización previa autonómica); Real Decreto 1591/2009, por el que se regulan los productos sanitarios, criterio de reparto competencial de la autorización; Reglamento (UE) 2017/746, sobre los productos sanitarios para diagnóstico in vitro (declaraciones prohibidas e información de los productos para autodiagnóstico).</div>
+</div>
+<h2 class="sec">Check inverso de cobertura del modelo</h2>
+<p>Cada pregunta declarada dentro del ámbito se contrasta con el modelo del Tema 79 para comprobar si su
+respuesta es deducible del texto.</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Qué exige</th><th>Decisión</th></tr></thead>
+<tbody>
+<tr><td>2023 · Q51 · 2023 · Q59</td><td>Novedades del MDR frente a la directiva; ámbito del IVDR</td><td><b>Cubierta</b> — introducción y apartado I</td></tr>
+<tr><td>2023 · Q55 · 2022/2023/2024 · Q72</td><td>Fabricación en hospitales y reprocesamiento</td><td><b>Cubierta</b> — apartado II, con las tres figuras del reprocesamiento y las exclusiones</td></tr>
+<tr><td>2023 · Q56</td><td>Productos sujetos a prescripción</td><td><b>Cubierta</b> — apartado II, venta a distancia</td></tr>
+<tr><td>2022A · Q117</td><td>Competencias de la AEMPS y del Ministerio</td><td><b>Cubierta</b> — apartado IV, con la frase de deslinde sobre la designación de organismos notificados</td></tr>
+<tr><td></td><td>Composición y funciones del MDCG</td><td><b>Cubierta</b> — apartado IV</td></tr>
+<tr><td>2022 · Q85 · 2023 · Q85</td><td>Publicidad de PSDIV y autorización autonómica</td><td><b>No cubierta.</b> Propuesta 1</td></tr>
+<tr><td></td><td>Foro Internacional de Reguladores de Productos Sanitarios (IMDRF)</td><td><b>No cubierta.</b> Propuesta 2</td></tr>
+<tr><td>EJ4 2024 · P3</td><td>Régimen transitorio de los certificados de directiva</td><td><b>No cubierta.</b> Propuesta 3</td></tr>
+</tbody>
+</table>
+<h2 class="sec">Lagunas detectadas en otros temas</h2>
+<p>Se reportan y no se corrigen aquí: cada tema tiene su encargo.</p>
+<ul>
+<li><b>Tema 85</b> — no elaborado. Quedan sin dueño efectivo trece preguntas de esterilización,
+salas limpias y procesado aséptico (2022 Q69–Q71; 2022A Q58, Q78, Q79; 2023 Q69–Q71; 2024
+Q69–Q71; 2025 Garantías Q108). Es la mayor laguna del bloque de productos sanitarios.</li>
+<li><b>Tema 83</b> — 2024 Q64 (supervisión y reevaluación de los organismos notificados) y
+2024 Q88 (plan de auditoría conforme a UNE-EN ISO/IEC 17021-1) no aparecen en su informe.</li>
+<li><b>Tema 88</b> — 2024 Q84 (composición del UDI-PI) y 2024 Q129 (registros nacionales de
+implantes) no aparecen en su informe.</li>
+<li><b>Sin dueño en el temario vigente</b> — 2022 Q80, 2022A Q66, 2023 Q80, 2024 Q59 y Q80: técnicas
+analíticas y parámetros diagnósticos que procedían de la especialidad de origen y que
+ningún título del temario actual recoge.</li>
+</ul>
+<footer>Informe generado para el Tema 79 de ETGOA. Las respuestas correctas proceden de las plantillas
+oficiales de los cuestionarios; el año de cada pregunta va siempre visible porque la normativa puede
+haber cambiado después.</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+<h2>✅ Preguntas EJ1 incorporadas tras el juicio de ámbito</h2>
+<p style="font-size:0.85rem;color:#555;margin:-6px 0 10px">Procedían del quiz del esquema, retirado en ago-2026. Se han juzgado una a una contra el título del tema; las que no pertenecían quedan anotadas en el triaje con su motivo.</p>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2023·ProdSan·86</div>
+<div class="quiz-q">Según establece el Reglamento (UE) 2017/746, de 5 de abril, sobre los productos sanitarios para diagnóstico in vitro, el plazo máximo para que un fabricante de un producto comercializado en la Unión Europea notifique a la autoridad competente correspondiente un incidente grave que pueda suponer una amenaza grave para la salud pública es:</div>
+<div class="quiz-opts">
+<button data-opt="A"><b>A)</b> Dos días después de la fecha del incidente</button>
+<button data-opt="B"><b>B)</b> Dos días después de la fecha en que el fabricante tenga conocimiento</button>
+<button data-opt="C"><b>C)</b> Siete días después de la fecha del incidente</button>
+<button data-opt="D"><b>D)</b> Siete días después de la fecha en que el fabricante tenga conocimiento</button>
+</div>
+<button class="quiz-reset" style="display:none">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2022·ProdSan·56</div>
+<div class="quiz-q">Según lo establecido en Real Decreto 1591/2009, de 16 de octubre, por el que se regulan los productos sanitarios, requiere licencia previa de funcionamiento emitida por la Agencia Española de Medicamentos y Productos Sanitarios, las personas físicas o jurídicas establecidas en España que lleven a cabo actividades de:</div>
+<div class="quiz-opts">
+<button data-opt="A"><b>A)</b> Fabricación de productos sanitarios a medida</button>
+<button data-opt="B"><b>B)</b> Importación de aparatos utilizados en el maquillaje permanente, semipermanente o en el tatuaje de la piel mediante técnicas invasivas</button>
+<button data-opt="C"><b>C)</b> Exportación de productos sanitarios</button>
+<button data-opt="D"><b>D)</b> Representante autorizado de un fabricante establecido en Estados Unidos</button>
+</div>
+<button class="quiz-reset" style="display:none">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="C">
+<div class="quiz-meta"><span class="tag prior">PRIORITARIA</span>2025·Garantias·36</div>
+<div class="quiz-q">Cuál es una característica del “Nuevo Enfoque” de armonización dentro de la política de libre circulación de mercancías:</div>
+<div class="quiz-opts">
+<button data-opt="A"><b>A)</b> Eliminación del reconocimiento mutuo</button>
+<button data-opt="B"><b>B)</b> Armonización exhaustiva de todos los detalles técnicos</button>
+<button data-opt="C"><b>C)</b> Uso de requisitos esenciales comunes y normas armonizadas voluntarias</button>
+<button data-opt="D"><b>D)</b> Certificación obligatoria de los productos centralizada por la Comisión Europea</button>
+</div>
+<button class="quiz-reset" style="display:none">↺ Reintentar</button>
+</div>
+<div class="quiz-card" data-correct="B">
+<div class="quiz-meta"><span class="tag sec">SECUNDARIA</span>2022·ProdSan·55</div>
+<div class="quiz-q">Señale la respuesta FALSA en relación con lo establecido en el Real Decreto 1616/2009, de 26 de octubre, por el que se regulan los productos sanitarios implantables activos:</div>
+<div class="quiz-opts">
+<button data-opt="A"><b>A)</b> Cualquier persona física o jurídica que ponga por primera vez a disposición, para su distribución y/o utilización en territorio español, un producto sanitario implantable activo, deberá dirigir una comunicación a la Agencia Española de Medicamentos y Productos Sanitarios en el momento en que haga efectiva dicha puesta a disposición</button>
+<button data-opt="B"><b>B)</b> La venta al público por correspondencia y por procedimientos telemáticos se ajustará a lo previsto en el artículo 2.5 de la Ley 29/2006, de 26 de julio</button>
+<button data-opt="C"><b>C)</b> Los productos sanitarios implantables activos que se distribuyan en España deberán ir acompañados de una tarjeta de implantación</button>
+<button data-opt="D"><b>D)</b> Un producto sanitario implantable activo que se fabrique con vistas a su exportación a un país no comunitario y que no cumpla los requisitos del Real Decreto 1616/2009 deberá ser etiquetado de forma que se identifique como tal inequívocamente, diferenciándose de los destinados al mercado comunitario, con objeto de evitar su utilización en el mismo</button>
+</div>
+<button class="quiz-reset" style="display:none">↺ Reintentar</button>
+</div>
+</body>
+</html>

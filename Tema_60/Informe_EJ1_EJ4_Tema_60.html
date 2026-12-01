@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 60 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 60 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Farmacovigilancia veterinaria: Concepto, objetivos y tipos de acontecimientos adversos. Sistema Español de Farmacovigilancia de Medicamentos Veterinarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Medicamentos Veterinarios</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido por palabra clave. Segundo, analiza el <b>EJ4</b> e identifica las sub-preguntas que tocan el Tema 60. Tercero, comprueba si el modelo de examen permite responder a esas preguntas. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas con su tema dueño en la tabla de reparto.</p>
+<div class="note"><b>Construcción en dos tiempos.</b> El tema 60 no tenía modelo cuando se redactó este informe. Las partes 0, 1 y 2 se escribieron <b>antes</b> de redactar el modelo, porque son las que fijan el ámbito y el plan de contenido; las partes 3 y 5 —modelo de respuesta EJ4 y control de cobertura— se cerraron <b>después</b>, sobre el modelo ya verificado. Ambos tiempos están cerrados.</div>
+<div class="src"><b>Barrido por ámbito declarado (fase 0.5).</b> Términos usados sobre los dos corpus: <i>farmacovigilancia, acontecimiento adverso, acontecimientos adversos, SEFV, NotificaVet, VIGIA-VET, Tarjeta Verde, VedDRA, gestión de señales, falta de eficacia, reacción adversa en animales, medicamentos veterinarios seguridad</i>. <b>180 aciertos</b>, clasificados uno a uno. Un primer barrido con el término suelto <i>señal</i> devolvió 968 líneas de ruido («señale la opción falsa») y se descartó por inútil. <b>Dentro del ámbito: 23</b>, todas del corpus ETGOA. <b>Lagunas heredadas:</b> el informe del tema 57 atribuyó a este tema las preguntas 2023·MedVet·77 y 2024·MedVet·78, ambas recogidas aquí dentro del eje ⑤.</div>
+<h2 class="sec">0 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>Un eje por apartado del título, más la tarjeta transversal. Cada pregunta del quiz lleva la etiqueta del eje que mide.</p>
+<div class="grid">
+<div class="card b"><h4>① Concepto y marco normativo</h4>
+<p>Qué es la farmacovigilancia veterinaria y de qué normas nace: el <span class="hl">Reglamento (UE) 2019/6</span>, el <span class="hl">Real Decreto 1157/2021</span> y el texto refundido de la Ley de garantías. La definición que se pregunta es la del sistema como <span class="hl2">estructura coordinada por la Agencia</span>, no como método ni como órgano asesor. Frontera con el uso humano: allí se habla de <b>reacción adversa</b>; aquí, de <b>acontecimiento adverso</b>, que es más amplio.</p></div>
+<div class="card t"><h4>② Objetivos</h4>
+<p>Identificación, cuantificación, evaluación y <span class="hl">prevención de los riesgos</span> del uso del medicamento veterinario, con tres bienes protegidos a la vez: <span class="hl3">sanidad animal, salud humana y medio ambiente</span>, más la seguridad de los alimentos de origen animal. El distractor recurrente convierte el objetivo en algo ajeno: fijar límites máximos de residuos, o vigilar que no se administren medicamentos humanos a animales.</p></div>
+<div class="card p"><h4>③ Tipos de acontecimientos adversos</h4>
+<p>La lista europea de <span class="hl">siete supuestos notificables</span>: reacción desfavorable en animal, falta de eficacia, incidente medioambiental, reacción nociva en persona expuesta, residuos por encima del límite pese al tiempo de espera, transmisión de agente infeccioso y reacción en animal a un medicamento de uso humano. Se pregunta cambiando el sujeto o el adjetivo («e intencionada», «personas expuestas a un medicamento de uso humano»). Añádase la clasificación por <span class="hl2">gravedad</span> y por carácter <span class="hl2">inesperado</span>.</p></div>
+<div class="card a"><h4>④ El sistema español</h4>
+<p>Quiénes lo integran —<span class="hl">Agencia, comunidades autónomas y profesionales sanitarios</span>—, sus dos comités, las fuentes de información, los cauces de notificación (Tarjeta Verde y formulario electrónico), la base de datos <span class="hl">VIGÍA-VET</span> y los plazos: <span class="hl3">quince días</span> el profesional, <span class="hl3">veinte</span> la comunidad autónoma, <span class="hl3">treinta</span> la Agencia hacia la base europea. El distractor clásico mete al Ministerio de Sanidad entre los agentes.</p></div>
+<div class="card g"><h4>⑤ Transversal: Europa y el titular</h4>
+<p>Reparto de papeles entre la <span class="hl">Agencia Europea de Medicamentos</span>, las autoridades nacionales y el titular de la autorización de comercialización: base de datos de farmacovigilancia de la Unión, plazo de registro de <span class="hl3">treinta días</span>, archivo maestro —uno por medicamento, <span class="hl2">una sola persona cualificada por archivo</span>— y aviso previo antes de comunicar al público. La detección de señales como tal pertenece al tema 61.</p></div>
+</div>
+<h2 class="sec">1 · Análisis del 1.<sup>er</sup> ejercicio</h2>
+<p class="lead">El tema aparece en el cuestionario del área de <b>Medicamentos Veterinarios</b> con un bloque estable de cinco a siete preguntas por convocatoria (2022, 2022A, 2023 y 2024), y reaparece en 2025 dentro del área de <b>Garantías</b>. La materia se repite casi literalmente de un año a otro: los <b>agentes del sistema</b> se preguntaron con el mismo enunciado en 2022 y 2024, y las <b>fuentes de información</b> del real decreto español, tres veces.</p>
+<table>
+<tr><th>Convocatoria</th><th>Área</th><th>Preguntas dentro del ámbito</th><th>Qué midió</th></tr>
+<tr><td>2022</td><td>Med. Veterinarios</td><td>Q54, Q75, Q76, Q77, Q79</td><td>Agentes, fuentes, supuestos notificables, comités, funciones de la Agencia europea</td></tr>
+<tr><td>2022A</td><td>Med. Veterinarios</td><td>Q67, Q68, Q69, Q70, Q72</td><td>Obligaciones del titular, fuentes, persona cualificada, medidas reguladoras, Agencia europea</td></tr>
+<tr><td>2023</td><td>Med. Veterinarios</td><td>Q75, Q76, Q77, Q78, Q80</td><td>Objetivos, fuentes, persona cualificada, cauces y plazos, supuestos notificables</td></tr>
+<tr><td>2024</td><td>Med. Veterinarios</td><td>Q76, Q77, Q78, Q79, Q81</td><td>Agentes, sistemas de notificación, responsabilidades del titular, alcance de la notificación</td></tr>
+<tr><td>2025</td><td>Garantías</td><td>Q84, Q85, Q87</td><td>Notificación válida, objetivos, definición del sistema español</td></tr>
+</table>
+<p class="legend"><b>Calibración.</b> Se marcan <span class="tag prior">PRIORITARIA</span> las que caen en el núcleo del título —concepto, objetivos, tipos de acontecimiento y arquitectura del sistema español— y <span class="tag sec">SECUNDARIA</span> las que lo tocan desde el plano europeo o desde las obligaciones del titular, materia que el título no nombra pero que el 4.º ejercicio pide todos los años. Las de 2025 pesan más por ser el formato vigente.</p>
+<h3>Eje ① · Concepto y marco normativo</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q87 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">El Sistema Español de Farmacovigilancia de Medicamentos Veterinarios se define como:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Estructura coordinada por la AEMPS que integra las actividades que realizan las Administraciones sanitarias en España para recoger y elaborar la información sobre farmacovigilancia</button>
+<button onclick="qz(this)">B) Método de farmacovigilancia basado en la comunicación, recogida, registro y evaluación de notificaciones de sospechas de reacciones adversas a los medicamentos</button>
+<button onclick="qz(this)">C) Unidad responsable de ejecutar el programa de notificación espontánea, así como cualquier otra tarea de farmacovigilancia encomendada</button>
+<button onclick="qz(this)">D) Órgano colegiado de asesoramiento técnico y científico en materia de reacciones adversas a medicamentos adscrito a la AEMPS</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La definición legal separa la estructura administrativa del método de notificación y del órgano asesor.</div>
+</div>
+<h3>Eje ② · Objetivos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q75 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes opciones NO es un objetivo del Sistema Español de Farmacovigilancia de medicamentos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Prevención de los riesgos del uso de los medicamentos veterinarios</button>
+<button onclick="qz(this)">B) Seguimiento de los posibles acontecimientos adversos de los medicamentos veterinarios en los animales</button>
+<button data-correct="1" onclick="qz(this)">C) Detección de límites máximos de residuos inadecuados</button>
+<button onclick="qz(this)">D) Detección de reacciones adversas en animales a medicamentos de uso humano</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres opciones reproducen el objeto que la norma española asigna al sistema; la cuarta pertenece a otra política.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q85 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">NO es un objetivo de la farmacovigilancia veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El uso seguro de los medicamentos veterinarios en los animales y las personas que estén en contacto con los medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">B) La vigilancia para que medicamentos de uso humano no sean administrados a los animales</button>
+<button onclick="qz(this)">C) La seguridad de los alimentos de origen animal</button>
+<button onclick="qz(this)">D) Las faltas de eficacia de los medicamentos veterinarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Uno de los enunciados invierte el sentido de la vigilancia sobre medicamentos de uso humano en animales.</div>
+</div>
+<h3>Eje ③ · Tipos de acontecimientos adversos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q77 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De las siguientes sospechas de acontecimientos adversos, indique cuál de ellas NO sería objeto de notificación en el ámbito de la farmacovigilancia veterinaria, tal y como lo establece el Reglamento (UE) 2019/6:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier reacción desfavorable y no intencionada en cualquier animal a un medicamento veterinario</button>
+<button onclick="qz(this)">B) Cualquier reacción nociva en personas expuestas a un medicamento veterinario</button>
+<button data-correct="1" onclick="qz(this)">C) Cualquier reacción desfavorable y no intencionada en personas expuestas a un medicamento de uso humano</button>
+<button onclick="qz(this)">D) Cualquier incidente medioambiental observado tras la administración de un medicamento veterinario a un animal</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La lista europea de supuestos notificables tiene siete entradas; conviene fijar el sujeto de cada una.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q80 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Dentro del sistema de farmacovigilancia de la Unión Europea, las autoridades competentes, la Agencia Europea de Medicamentos (EMA) y los titulares de autorizaciones de comercialización tomarán las medidas necesarias para notificar y fomentar la notificación de las siguientes sospechas de acontecimientos adversos, indique la FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Cualquier incidente medioambiental observado tras la administración de un medicamento veterinario a un animal</button>
+<button onclick="qz(this)">B) Cualquier reacción nociva en personas expuestas a un medicamento veterinario</button>
+<button data-correct="1" onclick="qz(this)">C) Cualquier reacción desfavorable e intencionada en cualquier animal a un medicamento veterinario</button>
+<button onclick="qz(this)">D) Cualquier sospecha de transmisión de un agente infeccioso a través de un medicamento veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una sola palabra cambia el sentido de la primera entrada de la lista.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q79 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la notificación de acontecimientos adversos al Sistema Español de Farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Si para un medicamento aparece un determinado patrón de acontecimiento, la adopción de medidas reguladoras puede suponer la inclusión de advertencias en el resumen de características y en el prospecto o cambios en las condiciones de uso autorizadas, pero nunca la suspensión de la autorización de comercialización del medicamento</button>
+<button onclick="qz(this)">B) En España, la legislación obliga a los profesionales sanitarios a comunicar todas las sospechas de acontecimientos adversos en un plazo máximo de 15 días. Si el acontecimiento adverso es grave, el plazo es de 2 días</button>
+<button data-correct="1" onclick="qz(this)">C) Los incidentes medioambientales que se observen tras la administración de un medicamento veterinario a un animal también deben ser objeto de informes de sospechas de acontecimientos adversos</button>
+<button onclick="qz(this)">D) Las reacciones adversas aparecidas en un uso fuera de autorización (p. ej. en otra especie animal) no son de comunicación obligatoria</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Alcance de la notificación cuando el uso se aparta de la autorización y cuando el daño no está en el animal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q78 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a los acontecimientos adversos en Farmacovigilancia veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La comunicación de un acontecimiento adverso debe realizarse únicamente a través de NotificaVet</button>
+<button onclick="qz(this)">B) Los profesionales sanitarios están obligados a comunicar todas las sospechas de acontecimientos adversos en un plazo máximo de 10 días</button>
+<button data-correct="1" onclick="qz(this)">C) Para los laboratorios titulares de las autorizaciones de comercialización existe obligación legal de recoger y evaluar las notificaciones de sospechas de acontecimientos adversos</button>
+<button onclick="qz(this)">D) La falta de la eficacia esperada de un medicamento veterinario, no se considera acontecimiento adverso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Combina el cauce de notificación, el plazo del profesional y el estatuto de la falta de eficacia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q71 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la farmacovigilancia veterinaria, indique cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Evalúa la notificación de sospechas de reacciones adversas en el animal a medicamentos veterinarios</button>
+<button onclick="qz(this)">B) Evalúa las sospechas de faltas de eficacia</button>
+<button onclick="qz(this)">C) Evalúa las sospechas de reacciones adversas en personas a medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) Evalúa las sospechas de efectos adversos en el medio ambiente a medicamentos de uso humano</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · El Sistema Español de Farmacovigilancia de Medicamentos Veterinarios</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q75 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes NO es un agente del Sistema Español de Farmacovigilancia Veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las Comunidades Autónomas</button>
+<button onclick="qz(this)">B) Los profesionales sanitarios</button>
+<button onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button data-correct="1" onclick="qz(this)">D) El Ministerio de Sanidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La norma enumera a los integrantes del sistema; el comité de coordinación tiene una composición distinta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q76 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">NO es un agente del Sistema Español de Farmacovigilancia Veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Las comunidades autónomas</button>
+<button onclick="qz(this)">B) Los profesionales sanitarios</button>
+<button onclick="qz(this)">C) La Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button data-correct="1" onclick="qz(this)">D) El Ministerio de Sanidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma pregunta que en 2022, prácticamente palabra por palabra.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q76 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los medicamentos veterinarios en el ámbito de la farmacovigilancia veterinaria, indique cuál de los siguientes enunciados es FALSO:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La información sobre los riesgos asociados a los medicamentos puede proceder de las bases de datos sanitarias</button>
+<button onclick="qz(this)">B) Los titulares de la autorización de comercialización están obligados a notificar a la Agencia Española de Medicamentos y Productos Sanitarios los datos de farmacovigilancia relativos a sus propios medicamentos</button>
+<button onclick="qz(this)">C) Los estudios posautorización sirven para confirmar, cuantificar o caracterizar riesgos potenciales</button>
+<button data-correct="1" onclick="qz(this)">D) Los médicos y farmacéuticos no están obligados a colaborar en el Sistema Español de Farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres opciones salen de las fuentes de información y de las obligaciones del titular; la cuarta niega un deber legal.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q68 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indicar cuál de las siguientes opciones NO es una fuente de información de la farmacovigilancia veterinaria:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La base de datos BIFAP de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) El Ministerio de Agricultura, Pesca y Alimentación</button>
+<button onclick="qz(this)">C) Base de datos europea de farmacovigilancia veterinaria</button>
+<button onclick="qz(this)">D) Literatura científica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una de las bases de datos citadas pertenece al circuito de uso humano.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q76 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo al Real Decreto 1157/2021, de 28 de diciembre, cuál de las siguientes fuentes de información en farmacovigilancia veterinaria es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Bases de datos sanitarias</button>
+<button data-correct="1" onclick="qz(this)">B) Notificación de sospechas de acontecimientos adversos únicamente realizada por parte de los profesionales veterinarios</button>
+<button onclick="qz(this)">C) Publicaciones de la literatura científica</button>
+<button onclick="qz(this)">D) Estudios posautorización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La lista de fuentes del real decreto no restringe quién puede notificar.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q77 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En los sistemas de notificación de acontecimientos adversos al Sistema Español de Farmacovigilancia:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los informes preclínicos de experimentación animal se consideran fuentes de información de farmacovigilancia veterinaria, aunque pueden realizarse en otras especies de destino o con una formulación diferente a la que se va a comercializar</button>
+<button onclick="qz(this)">B) El formulario electrónico para notificar sospechas de acontecimientos adversos a medicamentos (SEFV-VET) es para uso exclusivo de profesionales sanitarios o TAC</button>
+<button onclick="qz(this)">C) Los TAC no están obligados a registrar en la base de datos de farmacovigilancia las sospechas de acontecimientos adversos que les hayan sido comunicadas en un tercer país</button>
+<button onclick="qz(this)">D) Las autoridades competentes tendrán pleno acceso a la base de datos de farmacovigilancia de la Unión solamente de los medicamentos autorizados en ese Estado</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cruza fuentes de información, acceso a la base de datos europea y quién puede usar el formulario electrónico.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q70 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las medidas reguladoras adoptadas por la Agencia Española de Medicamentos y Productos Sanitarios por razones de farmacovigilancia veterinaria, indique cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Deberá solicitar informe preceptivo al Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) Podrá restringir las condiciones de la autorización de comercialización del medicamento veterinario en lo referente a la prescripción</button>
+<button onclick="qz(this)">C) Podrá restringir las condiciones de la autorización de comercialización del medicamento veterinario en lo referente a las condiciones de uso</button>
+<button onclick="qz(this)">D) El titular de la autorización de comercialización dispondrá de un plazo de 30 días para presentar la correspondiente solicitud de modificación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Distingue qué comité informa con carácter preceptivo y qué plazo tiene el titular tras la resolución.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q54 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes competencias corresponde al Comité de Medicamentos Veterinarios de la AEMPS:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El asesoramiento técnico y científico en todo lo relativo a las actividades de evaluación y autorización de medicamentos veterinarios, garantizando la objetividad e imparcialidad en la actuación administrativa</button>
+<button onclick="qz(this)">B) El asesoramiento técnico y científico en materia de seguridad de los medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Unificar los criterios de funcionamiento y evaluar las señales a medicamentos veterinarios detectadas por el Sistema Español de Farmacovigilancia de Medicamentos Veterinarios</button>
+<button onclick="qz(this)">D) Promocionar y favorecer la disponibilidad de medicamentos veterinarios para todas las especies donde se produzca un vacío terapéutico y/o no se dispongan de medicamentos para tratar determinadas enfermedades</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Separa las competencias del comité de evaluación de las del comité técnico del sistema de farmacovigilancia.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q84 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Cuál de los siguientes requisitos NO es necesario para que una notificación de farmacovigilancia sea válida:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Notificador identificable</button>
+<button onclick="qz(this)">B) Paciente identificable</button>
+<button onclick="qz(this)">C) Medicamento sospechoso</button>
+<button data-correct="1" onclick="qz(this)">D) Relación de causalidad confirmada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Los datos mínimos de una notificación válida no incluyen el juicio de causalidad.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q72 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes fuentes de información NO es una fuente de información en farmacovigilancia veterinaria:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudios de supervisión posteriores a la autorización de comercialización del medicamento veterinario</button>
+<button onclick="qz(this)">B) Informes pre-clínicos de experimentación animal de un medicamento veterinario</button>
+<button onclick="qz(this)">C) Información de uso incorrecto y abuso de medicamentos veterinarios</button>
+<button data-correct="1" onclick="qz(this)">D) Información sobre el número de sustituciones de medicamentos veterinarios por el farmacéutico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q55 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El Comité de Seguridad de Medicamentos Veterinarios de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) tiene como una de sus funciones:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Elaborar informes sobre la necesidad de establecer Límites Máximos de Residuos en una especie para determinadas sustancias farmacológicamente activas</button>
+<button data-correct="1" onclick="qz(this)">B) Proponer a la AEMPS la realización de los estudios e investigaciones que estime necesarios para el mejor ejercicio de la farmacovigilancia de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Informar al Departamento de Medicamentos Veterinarios de la AEMPS sobre las actividades en materia de farmacovigilancia veterinaria de las comunidades autónomas</button>
+<button onclick="qz(this)">D) Emitir informe preceptivo en los procedimientos de autorización de medicamentos veterinarios que contengan nuevas entidades químicas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ⑤ · Transversal: plano europeo y obligaciones del titular</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q67 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con las obligaciones de los titulares de autorizaciones de comercialización en farmacovigilancia veterinaria, indicar cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Comunicar al público datos de farmacovigilancia sin necesidad de comunicarlo previa o simultáneamente a la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button onclick="qz(this)">B) Conservar registros detallados de todas las sospechas de faltas de eficacia</button>
+<button onclick="qz(this)">C) Utilizar una terminología veterinaria internacionalmente aceptada para la transmisión de las informaciones de farmacovigilancia</button>
+<button onclick="qz(this)">D) Realizar un seguimiento de la bibliografía científica mundial para identificar casos de reacciones adversas publicados</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una de las obligaciones está formulada al revés respecto de lo que exige la norma.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q78 <span class="tag core">EJE ⑤</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Entre las responsabilidades del TAC de un medicamento veterinario, en materia de farmacovigilancia, se encuentran:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Tener dos archivos maestros del sistema de farmacovigilancia por medicamento veterinario</button>
+<button data-correct="1" onclick="qz(this)">B) Cumplir las buenas prácticas de farmacovigilancia relativas a los medicamentos veterinarios</button>
+<button onclick="qz(this)">C) El TAC podrá realizar anuncios públicos sobre la información de farmacovigilancia en relación con sus medicamentos veterinarios sin aviso previo o simultáneo de su intención a la autoridad competente que haya concedido la autorización de comercialización</button>
+<button onclick="qz(this)">D) Establecer los tiempos de espera de los medicamentos veterinarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Tres opciones inventan deberes; la correcta remite a las buenas prácticas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q69 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes actividades NO es responsabilidad de la persona cualificada de farmacovigilancia veterinaria del titular de la autorización de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Elaborar y mantener el archivo maestro del sistema de farmacovigilancia</button>
+<button onclick="qz(this)">B) Garantizar que se dé una respuesta rápida y completa a cualquier solicitud de información adicional de la Agencia Española de Medicamentos y Productos Sanitarios</button>
+<button data-correct="1" onclick="qz(this)">C) Garantizar que se notifiquen las sospechas de medicamentos falsificados</button>
+<button onclick="qz(this)">D) Informar a la Agencia Española de Medicamentos y Productos Sanitarios de cualquier información de interés para detectar un cambio de la relación beneficio-riesgo de un medicamento veterinario</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La lista de tareas de la persona cualificada es cerrada; una de las opciones pertenece a otro ámbito.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q77 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes enunciados es FALSO respecto a la persona cualificada responsable de la Farmacovigilancia, tal y como lo establece el Reglamento (UE) 2019/6:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La persona cualificada elaborará y mantendrá el archivo maestro del sistema de farmacovigilancia</button>
+<button onclick="qz(this)">B) La persona cualificada será el punto de contacto del titular de la autorización de comercialización en lo que respecta a las inspecciones de farmacovigilancia</button>
+<button onclick="qz(this)">C) La persona cualificada velará por la formación continua de todo el personal del titular de la autorización de comercialización que realice actividades de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) El titular de la autorización de comercialización del medicamento veterinario designará a dos personas cualificadas por archivo maestro del sistema de Farmacovigilancia</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Atención al número de personas cualificadas por archivo maestro.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q79 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con las responsabilidades de la Agencia Europea de Medicamentos (EMA) en materia de farmacovigilancia, indique cuál de estas opciones es VERDADERA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Establecer los procedimientos necesarios para evaluar los resultados del proceso de gestión de señales registrados en la base de datos de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">B) Hacer pública toda la información importante sobre acontecimientos adversos relacionados con el uso de medicamentos veterinarios</button>
+<button onclick="qz(this)">C) Imponer requisitos específicos a los profesionales sanitarios en lo que respecta a la comunicación de acontecimientos adversos</button>
+<button onclick="qz(this)">D) Comprobar, mediante controles e inspecciones, que los titulares de una autorización de comercialización cumplen los requisitos de farmacovigilancia establecidos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reparte entre la Agencia europea y las autoridades nacionales la publicación, la inspección y los requisitos a profesionales.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Medicamentos Veterinarios · Q72 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes funciones NO corresponde desempeñar a la Agencia Europea de Medicamentos:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Garantizar que los Estados miembros evalúan los informes periódicos de seguridad de los medicamentos autorizados por procedimiento estrictamente nacional en unos tiempos determinados</button>
+<button onclick="qz(this)">B) Coordinar el control del cumplimiento de las obligaciones en materia de farmacovigilancia</button>
+<button onclick="qz(this)">C) Garantizar que la información disponible en la base de datos de farmacovigilancia veterinaria de la Unión sea accesible</button>
+<button onclick="qz(this)">D) Desarrollar una base de datos de farmacovigilancia veterinaria de la Unión</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Una de las funciones corresponde al régimen de informes periódicos de uso humano.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q81 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con las funciones de la Agencia Europea de Medicamentos (EMA) en materia de farmacovigilancia:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Establecerá los procedimientos necesarios para evaluar las sospechas de acontecimientos adversos de las que haya sido informada en relación con los medicamentos veterinarios autorizados por el procedimiento centralizado, y recomendará medidas de gestión de los riesgos a la Comisión</button>
+<button onclick="qz(this)">B) En colaboración con los Estados miembros, creará y mantendrá una base de datos de farmacovigilancia de la Unión a efectos de la comunicación y el registro de las sospechas de los acontecimientos adversos mencionados</button>
+<button data-correct="1" onclick="qz(this)">C) Podrá organizar reuniones o una red de grupos de veterinarios u otros profesionales sanitarios sin que haya una necesidad específica para analizar datos específicos de farmacovigilancia</button>
+<button onclick="qz(this)">D) Podrá solicitar al titular de una autorización de comercialización de medicamentos veterinarios autorizados por el procedimiento centralizado que realice estudios de supervisión posteriores a la comercialización</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La red de veterinarios se organiza cuando hay una necesidad concreta.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q76 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de las siguientes funciones NO corresponde desempeñar a la Agencia Europea de Medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Garantizar la difusión de información sobre las reacciones adversas de los medicamentos veterinarios autorizados en la Comunidad por medio de una base de datos que los Estados miembros podrán consultar de forma permanente</button>
+<button onclick="qz(this)">B) Asistir a los Estados miembros en la comunicación rápida de información en materia de farmacovigilancia a los profesionales sanitarios</button>
+<button onclick="qz(this)">C) Garantizar una difusión pública adecuada de la información en materia de farmacovigilancia</button>
+<button data-correct="1" onclick="qz(this)">D) Revisar la asignación de causalidad hecha por los Estados miembros a las notificaciones expeditivas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q73 <span class="tag core">EJE ⑤</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes actividades es responsabilidad de la persona cualificada de farmacovigilancia veterinaria del titular de la autorización de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Garantizar que se notifiquen las sospechas de defectos de calidad</button>
+<button onclick="qz(this)">B) Garantizar que se notifiquen las sospechas de medicamentos falsificados</button>
+<button data-correct="1" onclick="qz(this)">C) Facilitar a la Agencia Española de Medicamentos y Productos Sanitarios cualquier información de interés sobre riesgos asociados a un medicamento veterinario observados en un estudio posterior a la autorización de comercialización</button>
+<button onclick="qz(this)">D) Crear y mantener un sistema de recogida de datos de defectos de calidad de medicamentos veterinarios</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Tabla de reparto por tema de las preguntas descartadas</h3>
+<p>Cada pregunta que el barrido devolvió y que no entra aquí se anota con el número del tema al que pertenece y con el veredicto sobre si aquel modelo la cubre (regla del dueño).</p>
+<table>
+<tr><th>Preguntas</th><th>Materia</th><th>Tema dueño</th><th>¿Lo cubre aquel modelo?</th></tr>
+<tr><td>2022·MedVet·78 · 2022A·MedVet·71 · 2023·MedVet·79 · 2024·MedVet·80 · 2025·Garantias·86</td><td>Proceso y detección de señales en farmacovigilancia veterinaria; refutación de una señal; evaluación periódica de VIGÍA-VET y de la base europea</td><td><b>Tema 61</b> — «Farmacovigilancia veterinaria: detección de señales… Comunicación en farmacovigilancia veterinaria»</td><td class="hl2">Sin modelo todavía. Se reporta como laguna, no se trae la materia aquí</td></tr>
+<tr><td>2022·FV·54, 55, 57, 62, 63, 75, 84 · 2022A·FV·54, 61, 62 · 2023·FV·51, 52, 56, 57, 70, 83 · 2024·FV·56, 57, 58, 60 · 2025·Garantias·82, 83</td><td>Farmacovigilancia de medicamentos de uso humano: concepto, sistema español, base FEDRA, obligaciones del titular, vacunas</td><td>Temas 57, 58 y 59</td><td>Sí (los tres tienen modelo)</td></tr>
+<tr><td>2022A·Insp·114 · 2022·Insp·116, 118 · 2023·Insp·119 · 2023·EvalCli·81 · 2024·EvalCli·82 · 2024·Insp·120</td><td>Archivo maestro, buenas prácticas y plazos del sistema humano</td><td>Temas 58 y 62</td><td>Sí</td></tr>
+<tr><td>2022·MedVet·52 · 2024·MedVet·63 · 2025·Garantias·42</td><td>Qué regula el Real Decreto 1157/2021; modificaciones de la autorización</td><td>Temas 21 y 25</td><td>Tema 21 sí; tema 25 sin modelo</td></tr>
+<tr><td>2022A·MedVet·54 · 2023·MedVet·56 · 2024·MedVet·54, 55 · 2024·MedVet·42 · 2022A·MedVet·39</td><td>Estructura del Departamento de Medicamentos Veterinarios y composición de los comités de la Agencia</td><td>Sin tema propio en el programa ETGOA: materia de la parte común (estatuto de la Agencia)</td><td>No aplica</td></tr>
+<tr><td>2023·MedVet·116</td><td>Acontecimientos esperados tras vacunación en peces según la vía de administración</td><td>Tema 56 — biológicos veterinarios</td><td>Sin modelo. Se reporta</td></tr>
+<tr><td>2024·MedVet·119 · 2024·MedVet·100</td><td>Autorización en circunstancias excepcionales; calificación de medicamento en investigación clínica veterinaria</td><td>Temas 26 y 14</td><td>Tema 26 sí; tema 14 sin modelo</td></tr>
+<tr><td>, 96, 88</td><td>Sí</td></tr>
+</table>
+<h2 class="sec">2 · Análisis del 4.<sup>o</sup> ejercicio</h2>
+<p class="lead">El caso práctico del área de Medicamentos Veterinarios sigue un patrón fijo: plantea un medicamento ficticio a lo largo de su ciclo —autorización, uso en cascada, modificaciones— y reserva <b>dos o tres sub-preguntas finales</b> a la farmacovigilancia. Esas sub-preguntas piden siempre lo mismo con distinto disfraz: <b>de qué tipo de acontecimiento adverso se trata, quién tiene la obligación de notificar, en qué plazo y por qué cauce</b>, y qué hace después el titular o la Agencia. Han aparecido en las cuatro convocatorias disponibles.</p>
+<div class="case-head"><h3>2022 · SYNTRA (vacunas de moquillo canino y enfermedad aleutiana)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado, en lo que toca al tema</div>
+Durante tres meses de uso normal de la vacuna <b>SYNTRAMINK D</b> se detectan en varias clínicas españolas <b>abscesos en el punto de inyección en perros</b>, signo <b>no descrito en el resumen de las características</b> del medicamento y nunca antes observado.</div>
+<ul>
+<li><b>Pregunta 9</b> — actuaciones de farmacovigilancia que debe llevar a cabo el titular una vez que conoce los abscesos, y cómo. <span class="tag core">EJE ③</span> <span class="tag core">EJE ⑤</span></li>
+<li><b>Pregunta 10</b> — actuaciones de la Agencia española sobre medidas de oficio y cautelares y sobre la situación administrativa del medicamento. <span class="tag core">EJE ④</span> (comparte materia con el tema 25)</li>
+</ul>
+<div class="case-head"><h3>2022A · FLOXPRIM (enrofloxacino inyectable para bovino y porcino)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado, en lo que toca al tema</div>
+Tres hechos simultáneos: <b>inflamación y abscesos en el 15 %</b> de los bovinos de carne tratados, frente a una frecuencia descrita de «muy raras ocasiones»; <b>ausencia de remisión</b> de las mastitis colibacilares en vacuno lechero pese a seguir la posología autorizada; y un <b>ganadero de la explotación porcina</b> con erupción cutánea que evoluciona a dificultad respiratoria.</div>
+<ul>
+<li><b>Pregunta 5</b> — obligaciones de farmacovigilancia de los profesionales veterinarios que actuaron. <span class="tag core">EJE ④</span></li>
+<li><b>Pregunta 6</b> — actuaciones del titular cuando el ganadero le comunica los signos cutáneos y respiratorios. <span class="tag core">EJE ③</span> <span class="tag core">EJE ⑤</span></li>
+<li><b>Pregunta 7</b> — de qué tipo de acontecimiento adverso se trata el aumento de mastitis sin remisión, y cómo actuaría el titular. <span class="tag core">EJE ③</span></li>
+<li><b>Pregunta 9</b> — medidas de oficio y cautelares de la Agencia y situación administrativa del medicamento.</li>
+</ul>
+<div class="case-head"><h3>2023 · FAGIVET (terapia de fagos intramamaria para mastitis en bovino)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado, en lo que toca al tema</div>
+Un año después de la autorización inicial, un veterinario detecta <b>falta de eficacia</b> del medicamento en un rebaño de vacas en España.</div>
+<ul>
+<li><b>Pregunta 9</b> — si existe obligación de notificarlo y en qué plazo. <span class="tag core">EJE ③</span> <span class="tag core">EJE ④</span></li>
+</ul>
+<div class="case-head"><h3>2024 · X-CELL (terapia celular para regeneración de ligamentos en perro)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado, en lo que toca al tema</div>
+Ya comercializado el medicamento, un veterinario detecta una <b>reacción alérgica</b> tras su administración en un perro.</div>
+<ul>
+<li><b>Pregunta 5</b> — quién tiene la obligación de notificarlo, en qué plazo y cómo debería notificarlo. <span class="tag core">EJE ③</span> <span class="tag core">EJE ④</span></li>
+</ul>
+<div class="note"><b>Lo que el patrón exige del modelo.</b> Para responder a estas nueve sub-preguntas el modelo tiene que dejar disponibles, en texto y no por alusión: la lista de los siete supuestos notificables con su nombre; quién está obligado a notificar y quién puede hacerlo sin estarlo; los tres plazos del circuito español y el plazo europeo del titular; los cauces concretos de notificación; y qué medidas puede adoptar la Agencia tras evaluar la información.</div>
+<h2 class="sec">3 · Modelo de respuesta del 4.<sup>o</sup> ejercicio</h2>
+<p class="lead">Las nueve sub-preguntas identificadas en la parte 2, resueltas sobre el modelo verificado. Cada respuesta cierra con la norma o guía que la sostiene.</p>
+<div class="case-head"><h3>2022 · SYNTRA · abscesos no descritos en el resumen de las características</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>Vacuna <b>SYNTRAMINK D</b> (moquillo canino, especies de destino perro y visón). Durante tres meses de uso normal se detectan en varias clínicas españolas <b>abscesos en el punto de inyección en perros</b>, signo no descrito en el resumen de las características y nunca antes observado.</div>
+<div class="ans"><h4>P9 · Actuaciones de farmacovigilancia del titular ante los abscesos en el punto de inyección</h4>
+<p>Los abscesos en el punto de inyección son una <b>reacción desfavorable y no intencionada</b> a un medicamento veterinario, el primero de los supuestos notificables. Su naturaleza no es coherente con la ficha técnica, de modo que es además una <b>reacción adversa inesperada</b>, y habrá que valorar si algún caso alcanza la condición de grave. El titular actúa a través de su sistema de farmacovigilancia, descrito en el archivo maestro, con una sola persona cualificada por archivo:</p>
+<ul>
+<li><b>Registro.</b> Cada sospecha comunicada se registra en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción. El registro incluye como mínimo un notificador identificable, los animales afectados, el medicamento y la descripción del acontecimiento, codificados con normas internacionales.</li>
+<li><b>Seguimiento.</b> El titular solicita la información que falte para investigar los casos, incluidos los resultados de las pruebas diagnósticas.</li>
+<li><b>Gestión de señales.</b> Detección, priorización, validación y evaluación. La señal se valida porque hay asociación temporal, los casos no son duplicados y el signo no figura en la información del medicamento. La evaluación es acumulativa, con todos los casos previos y los términos relacionados, la coherencia entre casos y la incidencia estimada a partir de los datos de ventas.</li>
+<li><b>Problema emergente.</b> Si la información puede requerir una acción reguladora urgente, se comunica a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Notificación del resultado.</b> Un riesgo nuevo o un cambio de la relación beneficio-riesgo se notifica sin demora y a más tardar en treinta días.</li>
+<li><b>Modificación.</b> El titular solicita sin dilación indebida la modificación de los términos de la autorización para incorporar los abscesos al resumen de las características y al prospecto.</li>
+<li><b>Comunicación.</b> El titular no puede hacer anuncios públicos sobre farmacovigilancia sin avisar antes o a la vez a la autoridad.</li>
+<li><b>Documentación.</b> El resultado se registra, con el razonamiento listo para la inspección, y entra en la conclusión anual sobre la relación beneficio-riesgo.</li>
+</ul>
+<p>La evaluación clínica de los casos se contrasta con los datos de tolerancia local del expediente: en las vacunas, el punto de inyección se examina por inspección y palpación durante al menos catorce días tras cada administración, y la observación se prolonga hasta la resolución de la lesión.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (supuestos notificables, registro de sospechas, sistema de farmacovigilancia y gestión de señales) · Reglamento de Ejecución (UE) 2021/1281, sobre las buenas prácticas de farmacovigilancia veterinarias (registro, incidencia, gestión de señales y conclusión anual) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (reacción adversa inesperada) · Directriz VICH GL44 sobre la seguridad en la especie de destino de las vacunas veterinarias (examen del punto de inyección).</div>
+</div>
+<div class="ans"><h4>Pregunta 10 — actuaciones de la Agencia española</h4>
+<p><b>Antes de decidir.</b> La Agencia evalúa las sospechas registradas, puede pedir al titular informes, documentos o datos y puede solicitar dictamen al Comité de Medicamentos Veterinarios o al Comité de Seguridad de Medicamentos Veterinarios que nombra el Real Decreto 1157/2021, cuyas funciones integró el Estatuto de la AEMPS de 2026 en el <b>Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios</b>, órgano de asesoramiento técnico y científico en materia de seguridad. En un procedimiento de <b>suspensión o revocación</b>, el informe de ese comité técnico es <b>preceptivo</b>.</p>
+<p><b>Medidas posibles.</b> Van desde la incorporación de información nueva en la ficha técnica hasta la suspensión o revocación de la autorización, pasando por la restricción de las condiciones de autorización, de uso o de prescripción. Para un absceso local no descrito, la medida proporcionada es la <b>modificación del resumen de las características y del prospecto</b>; la suspensión cautelar queda reservada a un riesgo inminente y grave.</p>
+<p><b>Plazos del procedimiento de oficio.</b> Resolución en un máximo de <b>180 días</b> desde el acuerdo de iniciación, previa audiencia; el titular dispone de <b>30 días</b> para presentar las solicitudes de modificación que fije la resolución, y la Agencia resuelve sobre ellas en <b>90 días</b>. Si el titular no lo hace, cabe iniciar de oficio la suspensión o revocación y la retirada del mercado.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021 (modificaciones de oficio y plazos); Real Decreto 1036/2026, por el que se aprueba el Estatuto de la Agencia estatal «Agencia Española de Medicamentos y Productos Sanitarios» (Comité de Seguridad de Medicamentos Veterinarios e informe preceptivo); Reglamento (UE) 2019/6 (medidas sobre la autorización).</div>
+</div>
+<div class="case-head"><h3>2022A · FLOXPRIM · tres hechos simultáneos</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>Enrofloxacino inyectable para bovino y porcino. (a) Inflamación y abscesos en el <b>15 %</b> de los bovinos de carne tratados, frente a una frecuencia descrita de «muy raras ocasiones»; (b) <b>ausencia de remisión</b> de las mastitis colibacilares en vacuno lechero con la posología autorizada; (c) un <b>ganadero</b> de la explotación porcina sufre erupción cutánea que evoluciona a dificultad respiratoria.</div>
+<div class="ans"><h4>Pregunta 5 — obligaciones de los profesionales veterinarios</h4>
+<p>Los veterinarios que atendieron ambas explotaciones son agentes del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios y les corresponde:</p>
+<ul>
+<li><b>Notificar.</b> Toda sospecha de acontecimiento adverso de la que tengan conocimiento, lo más rápidamente posible y en un <b>plazo máximo de quince días</b>, a la Agencia o al titular de la autorización. Aquí son dos sospechas distintas: la reacción local en el vacuno de carne, con frecuencia muy superior a la descrita, y la falta de eficacia en el vacuno lechero.</li>
+<li><b>Conservar.</b> La documentación clínica de la sospecha durante al menos <b>cinco años</b>, para completarla o seguirla.</li>
+<li><b>Cooperar.</b> Con los técnicos del sistema, ampliando o completando la información que se les solicite, y con el responsable de farmacovigilancia del titular.</li>
+<li><b>Colaborar y mantenerse informados.</b> Como expertos en la evaluación de los problemas de eficacia y seguridad, y sobre los datos de los medicamentos que prescriben, dispensan o administran.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021 (obligaciones de los profesionales sanitarios y plazos); Buenas Prácticas de Farmacovigilancia del SEFV-VET (cauces de notificación).</div>
+</div>
+<div class="ans"><h4>P6 · Actuaciones de farmacovigilancia del titular ante la reacción del ganadero</h4>
+<p>La reacción nociva en una persona expuesta a un medicamento veterinario es una de las sospechas de acontecimiento adverso cuya notificación deben facilitar las autoridades, la Agencia y los titulares, y el ganadero puede comunicarla aunque no sea profesional sanitario. PRIMUM debe:</p>
+<ul>
+<li><b>Registro.</b> Registrar la sospecha en la base de datos de farmacovigilancia de la Unión sin demora y a más tardar en treinta días desde su recepción, con la información mínima, que comprende un notificador identificable, la persona afectada, el medicamento y la descripción del acontecimiento, codificada con normas internacionales.</li>
+<li><b>Seguimiento.</b> Recabar del notificador la información que falte, algo prioritario en las sospechas de reacciones en personas.</li>
+<li><b>Priorización.</b> Todos los acontecimientos ocurridos en personas se priorizan automáticamente en la gestión de señales de la base de la Unión.</li>
+<li><b>Problema emergente.</b> Si la información puede exigir una acción reguladora y una comunicación urgentes, comunicarla a la autoridad competente en un máximo de tres días hábiles desde su identificación.</li>
+<li><b>Evaluación.</b> Revisar de forma acumulativa todos los casos similares y contrastarlos con la evaluación de seguridad del usuario del expediente: el ganadero es un usuario profesional, expuesto por vía cutánea o por autoinyección.</li>
+<li><b>Resultado y modificación.</b> Si se detecta un riesgo nuevo o un cambio de la relación beneficio-riesgo, notificarlo en treinta días y solicitar la modificación de las precauciones especiales que debe tomar la persona que administre el medicamento.</li>
+<li><b>Comunicación.</b> Toda comunicación pública sobre farmacovigilancia requiere aviso previo o simultáneo a la Agencia Española de Medicamentos y Productos Sanitarios.</li>
+</ul>
+<p>La advertencia revisada informa del riesgo, de la exposición que debe evitarse, de cómo evitarla y de qué hacer si se produce, por ejemplo acudir al médico con el prospecto o la etiqueta si aparece una erupción cutánea. Según la gravedad, caben otras opciones de control del riesgo, como excluir a los grupos de riesgo, entre ellos las personas sensibilizadas, o restringir los métodos de aplicación.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo, sobre medicamentos veterinarios (sospechas notificables, registro, gestión de señales y resumen de las características) · Reglamento de Ejecución (UE) 2021/1281 (registro y codificación) · Directriz EMA/522332/2021 de buenas prácticas de farmacovigilancia veterinarias, módulo de gestión de señales (priorización y problema emergente) · Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente (comunicación pública) · Buenas Prácticas de Farmacovigilancia del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios (notificadores y seguimiento) · Guía EMA/CVMP/543/03-Rev.1 sobre la seguridad del usuario de los medicamentos veterinarios (vías de exposición, advertencias y opciones de control).</div>
+</div>
+<div class="ans"><h4>Pregunta 7 — tipo de acontecimiento adverso del aumento de mastitis sin remisión</h4>
+<p><b>Calificación.</b> Es una <b>falta de eficacia</b>, segundo supuesto notificable: cualquier observación de falta de eficacia tras la administración a un animal, <b>tanto si el uso se ajustó como si no</b> al resumen de las características. Aquí la pauta fue la autorizada, de modo que la falta de eficacia se notifica igualmente.</p>
+<p><b>Cómo actuaría el titular.</b> Registrarla en la base de la Unión en el plazo de treinta días; investigar las causas posibles —resistencia del agente causal, error de diagnóstico, conservación o administración incorrectas, defecto de calidad del lote—; revisar los datos de ventas y la bibliografía; y, según el resultado, promover la modificación de la información del producto o, si se confirma un problema de calidad, actuar sobre el lote afectado. La falta de eficacia de un antimicrobiano obliga además a considerar el desarrollo de resistencias, riesgo que la propia definición de relación beneficio-riesgo incorpora.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (falta de eficacia como supuesto notificable, plazo de registro, definición de relación beneficio-riesgo); Real Decreto 1157/2021 (evaluación con los datos de venta, prescripción y uso).</div>
+</div>
+<div class="ans"><h4>Pregunta 9 — medidas de oficio y cautelares de la Agencia y situación administrativa del medicamento</h4>
+<p>Los tres hechos son señales que la Agencia Española de Medicamentos y Productos Sanitarios evalúa antes de decidir. Puede <b>pedir al titular los informes, documentos o datos necesarios</b>, y el Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios <b>evalúa las señales</b>. El exceso de abscesos y la falta de eficacia con la pauta autorizada orientan hacia un posible defecto de calidad de lote.</p>
+<p><b>Medidas cautelares</b>, si el riesgo no admite espera:</p>
+<ul>
+<li><b>Restricciones temporales de seguridad.</b> Ante un riesgo para la salud pública, la sanidad animal o el medio ambiente que exija una actuación urgente, puede restringir el suministro o el uso del medicamento, o suspender la autorización. Informa de la restricción a las demás autoridades competentes y a la Comisión a más tardar el primer día hábil siguiente, lo que alcanza a Portugal y a los Estados del reconocimiento posterior.</li>
+<li><b>Remisión en interés de la Unión.</b> A la vez que impone la restricción, puede someter la cuestión a la Agencia Europea de Medicamentos.</li>
+<li><b>Suspensión cautelar y retirada de lotes.</b> Puede suspender cautelarmente y ordenar la retirada del mercado de uno o más lotes. Si la composición no corresponde a la del resumen de las características, la prohibición de suministro y la retirada pueden limitarse a los lotes objetados.</li>
+<li><b>Riesgo inminente y grave.</b> Caben la cuarentena, la retirada del mercado y la prohibición de utilización, por el tiempo que exija la situación de riesgo.</li>
+</ul>
+<p><b>Situación administrativa del medicamento</b>:</p>
+<ul>
+<li><b>Modificación de oficio.</b> Es la salida previsible: frecuencia real de las reacciones en el punto de inyección, precauciones para quien administra el medicamento y, si se confirma, información sobre la eficacia. La Agencia puede pedir antes dictamen al Comité de Medicamentos Veterinarios o al Comité de Seguridad de Medicamentos Veterinarios, incoa el procedimiento con audiencia al interesado y resuelve en 180 días. El titular dispone de 30 días para presentar las solicitudes de modificación, y la Agencia resuelve en 90 días; si no las presenta, se abre la suspensión o revocación de oficio.</li>
+<li><b>Suspensión o revocación.</b> Procede si la relación beneficio-riesgo deja de ser positiva o si la composición no es la declarada. Exige el informe preceptivo del comité competente y audiencia al interesado, con resolución en 180 días.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (restricciones temporales de seguridad, remisión en interés de la Unión, suspensión, revocación o modificación y prohibición de suministro) · Real Decreto 1157/2021 (suspensión y revocación de oficio, retirada de lotes y modificaciones de oficio) · Real Decreto Legislativo 1/2015, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (medidas cautelares y causas de suspensión o revocación) · Real Decreto 1036/2026, Estatuto de la Agencia Española de Medicamentos y Productos Sanitarios (Comité Técnico del Sistema Español de Farmacovigilancia de Medicamentos Veterinarios).</div>
+</div>
+<div class="case-head"><h3>2023 · FAGIVET · falta de eficacia en un rebaño</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>Un año después de la autorización inicial de <b>FAGIVET</b> (terapia de fagos intramamaria para mastitis en bovino), un veterinario detecta <b>falta de eficacia</b> del medicamento en un rebaño de vacas en España.</div>
+<div class="ans"><h4>Pregunta 9 — ¿existe obligación de notificar? ¿en qué plazo?</h4>
+<p><b>Sí.</b> La falta de eficacia es uno de los siete supuestos que integran el concepto de acontecimiento adverso, y su notificación no es voluntaria para el veterinario: el derecho español impone a los profesionales sanitarios el deber de notificar toda sospecha de acontecimiento adverso de la que tengan conocimiento.</p>
+<p><b>Plazo y destinatario.</b> Lo más rápidamente posible y en todo caso en un <b>plazo máximo de quince días</b>, dirigido a la Agencia Española de Medicamentos y Productos Sanitarios o al titular de la autorización, por Tarjeta Verde, por el formulario electrónico NotificaVET o por cualquier otra vía. Recibida la notificación, el titular la registra en la base de la Unión en treinta días; si llega a una comunidad autónoma, esta la graba en VIGÍA-VET en veinte días, y la Agencia la transmite a la base europea dentro de los treinta días siguientes a su recepción.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (falta de eficacia como supuesto notificable); Real Decreto 1157/2021 (plazo de quince días del profesional sanitario, veinte de las comunidades autónomas y treinta de la Agencia); Buenas Prácticas de Farmacovigilancia del SEFV-VET (Tarjeta Verde y NotificaVET).</div>
+</div>
+<div class="case-head"><h3>2024 · X-CELL · reacción alérgica en un perro</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Ver PDF del caso</a></div>
+<div class="enunciado"><div class="etit">Enunciado</div>Comercializado ya <b>X-CELL</b> (terapia celular para regeneración de ligamentos en perro), un veterinario detecta una <b>reacción alérgica</b> tras la administración del medicamento en un perro.</div>
+<div class="ans"><h4>Pregunta 5 — quién notifica, en qué plazo y cómo</h4>
+<ul>
+<li><b>Quién.</b> El <b>veterinario</b>, por su condición de profesional sanitario integrado en el sistema, con obligación legal de notificar. El <b>propietario del perro</b> puede notificar también, sin estar obligado y sin formulario propio. El <b>titular</b> queda obligado a registrar la sospecha desde que le sea comunicada.</li>
+<li><b>Plazo.</b> El veterinario, lo más rápidamente posible y como máximo en <b>quince días</b>. El titular, sin demora y no más tarde de <b>treinta días</b> desde la recepción. La Agencia transmite a la base europea en <b>treinta días</b>; la comunidad autónoma que la reciba la graba en VIGÍA-VET en <b>veinte días</b>.</li>
+<li><b>Cómo.</b> Mediante la <b>Tarjeta Verde</b>, formulario de uso exclusivo de los profesionales sanitarios, o por el formulario electrónico <b>NotificaVET</b>, sitio web de acceso público abierto a profesionales y no profesionales; también por correo postal o electrónico, teléfono o comunicación directa al titular. La notificación es válida cuando se confirma la identidad del notificador y contiene los datos mínimos imprescindibles.</li>
+</ul>
+<p><b>Calificación del hecho.</b> Reacción desfavorable y no intencionada en un animal a un medicamento veterinario; si el resumen de las características no la recoge, es además <b>inesperada</b>.</p>
+<div class="fund"><b>Fundamento:</b> Real Decreto 1157/2021 (obligación y plazos de profesionales, comunidades autónomas y Agencia); Reglamento (UE) 2019/6 (plazo de treinta días del titular); Buenas Prácticas de Farmacovigilancia del SEFV-VET (Tarjeta Verde, NotificaVET, notificación válida, notificación por no profesionales).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P3.c:</b> ¿qué documentación de farmacovigilancia debe incluir el expediente?
+</div>
+<div class="ans">
+<h4>P3 · Solicitud de la premezcla antimicrobiana para una nueva especie: clase, farmacovigilancia, eficacia y uso</h4>
+<p><b>a) y b) Tipo de solicitud y estudio de bioequivalencia de la premezcla.</b></p>
+<p><b>a) Es aceptable como solicitud de medicamento veterinario híbrido.</b> Un genérico no necesita documentación de seguridad y eficacia si cumple estas condiciones:</p>
+<ul>
+<li>los estudios de biodisponibilidad demuestran su bioequivalencia con el medicamento de referencia, o se justifica por qué no se han hecho;</li>
+<li>la solicitud cumple los requisitos técnicos del Reglamento;</li>
+<li>el periodo de protección de la documentación técnica del medicamento de referencia ha transcurrido o va a transcurrir en menos de 2 años.</li>
+</ul>
+<p>Cuando cambian, respecto al medicamento de referencia, el principio activo, las indicaciones de uso, la concentración, la forma farmacéutica o la vía de administración, se exigen además los resultados de los estudios preclínicos o ensayos clínicos adecuados. Esa es la solicitud híbrida, y encaja aquí:</p>
+<ul>
+<li><b>Especies e indicaciones del medicamento de referencia.</b> Se apoyan en la bioequivalencia.</li>
+<li><b>Nueva especie e indicación.</b> Se cubren con los datos propios de seguridad y eficacia, incluido el ensayo clínico de campo.</li>
+<li><b>Requisitos del antimicrobiano.</b> Se añade la documentación sobre los riesgos de su uso para la salud pública, la sanidad animal o el medio ambiente, y las medidas para limitar las resistencias.</li>
+</ul>
+<p>Si la nueva especie produce alimentos y la sustancia no tiene límite máximo de residuos para ella, la solicitud acredita que se ha presentado una solicitud válida para fijarlo.</p>
+<p><b>b) No necesariamente.</b> Las premezclas y otras formas para administración en el pienso pueden tratarse como formas de liberación inmediata y acogerse a una bioexención si la sustancia activa pertenece a las clases I o III del Sistema de Clasificación Biofarmacéutica, ambas de alta solubilidad. La variabilidad de los componentes del pienso no impide la bioexención, y una premezcla con excipientes insolubles también puede acogerse si la sustancia activa cumple los criterios. Si no cabe la bioexención, el estudio in vivo se hace normalmente en cada especie de destino, aunque puede extrapolarse de una especie mayor a una menor con justificación científica.</p>
+<p><b>c) Documentación de farmacovigilancia de la solicitud.</b></p>
+<p>La solicitud incluye un <b>resumen del archivo maestro del sistema de farmacovigilancia</b> con este contenido:</p>
+<ul>
+<li>número de referencia del archivo maestro;</li>
+<li>ubicación del archivo maestro;</li>
+<li>nombre, datos de contacto y lugar de actividad de la persona cualificada responsable de la farmacovigilancia;</li>
+<li>declaración firmada que exige el reglamento de buenas prácticas de farmacovigilancia veterinaria;</li>
+<li>tipo de sistema de gestión de registros de las comunicaciones de acontecimientos adversos, con el nombre de la base de datos si procede.</li>
+</ul>
+<p>El archivo maestro completo no se presenta, pero el titular debe tenerlo, uno como máximo por medicamento, describiendo en detalle su sistema de farmacovigilancia. Si la autoridad lo pide, entrega su registro de cambios o la parte solicitada en 7 días. La persona cualificada reside y trabaja en la Unión, y los cambios del resumen se comunican mediante una modificación de la autorización.</p>
+<p><b>Ubicación en el expediente.</b> El resumen no ocupa ninguna de las cuatro partes del anexo II: es el tercer componente de la solicitud, junto a la información del anexo I y la documentación técnica del anexo II. Su número de referencia figura además en el anexo I, punto 4.2, cuya información administrativa se presenta en la parte 1A del expediente.</p>
+<p><b>d) Datos de eficacia propios de un antimicrobiano.</b></p>
+<p>La guía europea de eficacia de los antimicrobianos veterinarios parte de que todo uso selecciona resistencias, y exige justificar la necesidad del antimicrobiano y su pauta:</p>
+<ul>
+<li><b>Justificación de la indicación.</b> Población diana bien definida e identificable en el campo, coherente con las recomendaciones oficiales sobre elección de antimicrobianos.</li>
+<li><b>Farmacodinamia.</b> Clase, modo y mecanismo de acción y espectro, señalando las especies bacterianas con resistencia intrínseca.</li>
+<li><b>Concentración mínima inhibitoria (CMI).</b> Aislados clínicos de cada bacteria diana, representativos de la Unión, recogidos en los 5 años previos a la solicitud y sin relación epidemiológica. Se aporta la distribución completa de la CMI, el punto de corte epidemiológico y, idealmente, un punto de corte clínico.</li>
+<li><b>Resistencia.</b> Corresistencia y resistencia cruzada en los aislados fuera de la distribución normal, con los mecanismos de resistencia y su transferencia.</li>
+<li><b>Relación PK/PD.</b> Justifica la dosis y el intervalo con índices como Cmax/CMI, %T &gt; CMI o AUC/CMI y su valor objetivo.</li>
+<li><b>Estudios clínicos.</b> Determinación de dosis con control negativo, confirmación de dosis con infección comprobada y pruebas de sensibilidad, y ensayos de campo multicéntricos, aleatorizados, ciegos y controlados en animales con infección natural.</li>
+<li><b>Metafilaxis.</b> Solo se acepta junto con la indicación de tratamiento, justificando su necesidad y el umbral para iniciarla.</li>
+</ul>
+<p>La duración de la exposición no debe superar la necesaria. Estos datos se suman a la documentación sobre los riesgos de resistencia que el Reglamento (UE) 2019/6 exige a todo antimicrobiano.</p>
+<p><b>e) Premezcla antimicrobiana en un rebaño sin animales enfermos.</b></p>
+<p><b>No está permitido.</b> Sin animales clínicamente enfermos la administración sería profilaxis, no metafilaxis:</p>
+<ul>
+<li><b>Metafilaxis.</b> Administración a un grupo de animales previo diagnóstico de enfermedad clínica en parte del grupo, para tratar a los enfermos y controlar la transmisión a los animales en contacto que ya puedan estar infectados de forma subclínica.</li>
+<li><b>Profilaxis.</b> Administración antes de que existan signos clínicos de la enfermedad, para evitar su aparición.</li>
+</ul>
+<p>La premezcla se administra en un pienso medicamentoso, y los piensos medicamentosos con antimicrobianos <b>no se usan con fines de profilaxis</b>. Para los antimicrobianos en general, la profilaxis solo cabe en casos excepcionales, en un animal determinado o un número limitado de animales, con riesgo muy elevado y consecuencias graves. La metafilaxis exige un riesgo elevado de propagación y que no haya alternativas adecuadas.</p>
+<p>En España, la prescripción metafiláctica exige además un diagnóstico de enfermedad infecciosa por el veterinario de la explotación o el prescriptor, que la haya seguido durante los 6 meses anteriores, basado en un examen clínico y laboratorial reciente. El veterinario fija por escrito medidas de mejora de higiene y manejo. Coherentemente, la guía de eficacia solo acepta la metafilaxis junto con la indicación de tratamiento.</p>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (medicamentos veterinarios genéricos e híbridos; documentación adicional de los antimicrobianos; solicitud de límites máximos de residuos) · Guía EMA/CVMP/EWP/16/2000 Rev. 4 de la Agencia Europea de Medicamentos sobre estudios de bioequivalencia de medicamentos veterinarios (bioexención de las formas para pienso, especies que deben estudiarse) · Reglamento (UE) 2019/6 (contenido de la solicitud; anexo I, punto 4.2; anexo II, parte 1A; archivo maestro y persona cualificada de farmacovigilancia) · Reglamento de Ejecución (UE) 2021/1281, sobre buenas prácticas de farmacovigilancia veterinaria (contenido y mantenimiento del resumen y del archivo maestro) · Guía EMA/CVMP/627/2001-Rev.1 de la Agencia Europea de Medicamentos para la demostración de la eficacia de los medicamentos veterinarios con sustancias antimicrobianas (consideraciones generales, farmacodinamia, CMI, resistencia, PK/PD, estudios clínicos, metafilaxis) · Reglamento (UE) 2019/6 (documentación adicional de los antimicrobianos) · Reglamento (UE) 2019/6 (definiciones de metafilaxis y profilaxis; uso de antimicrobianos) · Reglamento (UE) 2019/4, sobre piensos medicamentosos (prohibición de la profilaxis con antimicrobianos) · Real Decreto 666/2023, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios (prescripción metafiláctica) · Guía EMA/CVMP/627/2001-Rev.1 (metafilaxis).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Antimicrobiano en premezcla para una nueva especie de destino</i> (Medicamentos Veterinarios)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio consulta a la AEMPS sobre una formulación cuya sustancia activa es un <b>antimicrobiano ya autorizado</b> en otros medicamentos veterinarios en España, con una <b>indicación adicional</b> y una <b>nueva especie de destino</b> no autorizada en ningún medicamento veterinario. La forma farmacéutica es una <b>premezcla</b>. <b>P4.b:</b> ¿con qué periodicidad debe remitir el titular los informes periódicos de seguridad actualizados a la AEMPS?
+</div>
+<div class="ans">
+<h4>P4 · Validez de la autorización, informes de seguridad y prescripción de la fluoroquinolona</h4>
+<p><b>a) Validez de la autorización de comercialización.</b></p>
+<p>Con el régimen anterior, la autorización valía 5 años y se renovaba con una nueva evaluación de la relación beneficio-riesgo. Una vez renovada tenía validez ilimitada, salvo una nueva renovación por razones de farmacovigilancia.</p>
+<p>El Reglamento (UE) 2019/6, aplicable desde el 28 de enero de 2022, fija una validez <b>ilimitada</b> sin renovación. Las autorizaciones concedidas antes de esa fecha se consideran concedidas conforme al Reglamento. La excepción es la autorización para un mercado limitado, que vale 5 años y se reexamina a petición del titular.</p>
+<p><b>b) Informes periódicos de seguridad.</b></p>
+<p>El Reglamento (UE) 2019/6 <b>no prevé informes periódicos de seguridad</b> para los medicamentos veterinarios. Su función la cumple el proceso de gestión de señales del titular:</p>
+<ul>
+<li><b>Datos de partida.</b> Tiene en cuenta los datos de ventas, los demás datos de farmacovigilancia y la literatura científica.</li>
+<li><b>Registro anual.</b> Al menos una vez al año, el titular registra en la base de datos de farmacovigilancia todos los resultados de la gestión de señales, con una conclusión sobre la relación beneficio-riesgo y, en su caso, la literatura pertinente.</li>
+<li><b>Cambios del balance.</b> Si detecta un cambio de la relación beneficio-riesgo o un riesgo nuevo, lo notifica a la AEMPS sin demora y en 30 días como máximo, y pide la modificación necesaria.</li>
+</ul>
+<p>Con el régimen anterior, los informes se presentaban cada 6 meses desde la autorización hasta la comercialización y durante los 2 primeros años después de ella, anualmente los 2 años siguientes y luego cada 3 años, o de inmediato si se pedían.</p>
+<p><b>c) Prescripción veterinaria de la fluoroquinolona.</b></p>
+<p><b>Sí, está sujeto a prescripción veterinaria</b>, y por dos motivos, cualquiera de los cuales basta:</p>
+<ul>
+<li><b>Especies productoras de alimentos.</b> Lo son el bovino y el porcino.</li>
+<li><b>Antimicrobiano.</b> Las fluoroquinolonas lo son.</li>
+</ul>
+<p>A los antimicrobianos no se les puede aplicar la excepción que permite clasificar un medicamento como no sujeto a prescripción. Además, las quinolonas están en la <b>categoría B («restringir»)</b> de la categorización europea de antibióticos, a la que remite la normativa española:</p>
+<ul>
+<li><b>Uso restringido.</b> Solo cuando no haya antibióticos de una categoría inferior que puedan ser eficaces.</li>
+<li><b>Sensibilidad.</b> Su uso debe basarse, siempre que sea posible, en la identificación del patógeno y su sensibilidad al antibiótico.</li>
+<li><b>Receta.</b> La receta de un antimicrobiano vale 5 días, en los que debe empezar el tratamiento, y el veterinario comunica la prescripción a la base de datos autonómica con periodicidad al menos quincenal.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (validez de la autorización; autorizaciones existentes; mercados limitados; fecha de aplicación) · Directiva 2001/82/CE, código comunitario sobre medicamentos veterinarios, derogada (validez y renovación de la autorización) · Reglamento (UE) 2019/6 (proceso de gestión de señales del titular) · Directiva 2001/82/CE, derogada (periodicidad de los informes periódicos actualizados en materia de seguridad) · Reglamento (UE) 2019/6 (clasificación de los medicamentos sujetos a prescripción veterinaria) · Real Decreto 666/2023 (restricciones por categoría de antimicrobianos, validez de la receta y comunicación de prescripciones) · Categorización de antibióticos en la Unión Europea EMA/CVMP/CHMP/682198/2017-Rev1 (categoría B).</div>
+</div>
+<h2 class="sec">5 · Control inverso de cobertura del modelo</h2>
+<p class="lead">Veredicto pregunta a pregunta sobre el modelo verificado. El modelo cerró con <b>2.895 palabras</b> de cuerpo y dos anexos de <b>299</b> y <b>293</b> palabras, que no consumen techo.</p>
+<table>
+<tr><th>Pregunta</th><th>Eje</th><th>Veredicto</th><th>Dónde se responde</th></tr>
+<tr><td>2025·Garantias·87</td><td>①</td><td class="hl3">Cubierta</td><td>Caja de definición del sistema, apartado 4</td></tr>
+<tr><td>2023·MedVet·75</td><td>②</td><td class="hl3">Cubierta</td><td>Apartado 2, cita literal del objeto del sistema: los tiempos de espera inadecuados, no los límites máximos de residuos</td></tr>
+<tr><td>2025·Garantias·85</td><td>②</td><td class="hl3">Cubierta</td><td>Apartado 2, cinco objetivos y párrafo final sobre reacciones en animales a medicamentos de uso humano</td></tr>
+<tr><td>2022·MedVet·77</td><td>③</td><td class="hl3">Cubierta</td><td>Apartado 3, lista de los siete supuestos y primera precisión de alcance</td></tr>
+<tr><td>2023·MedVet·80</td><td>③</td><td class="hl3">Cubierta</td><td>Apartado 3, supuesto 1 («desfavorable y no intencionada»)</td></tr>
+<tr><td>2024·MedVet·79</td><td>③</td><td class="hl3">Cubierta</td><td>Apartado 3 (incidente medioambiental, uso fuera de autorización), anexo I (plazos) y apartado 4.6 (alcance de las medidas)</td></tr>
+<tr><td>2023·MedVet·78</td><td>③</td><td class="hl3">Cubierta</td><td>Apartado 3 (falta de eficacia), 4.2 y 4.5 (plazo de quince días, deber del titular) y 4.3 (cauces: la Tarjeta Verde y otras vías conviven con NotificaVET)</td></tr>
+<tr><td>2022·MedVet·75 · 2024·MedVet·76</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.1, cita literal de los tres agentes; el Ministerio de Agricultura aparece en el Comité Técnico, no entre los integrantes</td></tr>
+<tr><td>2022·MedVet·76</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.3 (bases de datos sanitarias) y 4.2 (deber de colaborar de los profesionales; estudios posautorización del titular)</td></tr>
+<tr><td>2022A·MedVet·68</td><td>④</td><td class="hl">Cubierta por eliminación</td><td>El modelo lista las diez fuentes —incluidas la literatura científica, el Ministerio de Agricultura y la base europea— y nombra VIGÍA-VET como base propia. La base BIFAP pertenece al circuito de uso humano y su descripción vive en el tema 58, su tema dueño; no se trae aquí</td></tr>
+<tr><td>2023·MedVet·76</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.3: la notificación no está reservada a los veterinarios</td></tr>
+<tr><td>2024·MedVet·77</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.3 (informes preclínicos como fuente; formulario abierto a no profesionales), 4.2 (registro por el titular de lo ocurrido en terceros países) y 4.4 (acceso a la base europea)</td></tr>
+<tr><td>2022A·MedVet·70</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.1 (el informe preceptivo es del Comité de Seguridad, no del Comité Técnico) y 4.6 (restricciones y plazo de treinta días del titular)</td></tr>
+<tr><td>2022·MedVet·54</td><td>④</td><td class="hl">Cubierta por eliminación</td><td>El modelo delimita las funciones del Comité Técnico y del Comité de Seguridad, lo que permite descartar los distractores. El Comité de Medicamentos Veterinarios pertenece a la organización de la Agencia, materia de la parte común</td></tr>
+<tr><td>2025·Garantias·84</td><td>④</td><td class="hl3">Cubierta</td><td>Apartado 4.4 (validación) y apartado 3 (acontecimiento adverso): la causalidad se evalúa después y no condiciona la validez</td></tr>
+<tr><td>2022A·MedVet·67 · 2024·MedVet·78</td><td>⑤</td><td class="hl3">Cubierta</td><td>Apartado 4.2, obligaciones del titular: buenas prácticas, terminología, bibliografía y prohibición de comunicar sin aviso previo</td></tr>
+<tr><td>2023·MedVet·77</td><td>⑤</td><td class="hl3">Cubierta</td><td>Apartado 4.2: una sola persona cualificada por archivo maestro</td></tr>
+<tr><td>2022A·MedVet·69</td><td>⑤</td><td class="hl2">Se añadió</td><td><b>Anexo II</b> del modelo, con las tareas de la persona cualificada y su papel de punto de contacto en las inspecciones. Se añadió como anexo, fuera del recuento de palabras, sin recortar el cuerpo</td></tr>
+<tr><td>2022·MedVet·79 · 2022A·MedVet·72 · 2024·MedVet·81</td><td>⑤</td><td class="hl2">Se añadió</td><td><b>Anexo II</b> del modelo, con el reparto entre autoridades competentes y Agencia Europea de Medicamentos: evaluación de señales, requisitos a los profesionales, inspecciones, delegación entre autoridades, procedimiento centralizado y red de veterinarios «cuando haya una necesidad específica»</td></tr>
+</table>
+<p class="legend">Ninguna pregunta del ámbito quedó sin respuesta y ninguna se descartó. Las dos adiciones se hicieron en un anexo nuevo de 293 palabras, por debajo del anexo mayor ya presente (299), de modo que el cuerpo examinable no creció.</p>
+<h2 class="sec">Lagunas detectadas en otros temas</h2>
+<div class="gapbox"></div>
+<footer>Informe EJ1/EJ4 · Tema 60 ETGOA · construido en dos tiempos · primer tiempo cerrado antes de redactar el modelo</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

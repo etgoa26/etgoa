@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 21 ETGOA — Medicamentos Veterinarios</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 850px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .tag.red    { background: #fee2e2; color: #991b1b; }
+
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 140px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+
+.quiz-section { margin-top: 40px; }
+.quiz-section > h2 { font-size:1.1rem; color:#b26a00; border-bottom:2px solid #b26a00; padding-bottom:4px; margin-bottom:12px; }
+.quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+.quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+.quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+.quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0; cursor:pointer; font-size:0.88rem; }
+.quiz-card .quiz-opts button:hover:not(:disabled) { background:#fff3e0; }
+.quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+.quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+.quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+.quiz-card .quiz-opts button:disabled { cursor:default; }
+.quiz-reset { font-size:0.75rem; color:#b26a00; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+.tag-resc { background:#b26a00; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+</style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:22px 26px 60px">
+<div style="border-bottom:2px solid #1565c0;margin-bottom:18px;padding-bottom:10px">
+<div style="font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.5px;font-weight:700">Tema 21 — Preguntas de examen</div>
+<div style="font-size:.95rem;color:#333;margin-top:4px;line-height:1.4">🐾 TEMA 21 — Regulación de los Medicamentos Veterinarios</div>
+</div>
+<div class="quiz-section">
+<h2>♻ Preguntas recuperadas (rescate EJ1) — 8</h2>
+<p style="font-size:0.78rem;color:#666;margin:-6px 0 10px">Preguntas de exámenes oficiales que el primer mapeo dejó sin tema y casan con este. Respuesta correcta = plantilla oficial.</p>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2023 · Medicamentos Veterinarios · Q72</div>
+<div class="quiz-q">Según el artículo 12 del Real Decreto 666/2023, de 18 de julio, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios, pueden actuar como distribuidores de medicamentos veterinarios, con la debida autorización:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)"><b>A)</b> Los titulares de la autorización de comercialización</button>
+<button onclick="qz(this)"><b>B)</b> Las clínicas veterinarias</button>
+<button onclick="qz(this)"><b>C)</b> Las oficinas de farmacia</button>
+<button onclick="qz(this)"><b>D)</b> Las agrupaciones ganaderas</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2024 · Medicamentos Veterinarios · Q71</div>
+<div class="quiz-q">Indique la respuesta FALSA. De acuerdo con el artículo 14 del Real Decreto 666/2023, de 18 de julio, por el que se regula la distribución, prescripción, dispensación y uso de medicamentos veterinarios, son obligaciones de los distribuidores mayoristas:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)"><b>A)</b> Suministrar los medicamentos únicamente a otros distribuidores mayoristas, a oficinas de farmacia, a establecimientos minoristas legalmente autorizados y a establecimientos autorizados para la fabricación de piensos medicamentosos y/o a particulares que estén en disposición de una receta veterinaria para su fabricación</button>
+<button onclick="qz(this)"><b>B)</b> Facilitar en cualquier momento el acceso de los inspectores a los locales, instalaciones, equipos y documentos que sean necesarios para la verificación del cumplimiento de sus obligaciones</button>
+<button onclick="qz(this)"><b>C)</b> Garantizar la adecuada conservación de los medicamentos de acuerdo con las especificaciones aprobadas para los mismos</button>
+<button onclick="qz(this)"><b>D)</b> Proporcionar los medios necesarios al director técnico para el cumplimiento de sus funciones</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2023 · Inspección y Control · Q102</div>
+<div class="quiz-q">Según el Real Decreto 1675/2012, de 14 de diciembre, por el que se regulan las recetas oficiales y los requisitos especiales de prescripción y dispensación de estupefacientes para uso humano y veterinario, la validez de la receta oficial de estupefacientes para uso humano en soporte papel es de:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> 7 días naturales contados a partir de la fecha de la prescripción</button>
+<button data-correct="1" onclick="qz(this)"><b>B)</b> 10 días naturales contados a partir de la fecha de la prescripción</button>
+<button onclick="qz(this)"><b>C)</b> 15 días naturales contados a partir de la fecha de la prescripción</button>
+<button onclick="qz(this)"><b>D)</b> 30 días naturales contados a partir de la fecha de la prescripción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2024 · Inspección y Control · Q86</div>
+<div class="quiz-q">La autorización previa, por parte de la AEMPS, de cada lote de fabricación de producto terminado de vacunas, según el Real Decreto 717/2019, de 5 de diciembre, por el que se modifica el Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> No es aplicable a la vacuna de la gripe estacional</button>
+<button onclick="qz(this)"><b>B)</b> El plazo para resolver la solicitud por parte de la AEMPS es de 20 días desde su recepción</button>
+<button onclick="qz(this)"><b>C)</b> La realización de los ensayos analíticos que se considere oportunos es obligatoria en todos los casos salvo para los lotes que han sido certificados por otro Estado miembro de la UE</button>
+<button data-correct="1" onclick="qz(this)"><b>D)</b> Implica, como mínimo, la revisión de los protocolos de producción y control</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2022 · Inspección y Control · Q81</div>
+<div class="quiz-q">Conforme al Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, cuando el titular de una autorización de comercialización de un medicamento pretenda suspender o cesar la comercialización del mismo, deberá notificarlo a la AEMPS, con al menos la siguiente antelación a la fecha en la que tenga previsto cesar:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Un mes</button>
+<button onclick="qz(this)"><b>B)</b> Dos meses</button>
+<button data-correct="1" onclick="qz(this)"><b>C)</b> Seis meses</button>
+<button onclick="qz(this)"><b>D)</b> Un año, cuando sea por intereses comerciales</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2023 · Prod. Sanitarios y Cosméticos · Q56</div>
+<div class="quiz-q">A efectos del Real Decreto 192/2023, de 21 de marzo, por el que se regulan los productos sanitarios, NO se consideran productos sanitarios sujetos a prescripción:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Los productos fabricados en serie mediante procesos de fabricación industrial con arreglo a las prescripciones escritas de cualquier persona autorizada</button>
+<button data-correct="1" onclick="qz(this)"><b>B)</b> Todos los productos del Anexo XVI del Reglamento (UE) 2017/745, de 5 de abril de 2017, sobre los productos sanitarios</button>
+<button onclick="qz(this)"><b>C)</b> Los productos a medida</button>
+<button onclick="qz(this)"><b>D)</b> Los que requieran adaptación individualizada</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2024 · Eval. Clínica y Preclínica · Q75</div>
+<div class="quiz-q">Indique la respuesta FALSA. Según el Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, el prospecto de los medicamentos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Deberá incluir la denominación del medicamento, seguida de la dosificación y de la forma farmacéutica</button>
+<button onclick="qz(this)"><b>B)</b> Deberá incluir Instrucciones necesarias y habituales para una buena utilización como la posología</button>
+<button onclick="qz(this)"><b>C)</b> Deberá incluir una descripción de los efectos adversos que puedan observarse durante el uso normal del medicamento y, en su caso, medidas que deban adoptarse</button>
+<button data-correct="1" onclick="qz(this)"><b>D)</b> Deberá incluir el Código ATC (clasificación anatómico-químico-terapéutica) del medicamento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta"><span class="tag-resc">RESCATE</span> 2024 · Inspección y Control · Q81</div>
+<div class="quiz-q">Según el Real Decreto 1345/2007, de 11 de octubre, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, la autorización de comercialización:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)"><b>A)</b> Tendrá una validez de tres años, pudiendo ser objeto de renovación</button>
+<button onclick="qz(this)"><b>B)</b> Tendrá una validez ilimitada</button>
+<button data-correct="1" onclick="qz(this)"><b>C)</b> La autorización quedará extinguida si no se presenta solicitud de renovación de la autorización, en el plazo establecido, salvo que la AEMPS mediante resolución acuerde mantener la vigencia de la autorización</button>
+<button onclick="qz(this)"><b>D)</b> A efectos de renovación el titular de la autorización de comercialización facilitará a la AEMPS una versión consolidada del expediente al menos seis meses antes de que la autorización de comercialización deje de tener validez</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+</div>
+
+<p class="footer">Tema 21 ETGOA · Tercer Ejercicio · Generado con fuentes: Reg. (UE) 2019/6 (CELEX 02019R0006-20220128) · RD 1157/2021 (BOE-A-2021-21662) · RD 666/2023 (BOE-A-2023-16727)</p>
+</div>
+<script>
+/* RESCATE-JS */
+function qz(b){var o=b.parentNode;if(o.getAttribute('data-done'))return;o.setAttribute('data-done','1');
+var c=o.querySelector('[data-correct]');if(b.getAttribute('data-correct')){b.classList.add('correct');}
+else{b.classList.add('wrong');if(c)c.classList.add('revealed');}o.querySelectorAll('button').forEach(function(x){x.disabled=true;});}
+function qzr(b){var o=b.parentNode.querySelector('.quiz-opts');o.removeAttribute('data-done');
+o.querySelectorAll('button').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong','revealed');});}
+</script>
+</body></html>

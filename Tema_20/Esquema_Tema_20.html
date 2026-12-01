@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esquema — Tema 20 ETGOA: Inspecciones de ensayos clínicos</title>
+<style>
+  :root{--azul:#1565c0;--azul-d:#0d3c75;--bg:#f4f6f9;--borde:#d9e0e8;--texto:#222f3d;}
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);
+    line-height:1.5;margin:0;background:#fff;}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 26px 60px;}
+  h1{font-size:1.4rem;color:var(--azul-d);margin:0 0 4px;}
+  .sub{color:#5a6b7d;font-size:.92rem;margin:0 0 18px;}
+  .flow-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px;}
+  .flow-bar div{flex:1 1 150px;background:var(--azul);color:#fff;border-radius:7px;padding:8px 10px;font-size:.82rem;}
+  .flow-bar div small{display:block;opacity:.85;font-size:.72rem;margin-top:2px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+  .card{border:1px solid var(--borde);border-radius:9px;overflow:hidden;background:#fff;}
+  .card h3{margin:0;padding:9px 13px;font-size:1rem;color:#fff;}
+  .c-blue h3{background:#1565c0;}.c-teal h3{background:#00897b;}
+  .c-purple h3{background:#6a1b9a;}.c-amber h3{background:#ef6c00;}.c-slate h3{background:#455a64;}
+  .c-rose h3{background:#c2185b;}.c-green h3{background:#2e7d32;}
+  .card .body{padding:11px 13px;font-size:.9rem;}
+  .kv{margin:5px 0;}.k{font-weight:700;color:var(--azul-d);}
+  .hl{background:#e3f2fd;border-radius:3px;padding:0 4px;font-weight:600;}
+  .hl2{background:#fce4ec;border-radius:3px;padding:0 4px;font-weight:600;}
+  .hl3{background:#e8f5e9;border-radius:3px;padding:0 4px;font-weight:600;}
+  .mnem{background:#fff8e1;border-left:4px solid #ffb300;border-radius:0 6px 6px 0;padding:8px 11px;margin:10px 0;font-size:.88rem;}
+  .full{grid-column:1/-1;}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:6px;}
+  th,td{border:1px solid var(--borde);padding:6px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--azul-d);color:#fff;}
+  tr:nth-child(even) td{background:var(--bg);}
+  .section-divider{grid-column:1/-1;font-weight:700;color:var(--azul-d);border-bottom:2px solid var(--azul);padding-bottom:3px;margin-top:8px;font-size:1.05rem;}
+  ul{margin:5px 0;padding-left:20px;}li{margin:3px 0;}
+  .tag{display:inline-block;border-radius:3px;padding:1px 6px;font-size:.72rem;font-weight:600;margin:2px 2px 0 0;color:#fff;}
+  .t-green{background:#2e7d32;}.t-amber{background:#ef6c00;}.t-rose{background:#c2185b;}
+  .footer{margin-top:30px;font-size:.82rem;color:#5a6b7d;border-top:1px solid var(--borde);padding-top:10px;}
+  .footer a{color:var(--azul);}
+
+  .quiz-section{margin-top:34px;}
+  .quiz-section>h2{font-size:1.1rem;color:var(--azul);border-bottom:2px solid var(--azul);padding-bottom:4px;}
+  .quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0;}
+  .quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px;}
+  .quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45;}
+  .quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;font-size:.88rem;transition:background .15s;}
+  .quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd;}
+  .quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+  .quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000;}
+  .quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;}
+  .quiz-card .quiz-opts button:disabled{cursor:default;}
+  .quiz-reset{font-size:.75rem;color:var(--azul);cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0;}
+  .tag-prior{background:#1565c0;color:#fff;border-radius:3px;padding:1px 5px;font-size:.7rem;margin-right:4px;}
+  .tag-sec{background:#6d4c41;color:#fff;border-radius:3px;padding:1px 5px;font-size:.7rem;margin-right:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🔬 Tema 20 — Inspecciones de ensayos clínicos con medicamentos de uso humano</h1>
+<p class="sub">Objetivos y procedimientos de inspección · directriz BPC (ICH E6) · sistemas electrónicos · Fase I de bioequivalencia — ETGOA, tercer ejercicio</p>
+<div class="flow-bar">
+<div>Intro · 5'<small>Marco: Reg. 536/2014 · 2017/556 · RD 1090/2015 · ICH E6(R3)</small></div>
+<div>1 · Objetivos y procedimiento · 15'<small>Ámbito · tipos · acta · CAPA · plazos</small></div>
+<div>2 · ICH E6(R3) · 14'<small>11 principios · comité · registros esenciales · calidad</small></div>
+<div>3 · Sistemas electrónicos · 12'<small>ALCOA++ · validación · usuarios · audit trail</small></div>
+<div>4 · Fase I bioequivalencia · 14'<small>Clínica · bioanalítica · integridad del dato</small></div>
+</div>
+<div style="margin:0 0 22px;">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_20.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;color:#1565c0;border:1.5px solid #1565c0;border-radius:20px;font-size:.82rem;font-weight:700;padding:7px 16px;" target="_blank">
+      🔍 Informe EJ1/EJ4 — preguntas de examen y modelo de respuesta
+    </a>
+</div>
+<div class="grid">
+<div class="section-divider">1. Objetivos y procedimientos de inspección</div>
+<div class="card c-blue">
+<h3>Marco normativo</h3>
+<div class="body">
+<div class="kv"><span class="k">Reg. (UE) 536/2014</span> — ensayos clínicos de uso humano; portal <span class="hl">CTIS</span> (Sistema de Información de Ensayos Clínicos de la UE).</div>
+<div class="kv"><span class="k">Reg. Ejec. (UE) 2017/556</span> — modalidades detalladas de inspección de la buena práctica clínica (BPC).</div>
+<div class="kv"><span class="k">RD 1090/2015</span> — ensayos clínicos, CEIm y Registro Español de Estudios Clínicos.</div>
+<div class="kv"><span class="k">ICH E6(R3)</span> — directriz BPC armonizada (vigente desde ene. 2025).</div>
+<div class="kv"><span class="k">RDL 1/2015</span> (TRLGURMPS) — competencias AEMPS/CCAA y régimen sancionador.</div>
+</div>
+</div>
+<div class="card c-blue">
+<h3>Objetivos y competencias</h3>
+<div class="body">
+<div class="kv"><span class="k">Doble objetivo</span>: proteger <span class="hl">derechos y bienestar</span> de los sujetos + garantizar <span class="hl">calidad e integridad de los datos</span>.</div>
+<div class="kv"><span class="k">España</span>: AEMPS + CCAA; coordina el <span class="hl">Comité Técnico de Inspección</span>.</div>
+<div class="kv"><span class="k">Por cuenta de la EMA</span>: procedimientos del <span class="hl2">GCP IWG</span> (Grupo de Trabajo de Inspectores de BPC) y del <span class="hl2">CHMP</span> (Comité de Medicamentos de Uso Humano).</div>
+<div class="kv">Inspecciones <span class="hl3">en nombre de la Unión</span>: resultados reconocidos por todos los Estados miembros.</div>
+</div>
+</div>
+<div class="card c-blue">
+<h3>⚠️ Ámbito: qué se inspecciona y qué no</h3>
+<div class="body">
+<div class="kv"><span class="k">Acceso del inspector</span> (Reg. Ejec. 2017/556): centros, documentos, instalaciones, registros —incluidas historias clínicas—, sistemas de calidad, datos y cuanto la autoridad considere relacionado con el ensayo.</div>
+<div class="kv"><span class="k">Anexos del procedimiento EMA</span>, uno por tipo de establecimiento: centro del investigador · laboratorios clínicos · sistemas informatizados · promotor y CRO · unidades de Fase I · parte bioanalítica de bioequivalencia.</div>
+<div class="kv"><span class="k">España (AEMPS)</span>: centros del ensayo, laboratorios analíticos, <span class="hl">CEIm</span>, promotor y <span class="hl">CRO</span> (organización de investigación por contrato).</div>
+<div class="mnem">🚫 <b>Frontera con las NCF</b> — la <b>fabricación y el acondicionamiento</b> del medicamento en investigación <b>no</b> son establecimientos de la inspección de BPC: se verifican bajo <b>normas de correcta fabricación</b> (Reg. Delegado (UE) 2017/1569). Al promotor sí se le revisa su <b>gestión documentada</b> de ese medicamento.</div>
+</div>
+</div>
+<div class="card c-teal">
+<h3>Inspector: cualificación e independencia</h3>
+<div class="body">
+<ul>
+<li>Formación universitaria o experiencia en <span class="hl">medicina, farmacia, farmacología, toxicología</span> u ámbitos afines.</li>
+<li>Conoce legislación, directrices y gestión de datos clínicos; juzga integridad de datos y riesgo para los sujetos.</li>
+<li><span class="hl">Declaración anual de intereses</span>; sin relación con promotor, investigadores ni financiadores.</li>
+<li>Cada Estado miembro guarda registros de cualificación y tiene <span class="hl3">sistema de calidad</span> propio.</li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<h3>Tipología y calendario</h3>
+<div class="body">
+<div class="kv">Momento: <span class="hl">antes, durante o después</span> del ensayo; al verificar una solicitud de autorización o tras concederla.</div>
+<span class="tag t-green">Rutinarias</span> plan anual / cualquier solicitud / verificación periódica<br/>
+<span class="tag t-amber">Motivadas</span> «por causa»: indicios, alertas, discrepancias<br/>
+<span class="tag t-rose">No anunciadas</span> cuando la autoridad lo estime
+      </div>
+</div>
+<div class="card c-teal">
+<h3>Desarrollo e informes</h3>
+<div class="body">
+<div class="kv"><span class="k">Tres momentos</span>: reunión inicial → verificación (entrevistas, instalaciones, archivo maestro, muestras, documentación) → reunión final.</div>
+<div class="kv"><span class="k">RD 1090/2015</span>: al término se levanta <span class="hl">acta firmada</span> por inspectores e inspeccionados.</div>
+<div class="kv">Después: informe de cumplimiento en formato europeo → comentarios y <span class="hl">CAPA</span> con plazos (plan de acciones correctoras y preventivas).</div>
+<div class="kv"><span class="k">Solicitud del CHMP</span>: un informe por centro + <span class="hl2">informe integrado</span> con los hallazgos críticos y mayores de todos los centros.</div>
+</div>
+</div>
+<div class="card c-amber">
+<h3>Hallazgos y consecuencias</h3>
+<div class="body">
+<div class="kv">Clasificación por impacto sobre los derechos, la seguridad o el bienestar de los sujetos y sobre la calidad e integridad de los datos:</div>
+<span class="tag t-rose">Crítico</span> condición o práctica que <b>afecta</b> a esos bienes; inaceptable, con posible rechazo de los datos o acciones legales. La <b>manipulación o el falseamiento intencionado</b> son siempre críticos<br/>
+<span class="tag t-amber">Mayor</span> condición que <b>podría afectar</b>: deficiencia grave y violación directa de los principios de buena práctica clínica<br/>
+<span class="tag t-green">Menor</span> condición que <b>no cabe esperar que afecte</b>; la suma de muchos menores puede equivaler a uno mayor
+        <div class="kv">Cada desviación cita el requisito legal o regulatorio concreto que incumple.</div>
+<div class="kv">Informe a inspeccionados, autoridades y promotor; sin datos personales se publica en <span class="hl">CTIS</span>.</div>
+<div class="kv">Consecuencias: no conformidad, reinspección, suspensión o revocación, retirada de lotes, sanción.</div>
+<div class="mnem">⏱️ <b>Plazos clave</b> — Incumplimiento grave: <span class="hl2">7 días naturales</span> (Reg. 536/2014 y RD 1090/2015). Medidas urgentes de seguridad: <span class="hl2">7 días naturales</span>. Registros de la inspección: <span class="hl2">25 años</span> como mínimo.</div>
+</div>
+</div>
+<div class="section-divider">2. Directriz de Buenas Prácticas Clínicas (ICH E6)</div>
+<div class="card c-purple">
+<h3>ICH E6(R3): qué es y estructura</h3>
+<div class="body">
+<div class="kv">Norma internacional de calidad ética y científica del diseño, realización, registro y comunicación de ensayos clínicos.</div>
+<div class="kv">Vigente <span class="hl">ICH E6(R3)</span> (ene. 2025), sustituye a la E6(R2).</div>
+<div class="kv"><span class="k">Arquitectura</span>: <span class="hl">Principios + Anexo 1 + Apéndices</span>; enfoque <span class="hl3">basado en riesgo</span> y <span class="hl3">calidad por diseño</span>.</div>
+<div class="kv"><span class="k">Anexo 1</span>: comité ético · investigador · promotor · gobernanza de datos. <span class="k">Apéndices</span>: manual del investigador · protocolo · registros esenciales.</div>
+</div>
+</div>
+<div class="card c-purple">
+<h3>Once principios (síntesis)</h3>
+<div class="body">
+<ul>
+<li>Declaración de Helsinki; primacía de derechos, seguridad y bienestar sobre el interés científico.</li>
+<li>Consentimiento informado integral; revisión independiente por comité de ética.</li>
+<li>Solidez científica; diseño y conducción por personal cualificado.</li>
+<li><span class="hl3">Calidad construida en el diseño</span>; procesos proporcionados al riesgo y al peso de los datos.</li>
+<li>Protocolo claro y viable; resultados fiables (sistemas <span class="hl">aptos para el propósito</span>).</li>
+<li>Roles documentados; medicamento en investigación fabricado según <span class="hl">NCF</span> (Reg. Delegado (UE) 2017/1569).</li>
+</ul>
+</div>
+</div>
+<div class="card c-purple">
+<h3>Comité de ética (Anexo 1)</h3>
+<div class="body">
+<div class="kv"><span class="k">Composición recomendada</span>: <span class="hl2">al menos 5 miembros</span>, <span class="hl2">1</span> cuyo interés principal no esté en las ciencias médicas y <span class="hl2">1</span> independiente del centro del investigador.</div>
+<div class="kv"><span class="k">Voto</span>: solo votan quienes son independientes del investigador y del promotor.</div>
+<div class="kv">La revisión independiente por el comité de ética es uno de los once principios, junto con el consentimiento informado como elemento integral.</div>
+</div>
+</div>
+<div class="card c-rose">
+<h3>Promotor: gestión de calidad</h3>
+<div class="body">
+<div class="kv"><span class="k">Responsable</span>: el <span class="hl">promotor</span> responde de los procesos de garantía y de control de calidad y los gestiona con enfoque proporcionado al riesgo desde el diseño; encargar tareas a un CRO reparte el trabajo y no la responsabilidad.</div>
+<div class="kv"><span class="hl2">Factores críticos para la calidad</span>: los datos y procesos que condicionan la protección de los sujetos y la fiabilidad de los resultados.</div>
+<div class="kv"><span class="k">Garantía de calidad (QA)</span>, preventiva, con la <span class="hl">auditoría</span> por instrumento: examen independiente de la monitorización, proporcionado a los riesgos del ensayo. La autoridad no pide sus informes de forma rutinaria, salvo evidencia o sospecha de incumplimiento grave o procedimiento judicial.</div>
+<div class="kv"><span class="k">Control de calidad (QC)</span>, operativo, con <span class="hl">dos actividades principales</span>: la <b>monitorización</b> y la <b>gestión de datos</b>. Se aplica a cada etapa del manejo del dato y, cuando procede, a instalaciones ajenas a los centros de investigación.</div>
+<div class="kv"><span class="k">Quién monitoriza</span>: personas <span class="hl3">no implicadas en la conducción clínica del ensayo</span> en el centro monitorizado. Combina monitorización <b>en el centro</b> —presencial o remota— y <b>centralizada</b>, esta a cargo de personal cualificado del promotor, según un plan basado en los riesgos.</div>
+<div class="mnem">🧭 <b>El monitor sí ejecuta control de calidad</b>: la monitorización en el centro es una de sus dos ramas. Lo que no es el monitor es el responsable del proceso, que es el promotor, ni cubre él solo todo el alcance; la <b>auditoría</b> pertenece a la garantía de calidad y por eso no la hace el monitor. Ante un <b>incumplimiento significativo</b>, el promotor actúa y lo comunica a la autoridad y al CEIm.</div>
+</div>
+</div>
+<div class="card c-rose">
+<h3>Calidad proporcionada al riesgo: la cadena del promotor</h3>
+<div class="body">
+<ul>
+<li><b>Identificar lo crítico</b> — qué datos y procesos, si fallan, cambian la conclusión del estudio o dañan al participante.</li>
+<li><b>Buscar los riesgos</b> — antes de iniciar el ensayo y a lo largo de su realización, sobre procesos y sistemas.</li>
+<li><b>Evaluar cada riesgo</b> — con tres preguntas: <span class="hl">probabilidad</span>, <span class="hl">detectabilidad</span> e <span class="hl">impacto</span> sobre la protección del participante y la fiabilidad de los resultados.</li>
+<li><b>Controlar en proporción</b> — medidas incorporadas al protocolo, a los planes de monitorización, a los acuerdos entre las partes y a la formación.</li>
+<li><b>Fijar el margen tolerable</b> — rangos aceptables o límites de tolerancia de calidad, con evaluación de si hay problema sistémico al rebasarlos.</li>
+<li><b>Comunicar y revisar</b> — riesgos y medidas documentados y comunicados a quienes deben actuar; revisión periódica de su eficacia.</li>
+<li><b>Rendir cuentas</b> — los problemas de calidad importantes y las acciones correctoras se resumen en el informe del ensayo clínico.</li>
+</ul>
+<div class="mnem">🔎 El inspector recorre esa misma cadena: pide los factores críticos declarados, el análisis de riesgos que llevó al plan de monitorización y la traza de las desviaciones que rebasaron el rango previsto.</div>
+</div>
+</div>
+<div class="card c-rose">
+<h3>Investigador y gobernanza de datos</h3>
+<div class="body">
+<div class="kv"><span class="k">Investigador</span>: responsabilidad última y supervisión de quienes le asisten; consentimiento; notificación inmediata de acontecimientos adversos graves; registros esenciales bajo su control; contabilidad del medicamento en investigación.</div>
+<div class="kv"><span class="k">Sección 4 (datos)</span>: <span class="hl">ciclo de vida del dato</span> — captura, <span class="hl2">audit trail</span>, revisión, correcciones, transferencia y migración, finalización previa al análisis, retención y destrucción.</div>
+</div>
+</div>
+<div class="card c-purple">
+<h3>Registros esenciales (apéndices)</h3>
+<div class="body">
+<div class="kv">El apéndice correspondiente <span class="hl">marca con asterisco</span> los que, con carácter general, deben estar en su sitio <b>antes del inicio</b> del ensayo: manual del investigador o información básica del producto · protocolo firmado y sus modificaciones · dictamen favorable del comité de ética y su composición · autorización de la autoridad competente · muestra de la información que se entrega a los participantes.</div>
+<div class="kv"><span class="k">Certificado de auditoría</span>: aparece en esa tabla <span class="hl2">sin asterisco</span>. También es registro esencial, y el promotor <span class="hl">lo aporta cuando la normativa aplicable lo exige</span>.</div>
+<div class="kv">Los registros con información confidencial —los consentimientos firmados— los conserva el <span class="hl">investigador</span>.</div>
+<div class="mnem">📌 <b>Muy preguntado:</b> de una lista de documentos, el que <b>no</b> es esencial antes de comenzar el ensayo es el certificado de auditoría, precisamente por carecer de asterisco.</div>
+</div>
+</div>
+<div class="section-divider">3. Inspección de sistemas electrónicos</div>
+<div class="card c-slate">
+<h3>Base normativa e integridad del dato</h3>
+<div class="body">
+<div class="kv"><span class="k">Base</span>: Anexo 1 §4.3 de la ICH E6(R3) y <span class="hl">Guía de la EMA sobre sistemas informatizados y datos electrónicos en ensayos clínicos</span>.</div>
+<div class="kv"><span class="k">Sistemas</span>: cuadernos electrónicos (eCRF), aleatorización y gestión de medicación (IRT), resultados comunicados por el participante (eCOA), firma electrónica, historia clínica.</div>
+<div class="kv">El inspector confirma la definición del <span class="hl">dato fuente</span> y sus <span class="hl">copias certificadas</span>.</div>
+<div class="mnem">🔠 <b>ALCOA++</b> — <b>A</b>tribuible, <b>L</b>egible, <b>C</b>ontemporáneo, <b>O</b>riginal, <b>E</b>xacto (<i>accurate</i>) + completo, consistente, perdurable, disponible y <b>trazable</b>.</div>
+</div>
+</div>
+<div class="card c-slate">
+<h3>Validación: qué evidencia se pide</h3>
+<div class="body">
+<div class="kv"><span class="k">Validar</span> = establecer y documentar que los requisitos se cumplen <span class="hl">desde el diseño hasta la retirada</span>; un sistema nuevo se valida antes de usarlo (no vale a posteriori).</div>
+<div class="kv">Alcance <span class="hl3">basado en riesgo</span>: uso previsto, importancia de los datos, impacto sobre sujetos y fiabilidad.</div>
+<div class="kv">Cubre requisitos, funcionalidad, configuración, despliegue, control de cambios e interfaces.</div>
+<div class="kv"><span class="k">Foco crítico</span>: aleatorización, ajustes de dosis y captura de variables principales.</div>
+</div>
+</div>
+<div class="card c-slate">
+<h3>Usuarios, audit trail y contingencia</h3>
+<div class="body">
+<ul>
+<li>Registros de <span class="hl">autorización de acceso</span> con los niveles documentados y traza de los cambios de rol.</li>
+<li><span class="hl3">Revisión periódica</span> de los usuarios reales y sus privilegios; retirada del acceso que deja de ser necesario.</li>
+<li>Inventario de sistemas y bases de datos con su aptitud para el uso previsto.</li>
+<li>Dispositivos bidireccionales (memorias USB) venidos de fuera: <span class="hl2">control estricto</span>, no prohibición.</li>
+<li><span class="hl2">Registro de auditoría</span> no desactivable: creación, modificación y borrado con autor, fecha, hora y motivo; se revisa periódicamente.</li>
+<li>Activación por centro solo con las autorizaciones del ensayo; contingencia y soporte técnico documentados.</li>
+</ul>
+</div>
+</div>
+<div class="section-divider">4. Fase I de bioequivalencia — aspectos clínicos y analíticos</div>
+<div class="card c-green">
+<h3>Fase clínica (Anexo V del procedimiento EMA)</h3>
+<div class="body">
+<ul>
+<li><span class="hl">Personal y emergencias</span>: cualificación del investigador —farmacología humana o clínica en primera administración en humanos—, formación en soporte vital básico, inmediato y avanzado; equipo y medicación de emergencia; acceso a cuidados intensivos y acuerdo con el hospital para el traslado.</li>
+<li><span class="hl">Cuidado del participante</span>: cribado de drogas de abuso, identificación durante la estancia, comidas documentadas, historia médica del voluntario.</li>
+<li>Protocolo: inclusión/exclusión, <span class="hl">periodo de lavado</span>, dieta y adherencia (chequeo bucal tras la toma).</li>
+<li><span class="hl">Trazabilidad del medicamento</span>: certificación del lote de ensayo, conformidad del de referencia, dispensación documentada, muestras de reserva.</li>
+<li><span class="hl3">Reclutamiento</span>: base de datos de voluntarios y procedimientos contra el <i>over-volunteering</i>.</li>
+<li>Muestras biológicas: tiempos reales frente a programados y cadena de custodia; consentimiento; acontecimientos adversos.</li>
+</ul>
+</div>
+</div>
+<div class="card c-green">
+<h3>Fase bioanalítica (Anexo VII)</h3>
+<div class="body">
+<div class="kv"><span class="k">Trazabilidad de la muestra</span>: recepción, almacenamiento con registro de temperatura y <span class="hl">termómetro calibrado y trazable a patrones</span>, ciclos de congelación/descongelación, destrucción.</div>
+<div class="kv"><span class="k">Validación del método</span>: selectividad, exactitud, precisión, estabilidad y <span class="hl2">LLOQ ≤ 1/20 de la Cmax</span>.</div>
+<div class="kv"><span class="k">Tanda analítica</span>: se acepta o rechaza entera según criterios previos; el inspector busca <span class="hl2">arrastre</span>, <span class="hl2">huecos en la secuencia de inyección</span> y <span class="hl2">reintegración de cromatogramas</span>.</div>
+<div class="kv"><span class="k">Honradez del resultado</span>: analista <span class="hl">ciego</span>; prohibido repetir el análisis porque el valor no encaje; criterio escrito para elegir el resultado que se comunica.</div>
+<div class="kv">Se conservan los cromatogramas de <span class="hl2">al menos el 20 % de los sujetos</span>.</div>
+</div>
+</div>
+<div class="card c-slate full">
+<h3>Criterios de aceptación de la bioequivalencia (evaluación, no inspección)</h3>
+<div class="body">
+<table>
+<tr><th>Parámetro</th><th>Criterio</th></tr>
+<tr><td>Análisis</td><td><span class="hl">ANOVA</span> sobre datos log-transformados; intervalo de confianza del 90 % de AUC y C<sub>max</sub></td></tr>
+<tr><td>Rango de aceptación clásico</td><td><span class="hl2">80,00–125,00 %</span></td></tr>
+<tr><td>Margen terapéutico estrecho</td><td><span class="hl2">90,00–111,11 %</span></td></tr>
+<tr><td>Alta variabilidad (C<sub>max</sub>)</td><td>ampliable por intervalo escalado</td></tr>
+<tr><td>Sujetos evaluables (mínimo)</td><td><span class="hl2">12</span></td></tr>
+<tr><td>Exclusión a posteriori</td><td>pre-dosis superior al <span class="hl2">5 %</span> de la C<sub>max</sub></td></tr>
+</table>
+<div class="mnem">🧠 <b>Mnemotecnia BE</b> — «ochenta a ciento veinticinco» en general, «noventa a ciento once» en margen estrecho, <b>doce</b> sujetos como mínimo, <b>una veinteava parte</b> de la Cmax como límite de cuantificación y <b>una quinta parte</b> de los sujetos con cromatograma conservado.</div>
+</div>
+</div>
+<div class="card c-blue full">
+<h3>✅ Conclusión visual</h3>
+<div class="body">
+<ul>
+<li>La inspección de ensayos clínicos protege a los sujetos y garantiza la fiabilidad de los datos.</li>
+<li>Marco: Reg. 536/2014 + Reg. Ejec. 2017/556 + RD 1090/2015 + ICH E6(R3).</li>
+<li>El ámbito llega al centro, al comité, al promotor y al laboratorio; la fabricación es materia de NCF.</li>
+<li>Sistemas electrónicos: integridad ALCOA++, validación por riesgo, usuarios y audit trail.</li>
+<li>Fase I de bioequivalencia: el rigor clínico y bioanalítico condiciona la cadena del genérico.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">
+<b>Tema 20 ETGOA</b> — Esquema de repaso visual · Tercer ejercicio. Fuentes: Reg. (UE) 536/2014, Reg. Ejec. (UE) 2017/556, Reg. Delegado (UE) 2017/1569, RD 1090/2015, ICH E6(R3), Guía de la EMA sobre sistemas informatizados y datos electrónicos en ensayos clínicos, Guía sobre la investigación de la bioequivalencia, anexos V y VII del procedimiento de inspecciones de BPC y web de la AEMPS. Ver <a href="Trazabilidad_Tema_20.html">trazabilidad</a> y <a href="Informe_EJ1_EJ4_Tema_20.html">informe EJ1/EJ4</a>.
+  </p>
+</div>
+</body>
+</html>

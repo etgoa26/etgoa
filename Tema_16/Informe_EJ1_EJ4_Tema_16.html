@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 16 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 16 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Metodología del ensayo clínico con medicamentos de uso humano y veterinarios: tipos de diseños. Control del error aleatorio y prevención de sesgos. Uso del placebo.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura del modelo · Área: Evaluación Clínica y Preclínica de Medicamentos</div>
+</header>
+<p class="lead">Este informe reúne <b>las preguntas reales del primer ejercicio</b> (test) que miden el tema como un <b>quiz interactivo que se responde haciendo clic</b>, agrupadas por eje del título y separando el núcleo del ruido por palabra clave. Después analiza el <b>cuarto ejercicio</b> (caso práctico), resuelve con <b>modelo de respuesta fundamentado</b> las sub-preguntas que tocan el Tema 16 y <b>comprueba si el modelo de examen permite responderlas</b>. Solo se recogen preguntas que caen <b>dentro del título del tema</b>; las de títulos vecinos quedan anotadas en la tabla de reparto con su tema dueño.</p>
+
+
+<h2 class="sec">1 · Los cuatro ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados y el segundo nombra dos objetos distintos (el error aleatorio y el sesgo), así que se desdobla: salen cuatro ejes, más una tarjeta de conceptos transversales. Toda pregunta del informe lleva la etiqueta del eje que toca.</p>
+<div class="grid">
+<div class="card b"><h4>① Tipos de diseños</h4>Configuración del ensayo según ICH E9: <span class="hl">grupos paralelos</span> (el confirmatorio habitual), <span class="hl">cruzado</span> (cada sujeto es su propio control; exige enfermedad estable, efecto reversible y <b>lavado</b>; menos sujetos; riesgo de <b>efecto residual</b>), <span class="hl">factorial</span> (combinaciones; interacción), multicéntrico, dosis-respuesta, secuencial por grupos. Variantes que resuelven problemas éticos del placebo (ICH E10): <b>añadido</b> (add-on), <b>retirada aleatorizada</b>, escape precoz y medicación de rescate, periodo de placebo limitado, tres brazos, <b>preinclusión</b> (run-in). Objetivo del contraste: superioridad, no inferioridad, equivalencia, dosis-respuesta. Veterinaria: ensayo <b>comparativo con animales testigo</b>, <b>unidad experimental</b> (animal, corral, tanque), prueba de <b>provocación</b> en laboratorio y ensayo de campo en inmunológicos.</div>
+<div class="card t"><h4>② Control del error aleatorio</h4>El error aleatorio <span class="hl">dispersa</span> la estimación sin desplazarla y se reduce con el <b>tamaño muestral</b>; se mide con el <b>intervalo de confianza</b>. Contraste de hipótesis: <span class="hl">error tipo I (α)</span> = concluir eficacia cuando no la hay (nivel de significación, <b>5 %</b> por convención); <span class="hl">error tipo II (β)</span> = no detectar un efecto real (<b>10-20 %</b>); <b>potencia = 1 − β</b>. Interpretación del valor <b>p</b>. Palancas de precisión: variable principal fiable y validada, población homogénea, diseño cruzado, estratificación y ajuste por covariables basales, pruebas uni o bilaterales prefijadas.</div>
+<div class="card p"><h4>③ Prevención de sesgos</h4>El sesgo <span class="hl2">desplaza</span> la estimación y <b>no se corrige con más sujetos</b>; compromete la <b>validez interna</b>. Tipos: <b>selección</b>, <b>información</b> (realización, detección), <b>desgaste</b>, análisis, confusión. Armas de diseño (ICH E9): <span class="hl">aleatorización</span> —simple, por bloques, estratificada, dinámica; <b>ocultación de la asignación</b>; centralizada— y <span class="hl">enmascaramiento</span> —simple, doble, evaluador ciego, <b>doble simulación</b>, apertura del ciego—. En el análisis, <b>intención de tratar</b> frente a <b>por protocolo</b>. Veterinaria: propietario y cuidador también enmascarados.</div>
+<div class="card a"><h4>④ Uso del placebo</h4>Qué es (ICH E10): tratamiento <span class="hl">idéntico en apariencia</span> sin el principio activo; controla la evolución natural, la regresión a la media, las expectativas y el efecto de participar. Es <b>medicamento en investigación</b> según el Reglamento (UE) 536/2014 y queda <b>excluido</b> de la exigencia de autorización en el ensayo de <b>bajo nivel de intervención</b>. Cuándo es aceptable (Declaración de Helsinki): sin intervención probada, o por razones metodológicas convincentes sin riesgo de daño grave o irreversible. <span class="hl3">Ventajas</span>: sensibilidad interna del ensayo, eficacia absoluta, eficiencia. Controles alternativos: sin tratamiento, dosis-respuesta, <b>activo</b> (positivo), externo o histórico. Veterinaria: <b>control negativo</b> para separar el efecto del tratamiento de la variación fisiológica de la especie; bienestar animal.</div>
+<div class="card g"><h4>Conceptos transversales</h4>Qué convierte un estudio clínico en <b>ensayo clínico</b> (asignación anticipada a una estrategia ajena a la práctica habitual; no exige control, aleatorización ni ciego). <b>Validez interna</b> frente a <b>externa</b> (generalización). <b>Sensibilidad del ensayo</b> (assay sensitivity): capacidad de distinguir un tratamiento eficaz de otro menos eficaz. El protocolo del Reglamento (UE) 536/2014 describe las <b>medidas para minimizar sesgos</b>, incluidas aleatorización y enmascaramiento, y la custodia y apertura de los códigos.</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Cada tarjeta es una pregunta real con sus cuatro opciones; pulsa la que creas correcta. Verde = acierto; rojo = fallo, y se revela la correcta (clave de la <b>plantilla definitiva oficial</b>). El año va siempre visible: una pregunta antigua puede haber quedado desfasada por un cambio normativo. Las de <b>2025</b> son las únicas del cuestionario único de la especialidad fusionada y pesan más al calibrar. El área de origen se lee en la cabecera: la mitad de las preguntas del tema vienen de los cuestionarios de <b>Farmacovigilancia</b> y de <b>Medicamentos Veterinarios</b>, no del de Evaluación Clínica, y el emparejador automático no las habría traído.</p>
+<h3>Eje ① · Tipos de diseños</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q107 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA respecto de los ensayos de clínicos de diseño cruzado:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Reclutan un número de pacientes inferior al de un diseño paralelo con objetivo similar</button>
+<button onclick="qz(this)">B) Cada paciente recibe una de las opciones del estudio</button>
+<button onclick="qz(this)">C) No emplean placebo</button>
+<button onclick="qz(this)">D) No suelen incluir periodos de lavado</button>
+</div>
+<div class="qcov">Diseño cruzado: qué gana y qué exige (ICH E9 §3.1.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q103 <span class="tag core">EJE ①</span> <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía de la EMA “Guideline on clinical investigation of medicinal products in the treatment of hypertension”:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Los estudios de dosis-respuesta deben ser aleatorizados, controlados con placebo y doble- ciego con al menos 3 dosis para establecer el rango de dosis útil y la dosis óptima</button>
+<button onclick="qz(this)">B) Los estudios de dosis-respuesta deben ser aleatorizados, controlados con placebo y doble- ciego con al menos 2 dosis para establecer el rango de dosis útil y la dosis óptima</button>
+<button onclick="qz(this)">C) Los estudios de dosis-respuesta deben ser aleatorizados, controlados con un tratamiento de referencia y doble-ciego con al menos 3 dosis para establecer el rango de dosis útil y la dosis óptima</button>
+<button onclick="qz(this)">D) Los estudios confirmatorios deben ser aleatorizados, controlados con placebo y doble-ciego con al menos 3 dosis para establecer el rango de dosis útil y la dosis óptima</button>
+</div>
+<div class="qcov">Dosis-respuesta con control de placebo (ICH E9 §3.3.3; ICH E10 §1.3.3). El número de dosis lo fija la guía de hipertensión, que el modelo no desarrolla.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q90 <span class="tag core">EJE ①</span> <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con la guía de la EMA en vigor “Guideline on clinical investigation of medicinal products in the treatment of depression”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) No es adecuado el uso de placebo en los ensayos clínicos</button>
+<button data-correct="1" onclick="qz(this)">B) Los estudios deben incorporar un análisis de respondedores para evaluar la relevancia clínica de los resultados</button>
+<button onclick="qz(this)">C) No es adecuado el diseño de retirada aleatorizada para la demostración del mantenimiento del efecto</button>
+<button onclick="qz(this)">D) Los pacientes con depresión resistente a la monoterapia son los adecuados para un estudio de un nuevo medicamento para su uso en asociación a ese antidepresivo</button>
+</div>
+<div class="qcov">Retirada aleatorizada para demostrar el mantenimiento del efecto (ICH E10 §2.1.5.2.4); análisis de respondedores.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q93 <span class="tag core">EJE ①</span> <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA respecto a los ensayos confirmatorios en dolor agudo y crónico según la guía de la EMA para el desarrollo de nuevos medicamentos para el tratamiento del dolor:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El diseño más adecuado para analgésicos en monoterapia es un diseño aleatorizado, controlado y de grupos paralelos</button>
+<button onclick="qz(this)">B) Para analgésicos en monoterapia es necesario realizar ensayos de superioridad controlados con placebo</button>
+<button data-correct="1" onclick="qz(this)">C) La eficacia en general debe medirse en una población de estudio heterogénea en cuanto al diagnóstico y a la intensidad del dolor</button>
+<button onclick="qz(this)">D) Los pacientes siempre deben tener disponible medicación de rescate de efectividad conocida en el modelo de dolor estudiado</button>
+</div>
+<div class="qcov">Grupos paralelos con placebo y medicación de rescate (ICH E10 §2.1.5.2.2); población del ensayo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q115 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según la guía de la EMA de evaluación clínica de medicamentos antineoplásicos, indique el diseño del ensayo clínico fase II recomendado para demostrar la eficacia de la combinación de dos medicamentos antineoplásicos no citotóxicos, si uno de ellos (B) no tiene actividad antitumoral por si solo o esta es mínima, pero en un estudio preclínico se demuestra que B mejora la actividad antitumoral del otro compuesto (A):</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Ensayo clínico aleatorizado de tres brazos AB vs. A vs. tratamiento de referencia</button>
+<button onclick="qz(this)">B) Ensayo clínico aleatorizado de cuatro brazos AB vs. A vs. B vs. tratamiento de referencia</button>
+<button onclick="qz(this)">C) Ensayo clínico aleatorizado de tres brazos AB vs. B vs. tratamiento de referencia</button>
+<button onclick="qz(this)">D) Ensayo clínico aleatorizado de dos brazos AB vs. B</button>
+</div>
+<div class="qcov">Ensayo de varios brazos para aislar la contribución de cada componente de una combinación (ICH E9 §3.1.3 y E10 §2.1.5.1.3). Guía de antineoplásicos: frontera con el tema de oncología.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q103 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la guía de la EMA en vigor “Guideline on clinical investigation of medicinal products in the treatment of lipid disorders”:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los estudios confirmatorios de eficacia pueden hacerse en monoterapia o en combinación con otros hipolipemiantes</button>
+<button onclick="qz(this)">B) La duración de los estudios en monoterapia es de mínimo 3 meses si el mecanismo de acción es conocido y hasta 12 meses si no lo es</button>
+<button onclick="qz(this)">C) El daño vascular y daño en órganos diana siempre tendrán que tener una correlación con resultados clínicos relevantes</button>
+<button data-correct="1" onclick="qz(this)">D) No es necesario realizar un periodo de pre-inclusión antes de la aleatorización con una dieta establecida</button>
+</div>
+<div class="qcov">Periodo de preinclusión antes de la aleatorización (run-in). Los plazos concretos son de la guía de dislipemias.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q109 <span class="tag core">EJE ①</span> <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA en relación con la realización de ensayos clínicos con medicamentos veterinarios inmunológicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) De acuerdo con el Reglamento Delegado de la Comisión (EU) 2021/805, cuando los estudios preclínicos no puedan respaldar la eficacia de un medicamento, la realización de ensayos clínicos por sí solos puede ser suficiente para demostrar la eficacia</button>
+<button data-correct="1" onclick="qz(this)">B) Los ensayos clínicos de medicamentos inmunológicos deberían ser multicéntricos, aleatorizados, ciego y a no ser que se justifique, no utilizar grupos control de animales no vacunado</button>
+<button onclick="qz(this)">C) En vacunas vivas, debe documentarse el comportamiento del agente vacunal en poblaciones animales (dispersión, persistencia en el medio ambiente)</button>
+<button onclick="qz(this)">D) Salvo debida justificación, los ensayos clínicos se realizarán con lotes representativos del proceso de fabricación descrito en la solicitud de autorización de comercialización</button>
+</div>
+<div class="qcov">Ensayos clínicos de inmunológicos veterinarios: anexo II del Reglamento (UE) 2019/6 (partes IIIb.4B y IIIb.4C). Frontera con el tema 56, dueño del detalle de eficacia de los biológicos veterinarios; aquí entra el principio de diseño.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Medicamentos Veterinarios · Q103 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">La eficacia de una vacuna inactivada, destinada para su uso en perros, se demuestra idealmente mediante:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Uno o varios estudios en condiciones de laboratorio controladas, mediante desafío tras su administración en la especie de destino, bajo las condiciones recomendadas de uso</button>
+<button onclick="qz(this)">B) Ensayos clínicos multicéntricos, controlados y aleatorizados, en la especie de destino, bajo las condiciones recomendadas de uso</button>
+<button onclick="qz(this)">C) Estudios en condiciones de laboratorio controladas, mediante desafío tras su administración en una especie de roedores, bajo las condiciones recomendadas de uso</button>
+<button onclick="qz(this)">D) Estudios post-autorización en la especie de destino, bajo las condiciones recomendadas de uso</button>
+</div>
+<div class="qcov">Demostración de eficacia de una vacuna: prueba de provocación en laboratorio (anexo II, parte IIIb.4B) y confirmación en campo. Frontera con el tema 56.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Control del error aleatorio</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q128 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Qué tipo de error se comete cuando en un ensayo clínico se concluye que el tratamiento experimental es eficaz, cuando en realidad no es mejor que placebo?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sesgo del observador</button>
+<button data-correct="1" onclick="qz(this)">B) Error tipo I</button>
+<button onclick="qz(this)">C) Error tipo II</button>
+<button onclick="qz(this)">D) Confusión por indicación</button>
+</div>
+<div class="qcov">Los dos errores del contraste (ICH E9 §3.5).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q96 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un ensayo clínico que evalúa la eficacia de un nuevo tratamiento contra la infección por COVID-19, los investigadores concluyen que el nuevo tratamiento es eficaz, cuando en realidad NO es mejor que el placebo. En esta circunstancia, se ha cometido:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Un error tipo I</button>
+<button onclick="qz(this)">B) Un sesgo por confusión</button>
+<button onclick="qz(this)">C) Un error tipo II</button>
+<button onclick="qz(this)">D) Un sesgo del observador</button>
+</div>
+<div class="qcov">Misma pregunta, convocatoria adicional.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q52 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Sobre el contraste de hipótesis:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Alfa es la probabilidad de cometer un error de tipo I</button>
+<button onclick="qz(this)">B) El error de tipo II se comete cuando se rechaza la hipótesis nula siendo esta realmente verdadera</button>
+<button onclick="qz(this)">C) La potencia del contraste es igual a uno menos alfa (potencia = 1 – alfa)</button>
+<button onclick="qz(this)">D) El error de tipo I se comete cuando se acepta la hipótesis nula siendo esta realmente falsa</button>
+</div>
+<div class="qcov">α, β y potencia.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q100 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un contraste de hipótesis, la probabilidad de cometer un error de tipo I se denomina:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Potencia estadística</button>
+<button onclick="qz(this)">B) Error tipo II</button>
+<button data-correct="1" onclick="qz(this)">C) Nivel de significación</button>
+<button onclick="qz(this)">D) Hipótesis nula</button>
+</div>
+<div class="qcov">Nombre de la probabilidad de error tipo I.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Medicamentos Veterinarios · Q98 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En un contraste de hipótesis:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El error tipo I es el error que se comete cuando se rechaza la hipótesis nula siendo correcta</button>
+<button onclick="qz(this)">B) El error tipo I es el error que se comete cuando se acepta la hipótesis nula siendo incorrecta</button>
+<button onclick="qz(this)">C) El nivel de significancia, también denotado como alfa, es la probabilidad de aceptar la hipótesis nula cuando es falsa</button>
+<button onclick="qz(this)">D) La probabilidad de cometer un error tipo I es 1 menos alfa</button>
+</div>
+<div class="qcov">Definición del error tipo I.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q97 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un estudio sobre la eficacia de un medicamento llega a la conclusión de que este es mejor que el placebo con una significación p=0.02. ¿Cuál es la interpretación correcta de este resultado?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Con toda seguridad, el tratamiento es mejor que el placebo</button>
+<button data-correct="1" onclick="qz(this)">B) Si el tratamiento no fuese eficaz, existe menos del 5% de probabilidad de observar unas muestras tan contrarias a dicha hipótesis como las obtenidas</button>
+<button onclick="qz(this)">C) El tratamiento es un 95% más efectivo que el placebo</button>
+<button onclick="qz(this)">D) La probabilidad de que el placebo sea mejor que el nuevo fármaco es menor de 5%</button>
+</div>
+<div class="qcov">Lectura correcta del valor p.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q116 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes afirmaciones describe mejor la importancia del tamaño de muestra?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un tamaño de muestra siempre debe ser grande para garantizar la representatividad de la muestra</button>
+<button onclick="qz(this)">B) En estudio descriptivos el tamaño de muestra es irrelevante y no afecta a la precisión de las estimaciones</button>
+<button data-correct="1" onclick="qz(this)">C) Un tamaño de muestra adecuado aumenta la probabilidad de detectar diferencias significativas si realmente existen</button>
+<button onclick="qz(this)">D) En estudios de cohortes el tamaño de muestra no influye en la potencia estadística</button>
+</div>
+<div class="qcov">Para qué sirve el tamaño muestral: potencia.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ③ · Prevención de sesgos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q84 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes métodos es de elección a la hora de realizar un ensayo clínico:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La aleatorización, ya que busca minimizar sesgos de selección y errores sistemáticos</button>
+<button onclick="qz(this)">B) El enmascaramiento, ya que únicamente previene sesgos en el análisis de los resultados</button>
+<button onclick="qz(this)">C) La realización de ensayos cruzados, ya que busca evitar errores sistemáticos al incluir a diferentes participantes en cada brazo del estudio</button>
+<button onclick="qz(this)">D) La intención de tratar, ya que busca minimizar el error aleatorio al excluir a los pacientes que no completan el tratamiento asignado</button>
+</div>
+<div class="qcov">Qué combate cada técnica: aleatorización, enmascaramiento, cruzado, intención de tratar (ICH E9 §2.3 y §5.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q83 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de los siguientes métodos NO limita los sesgos en un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Ocultación de secuencia de aleatorización</button>
+<button onclick="qz(this)">B) Cegamiento</button>
+<button onclick="qz(this)">C) Análisis por intención de tratar</button>
+<button data-correct="1" onclick="qz(this)">D) Análisis por protocolo</button>
+</div>
+<div class="qcov">Ocultación de la secuencia, cegamiento, intención de tratar y por protocolo (ICH E9 §2.3 y §5.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q58 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre los errores sistemáticos en los ensayos clínicos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se clasifican en sesgo de selección, de información y de análisis</button>
+<button data-correct="1" onclick="qz(this)">B) Se pueden evitar aumentando el tamaño muestral</button>
+<button onclick="qz(this)">C) Pueden modificar la magnitud del efecto investigado</button>
+<button onclick="qz(this)">D) Pueden afectar a la validez interna del estudio</button>
+</div>
+<div class="qcov">Errores sistemáticos: clasificación, efecto sobre la validez interna y qué no los evita.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Farmacovigilancia · Q97 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con el error sistemático:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Un sesgo de selección es un tipo de error sistemático</button>
+<button data-correct="1" onclick="qz(this)">B) Afecta a la validez externa del estudio</button>
+<button onclick="qz(this)">C) Se puede evitar en la fase de diseño del estudio</button>
+<button onclick="qz(this)">D) Un sesgo de información es un tipo de error sistemático</button>
+</div>
+<div class="qcov">Error sistemático: sesgo de selección y de información, fase en que se evita, validez que afecta.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q119 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El error sistemático:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es impredecible</button>
+<button onclick="qz(this)">B) Es inevitable</button>
+<button onclick="qz(this)">C) Es simétrico</button>
+<button data-correct="1" onclick="qz(this)">D) Equivale a falta de validez</button>
+</div>
+<div class="qcov">Naturaleza del error sistemático.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Eval. Clínica y Preclínica · Q57 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">El sesgo de selección se debe a:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Una mala recogida de los datos</button>
+<button onclick="qz(this)">B) La diferencia existente entre diversas muestras</button>
+<button data-correct="1" onclick="qz(this)">C) La diferencia entre la población de estudio y la población objetivo</button>
+<button onclick="qz(this)">D) No usar la técnica de respuesta aleatorizada</button>
+</div>
+<div class="qcov">Sesgo de selección.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q98 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿A qué se debe el sesgo de selección?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) A falta de sinceridad en los individuos de la muestra</button>
+<button onclick="qz(this)">B) A la diferencia existente entre diversas muestras</button>
+<button data-correct="1" onclick="qz(this)">C) A la diferencia entre la población de estudio y la población objetivo</button>
+<button onclick="qz(this)">D) A no usar la técnica de respuesta aleatorizada</button>
+</div>
+<div class="qcov">Sesgo de selección, convocatoria adicional.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q108 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Un ensayo clínico con aleatorización se diseñó para comparar 2 tratamientos distintos contra la neumonía. El objetivo de la aleatorización es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Disminuir la probabilidad de que las diferencias observadas en los resultados clínicos sean debidas al azar</button>
+<button onclick="qz(this)">B) Aumentar el grado de cumplimiento del tratamiento por parte de los pacientes</button>
+<button data-correct="1" onclick="qz(this)">C) Obtener grupos de tratamientos con características basales comparables</button>
+<button onclick="qz(this)">D) Seleccionar una muestra representativa de pacientes en el estudio</button>
+</div>
+<div class="qcov">Para qué sirve la aleatorización (ICH E9 §2.3.2).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q57 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de estas estrategias se utiliza para disminuir los sesgos en la investigación clínica:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Enmascaramiento del tratamiento</button>
+<button onclick="qz(this)">B) Realizar un análisis intermedio</button>
+<button onclick="qz(this)">C) Aumentar el tamaño de muestra</button>
+<button onclick="qz(this)">D) Estratificar a los pacientes</button>
+</div>
+<div class="qcov">Cuál de las cuatro estrategias reduce el sesgo y cuáles atacan otra cosa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q102 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Respecto a la validez de un estudio epidemiológico, indique cuál de las siguientes respuestas es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La validez se refiere a la ausencia de error sistemático en un estudio epidemiológico</button>
+<button onclick="qz(this)">B) Tiene dos componentes, la validez interna y la validez externa</button>
+<button onclick="qz(this)">C) La validez externa hace referencia a la generalización de los resultados del estudio</button>
+<button data-correct="1" onclick="qz(this)">D) La validez externa aplica a los individuos que forman parte del estudio</button>
+</div>
+<div class="qcov">Validez interna y externa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q110 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Todos los siguientes hechos afectan a la validez interna de un estudio EXCEPTO:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Selección de una muestra no representativa de la población general</button>
+<button onclick="qz(this)">B) Sesgo de Berkson</button>
+<button onclick="qz(this)">C) Confusión</button>
+<button onclick="qz(this)">D) Sesgo de memoria</button>
+</div>
+<div class="qcov">Qué afecta a la validez interna y qué a la externa.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Farmacovigilancia · Q111 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Respecto a la validez de los estudios, identifique cuál es la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los sesgos de selección o información solo pueden evitarse o minimizarse en la fase de diseño del estudio</button>
+<button onclick="qz(this)">B) Los factores de confusión pueden controlarse en la fase de diseño y en la fase de análisis si se dispone de la información</button>
+<button onclick="qz(this)">C) La confusión por indicación es un problema frecuente en los estudios farmacoepidemiológicos</button>
+<button data-correct="1" onclick="qz(this)">D) Los errores de clasificación no diferenciales de la exposición son impredecibles y no se sabe hacia dónde van a distorsionar la medida de asociación</button>
+</div>
+<div class="qcov">Sesgos que solo se evitan en el diseño; errores de clasificación no diferenciales.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q104 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de los siguientes escenarios podría inducir un sesgo de selección?:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La asignación aleatoria de participantes a grupos de tratamiento</button>
+<button data-correct="1" onclick="qz(this)">B) La exclusión de participantes con enfermedades crónicas graves al inicio del estudio</button>
+<button onclick="qz(this)">C) Realizar análisis por subgrupos de participantes basados en aspectos relevantes</button>
+<button onclick="qz(this)">D) Realizar un muestreo aleatorio</button>
+</div>
+<div class="qcov">Escenarios de sesgo de selección.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Farmacovigilancia · Q105 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">¿Cuál de las siguientes acciones ayuda a minimizar el sesgo de información?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Realizar análisis de sensibilidad</button>
+<button onclick="qz(this)">B) Utilizar técnicas estadísticas como el análisis de covarianza o el de regresión</button>
+<button data-correct="1" onclick="qz(this)">C) Validar los instrumentos utilizados para la recogida de información</button>
+<button onclick="qz(this)">D) Evitar el cegamiento (blinding) entre el personal investigador y los participantes</button>
+</div>
+<div class="qcov">Cómo se minimiza el sesgo de información.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la evaluación clínica de un medicamento para el tratamiento del cáncer, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Supervivencia libre de progresión es una variable principal de eficacia recomendada en los estudios confirmatorios</button>
+<button data-correct="1" onclick="qz(this)">B) Los ensayos clínicos deben ser siempre doble ciego</button>
+<button onclick="qz(this)">C) Para la elección de la terapia de referencia debe darse prioridad a los regímenes con duraciones de ciclo similares</button>
+<button onclick="qz(this)">D) Los biomarcadores permiten identificar a los pacientes que se espera que se beneficien más de un determinado tratamiento</button>
+</div>
+<div class="qcov">Cuándo el doble ciego no es posible (ICH E9 §2.3.1; ICH E10 §1.3.4). Las variables y la terapia de referencia son de la guía de antineoplásicos.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q109 <span class="tag core">EJE ③</span> <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la evaluación clínica de un medicamento para diagnóstico, señale la respuesta FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los estándares de referencia (standard of truth) permiten disminuir el sesgo del ensayo clínico</button>
+<button onclick="qz(this)">B) Realizar la prueba de diagnóstico en investigación y el control en el mismo sujeto aumenta la potencia del estudio</button>
+<button onclick="qz(this)">C) Para la mayoría de los agentes de diagnóstico, el uso de placebo no es útil para la evaluación de la eficacia</button>
+<button data-correct="1" onclick="qz(this)">D) En el caso de diagnóstico por imagen, se recomienda la evaluación externa de las imágenes (ej. por técnicos que no tienen contacto con el paciente ni el investigador) en las etapas iniciales del desarrollo, pero no en los ensayos clínicos fase 3</button>
+</div>
+<div class="qcov">Evaluación enmascarada por lectores externos y utilidad del placebo en agentes de diagnóstico.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (examen actual) · Q45 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">En base a la guía de la EMA ICH E9 “Statistical Principles for Clinical Trials” sobre el análisis por protocolo en la evaluación de resultados de un ensayo clínico:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se valoran los resultados de todos los pacientes que fueron asignados a cada grupo del ensayo</button>
+<button data-correct="1" onclick="qz(this)">B) Se valoran los resultados de aquellos pacientes que han cumplido con la totalidad del ensayo y lo han finalizado</button>
+<button onclick="qz(this)">C) Es el más adecuado para evaluar la efectividad real de una intervención en condiciones de práctica clínica habitual</button>
+<button onclick="qz(this)">D) Se valoran los resultados de los pacientes que han tomado el medicamento en investigación, pero no de los que tomaron el placebo o el medicamento control</button>
+</div>
+<div class="qcov">Conjuntos de análisis de la ICH E9 (§5.2). Frontera con el tema 17, dueño del análisis por intención de tratar y por protocolo; aquí entra como protección frente al sesgo.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q58 <span class="tag core">EJE ③</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación con el análisis de los resultados de un ensayo clínico, señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En el análisis por intención de tratar se incluye a los participantes aleatorizados en el estudio según su grupo original de asignación, independientemente de que cumplieran o no el protocolo</button>
+<button onclick="qz(this)">B) En el análisis por protocolo se incluye solo al subgrupo de sujetos que cumplieron suficientemente con el protocolo</button>
+<button data-correct="1" onclick="qz(this)">C) En los ensayos de superioridad se debe utilizar el análisis por protocolo como análisis principal</button>
+<button onclick="qz(this)">D) Los análisis de sensibilidad sirven para comprobar la robustez de los resultados obtenidos en el análisis principal</button>
+</div>
+<div class="qcov">Misma frontera con el tema 17: qué conjunto de análisis protege la aleatorización.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Farmacovigilancia · Q73 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">¿Cuál es el objetivo de la aleatorización en el ensayo clínico?:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Obtener grupos de tratamiento con características basales comparables</button>
+<button onclick="qz(this)">B) Conseguir siempre resultados con significación estadística “p” positiva</button>
+<button onclick="qz(this)">C) Conseguir que la curva de supervivencia siga el modelo correcto para poder publicar los resultados</button>
+<button onclick="qz(this)">D) Obtener pacientes con gran adherencia al tratamiento</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ④ · Uso del placebo</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías (examen actual) · Q44 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">La razón fundamental para utilizar un control negativo (p. ej. placebo) en ensayos clínicos con medicamentos veterinarios es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Permitir diferenciar los efectos reales del tratamiento de las variaciones fisiológicas propias de la especie animal</button>
+<button onclick="qz(this)">B) Reducir el número de animales necesarios para demostrar eficacia</button>
+<button onclick="qz(this)">C) Evitar la necesidad de aplicar procedimientos de enmascaramiento</button>
+<button onclick="qz(this)">D) Garantizar que todos los animales reciban algún tipo de beneficio terapéutico</button>
+</div>
+<div class="qcov">Control negativo en ensayos veterinarios (anexo II del Reglamento (UE) 2019/6; VICH GL9; guía estadística del CVMP).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q103 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la opción FALSA sobre los ensayos clínicos controlados con placebo:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El uso de un grupo de control con placebo implica que el grupo control no reciba ningún tratamiento</button>
+<button onclick="qz(this)">B) El propósito de estos ensayos no es sólo controlar el efecto "placebo" o mejoría en un sujeto al pensar que está tomando un medicamento</button>
+<button onclick="qz(this)">C) En un ensayo controlado con placebo, los sujetos asignados al grupo control reciben tratamiento de apariencia idéntica al grupo tratado sin el fármaco de prueba</button>
+<button onclick="qz(this)">D) Los ensayos confirmatorios pueden estar controlados con placebo, aunque existan otras terapias farmacológicas autorizadas</button>
+</div>
+<div class="qcov">Qué es y qué no es un ensayo controlado con placebo (ICH E10 §1.3.1, §2.1.1 y §2.1.3).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Farmacovigilancia · Q82 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la respuesta FALSA en relación a las condiciones que debe cumplir un ensayo clínico de bajo nivel de intervención:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los medicamentos en investigación, excluidos los placebos deben estar autorizados</button>
+<button data-correct="1" onclick="qz(this)">B) Los medicamentos en investigación, excluidos los placebos no deben estar autorizados</button>
+<button onclick="qz(this)">C) Los medicamentos en investigación se deben utilizar de conformidad con los términos de la autorización o comercialización</button>
+<button onclick="qz(this)">D) El uso de los medicamentos en investigación se basa en pruebas y está respaldado por datos científicos publicados sobre la seguridad y eficacia de dichos medicamentos en investigación en alguno de los Estados miembros implicados</button>
+</div>
+<div class="qcov">Situación del placebo en el ensayo de bajo nivel de intervención (Reglamento (UE) 536/2014).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q100 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA sobre el diseño de los estudios confirmatorios de medicamentos para el control de peso:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) El uso de placebo no es apropiado porque está asociado a un gran número de abandonos</button>
+<button onclick="qz(this)">B) Los estudios deben ser comparativos, aleatorizados y doble ciego</button>
+<button onclick="qz(this)">C) Está justificado el uso de medidas no farmacológicas adicionales</button>
+<button onclick="qz(this)">D) Para el análisis de eficacia se debe tener en cuenta el efecto de otros medicamentos que se prescriben con frecuencia a estos pacientes, sobre el peso corporal</button>
+</div>
+<div class="qcov">Placebo, doble ciego y medidas no farmacológicas en los confirmatorios de control de peso.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Marque la opción FALSA en relación a los estudios confirmatorios de medicamentos para el tratamiento de la diabetes tipo 2 de acuerdo a la guía de la EMA de investigación clínica de medicamentos para el tratamiento y la prevención de la diabetes:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Se debe demostrar superioridad frente a placebo en al menos un estudio de monoterapia de 3 meses o más de duración</button>
+<button data-correct="1" onclick="qz(this)">B) Se debe demostrar superioridad frente a placebo y comparador activo en al menos un estudio de monoterapia de 3 meses o más de duración</button>
+<button onclick="qz(this)">C) Se debe demostrar superioridad frente a placebo en estudios de adición a tratamientos de base</button>
+<button onclick="qz(this)">D) Se debe demostrar no-inferioridad frente a un comparador activo que sea estándar de tratamiento</button>
+</div>
+<div class="qcov">Superioridad frente a placebo y no inferioridad frente a comparador activo; el detalle es de la guía de diabetes.</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Eval. Clínica y Preclínica · Q87 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Para una indicación específica de depresión en monoterapia en pacientes resistentes, la guía de la Agencia Europea de Medicamentos (EMA) recomienda que:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Son necesarios estudios de mantenimiento adicionales</button>
+<button onclick="qz(this)">B) Un análisis de subgrupos entre pacientes resistentes al tratamiento en los ensayos realizados en una población general es suficiente</button>
+<button onclick="qz(this)">C) Es suficiente con demostrar superioridad frente a placebo</button>
+<button data-correct="1" onclick="qz(this)">D) El objetivo principal sería demostrar superioridad frente a comparador activo</button>
+</div>
+<div class="qcov">Cuándo el objetivo es la superioridad frente a un comparador activo (ICH E10 §1.3.4).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Eval. Clínica y Preclínica · Q130 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a la guía de la EMA aplicable, señale la respuesta FALSA respecto a la evaluación de los tratamientos para las dislipemias:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) En pacientes con hipercolesterolemia, es aceptable una variable primaria de reducción relativa del colesterol LDL, si la indicación se restringe al efecto hipolipemiante</button>
+<button onclick="qz(this)">B) No es aceptable el uso de placebo en estudios en monoterapia en pacientes de alto riesgo cardiovascular para demostrar disminución de la mortalidad</button>
+<button onclick="qz(this)">C) Se recomienda que el efecto sobre la morbilidad y la mortalidad cardiovascular, se mida mediante una variable compuesta de eventos cardiovasculares mayores</button>
+<button data-correct="1" onclick="qz(this)">D) En la actualidad, debido al avance de las técnicas de imagen, demostrar un beneficio sobre el daño vascular es suficiente para registrar un medicamento para el tratamiento de las dislipemias en adultos</button>
+</div>
+<div class="qcov">Cuándo el placebo deja de ser aceptable: tratamiento probado que evita daño grave (ICH E10 §2.1.3; Declaración de Helsinki).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Medicamentos Veterinarios · Q118 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA respecto a la evaluación de la eficacia y seguridad de los medicamentos veterinarios destinados a controlar la varroosis en abejas:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Debe documentarse el tipo y número de colmenas estudiadas</button>
+<button onclick="qz(this)">B) La evaluación de la eficacia debe basarse fundamentalmente en la mortalidad de los parásitos mediante recuentos periódicos de ácaros muertos</button>
+<button onclick="qz(this)">C) Se recomienda la inclusión de un grupo control tratado con placebo</button>
+<button data-correct="1" onclick="qz(this)">D) La seguridad del medicamento se estudiará únicamente en la abeja reina</button>
+</div>
+<div class="qcov">Grupo control con placebo en un ensayo veterinario de campo. El resto de la pregunta es del tema 44 (medicamentos para abejas).</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q105 <span class="tag core">EJE ④</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según las guías de la EMA aplicables, señale la respuesta VERDADERA sobre cuál es el comparador recomendado en los estudios confirmatorios fase III en pacientes sin tratamiento previo para la artritis reumatoide:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Metotrexato</button>
+<button onclick="qz(this)">B) Hidroxicloroquina</button>
+<button onclick="qz(this)">C) Etanercept</button>
+<button onclick="qz(this)">D) Ibuprofeno</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Eval. Clínica y Preclínica · Q95 <span class="tag core">EJE ④</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA sobre el diseño recomendado en la guía de la EMA aplicable, para la evaluación de nuevos medicamentos en estudios confirmatorios dirigidos a ser alternativa del tratamiento aceptado para la Enfermedad Pulmonar Obstructiva Crónica (EPOC):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de tres brazos con el medicamento en investigación, placebo y comparador aceptado</button>
+<button data-correct="1" onclick="qz(this)">B) Estudio cruzado con control activo</button>
+<button onclick="qz(this)">C) Estudio paralelo con el medicamento en investigación y comparador activo de referencia</button>
+<button onclick="qz(this)">D) Estudio paralelo con placebo convenientemente justificado y siempre que el medicamento investigado demuestre un claro beneficio sobre el placebo y una adecuada relación beneficio/riesgo</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Reparto por tema de las candidatas que quedan fuera</h3>
+<p>Los aciertos del barrido que no miden este título se agrupan por su tema dueño, con el veredicto de si el modelo de aquel tema los cubre (regla del dueño). Los temas <b>17, 18, 19 y 63</b> no tienen modelo todavía: sus preguntas quedan registradas aquí como trabajo pendiente de aquellos temas.</p>
+<p class="legend">La <b>A</b> tras el año marca la convocatoria adicional; la <b>E</b>, la extraordinaria.</p>
+<table>
+<thead><tr><th>Preguntas</th><th>Tema dueño</th><th>¿Lo cubre su modelo?</th><th>Por qué las arrastra el barrido</th></tr></thead>
+<tbody>
+<tr><td>2022 EvalCli·59 · 2022A EvalCli·104 · 2022A FV·115 · 2022 EvalCli·101 · 2023 EvalCli·109</td><td><b>17</b> (variables, intención de tratar, por protocolo, sensibilidad)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>Definen o aplican los conjuntos de análisis; el 16 solo los cita como protección frente al sesgo</td></tr>
+<tr><td>2022 EvalCli·129 · 2023 EvalCli·60 · 2022A EvalCli·106 · 2023 FV·113</td><td><b>18</b> (multiplicidad, subgrupos, covariables)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>«Error de tipo I» aparece en el ajuste por multiplicidad, que es materia del 18</td></tr>
+<tr><td>2022 EvalCli·61 · 2023 EvalCli·61 · 2022A EvalCli·107 · 2022 FV·85 · 2023 FV·96 y ·97 · 2024 EvalCli·61 y ·106 · 2024 FV·85 · 2025 Garantías·47 · 2022A EvalCli·116</td><td><b>19</b> (superioridad, no inferioridad, margen, adaptativos)</td><td><span class="tag gap">SIN MODELO</span>; el anexo del <b>15</b> cubre la relación entre margen y tamaño muestral (2022 EvalCli·61, 2023 EvalCli·61, 2022A EvalCli·107)</td><td>Comparten «placebo», «comparador activo», «sensibilidad del ensayo» y «error tipo I»</td></tr>
+<tr><td>2022 EvalCli·62 · 2023 EvalCli·62 · 2022A EvalCli·108</td><td><b>15</b> (análisis intermedios, parada)</td><td><b>Sí</b>, y ya están en su informe</td><td>«Secuencial», «comparador activo», «ciego» en los análisis intermedios</td></tr>
+<tr><td>2022 EvalCli·57 · 2022 FV·83 · 2023 Insp·128</td><td><b>15</b> (concepto de ensayo clínico, fases, CEIm)</td><td><b>Sí</b> (57 y 83). La 2023 Insp·128 sobre funciones del CEIm es del <b>15</b> o del <b>20</b>: ninguno de los dos modelos enumera esas funciones — <span class="tag gap">NO</span></td><td>La definición de ensayo clínico nombra el grupo control, la aleatorización y el doble ciego como lo que <i>no</i> exige</td></tr>
+<tr><td>2023 Insp·113 · 2024 Insp·113 · 2025 Garantías·48 · 2022A Insp·110</td><td><b>20</b> (buenas prácticas clínicas ICH E6, inspecciones)</td><td><b>Sí</b>, y ya están en su informe</td><td>Citan la Declaración de Helsinki y el enmascaramiento de los sistemas informáticos</td></tr>
+<tr><td>2022 FV·91, ·92, ·99, ·101, ·129 · 2022A FV·95, ·104, ·109, ·129 · 2023 FV·92, ·93, ·99, ·102 · 2024 FV·82, ·89, ·90, ·91, ·92, ·93, ·96 · 2025 Garantías·89 · 2022 EvalCli·64 · 2023 EvalCli·64 y ·65 · 2024 EvalCli·64 · 2022A EvalCli·110</td><td><b>63</b> (farmacoepidemiología: tipos de diseño observacional, sesgos y confusión, metaanálisis, jerarquía de la evidencia)</td><td><span class="tag gap">SIN MODELO</span> tema pendiente</td><td>«Sesgo» (Berkson, recuerdo, protopático, Hawthorne, publicación), «cruzado» (caso-cruzado), «aleatorizado» en la escala de evidencia</td></tr>
+<tr><td>2022A EvalCli·88</td><td><b>35</b> (toxicidad a dosis repetida)</td><td>Tratada con un criterio distinto del que premia la plantilla (histopatología en roedores: dosis alta y control frente a «todos los grupos») — <span class="tag gap">DISCREPANCIA</span> reportada</td><td>«Grupo control» en un estudio preclínico</td></tr>
+<tr><td>2022 EvalCli·86 · 2022A EvalCli·76, ·81, ·82 · 2023 EvalCli·86, ·87 · 2024 EvalCli·86, ·87 · 2022 MedVet·92 · 2023 Insp·115</td><td><b>31</b> (genéricos, bioequivalencia, biosimilares)</td><td><b>Sí</b>, ya en su informe (la 2023 Insp·115 sigue reportada como laguna del 31 desde el informe del tema 30)</td><td>«Equivalencia», «variabilidad», «lavado» en el diseño cruzado de bioequivalencia</td></tr>
+<tr><td>2022 MedVet·104 · 2023 MedVet·96 · 2022A MedVet·129 (margen de seguridad, VICH GL43) y el detalle de eficacia de 2024 MedVet·109 y 2023 MedVet·103</td><td><b>33</b> (evaluación de la eficacia y margen de seguridad de los veterinarios) y <b>56</b> (biológicos veterinarios)</td><td><span class="tag gap">SIN MODELO</span> temas pendientes; el 16 solo lleva el principio de diseño del anexo II (comparativo con testigos, provocación en laboratorio, campo)</td><td>«Control negativo», «placebo», «aleatorizado», «ciego» en los requisitos de eficacia veterinaria</td></tr>
+<tr><td>2022A MedBio·130</td><td><b>22</b> o <b>36</b> (expediente del medicamento en investigación)</td><td>Ninguno de los dos modelos trata la estabilidad del placebo — <span class="tag gap">NO</span></td><td>«Placebo» en la documentación de calidad del medicamento en investigación</td></tr>
+<tr><td>2023 FV·94</td><td><b>35</b> (toxicidad: dosis sin efecto adverso observado)</td><td><b>Sí</b></td><td>«Placebo» y «grupo control» en estudios de toxicidad</td></tr>
+
+</tbody>
+</table>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El caso de Evaluación Clínica y Preclínica es siempre un <b>caso integrado</b>: un medicamento ficticio del que se recorre todo el expediente. El Tema 16 no ocupa el caso entero; aparece, <b>todos los años</b>, en la sub-pregunta que pide <b>describir el ensayo confirmatorio</b> (diseño, comparador, población, duración) y, en 2022, en la que pide <b>justificar el comparador activo</b>. El eje que el tribunal mide ahí es el ① y el ④: qué configuración, qué control y por qué. Las variables de eficacia de esos mismos casos son del tema 17 y la duración concreta la fija la guía de la Agencia Europea de Medicamentos de cada patología. Los casos de Farmacovigilancia (estudios observacionales, metaanálisis) y de Medicamentos Veterinarios (expediente, residuos, solicitud del ensayo) no tocan la metodología del diseño.</p>
+<table>
+<thead><tr><th>Año · medicamento</th><th>Sub-preguntas que tocan el Tema 16</th><th>Eje</th><th>Otras sub-preguntas del caso (otros temas)</th></tr></thead>
+<tbody>
+<tr><td>2022A · avantina de liberación prolongada (neuralgia postherpética)</td><td><b>P3</b> estudios clínicos necesarios: criterios de inclusión, variable principal, relevancia clínica, <b>diseño</b></td><td>①④</td><td>P1 base legal y procedimiento · P2 farmacocinética/bioequivalencia · P4 plan pediátrico · P5 farmacovigilancia · P6 ficha técnica · P7 riesgo medioambiental · P8 preclínica pediátrica · P9 variación · P10 anulación</td></tr>
+<tr><td>2022 · Lipipex® (hipolipemiante oral)</td><td><b>P6</b> ensayo confirmatorio: <b>diseño, comparador y duración</b> · <b>P10</b> qué <b>comparador activo</b> si la indicación se restringe a intolerantes a estatinas</td><td>①④</td><td>P1 procedimiento · P2-P4 preclínica y hERG · P5 variable principal (tema 17) · P7 seguridad · P8-P9 genérico · </td></tr>
+<tr><td>2023 · opoglutida/Rybiko® (control de peso)</td><td><b>P5</b> ensayo confirmatorio: <b>diseño, población, comparador y duración</b></td><td>①④</td><td>P1 procedimiento y base legal · P2 plan pediátrico · P3 riesgo medioambiental · P4 preclínica y ficha técnica · P6 variables (tema 17) · P7 plan de gestión de riesgos · P8 uso fuera de ficha · P9 variación · P10 biosimilar</td></tr>
+<tr><td>2024 · Cognebi® (anticuerpo anti-amiloide, Alzheimer)</td><td><b>P5</b> ensayo confirmatorio: <b>diseño, población, comparador y duración</b></td><td>①④</td><td>P1 procedimiento · P2-P3 especies y batería de toxicidad · P4 pediatría · P6 variables (tema 17) · P7 autorización condicional · P8 plan de gestión de riesgos · P9 biosimilar · P10 anulación</td></tr>
+</tbody>
+</table>
+<div class="note"><b>Patrón constante.</b> La sub-pregunta del confirmatorio se responde siempre con la misma armadura, que es la del Tema 16: ensayo <b>aleatorizado</b>, <b>doble ciego</b>, de <b>grupos paralelos</b>, <b>controlado</b> —con placebo cuando es ético y, si existe tratamiento establecido, con comparador activo o en diseño de tres brazos—, sobre una <b>población representativa</b> de la indicación, con duración suficiente para el efecto y la seguridad. La guía de la patología añade el comparador concreto y la duración mínima. El tema 15 resolvió estas mismas sub-preguntas desde las fases y el tamaño muestral; aquí se resuelven desde el diseño y el control.</div>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales (ver pie). La armadura del diseño sale de ICH E9 e ICH E10; el comparador concreto y la duración mínima, de la guía de la Agencia Europea de Medicamentos (EMA) de cada patología, descargada y verificada. Las variables de eficacia se dejan al tema 17 y solo se nombran.</p>
+<div class="case-head"><h3>Caso 2022 adicional — avantina de liberación prolongada (neuralgia postherpética)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2020/Resolucion_10032022_4226.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022A (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Avantina (ficticio) se une a la subunidad α2δ de los canales de calcio y está comercializada desde 2000 como liberación inmediata para el dolor neuropático periférico en adultos. Progrentix quiere autorizar una <b>nueva formulación de liberación prolongada</b> (300 y 600 mg) con la indicación de <b>neuralgia postherpética en adultos</b>, para mejorar la adhesión y evitar fluctuaciones de exposición.</div>
+<div class="ans"><h4>P3 · Estudios clínicos de la avantina de liberación prolongada y tratamiento de los abandonos</h4>
+<p>Una forma de liberación modificada desarrollada después de la de liberación inmediata necesita, como principio, datos clínicos comparativos de eficacia y seguridad además de los farmacocinéticos, salvo que se cumpla alguna de las condiciones de exención de la guía de liberación modificada, como la bioequivalencia en estado estacionario sin relevancia clínica de la forma del perfil. El programa clínico descansa en dos tipos de ensayo:</p>
+<ul>
+<li><b>Comparación con la liberación inmediata.</b> Ensayos sobre la base de una exposición equivalente, planteados para demostrar no inferioridad o equivalencia según la dirección del efecto o del problema de seguridad; si eficacia y seguridad están estrechamente ligadas, se exige equivalencia. Un brazo de placebo, o uno activo de dosis menor, es obligatorio si la sensibilidad del ensayo no está garantizada, y los márgenes se definen y justifican siempre.</li>
+<li><b>Eficacia en el dolor.</b> Ensayo confirmatorio aleatorizado, doble ciego, de grupos paralelos, controlado con placebo y de superioridad, porque la respuesta al placebo en dolor es alta y variable. Un brazo con comparador activo de eficacia conocida, como la avantina de liberación inmediata, da contexto a la diferencia frente a placebo y aporta evidencia interna de sensibilidad. Si las formulaciones no pueden igualarse, se usa la doble simulación.</li>
+</ul>
+<p>Los elementos del ensayo de eficacia son:</p>
+<ul>
+<li><b>Población.</b> Homogénea en diagnóstico e intensidad: adultos con neuralgia postherpética de intensidad al menos moderada, típicamente escala analógica visual ≥ 40 mm o numérica ≥ 4, con dolor de más de tres meses. Al estudiar un solo modelo de dolor, la indicación quedará limitada a esa condición.</li>
+<li><b>Variable principal.</b> Una sola, comunicada por el paciente: la intensidad del dolor en una escala validada, numérica de 0 a 10 o analógica visual de 10 cm, analizada como cambio respecto al basal de la media semanal de la puntuación diaria. El protocolo fija cómo se tratan los acontecimientos posteriores a la aleatorización, en particular el uso de rescate. En dolor neuropático, una escala multidimensional como la NPS o la NPSI se especifica al menos como secundaria clave.</li>
+<li><b>Relevancia clínica.</b> Un análisis de respondedores preespecificado con una reducción del 30 o del 50 % de la intensidad respecto al basal, en el que abandonar antes de tiempo o exceder el rescate prefijado cuenta como no respuesta. Una vez lograda la significación en la variable principal, este análisis establece la relevancia, pero no rescata un resultado negativo.</li>
+<li><b>Rescate.</b> Medicación de rescate de eficacia conocida siempre disponible, preespecificada y con su consumo registrado.</li>
+<li><b>Duración.</b> Al menos doce semanas de tratamiento, sin contar la titulación, para demostrar un efecto sostenido en dolor crónico.</li>
+</ul>
+<p><b>Tratamiento de los abandonos.</b></p>
+<p>Un ensayo de dolor crónico acumula abandonos. Tres decisiones se preespecifican en el protocolo o en el plan de análisis estadístico:</p>
+<ul>
+<li><b>Prevención.</b> Se sigue recogiendo la intensidad del dolor después de que el paciente cese el tratamiento; ese <i>abandono recuperado</i> es la mejor aproximación al conjunto de análisis completo y suele ser base sólida del análisis principal.</li>
+<li><b>Imputación.</b> En dolor crónico es razonable suponer que, al retirarse el paciente, el dolor vuelve a su nivel basal, y el <b>valor basal arrastrado</b> es la imputación simple que la guía admite en este escenario. El último valor arrastrado sería aquí demasiado optimista. La imputación simple estrecha el intervalo de confianza, de modo que se acompaña de imputación múltiple o de modelos mixtos para medidas repetidas.</li>
+<li><b>Análisis de respondedores.</b> Cuando la relevancia clínica se expresa como proporción de pacientes que alcanzan una reducción predefinida del dolor, lo normal es contar como <b>fracaso</b> a quien se retira prematuramente.</li>
+</ul>
+<p>El análisis de sensibilidad se preespecifica con supuestos distintos de los del análisis principal —no basta repetir métodos que comparten supuestos— y el <b>análisis del peor caso</b> marca el extremo: mejor desenlace posible a los faltantes del control y peor a los del brazo experimental.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/EWP/280/96 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación farmacocinética y clínica de las formas de liberación modificada (estudios terapéuticos, su exención y estudios comparativos) · Guía EMA/CHMP/970057/2011 sobre el desarrollo clínico de los medicamentos para el tratamiento del dolor (diseño, comparador, población, escalas, variable principal, respondedores, rescate y duración) · Guías ICH E9 (grupos paralelos, doble simulación, variable principal y variables categorizadas) e ICH E10 (tres brazos y sensibilidad del ensayo) · Puntos a considerar CPMP/EWP/908/99 sobre multiplicidad (análisis de respondedores) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: recogida continuada tras el cese del tratamiento; el valor basal arrastrado en el ensayo de dolor crónico; la imputación simple sesga a la baja el error estándar; el retirado cuenta como fracaso en el análisis de respondedores; análisis del peor caso) y <b>puntos a considerar de la EMA sobre multiplicidad</b> (el análisis de respondedores establece la relevancia clínica una vez lograda la significación, y no rescata un resultado negativo).</div>
+</div>
+<div class="case-head"><h3>Caso 2022 — Lipipex® (hipolipemiante oral, monoterapia)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2022 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Lipipex® (ficticio): nuevo principio activo de síntesis química, inhibidor de la ATP-citrato liasa que reduce el C-LDL, en cápsulas de gelatina blanda, una vez al día, para <b>monoterapia de la hipercolesterolemia primaria</b> (familiar heterocigótica y no familiar).</div>
+<div class="ans"><h4>P6 · Ensayo confirmatorio de Lipipex en monoterapia: diseño, comparador y duración</h4>
+<ul>
+<li><b>Diseño.</b> Aleatorizado, doble ciego, de grupos paralelos, con un periodo de preinclusión dietética obligatorio antes de aleatorizar.</li>
+<li><b>Comparador.</b> Un hipolipemiante aceptado, en la práctica una estatina, elegido por clase farmacológica, tipo de efecto sobre los lípidos e indicación. Los ensayos controlados con placebo en monoterapia ya no son aceptables en grandes grupos de pacientes ni en sujetos de alto riesgo; si se compara dentro de la misma clase, la dosis se ajusta a la potencia relativa.</li>
+<li><b>Objetivo.</b> Superioridad o no inferioridad, con una diferencia clínicamente relevante o un margen justificados. Un diseño de tres brazos con placebo a corto plazo puede ser valioso y acredita la sensibilidad del ensayo.</li>
+<li><b>Duración.</b> Al menos tres meses si el mecanismo de acción es conocido y preferiblemente hasta doce meses en los demás casos, según la titulación y el tiempo hasta la respuesta máxima.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (preinclusión dietética y ensayos confirmatorios en monoterapia) · Guía ICH E9 (aleatorización, enmascaramiento y grupos paralelos) · Guía ICH E10 sobre la elección del grupo control (tres brazos y sensibilidad del ensayo) · Guía EMEA/CPMP/EWP/2158/99 de la Agencia Europea de Medicamentos sobre la elección del margen de no inferioridad.</div></div>
+<div class="ans"><h4>P10 · Comparador activo cuando la indicación se limita a pacientes intolerantes a las estatinas</h4>
+<p>La guía de trastornos lipídicos pide estudiar por separado, o como grupo alternativo preespecificado, a los pacientes intolerantes a las estatinas, con intolerancia documentada por acontecimientos adversos a dos estatinas distintas a las dosis necesarias para alcanzar el objetivo de C-LDL. En esa población:</p>
+<ul>
+<li><b>Comparador.</b> La estatina queda excluida por definición. El control activo es un hipolipemiante aceptado de otra clase, con eficacia establecida en esa población y a la dosis del estudio, elegido por tipo de efecto sobre los lípidos e indicación.</li>
+<li><b>Placebo.</b> Sin una terapia probada que retirar al paciente, un brazo de placebo a corto plazo en un diseño de tres brazos gana valor y acredita la sensibilidad del ensayo.</li>
+<li><b>Objetivo.</b> Sin brazo de placebo, la no inferioridad solo prueba eficacia si se conoce el efecto del comparador frente a placebo en ensayos anteriores, porque de él sale el margen. En los intolerantes a las estatinas ese efecto puede estar poco estudiado. Si no puede estimarse, el ensayo de no inferioridad no demostraría nada y solo sería interpretable la superioridad, frente al comparador o frente a placebo. Por eso son más defendibles un ensayo de superioridad o un diseño de tres brazos, con Lipipex, comparador y placebo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/748108/2013 Rev. 3 de la Agencia Europea de Medicamentos sobre la investigación clínica de los medicamentos para el tratamiento de los trastornos lipídicos (intolerancia a las estatinas y elección del comparador) · Guía ICH E10 sobre la elección del grupo control (control activo, tres brazos y sensibilidad del ensayo) · Guía EMEA/CPMP/EWP/2158/99 sobre la elección del margen de no inferioridad.</div></div>
+<div class="case-head"><h3>Caso 2023 — opoglutida/Rybiko® (agonista de GLP-1, control de peso)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Rybiko® (ficticio), jeringa precargada subcutánea semanal durante al menos 12 meses, para el <b>control de peso</b> como complemento a dieta hipocalórica y aumento de actividad física en adultos con obesidad o sobrepeso; principio activo nuevo (opoglutida), péptido agonista del receptor de GLP-1 producido por ADN recombinante.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio de opoglutida: diseño y datos faltantes</h4>
+<p>La guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos para el control del peso fija los rasgos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Fase III aleatorizado, controlado con placebo y doble ciego, habitualmente en grupos paralelos, con objetivo de superioridad frente a placebo. Puede completarse con un diseño de retirada aleatorizada, que reasigna a quienes reciben el fármaco a continuar o pasar a placebo e informa sobre la duración del efecto.</li>
+<li><b>Población.</b> Adultos en los que al menos una dieta adecuada ha resultado insuficiente, con obesidad, definida por un índice de masa corporal de 30 kg/m² o más, o con un índice menor, por ejemplo de 27 kg/m² o más, si tienen factores de riesgo ligados al peso. El programa incluye muestras relevantes de obesidad de clase II (35 kg/m² o más) y III (40 kg/m² o más) y una proporción relevante de pacientes con factores de riesgo cardiovascular; el efecto en la diabetes de tipo 2 se documenta preferentemente por separado.</li>
+<li><b>Comparador.</b> Placebo, necesario porque el peso puede controlarse solo con dieta, ejercicio y modificación de la conducta: el ensayo demuestra que el fármaco añadido a esas medidas supera a las mismas medidas solas. Antes de aleatorizar, todos los pacientes reciben instrucciones y consejo similares sobre dieta y conducta, reforzados a intervalos frecuentes en los estudios largos. Con la llegada de nuevos fármacos, un control activo puede ser pertinente además del placebo.</li>
+<li><b>Duración.</b> Al menos doce meses en la mayoría de los ensayos confirmatorios, aunque la pérdida de peso suele estabilizarse a los cinco o seis meses, para documentar el efecto sobre el peso y las comorbilidades. Algunos desenlaces, como el retraso de la diabetes de tipo 2, pueden exigir más.</li>
+</ul>
+<p>Los ensayos largos controlados con placebo se asocian a muchos abandonos, que han complicado la evaluación de resultados. El promotor debe minimizarlos incluso cuando se interrumpe el tratamiento aleatorizado, y el análisis de eficacia incluye covariables como el peso basal y considera los fármacos concomitantes que modifican el peso.</p>
+<p><b>Datos faltantes.</b> Un ensayo de doce meses en obesidad reúne tres de los cuatro factores que la guía asocia a más pérdidas: duración larga, indicación con adherencia baja y variable que exige participación activa del paciente. El protocolo declara el método principal, que ha de ser conservador, y los análisis de sensibilidad con supuestos distintos; contar como no respondedor a quien abandona antes de los doce meses es la categorización habitual en esta indicación.</p>
+<div class="fund"><b>Fundamento:</b> Guía EMA/CHMP/311805/2014 Rev. 1 de la Agencia Europea de Medicamentos sobre la evaluación clínica de los medicamentos utilizados en el control del peso (selección de pacientes, estudios confirmatorios, abandonos, covariables y duración) · Guía ICH E9 sobre los principios estadísticos de los ensayos clínicos (diseño de grupos paralelos) · Guía ICH E10 sobre la elección del grupo control (retirada aleatorizada) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: duración, indicación y naturaleza de la variable como factores; método principal conservador y preespecificado; análisis de sensibilidad).</div>
+</div>
+<div class="case-head"><h3>Caso 2024 — Cognebi® (anticuerpo anti-β-amiloide, enfermedad de Alzheimer temprana)</h3><a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a></div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>Cognebi® (ficticio): anticuerpo monoclonal humanizado IgG1 recombinante contra formas solubles y agregadas de β-amiloide, en perfusión intravenosa, para adultos con <b>deterioro cognitivo leve debido a la enfermedad de Alzheimer y enfermedad de Alzheimer en etapa temprana</b>; reduce las placas y aspira a retrasar la progresión.</div>
+<div class="ans"><h4>P5 · Ensayo confirmatorio en alzhéimer: diseño y plan de análisis</h4>
+<p>Cognanemab actúa sobre las placas de beta-amiloide para retrasar la progresión: es un candidato a <b>tratamiento modificador de la enfermedad</b>. La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para el tratamiento de la enfermedad de Alzheimer lo considera tal cuando el tratamiento enlentece el declive de los signos y síntomas clínicos y ese resultado se asocia a un efecto significativo sobre biomarcadores adecuadamente validados. De ahí salen los cuatro elementos del ensayo confirmatorio:</p>
+<ul>
+<li><b>Diseño.</b> Ensayo de fase III aleatorizado, doble ciego, controlado con placebo y de grupos paralelos, con <b>estratificación en la aleatorización</b> por el uso de tratamiento sintomático (inhibidores de la colinesterasa o memantina). Los desenlaces clínicos se miden a intervalos regulares y el enlentecimiento del declive se establece con un análisis basado en un modelo que incorpore varios momentos de medida. El estudio se refuerza con una <b>fase de inicio diferido</b>, que muestre que la diferencia entre quienes empezaron tarde y quienes empezaron pronto se mantiene; la alternativa es el tiempo hasta un acontecimiento de clara importancia clínica, como el paso a demencia. Un comité independiente de monitorización de datos revisa a intervalos la seguridad y la eficacia.</li>
+<li><b>Población.</b> Adultos con deterioro cognitivo leve debido a enfermedad de Alzheimer (fase prodrómica) y con enfermedad de Alzheimer leve, que pueden estudiarse juntos como enfermedad temprana. El diagnóstico sigue criterios reconocidos y la patología amiloide se confirma con biomarcadores (tomografía por emisión de positrones o líquido cefalorraquídeo), cualificados para el enriquecimiento de la población. La estratificación preespecificada se basa en rasgos clínicos, biomarcadores y diagnóstico. La eficacia demostrada en la fase prodrómica difícilmente se extrapola a estadios avanzados, y lo ideal son dos ensayos en dos estadios distintos.</li>
+<li><b>Comparador.</b> Placebo, añadido al tratamiento sintomático de base. Los ensayos controlados con placebo son <b>obligatorios</b> mientras no haya ningún modificador de la enfermedad autorizado, y en la fase prodrómica el placebo es además el comparador de elección porque no hay productos aprobados. El estudio de tres brazos, con control activo y placebo para acreditar la sensibilidad del ensayo, es la opción preferida para los tratamientos sintomáticos y queda fuera de este caso.</li>
+<li><b>Duración.</b> Mínimo de <b>18 meses</b> en enfermedad de Alzheimer leve a moderada y en la fase prodrómica, y en algunos ensayos más, frente a los seis meses tradicionales de los ensayos de tratamientos sintomáticos. Durante todo el ensayo se vigilan por resonancia magnética las anomalías de imagen relacionadas con amiloide (ARIA), y tras la fase doble ciego se mantiene un seguimiento en tratamiento de al menos seis meses.</li>
+</ul>
+<p><b>Plan de análisis.</b></p>
+<ul>
+<li><b>Datos faltantes.</b> La condición se deteriora con el tiempo, de modo que el último valor arrastrado da resultados demasiado optimistas en ambos brazos y, si las retiradas del brazo activo son más tempranas por acontecimientos adversos, sesga a favor del producto en investigación. La guía es explícita: en Alzheimer ese método <b>no se considera apropiado</b>, y encontrar uno adecuado será difícil, con varios análisis de sensibilidad necesarios.</li>
+<li><b>Covariables.</b> El valor basal de la escala cognitiva entra como covariable, y los factores usados para estratificar la aleatorización —estadio de la enfermedad y, cuando se estratifica por él, genotipo de la apolipoproteína E— se llevan al análisis principal. Nada de incluir una covariable por un desequilibrio observado después de abrir el ciego.</li>
+<li><b>Subgrupos.</b> El análisis por estadio o por genotipo es <b>exploratorio</b>, se presenta en gráfico de bosque junto al subgrupo complementario y no se ajusta por multiplicidad; una restricción de la indicación solo procede si aparece heterogeneidad fuerte e inexplicada en una subpoblación importante.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> <i>Guideline on the clinical investigation of medicines for the treatment of Alzheimer's disease</i> (CPMP/EWP/553/95 Rev. 2: selección de la población y papel de los biomarcadores; tratamientos sintomáticos y tratamientos modificadores de la enfermedad, con placebo obligatorio, estratificación, análisis de la pendiente, inicio diferido, tiempo hasta el acontecimiento y duración mínima de 18 meses; evaluación de la seguridad por resonancia magnética) · ICH E8(R1) (estudios confirmatorios o de fase III) · ICH E9 (grupos paralelos, aleatorización estratificada y comité independiente de monitorización de datos) · ICH E10 (placebo cuando no hay tratamiento probado, ensayo de adición y sensibilidad del ensayo) · <i>Guideline on Missing Data in Confirmatory Clinical Trials</i> (EMA/CPMP/EWP/1776/99 Rev. 1: el último valor arrastrado no es apropiado en enfermedades que se deterioran, con la enfermedad de Alzheimer como ejemplo); <i>Guideline on adjustment for baseline covariates in clinical trials</i> (EMA/CHMP/295050/2013) y <i>Guideline on the investigation of subgroups in confirmatory clinical trials</i> (EMA/CHMP/539146/2013).</div>
+<p class="legend">La cadena de decisiones que lleva de estas exigencias al diseño concreto está en el anexo del modelo «Cómo se elige el diseño de un ensayo».</p></div>
+<div class="case-head">
+<h3>Caso 2019 · <i>Etgoatinib</i> (Evaluación clínica y preclínica)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2019/Resolucion_14092020_12031_ETGOA.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Enunciado completo (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Una compañía quiere solicitar la autorización de comercialización de un nuevo medicamento de síntesis química, <b>etgoatinib</b>, de administración oral, para la <b>artritis reumatoide activa de moderada a grave</b>. Es un inhibidor reversible y selectivo de las quinasas Janus (JAK), con preferencia por JAK1 y menor actividad sobre JAK2 y JAK3. Ya hay comercializados otros medicamentos de la misma clase. <b>P3:</b> diseño, variables, comparador y duración de los estudios pivotales según la guía de la EMA.
+</div>
+<div class="ans">
+<h4>P3 · Ensayos pivotales en artritis reumatoide: diseño, variables, comparador y duración</h4>
+<p>La guía de la Agencia Europea de Medicamentos (EMA) sobre la investigación clínica de medicamentos para la artritis reumatoide fija los elementos del programa confirmatorio:</p>
+<ul>
+<li><b>Número y población.</b> Al menos dos ensayos confirmatorios. Para una indicación general de artritis reumatoide de moderada a grave hacen falta datos en pacientes sin tratamiento previo con fármacos antirreumáticos modificadores de la enfermedad (FAME) y en pacientes con respuesta inadecuada a uno o más FAME, porque la población elegida delimita la indicación.</li>
+<li><b>Diseño.</b> Aleatorizado, doble ciego y de grupos paralelos, con placebo o comparador activo y medicación de rescate estandarizada. El placebo se mantiene poco tiempo por razones éticas, de 6 a 12 semanas en pacientes sin tratamiento previo y no más de 3 meses en pacientes con respuesta inadecuada, y después se cambia a tratamiento activo sin romper el ciego. En un ensayo de no inferioridad conviene incluir un brazo placebo para demostrar la sensibilidad del ensayo; si no se incluye, hay que justificarla.</li>
+<li><b>Comparador.</b> En pacientes sin tratamiento previo, el <b>metotrexato</b>, FAME de referencia: superioridad frente a él en monoterapia, o combinación con metotrexato frente a metotrexato con doble simulación. En pacientes con respuesta inadecuada, un comparador activo en al menos uno de los ensayos y el FAME convencional previo como tratamiento de base estable.</li>
+<li><b>Variable principal.</b> Un estado diana medido con un índice compuesto (DAS28-VSG o DAS28-PCR, SDAI o CDAI): la <b>remisión a los 3 a 6 meses</b> en pacientes sin tratamiento previo y la <b>baja actividad a los 3 o 6 meses</b> en pacientes con respuesta inadecuada. Los puntos de corte son DAS28 &lt; 2,6, SDAI ≤ 3,3 y CDAI ≤ 2,8 para la remisión, y DAS28 &lt; 3,2, SDAI ≤ 11 y CDAI ≤ 10 para la baja actividad. En pacientes que han fracasado con varios FAME biológicos de al menos dos clases puede aceptarse como variable principal la respuesta ACR20 en lugar de la baja actividad.</li>
+<li><b>Variables secundarias.</b> Las respuestas ACR20, ACR50 y ACR70; el daño estructural radiológico (puntuación de Sharp-van der Heijde); la función física (HAQ-DI); y la remisión o baja actividad con los otros índices. Como variables de apoyo, la proteína C reactiva, el dolor, la calidad de vida, la fatiga, la ecografía y la resonancia magnética.</li>
+<li><b>Duración.</b> Evaluaciones al inicio y como mínimo a 1, 3 y 6 meses. El mantenimiento de la eficacia se demuestra en un estudio aleatorizado de larga duración, con ciego y control activo durante 12 meses en total, y antes de la autorización debe haber datos de seguridad a 12 meses.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Agencia Europea de Medicamentos, guía sobre la investigación clínica de medicamentos para el tratamiento de la artritis reumatoide, CPMP/EWP/556/95 Rev. 2 (indicaciones, variables principales y secundarias, diseño de los ensayos confirmatorios, poblaciones, mantenimiento de la eficacia y seguridad a largo plazo) · ICH E10 (elección del grupo control).</div>
+</div>
+<div class="case-head">
+<h3>Caso 2025 · Garantías de calidad, seguridad, eficacia y correcta información — HEMO-X, factor de coagulación derivado del plasma</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2025/etgoa.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2025 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+La compañía <b>ETGOA 2025</b> desarrolla <b>HEMO-X</b>, un factor de coagulación para administración intravenosa obtenido de plasma humano, indicado en una deficiencia genética. El caso recorre su desarrollo, autorización y comercialización. Pregunta 1: ensayo de fase III aleatorizado, doble ciego y controlado con placebo.</div>
+<div class="ans"><h4>P1.a · Sesgos que controlan la aleatorización y el enmascaramiento</h4>
+<p>Un <b>sesgo</b> es la tendencia sistemática de cualquier factor del diseño, la realización, el análisis o la evaluación del ensayo a desviar la estimación del efecto del tratamiento de su valor real. Las técnicas de diseño más importantes para evitarlo son el enmascaramiento y la aleatorización, que actúan en momentos distintos: la aleatorización, al asignar los tratamientos; el enmascaramiento, desde la inclusión de los sujetos hasta el análisis.</p>
+<ul>
+<li><b>Aleatorización.</b> Introduce de forma deliberada el azar en la asignación de los tratamientos. Controla dos sesgos:
+<ul>
+<li><b>Selección y asignación.</b> Si quien incluye a los sujetos pudiera prever el tratamiento siguiente, podría decidir quién entra en cada grupo. Junto con el enmascaramiento, la aleatorización evita el sesgo en la selección y asignación de los sujetos que nace de esa previsibilidad.</li>
+<li><b>Confusión.</b> Un factor de confusión se asocia a la vez al tratamiento y al resultado y distorsiona la estimación del efecto; como la frontera entre sesgo y confusión no es nítida, la confusión suele clasificarse como un tipo de sesgo. La aleatorización tiende a repartir de forma parecida entre los grupos los factores pronósticos, conocidos y desconocidos, y así equilibra al inicio los factores de confusión.</li>
+</ul>
+Además, ofrece una base estadística sólida para evaluar cuantitativamente el efecto del tratamiento.</li>
+<li><b>Enmascaramiento.</b> Evita que saber qué tratamiento recibe cada sujeto influya, de forma consciente o inconsciente, en la realización del ensayo y en la interpretación de sus resultados. Controla cuatro sesgos:
+<ul>
+<li><b>Realización.</b> Cuidados o tratamientos concomitantes distintos según el grupo.</li>
+<li><b>Evaluación.</b> Medida de las variables condicionada por saber qué recibió el sujeto.</li>
+<li><b>Notificación.</b> El propio paciente comunica su evolución según el tratamiento que cree recibir.</li>
+<li><b>Análisis.</b> Decisiones sobre las retiradas o la exclusión de datos tomadas a la vista del tratamiento.</li>
+</ul>
+En el doble ciego ni el sujeto ni el personal del investigador o del promotor que trata o evalúa a los sujetos conoce el tratamiento recibido. El objetivo es que nadie lo conozca hasta que hayan pasado todas las ocasiones de sesgo; por eso el ciego se mantiene hasta que los datos están depurados, y la revisión ciega, entre el fin del ensayo y la apertura del ciego, permite cerrar el análisis previsto sin saber qué recibió cada sujeto. El llamado triple ciego, que extiende el enmascaramiento a quien analiza los datos, refuerza esta protección, aunque no es una categoría de la guía.</li>
+</ul>
+<p><b>Validez interna.</b> Las dos técnicas protegen la validez interna: que la diferencia entre HEMO-X y placebo se deba al tratamiento y no a un sesgo. El control con placebo la refuerza, porque los ensayos de equivalencia o no inferioridad frente a un control activo, sin placebo, carecen de una medida implícita de validez interna, a diferencia de los de superioridad.</p>
+<p><b>Validez externa.</b> Es la medida en que los resultados pueden extrapolarse con fiabilidad de los sujetos del ensayo a una población y unos entornos clínicos más amplios. No depende de la aleatorización ni del enmascaramiento, sino de que la población y los centros sean representativos.</p>
+<div class="fund"><b>Fundamento:</b> Guía ICH E9, sobre los principios estadísticos para los ensayos clínicos.</div>
+</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas?</h2>
+<p>Comprobación pregunta a pregunta sobre el modelo verificado (cuerpo de <b>2.995 palabras</b> y anexo de 296, según <code></code>). El anexo cuenta para este control. Las decisiones posibles son <b>cubierta</b>, <b>se añade</b> (con lo que se sustituye) o <b>se descarta</b> (con motivo).</p>
+<table>
+<thead><tr><th>Eje</th><th>Preguntas</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>2022A FV·107 · 2024 MedVet·109 · 2023 MedVet·103</td><td><b>Cubiertas</b>: diseño cruzado (menos sujetos, lavado), ensayos veterinarios comparativos con testigos y campo como única prueba, prueba de provocación en laboratorio.</td></tr>
+<tr><td>①④</td><td>2023 EvalCli·103 · 2024 EvalCli·90 · 2023 EvalCli·93 · 2024 EvalCli·103 · 2022A EvalCli·115</td><td><b>Cubiertas en la armadura</b> (dosis-respuesta con placebo y doble ciego; retirada aleatorizada; grupos paralelos con placebo y rescate; ensayo de varios brazos) y <b>descartado el detalle</b> propio de cada guía de patología (tres dosis en hipertensión, análisis de respondedores en depresión, población heterogénea en dolor, brazos concretos de la combinación antineoplásica). El <b>periodo de preinclusión</b> de 2024 EvalCli·103 no estaba en el modelo: <span class="tag core">SE AÑADE</span> en el anexo, sin consumir techo.</td></tr>
+<tr><td>②</td><td>2022 FV·128 · 2022A FV·96 · 2023 EvalCli·52 · 2022 MedVet·100 · 2024 MedVet·98 · 2022A EvalCli·97 · 2023 FV·116</td><td><b>Cubiertas</b>: error de tipo I y II, α como nivel de significación, potencia, lectura del valor p, tamaño muestral y potencia.</td></tr>
+<tr><td>③</td><td>2024 FV·84 y ·83 · 2022 EvalCli·58 · 2024 FV·97 · 2023 FV·119 · 2022A FV·108 · 2023 EvalCli·57 · 2022 MedVet·102 · 2022A FV·110 · 2022 EvalCli·105 · 2025 Garantías·45 · 2023 EvalCli·58</td><td><b>Cubiertas</b>: técnicas contra el sesgo, ocultación e intención de tratar frente a por protocolo, errores sistemáticos y tamaño muestral, validez interna y externa, objetivo de la aleatorización, ensayos abiertos, conjuntos de análisis.</td></tr>
+<tr><td>③</td><td>2024 EvalCli·57 · 2022A EvalCli·98 · 2023 FV·104 · 2023 FV·105 · 2022 EvalCli·109</td><td><b>Cubiertas por eliminación</b>: el modelo define el sesgo de selección por el modo de elegir a los sujetos y el de información por los errores de medida, y el evaluador ciego; la formulación epidemiológica de la opción correcta (población de estudio frente a población objetivo; validar los instrumentos) es del tema 63.</td></tr>
+<tr><td>③</td><td>2022A FV·111</td><td><b>Se descarta</b>: los errores de clasificación no diferenciales y su dirección son materia de farmacoepidemiología (tema 63).</td></tr>
+<tr><td>④</td><td>2025 Garantías·44 · 2022A EvalCli·103 · 2022 FV·82 · 2023 EvalCli·100 · 2022 EvalCli·87 · 2022A EvalCli·130 · 2022 MedVet·118 · 2023 EvalCli·105</td><td><b>Cubiertas</b>: control negativo veterinario, ensayo controlado con placebo y ensayos de adición, placebo en el bajo nivel de intervención, ética del placebo, superioridad frente a activo; el detalle de la guía de diabetes (2023 EvalCli·105) se descarta como materia del tema 19.</td></tr>
+</tbody>
+</table>
+<p><b>Resultado:</b> 42 preguntas del ámbito; 41 cubiertas (36 de forma directa y 5 por eliminación), 1 añadida al anexo y 1 descartada con motivo. Ninguna prioritaria queda sin decisión.</p>
+<h3>Lagunas detectadas en otros temas (regla del dueño; se reportan, no se corrigen)</h3>
+<div class="gapbox"><h4>Trabajo pendiente en los temas vecinos</h4>
+<ul>
+<li><b>Temas 17, 18, 19 y 63</b>: sin modelo. Sus preguntas quedan registradas en <code></code> bajo el tema 16 con su dueño: 5 del 17 (intención de tratar y por protocolo), 4 del 18 (multiplicidad), 11 del 19 (no inferioridad y margen) y 27 del 63 (sesgos observacionales, metaanálisis, evidencia).</li>
+<li><b>Tema 15</b>: no cubre el ensayo de bajo nivel de intervención (2022 FV·82, que este tema resuelve desde el placebo).</li>
+<li><b>Temas 15 y 20</b>: ninguno enumera las funciones del CEIm que pregunta 2023 Insp·128.</li>
+<li><b>Temas 33 y 56</b> (sin modelo): son los dueños de la evaluación de la eficacia veterinaria y del margen de seguridad (VICH GL43: control negativo, 1X, 3X y 5X; 2022 MedVet·104, 2023 MedVet·96, 2022A MedVet·129) y de los biológicos veterinarios. El 16 fija solo el principio de diseño del anexo II del Reglamento (UE) 2019/6 (ensayo comparativo con testigos, unidad experimental, provocación en laboratorio y confirmación en campo); cuando se escriban, deben enmarcar ese principio en una frase y desarrollar el detalle, no repetirlo.</li>
+<li><b>Tema 35</b>: la histopatología de la dosis repetida en roedores se describe con un criterio (dosis alta y control) distinto del que premia la plantilla de 2022A EvalCli·88 (todos los grupos); conviene revisar la fuente.</li>
+<li><b>Temas 22 y 36</b>: la estabilidad del placebo en el expediente del medicamento en investigación (2022A MedBio·130) no está en ningún modelo.</li>
+</ul></div>
+<div class="src">Reglamento (UE) 2019/6, anexo II; ICH E9, ICH E10 e ICH E8(R1); guía del CVMP de principios estadísticos para ensayos veterinarios; VICH GL9; Declaración de Helsinki (2024); guías de la EMA sobre dolor (EMA/CHMP/970057/2011), trastornos lipídicos (EMA/CHMP/748108/2013 Rev. 3), control de peso (EMA/CHMP/311805/2014) y enfermedad de Alzheimer (CPMP/EWP/553/95 Rev. 2). Claves del primer ejercicio: plantillas definitivas oficiales de cada convocatoria (<code></code>, <code></code>).</div>
+
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script>
+</body>
+</html>

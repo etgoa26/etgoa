@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tema 89 — Esquema Visual (ETGOA)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 130px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+</style>
+</head>
+<body>
+<h1>🩺 Tema 89 — Productos sanitarios: requisitos, competencias y agentes económicos</h1>
+<p class="subtitle">Requisitos para la fabricación, importación y distribución en España · Competencias de las administraciones públicas · Obligaciones de los agentes económicos en la reglamentación española y en los reglamentos europeos</p>
+<div class="flow-bar">
+<span class="flow-step">Marco normativo · 5'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Requisitos ES · 18'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Competencias · 15'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Agentes económicos · 20'</span><span class="flow-arrow">→</span>
+<span class="flow-step">Conclusión · 2'</span>
+</div>
+<style>
+  .access-bar { text-align:center; margin: 0 auto 24px; max-width:1100px; }
+  .access-btn { display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:linear-gradient(135deg,#1565c0,#0d47a1); color:#fff; font-weight:700;
+    font-size:0.82rem; padding:11px 20px; border-radius:24px; box-shadow:0 3px 10px rgba(13,71,161,.28);
+    transition:transform .12s, box-shadow .12s; }
+  .access-btn:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(13,71,161,.38); }
+  .access-btn .ab-ico { font-size:1.05rem; }
+  .access-btn .ab-sub { font-weight:500; font-size:0.72rem; opacity:.85; }
+</style>
+<div class="access-bar">
+<a class="access-btn" href="Informe_EJ1_EJ4_Tema_89.html" rel="noopener" target="_blank">
+<span class="ab-ico">🔍</span>
+<span>Informe EJ1 &amp; EJ4 — qué preguntan y modelo de respuesta
+      <span class="ab-sub"> · análisis de test, casos prácticos y cobertura del modelo</span>
+</span>
+</a>
+</div>
+<div class="grid">
+<div class="card full c-slate">
+<div class="card-header">⚖️ Marco normativo (de mayor a menor rango)</div>
+<div class="card-body">
+<div class="kv"><span class="k">UE — vinculante</span><span class="v"><span class="hl">Reg. (UE) 2017/745 (MDR)</span> · productos sanitarios  |  <span class="hl">Reg. (UE) 2017/746 (IVDR)</span> · diagnóstico in vitro — reglamentos de <b>aplicación directa</b> (no se transponen)</span></div>
+<div class="kv"><span class="k">Desarrollo español</span><span class="v"><span class="hl2">RD 192/2023</span> (productos sanitarios) · <span class="hl2">RD 942/2025</span> (PSDIV) — designan autoridad competente y añaden el control nacional</span></div>
+<div class="kv"><span class="k">Soft law</span><span class="v">Guías <b>MDCG</b> · normas armonizadas (voluntarias) → <span class="hl3">presunción de conformidad</span></span></div>
+<div class="mnem"><b>Idea eje:</b> obligaciones <u>directas</u> del MDR para cada agente + control <u>administrativo nacional</u> del RD 192/2023 (licencia + registros), repartido entre <b>AEMPS / Ministerio / CC.AA.</b></div>
+</div>
+</div>
+<div class="section-divider">I · Requisitos: fabricación, importación y distribución</div>
+<div class="card c-blue">
+<div class="card-header">🏭 Licencia previa de funcionamiento (AEMPS)</div>
+<div class="card-body">
+      Control de la <b>instalación + actividad</b> (base: Ley General de Sanidad), distinto del marcado CE (control del producto).
+      <div class="mnem"><b>La requieren (regla «FIAE-RM»):</b> <b>F</b>abricación · <b>I</b>mportación · <b>A</b>grupación · <b>E</b>sterilización · <b>R</b>eprocesamiento (hospitales) · <b>M</b>aquillaje permanente/tatuaje invasivo · productos sin finalidad médica (Anexo XVI) · fabricación completa para terceros.</div>
+<div class="kv"><span class="k">NO la requieren</span><span class="v"><span class="hl4">laboratorios de control</span> · exportación · representante autorizado · fabricación in-house (solo <b>comunicación</b>) · productos a medida (<b>licencia previa de la CC.AA.</b>)</span></div>
+<div class="kv"><span class="k">«Importación» amplia</span><span class="v">importador MDR <b>y</b> quien hace la <b>importación física</b> en España (aunque no sea importador MDR)</span></div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">📋 Procedimiento y requisitos de la licencia</div>
+<div class="card-body">
+<div class="kv"><span class="k">Resolución</span><span class="v">AEMPS, <span class="hl">3 meses</span> desde entrada en sede electrónica</span></div>
+<div class="kv"><span class="k">Informe / inspección</span><span class="v"><b>Delegaciones del Gobierno</b> (áreas funcionales de sanidad); por urgencia, la propia AEMPS</span></div>
+<div class="kv"><span class="k">Fuera de España</span><span class="v">la inspección puede sustituirse por <b>documentación</b> que avale las actividades</span></div>
+<div class="kv"><span class="k">Validez</span><span class="v"><span class="hl">≤ 5 años</span>, revalidable a petición; toda modificación, autorización previa</span></div>
+<div class="kv"><span class="k">Responsable técnico</span><span class="v">titulación universitaria o CFGS con cualificación adecuada; supervisión directa</span></div>
+<div class="kv"><span class="k">Archivo documental</span><span class="v"><span class="hl3">10 años</span> (gral.) · <span class="hl3">15 años</span> implantables</span></div>
+</div>
+</div>
+<div class="card c-blue">
+<div class="card-header">🏥 In-house y reprocesamiento</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricación in-house</span><span class="v">solo <b>comunicación previa</b> (no licencia); <span class="hl2">prohibida en clase IIb, III e implantables</span>; sin subcontratar ni vender</span></div>
+<div class="kv"><span class="k">In-house PSDIV</span><span class="v">comunicación previa + el laboratorio debe estar <b>acreditado a ISO 15189</b> (RD 942/2025, D.A. 4ª)</span></div>
+<div class="kv"><span class="k">Reprocesamiento un solo uso</span><span class="v"><b>sí exige licencia</b> al hospital reprocesador</span></div>
+<div class="mnem"><b>Excluidos del reprocesamiento:</b> clase I · a medida · <b>implantables</b> · que emitan radiación · citostáticos/radiofármacos · uso en SNC… (lista tasada RD 192/2023)</div>
+<div class="kv"><span class="k">3 figuras</span><span class="v"><b>Fabricante-reprocesador</b>: régimen general, es <b>considerado fabricante</b> y asume sus obligaciones; licencia; comercializa si hace él todos los ciclos. · <b>Hospital reprocesador</b>: solo productos usados/reprocesados en su hospital; <b>no vende a terceros</b>; licencia. · <b>Reprocesador externo</b>: reprocesa a petición de un hospital, establecido en España, <b>incluido en la licencia del hospital</b> (<b>sin licencia propia</b>), no subcontrata.</span></div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏪 Distribución y venta (competencia de la CC.AA.)</div>
+<div class="card-body">
+      El minorista que vende al público <b>también es distribuidor</b>: la cadena de suministro llega hasta la <b>puesta en servicio</b>. El RD 192/2023 los nombra aparte porque <b>gradúa</b> sus deberes.
+      <div class="kv"><span class="k">Distribuidor con almacén</span><span class="v"><b>comunicación previa</b> de inicio a la CC.AA. del domicilio social <b>y</b> a la de cada almacén situado en otra · <b>técnico responsable</b> · registro documentado <b>completo</b> · Registro de comercialización</span></div>
+<div class="kv"><span class="k">Punto de venta al público</span><span class="v">misma comunicación previa · registro documentado <b>reducido</b> · <b>sin</b> técnico responsable · <b>sin</b> Registro de comercialización</span></div>
+<div class="kv"><span class="k">Oficina de farmacia</span><span class="v"><span class="hl2">exenta también de la comunicación previa</span>, salvo que venda productos con <b>adaptación individualizada</b>; en lo demás, régimen del punto de venta al público</span></div>
+<div class="kv"><span class="k">Adaptación individualizada</span><span class="v">óptica · ortopedia · audioprótesis: producto <b>fabricado en serie</b> que se ajusta al usuario. Exige <b>autorización</b> de la CC.AA. (no basta comunicar), con <b>equipamiento</b> para la adaptación y <b>profesional cualificado</b></span></div>
+<div class="kv"><span class="k">Producto a medida</span><span class="v">se fabrica según <b>prescripción escrita</b> para un paciente determinado: es <b>fabricación</b>, con <b>licencia previa de la CC.AA.</b></span></div>
+<div class="mnem"><b>No confundir:</b> <b>adaptación individualizada</b> = venta de producto en serie ajustado al usuario (<b>autorización</b> CC.AA.) ≠ <b>producto a medida</b> = fabricado para un paciente (<b>licencia previa</b> CC.AA.).</div>
+</div>
+</div>
+<div class="section-divider">II · Competencias de las administraciones públicas</div>
+<div class="card c-teal">
+<div class="card-header">🏛️ AEMPS — autoridad competente estatal</div>
+<div class="card-body">
+<span class="hl">Autoridad competente</span> ante MDR e IVDR (sin perjuicio de otras autoridades sanitarias).
+      <ul>
+<li>Decide la <b>calificación y clasificación</b> de productos (la autoridad competente, <b>no</b> el organismo notificado)</li>
+<li>Otorga las <b>licencias previas</b> de funcionamiento</li>
+<li>Gestiona el <b>Registro de comercialización</b> y la vigilancia; participa en <b>Eudamed</b></li>
+</ul>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🏢 Ministerio · Delegaciones · CC.AA.</div>
+<div class="card-body">
+<div class="kv"><span class="k">Ministerio Sanidad</span><span class="v">potestad reglamentaria · <span class="hl2">designa los organismos notificados</span> (NO la AEMPS) y los notifica a la Comisión · sanidad exterior</span></div>
+<div class="kv"><span class="k">Delegaciones Gob.</span><span class="v">(1) informe e inspección de instalaciones sujetas a licencia (a petición de la AEMPS); (2) <b>control en frontera</b>: la AEMPS, vía sus áreas de sanidad, verifica licencia + marcado CE + conformidad y <b>rechaza la mercancía</b> no conforme</span></div>
+<div class="kv"><span class="k">CC.AA.</span><span class="v">vigilancia/inspección de <b>distribución y venta</b>. Régimen dual: distribuidores/vendedores → solo <b>comunicación de inicio</b> a la CC.AA. (no a la AEMPS; oficinas de farmacia exceptuadas) · venta con <b>adaptación individualizada</b> (óptica, ortopedia, audioprótesis) → <b>autorización</b> de la CC.AA. · también autorizan a los fabricantes de productos a medida</span></div>
+</div>
+</div>
+<div class="card c-teal">
+<div class="card-header">🤝 Cooperación entre administraciones</div>
+<div class="card-body">
+<div class="kv"><span class="k">RD 192/2023</span><span class="v">AEMPS y CC.AA. <b>cooperan</b> en registros, control del mercado y vigilancia</span></div>
+</div>
+</div>
+<div class="section-divider">III · Obligaciones de los agentes económicos</div>
+<div class="card full c-purple">
+<div class="card-header">👥 Las 4 figuras (MDR art. 2) y su gradación</div>
+<div class="card-body">
+<table class="via-table">
+<tr><th>Agente</th><th>Definición</th><th>Obligación nuclear</th></tr>
+<tr><td><b>Fabricante</b></td><td>fabrica/renueva o manda fabricar y comercializa con su marca</td><td>responsable principal: SGC, doc. técnica, evaluación clínica, decl. UE, marcado CE, UDI, PRRC</td></tr>
+<tr><td><b>Representante autorizado</b></td><td>establecido en la UE con mandato escrito de fabricante extracomunitario</td><td>obligatorio si el fabricante no está en la UE; responsabilidad <b>solidaria</b> por producto defectuoso</td></tr>
+<tr><td><b>Importador</b></td><td>establecido en la UE, introduce producto de un tercer país</td><td>verificación previa + datos propios en el producto + registro</td></tr>
+<tr><td><b>Distribuidor</b></td><td>cualquier otro de la cadena hasta la puesta en servicio</td><td>diligencia debida + verificación por muestreo + condiciones de almacenamiento</td></tr>
+</table>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🛠️ Fabricante y representante autorizado</div>
+<div class="card-body">
+<div class="kv"><span class="k">Fabricante</span><span class="v">SGC + gestión de riesgos · doc. técnica · evaluación clínica · decl. UE · marcado CE · UDI · vigilancia</span></div>
+<div class="kv"><span class="k">Conservación</span><span class="v">doc. técnica y decl. UE <span class="hl3">10 años</span> · <span class="hl3">15 años</span> implantables</span></div>
+<div class="kv"><span class="k">PRRC</span><span class="v">título univ. (Derecho, Medicina, Farmacia, Ingeniería…) + <span class="hl">1 año</span> exp., o bien <span class="hl">4 años</span> de experiencia</span></div>
+<div class="kv"><span class="k">Rep. autorizado</span><span class="v">obligatorio si fabricante fuera de la UE (<b>único</b>); responde <b>solidariamente</b> de defectos si el fabricante incumple</span></div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">📦 Importador y distribuidor (deber de verificar)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Importador verifica</span><span class="v">marcado CE + decl. UE · fabricante identificado y con representante · etiquetado e instrucciones · UDI</span></div>
+<div class="kv"><span class="k">Importador añade</span><span class="v">su nombre y dirección en producto/embalaje (sin tapar etiqueta) · comprueba el registro en <b>Eudamed</b> y <b>añade sus datos</b></span></div>
+<div class="kv"><span class="k">Distribuidor</span><span class="v"><b>diligencia debida</b>; verifica CE, decl. UE, info del fabricante, UDI (puede usar <b>muestreo</b>); cuida almacenamiento/transporte</span></div>
+<div class="mnem"><b>Cuándo el distribuidor pasa a fabricante:</b> <b>marca</b> propia · cambio de <b>finalidad prevista</b> · <b>modificación</b> que afecte a la conformidad.<br/><b>Traducir</b> la etiqueta y <b>reembalar</b> sin alterar el estado original no lo convierten en fabricante: sigue siendo distribuidor, con <b>identificación de la actividad</b>, sistema de calidad <b>certificado por organismo notificado</b> y aviso al fabricante y a la autoridad competente <span class="hl">veintiocho días</span> antes.</div>
+<div class="mnem"><b>Clave:</b> importador y distribuidor <u>no fabrican</u> pero <u>filtran</u> el mercado; ambos informan al fabricante de incidentes y cooperan en acciones correctivas.</div>
+</div>
+</div>
+<div class="card c-purple">
+<div class="card-header">🗂️ Obligaciones añadidas en España (RD 192/2023)</div>
+<div class="card-body">
+<div class="kv"><span class="k">Comercialización <span class="hl">(registro de la AEMPS)</span></span><span class="v">registro <b>centralizado de la AEMPS</b>; el agente <b>comunica</b> y la Agencia inscribe. Todo agente que comercialice —<b>fabricantes, importadores y distribuidores</b>— salvo a medida; previo a comercializar; incluye: datos del agente · nombre comercial · <b>UDI-DI</b> · etiquetado/IFU · fecha de inicio. Vía <b>RECOPS</b> desde 2026, que exige el producto <b>notificado y visible en Eudamed</b></span></div>
+<div class="kv"><span class="k">Trazabilidad <span class="hl2">(documentación interna del agente)</span></span><span class="v"><b>NO es un registro de la AEMPS</b>: cada agente lo lleva y conserva a disposición de las autoridades. Contenido: nombre, modelo, <b>UDI-DI</b> (conservar UDI en implantables clase III…), nº serie/lote, fecha, <b>quién le suministró</b> y a quién suministró</span></div>
+<div class="kv"><span class="k">Exceptuadas</span><span class="v">oficinas de farmacia y puntos de venta exclusiva al público (datos mínimos)</span></div>
+<div class="kv"><span class="k">Venta a distancia</span><span class="v"><span class="hl2">prohibida</span> por correspondencia/telemática para productos <b>sujetos a prescripción</b>; prohibida la venta ambulante</span></div>
+<div class="mnem"><b>No confundir:</b> Registro de <b>comercialización</b> = registro <b>de la AEMPS</b> (comunicación previa, sin proveedor) ≠ registro de <b>trazabilidad</b> = <b>documentación interna del agente</b> (incluye proveedor y destinatario).</div>
+</div>
+</div>
+<div class="card full c-green">
+<div class="card-header">✅ Conclusión visual</div>
+<div class="card-body">
+<ul>
+<li><b>Requisitos ES:</b> licencia previa de funcionamiento (≤5 años) para fabricación, importación, agrupación, esterilización, reprocesamiento; in-house solo comunicación.</li>
+<li><b>Competencias:</b> AEMPS (autoridad competente, licencias, registros) · Ministerio (organismos notificados) · Delegaciones (informe e inspección) · CC.AA. (distribución/venta, a medida).</li>
+<li><b>Agentes económicos:</b> fabricante (responsable principal) · representante (solidario) · importador y distribuidor (verifican) — MDR + registros del RD 192/2023.</li>
+<li><b>Bisagra:</b> cooperación entre la AEMPS y las CC.AA. en registros, control del mercado y vigilancia.</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="footer">Tema 89 · ETGOA — Especialidad de Garantías · Esquema de repaso para el Tercer Ejercicio (desarrollo escrito ~60 min)</p>
+<script>
+document.querySelectorAll('.quiz-card[data-correct]').forEach(function(card){
+  var correct = card.getAttribute('data-correct');
+  var btns = card.querySelectorAll('.quiz-opts button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function{
+      if(card.classList.contains('answered')) return;
+      card.classList.add('answered');
+      var chosen = b.getAttribute('data-opt');
+      btns.forEach(function(x){
+        x.disabled = true;
+        var o = x.getAttribute('data-opt');
+        if(o === correct) x.classList.add(o===chosen?'correct':'revealed');
+        else if(o === chosen) x.classList.add('wrong');
+      });
+      var r = card.querySelector('.quiz-reset');
+      if(r) r.style.display='inline';
+    });
+  });
+  var reset = card.querySelector('.quiz-reset');
+  if(reset){
+    reset.addEventListener('click', function{
+      card.classList.remove('answered');
+      btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+      reset.style.display='none';
+    });
+  });
+});
+</script>
+</body>
+</html>

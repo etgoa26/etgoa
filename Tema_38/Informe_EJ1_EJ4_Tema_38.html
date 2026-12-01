@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Tema 38 ETGOA — Qué se pregunta en EJ1 y EJ4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00796b; --purple:#6a1b9a;
+  --amber:#b8860b; --rose:#c2185b; --green:#2e7d32; --slate:#455a64;
+  --ink:#1a2230; --muted:#5a6572; --line:#e2e6ec; --bg:#f6f8fb;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 60px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{padding:30px 0 14px;border-bottom:3px solid var(--blue)}
+header.top h1{font-size:1.6rem;margin:0 0 6px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top .subt{font-size:.96rem;color:var(--muted);font-style:italic;max-width:820px}
+header.top .meta{margin-top:10px;font-size:.78rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+h2.sec{font-size:1.22rem;color:var(--blue-d);margin:34px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800}
+h3{font-size:1.02rem;color:var(--slate);margin:20px 0 6px;font-weight:700}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:22px 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.case-head h3{margin:0;border:none}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex-shrink:0;
+  background:#fff;color:var(--rose);border:1.5px solid var(--rose);border-radius:20px;
+  font-size:.76rem;font-weight:700;padding:6px 14px;transition:background .12s,color .12s}
+.pdf-btn:hover{background:var(--rose);color:#fff}
+.pdf-btn .pi{font-size:.92rem}
+h4{font-size:.92rem;color:var(--ink);margin:14px 0 4px;font-weight:700}
+p{margin:6px 0}
+.lead{font-size:.98rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card.b{border-top:4px solid var(--blue)}
+.card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)}
+.card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)}
+.card.g{border-top:4px solid var(--green)}
+.card h4{margin-top:0}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.68rem;font-weight:700;
+  color:#fff;margin:1px 3px 1px 0;vertical-align:middle;letter-spacing:.3px}
+.tag.prior{background:var(--blue)} .tag.sec{background:#6d4c41} .tag.desc{background:#9099a3}
+.tag.core{background:var(--green)} .tag.y2025{background:var(--purple)}
+.tag.gap{background:var(--rose)} .tag.anul{background:#e53935}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.86rem;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;color:var(--blue-d);font-weight:700;font-size:.8rem}
+tr:nth-child(even) td{background:#fafcff}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.hl2{background:#fde7f0;color:var(--rose);padding:0 4px;border-radius:3px;font-weight:600}
+.hl3{background:#e4f5e6;color:var(--green);padding:0 4px;border-radius:3px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+  padding:10px 13px;margin:10px 0;font-size:.88rem}
+.q.gapq{border-left-color:var(--rose)}
+.q .qmeta{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qans{font-size:.85rem;color:var(--green);font-weight:600}
+.q .qcov{font-size:.8rem;color:var(--slate);margin-top:4px}
+.enunciado{background:#eef2f8;border:1px solid #d7deea;border-left:4px solid var(--slate);
+  border-radius:8px;padding:11px 15px;margin:8px 0 12px;font-size:.85rem;color:#2c3644}
+.enunciado .etit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--slate);margin-bottom:4px}
+.enunciado b{color:var(--ink)}
+.ans{background:#f4faf5;border:1px solid #cfe8d4;border-left:4px solid var(--green);
+  border-radius:8px;padding:12px 15px;margin:10px 0}
+.ans h4{color:var(--green);margin-top:0}
+.fund{margin-top:8px;font-size:.82rem;color:var(--slate);border-top:1px dashed #cfe8d4;padding-top:6px}
+.fund b{color:var(--green)}
+.note{background:#fff8e8;border:1px solid #f0e2b8;border-left:4px solid var(--amber);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox{background:#fdeef2;border:1px solid #f2c6d5;border-left:4px solid var(--rose);
+  border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.87rem}
+.gapbox h4{color:var(--rose);margin-top:0}
+.src{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:.8rem;color:var(--slate)}
+.src b{color:var(--ink)}
+ul{margin:6px 0 6px 2px;padding-left:20px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);text-align:center}
+.legend{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+
+.quiz-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quiz-card .quiz-meta{font-size:.72rem;color:#666;margin-bottom:6px}
+.quiz-card .quiz-q{font-weight:600;margin-bottom:10px;line-height:1.45}
+.quiz-card .quiz-opts button{display:block;width:100%;text-align:left;background:#f5f5f5;
+  border:1px solid #ccc;border-radius:5px;padding:7px 10px;margin:4px 0;cursor:pointer;
+  font-size:.88rem;transition:background .15s}
+.quiz-card .quiz-opts button:hover:not(:disabled){background:#e3f2fd}
+.quiz-card .quiz-opts button.correct{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20;font-weight:700}
+.quiz-card .quiz-opts button.wrong{background:#ffcdd2!important;border-color:#c62828;color:#7f0000}
+.quiz-card .quiz-opts button.revealed{background:#c8e6c9!important;border-color:#388e3c;color:#1b5e20}
+.quiz-card .quiz-opts button:disabled{cursor:default}
+.quiz-reset{font-size:.75rem;color:#1565c0;cursor:pointer;margin-top:6px;text-decoration:underline;border:none;background:none;padding:0}
+.quiz-card .qcov{font-size:.8rem;color:var(--slate);margin-top:6px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Tema 38 ETGOA · Qué se pregunta en el 1.<sup>er</sup> y 4.<sup>o</sup> ejercicio</h1>
+<div class="subt">«Fundamentos de los estudios toxicológicos agudos, subcrónicos y crónicos requeridos para la evaluación de los efectos tóxicos de los medicamentos veterinarios. Determinación de parámetros toxicológicos para la evaluación de riesgos sanitarios (NOEL, NOAEL, LOAEL, IDA). Utilización de datos toxicológicos en la evaluación de medicamentos veterinarios.»</div>
+<div class="meta">Informe de análisis EJ1/EJ4 + modelo de respuesta + control de cobertura · Área: Medicamentos Veterinarios · Tema nuevo: informe en dos tiempos</div>
+</header>
+<p class="lead">Este informe hace tres cosas. Primero, reúne <b>las preguntas reales del EJ1</b> (test) que miden el tema como un <b>quiz interactivo que puedes responder haciendo clic</b>, agrupadas por eje y separando el núcleo del ruido. Segundo, analiza el <b>EJ4</b> (caso práctico) e identifica qué sub-preguntas tocan el Tema 38. Tercero, resuelve esas sub-preguntas con modelo de respuesta fundamentado y <b>comprueba si el modelo de examen permite responderlas</b>.</p>
+<div class="note"><p><b>Construcción en dos tiempos.</b> Este informe se ha escrito en dos fases. Las partes <b>1, 2 y 3</b> (mapa de ejes, análisis EJ1 y mapa EJ4) se cerraron <b>antes</b> de redactar el modelo, porque son las que fijan el ámbito y el plan de contenido. Las partes <b>4 y 5</b> (modelo de respuesta EJ4 y control de cobertura) se cierran <b>después</b>, sobre el modelo ya verificado.</p>
+<p><b>Barrido de ámbito declarado.</b> Términos usados sobre los dos corpus: <i>toxicidad aguda, toxicidad subcrónica, toxicidad crónica, toxicidad subaguda, dosis repetida(s), dosis única, NOAEL, NOEL, LOAEL, ingesta diaria admisible, ingesta diaria aceptable, factor de seguridad, factor de incertidumbre, VICH, margen de exposición, margen de seguridad, DL50, dosis letal, órgano diana, dosis-respuesta, toxicocinética, genotoxicidad, carcinogenicidad, tolerancia en la especie, límite máximo de residuos, tiempo de espera, estudios toxicológicos, efectos tóxicos, toxicológico(s)</i>. <b>148 aciertos</b>, clasificados uno a uno en dentro / fuera.</p></div>
+
+<h2 class="sec">1 · Los tres ejes que el tema puede preguntar</h2>
+<p>El título tiene tres apartados; toda pregunta cae en uno de estos ejes (más los conceptos transversales). Sirven de rejilla para clasificar lo que viene después.</p>
+<div class="grid">
+<div class="card b"><h4>① Fundamentos de los estudios toxicológicos</h4>Qué revela cada bloque y por qué se pide. <b>Dosis única</b>: sobredosis aguda en la especie de destino, exposición accidental de personas, selección de dosis (<span class="hl2">no sirve para el NOAEL</span>). <b>Subcrónico (90 días)</b>: <span class="hl">roedor y no roedor</span>, por defecto <span class="hl">rata y perro</span>, identifica órganos diana y prepara el crónico. <b>Crónico</b>: exposición de por vida, <span class="hl">al menos una especie, por defecto la rata</span>. Arquitectura de la <b>VICH GL33</b>: pruebas básicas, adicionales y especiales.</div>
+<div class="card a"><h4>② Determinación de los parámetros (NOEL, NOAEL, LOAEL, IDA)</h4>Definiciones que el tribunal pide literales: <span class="hl">NOAEL</span> dosis más alta sin efectos adversos; <span class="hl">LOAEL</span> dosis más baja con efecto adverso; <span class="hl">NOEL</span> sin efecto de ningún tipo. Punto de partida (<b>NO(A)EL o BMDL</b>) dividido por el <b>factor de incertidumbre</b>: <span class="hl3">100 por defecto</span>, hasta <span class="hl3">1 000</span> en teratogenia, <span class="hl3">10</span> con datos humanos. IDA <b>toxicológica, farmacológica y microbiológica</b>; la global es <span class="hl2">la más baja</span>. <b>ARfD</b> para el riesgo de una sola comida.</div>
+<div class="card p"><h4>③ Utilización de los datos toxicológicos</h4>Dónde vive el dato en el expediente veterinario: <b>parte 3</b> del anexo II, con su orden (farmacología, toxicología, tolerancia, reproducción y teratogenia, genotoxicidad, carcinogenicidad, excepciones, otros requisitos, seguridad para el usuario, riesgo medioambiental). A qué decisiones sirve: <span class="hl">IDA para el consumidor</span>, advertencias para el <span class="hl">usuario</span>, y la consecuencia de no poder fijar IDA: <span class="hl2">la sustancia no es apta</span> para animales productores de alimentos.</div>
+<div class="card g"><h4>Conceptos transversales</h4>El principio de las <b>tres erres</b> y las alternativas validadas; los estudios se hacen con el <b>principio activo</b>, no con el medicamento formulado; vía <b>oral</b> como elección para el consumidor y vía de exposición previsible para el usuario; <b>buenas prácticas de laboratorio</b>; deslinde entre <b>DL<sub>50</sub></b> (clasificación de peligro) y <b>NOAEL</b> (valor de referencia toxicológico).</div>
+</div>
+
+<h2 class="sec">2 · Primer ejercicio (EJ1, test): resuélvelo tú mismo</h2>
+<p>Estas son las preguntas reales que miden el Tema 38, agrupadas por eje. <b>Haz clic en la opción que creas correcta</b>: verde = acierto, rojo = fallo (y se resalta la correcta). Botón <b>↻ Reintentar</b> para repetir. La respuesta sale de la <b>plantilla oficial</b> de cada convocatoria; el año va siempre visible para detectar normativa cambiada después.</p>
+<p class="legend">Calibración: el tema vive en el área de <b>Medicamentos Veterinarios</b>, pero el buscador arrastra masivamente preguntas de <b>Evaluación de Sustancias Químicas</b> (biocidas, fitosanitarios, reglamento de clasificación y etiquetado) y de <b>Evaluación Clínica y Preclínica</b> (carril humano), porque comparten el vocabulario toxicológico. Solo entran aquí las que miden el título; el resto va a la tabla de reparto por tema. Las de <b>2025</b> pesan más.</p>
+<h3>Eje ① · Fundamentos de los estudios toxicológicos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2025 · Garantías · Q65 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span> <span class="tag y2025">2025</span></div>
+<div class="quiz-q">Según la guía VICH GL33 para evaluar la seguridad de los residuos de medicamentos veterinarios de la EMA, el objetivo principal de los estudios toxicológicos realizados para evaluar la seguridad de los residuos de medicamentos veterinarios en alimentos de origen animal es:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Establecer la dosis letal media (LD₅₀) del medicamento en la especie de destino</button>
+<button onclick="qz(this)">B) Identificar el órgano diana del medicamento veterinario tratado</button>
+<button data-correct="1" onclick="qz(this)">C) Determinar un nivel sin efecto adverso observado (NOAEL) que permita establecer la ingesta diaria aceptable (IDA) para el consumidor</button>
+<button onclick="qz(this)">D) Evaluar exclusivamente la toxicidad aguda tras una dosis única</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Es la frase que ordena el tema entero: toda la batería toxicológica existe para llegar a un NOAEL del que se deriva la IDA.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Med. Veterinarios · Q94 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con los estudios de toxicidad por dosis única requeridos para la evaluación de la seguridad de los medicamentos veterinarios, indique cuál de las siguientes respuestas es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Permiten prever los posibles efectos en la especie de destino tras una sobredosis aguda</button>
+<button data-correct="1" onclick="qz(this)">B) Son los estudios habitualmente utilizados para establecer el nivel sin efecto adverso observado (NOAEL)</button>
+<button onclick="qz(this)">C) Se estudiarán las vías de exposición que aporten más información sobre la exposición probable al usuario</button>
+<button onclick="qz(this)">D) Son de utilidad para establecer las dosis convenientes para el estudio de la administración repetida</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las tres utilidades verdaderas están enumeradas literalmente en el anexo II del expediente veterinario. El NOAEL sale de la administración repetida.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q87 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA. En relación con los estudios de toxicidad para la evaluación de la seguridad de los medicamentos veterinarios, las pruebas de toxicidad de dosis repetidas se realizan para definir los siguientes datos:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Efectos tóxicos basados en exposiciones repetidas y/o acumulativas al compuesto y/o sus metabolitos</button>
+<button onclick="qz(this)">B) La incidencia y gravedad del efecto en relación con la dosis y/o la duración de exposición</button>
+<button onclick="qz(this)">C) Un NOAEL</button>
+<button data-correct="1" onclick="qz(this)">D) Efectos tóxicos en la reproducción</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las cuatro finalidades de la dosis repetida están tasadas en la guía general; la reproducción tiene su propio estudio multigeneracional.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q91 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique la respuesta FALSA acerca de los estudios de toxicidad a dosis repetidas (crónicos):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Sirven para definir los efectos tóxicos tras exposiciones a largo plazo de una sustancia y/o sus metabolitos</button>
+<button onclick="qz(this)">B) Sirven para determinar dosis asociadas con la toxicidad y establecer el NOAEL</button>
+<button onclick="qz(this)">C) Si se requiere más de una especie, una debería ser un roedor y la otra no</button>
+<button data-correct="1" onclick="qz(this)">D) Por defecto, la especie de elección en estos estudios es el ratón</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Dos datos memorizables juntos: roedor por defecto la rata, no roedor por defecto el perro.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Ev. Sustancias · Q77 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes NO es un objetivo del método de ensayo para la determinación de la toxicidad crónica (método EU B.30, OCDE TG 452):</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La caracterización de la relación dosis-respuesta</button>
+<button onclick="qz(this)">B) La identificación de los órganos diana</button>
+<button data-correct="1" onclick="qz(this)">C) La búsqueda e identificación de un rango de dosis para la realización de ensayos de toxicidad para la reproducción</button>
+<button onclick="qz(this)">D) La identificación del nivel máximo sin efectos adversos observados (NOAEL)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Viene del carril de sustancias químicas, pero el protocolo del ensayo crónico veterinario es esa misma directriz de ensayo.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q78 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">Según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de medicamentos y productos sanitarios, cuál de las siguientes opciones es FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los medicamentos veterinarios serán objeto de estudios toxicológicos y clínicos que permitan garantizar su seguridad en condiciones normales de uso</button>
+<button onclick="qz(this)">B) Los estudios de seguridad comprenderán ensayos de toxicidad aguda y crónica</button>
+<button onclick="qz(this)">C) La eficacia deberá establecerse para cada especie e indicaciones para las que vayan a estar destinados</button>
+<button data-correct="1" onclick="qz(this)">D) La Agencia Española de Medicamentos y Productos Sanitarios autorizará un medicamento veterinario únicamente si alcanza los requisitos mínimos de calidad, seguridad e información correcta y precisa</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Pregunta sobre norma desplazada: el régimen veterinario vive hoy en el reglamento europeo de medicamentos veterinarios y en su real decreto de desarrollo. Se conserva por el enunciado de las opciones A y B, que siguen siendo el fundamento vigente.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q66 <span class="tag core">EJE ①</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">De acuerdo a las garantías de seguridad exigibles a los medicamentos veterinarios fabricados industrialmente según el Real Decreto Legislativo 1/2015, de 24 de julio, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) El medicamento veterinario deberá tener perfectamente establecida su composición cualitativa y cuantitativa</button>
+<button onclick="qz(this)">B) Serán objeto de estudios para cada una de las especies e indicaciones para las que estén destinados mediante la previa realización de estudios preclínicos</button>
+<button onclick="qz(this)">C) Serán objeto de estudios que únicamente comprendan estudios de toxicidad aguda y crónica</button>
+<button data-correct="1" onclick="qz(this)">D) Serán objeto de estudios, en los que se tendrá en cuenta, las repercusiones sobre las personas que los manejan</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La plantilla oficial da como válida la repercusión sobre quien maneja el medicamento: el dato toxicológico veterinario tiene un destinatario humano además del consumidor.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q97 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción VERDADERA respecto a la realización de los estudios de carcinogenicidad de medicamentos veterinarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) La duración del estudio es la misma en la rata y en el ratón</button>
+<button data-correct="1" onclick="qz(this)">B) Una respuesta positiva en cualquiera de las 2 especies evaluadas se considerará indicativa de potencial carcinogénico</button>
+<button onclick="qz(this)">C) Se utilizarán 50 animales por grupo de dosis, así como para el grupo control</button>
+<button onclick="qz(this)">D) No es aceptable realizar un estudio combinado de carcinogenicidad y toxicidad crónica</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2019 · Med. Veterinarios · Q96 <span class="tag core">EJE ①</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale la opción FALSA en relación con la evaluación de los efectos tóxicos en la reproducción en el caso de medicamentos destinados a animales de producción:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Los estudios serán multigeneración</button>
+<button onclick="qz(this)">B) Se utilizarán como mínimo 3 dosis distintas</button>
+<button onclick="qz(this)">C) La dosis máxima se seleccionará de manera que haga aparecer los efectos nocivos</button>
+<button data-correct="1" onclick="qz(this)">D) La dosis mínima será aquella que provoque efectos tóxicos mínimos</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+</div>
+<h3>Eje ② · Determinación de los parámetros toxicológicos</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Ev. Sustancias · Q90 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Conforme a la siguiente definición, «nivel de dosis más alto en el que no hay aumentos estadísticamente significativos en la frecuencia o severidad de los efectos toxicológicamente relevantes que se observan entre la población expuesta y sus controles apropiados», ¿a qué parámetro toxicológico nos estamos refiriendo?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) NOEL</button>
+<button data-correct="1" onclick="qz(this)">B) NOAEL</button>
+<button onclick="qz(this)">C) LOAEL</button>
+<button onclick="qz(this)">D) DNEL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La palabra que decide es «adverso»: el NOEL no admite efecto alguno, el NOAEL admite los que no son adversos.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Ev. Sustancias · Q86 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Qué parámetro toxicológico se corresponde con la definición «mayor concentración o cantidad de una sustancia en la que no se producen efectos adversos detectables en una población expuesta»:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) LOAEL</button>
+<button onclick="qz(this)">B) NOEL</button>
+<button onclick="qz(this)">C) DNEL</button>
+<button data-correct="1" onclick="qz(this)">D) NOAEL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Misma definición, distinto orden de opciones: dos convocatorias seguidas la han preguntado.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q98 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Indique cuál de las siguientes opciones se corresponde con la dosis de una sustancia que no causa efectos adversos detectables en un organismo en el contexto de un estudio de seguridad:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) NOEL</button>
+<button data-correct="1" onclick="qz(this)">B) NOAEL</button>
+<button onclick="qz(this)">C) LOEL</button>
+<button onclick="qz(this)">D) LOAEL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La misma definición, ahora en el área veterinaria. Las cuatro siglas de la familia se piden juntas.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Ev. Sustancias · Q89 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">En relación con la determinación de parámetros toxicológicos para la evaluación de riesgos para la salud humana de sustancias químicas, cuál de las siguientes definiciones se corresponde con un LOAEL:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) Dosis más baja a la que se observó un efecto tóxico o adverso</button>
+<button onclick="qz(this)">B) Dosis más baja a la que no se observó ningún efecto tóxico o adverso</button>
+<button onclick="qz(this)">C) Dosis más alta a la que se observó un efecto adverso</button>
+<button onclick="qz(this)">D) Dosis más alta a la que no se observó ningún efecto tóxico o adverso</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Las cuatro opciones combinan «más alta / más baja» con «se observó / no se observó»: conviene fijar que el LOAEL es el escalón inmediatamente superior al NOAEL.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Prod. Sanitarios · Q102 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">El NOAEL es:</div>
+<div class="quiz-opts">
+<button data-correct="1" onclick="qz(this)">A) La dosis más alta de un ingrediente en la que no se producen efectos adversos detectables</button>
+<button onclick="qz(this)">B) La dosis mínima de un ingrediente en la que se observan efectos adversos</button>
+<button onclick="qz(this)">C) La dosis de exposición sistémica</button>
+<button onclick="qz(this)">D) La dosis de un ingrediente sin efecto</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Cae desde el área de productos sanitarios y también figura en el informe del tema 35: la definición se pregunta desde cualquier área.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Med. Veterinarios · Q90 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes valores toxicológicos de referencia (TRV) NO es un valor aceptable para el cálculo del margen de exposición (MOE) en una evaluación del riesgo para el usuario:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Nivel sin efecto adverso observado (NOAEL)</button>
+<button data-correct="1" onclick="qz(this)">B) Dosis letal 50 (DL50)</button>
+<button onclick="qz(this)">C) Nivel sin efecto observado (NOEL)</button>
+<button onclick="qz(this)">D) Nivel más bajo con efectos adversos observado (LOAEL)</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Deslinde nuclear: la dosis letal media clasifica el peligro agudo, no sirve como valor de referencia para caracterizar el riesgo.</div>
+</div>
+
+<div class="quiz-card">
+<div class="quiz-meta">2023 · Ev. Sustancias · Q83 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Cuál de los siguientes parámetros toxicológicos se utilizan para el cálculo de la Ingesta Diaria Admisible (IDA), utilizado como límite de seguridad toxicológica en la evaluación del riesgo de productos fitosanitarios:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) DNEL y NOAEL</button>
+<button data-correct="1" onclick="qz(this)">B) NOAEL y LOAEL</button>
+<button onclick="qz(this)">C) DMEL y NOAEL</button>
+<button onclick="qz(this)">D) DNEL y DMEL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">El LOAEL entra como punto de partida cuando no hay dosis sin efecto adverso, con un factor de incertidumbre adicional.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022 · Ev. Sustancias · Q120 <span class="tag core">EJE ②</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Señale cuál de los siguientes parámetros toxicológicos se utiliza para la evaluación del riesgo del consumidor:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) AAOEL</button>
+<button data-correct="1" onclick="qz(this)">B) IDA</button>
+<button onclick="qz(this)">C) NOAEL</button>
+<button onclick="qz(this)">D) LOAEL</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Reparto de destinatarios: la ingesta diaria admisible mira al consumidor; los niveles de exposición del operador miran al usuario.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Inspección · Q69 <span class="tag core">EJE ②</span> <span class="tag sec">SECUNDARIA</span></div>
+<div class="quiz-q">En relación a la determinación de la Exposición Diaria Permitida (PDE), señale la opción FALSA:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Es necesario la identificación de los efectos críticos en el individuo expuesto</button>
+<button onclick="qz(this)">B) Es necesario el uso de varios factores de ajuste para tener en cuenta diversas incertidumbres</button>
+<button onclick="qz(this)">C) Es necesario la determinación de la dosis sin efecto adverso observado (NOAEL)</button>
+<button data-correct="1" onclick="qz(this)">D) Es necesario la identificación de los factores asociados a los métodos de fabricación</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Frontera: la exposición diaria permitida se usa en instalaciones compartidas de fabricación, pero su aritmética es la misma —punto de partida dividido por factores de incertidumbre— que la de la ingesta diaria admisible.</div>
+</div>
+<h3>Eje ③ · Utilización de los datos toxicológicos en la evaluación</h3>
+<div class="quiz-card">
+<div class="quiz-meta">2024 · Med. Veterinarios · Q90 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">De acuerdo con el Reglamento Delegado (UE) 2021/805 de la Comisión, de 8 de marzo de 2021, por el que se modifica el anexo II del Reglamento (UE) 2019/6, NO forma parte de la documentación relativa a la seguridad (pruebas de seguridad y residuos) a aportar en el expediente de solicitud de autorización de un medicamento veterinario no biológico el:</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Estudio de la teratogenicidad</button>
+<button onclick="qz(this)">B) Estudio de los efectos en la reproducción</button>
+<button onclick="qz(this)">C) Estudio de carcinogenicidad</button>
+<button data-correct="1" onclick="qz(this)">D) Ensayo clínico</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">Saber de memoria el orden de la parte 3 del expediente resuelve esta pregunta y la sub-pregunta del caso práctico de 2024.</div>
+</div>
+<div class="quiz-card">
+<div class="quiz-meta">2022A · Med. Veterinarios · Q97 <span class="tag core">EJE ③</span> <span class="tag prior">PRIORITARIA</span></div>
+<div class="quiz-q">Con respecto a la seguridad para las personas del uso de los medicamentos veterinarios, ¿cuál de los siguientes estudios NO es relevante?</div>
+<div class="quiz-opts">
+<button onclick="qz(this)">A) Toxicidad por dosis única</button>
+<button onclick="qz(this)">B) Carcinogenicidad</button>
+<button data-correct="1" onclick="qz(this)">C) Tolerancia</button>
+<button onclick="qz(this)">D) Teratogenicidad</button>
+</div>
+<button class="quiz-reset" onclick="qzr(this)">↻ Reintentar</button>
+<div class="qcov">La tolerancia mide la seguridad del animal tratado, no la de las personas. Es el deslinde con el tema 33.</div>
+</div>
+<h3>Tabla de reparto por tema · preguntas descartadas del ámbito</h3>
+<p>Del barrido salieron 148 aciertos. Los que caen bajo otro título se listan aquí <b>con el número de ese tema</b> y con el veredicto de si aquel modelo los cubre (regla del dueño).</p>
+<table>
+<thead><tr><th>Tema dueño</th><th>Preguntas descartadas</th><th>Motivo del deslinde</th><th>¿Lo cubre aquel modelo?</th></tr></thead>
+<tbody>
+<tr><td><b>35</b> — toxicidad a dosis única y repetida de medicamentos de uso humano</td><td>2022·EvalCli·113 · 2022A·EvalCli·88 · 2022A·EvalCli·91 · 2023·EvalCli·111 · 2023·EvalCli·112 · 2023·EvalCli·117 · 2024·EvalCli·117 · 2024·EvalCli·97 · 2025·Garantías·63</td><td>Carril humano: diseño, duración por tabla, especies y primera dosis en humanos. El tema 38 desarrolla el carril veterinario, cuya arquitectura es distinta.</td><td>Sí. El informe del tema 35 ya recoge ocho de ellas; <b>2023·EvalCli·111</b> y <b></b> no figuran allí <span class="tag gap">LAGUNA</span></td></tr>
+<tr><td><b>36</b> — genotoxicidad y carcinogenicidad de medicamentos de uso humano</td><td>2022·EvalCli·130 · 2022A·EvalCli·90 · 2023·EvalCli·113 · 2023·EvalCli·114 · 2023·EvalCli·119 · 2024·EvalCli·118 · 2024·EvalCli·119 · 2023·MedBio·126 · 2023·Quim·68 · 2022A·Insp·104</td><td>Baterías de genotoxicidad y bioensayos de carcinogenicidad del carril humano. El tema 38 desarrolla las guías veterinarias equivalentes.</td><td>Pendiente de comprobar en aquel encargo</td></tr>
+<tr><td><b>33</b> — evaluación de la eficacia y margen de seguridad en la especie de destino</td><td>2022·MedVet·104 · 2022A·MedVet·129 · 2023·MedVet·95 · 2023·MedVet·96 · 2024·MedVet·102 · 2024·MedVet·103 · 2025·Garantías·61</td><td>Tolerancia y margen de seguridad en el animal tratado. Es la seguridad del destinatario del tratamiento, no la del consumidor ni la del usuario.</td><td>Sí, el modelo del tema 33 lo desarrolla en sus apartados segundo y tercero</td></tr>
+<tr><td><b>39</b> — fijación de los límites máximos de residuos y clasificación de las sustancias</td><td>2022·MedVet·95 · 2022A·MedVet·99 · 2023·MedVet·88 · 2024·MedVet·92 <span class="tag anul">ANULADA</span></td><td>Procedimiento europeo de fijación del límite máximo de residuos y clasificación de la sustancia. El tema 38 llega hasta la ingesta diaria admisible; el reparto de esa ingesta entre tejidos es del tema 39.</td><td><b>No hay modelo del tema 39</b> <span class="tag gap">LAGUNA</span></td></tr>
+<tr><td><b>40</b> — seguridad para el consumidor: depleción de residuos y tiempos de espera</td><td>2022·MedVet·93 · 2022·MedVet·96 · 2022A·MedVet·82 · 2022A·MedVet·100 · 2022A·MedVet·103 · 2023·MedVet·74 · 2023·MedVet·92 · 2024·MedVet·93 · 2024·MedVet·96 · 2025·Garantías·66</td><td>Estudios de eliminación de residuos y fijación del tiempo de espera. Empiezan donde acaba el dato toxicológico.</td><td><b>No hay modelo del tema 40</b> <span class="tag gap">LAGUNA</span></td></tr>
+<tr><td><b>41</b> — riesgo para los usuarios de los medicamentos veterinarios no biológicos</td><td>2025·Garantías·67</td><td>Caracterización del riesgo del usuario y medidas de gestión. El tema 38 aporta el dato de partida (nivel sin efecto adverso observado y vía de exposición estudiada), no el procedimiento de evaluación.</td><td><b>No hay modelo del tema 41</b> <span class="tag gap">LAGUNA</span></td></tr>
+<tr><td><b>42</b> — riesgo medioambiental</td><td>2022·EvalCli·120 · 2023·MedVet·91</td><td>Fases y niveles de la evaluación medioambiental.</td><td>Sí, el modelo del tema 42 lo cubre</td></tr>
+<tr><td><b>34</b> — farmacología de la seguridad, inmunotoxicidad y fotoseguridad</td><td>2024·EvalCli·116</td><td>Parámetros de inmunotoxicidad en estudios preclínicos humanos.</td><td>Sí</td></tr>
+<tr><td><b>97</b> y <b>98</b> — sustancias y mezclas químicas peligrosas; biocidas</td><td>2022·EvalSust·104 · 2023·EvalSust·87 · 2023·EvalSust·89 · 2024·EvalSust·90 · 2022A·EvalSust·63 · 2022A·EvalSust·80 · 2022A·EvalSust·128 · 2023·EvalSust·58 · 2023·EvalSust·71 · 2023·EvalSust·72 · 2023·EvalSust·76 · 2024·EvalSust·63 · 2024·EvalSust·73 · 2024·EvalSust·75 · 2024·EvalSust·78 · 2024·EvalSust·81 · 2024·EvalSust·92 · 2024·EvalSust·127 · 2024·Quim·98</td><td>Clasificación y etiquetado de peligro y autorización de biocidas. Comparten vocabulario toxicológico con el tema 38, pero su decisión regulatoria es otra.</td><td>Sí, hay modelo de los temas 97 y 98</td></tr>
+<tr><td><b>Fuera del temario ETGOA vigente</b></td><td>2022·EvalSust·90 · 2022·EvalSust·95 · 2022·EvalSust·102 · 2022·EvalSust·112 · 2022·EvalSust·113 · 2022·EvalSust·115 · 2022·EvalSust·117 · 2022·EvalSust·118 · 2022A·EvalSust·79 · 2022A·EvalSust·82 · 2022A·EvalSust·85 · 2022A·EvalSust·86 · 2022A·EvalSust·87 · 2022A·EvalSust·99 · 2022A·EvalSust·109 · 2022A·EvalSust·111 · 2022A·EvalSust·117 · 2023·EvalSust·67 · 2023·EvalSust·70 · 2023·EvalSust·77 · 2023·EvalSust·81 · 2023·EvalSust·114 · 2023·EvalSust·115 · 2023·EvalSust·128 · 2024·EvalSust·72 · 2024·EvalSust·80 · 2024·EvalSust·84 · 2024·EvalSust·102 · 2024·EvalSust·116 · 2024·EvalSust·128 · 2022·Insp·105 · 2022A·Insp·90 · 2023·Insp·75 · 2023·Insp·85 · 2023·Insp·94 · 2022A·EvalCli·76 · 2022A·EvalCli·82 · 2022A·EvalCli·93 · 2022A·EvalCli·99 · 2022A·EvalCli·106 · 2022A·EvalCli·117 · 2022·EvalCli·86 · 2022·EvalCli·118 · 2023·EvalCli·87 · 2023·EvalCli·103 · 2024·EvalCli·87 · 2022·Quim·69 · 2024·Quim·85 · 2022·ProdSan·107 · 2022A·ProdSan·59 · 2022A·ProdSan·103 · 2022·MedVet·87 · 2022A·MedVet·92 · 2023·MedVet·58 · 2023·MedVet·89 · 2023·MedVet·97 · 2023·MedVet·104 · 2024·MedVet·63 · 2024·MedVet·86 · 2024·MedVet·87 · 2024·MedVet·110 · 2025·Garantías·49 · 2024·FV·63</td><td>Ruido del filtro: productos fitosanitarios (área amputada, recorte muy alto), bioequivalencia, validación analítica, cosméticos, productos sanitarios, farmacovigilancia y formas de liberación modificada. Entran por las palabras «dosis única», «dosis-respuesta», «tiempo de espera», «toxicológico» o «margen de seguridad» sin medir el título.</td><td>No procede</td></tr>
+</tbody>
+</table>
+<p class="legend">Dos preguntas del carril químico sí entran en el quiz porque miden contenido nuclear del título: <b>2022·EvalSust·89</b> (definición de LOAEL) y <b>2022A·EvalSust·77</b> (objetivos del ensayo de toxicidad crónica). Lo mismo vale para <b>2022A·EvalSust·90</b>, <b>2024·EvalSust·86</b>, <b>2023·EvalSust·83</b> y <b>2022·EvalSust·120</b>, que definen los parámetros que el título nombra.</p>
+
+<h2 class="sec">3 · Cuarto ejercicio (EJ4, caso práctico): cómo aparece el tema</h2>
+<p>El EJ4 del área de <b>Medicamentos Veterinarios</b> es un <b>caso integrado</b> sobre uno o dos medicamentos ficticios: procedimiento de autorización, clase de solicitud, expediente, farmacovigilancia y medidas de oficio. El Tema 38 <b>no ocupa el caso entero</b>: entra cuando el tribunal pregunta por la <b>parte 3 del expediente</b> —qué documentación de seguridad hay que aportar y en qué orden— o por qué estudios puede ahorrarse un genérico.</p>
+<table>
+<thead><tr><th>Año · medicamentos del caso</th><th>Sub-preguntas que tocan el Tema 38</th><th>Eje</th></tr></thead>
+<tbody>
+<tr><td><b>2022</b> · SYNTRAMINK D y SYNTRALEUTIN (inmunológicos, perros y hurones)</td><td>Ninguna. Las diez sub-preguntas son de procedimiento, clase de solicitud, mercados limitados, circunstancias excepcionales, protección de datos, modificaciones, prescripción excepcional, farmacovigilancia y medidas de oficio.</td><td>—</td></tr>
+<tr><td><b>2022A</b> · medicamento inyectable con reacciones en el punto de inyección</td><td>Ninguna. Calidad, prescripción excepcional, farmacovigilancia, modificaciones y comités de apoyo.</td><td>—</td></tr>
+<tr><td><b>2023</b> · INTESTIVET (tetraciclina inyectable, ovino de carne) y FAGIVET (fagos, bovino)</td><td><b>P4</b> — «demostrada la bioequivalencia, y en relación a los estudios de seguridad en la parte 3 del expediente, ¿qué documentación sería necesaria aportar?». Es la sub-pregunta que resuelve el tema: qué se hereda del medicamento de referencia y qué no. <b>P7</b> toca de refilón el orden de las partes del expediente de un medicamento biológico.</td><td>③ (y ①)</td></tr>
+<tr><td><b>2024</b> · X-CELL (terapia celular, perros) y genérico de premezcla de oxitetraciclina</td><td><b>P4</b> — completar los huecos de la tabla resumen del expediente. En la columna de <b>seguridad</b>, el hueco viene justo después de carcinogenicidad: hay que nombrar los apartados que faltan de la parte 3. <b>P6</b> (alternativas al estudio de bioequivalencia) roza el eje ③ por el lado de qué estudios se exigen a un genérico.</td><td>③</td></tr>
+</tbody>
+</table>
+<p class="legend">Las sub-preguntas de tiempo de espera en leche por uso excepcional (2023·P8) y de ecotoxicidad del genérico (2024·P8) pertenecen a los temas 40 y 42; se listan pero no se resuelven aquí.</p>
+
+<h2 class="sec">4 · Modelo de respuesta a las sub-preguntas EJ4 del tema</h2>
+<p>Respuestas fundamentadas en el modelo verificado del tema y en las fuentes locales. Cada respuesta cita, al pie, la norma o guía habilitante.</p>
+<div class="case-head">
+<h3>Caso 2023 — INTESTIVET (tetraciclina inyectable, ovino de carne)</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2023 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+Un laboratorio solicita la autorización de <b>INTESTIVET solución inyectable</b>, de <b>tetraciclina</b>, para el control de infecciones bacterianas gastrointestinales en <b>ovino de carne</b>, por vía <b>intramuscular</b>. Toma como referencia otro medicamento autorizado en la Unión en <b>octubre de 2004</b>, que es una <b>solución oral</b> con la misma composición, para la misma indicación y la misma especie de destino. <b>P4:</b> demostrada la bioequivalencia, y en relación con los estudios de seguridad de la <b>parte 3</b> del expediente, ¿qué documentación sería necesaria aportar?</div>
+<div class="ans"><h4>P4 · Documentación de seguridad y residuos de INTESTIVET en la parte 3 del expediente</h4>
+<p>INTESTIVET cambia la forma farmacéutica y la vía de administración respecto del medicamento de referencia, así que su solicitud es la de un <b>medicamento veterinario híbrido</b>. En la parte 3 puede apoyarse en parte en los estudios de seguridad y residuos del medicamento de referencia y en parte en datos nuevos, según el apartado IV.2.2 del anexo II del Reglamento (UE) 2019/6. La parte 3 se divide en las pruebas de seguridad (sección 3A) y el estudio de los residuos (sección 3B):</p>
+<ul>
+<li><b>Toxicología del principio activo (3A3).</b> Se toma del medicamento de referencia. La tetraciclina figura en el cuadro 1 del Reglamento (UE) 37/2010 como sustancia permitida en todas las especies destinadas a la producción de alimentos, con residuo marcador «suma de medicamento base y su 4-epímero» y límites máximos de residuos de 100 µg/kg en músculo, 300 en hígado, 600 en riñón, 100 en leche y 200 en huevos. Basta declarar la situación de esos límites en la especie de destino en la sección 3B2 (eliminación de los residuos, metabolismo y cinética), sin solicitar nuevos límites.</li>
+<li><b>Seguridad para el usuario (3A5).</b> Evaluación propia, que el anexo II cita expresamente entre los datos nuevos de un híbrido. La vía intramuscular añade la autoinyección accidental, uno de los accidentes previsibles que la evaluación considera. La composición es la misma, de modo que los datos de peligro pueden tomarse del expediente de referencia; cambia la exposición, y con ella las advertencias para quien administre el medicamento.</li>
+<li><b>Estudio de residuos (3B).</b> Con sus tres apartados: identificación del medicamento (3B1), eliminación de los residuos (3B2) y método analítico validado (3B3). La bioequivalencia frente a una solución oral no describe la depleción en el punto de inyección, por lo que hace falta un estudio de depleción del residuo marcador en ovino por vía intramuscular, con un mínimo de dieciséis animales, cuatro en cada uno de cuatro tiempos de sacrificio. El músculo del punto de inyección se compara con el límite del músculo o con el valor de referencia para residuos en el lugar de la inyección, y con todo ello se justifica el tiempo de espera propuesto.</li>
+<li><b>Evaluación del riesgo medioambiental (3A6).</b> El medicamento de referencia se autorizó en octubre de 2004, antes del 1 de octubre de 2005, por lo que la autoridad competente o la Agencia pueden exigirla.</li>
+<li><b>Resistencia (3A4.3).</b> Hay que aportarla. La tetraciclina es un antibacteriano y el ovino de carne es especie productora de alimentos, supuesto en el que la sección 3A4.3 exige una evaluación del riesgo de resistencia para las personas. Esa evaluación aborda:
+<ul>
+<li>la identificación de bacterias resistentes o determinantes de resistencia, zoonóticas o comensales, vinculados a enfermedades humanas y seleccionados por el uso del medicamento;</li>
+<li>la probabilidad de que esos peligros se liberen desde el animal tratado;</li>
+<li>la probabilidad de exposición de las personas por vía alimentaria o contacto directo, y sus consecuencias para la salud.</li>
+</ul>
+Puede apoyarse en los datos del medicamento de referencia, justificando su pertinencia para el producto nuevo.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre medicamentos veterinarios (medicamentos genéricos e híbridos; datos medioambientales cuando el medicamento de referencia se autorizó antes del 1 de octubre de 2005) · Reglamento Delegado (UE) 2021/805, que modifica el anexo II del Reglamento (UE) 2019/6 (solicitudes de medicamentos híbridos; seguridad para el usuario y pruebas de residuos de la parte 3) · Reglamento (UE) 37/2010, sobre las sustancias farmacológicamente activas y su clasificación por lo que se refiere a los límites máximos de residuos (tetraciclina) · Reglamento de Ejecución (UE) 2018/782, sobre los principios metodológicos de la evaluación del riesgo de los límites máximos de residuos (valor de referencia del lugar de la inyección) · Directrices VICH GL48 y GL49 (depleción del residuo marcador y validación del método) · Guía EMA/CVMP/SWP/735325/2012 Rev. 2 sobre la determinación de los tiempos de espera en tejidos comestibles (residuos del lugar de inyección) · Guía EMA/CVMP/543/03-Rev.1 sobre la seguridad del usuario de los medicamentos veterinarios farmacológicos (accidentes previsibles).</div></div>
+<div class="case-head">
+<h3>Caso 2024 — X-CELL (terapia celular, perros): la tabla del expediente</h3>
+<a class="pdf-btn" href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank"><span class="pi">📄</span> Abrir caso EJ4 2024 (PDF)</a>
+</div>
+<div class="enunciado"><div class="etit">Enunciado (extracto)</div>
+<b>X-CELL</b> es un medicamento innovador de <b>terapia celular</b> para medicina regenerativa, indicado en la regeneración de ligamentos en <b>perros</b>, con un principio activo no incluido en ningún medicamento veterinario autorizado. <b>P4:</b> el laboratorio presenta una tabla resumen con los apartados de las partes de calidad, seguridad y eficacia de su expediente; hay que indicar qué información relevante falta en los huecos marcados.</div>
+<div class="ans"><h4>P4 · Huecos de la tabla del expediente de X-CELL</h4>
+<p>X-CELL es un <b>medicamento veterinario biológico no inmunológico</b>. Como producto de terapia celular concebido para medicina regenerativa es también un medicamento veterinario para nuevas terapias, y estos siguen la sección del anexo II que corresponde a su clasificación. El expediente se ajusta por eso a la sección IIIa del anexo II del Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, en la redacción del Reglamento Delegado (UE) 2021/805, cuya numeración es la que emplea la tabla; la sección IIIb queda reservada a los inmunológicos. Los tres huecos son apartados que la tabla salta dentro de esa secuencia:</p>
+<ul>
+<li><b>Calidad, tras «Impurezas».</b> Falta IIIa.2B, descripción del método de fabricación: fabricantes y lugares de fabricación, fases sucesivas con diagrama de flujo, controles en proceso con sus criterios de aceptación y validación del proceso con tres lotes consecutivos.</li>
+<li><b>Seguridad, tras «Carcinogenicidad».</b> Faltan los apartados que cierran las pruebas de seguridad antes de la evaluación del riesgo medioambiental:
+<ul>
+<li>IIIa.3A3.7, excepciones, que permite omitir la toxicidad por administración repetida, la teratogenicidad y la carcinogenicidad en medicamentos de uso tópico con absorción sistémica desdeñable;</li>
+<li>IIIa.3A4, otros requisitos, con los estudios especiales, las observaciones sobre el uso terapéutico en personas y la aparición de resistencia y riesgo para las personas;</li>
+<li>IIIa.3A5, seguridad para el usuario, que relaciona los efectos hallados con el tipo y el grado de exposición humana para formular las advertencias y las medidas de gestión del riesgo.</li>
+</ul></li>
+<li><b>Eficacia, tras «Determinación de la dosis».</b> Falta IIIa.4A4, tolerancia en la especie animal de destino: tolerancia local y sistémica para caracterizar los signos de intolerancia y establecer un margen adecuado de seguridad, aumentando la dosis o la duración del tratamiento.</li>
+</ul>
+<p>El tipo de medicamento matiza tres puntos de la tabla:</p>
+<ul>
+<li><b>Especie no productora.</b> Al ser el perro una especie no productora de alimentos, el expediente no lleva pruebas de residuos, y sin ellas no hay tiempo de espera que fijar. La seguridad para el usuario y la evaluación del riesgo medioambiental se mantienen, porque no dependen del destino alimentario de la especie.</li>
+<li><b>Requisitos de terapia celular.</b> La celda suelta del enunciado, sobre la caracterización de la población celular en identidad, pureza, viabilidad, potencia, cariotipo, tumorigenicidad y estabilidad genética, procede de los requisitos de datos específicos de la sección V para medicina regenerativa, ingeniería tisular y terapia celular, que se suman a los de la sección IIIa. Las desviaciones de los requisitos generales caben cuando están justificadas, con un perfil de riesgo propio del producto.</li>
+<li><b>Omisiones sin hueco.</b> La tabla omite también, sin marcarlos, la tolerancia en la especie de destino de la parte 3, que allí se limita al resumen de los signos de intolerancia y remite los informes detallados a la parte 4, y la aparición de resistencia y riesgo para los animales, prevista para sustancias antimicrobianas o antiparasitarias.</li>
+</ul>
+<div class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6, sobre los medicamentos veterinarios, anexo II en la redacción del Reglamento Delegado (UE) 2021/805 (secciones IIIa y IIIb; partes 2, 3 y 4 de la sección IIIa, incluidas las pruebas de residuos; sección V, medicamentos veterinarios para nuevas terapias y terapia celular) · Reglamento (UE) 2019/6 (definición de medicamento veterinario para nuevas terapias; tiempo de espera en el resumen de las características).</div></div>
+<div class="note"><b>Nota de calibración EJ4.</b> El caso práctico del área veterinaria gira sobre <b>procedimiento y expediente</b>: tipo de solicitud, procedimiento de autorización, protección de datos, modificaciones, prescripción excepcional y farmacovigilancia. El Tema 38 entra por una puerta estrecha y previsible: <b>qué contiene y en qué orden va la parte 3</b>, y qué estudios puede ahorrarse quien se apoya en un medicamento de referencia. Dominar la secuencia de apartados resuelve las dos sub-preguntas identificadas.</div>
+
+<h2 class="sec">5 · ¿Permite el modelo responder a estas preguntas? (control de cobertura, §5.10)</h2>
+<p>Se contrasta cada pregunta del ámbito con el <b>modelo de examen verificado</b> (<code></code>, 2.961 palabras de cuerpo). Veredicto global: el modelo <b>cubre los tres ejes</b>. Una sola pregunta queda descartada con motivo, y no obliga a tocar el modelo.</p>
+<table>
+<thead><tr><th>Eje</th><th>Preguntas</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td><b>① Estudios</b></td><td>2025·Garantías·65 · 2022·MedVet·94 · 2023·MedVet·87 · 2024·MedVet·91</td><td><span class="tag core">CUBIERTAS</span> El apartado 1 da el objetivo de la batería (NOAEL para la IDA), las tres utilidades de la dosis única con su exclusión del NOAEL, las cuatro finalidades de la dosis repetida y las especies por defecto rata y perro.</td></tr>
+<tr><td><b>① Estudios</b></td><td>2022A·EvalSust·77</td><td><span class="tag core">CUBIERTA POR ELIMINACIÓN</span> El modelo enumera las cuatro finalidades del ensayo crónico; la opción falsa (buscar el rango de dosis para los ensayos de reproducción) queda fuera de esa lista. Tema dueño: el propio 38.</td></tr>
+<tr><td><b>① y ③</b></td><td>2022A·MedVet·78 · 2023·MedVet·66</td><td><span class="tag core">CUBIERTAS EN LO SUSTANTIVO</span> El modelo sostiene que la batería no se agota en aguda y crónica y que el dato protege también a quien maneja el medicamento. La norma del enunciado quedó desplazada por el reglamento veterinario europeo y su real decreto de desarrollo, y por eso el modelo no la cita.</td></tr>
+<tr><td><b>② Parámetros</b></td><td>2022A·EvalSust·90 · 2024·EvalSust·86 · 2022A·MedVet·98 · 2022·EvalSust·89 · 2024·ProdSan·102</td><td><span class="tag core">CUBIERTAS</span> Las definiciones de NOEL, NOAEL y LOAEL están en caja de definición, tomadas del glosario de la guía de dosis de referencia aguda y de la denominación española del parámetro.</td></tr>
+<tr><td><b>② Parámetros</b></td><td>2023·MedVet·90</td><td><span class="tag core">CUBIERTA</span> El apartado 3 declara que sirven el NOEL, el NOAEL y el LOAEL y que queda excluida la dosis letal media, por medir letalidad y no un umbral de efecto adverso.</td></tr>
+<tr><td><b>② Parámetros</b></td><td>2023·EvalSust·83 · 2022·EvalSust·120</td><td><span class="tag core">CUBIERTAS</span> El apartado 2 fija el punto de partida (NO(A)EL o BMDL, y el LOAEL con factor adicional) y la ingesta diaria admisible como parámetro del consumidor.</td></tr>
+<tr><td><b>② Parámetros</b></td><td>2022A·Insp·69</td><td><span class="tag core">CUBIERTA POR ANALOGÍA</span> El modelo enseña la aritmética común: punto de partida dividido por factores de incertidumbre, con identificación del efecto crítico. El detalle de la exposición diaria permitida en instalaciones compartidas pertenece al carril de fabricación.</td></tr>
+<tr><td><b>② Parámetros</b></td><td> </td><td><span class="tag desc">SE DESCARTA CON MOTIVO</span> La estimación de la toxicidad aguda a partir de la dosis o concentración letal media es un criterio de <b>clasificación y etiquetado de peligro</b> (tema 97), no un valor de referencia toxicológico veterinario. El modelo fija el deslinde funcional, que es lo que el tema debe aportar. No se añade.</td></tr>
+<tr><td><b>③ Utilización</b></td><td>2024·MedVet·90 · 2022A·MedVet·97</td><td><span class="tag core">CUBIERTAS</span> El apartado 3 recorre la secuencia completa de la parte 3 del expediente y explica por qué la tolerancia en la especie de destino no mide la seguridad de las personas.</td></tr>
+<tr><td><b>EJ4</b></td><td>2023·P4 · 2024·P4</td><td><span class="tag core">CUBIERTAS</span> La secuencia de la parte 3 y el reparto de destinatarios del dato bastan para responder ambas. La porción de <b>depleción de residuos y tiempo de espera</b> de la respuesta de 2023 pertenece al tema 40 y se reporta como laguna de aquel tema.</td></tr>
+</tbody>
+</table>
+<div class="gapbox"><h4>Lagunas detectadas en otros temas (se reportan, no se corrigen aquí)</h4>
+<ul>
+<li><b>Tema 39</b> (fijación de los límites máximos de residuos y clasificación de las sustancias) — <b>sin modelo</b>. Le corresponden 2022·MedVet·95, 2022A·MedVet·99, 2023·MedVet·88, 2024·MedVet·92la anulada . Es el vecino inmediato del tema 38 por el lado del consumidor.</li>
+<li><b>Tema 40</b> (depleción de residuos y tiempos de espera) — <b>sin modelo</b>. Diez preguntas del área veterinaria y la porción de residuos de la sub-pregunta 2023·P4.</li>
+<li><b>Tema 41</b> (riesgo para los usuarios de los medicamentos veterinarios no biológicos) — <b>sin modelo</b>. 2025·Garantías·67, de la convocatoria que más pesa.</li>
+<li><b>Tema 35</b> — su informe no recoge <b>2023·EvalCli·111</b> ni <b></b>, ambas de toxicidad a dosis repetida de uso humano.</li>
+<li><b>Tema 36</b> (genotoxicidad y carcinogenicidad de uso humano) — doce preguntas del barrido le corresponden; queda pendiente comprobar en aquel encargo si su modelo las cubre.</li>
+</ul>
+</div>
+<div class="note"><b>Nota de construcción.</b> Este informe se hizo <b>en dos tiempos</b>. Las partes 1, 2 y 3 se cerraron antes de redactar el modelo, como salida de la fase de reconocimiento, y fijaron el ámbito y el plan de contenido. Las partes 4 y 5 se escribieron después, sobre el modelo ya verificado. El segundo tiempo no ha movido ninguna frontera del primero.</div>
+<div class="src">
+<b>Fuentes de este informe.</b> <b>VICH GL33</b> (enfoque general de los ensayos de seguridad de los residuos), <b>VICH GL31</b> (toxicidad por administración repetida de 90 días), <b>VICH GL37</b> (toxicidad crónica), <b>VICH GL22</b> (reproducción), <b>VICH GL32</b> (toxicidad para el desarrollo), <b>VICH GL23(R2)</b> (genotoxicidad), <b>VICH GL28</b> (carcinogenicidad), <b>VICH GL36(R2)</b> (ingesta diaria admisible microbiológica), <b>VICH GL54</b> (dosis de referencia aguda) · <b>Reglamento (UE) 2019/6</b> sobre medicamentos veterinarios y su <b>Reglamento Delegado (UE) 2021/805</b> (anexo II, parte 3) · <b>Reglamento (CE) 470/2009</b> y <b>Reglamento (UE) 2018/782</b> (principios metodológicos de la evaluación del riesgo) · <b>Real Decreto 1157/2021</b>, de medicamentos veterinarios fabricados industrialmente.<br/>
+<b>Preguntas EJ1/EJ4:</b> <code>ETGOA/Exa</code> (convocatorias 2022, 2022A, 2023, 2024 y 2025, plantillas oficiales) y <code>Examenes_</code>, vía <code> 38</code> y <code> --corpus ambos</code>.
+</div>
+<footer>Tema 38 ETGOA · Informe de análisis EJ1/EJ4, modelo de respuesta y control de cobertura · Área: Medicamentos Veterinarios</footer>
+</div>
+<script>
+function qz(b){
+  var opts=b.parentNode;
+  var correct=opts.querySelector('[data-correct]');
+  if(b.getAttribute('data-correct')){ b.classList.add('correct'); }
+  else { b.classList.add('wrong'); if(correct) correct.classList.add('revealed'); }
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+}
+function qzr(b){
+  var card=b.parentNode;
+  var opts=card.querySelector('.quiz-opts');
+  opts.querySelectorAll('button').forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
+}
+</script></body>
+</html>
