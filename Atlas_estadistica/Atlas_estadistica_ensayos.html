@@ -52,7 +52,7 @@ iframe{flex:1; width:100%; border:0; background:var(--paper)}
 <iframe id="marco" title="Ficha del atlas"></iframe>
 </main>
 <script>
-(function{
+(function(){
   var MAPA={"tamano-muestral": "tamano-muestral.html", "intermedios": "intermedios.html", "aleatorizacion": "aleatorizacion.html", "disenos": "disenos.html", "placebo": "placebo.html", "coprimarias": "coprimarias.html", "itt-pp": "itt-pp.html", "subrogadas": "subrogadas.html", "sensibilidad": "sensibilidad.html", "multiplicidad": "multiplicidad.html", "supervivencia": "supervivencia.html", "subgrupos": "subgrupos.html", "covariables": "covariables.html", "faltantes": "faltantes.html", "no-inferioridad": "no-inferioridad.html", "margen": "margen.html", "adaptativos": "adaptativos.html", "frecuencia-asociacion": "frecuencia-asociacion.html", "confusion": "confusion.html", "sesgos-tiempo": "sesgos-tiempo.html", "solo-casos": "solo-casos.html", "metaanalisis": "metaanalisis.html", "cohorte-dosis": "cohorte-dosis.html", "hazard-ratio": "hazard-ratio.html", "desproporcionalidad": "desproporcionalidad.html", "sup-15": "supuestos-15.html", "sup-16": "supuestos-16.html", "sup-17": "supuestos-17.html", "sup-18": "supuestos-18.html", "sup-19": "supuestos-19.html"}, ids=Object.keys(MAPA);
   var marco=document.getElementById('marco'), sel=document.getElementById('sel');
   // la dirección es #ficha o #ficha&paso=N; al recargar se vuelve a la misma diapositiva
@@ -63,15 +63,15 @@ iframe{flex:1; width:100%; border:0; background:var(--paper)}
     [].forEach.call(document.querySelectorAll('nav a[data-id]'),function(a){a.classList.toggle('on',a.dataset.id===id);});
     sel.value=id; document.title=(document.querySelector('nav a[data-id="'+id+'"]')||{textContent:''}).textContent.replace(/también tema.*$/,'')+' · Atlas ETGOA';
   }
-  window.addEventListener('hashchange',function{mostrar(location.hash.slice(1));});
-  sel.addEventListener('change',function{location.hash=sel.value;});
+  window.addEventListener('hashchange',function(){mostrar(location.hash.slice(1));});
+  sel.addEventListener('change',function(){location.hash=sel.value;});
   window.addEventListener('message',function(e){
     var d=e.data; if(!d||!MAPA[d.atlas]) return;
     try{ history.replaceState(null,'','#'+d.atlas+(d.paso?'&paso='+d.paso:'')); }catch(x){}
   });
-  marco.addEventListener('load',function{ try{ marco.contentWindow.focus; }catch(e){} });
+  marco.addEventListener('load',function(){ try{ marco.contentWindow.focus(); }catch(e){} });
   mostrar(location.hash.slice(1));
-});
+})();
 </script>
 </body>
 </html>

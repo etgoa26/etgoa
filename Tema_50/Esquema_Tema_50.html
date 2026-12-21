@@ -254,7 +254,7 @@ document.querySelectorAll('.quiz-card').forEach(function(card){
   var reset = card.querySelector('.quiz-reset');
   if(!correct){ btns.forEach(function(b){ b.disabled=true; }); if(reset) reset.style.display='none'; return; }
   btns.forEach(function(b){
-    b.addEventListener('click', function{
+    b.addEventListener('click', function(){
       var chosen = b.getAttribute('data-letter');
       btns.forEach(function(x){ x.disabled=true; });
       if(chosen===correct){ b.classList.add('correct'); }
@@ -262,7 +262,7 @@ document.querySelectorAll('.quiz-card').forEach(function(card){
         btns.forEach(function(x){ if(x.getAttribute('data-letter')===correct) x.classList.add('revealed'); }); }
     });
   });
-  if(reset) reset.addEventListener('click', function{
+  if(reset) reset.addEventListener('click', function(){
     btns.forEach(function(x){ x.disabled=false; x.classList.remove('correct','wrong','revealed'); });
   });
 });

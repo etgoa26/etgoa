@@ -199,7 +199,7 @@
 </div></div>
 <script>window.FICHA={"id": "solo-casos", "steps": [{"t": "Cada caso, su propio control", "p": "<p>En los diseños de solo casos no hay grupo de comparación: los únicos sujetos son los casos, y la historia de exposición de cada uno le sirve de propio control. La comparación se hace dentro de la misma persona, entre momentos distintos.</p><p>Así desaparece la confusión por todo lo que <b>no cambia en el tiempo</b>: sexo, factores genéticos o socioeconómicos, enfermedades crónicas. Encajan con <b>exposiciones transitorias</b> y <b>desenlaces agudos</b>.</p>", "on": ["Lcco"], "r": [1]}, {"t": "Caso-cruzado: anclado en el desenlace", "p": "<p>El caso-cruzado parte del desenlace y mira hacia atrás. Compara la exposición en una <b>ventana de riesgo</b> justo antes del acontecimiento con la de una o varias <b>ventanas de referencia</b> anteriores del mismo paciente.</p><p>Si el medicamento se tomó más a menudo justo antes del desenlace que en los periodos de referencia, la asociación queda apoyada.</p>", "on": ["Lcco", "Lvent", "Lexp"], "r": [2]}, {"t": "Solo informan los pares discordantes", "p": "<p>Cada caso aporta un par de ventanas. Los casos expuestos en las dos, o en ninguna, no dicen nada sobre el efecto; la información está en los <b>discordantes</b>.</p><p>Con 200 casos, 24 se expusieron solo en la ventana de riesgo y 9 solo en la de referencia: razón de ventajas apareada <b>24 / 9 = 2,7</b>. Es el análisis de un casos y controles emparejado, y se ajusta con regresión logística condicional.</p>", "on": ["Lcco", "Lvent", "Lexp", "Lpares"], "r": [2, 8]}, {"t": "Serie de casos autocontrolada: anclada en la exposición", "p": "<p>La serie de casos autocontrolada parte de la exposición. El periodo de observación de cada caso se divide en <b>ventanas de riesgo</b>, aquí los 42 días que siguen a una vacunación, y una <b>ventana de control</b> con el resto del tiempo.</p><p>Se desarrolló sobre todo para las vacunas. Su lógica es la de una cohorte, con tiempo-persona en el denominador, pero dentro de cada caso.</p>", "on": ["Lsccs", "Lsccsv"], "r": [3, 4]}, {"t": "La incidencia relativa", "p": "<p>La serie estima una <b>incidencia relativa</b>: la tasa de acontecimientos en las ventanas de riesgo dividida por la de las ventanas de control.</p><p>Con 100 casos seguidos un año, 25 acontecimientos caen en los 4.200 días-persona de riesgo y 75 en los 32.300 de control: <b>(25 / 4.200) / (75 / 32.300) = 2,6</b>. La tasa en las seis semanas posteriores a la vacuna es dos veces y media la del resto del año.</p>", "on": ["Lsccs", "Lsccsv"], "r": [4, 8]}, {"t": "Los supuestos y la ventana previa", "p": "<p>La serie descansa en tres supuestos:</p><ul><li><b>Independencia:</b> un acontecimiento no altera la aparición del siguiente.</li><li><b>Seguimiento intacto:</b> el acontecimiento no acorta la observación, como lo haría una muerte.</li><li><b>Exposición ajena al desenlace:</b> el acontecimiento no cambia la probabilidad de exponerse.</li></ul><p>El tercero es el que más limita, porque quien acaba de sufrir el acontecimiento puede aplazar la vacuna. Si el efecto es pasajero, se añade una <b>ventana previa a la exposición</b> que lo aísla.</p>", "on": ["Lsccs", "Lsccsv", "Lpre"], "r": [4]}, {"t": "Cuándo no sirven", "p": "<p>El autocontrol elimina lo constante, pero no lo que varía dentro de la misma persona. Quedan tres límites:</p><ul><li><b>Confusores cambiantes:</b> la propia indicación, como una infección que motiva el tratamiento y eleva por sí misma el riesgo, sigue exigiendo control.</li><li><b>Fecha del desenlace:</b> el diseño depende del orden temporal, y sin una fecha de inicio precisa no puede aplicarse.</li><li><b>Exposiciones crónicas:</b> sin periodos claros con y sin exposición, no hay ventanas que comparar.</li></ul>", "on": ["Lsccs", "Lsccsv", "Lpre"], "dim": ["Lsccs", "Lsccsv", "Lpre"], "r": [5, 6, 7, 2, 1], "ex": "Examen 2022A, pregunta 104: es falso que los diseños autocontrolados sean especialmente eficientes con eventos o exposiciones crónicos; las variables personales que no cambian quedan ajustadas por diseño, y el caso-cruzado se analiza con regresión logística condicional. Tema 63, apartado 2.4 del modelo."}], "chips": [["Controla", "lo constante en el tiempo", "dato", 0], ["Caso-cruzado", "anclado en el desenlace", "dato", 1], ["Pares discordantes", "24 frente a 9", "dato", 2], ["OR apareada", "2,7", "calc", 2], ["Serie autocontrolada", "anclada en la exposición", "dato", 3], ["Incidencia relativa", "2,6", "calc", 4]], "fuentes": [[1, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.1, diseños de solo casos)", "«Case-only designs are designs in which cases are the only subjects; they reduce confounding by using the exposure and outcome history of each case as its own control, thereby eliminating confounding by characteristics that are constant over time, such as sex, socio-economic factors, genetic factors or chronic diseases. They are also best suited to studying transient exposures in relation to acute outcomes. (…) These are split into outcome-anchored (case-crossover, case-time-control and case-case-time control) and exposure-anchored (self-controlled case series and self-controlled risk interval)»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.2, caso-cruzado)", "«The case-crossover (CCO) design compares the risk of exposure in a time period prior to an outcome, with that in an earlier reference time-period, or set of time periods, to examine the effect of transient exposures on acute events (…) the CCO design adequately performs in studies of acute outcomes with abrupt onsets and exposures characterised as transient with immediate effects.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3, origen de la serie autocontrolada)", "«The self-controlled case-series design (SCCS) and the self-controlled risk interval (SCRI) method were initially developed more specifically for vaccine studies»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [4, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, serie de casos autocontrolada)", "«SCCS estimate a relative incidence, that is, incidence rates within the risk window(s) after exposure relative to incidence rates within the control window(s). (…) Three assumptions of the SCCS are that 1) events arise independently within individuals (e.g., fractures do not affect the occurrence of a subsequent fracture), 2) events do not influence subsequent follow-up, and 3) the event itself does not affect the chance of being exposed. (…) The third assumption is generally the most limiting one, but where the event only temporarily affects the chance of exposure, additional ‘pre-exposure’ windows can be included»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [5, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, confusores que varían en el tiempo)", "«but potential confounders that vary over time e.g., confounding by indication, within the same persons still need to be controlled for.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [6, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.3, confusión por indicación dependiente del tiempo)", "«with roxithromycin, a macrolide antibiotic, as the comparator, and upper respiratory infection, a transient risk factor for VTE, representing time-dependent confounding by indication.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [7, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 5.2, fecha de inicio del desenlace)", "«The accurate date of onset is particularly important for studies relying upon timing of exposure and outcome such as in the self-controlled designs (see Chapter 4.2.3).»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [8, "Cálculo propio: caso-cruzado y serie de casos autocontrolada", "Caso-cruzado ilustrativo con 200 casos de un desenlace agudo, una ventana de riesgo de los 7 días previos y una ventana de referencia de 7 días un mes antes. Expuestos solo en la ventana de riesgo: 24; solo en la de referencia: 9; en las dos o en ninguna: 167. La razón de ventajas apareada se calcula con los pares discordantes: 24 / 9 = 2,67. Serie de casos autocontrolada ilustrativa con 100 casos observados 365 días, una vacunación por caso y una ventana de riesgo de 42 días tras ella. Acontecimientos: 25 en la ventana de riesgo (100 × 42 = 4.200 días-persona) y 75 en la de control (100 × 323 = 32.300 días-persona). Incidencia relativa = (25 / 4.200) / (75 / 32.300) = 0,005952 / 0,002322 = 2,56.", ""]]};</script>
 <script>
-(function{
+(function(){
   "use strict";
   var D=window.FICHA, $=function(id){return document.getElementById(id);};
   var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
@@ -220,13 +220,13 @@
     [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
     if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
   }
-  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("btnfu").addEventListener("click",function(){abrirFuentes(0);});
   $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
   // raíl
   var rail=$("rail");
   rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
-  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
-  function render{
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop(); go(+b.dataset.i);}});
+  function render(){
     var s=STEPS[i];
     $("stepno").textContent=String(i).padStart(2,"0");
     $("title").textContent=s.t;
@@ -234,7 +234,7 @@
     if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
     if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
     $("prose").innerHTML=h;
-    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function(){abrirFuentes(+b.dataset.n);});});
     LAYERS.forEach(function(id){
       var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
     });
@@ -245,23 +245,23 @@
     // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
     try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
   }
-  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
-  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
-  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
-    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
-  $("next").addEventListener("click",function{stop; go(i+1);});
-  $("prev").addEventListener("click",function{stop; go(i-1);});
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render(); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play(){ if(timer){stop();return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function(){ if(i>=STEPS.length-1){stop();return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function(){stop(); go(i+1);});
+  $("prev").addEventListener("click",function(){stop(); go(i-1);});
   $("play").addEventListener("click",play);
-  $("reset").addEventListener("click",function{stop; go(0);});
+  $("reset").addEventListener("click",function(){stop(); go(0);});
   document.addEventListener("keydown",function(e){
     if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
-    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
-    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
-    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault(); stop(); go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault(); stop(); go(i-1);}
+    else if(e.key==="Home"){stop(); go(0);} else if(e.key==="End"){stop(); go(STEPS.length-1);}
   });
   var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
-  render;
-});
+  render();
+})();
 </script>
 </body>
 </html>

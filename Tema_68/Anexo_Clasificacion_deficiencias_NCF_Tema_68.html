@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clasificar deficiencias de NCF</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{--cr:#dc2626;--crb:#fef2f2;--ma:#d97706;--mab:#fffbeb;--ot:#16a34a;--otb:#f0fdf4;--ink:#1a1a2e;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f0f2f5;color:var(--ink);padding:24px 16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto}
+h1{text-align:center;font-size:1.45rem;margin-bottom:6px}
+.subtitle{text-align:center;font-size:.82rem;color:#555;max-width:860px;margin:0 auto 18px}
+h2{font-size:.92rem;color:#fff;background:var(--blue);padding:9px 16px;border-radius:9px 9px 0 0;margin-top:26px}
+.box{background:#fff;border-radius:0 0 12px 12px;padding:16px 20px;font-size:.82rem;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.box p{margin-bottom:8px}.box ul,.box ol{margin:4px 0 8px 20px}.box li{margin-bottom:4px}
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.niv{border-radius:10px;padding:12px 14px;border-left:6px solid}
+.niv h3{font-size:.9rem;margin-bottom:4px}
+.c{background:var(--crb);border-color:var(--cr)}.c h3{color:var(--cr)}
+.m{background:var(--mab);border-color:var(--ma)}.m h3{color:#b45309}
+.o{background:var(--otb);border-color:var(--ot)}.o h3{color:#15803d}
+.k{background:#f8fafc;border-color:#94a3b8}.k h3{color:#475569}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:.7rem;font-weight:800;color:#fff;vertical-align:1px}
+.tc{background:var(--cr)}.tm{background:var(--ma)}.to{background:var(--ot)}
+.src{color:var(--mut);font-size:.7rem;white-space:nowrap}
+.preg{counter-reset:p;list-style:none;margin:0!important}
+.preg>li{counter-increment:p;position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px!important}
+.preg>li:before{content:counter(p);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;text-align:center;line-height:24px;font-size:.78rem}
+.preg b.q{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{background:#e8eefc;color:#1e3a8a;text-align:left;padding:8px 10px;font-size:.75rem;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:#334155;background:#fafbfd;width:15%}
+td.cc{background:#fffafa}td.mm{background:#fffdf7}
+td ul{margin:0 0 0 16px}td li{margin-bottom:3px}
+.scroll{overflow-x:auto}
+.tool{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:820px){.tool{grid-template-columns:1fr}td:first-child{width:auto}}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.q .t{font-weight:700;margin-bottom:4px}.q .h{color:var(--mut);font-size:.74rem;margin-bottom:6px}
+.q label{margin-right:14px;cursor:pointer;font-size:.8rem}
+.fx label{display:block;margin:3px 0;cursor:pointer;font-size:.8rem}
+.res{position:sticky;top:12px;border-radius:12px;padding:16px;background:#f8fafc;border:2px solid var(--line);min-height:150px}
+.res .lvl{font-size:1.3rem;font-weight:800;margin:4px 0 8px}
+.res.c{border-color:var(--cr);background:var(--crb)}.res.c .lvl{color:var(--cr)}
+.res.m{border-color:var(--ma);background:var(--mab)}.res.m .lvl{color:#b45309}
+.res.o{border-color:var(--ot);background:var(--otb)}.res.o .lvl{color:#15803d}
+.res .why{font-size:.78rem}
+button.reset{margin-top:10px;font:inherit;font-size:.76rem;padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+.plantilla{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px 14px;font-size:.8rem}
+.plantilla ol{margin-left:18px}
+.ejemplo{margin-top:10px;background:#fff;border-left:4px solid var(--ma);padding:10px 14px;border-radius:6px}
+.aviso{background:#fefce8;border-left:4px solid #eab308;border-radius:8px;padding:10px 14px;font-size:.78rem;margin-top:10px}
+.footer{text-align:center;margin-top:26px;font-size:.7rem;color:#94a3b8}
+code{word-break:break-all;font-size:.74rem}
+@media(max-width:700px){.box.scroll table,.box.scroll tbody,.box.scroll tr,.box.scroll td{display:block;width:auto!important}.box.scroll tr:first-child{display:none}.box.scroll tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}.box.scroll td{border-top:1px solid var(--line)}.box.scroll td:first-child{border-top:0}.box.scroll td[data-l]:before{content:attr(data-l);display:block;font-size:.68rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin-bottom:2px}}
+@media print{body{background:#fff;padding:0}.box{box-shadow:none}.tool .res{position:static}#herramienta{display:none}}
+</style></head><body><div class="wrap">
+<h1>Clasificar deficiencias de NCF: crítica, mayor u otra</h1>
+<div class="subtitle">Anexo didáctico del tema 68. Convierte la guía PI 040-1 del Esquema de Cooperación en materia de Inspección Farmacéutica (PIC/S), en vigor desde el 1-1-2019, en un procedimiento aplicable a hallazgos concretos, con los casos de los exámenes de Inspección y Control resueltos.</div>
+<h2>1 · Los tres niveles</h2>
+<div class="box">
+<div class="niveles">
+<div class="niv c"><h3>Crítica</h3>Ha producido, o entraña un <b>riesgo significativo</b> de producir, un producto <b>nocivo</b> para el paciente. También lo es el <b>fraude</b>, la tergiversación o la falsificación de productos o datos, y el conjunto de deficiencias relacionadas que forma un fallo de sistema con riesgo de daño. <span class="src">PI 040-1, 4.1</span></div>
+<div class="niv m"><h3>Mayor <small style="font-weight:400">(«importante» en los enunciados de 2019 y 2022)</small></h3>Sin ser crítica, se da al menos una de estas situaciones:<ul><li>el producto <b>no cumple, o puede no cumplir,</b> la autorización de comercialización o de ensayo, la especificación, la farmacopea o el expediente;</li><li>una <b>medida de control</b> exigida por las NCF no está implantada de forma efectiva;</li><li>hay una desviación importante de la autorización de fabricación;</li><li>falla la <b>liberación de lotes</b> o la persona cualificada no cumple sus funciones;</li><li>varias «otras» relacionadas suman un fallo de sistema.</li></ul><span class="src">PI 040-1, 4.2</span></div>
+<div class="niv o"><h3>Otra</h3>Desviación de las NCF que no alcanza los niveles anteriores. También se clasifica como otra la deficiencia sobre la que <b>falta información</b> para ponerla más alta. <span class="src">PI 040-1, 4.3</span></div>
+<div class="niv k"><h3>Comentario</h3>Una discrepancia menor y puntual no es una deficiencia formal: se comunica al fabricante como comentario. <span class="src">PI 040-1, 4.4</span></div>
+</div>
+</div>
+<h2>2 · Cuatro preguntas, en este orden</h2>
+<div class="box">
+<p>Ante cada hallazgo del enunciado, recorre las preguntas en orden. El primer «sí» fija la <b>clasificación inicial</b>, y después se ajusta un nivel como máximo (apartado 5). El orden reproduce el árbol del apéndice 1, con sus pasos agrupados por el efecto que buscan.</p>
+<ol class="preg">
+<li><b class="q">¿Hay daño, o riesgo significativo de daño, al paciente? ¿Hay fraude o falsificación? → <span class="tag tc">CRÍTICA</span></b>
+ Busca en el enunciado un producto <b>ya afectado</b> (distribuido con el defecto, lotes fuera de especificación, reacciones adversas comunicadas) o un control <b>ausente</b> en un punto en que su falta hace probable el daño: esterilidad, contaminación cruzada, identidad de materiales, registros falsificados. En el apartado 4, columna roja, están los casos tasados. <span class="src">Ap. 1, fig. 1 y pasos 1-2</span></li>
+<li><b class="q">¿Puede salir un producto que no cumple su autorización, su especificación, la farmacopea o el expediente? → <span class="tag tm">MAYOR</span></b>
+ Ejemplos: un ensayo de la monografía que no se hace, un proceso distinto del autorizado o una especificación que no se comprueba. <span class="src">Ap. 1, paso 3.1</span></li>
+<li><b class="q">¿Falta o falla una medida de control que las NCF exigen? → <span class="tag tm">MAYOR</span></b>
+ Ejemplos: validación, cualificación, procedimiento, formación, registro, gestión de desviaciones y cambios, o liberación de lotes. Aquí cae la mayoría de los hallazgos de examen: hay un control, pero <b>incompleto, sin documentar o sin validar</b>. <span class="src">Ap. 1, pasos 3.2, 3.3, 4.1 y 4.2</span></li>
+<li><b class="q">¿Ninguna de las anteriores? → <span class="tag to">OTRA</span></b>
+ El hallazgo es una desviación de las NCF sin efecto sobre el producto ni sobre la eficacia del control. Ejemplos: una mala práctica de integridad de datos limitada a un área concreta, o un fallo limitado dentro de un sistema por lo demás aceptable. <span class="src">Ap. 1, nota de la fig. 5</span></li>
+</ol>
+<div class="aviso"><b>La clave casi siempre es «no existe» frente a «existe pero es deficiente».</b> No haber simulado el proceso aséptico es crítica. Una simulación que omite intervenciones es mayor. Esterilizar sin validar es crítica. Tener sin validar otro proceso crítico es mayor. Primero mira si el control existe y después si ya ha llegado producto afectado al paciente.</div>
+</div>
+<h2 id="herramienta">3 · Clasificador</h2>
+<div class="box">
+<div class="tool">
+<div>
+<div class="q"><div class="t">A. ¿Producto nocivo distribuido o riesgo significativo de producirlo, o fraude o falsificación?</div><div class="h">Producto en el mercado con el defecto, falsificación de registros, falta de esterilidad garantizada…</div><label><input name="a" type="radio" value="1"/> Sí</label><label><input name="a" type="radio" value="0"/> No</label></div>
+<div class="q"><div class="t">B. ¿Es uno de los casos críticos tasados del apartado 4?</div><div class="h">Sin simulación del proceso aséptico, esterilización sin validar, sin documentos maestros de lote, identidad de los materiales de partida sin garantizar…</div><label><input name="b" type="radio" value="1"/> Sí</label><label><input name="b" type="radio" value="0"/> No</label></div>
+<div class="q"><div class="t">C. ¿Puede salir producto no conforme con la autorización, la especificación, la farmacopea o el expediente?</div><label><input name="c" type="radio" value="1"/> Sí</label><label><input name="c" type="radio" value="0"/> No</label></div>
+<div class="q"><div class="t">D. ¿Falta o falla una medida de control exigida por las NCF (validación, procedimiento, formación, registro, liberación…)?</div><label><input name="d" type="radio" value="1"/> Sí</label><label><input name="d" type="radio" value="0"/> No</label></div>
+<div class="q fx"><div class="t">E. Factores de ajuste (apartado 5)</div>
+<label><input name="up" type="checkbox"/> Repetida de una inspección anterior sin corregir</label>
+<label><input name="up" type="checkbox"/> Agrupa varios hallazgos con un mismo núcleo y alcanza la definición superior</label>
+<label><input name="up" type="checkbox"/> Producto de riesgo alto (estéril, muy susceptible a contaminación) y se alcanza la definición superior</label>
+<label><input name="up" type="checkbox"/> La dirección no ha tomado medidas sobre el producto distribuido</label>
+<label><input name="down" type="checkbox"/> Sistema secundario validado que mitiga el riesgo (p. ej., visión artificial que verifica el 100 %)</label>
+<label><input name="down" type="checkbox"/> Producto de riesgo bajo o daño al paciente improbable</label>
+<label><input name="down" type="checkbox"/> Acciones correctoras y preventivas ya eficaces</label>
+</div>
+</div>
+<div><div class="res" id="res"><div style="font-size:.75rem;color:var(--mut)">Resultado</div><div class="lvl" id="lvl">—</div><div class="why" id="why">Responde a las preguntas A a D.</div><button class="reset" onclick="limpiar()">Limpiar</button></div></div>
+</div>
+</div>
+<h2>4 · Ejemplos concretos por área</h2>
+<div class="box scroll">
+<p>Los ejemplos son los del apéndice 3 y los de la guía interpretativa de las figuras del apéndice 1. Valen <b>en ausencia de factores que reduzcan el riesgo</b>. La lista es ilustrativa, ni exhaustiva ni vinculante.</p>
+<table>
+<tr><th>Área</th><th><span class="tag tc">CRÍTICA</span></th><th><span class="tag tm">MAYOR</span></th><th>Qué cambia el nivel</th></tr>
+<tr><td>Esterilidad y proceso aséptico</td><td class="cc"><ul><li>Esterilización sin validar</li><li>Sin simulación del proceso aséptico</li><li>Seguir llenando tras una simulación insatisfactoria</li><li>Sin monitorización de microorganismos viables durante el llenado aséptico</li><li>Lotes con ensayo de esterilidad inicial fallido sin investigar</li><li>Condiciones ambientales inadecuadas para operar en aséptico</li><li>Ampollas sin ensayo de estanqueidad</li><li>Sistema de agua o de climatización de estériles sin validar</li></ul></td><td class="mm"><ul><li>Validación del proceso aséptico que <b>existe pero es insuficiente</b>; por ejemplo, una simulación que no incluye todas las intervenciones o no identifica a los operarios (caso 2019)</li></ul></td><td>La regla es la misma para la esterilización y para el proceso aséptico. Si el control no existe o se ignora su resultado, es crítica: sin validación de la esterilización, sin simulación o llenando tras una simulación fallida. Si existe pero es incompleto, es mayor. Agua para inyectables sin validar: crítica cuando hay recuentos o endotoxinas fuera de especificación.</td></tr>
+<tr><td>Contaminación cruzada y locales</td><td class="cc"><ul><li>Contaminación cruzada real, o con riesgo significativo, por encima del límite de exposición basado en la salud</li><li>Infestación grave por plagas</li><li>Locales tan inadecuados que el riesgo de contaminación es alto</li><li>Acumulación generalizada de residuos por limpieza inadecuada</li><li>Fallo de ventilación con contaminación cruzada extendida</li></ul></td><td class="mm"><ul><li>Medidas que no dan confianza en mantenerse bajo ese límite</li><li>Filtración de aire ausente o muy deficiente (crítica en estériles)</li><li>Grietas, agujeros o pintura desconchada con producto expuesto</li><li>Diseño que impide limpiar</li><li>Espacio insuficiente, con riesgo de confusiones</li><li>Sin zona de muestreo de materias primas</li><li>Conexiones no sanitarias en equipos de líquidos o cremas</li><li>Equipos guardados sin protección</li><li>Iluminación insuficiente</li></ul></td><td>Sin zona de muestreo pero con precauciones adecuadas: otra.</td></tr>
+<tr><td>Equipos</td><td class="cc"><ul><li>Fallo de equipo que por sí solo es un riesgo significativo, como un autoclave que falla o un reactor encamisado que pierde refrigerante</li></ul></td><td class="mm"><ul><li>Cualificación ausente o deficiente</li><li>Incumplimiento de los parámetros validados</li></ul></td><td>La falta de cualificación solo es crítica si además hay mal funcionamiento o no se monitoriza el funcionamiento.</td></tr>
+<tr><td>Limpieza</td><td class="cc"><ul><li>Residuos acumulados de forma generalizada</li></ul></td><td class="mm"><ul><li>Procedimientos de limpieza no documentados o sin registros</li><li>Limpieza de equipos de producción sin validar</li></ul></td><td>Sube a crítica si se acredita contaminación cruzada por encima del límite de exposición basado en la salud.</td></tr>
+<tr><td>Personal y formación</td><td class="cc"><ul><li>Responsables de producción o de control de calidad sin la formación exigida <b>y</b> sin experiencia práctica suficiente</li></ul></td><td class="mm"><ul><li>Responsables sin la cualificación que dan formación, capacitación y experiencia</li><li>Formación inicial y continuada inadecuada o sin registros</li><li>Operarios sin cualificar para una tarea crítica, como la inspección visual</li></ul></td><td>El apéndice 3 pone a los responsables no cualificados como mayor y la figura 2 los cita como riesgo crítico. Decide la entidad del déficit.</td></tr>
+<tr><td>Materiales de partida y de acondicionamiento</td><td class="cc"><ul><li>No se garantiza la calidad o la identidad de los materiales de partida</li><li><i>Aplicación:</i> lotes de material de partida usados sin ensayo de identidad propio</li></ul></td><td class="mm"><ul><li>Control reducido sin datos que certifiquen al proveedor</li><li>Análisis incompleto frente a la monografía</li><li>Control inadecuado del material de acondicionamiento</li><li>Envases muestreados sin identificar</li><li><i>Aplicación:</i> identidad comprobada solo en parte de los envases de un lote sin procedimiento validado, o con él en materiales para parenterales</li><li><i>Aplicación:</i> materiales aceptados solo con el certificado del proveedor, sin auditoría, sin firma de persona designada o sin análisis completos periódicos (caso 2019, excipientes)</li><li><i>Aplicación:</i> material de acondicionamiento liberado con inspección visual y certificado, sin plan de muestreo estadístico ni proveedor cualificado (caso 2019, viales)</li></ul></td><td>Regla de fondo: la identidad se ensaya en cada lote y, dentro de él, en cada envase. El resto de la especificación se ensaya en una muestra representativa o se apoya en el proveedor con cinco condiciones. El acondicionamiento se controla por plan estadístico. Sube a crítica si se vincula el material al defecto del producto o falla la identificación.</td></tr>
+<tr><td>Documentación e integridad de datos</td><td class="cc"><ul><li>Sin documentos maestros de lote</li><li>Registros de fabricación o acondicionamiento ausentes, falsificados o tergiversados</li><li>Resultados analíticos falsificados</li><li>Comunicar el resultado «deseado» en lugar del resultado fuera de especificación en ensayos de control o parámetros críticos</li></ul></td><td class="mm"><ul><li>Cambios no aprobados en los documentos maestros</li><li>Datos conformes alterados para mejorar la tendencia, sin riesgo para el paciente</li><li>Captura de datos mal diseñada (anotar en papeles sueltos para transcribir)</li><li>Malas prácticas extendidas a varias áreas</li></ul></td><td>Otra: mala práctica en un área concreta, o fallo limitado en un sistema aceptable.</td></tr>
+<tr><td>Sistema de calidad</td><td class="cc"><ul><li>Garantía o control de calidad sin independencia ni poder real de decisión, con decisiones revocadas por producción o por la dirección</li><li>Sin pruebas de cumplimiento de una retirada obligatoria</li></ul></td><td class="mm"><ul><li>Desviaciones no aprobadas</li><li>Sistema de desviaciones o de control de cambios inadecuado</li><li>Producto reprocesado sin aprobación</li><li>Sin autoinspección o con autoinspección inadecuada</li><li>Sin sistema de reclamaciones o devoluciones</li></ul></td><td>Si el sistema de reclamaciones existe pero falla su seguimiento, es otra, y sube a mayor si se repite (caso 2022 de acceso libre).</td></tr>
+<tr><td>Validación y control de calidad</td><td class="cc"><ul><li>Producto que no cumple la especificación en la liberación o durante su validez, con el dato ocultado</li></ul></td><td class="mm"><ul><li>Proceso crítico sin validar</li><li>Proceso complejo sin validar en producto no crítico</li><li>Métodos analíticos sin validar</li><li>Sin programa de estabilidad en curso</li></ul></td><td>Un proceso crítico sin validar puede ser crítica en productos de dosis baja o alta potencia y en la esterilización.</td></tr>
+<tr><td>Liberación de lotes</td><td class="cc">—</td><td class="mm"><ul><li>Sin procedimiento adecuado de liberación</li><li>La persona cualificada o el responsable de calidad no cumple sus funciones</li></ul></td><td>No todo incumplimiento de la persona cualificada es mayor: lo es si puede liberar producto no conforme.</td></tr>
+<tr><td>Almacén y transporte</td><td class="cc">—</td><td class="mm"><ul><li>Almacenes de temperatura crítica sin monitorización ni alarma</li><li>Alarmas y excursiones de temperatura sin investigar</li></ul></td><td>—</td></tr>
+</table>
+<p class="src" style="margin-top:6px;white-space:normal">Fuente: PI 040-1, apéndice 3 (ejemplos 1 y 2) y apéndice 1, figuras 2 a 5 (guía interpretativa de los pasos 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.2 y 4.3). Las líneas marcadas como <i>Aplicación</i> encajan esos ejemplos en los requisitos de la Guía de NCF, parte I, capítulo 5 (apartados 5.35, 5.36 y 5.45) y anexo 8 (apartados 2 a 5).</p>
+</div>
+<h2>5 · Subir o bajar un nivel</h2>
+<div class="box scroll">
+<table>
+<tr><th>Factor</th><th>Efecto</th><th>Cuándo se aplica</th></tr>
+<tr><td>Repetición</td><td>Sube</td><td>La deficiencia ya se detectó en una inspección anterior y no se corrigió. Hace falta además un fallo grave del sistema de calidad al identificar o tratar la causa raíz, o una corrección injustificadamente lenta.</td></tr>
+<tr><td>Agrupación</td><td>Sube</td><td>Varios hallazgos sostienen un mismo núcleo. Varias «otras» relacionadas pueden sumar una mayor, y varias mayores un fallo de sistema crítico.</td></tr>
+<tr><td>Riesgo del producto</td><td>Sube o baja</td><td>El producto de riesgo alto, muy susceptible a contaminación microbiana o química en su fabricación y validez, como los estériles, permite subir. El de riesgo bajo permite bajar.</td></tr>
+<tr><td>Inacción de la dirección</td><td>Sube</td><td>La dirección no identifica ni adopta medidas sobre el producto distribuido ni sobre la producción futura.</td></tr>
+<tr><td>Sistema secundario</td><td>Baja</td><td>Un control validado mitiga el riesgo. Por ejemplo, un sistema de visión que verifica el 100 % de los envases frente a material impreso almacenado con riesgo de confusión.</td></tr>
+<tr><td>Acciones del fabricante</td><td>Baja</td><td>Hay un plan de acciones correctoras y preventivas coherente y eficaz.</td></tr>
+</table>
+<div class="aviso"><b>Tres reglas.</b><ul><li>Se mueve <b>un nivel</b> como máximo.</li><li>Solo se sube si se cumple la definición del nivel superior: un estéril no convierte en crítica cualquier mayor.</li><li>Al bajar una crítica se valora el producto ya distribuido. Si hay factores de los dos signos, se decide con una evaluación global.</li></ul><span class="src">PI 040-1, apéndice 2, puntos 1 a 6</span></div>
+</div>
+<h2>6 · Cómo escribirlo en el examen</h2>
+<div class="box">
+<div class="plantilla"><b>Por cada deficiencia, cinco frases:</b>
+<ol>
+<li><b>Nivel</b>, en la primera palabra, con el término del enunciado («importante» o «mayor»).</li>
+<li><b>Hecho</b>: qué se ha visto, en una frase.</li>
+<li><b>Requisito</b>: qué exige la Guía de NCF (capítulo o anexo).</li>
+<li><b>Encaje</b>: el ejemplo expreso de la guía PI 040-1 o la pregunta del árbol que se activa, y por qué no llega al nivel superior.</li>
+<li><b>Ajuste y consecuencia</b>: factores que suben o bajan, o «ninguno», y la acción correctora.</li>
+</ol></div>
+<div class="ejemplo"><b>Ejemplo (2019, deficiencia 1). Mayor.</b> La última simulación del proceso aséptico no incluyó todas las intervenciones manuales del protocolo ni identificó a todos los operarios. El anexo 1 exige que la simulación reproduzca las intervenciones inherentes y correctivas y los peores casos, y que cada operario participe en al menos una simulación satisfactoria al año. Es una validación insuficiente de un proceso crítico, ejemplo expreso de mayor. No llega a crítica porque la simulación existe y no consta que se haya seguido llenando tras un resultado insatisfactorio. Acción: rediseñar la simulación según el riesgo, repetir 3 simulaciones consecutivas satisfactorias y registrar cada intervención con su operario.</div>
+</div>
+<h2>7 · Casos resueltos de los exámenes</h2>
+<div class="box scroll">
+<table>
+<tr><th>Examen</th><th>Hallazgo</th><th>Nivel</th><th>Por qué</th><th>Qué lo cambiaría</th></tr>
+<tr><td>2019 · P2-1</td><td>Simulación aséptica sin todas las intervenciones; operarios sin identificar</td><td><span class="tag tm">MAYOR</span></td><td>Validación insuficiente de un proceso crítico</td><td>Crítica si no hubiera simulación o se siguiera llenando tras una fallida</td></tr>
+<tr><td>2019 · P2-2</td><td>Inspección visual sin muestreo, sin límites de rechazo y sin formación documentada</td><td><span class="tag tm">MAYOR</span></td><td>Control exigido no implantado; formación sin registros</td><td>Crítica si ya hubiera viales con partículas en el mercado (caso 2022)</td></tr>
+<tr><td>2019 · P2-3</td><td>Viales liberados por identificación visual y certificado; excipientes analizados solo en apariencia e identificación</td><td><span class="tag tm">MAYOR</span></td><td>Control reducido sin certificar al proveedor; análisis incompleto frente a la monografía</td><td>Crítica si no se garantizara la identidad o la calidad</td></tr>
+<tr><td>2022 · P3-1</td><td>La misma inspección visual deficiente, con viales con partículas ya distribuidos y reacciones adversas</td><td><span class="tag tc">CRÍTICA</span></td><td>Producto nocivo ya en el paciente; agrupación y producto de riesgo alto</td><td>—</td></tr>
+<tr><td>2022 · P3-2</td><td>Viales y tampones liberados sin controles completos</td><td><span class="tag tm">MAYOR</span></td><td>Puede no cumplir la farmacopea o el expediente</td><td>Crítica si la investigación vincula las partículas a esos materiales</td></tr>
+<tr><td>2022 libre · P3-a</td><td>Reclamaciones con acciones correctoras sin seguimiento durante años</td><td><span class="tag to">OTRA</span> → <span class="tag tm">MAYOR</span></td><td>El sistema existe; sube por repetición</td><td>Mayor de entrada si no existiera sistema</td></tr>
+<tr><td>2022 libre · P3-b</td><td>Clientes del principio activo sin cualificar</td><td><span class="tag tm">MAYOR</span></td><td>Falla una medida de control de la distribución de principios activos</td><td>—</td></tr>
+<tr><td>2022 libre · P3-c</td><td>Sin procedimiento de datos críticos ni segunda verificación de pesadas</td><td><span class="tag tm">MAYOR</span></td><td>Riesgo de integridad de datos sin falsificación acreditada</td><td>Crítica con falsificación o registros ausentes</td></tr>
+<tr><td>2023 · P6</td><td>Retrabajo habitual sin aprobar; limpieza sin registros; laboratorio que no investiga resultados fuera de especificación</td><td><span class="tag tm">MAYOR</span> ×3 → <span class="tag tc">CRÍTICA</span></td><td>Cada una es mayor. La 1 y la 3 se agrupan en un fallo de sistema con un lote que incumple</td><td>El laboratorio sería crítica por sí solo si se acreditara falsificación</td></tr>
+<tr><td>2024 · P10</td><td>Sin procedimiento de control de psicótropos</td><td><span class="tag tm">MAYOR</span></td><td>Falta una medida de control obligatoria; sin daño ni fraude</td><td>—</td></tr>
+</table>
+<p class="src" style="margin-top:6px;white-space:normal">Respuestas completas en las páginas del cuarto ejercicio: EJ4_2019_Insp (P2), EJ4_2022_Insp (P3), EJ4_2022A_Insp (P3), EJ4_2023_Insp (P6) y EJ4_2024_Insp (P10).</p>
+</div>
+<h2>Fuentes</h2>
+<div class="box">
+<ul>
+<li>PIC/S, <a href="https://www.picscheme.org/layout/document.php?id=1609">PI 040-1, Guidance on the classification of GMP deficiencies</a> (adoptada el 25-9-2018, en vigor el 1-1-2019): definiciones (4), proceso (5), apéndice 1 (figuras 1 a 5), apéndice 2 (factores) y apéndice 3 (ejemplos). Copia local: <code></code>, con la transcripción de las figuras.</li>
+<li>Guía de NCF, anexo 1 (apartados 9.34 y 9.38, simulación del proceso aséptico), para el ejemplo del apartado 6. Copia local: <code></code>.</li>
+</ul>
+</div>
+<div class="footer">Tema 68 ETGOA · Anexo didáctico · 26/10/2026</div>
+</div>
+<script>
+document.querySelectorAll('.box.scroll table').forEach(function(tb){var h=[].map.call(tb.rows[0].cells,function(c){return c.textContent.trim()});[].slice.call(tb.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){if(i>0)c.setAttribute('data-l',h[i])})})});
+function v(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+var N=['Otra','Mayor','Crítica'],C=['o','m','c'];
+function calc(){
+ var a=v('a'),b=v('b'),c=v('c'),d=v('d'),r=document.getElementById('res'),L=document.getElementById('lvl'),W=document.getElementById('why');
+ var i=null,why='';
+ if(a==='1'){i=2;why='Crítica evidente: daño o riesgo significativo para el paciente, o fraude.'}
+ else if(a==='0'&&b==='1'){i=2;why='Clasificación inicial crítica: caso tasado del apéndice 3 o riesgo significativo de los pasos 1 y 2.'}
+ else if(a==='0'&&b==='0'&&(c==='1'||d==='1')){i=1;why=c==='1'?'Mayor inicial: producto que puede no cumplir su autorización, especificación, farmacopea o expediente.':'Mayor inicial: medida de control de NCF no implantada de forma efectiva.'}
+ else if(a==='0'&&b==='0'&&c==='0'&&d==='0'){i=0;why='Otra: desviación de las NCF sin efecto sobre el producto ni sobre el control.'}
+ if(i===null){r.className='res';L.textContent='—';W.textContent='Responde a las preguntas A a D.';return}
+ var up=document.querySelectorAll('input[name="up"]:checked').length,dn=document.querySelectorAll('input[name="down"]:checked').length,f=i;
+ if(up&&dn){why+=' Hay factores de los dos signos: decide con una evaluación global.'}
+ else if(up&&i<2){f=i+1;why+=' Sube un nivel, siempre que se cumpla la definición del nivel superior.'}
+ else if(dn&&i>0){f=i-1;why+=' Baja un nivel.'+(i===2?' Valora el producto ya distribuido.':'')}
+ r.className='res '+C[f];L.textContent=N[f];W.textContent=why;
+}
+function limpiar(){document.querySelectorAll('#herramienta + .box input').forEach(function(e){e.checked=false});calc()}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('change',calc)});
+</script>
+</body></html>

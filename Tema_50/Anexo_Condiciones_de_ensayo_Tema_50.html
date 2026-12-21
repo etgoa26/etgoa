@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Condiciones de ensayo — Tema 50</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #555; margin-bottom: 20px; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .flow-bar { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+  .flow-step { background: #2563eb; color: #fff; padding: 7px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .flow-arrow { color: #2563eb; font-size: 1.2rem; font-weight: 800; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .card-header { padding: 10px 16px; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 14px 16px; font-size: 0.78rem; line-height: 1.55; }
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body li::marker { color: #888; }
+  .c-blue .card-header   { background: #2563eb; }
+  .c-teal .card-header   { background: #0d9488; }
+  .c-purple .card-header { background: #7c3aed; }
+  .c-amber .card-header  { background: #d97706; }
+  .c-rose .card-header   { background: #e11d48; }
+  .c-slate .card-header  { background: #475569; }
+  .c-green .card-header  { background: #16a34a; }
+  .c-pink .card-header   { background: #db2777; }
+  .c-indigo .card-header { background: #4f46e5; }
+  .c-cyan .card-header   { background: #0891b2; }
+  .c-orange .card-header { background: #ea580c; }
+  .tag { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin: 1px 2px; }
+  .tag.green  { background: #d1fae5; color: #065f46; }
+  .tag.amber  { background: #fef3c7; color: #92400e; }
+  .tag.rose   { background: #ffe4e6; color: #9f1239; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.teal   { background: #ccfbf1; color: #134e4a; }
+  .tag.cyan   { background: #cffafe; color: #155e75; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+  .tag.slate  { background: #f1f5f9; color: #334155; }
+  .kv { display: flex; gap: 6px; margin-bottom: 5px; }
+  .kv .k { font-weight: 700; min-width: 120px; flex-shrink: 0; color: #334155; }
+  .kv .v { color: #475569; }
+  .mnem { background: #fefce8; border-left: 3px solid #eab308; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; }
+  .mnem b { color: #854d0e; }
+  .hl  { background: #dbeafe; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl2 { background: #fce7f3; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl3 { background: #d1fae5; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .hl4 { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.7rem; color: #94a3b8; }
+  .full { grid-column: 1 / -1; }
+  .via-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 6px; }
+  .via-table th { text-align: left; padding: 5px 8px; background: #f1f5f9; color: #334155; font-weight: 700; }
+  .via-table td { padding: 5px 8px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .duo-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .duo-box h4 { font-size: 0.78rem; margin-bottom: 4px; }
+  .section-divider { grid-column: 1 / -1; text-align: center; padding: 6px 0; font-size: 0.72rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; border-top: 2px dashed #cbd5e1; margin-top: 4px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 6px; }
+  .trio-box { background: #f8fafc; border-radius: 8px; padding: 10px; }
+  .trio-box h4 { font-size: 0.76rem; margin-bottom: 4px; color: #334155; }
+  .quiz-section { margin-top: 40px; max-width: 1100px; margin-left:auto; margin-right:auto; }
+  .quiz-section > h2 { font-size:1.1rem; color:#1565c0; border-bottom:2px solid #1565c0; padding-bottom:4px; margin-bottom:12px; }
+  .quiz-card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .quiz-card .quiz-meta { font-size:0.72rem; color:#666; margin-bottom:6px; }
+  .quiz-card .quiz-q { font-weight:600; margin-bottom:10px; line-height:1.45; }
+  .quiz-card .quiz-opts button { display:block; width:100%; text-align:left; background:#f5f5f5;
+    border:1px solid #ccc; border-radius:5px; padding:7px 10px; margin:4px 0;
+    cursor:pointer; font-size:0.88rem; transition:background 0.15s; }
+  .quiz-card .quiz-opts button:hover:not(:disabled) { background:#e3f2fd; }
+  .quiz-card .quiz-opts button.correct  { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+  .quiz-card .quiz-opts button.wrong    { background:#ffcdd2!important; border-color:#c62828; color:#7f0000; }
+  .quiz-card .quiz-opts button.revealed { background:#c8e6c9!important; border-color:#388e3c; color:#1b5e20; }
+  .quiz-card .quiz-opts button:disabled { cursor:default; }
+  .quiz-reset { font-size:0.75rem; color:#1565c0; cursor:pointer; margin-top:6px; text-decoration:underline; border:none; background:none; padding:0; }
+  .quiz-card.anulada { border-left:4px solid #e53935; opacity:0.75; }
+  .tag-prior { background:#1565c0; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-sec   { background:#6d4c41; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .tag-anul  { background:#e53935; color:#fff; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:4px; }
+  .ej4-card  { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px;
+    padding:14px; margin:12px 0; white-space:pre-wrap; font-size:0.85rem; max-height:400px; overflow-y:auto; }
+
+  .wrap{max-width:1100px;margin:0 auto}
+  .full{grid-column:1/-1}
+  .mx{width:100%;border-collapse:collapse;font-size:.76rem}
+  .mx th{background:#1e293b;color:#fff;padding:7px 8px;text-align:left;font-weight:700}
+  .mx td{border-bottom:1px solid #e5e7eb;padding:7px 8px;vertical-align:top}
+  .mx tr:nth-child(even) td{background:#f8fafc}
+  .mx td:first-child{font-weight:700;white-space:nowrap}
+  .no{color:#9f1239;font-weight:700}
+  .tree{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem}
+  .node{border:2px solid #2563eb;background:#eff6ff;border-radius:10px;padding:8px 12px;text-align:center;max-width:460px}
+  .node.q{border-color:#d97706;background:#fffbeb;font-weight:700}
+  .node.ok{border-color:#16a34a;background:#f0fdf4}
+  .node.ko{border-color:#e11d48;background:#fff1f2}
+  .arrow{color:#64748b;font-weight:800}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+  .split>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .node.leaf{font-size:.74rem;padding:7px 9px}
+  .split.tight{gap:8px}
+  .per{display:block;font-weight:800;font-size:.8rem;margin-bottom:2px;white-space:nowrap}
+  .split.w21{grid-template-columns:2fr 1fr}
+  .split.w12{grid-template-columns:1fr 2fr}
+  .xnote{font-size:.72rem;color:#555;text-align:center;margin-bottom:10px}
+  .lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#475569}
+  .tl{display:flex;align-items:center;gap:0;margin:6px 0 12px;flex-wrap:wrap}
+  .tl .pt{background:#2563eb;color:#fff;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;padding:0 6px}
+  .tl .ln{height:3px;background:#93c5fd;width:22px}
+  .tl.acc .pt{background:#e11d48}.tl.acc .ln{background:#fda4af}
+  .tl.int .pt{background:#d97706}.tl.int .ln{background:#fcd34d}
+  .tlname{font-size:.74rem;font-weight:700;margin-top:4px}
+  .phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .ph{border-radius:10px;padding:10px 12px;font-size:.76rem;line-height:1.5;border:1px solid #e5e7eb;background:#fff}
+  .ph h4{font-size:.8rem;margin-bottom:4px}
+  .ph .when{display:inline-block;font-size:.66rem;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff;margin-bottom:5px}
+  .pre{background:#2563eb}.post{background:#16a34a}
+  @media (max-width:640px){.split,.split.w21,.split.w12{grid-template-columns:1fr}.mx{font-size:.7rem}}
+  .mx tr.grp td{background:#e0e7ff!important;color:#3730a3;font-weight:800;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;white-space:normal}
+  .mx td.lotes{background:#f5f3ff!important;font-weight:400;white-space:normal;min-width:140px}
+</style></head><body>
+<div class="wrap">
+<h1>🌡️ Tema 50 · Condiciones de ensayo: cuál y cuándo</h1>
+<div class="subtitle">Anexo visual del modelo del tema 50 ETGOA (estudios de estabilidad). Recoge las condiciones de almacenamiento de la ICH Q1A(R2), qué estudio se hace en cada caso y cuándo entra cada uno en el ciclo de vida. Todas las cifras salen del modelo.</div>
+<div class="grid">
+<div class="section-divider full">1 · Los lotes: quién se ensaya</div>
+<div class="card c-indigo full"><div class="card-header">🧪 Lote primario, piloto, de producción y de compromiso</div><div class="card-body">
+<div class="trio">
+<div class="trio-box"><b>Lote primario</b> · se define por su <span class="hl">función</span>: aporta los datos del estudio formal que se presentan en la solicitud de registro para fijar el período de revalidación o de validez. Puede ser piloto o de producción.</div>
+<div class="trio-box"><b>Lote a escala piloto</b> · se define por su <span class="hl">escala</span>: procedimiento plenamente representativo del de producción, que lo simula. En formas orales sólidas, como mínimo <span class="hl2">1/10 de la escala de producción o 100.000 comprimidos o cápsulas</span>, lo que sea mayor.</div>
+<div class="trio-box"><b>Lote de producción</b> · escala de producción, con los equipos de producción y en la instalación especificados en la solicitud. Los <b>lotes de compromiso</b> son lotes de producción que continúan el estudio tras la autorización.</div>
+</div>
+</div></div>
+<div class="section-divider full">2 · La matriz de condiciones</div>
+<div class="card c-blue full"><div class="card-header">📋 Qué condición, cuánto tiempo y con qué lotes</div><div class="card-body" style="overflow-x:auto">
+<table class="mx">
+<tr><th style="width:15%">Producto o estudio</th><th style="width:19%">Lotes</th><th style="width:23%">Largo plazo</th><th style="width:22%">Intermedia</th><th style="width:21%">Acelerada</th></tr>
+<tr class="grp"><td colspan="5">Estudios formales (ICH Q1A(R2)) · meses = datos mínimos al registro</td></tr>
+<tr><td>Caso general</td><td class="lotes" rowspan="4"><b>Sustancia activa:</b> <span class="hl">3 primarios</span>, como mínimo a escala piloto<br/><br/><b>Medicamento:</b> <span class="hl">3</span>, al menos <span class="hl">2 a escala piloto</span> y el tercero menor si se justifica</td><td><b>25 °C ± 2 °C / 60 % HR ± 5 % HR</b><br/>o <b>30 °C ± 2 °C / 65 % HR ± 5 % HR</b><br/><span class="hl">12 meses</span></td><td><b>30 °C ± 2 °C / 65 % HR ± 5 % HR</b><br/><span class="hl">6 meses</span> (diseño a 12)<br/><i>solo si hace falta (ver § 3)</i></td><td><b>40 °C ± 2 °C / 75 % HR ± 5 % HR</b><br/><span class="hl">6 meses</span></td></tr>
+<tr><td>Nevera</td><td><b>5 °C ± 3 °C</b><br/><span class="hl">12 meses</span></td><td class="no">no procede</td><td><b>25 °C / 60 % HR</b><br/><span class="hl">6 meses</span></td></tr>
+<tr><td>Congelador</td><td><b>−20 °C ± 5 °C</b><br/><span class="hl">12 meses</span></td><td class="no">no procede</td><td class="no">sin acelerada<br/><span style="font-weight:400;color:#1a1a2e">el efecto térmico se evalúa sobre <b>1 lote</b> a temperatura superior</span></td></tr>
+<tr><td>Envase semipermeable<br/><span style="font-weight:400">(acuosos)</span></td><td><b>25 °C / 40 % HR</b> o <b>30 °C / 35 % HR</b><br/><span class="hl">12 meses</span></td><td><b>30 °C / 65 % HR</b> · <span class="hl">6 meses</span><br/><i>solo con largo plazo a 25/40 y cambio significativo distinto de la pérdida de agua</i></td><td><b>40 °C / ≤ 25 % HR</b> · <span class="hl">6 meses</span><br/>+ control de <b>pérdida de agua</b></td></tr>
+<tr><td>Veterinario<br/><span style="font-weight:400">VICH GL3(R)</span></td><td>los mismos</td><td colspan="3">Mismas condiciones. El medicamento rebaja a <span class="hl">6 meses</span> los datos de largo plazo, también en nevera y congelador; la sustancia activa mantiene <span class="hl">12 meses</span>.</td></tr>
+<tr><td>Biológicos<br/><span style="font-weight:400">ICH Q5C</span></td><td>—</td><td colspan="3">Vida útil basada en <b>datos en tiempo real</b>.</td></tr>
+<tr class="grp"><td colspan="5">Otros estudios · condición o diseño</td></tr>
+<tr><td>Degradación forzada</td><td><span class="hl">1 lote</span></td><td colspan="3">Incrementos de <b>10 °C</b> sobre la acelerada (50, 60 °C…), <b>≥ 75 % HR</b>, oxidación, fotólisis e hidrólisis en amplio rango de pH.</td></tr>
+<tr><td>Fotoestabilidad<br/><span style="font-weight:400">ICH Q1B</span></td><td><span class="hl">≥ 1 lote primario</span></td><td colspan="3">Iluminación ≥ <span class="hl">1,2 millones de lux·hora</span> y ultravioleta cercano ≥ <span class="hl">200 W·h/m²</span>.</td></tr>
+<tr><td>En uso · multidosis<br/><span style="font-weight:400">CPMP/QWP/2934/99</span></td><td><span class="hl">≥ 2 lotes</span>, como mínimo piloto; uno próximo al final de su validez o, si no lo hay, uno ensayado en el último punto del estudio presentado</td><td colspan="3"><b>Estudio propio, fuera de los formales.</b> Simula el uso real tras la primera apertura, con extracciones repetidas a intervalos comparables a los de la práctica.</td></tr>
+<tr><td>En uso · reconstituido o diluido<br/><span style="font-weight:400">ICH Q1A(R2)</span></td><td>los <b>lotes primarios</b> del estudio formal, sin cifra propia</td><td colspan="3"><b>Dentro de los estudios formales.</b> El producto preparado se ensaya durante el periodo de uso propuesto, en el punto inicial y en el final, y a los <span class="hl">12 meses</span> o en el último punto disponible si no hay datos de toda la validez. No se repite en los lotes de compromiso.</td></tr>
+<tr><td>Lotes de compromiso</td><td>lotes de producción</td><td colspan="3">Mismo protocolo, hasta cubrir el período concedido.</td></tr>
+<tr><td>Estabilidad en curso</td><td><span class="hl">≥ 1 lote al año</span> por dosis y tipo de envase</td><td colspan="3">Programa de las normas de correcta fabricación durante toda la vida comercial.</td></tr>
+</table>
+</div></div>
+<div class="section-divider full">3 · Cuándo se hace la intermedia y qué período se fija</div>
+<div class="card c-amber full"><div class="card-header">🌳 Árbol de decisión: intermedia y período de validez</div><div class="card-body">
+<div class="xnote"><b>X</b> = meses cubiertos por los datos de largo plazo. Cada hoja verde da el <b>tope</b> del período que puede proponerse; se aplica el menor de los dos límites. «Análisis» = regresión con su banda del 95 %.</div>
+<div class="tree">
+<div class="node">Acelerada a <b>40 °C / 75 % HR</b> sobre los lotes primarios</div>
+<div class="arrow">▼</div>
+<div class="node q">¿Cambio significativo en la acelerada?</div>
+<div class="split w12">
+<div><span class="lbl">No · sin intermedia</span><div class="node q">¿Cambio o variabilidad apreciables en el atributo?</div>
+<div class="split tight">
+<div><span class="lbl">No · datos planos</span><div class="node ok leaf"><span class="per">2X · máx. X + 12 m</span>Análisis omitido con justificación.</div></div>
+<div><span class="lbl">Sí</span><div class="node q">¿Análisis hecho?</div>
+<div class="split tight">
+<div><span class="lbl">Sí</span><div class="node ok leaf"><span class="per">2X · máx. X + 12 m</span></div></div>
+<div><span class="lbl">No</span><div class="node ok leaf"><span class="per">1,5X · máx. X + 6 m</span>Con datos de apoyo.</div></div>
+</div></div>
+</div></div>
+<div><span class="lbl">Sí</span><div class="node q">¿A qué condición se hizo el largo plazo?</div>
+<div class="split tight w21">
+<div><span class="lbl">25/60</span><div class="node">Se añade la <b>intermedia 30/65</b>, evaluada frente a los mismos criterios de cambio significativo.</div>
+<div class="node q">¿Cambio significativo en la intermedia?</div>
+<div class="split tight">
+<div><span class="lbl">No</span><div class="node q">¿Análisis hecho?</div>
+<div class="split tight">
+<div><span class="lbl">Sí</span><div class="node ok leaf"><span class="per">1,5X · máx. X + 6 m</span></div></div>
+<div><span class="lbl">No</span><div class="node ok leaf"><span class="per">X + 3 m</span></div></div>
+</div></div>
+<div><span class="lbl">Sí</span><div class="node ko leaf"><span class="per">Sin extrapolar · ≤ X</span>Puede exigirse un período menor.</div></div>
+</div></div>
+<div><span class="lbl">30/65</span><div class="node ko">La intermedia <b>ya no procede</b>: esa condición es de por sí más exigente.</div></div>
+</div></div>
+</div>
+</div>
+<div class="mnem" style="margin-top:14px"><b>Ejemplos con X = 12 meses y sin cambio significativo en acelerada:</b> datos planos, 2 × 12 = 24 y 12 + 12 = 24 → <span class="hl">24 meses</span> · cambio apreciable sin análisis, 1,5 × 12 = 18 y 12 + 6 = 18 → <span class="hl">18 meses</span> · el mismo caso con X = 24: 1,5 × 24 = 36, pero el tope de + 6 lo deja en <span class="hl">30 meses</span>. Todo período extrapolado se confirma con los lotes de compromiso, con un punto al final del período.</div>
+<div class="duo" style="margin-top:14px">
+<div class="duo-box"><b>❄️ Nevera:</b> acelerada a 25/60. Con cambio significativo <b>no se extrapola</b>: el período se basa en el largo plazo y puede exigirse uno más corto que el cubierto por él.</div>
+<div class="duo-box"><b>⏱️ Cambio en los 3 primeros meses (nevera):</b> se razona el efecto de las <b>salidas breves</b> de la condición del etiquetado. Basta un ensayo sobre un solo lote, de menos de 3 meses y con puntos más frecuentes; no hace falta prolongar la acelerada hasta los 6 meses.</div>
+</div>
+</div></div>
+<div class="card c-rose"><div class="card-header">⚠️ Qué es cambio significativo</div><div class="card-body">
+<p><b>Sustancia activa:</b> incumple su especificación.</p>
+<p style="margin-top:6px"><b>Producto terminado:</b> basta <span class="hl2">uno</span> de estos supuestos:</p>
+<ul>
+<li>variación del <span class="hl2">5 %</span> en la valoración respecto al valor inicial, o fallo de potencia biológica o inmunológica;</li>
+<li>un producto de degradación por encima de su criterio;</li>
+<li>fallo de apariencia, propiedades físicas o funcionalidad;</li>
+<li>pH fuera de su criterio, según la forma;</li>
+<li>fallo de disolución en <span class="hl2">12 unidades</span>, según la forma.</li>
+</ul>
+<p style="margin-top:6px"><b>Envase semipermeable:</b> además, pérdida de agua del <span class="hl2">5 %</span> tras el equivalente a 3 meses a 40 °C y HR ≤ 25 %.</p>
+</div></div>
+<div class="card c-teal"><div class="card-header">📅 Calendario de muestreo</div><div class="card-body">
+<div class="tlname">Largo plazo · cada 3 meses el 1.er año, cada 6 el 2.º y anual después</div>
+<div class="tl"><span class="pt">0</span><span class="ln"></span><span class="pt">3</span><span class="ln"></span><span class="pt">6</span><span class="ln"></span><span class="pt">9</span><span class="ln"></span><span class="pt">12</span><span class="ln"></span><span class="pt">18</span><span class="ln"></span><span class="pt">24</span><span class="ln"></span><span class="pt">…</span></div>
+<div class="tlname">Intermedia · mínimo 4 puntos en 12 meses</div>
+<div class="tl int"><span class="pt">0</span><span class="ln"></span><span class="pt">6</span><span class="ln"></span><span class="pt">9</span><span class="ln"></span><span class="pt">12</span></div>
+<div class="tlname">Acelerada · mínimo 3 puntos en 6 meses</div>
+<div class="tl acc"><span class="pt">0</span><span class="ln"></span><span class="pt">3</span><span class="ln"></span><span class="pt">6</span></div>
+<p style="font-size:.72rem;color:#555">Meses. En acelerada se añade un cuarto punto, o más muestras al final, si se prevé acercarse al cambio significativo.</p>
+</div></div>
+<div class="section-divider full">4 · Los demás estudios: cuándo entra cada uno</div>
+<div class="card c-slate full"><div class="card-header">🧭 Del desarrollo a la vida comercial</div><div class="card-body">
+<div class="phase">
+<div class="ph"><span class="when pre">Antes · desarrollo</span><h4>Degradación forzada (estrés)</h4>Un único lote. Incrementos de <b>10 °C</b> sobre la acelerada (50, 60 °C…), humedad <b>≥ 75 % HR</b>, oxidación, fotólisis e hidrólisis en amplio rango de pH. Identifica las vías de degradación y valida el método indicador de estabilidad.</div>
+<div class="ph"><span class="when pre">Antes · registro</span><h4>Formales (ICH Q1A(R2))</h4>Largo plazo, acelerada e intermedia sobre los lotes primarios. Son los únicos que <b>fijan</b> el período.</div>
+<div class="ph"><span class="when pre">Antes · registro</span><h4>Fotoestabilidad (ICH Q1B)</h4>≥ 1 lote primario. Forzadas y después confirmatorio secuencial. Exposición ≥ <span class="hl">1,2 millones de lux·hora</span> y ≥ <span class="hl">200 W·h/m²</span> de ultravioleta cercano. Opción 1: lámpara D65/ID65 · Opción 2: fluorescente blanca fría + ultravioleta cercano (320–400 nm).</div>
+<div class="ph"><span class="when pre">Antes · registro</span><h4>En uso</h4>Dos estudios distintos. Multidosis tras la primera apertura: estudio propio sobre ≥ 2 lotes piloto, uno envejecido. Reconstituido o diluido: dentro de los formales, sobre los lotes primarios, al inicio y al final. Conclusiones en <b>3.2.P.8.1</b>; compatibilidad con el diluyente en <b>3.2.P.2.6</b>.</div>
+<div class="ph"><span class="when post">Después · autorización</span><h4>Lotes de compromiso</h4>Si el largo plazo de los primarios no cubre el período concedido, se continúa sobre lotes de producción con el mismo protocolo.</div>
+<div class="ph"><span class="when post">Después · vida comercial</span><h4>Estabilidad en curso</h4>Normas de correcta fabricación: ≥ 1 lote al año por dosis y tipo de envase, del producto terminado (EudraLex Vol. 4, Parte I, Cap. 6) y de la sustancia activa (Parte II).</div>
+</div>
+<div class="mnem" style="margin-top:12px"><b>Estériles: el plazo tiene dos límites.</b> El estudio en uso demuestra la estabilidad química y física (y, en el multidosis, sigue también lo microbiológico, sea o no estéril); la EMA (CPMP/QWP/159/96) añade en los estériles un tope microbiano, que se suma a esa estabilidad y no la sustituye: rige el plazo más corto · <b>reconstituido o diluido sin conservante:</b> uso inmediato y, en perfusión o inyección, normalmente ≤ <span class="hl">24 horas a 2–8 °C</span>, salvo preparación aséptica controlada y validada · <b>multidosis con conservante o no acuoso:</b> tras la primera apertura, normalmente ≤ <span class="hl">28 días</span>. La guía veterinaria del CVMP fija los mismos topes.</div>
+</div></div>
+<div class="section-divider full">5 · De la condición a la frase del etiquetado</div>
+<div class="card c-green full"><div class="card-header">🏷️ Frases uniformes del CHMP según dónde ha resultado estable</div><div class="card-body">
+<table class="mx">
+<tr><th>Estable en…</th><th>Frase</th></tr>
+<tr><td>Largo plazo 25/60 o 30/65 <b>y</b> acelerada 40/75</td><td>«No requiere condiciones especiales de conservación»</td></tr>
+<tr><td>Largo plazo 25/60 + intermedia 30/60 o 30/65, o largo plazo 30/65</td><td>«No conservar a temperatura superior a 30 °C» / «Conservar por debajo de 30 °C»</td></tr>
+<tr><td>Solo largo plazo 25/60</td><td>«No conservar a temperatura superior a 25 °C» / «Conservar por debajo de 25 °C»</td></tr>
+<tr><td>5 ± 3 °C</td><td>«Conservar en nevera (entre 2 °C y 8 °C)»</td></tr>
+<tr><td>Bajo cero</td><td>«Conservar en congelador»</td></tr>
+</table>
+<div class="mnem" style="margin-top:10px"><b>Regla de oro:</b> cuanto más exigente la condición superada, menos restrictiva la frase. La frase nunca compensa datos insuficientes ni suple un envase inadecuado.</div>
+</div></div>
+</div>
+<div class="footer" style="text-align:center;font-size:.72rem;color:#666;margin:22px 0 4px">ETGOA · Tema 50 · Anexo visual de condiciones de ensayo · fuente: modelo de examen del tema 50 y su trazabilidad</div>
+</div>
+</body></html>

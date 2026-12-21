@@ -74,7 +74,7 @@ const D={"fuentes": {"rd_acta": {"t": "rd824", "ap": "inspecciones", "cita": "En
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let store={};try{store=JSON.parse(localStorage.getItem('quiz_ncf_69_73')||'{}')}catch(e){store={}}
-function save{try{localStorage.setItem('quiz_ncf_69_73',JSON.stringify(store))}catch(e){}}
+function save(){try{localStorage.setItem('quiz_ncf_69_73',JSON.stringify(store))}catch(e){}}
 const S={vista:'entreno',tema:'todos',bloque:'todos'};let lista=[],pos=0,res={};
 const temaDe=h=>h.tema;
 // ---- trazabilidad
@@ -87,7 +87,7 @@ function trazHallazgo(h){return `<div class="tz" id="tz_${h.id}">${grupo('Requis
 function botonTraz(id){return `<button class="traz" onclick="document.getElementById('tz_${id}').classList.toggle('on')">Trazabilidad</button>`}
 // ---- menú lateral
 function cuenta(f){return D.hallazgos.filter(f).length}
-function menu{let h=`<button class="${S.tema==='todos'&&S.vista==='entreno'?'on':''}" onclick="ir('entreno','todos','todos')">Todos los temas<span class="n">${D.hallazgos.length}</span></button>`;
+function menu(){let h=`<button class="${S.tema==='todos'&&S.vista==='entreno'?'on':''}" onclick="ir('entreno','todos','todos')">Todos los temas<span class="n">${D.hallazgos.length}</span></button>`;
   D.temas.forEach(t=>{const n=t.n;h+=`<button class="tema ${S.tema==n&&S.bloque==='todos'&&S.vista==='entreno'?'on':''}" onclick="ir('entreno',${n},'todos')"><span>Tema ${n}<small>${esc(t.corto)}</small></span><span class="n">${cuenta(x=>x.tema==n)}</span></button>`;
     t.bloques.forEach(([b,l])=>{h+=`<button class="campo ${S.bloque===b&&S.vista==='entreno'?'on':''}" onclick="ir('entreno',${n},'${b}')">${esc(l)}<span class="n">${cuenta(x=>x.bloque===b)}</span></button>`});
     const ns=D.supuestos.filter(s=>s.tema==n).length;
@@ -99,13 +99,13 @@ function ir(v,t,b){S.vista=v;S.tema=t;S.bloque=b;$('#side').classList.remove('op
   ['entreno','supuestos','guia'].forEach(x=>$('#v_'+x).classList.toggle('hide',x!==v));
   const tm=D.temas.find(x=>x.n==t);
   $('#ruta').textContent=v==='guia'?'Guía rápida':(tm?`Tema ${tm.n} · ${tm.titulo}`:'Todos los temas')+(b!=='todos'?' › '+D.bloques[b]:'')+(v==='supuestos'?' › Supuestos integrados':'');
-  menu;if(v==='entreno')filtrar;if(v==='supuestos')supuestos;window.scrollTo(0,0)}
+  menu();if(v==='entreno')filtrar();if(v==='supuestos')supuestos();window.scrollTo(0,0)}
 // ---- hallazgos
-function filtrar{const t=$('#ft').value;let L=D.hallazgos.filter(h=>(S.tema==='todos'||h.tema==S.tema)&&(S.bloque==='todos'||h.bloque===S.bloque)&&
+function filtrar(){const t=$('#ft').value;let L=D.hallazgos.filter(h=>(S.tema==='todos'||h.tema==S.tema)&&(S.bloque==='todos'||h.bloque===S.bloque)&&
   (t==='todos'||(t==='trampas'&&h.veredicto!=='def')||(t==='def'&&h.veredicto==='def')||(t==='C'&&h.clase==='C')||(t==='falladas'&&store[h.id]===0)));
-  if($('#fr').checked)L=L.map(x=>[Math.random,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);lista=L;pos=0;res={};pinta}
-function pinta{const c=$('#tarjeta');if(!lista.length){c.innerHTML='<div class="card">No hay hallazgos con ese filtro.</div>';$('#prog i').style.width='0';return}
-  if(pos>=lista.length){resumen;return}
+  if($('#fr').checked)L=L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);lista=L;pos=0;res={};pinta()}
+function pinta(){const c=$('#tarjeta');if(!lista.length){c.innerHTML='<div class="card">No hay hallazgos con ese filtro.</div>';$('#prog i').style.width='0';return}
+  if(pos>=lista.length){resumen();return}
   const h=lista[pos];$('#prog i').style.width=(100*pos/lista.length)+'%';
   c.innerHTML=`<div class="card"><div class="meta"><span>${pos+1} / ${lista.length} · Tema ${h.tema} · ${esc(D.bloques[h.bloque])}</span><span>${botonTraz(h.id)}</span></div>${trazHallazgo(h)}
   <h2 class="t">${esc(h.titulo)}</h2><div class="ctx">${esc(h.contexto)}</div>
@@ -115,54 +115,54 @@ function pinta{const c=$('#tarjeta');if(!lista.length){c.innerHTML='<div class="
   <div id="p2"></div><div id="p3"></div><div id="p4"></div><div id="fin"></div></div>
   <div class="nav"><button id="ant" ${pos?'':'disabled'}>← Anterior</button><button id="sig" class="pri">Siguiente →</button></div>`;
   res[h.id]={pts:0,max:h.veredicto==='def'?4:2};
-  c.querySelectorAll('#p1 button').forEach(b=>b.onclick==>paso1(h,b));
-  $('#ant').onclick==>{pos--;pinta};$('#sig').onclick==>{pos++;pinta}}
+  c.querySelectorAll('#p1 button').forEach(b=>b.onclick=()=>paso1(h,b));
+  $('#ant').onclick=()=>{pos--;pinta()};$('#sig').onclick=()=>{pos++;pinta()}}
 function paso1(h,b){const bs=[...document.querySelectorAll('#p1 button')];bs.forEach(x=>x.disabled=true);
   const ok=b.dataset.v===h.veredicto;bs.forEach(x=>{if(x.dataset.v===h.veredicto)x.classList.add('ok')});if(!ok)b.classList.add('ko');if(ok)res[h.id].pts++;
   document.querySelector('#p1 .out').innerHTML=`<div class="fb ${ok?'':'ko'}">${ok?'Correcto.':'No: lo correcto es «'+esc(D.veredictos[h.veredicto])+'».'} ${esc(h.v_exp)}</div>`;paso2(h)}
 function paso2(h){const q=h.veredicto==='def'?'¿Qué requisito se incumple?':'¿En qué se apoya esa conclusión?';
-  const ops=h.req.map((r,i)=>[r,i]);ops.sort(=>Math.random-.5);
+  const ops=h.req.map((r,i)=>[r,i]);ops.sort(()=>Math.random()-.5);
   $('#p2').innerHTML=`<div class="paso"><h3><span>Paso 2.</span> ${q}</h3><div class="ops">${ops.map(([r,i])=>`<button data-i="${i}">${esc(r[0])}</button>`).join('')}</div><div class="out"></div></div>`;
-  document.querySelectorAll('#p2 button').forEach(b=>b.onclick==>{const bs=[...document.querySelectorAll('#p2 button')];bs.forEach(x=>x.disabled=true);
+  document.querySelectorAll('#p2 button').forEach(b=>b.onclick=()=>{const bs=[...document.querySelectorAll('#p2 button')];bs.forEach(x=>x.disabled=true);
     const ok=h.req[+b.dataset.i][1];bs.forEach(x=>{if(h.req[+x.dataset.i][1])x.classList.add('ok')});if(!ok)b.classList.add('ko');if(ok)res[h.id].pts++;
     document.querySelector('#p2 .out').innerHTML=`<div class="fb ${ok?'':'ko'}">${ok?'Correcto.':'No.'} ${esc(h.req_exp)}</div>`;
     if(h.veredicto==='def')paso3(h);else cierre(h)})}
 function paso3(h){$('#p3').innerHTML=`<div class="paso"><h3><span>Paso 3.</span> Clasificación según la PI 040-1</h3><div class="clases">${Object.entries(D.clases).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join('')}</div><div class="out"></div></div>`;
-  document.querySelectorAll('#p3 button').forEach(b=>b.onclick==>{const bs=[...document.querySelectorAll('#p3 button')];bs.forEach(x=>x.disabled=true);
+  document.querySelectorAll('#p3 button').forEach(b=>b.onclick=()=>{const bs=[...document.querySelectorAll('#p3 button')];bs.forEach(x=>x.disabled=true);
     const ok=b.dataset.c===h.clase;bs.forEach(x=>{if(x.dataset.c===h.clase)x.classList.add('ok')});if(!ok)b.classList.add('ko');if(ok)res[h.id].pts++;
     document.querySelector('#p3 .out').innerHTML=`<div class="fb ${ok?'':'ko'}"><span class="tag ${h.clase}">${D.clases[h.clase]}</span>${esc(h.cl_exp)}${h.factores?'<br><b>Factores:</b> '+esc(h.factores):''}</div>`;paso4(h)})}
-function paso4(h){const ops=h.corr.map((c,i)=>[c,i]);ops.sort(=>Math.random-.5);
+function paso4(h){const ops=h.corr.map((c,i)=>[c,i]);ops.sort(()=>Math.random()-.5);
   $('#p4').innerHTML=`<div class="paso"><h3><span>Paso 4.</span> Marca todas las correctoras adecuadas</h3><div class="ops">${ops.map(([c,i])=>`<button data-i="${i}">${esc(c[0])}</button>`).join('')}</div><div style="margin-top:8px"><button class="pri" id="corr">Corregir</button></div><div class="out"></div></div>`;
-  document.querySelectorAll('#p4 .ops button').forEach(b=>b.onclick==>b.classList.toggle('sel'));
-  $('#corr').onclick==>{$('#corr').disabled=true;let bien=true;document.querySelectorAll('#p4 .ops button').forEach(b=>{b.disabled=true;const c=h.corr[+b.dataset.i],s=b.classList.contains('sel');
+  document.querySelectorAll('#p4 .ops button').forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+  $('#corr').onclick=()=>{$('#corr').disabled=true;let bien=true;document.querySelectorAll('#p4 .ops button').forEach(b=>{b.disabled=true;const c=h.corr[+b.dataset.i],s=b.classList.contains('sel');
       if(c[1]&&s)b.classList.add('ok');else if(c[1]&&!s){b.classList.add('miss');bien=false}else if(!c[1]&&s){b.classList.add('ko');bien=false}
       if(!c[1]&&c[2])b.innerHTML+=`<span class="why">${esc(c[2])}</span>`});
     if(bien)res[h.id].pts++;
     document.querySelector('#p4 .out').innerHTML=`<div class="fb ${bien?'':'ko'}">${bien?'Correcto.':'Revisa: en verde discontinuo las adecuadas que no marcaste; en rojo las que no corrigen la deficiencia.'}</div>`;cierre(h)}}
 function modeloHTML(h){const req=h.req.find(r=>r[1])[0];
   if(h.veredicto!=='def')return `<p><b>Conclusión:</b> ${esc(D.veredictos[h.veredicto])}. ${esc(h.v_exp)}</p><p><b>Fundamento:</b> ${esc(req)}.</p>`;
-  return `<p><b>Requisito incumplido.</b> ${esc(req)}. ${esc(h.req_exp)}</p><p><b>Clasificación: ${D.clases[h.clase].toLowerCase}.</b> ${esc(h.cl_exp)}</p><p><b>Acciones correctoras y preventivas:</b></p><ul>${h.corr.filter(c=>c[1]).map(c=>'<li>'+esc(c[0])+'</li>').join('')}</ul>`}
-function cierre(h){const r=res[h.id];store[h.id]=r.pts===r.max?1:0;save;
+  return `<p><b>Requisito incumplido.</b> ${esc(req)}. ${esc(h.req_exp)}</p><p><b>Clasificación: ${D.clases[h.clase].toLowerCase()}.</b> ${esc(h.cl_exp)}</p><p><b>Acciones correctoras y preventivas:</b></p><ul>${h.corr.filter(c=>c[1]).map(c=>'<li>'+esc(c[0])+'</li>').join('')}</ul>`}
+function cierre(h){const r=res[h.id];store[h.id]=r.pts===r.max?1:0;save();
   $('#fin').innerHTML=`<div class="modelo"><b>Modelo de respuesta</b> <span class="small">(${r.pts}/${r.max} pasos)</span>${modeloHTML(h)}</div>`}
-function resumen{$('#prog i').style.width='100%';let T=0,M=0;const por={};lista.forEach(h=>{const r=res[h.id];if(!r)return;T+=r.pts;M+=r.max;
+function resumen(){$('#prog i').style.width='100%';let T=0,M=0;const por={};lista.forEach(h=>{const r=res[h.id];if(!r)return;T+=r.pts;M+=r.max;
   const b='Tema '+h.tema+' · '+D.bloques[h.bloque];por[b]=por[b]||[0,0];por[b][0]+=r.pts;por[b][1]+=r.max});
   $('#tarjeta').innerHTML=`<div class="card"><h2 class="t">Resultado: ${T} / ${M} pasos</h2><table><tr><th>Campo</th><th>Pasos</th><th>%</th></tr>${Object.entries(por).map(([b,[p,m]])=>`<tr><td>${esc(b)}</td><td>${p}/${m}</td><td>${Math.round(100*p/m)}</td></tr>`).join('')}</table>
-  <p class="small">Los hallazgos con algún paso fallado quedan guardados en este navegador: elige «Solo los que fallé» para repasarlos.</p><button class="pri" onclick="filtrar">Volver a empezar</button></div>`}
+  <p class="small">Los hallazgos con algún paso fallado quedan guardados en este navegador: elige «Solo los que fallé» para repasarlos.</p><button class="pri" onclick="filtrar()">Volver a empezar</button></div>`}
 // ---- supuestos
-function supuestos{const L=D.supuestos.filter(s=>S.tema==='todos'||s.tema==S.tema);const H=id=>D.hallazgos.find(h=>h.id===id);
+function supuestos(){const L=D.supuestos.filter(s=>S.tema==='todos'||s.tema==S.tema);const H=id=>D.hallazgos.find(h=>h.id===id);
   $('#sup').innerHTML=L.map((s,k)=>`<div class="card"><div class="meta"><span>Tema ${s.tema}</span><span>${botonTraz(s.id)}</span></div>
   <div class="tz" id="tz_${s.id}">${s.items.map(id=>grupo('Deficiencia: '+H(id).titulo,H(id).req_src.concat(H(id).cl_src))).join('')}${grupo('Factores y valoración conjunta',s.global_src)}</div>
   <h2 class="t">${esc(s.titulo)}</h2><p>${esc(s.enunciado)}</p>
   <ol>${s.items.map(id=>`<li class="acta" style="margin-left:0">${esc(H(id).hallazgo)}</li>`).join('')}</ol><p><i>${esc(s.nota)}</i></p>
   ${s.preguntas.map(p=>`<h3 style="font-size:.98rem">${esc(p)}</h3><textarea placeholder="Escribe aquí tu respuesta, como en el examen"></textarea>`).join('')}
   <div style="margin-top:10px"><button class="pri" data-k="${k}">Ver el modelo y autoevaluarme</button></div><div class="hide ms"></div></div>`).join('')||'<div class="card">Sin supuestos para este tema.</div>';
-  $('#sup').querySelectorAll('button.pri').forEach(b=>b.onclick==>{const s=L[+b.dataset.k],m=b.parentNode.nextElementSibling;m.classList.remove('hide');b.disabled=true;
+  $('#sup').querySelectorAll('button.pri').forEach(b=>b.onclick=()=>{const s=L[+b.dataset.k],m=b.parentNode.nextElementSibling;m.classList.remove('hide');b.disabled=true;
     m.innerHTML=`<h2 class="t">Modelo de respuesta</h2>${s.items.map((id,i)=>{const h=H(id);return `<div class="modelo"><b>Deficiencia ${i+1} · ${esc(h.titulo)}</b> <span class="tag ${h.clase}">${D.clases[h.clase]}</span>${modeloHTML(h)}</div>`}).join('')}
     <div class="modelo"><p>${esc(s.global_modelo)}</p></div>
     <h2 class="t">Autoevaluación</h2><div class="rub">${s.rubrica.map(r=>`<label><input type="checkbox" class="rb"> ${esc(r)}</label>`).join('')}</div><p class="small nota"></p>`;
-    m.querySelectorAll('.rb').forEach(x=>x.onchange==>{m.querySelector('.nota').textContent=`${m.querySelectorAll('.rb:checked').length} de ${s.rubrica.length} elementos presentes en tu respuesta.`})})}
-document.addEventListener('DOMContentLoaded',=>{
-  ['#ft','#fr'].forEach(s=>$(s).onchange=filtrar);$('#menu').onclick==>$('#side').classList.toggle('open');
+    m.querySelectorAll('.rb').forEach(x=>x.onchange=()=>{m.querySelector('.nota').textContent=`${m.querySelectorAll('.rb:checked').length} de ${s.rubrica.length} elementos presentes en tu respuesta.`})})}
+document.addEventListener('DOMContentLoaded',()=>{
+  ['#ft','#fr'].forEach(s=>$(s).onchange=filtrar);$('#menu').onclick=()=>$('#side').classList.toggle('open');
   $('#guiac').innerHTML=D.guia.map(([t,items,src],i)=>`<div class="card guia"><div class="meta"><b style="color:var(--ink);font-size:1rem">${esc(t)}</b>${src.length?botonTraz('g'+i):''}</div>${src.length?`<div class="tz" id="tz_g${i}">${grupo('Fuentes',src)}</div>`:''}<ul>${items.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`).join('')+
     `<div class="card"><b>Practica después con los casos reales</b><ul>${D.ej4.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`;
   const m=location.hash.match(/^#t(\d+)/);const t=m&&D.temas.some(x=>x.n==m[1])?+m[1]:'todos';ir('entreno',t,'todos')});

@@ -194,7 +194,7 @@ const D = {"casos": [{"id": "c1", "tit": "Primera administración de un antidepr
 const $ = s => document.querySelector(s);
 const NUM = {}; D.orden.forEach((id,i)=>NUM[id]=i+1);
 function chips(ids){return '<div class="srcs">'+ids.map(i=>`<button class="sref" data-f="${i}">[${NUM[i]}] ${D.fuentes[i].corto}</button>`).join('')+'</div>';}
-document.addEventListener('click',e=>{const b=e.target.closest('.sref');if(!b)return;const el=document.getElementById('f-'+b.dataset.f);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(=>el.classList.remove('flash'),1600);});
+document.addEventListener('click',e=>{const b=e.target.closest('.sref');if(!b)return;const el=document.getElementById('f-'+b.dataset.f);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);});
 $('#ambito').innerHTML = D.ambito + chips(['m13']);
 // cuadrícula
 const g = $('#grid');
@@ -207,15 +207,15 @@ D.filas.forEach(([k,n])=>{
   g.insertAdjacentHTML('beforeend',h+'</div>');
 });
 const TIPO={req:'Debe estar cerrado',cond:'Solo si se da la condición',info:'Permite o informa'};
-function limpia{document.querySelectorAll('.cell,.ch').forEach(x=>x.classList.remove('on','dim'));}
-function verCelda(ix){limpia;const c=D.celdas[ix];document.querySelector(`.cell[data-i="${ix}"]`).classList.add('on');
+function limpia(){document.querySelectorAll('.cell,.ch').forEach(x=>x.classList.remove('on','dim'));}
+function verCelda(ix){limpia();const c=D.celdas[ix];document.querySelector(`.cell[data-i="${ix}"]`).classList.add('on');
   const puertas=c.c[0]===c.c[1]?D.cols[c.c[0]][0]:D.cols[c.c[0]][0]+' → '+D.cols[c.c[1]][0];
   let h=`<div class="tipo ${c.t}">${TIPO[c.t]} · ${puertas}</div><h3>${c.tit}</h3><p>${c.tx}</p>`;
   if(c.arbol)h+=`<p><button class="btn" onclick="irArbol('${c.arbol}')">Ir al árbol de decisión →</button></p>`;
   if(c.esq)h+=`<p><button class="btn" onclick="document.getElementById('e-${c.esq}').scrollIntoView({behavior:'smooth',block:'start'})">Ir al esquema de casos →</button></p>`;
-  if(c.calc)h+=`<p><button class="btn" onclick="document.querySelector('#dur').focus">Ir a la calculadora →</button></p>`;
+  if(c.calc)h+=`<p><button class="btn" onclick="document.querySelector('#dur').focus()">Ir a la calculadora →</button></p>`;
   $('#panel').innerHTML=h+chips(c.src);}
-function verPuerta(ci){limpia;document.querySelector(`.ch[data-c="${ci}"]`).classList.add('on');
+function verPuerta(ci){limpia();document.querySelector(`.ch[data-c="${ci}"]`).classList.add('on');
   const its=D.celdas.map((c,ix)=>[c,ix]).filter(([c])=>c.c[0]<=ci&&ci<=c.c[1]);
   document.querySelectorAll('.cell').forEach(el=>{const c=D.celdas[el.dataset.i];if(!(c.c[0]<=ci&&ci<=c.c[1]))el.classList.add('dim');});
   const grupo=t=>its.filter(([c])=>c.t===t).map(([c,ix])=>`<li><b>${D.filas.find(f=>f[0]===c.f)[1]}:</b> ${c.tit}. <button class="sref" onclick="verCelda(${ix})">ver regla</button></li>`).join('');
@@ -230,7 +230,7 @@ function verPuerta(ci){limpia;document.querySelector(`.ch[data-c="${ci}"]`).clas
 g.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)return verCelda(+c.dataset.i);const h=e.target.closest('.ch[data-c]');if(h)verPuerta(+h.dataset.c);});
 // calculadora
 function fmt(d){if(d===null)return'—';if(typeof d==='string')return d;if(d%30===0)return (d/30)+(d===30?' mes':' meses');if(d%7===0)return (d/7)+(d===7?' semana':' semanas');return d+' días';}
-function calc{const v=parseFloat($('#dur').value);const u=$('#uni').value;const fin=$('#fin').value;
+function calc(){const v=parseFloat($('#dur').value);const u=$('#uni').value;const fin=$('#fin').value;
   if(!(v>0)){$('#ro').textContent=$('#nr').textContent='—';$('#cnota').textContent='';$('#csrc').innerHTML='';return;}
   const d=v*(u==='d'?1:u==='s'?7:30);let ro,nr,nota,src;
   if(fin==='ec'){src=['m51','m5d','m5b'];
@@ -244,7 +244,7 @@ function calc{const v=parseFloat($('#dur').value);const u=$('#uni').value;const 
     else{ro=180;nr=270;nota='Tratamiento de más de 3 meses. En la Unión Europea se aceptan 6 meses en no roedor.';}
   }
   $('#ro').textContent=fmt(ro);$('#nr').textContent=fmt(nr);$('#cnota').textContent=nota;$('#csrc').innerHTML=chips(src).replace('<div class="srcs">','').replace(/<\/div>$/,'');}
-['dur','uni','fin'].forEach(i=>$('#'+i).addEventListener('input',calc));calc;
+['dur','uni','fin'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
 // árboles
 const EST={};
 function arbolCompleto(a){const N=a.nodos,vistos={};
@@ -289,15 +289,15 @@ D.despl.forEach(d=>{$('#despl').insertAdjacentHTML('beforeend',`<details id="${d
 D.filas.forEach(([k,n])=>{const g=D.ge[k]||[];$('#gest').insertAdjacentHTML('beforeend',`<li><b>${n}:</b> ${g.length?g.map(([t,nom,cod,u])=>`<a href="${u}" target="_blank" rel="noopener">${nom}</a> (${cod})`).join('; '):D.sg[k]}.</li>`);});
 // casos para practicar
 const QEST={};let qcur=0;
-function qmezcla(n,sem){const a=[...Array(n).keys];let x=sem;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function qmarcador{let ok=0,tot=0,hechas=0;D.casos.forEach((c,ci)=>c.qs.forEach((q,qi)=>{tot++;const e=QEST[ci+'-'+qi];if(e&&e.corr){hechas++;if(e.bien)ok++;}}));
+function qmezcla(n,sem){const a=[...Array(n).keys()];let x=sem;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qmarcador(){let ok=0,tot=0,hechas=0;D.casos.forEach((c,ci)=>c.qs.forEach((q,qi)=>{tot++;const e=QEST[ci+'-'+qi];if(e&&e.corr){hechas++;if(e.bien)ok++;}}));
   $('#qmarc').textContent=hechas?`Aciertos: ${ok} de ${hechas} preguntas corregidas (${tot} en total).`:`${D.casos.length} casos · ${tot} preguntas.`;
   document.querySelectorAll('.qtab').forEach(t=>{const ci=+t.dataset.c;const qs=D.casos[ci].qs;const h=qs.filter((q,qi)=>(QEST[ci+'-'+qi]||{}).corr).length;
     const b=qs.filter((q,qi)=>(QEST[ci+'-'+qi]||{}).bien).length;t.querySelector('.pt').textContent=h?`${b}/${qs.length}`:'';});}
 function qguias(gs){return gs.length?'<div class="qguias"><b>Guía de referencia:</b> '+gs.map(([t,nom,u,fila])=>`<a class="gtag" href="${u}" target="_blank" rel="noopener" title="${nom}">${t}</a>${fila?` <span style="color:var(--mute)">(${fila})</span>`:''}`).join(' ')+'</div>':'';}
-function qpinta{const ci=qcur,c=D.casos[ci];
+function qpinta(){const ci=qcur,c=D.casos[ci];
   document.querySelectorAll('.qtab').forEach(t=>t.classList.toggle('on',+t.dataset.c===ci));
-  let h=`<div class="qcaso"><b>Caso ${ci+1} · ${c.tit}</b>${}</div>`;
+  let h=`<div class="qcaso"><b>Caso ${ci+1} · ${c.tit}</b>${c.txt}</div>`;
   c.qs.forEach((q,qi)=>{const k=ci+'-'+qi,e=QEST[k]||{sel:[]},orden=qmezcla(q.ops.length,(ci+1)*31+qi*7+3);
     const tipo=q.tipo==='multi'?'checkbox':'radio';
     h+=`<div class="qq"><fieldset><legend>${qi+1}. ${q.q}</legend><div class="qtipo">${q.tipo==='multi'?'Marca todas las que procedan.':'Elige una.'}</div>`;
@@ -311,16 +311,16 @@ function qpinta{const ci=qcur,c=D.casos[ci];
     else h+=`<div class="qacc"><button class="btn si" data-q="${k}" data-r="c">Corregir</button></div>`;
     h+='</div>';});
   h+=`<div class="qacc">${ci>0?'<button class="btn" data-n="-1">← Caso anterior</button>':''}${ci<D.casos.length-1?'<button class="btn" data-n="1">Caso siguiente →</button>':''}</div>`;
-  $('#qcuerpo').innerHTML=h;qmarcador;}
+  $('#qcuerpo').innerHTML=h;qmarcador();}
 D.casos.forEach((c,ci)=>$('#qtabs').insertAdjacentHTML('beforeend',`<button class="qtab" data-c="${ci}">${ci+1}. ${c.tit}<span class="pt"></span></button>`));
-$('#qtabs').addEventListener('click',e=>{const t=e.target.closest('.qtab');if(!t)return;qcur=+t.dataset.c;qpinta;});
-$('#qcuerpo').addEventListener('click',e=>{const n=e.target.closest('button[data-n]');if(n){qcur+=+n.dataset.n;qpinta;$('#quiz').scrollIntoView({behavior:'smooth'});return;}
+$('#qtabs').addEventListener('click',e=>{const t=e.target.closest('.qtab');if(!t)return;qcur=+t.dataset.c;qpinta();});
+$('#qcuerpo').addEventListener('click',e=>{const n=e.target.closest('button[data-n]');if(n){qcur+=+n.dataset.n;qpinta();$('#quiz').scrollIntoView({behavior:'smooth'});return;}
   const b=e.target.closest('button[data-q]');if(!b)return;const k=b.dataset.q,[ci,qi]=k.split('-').map(Number),q=D.casos[ci].qs[qi];
-  if(b.dataset.r==='x'){delete QEST[k];qpinta;return;}
+  if(b.dataset.r==='x'){delete QEST[k];qpinta();return;}
   const sel=[...document.querySelectorAll(`input[name="q${k}"]:checked`)].map(i=>+i.value);
   if(!sel.length){b.textContent='Marca al menos una opción';return;}
-  const bien=q.ops.every(([,ok],oi)=>ok===sel.includes(oi));QEST[k]={sel,corr:true,bien};qpinta;});
-qpinta;
+  const bien=q.ops.every(([,ok],oi)=>ok===sel.includes(oi));QEST[k]={sel,corr:true,bien};qpinta();});
+qpinta();
 // fuentes
 D.orden.forEach(id=>{const f=D.fuentes[id];$('#fuentes').insertAdjacentHTML('beforeend',`<div class="fu" id="f-${id}"><span class="n">[${NUM[id]}]</span>${f.nombre} (${f.ap})<blockquote>«${f.cita}»</blockquote><a href="${f.url}" target="_blank" rel="noopener">Abrir la guía en la EMA</a></div>`);});
 </script>

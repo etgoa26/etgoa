@@ -199,7 +199,7 @@
 </div></div>
 <script>window.FICHA={"id": "disenos", "steps": [{"t": "Grupos paralelos", "p": "<p>Es el diseño más frecuente en los ensayos confirmatorios. Cada sujeto se aleatoriza a un brazo y recibe un solo tratamiento: el producto en investigación, a una o varias dosis, o un control, placebo o comparador activo.</p><p>Sus supuestos son los más sencillos. La comparación se hace entre personas distintas, y por eso arrastra toda la variabilidad que hay de un sujeto a otro.</p>", "on": ["Lpar"], "r": [1]}, {"t": "Diseño cruzado", "p": "<p>Cada sujeto se aleatoriza a una <b>secuencia</b> de tratamientos y actúa como su propio control. En el 2 × 2 la mitad recibe A y después B, y la otra mitad, B y después A, con un <b>periodo de lavado</b> entre ambos.</p><p>Como la comparación se hace dentro de la misma persona, desaparece la variabilidad entre sujetos y el ensayo necesita muchos menos pacientes para la misma potencia.</p>", "on": ["Lpar", "Lcruz"], "dim": ["Lpar"], "r": [2]}, {"t": "El riesgo del cruzado: el efecto residual", "p": "<p>Si el efecto de A no ha desaparecido al empezar el segundo periodo, lo que se mide con B lleva todavía algo de A. Ese <b>efecto residual</b> sesga la comparación y, en el 2 × 2, ni siquiera puede separarse estadísticamente de la interacción entre tratamiento y periodo.</p><p>Por eso el diseño se reserva para situaciones concretas:</p><ul><li><b>Enfermedad crónica y estable:</b> el paciente llega igual a los dos periodos.</li><li><b>Efecto completo en el periodo:</b> el fármaco desarrolla su acción dentro de él.</li><li><b>Lavado suficiente:</b> el efecto revierte del todo antes del cambio.</li></ul>", "on": ["Lcruz", "Lcarry"], "r": [3]}, {"t": "Diseño factorial", "p": "<p>Dos tratamientos se evalúan a la vez combinándolos. En el 2 × 2 cada sujeto se asigna a una de cuatro casillas: A y B, solo A, solo B o ninguno.</p><p>Su uso característico es estudiar la <b>interacción</b> entre A y B, que importa cuando van a emplearse juntos. Si el tamaño se calculó para los efectos principales, la prueba de interacción puede quedarse sin potencia.</p>", "on": ["Lpar", "Lcruz", "Lfac"], "dim": ["Lpar", "Lcruz"], "r": [4, 6]}, {"t": "Una muestra, dos comparaciones", "p": "<p>Para medir A se compara la fila de arriba, los 500 que lo reciben, con la de abajo, los 500 que no: la comparación usa a los 1.000. Para medir B se reparte la misma muestra por columnas.</p><p>Así se evalúan dos tratamientos con los sujetos que exigiría evaluar uno solo, estrategia muy valiosa en los grandes ensayos de mortalidad. Aquí A reduce el riesgo a 0,75 tenga o no B, y B a 0,80 tenga o no A.</p>", "on": ["Lpar", "Lcruz", "Lfac", "LfacA", "LfacB"], "dim": ["Lpar", "Lcruz"], "r": [5, 6]}, {"t": "La condición: sin interacción", "p": "<p>La eficiencia descansa en que los efectos de A y de B sigan un modelo aditivo, de modo que el efecto de A sea prácticamente el mismo se sume o no al de B.</p><p>Si A y B juntos dan un 16 % en vez de un 12 %, A reduce el riesgo a 0,75 sin B y no hace nada con B. La comparación global, 0,86, promedia dos efectos distintos y no describe ninguno. Como en el cruzado, la condición ha de apoyarse en información previa al ensayo.</p>", "on": ["Lpar", "Lcruz", "Lfac", "LfacA", "Linter"], "dim": ["Lpar", "Lcruz"], "r": [5, 6], "ex": "Tema 16, apartado 1.1 y anexo «Cómo se elige el diseño y el grupo control» del modelo."}], "chips": [["Paralelo", "entre personas", "dato", 0], ["Cruzado", "dentro de la persona", "dato", 1], ["Riesgo del cruzado", "efecto residual", "dato", 2], ["Factorial", "4 casillas de 250", "dato", 3], ["Efecto de A", "0,75 con y sin B", "calc", 4], ["Con interacción", "global 0,86 engañoso", "calc", 5]], "fuentes": [[1, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.1.1, grupos paralelos)", "«The most common clinical trial design for confirmatory trials is the parallel group design in which subjects are randomised to one of two or more arms, each arm being allocated a different treatment. These treatments will include the investigational product at one or more doses, and one or more control treatments, such as placebo and/or an active comparator.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [2, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.1.2, diseño cruzado)", "«In the crossover design, each subject is randomised to a sequence of two or more treatments, and hence acts as his own control for treatment comparisons. This simple manoeuvre is attractive primarily because it reduces the number of subjects and usually the number of assessments needed to achieve a specific power, sometimes to a marked extent. In the simplest 2×2 crossover design each subject receives each of two treatments in randomised order in two successive treatment periods, often separated by a washout period.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [3, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.1.2, efecto residual)", "«The chief difficulty concerns carryover, that is, the residual influence of treatments in subsequent treatment periods. (…) The disease under study should be chronic and stable. The relevant effects of the medication should develop fully within the treatment period. The washout periods should be sufficiently long for complete reversibility of drug effect.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [4, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.1.3, diseño factorial)", "«The simplest example is the 2×2 factorial design in which subjects are randomly allocated to one of the four possible combinations of two treatments, A and B say. These are: A alone; B alone; both A and B; neither A nor B. In many cases this design is used for the specific purpose of examining the interaction of A and B. The statistical test of interaction may lack power to detect an interaction if the sample size was calculated based on the test for main effects.»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [5, "ICH E9 — Principios estadísticos para los ensayos clínicos (apartado 3.1.3, eficiencia del factorial)", "«In some cases, the 2×2 design may be used to make efficient use of clinical trial subjects by evaluating the efficacy of the two treatments with the same number of subjects as would be required to evaluate the efficacy of either one alone. This strategy has proved to be particularly valuable for very large mortality trials. The efficiency and validity of this approach depends upon the absence of interaction between treatments A and B so that the effects of A and B on the primary efficacy variables follow an additive model»", "https://database.ich.org/sites/default/files/E9_Guideline.pdf"], [6, "Cálculo propio: factorial 2 × 2 con y sin interacción", "Ensayo factorial ilustrativo de 1.000 pacientes, 250 por casilla, con una variable de acontecimientos. Sin interacción: ninguno 20 %, solo A 15 %, solo B 16 %, A y B 12 %. Efecto de A sin B: 15 / 20 = 0,75; con B: 12 / 16 = 0,75; comparación de A sobre los 1.000 pacientes: (15 + 12) / (20 + 16) = 27 / 36 = 0,75. Efecto de B sin A: 16 / 20 = 0,80; con A: 12 / 15 = 0,80. Con interacción, si A y B juntos dan 16 %: efecto de A sin B 0,75, con B 16 / 16 = 1,00; la comparación global (15 + 16) / (20 + 16) = 0,86 promedia dos efectos distintos y no describe ninguno.", ""]]};</script>
 <script>
-(function{
+(function(){
   "use strict";
   var D=window.FICHA, $=function(id){return document.getElementById(id);};
   var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
@@ -220,13 +220,13 @@
     [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
     if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
   }
-  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("btnfu").addEventListener("click",function(){abrirFuentes(0);});
   $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
   // raíl
   var rail=$("rail");
   rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
-  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
-  function render{
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop(); go(+b.dataset.i);}});
+  function render(){
     var s=STEPS[i];
     $("stepno").textContent=String(i).padStart(2,"0");
     $("title").textContent=s.t;
@@ -234,7 +234,7 @@
     if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
     if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
     $("prose").innerHTML=h;
-    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function(){abrirFuentes(+b.dataset.n);});});
     LAYERS.forEach(function(id){
       var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
     });
@@ -245,23 +245,23 @@
     // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
     try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
   }
-  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
-  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
-  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
-    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
-  $("next").addEventListener("click",function{stop; go(i+1);});
-  $("prev").addEventListener("click",function{stop; go(i-1);});
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render(); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play(){ if(timer){stop();return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function(){ if(i>=STEPS.length-1){stop();return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function(){stop(); go(i+1);});
+  $("prev").addEventListener("click",function(){stop(); go(i-1);});
   $("play").addEventListener("click",play);
-  $("reset").addEventListener("click",function{stop; go(0);});
+  $("reset").addEventListener("click",function(){stop(); go(0);});
   document.addEventListener("keydown",function(e){
     if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
-    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
-    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
-    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault(); stop(); go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault(); stop(); go(i-1);}
+    else if(e.key==="Home"){stop(); go(0);} else if(e.key==="End"){stop(); go(STEPS.length-1);}
   });
   var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
-  render;
-});
+  render();
+})();
 </script>
 </body>
 </html>

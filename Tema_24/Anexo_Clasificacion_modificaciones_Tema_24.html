@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clasificar modificaciones</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{--in:#0d9488;--ia:#16a34a;--ib:#d97706;--ii:#dc2626;--ex:#7c3aed;--ink:#1a1a2e;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb;--bg:#f0f2f5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);padding:22px 14px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto}
+h1{text-align:center;font-size:1.45rem}
+.sub{text-align:center;font-size:.8rem;color:#555;max-width:900px;margin:4px auto 14px}
+h2{font-size:.92rem;color:#fff;background:var(--blue);padding:9px 16px;border-radius:10px 10px 0 0;margin-top:24px}
+.box{background:#fff;border-radius:0 0 12px 12px;padding:16px 18px;font-size:.8rem;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.src{font-size:.7rem;color:var(--mut);margin-top:10px}
+.t{display:inline-block;font-weight:800;font-size:.7rem;border-radius:6px;padding:1px 7px;color:#fff;white-space:nowrap}
+.in{background:var(--in)}.ia{background:var(--ia)}.ib{background:var(--ib)}.ii{background:var(--ii)}.ex{background:var(--ex)}
+
+svg text{font-family:Inter,sans-serif}
+
+.tl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;align-items:center}
+.tl .lab{font-weight:800;font-size:.8rem;text-align:right}
+.track{position:relative;height:30px;background:#f1f5f9;border-radius:8px}
+.seg{position:absolute;top:4px;height:22px;border-radius:6px;color:#fff;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0f172a}
+.tick span{position:absolute;top:-16px;left:-30px;width:60px;text-align:center;font-size:.62rem;color:#334155}
+
+.mx{display:grid;grid-template-columns:150px repeat(5,1fr);gap:4px;font-size:.72rem}
+.mx .h{font-weight:800;color:#fff;text-align:center;padding:7px 4px;border-radius:7px}
+.mx .f{background:#eef2ff;color:#3730a3;font-weight:700;padding:8px;border-radius:7px;display:flex;align-items:center}
+.mx .c{border-radius:7px;padding:5px;min-height:34px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.mx .c.in{background:#ccfbf1}.mx .c.ia{background:#dcfce7}.mx .c.ib{background:#fef3c7}.mx .c.ii{background:#fee2e2}.mx .c.ex{background:#ede9fe}
+.chip{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:3px 6px;line-height:1.25;cursor:help;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.chip b{font-family:ui-monospace,Menlo,monospace;font-size:.62rem;color:#475569;display:block}
+.mx.hide .chip{color:transparent;text-shadow:0 0 6px rgba(0,0,0,.35)}
+
+.scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.sc{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sc h3{font-size:.82rem;margin-bottom:10px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:10px;overflow:hidden}
+.ladder>div{padding:9px 10px;color:#fff;font-size:.74rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0}
+.ladder li{margin-bottom:3px}
+@media(max-width:600px){.scales{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}}
+.ladder .ia{background:linear-gradient(135deg,#16a34a,#22c55e)}.ladder .ib{background:linear-gradient(135deg,#d97706,#f59e0b)}.ladder .ii{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.ladder b{display:block;font-size:.85rem;margin-bottom:3px}
+.ladder ul{margin-left:14px}
+.arrow{text-align:center;font-size:.7rem;color:var(--mut);margin-top:6px}
+.bump{display:flex;flex-wrap:wrap;gap:8px}
+.bump div{flex:1 1 220px;border-radius:10px;padding:8px 10px;background:#fff7ed;border:1px dashed #f59e0b;font-size:.74rem}
+.bump b{color:#b45309}
+
+.trainer{display:grid;grid-template-columns:1fr;gap:10px;max-width:760px;margin:0 auto;text-align:center}
+.card{border:2px solid var(--line);border-radius:14px;padding:18px;font-size:.95rem;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.card small{font-family:ui-monospace,Menlo,monospace;color:var(--mut);font-size:.7rem}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;font-size:.8rem;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+.fb{min-height:22px;font-size:.8rem}
+.score{font-size:.72rem;color:var(--mut)}
+.case{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:6px}
+.case .n{border-radius:12px;padding:10px;font-size:.74rem;border:2px solid}
+.case .ar{text-align:center;font-size:1.4rem;color:#94a3b8}
+@media(max-width:820px){.mx{grid-template-columns:110px repeat(5,minmax(80px,1fr));overflow-x:auto}.case{grid-template-columns:1fr}.case .ar{transform:rotate(90deg)}.tl{grid-template-columns:80px 1fr}}
+@media print{body{background:#fff}.noprint{display:none}}
+button.tog{font:inherit;font-size:.75rem;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:4px 12px;cursor:pointer;float:right}
+</style></head><body><div class="wrap">
+<h1>Clasificar una modificación de la autorización</h1>
+<p class="sub">Medicamentos de uso humano · Reglamento (CE) n.º 1234/2008 (consolidado a 1-1-2025) y Directrices de la Comisión C/2025/5045, aplicables desde el 15 de enero de 2026.</p>
+<h2>① El árbol: cuatro preguntas en orden</h2>
+<div class="box">
+<svg aria-label="Árbol de decisión" role="img" viewbox="0 0 1180 300" width="100%">
+<defs><marker id="ar" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"></path></marker></defs>
+<g font-size="13">
+<rect fill="#eff6ff" height="70" rx="12" stroke="#2563eb" stroke-width="2" width="230" x="10" y="20"></rect>
+<text font-weight="800" text-anchor="middle" x="125" y="48">1 · ¿Está en el anexo I</text><text font-weight="800" text-anchor="middle" x="125" y="66">del Reglamento?</text>
+<rect fill="#eff6ff" height="70" rx="12" stroke="#2563eb" stroke-width="2" width="250" x="310" y="20"></rect>
+<text font-weight="800" text-anchor="middle" x="435" y="48">2 · ¿Tiene código en el</text><text font-weight="800" text-anchor="middle" x="435" y="66">anexo de las Directrices?</text>
+<rect fill="#eff6ff" height="70" rx="12" stroke="#2563eb" stroke-width="2" width="250" x="630" y="20"></rect>
+<text font-weight="800" text-anchor="middle" x="755" y="48">3 · ¿Está en las listas del</text><text font-weight="800" text-anchor="middle" x="755" y="66">anexo II del Reglamento?</text>
+<rect fill="#eff6ff" height="70" rx="12" stroke="#2563eb" stroke-width="2" width="220" x="950" y="20"></rect>
+<text font-weight="800" text-anchor="middle" x="1060" y="48">4 · Sigue sin</text><text font-weight="800" text-anchor="middle" x="1060" y="66">clasificar</text>
+<g fill="none" marker-end="url(#ar)" stroke="#64748b" stroke-width="2">
+<path d="M240,55 L305,55"></path><path d="M560,55 L625,55"></path><path d="M880,55 L945,55"></path>
+<path d="M125,90 L125,160"></path><path d="M435,90 L435,160"></path><path d="M755,90 L755,160"></path><path d="M1060,90 L1060,160"></path>
+</g>
+<g fill="#64748b" font-size="11"><text x="262" y="48">no</text><text x="582" y="48">no</text><text x="902" y="48">no</text>
+<text x="132" y="130">sí</text><text x="442" y="130">sí</text><text x="762" y="130">sí</text></g>
+<rect fill="#ede9fe" height="110" rx="12" stroke="#7c3aed" stroke-width="2" width="210" x="20" y="165"></rect>
+<text fill="#6d28d9" font-size="15" font-weight="800" text-anchor="middle" x="125" y="192">EXTENSIÓN</text>
+<text font-size="11.5" text-anchor="middle" x="125" y="214">mismo procedimiento que</text><text font-size="11.5" text-anchor="middle" x="125" y="230">la autorización original</text>
+<text fill="#6d28d9" font-size="11.5" text-anchor="middle" x="125" y="254">nueva o incluida en ella</text>
+<rect fill="#fff" height="110" rx="12" stroke="#334155" stroke-width="2" width="240" x="315" y="165"></rect>
+<text font-weight="800" text-anchor="middle" x="435" y="190">El tipo del código</text>
+<text font-size="11.5" text-anchor="middle" x="435" y="212">si es IA y falla una condición</text>
+<text font-size="11.5" text-anchor="middle" x="435" y="230">→ <tspan fill="#d97706" font-weight="800">IB por defecto</tspan> (mismo código)</text>
+<text font-size="11.5" text-anchor="middle" x="435" y="252">salvo que el anexo diga <tspan fill="#dc2626" font-weight="800">II</tspan></text>
+<rect fill="#fff" height="110" rx="12" stroke="#334155" stroke-width="2" width="240" x="635" y="165"></rect>
+<text font-weight="800" text-anchor="middle" x="755" y="190">Lista fija</text>
+<text font-size="11.5" text-anchor="middle" x="755" y="214"><tspan fill="#16a34a" font-weight="800">IA</tspan>: administrativas, supresión</text>
+<text font-size="11.5" text-anchor="middle" x="755" y="230">de centros, ajuste a farmacopea…</text>
+<text font-size="11.5" text-anchor="middle" x="755" y="252"><tspan fill="#dc2626" font-weight="800">II</tspan>: nueva indicación, fuera de</text>
+<text font-size="11.5" text-anchor="middle" x="755" y="268">límites, cambio sustancial…</text>
+<rect fill="#fffbeb" height="110" rx="12" stroke="#d97706" stroke-width="2" width="210" x="955" y="165"></rect>
+<text fill="#b45309" font-size="15" font-weight="800" text-anchor="middle" x="1060" y="192">IB POR DEFECTO</text>
+<text font-size="11.5" text-anchor="middle" x="1060" y="216">pasa a <tspan fill="#dc2626" font-weight="800">II</tspan> si lo pide el titular</text>
+<text font-size="11.5" text-anchor="middle" x="1060" y="232">o si la autoridad aprecia</text>
+<text font-size="11.5" text-anchor="middle" x="1060" y="248">repercusión significativa</text>
+</g></svg>
+<p class="src">Fuentes: Reglamento (CE) n.º 1234/2008, definiciones, clasificación, anexos I y II y extensiones; Directrices C/2025/5045, anexo (introducción).</p>
+</div>
+<h2>② Los cinco carriles y su reloj</h2>
+<div class="box">
+<div class="tl">
+<div class="lab" style="color:var(--in)">IA<sub>IN</sub></div><div class="track"><div class="seg in" style="left:0;width:12%">aplica → notifica ya</div><div class="seg" style="left:12%;width:18%;background:#5eead4;color:#134e4a">30 d · medidas</div></div>
+<div class="lab" style="color:var(--ia)">IA</div><div class="track"><div class="seg ia" style="left:0;width:60%">aplica → notifica en ≤ 12 meses (actualización anual, agrupación)</div><div class="seg" style="left:60%;width:18%;background:#86efac;color:#14532d">30 d · medidas</div></div>
+<div class="lab" style="color:var(--ib)">IB</div><div class="track"><div class="seg ib" style="left:0;width:30%">notifica → espera 30 d</div><div class="seg" style="left:30%;width:40%;background:#fcd34d;color:#78350f">silencio = aceptada · si no: +30 d +30 d</div></div>
+<div class="lab" style="color:var(--ii)">II</div><div class="track"><div class="seg ii" style="left:0;width:55%">solicita → decisión en 60 d (≤ 90 d)</div><div class="seg" style="left:55%;width:20%;background:#fca5a5;color:#7f1d1d">reloj parado si se pide información</div></div>
+<div class="lab" style="color:var(--ex)">Extensión</div><div class="track"><div class="seg ex" style="left:0;width:100%">como una autorización nueva: mismo procedimiento que la original</div></div>
+</div>
+<p style="margin-top:10px">Lectura rápida: <b>IA</b> = se hace y luego se cuenta · <b>IB</b> = se cuenta y se espera · <b>II</b> = se pide permiso · <b>Extensión</b> = se vuelve a autorizar.</p>
+<p class="src">Fuentes: Reglamento (CE) n.º 1234/2008, procedimientos de tipo IA, IB, II y extensiones; Directrices C/2025/5045, apartados 2.1 y 2.2.</p>
+</div>
+<h2>③ El mapa: cada familia, en su carril <button class="tog noprint" onclick="document.getElementById('mx').classList.toggle('hide')">🧠 ocultar casos</button></h2>
+<div class="box">
+<div class="mx" id="mx"></div>
+<p class="src">Pasa el ratón por un caso para ver su enunciado completo. Fuente: Directrices C/2025/5045, anexo (códigos E, Q.I, Q.II, Q.III); Reglamento (CE) n.º 1234/2008, anexos I y II. Cada código tiene condiciones y documentación propias.</p>
+</div>
+<h2>④ Los patrones que se repiten</h2>
+<div class="box">
+<div class="scales">
+<div class="sc"><h3>Especificaciones (principio activo y producto acabado)</h3>
+<div class="ladder"><div class="ia"><b>IA</b><ul><li>cambio <u>dentro</u> de límites</li><li><u>añadir</u> un atributo</li><li><u>suprimir</u> uno menor</li></ul></div>
+<div class="ib"><b>IB</b><ul><li><u>sustituir</u> un atributo con su método</li><li>pasar a ensayo periódico</li></ul></div>
+<div class="ii"><b>II</b><ul><li>cambio <u>fuera</u> de límites</li><li><u>suprimir</u> uno importante</li></ul></div></div>
+<div class="arrow">menos impacto ———→ más impacto</div></div>
+<div class="sc"><h3>Periodo de validez o de reanálisis</h3>
+<div class="ladder"><div class="ia"><b>IA</b><ul><li><u>reducir</u> (IN en producto)</li><li><u>alargar</u> con datos reales conformes</li></ul></div>
+<div class="ib"><b>IB</b><ul><li>alargar por <u>extrapolación conforme</u></li><li>cambiar condiciones de conservación</li></ul></div>
+<div class="ii"><b>II</b><ul><li>extrapolación o modelización <u>no conformes</u></li><li>conservación de un biológico</li></ul></div></div>
+<div class="arrow">dato real ———→ predicción conforme ———→ predicción no conforme</div></div>
+<div class="sc"><h3>Centros y tamaño de lote</h3>
+<div class="ladder"><div class="ia"><b>IA</b><ul><li>centro de acondicionamiento (IN)</li><li>centro del principio activo (IN)</li><li>lote ≤ 10 veces</li></ul></div>
+<div class="ib"><b>IB</b><ul><li>centro de fabricación del producto</li><li>lote &gt; 10 veces</li></ul></div>
+<div class="ii"><b>II</b><ul><li>centro con proceso novedoso o complejo</li><li>centro que necesita inspección inicial o específica</li><li>nueva ruta de síntesis</li><li>lote que obliga a repetir la bioequivalencia</li></ul></div></div>
+<div class="arrow">envasar ———→ fabricar ———→ fabricar algo distinto</div></div>
+<div class="sc"><h3>Envase primario</h3>
+<div class="ladder"><div class="ia"><b>IA</b><ul><li>misma clase de recipiente, otra composición (sólidos)</li><li>suprimir un recipiente</li></ul></div>
+<div class="ib"><b>IB</b><ul><li><u>nuevo tipo</u> de recipiente, no estéril</li><li>tamaño de envase fuera de lo aprobado</li></ul></div>
+<div class="ii"><b>II</b><ul><li>nuevo recipiente en <u>estériles</u></li><li>líquidos estériles: cambio de composición</li></ul></div></div>
+<div class="arrow">mismo envase ———→ envase distinto ———→ envase distinto y estéril</div></div>
+<div class="sc"><h3>Cambio de proveedor o fabricante de un material</h3>
+<div class="ladder"><div class="ia"><b>IA</b><ul><li>centro del principio activo, misma ruta, no biológico ni estéril (IN)</li><li>fabricante de un material de partida o reactivo del principio activo</li><li>proveedor de acondicionamiento, mismas especificaciones</li><li>fuente de excipiente sin riesgo de EET</li></ul></div>
+<div class="ib"><b>IB</b><ul><li>centro de fabricación o ensayo de un <u>excipiente</u> descrito en el expediente</li><li>esterilización del acondicionamiento</li></ul></div>
+<div class="ii"><b>II</b><ul><li>otra <u>ruta</u> o condiciones que cambian impurezas o propiedades</li><li>material <u>biológico</u> o con evaluación viral o de EET sin certificado</li><li>nuevo centro respaldado por ASMF</li><li>excipiente con repercusión en calidad, seguridad o eficacia</li></ul></div></div>
+<div class="arrow">mismo material, otro origen ———→ material crítico ———→ material que cambia</div>
+<p style="font-size:.78rem;margin-top:8px">Los códigos de proveedores de excipientes y de acondicionamiento se aplican <b>cuando el expediente los menciona</b>. Si no los menciona, no hay modificación que tramitar: el cambio se gestiona por el <b>control de cambios de NCF</b> del fabricante (evaluación previa y aprobación, con notificación a la autoridad cuando sea necesaria). Fuentes: Directrices C/2025/5045, Q.I.a.1, Q.II.c.3, Q.II.c.4 y Q.II.e.7; Guía de NCF, Parte I, capítulo 1 (cambios planificados).</p></div>
+</div>
+<div class="bump" style="margin-top:14px">
+<div><b>⬆ Sube un escalón</b> si el producto es <b>estéril</b> o <b>biológico</b>, si el proceso es <b>novedoso o complejo</b>, si hace falta <b>inspección</b> o un estudio de <b>bioequivalencia</b>.</div>
+<div><b>IN</b> (notificación inmediata) marca lo que la autoridad necesita saber ya para supervisar: <b>quién</b> es el titular o el liberador, <b>dónde</b> se fabrica el principio activo o se acondiciona, el <b>CEP</b> nuevo, la <b>validez</b> que se acorta.</div>
+<div><b>Extensión</b> = cambia lo que recibe el paciente: <b>dosis, forma, vía, molécula equivalente, liberación</b>.</div>
+</div>
+</div>
+<h2>⑤ Entrénate</h2>
+<div class="box"><div class="trainer">
+<div class="card" id="q">—</div>
+<div class="btns">
+<button class="in" onclick="ans('in')">IA<sub>IN</sub></button><button class="ia" onclick="ans('ia')">IA</button><button class="ib" onclick="ans('ib')">IB</button><button class="ii" onclick="ans('ii')">II</button><button class="ex" onclick="ans('ex')">Extensión</button>
+</div>
+<div class="fb" id="fb"></div>
+<div class="btns"><button onclick="next()" style="background:#334155">Siguiente ▶</button></div>
+<div class="score" id="sc"></div>
+</div></div>
+<h2>⑥ Caso del examen: Aempsina Dorvir (2022, Química, P7)</h2>
+<div class="box">
+<p style="margin-bottom:10px">Autorizado el comprimido de liberación prolongada de 0,4 mg en blíster, el titular quiere una dosis de 0,8 mg y, para la de 0,4 mg, un frasco de HDPE con 24 meses y «conservar por debajo de 30 °C».</p>
+<div class="case">
+<div class="n" style="border-color:var(--ex);background:#f5f3ff"><b>Dosis de 0,8 mg</b><br/>Anexo I → <span class="t ex">Extensión</span><br/>procedimiento nacional, como la original</div>
+<div class="ar">+</div>
+<div class="n" style="border-color:var(--ib);background:#fffbeb"><b>Frasco de HDPE</b><br/>Q.II.e.1.b.1 → <span class="t ib">IB</span><br/>material, interacción, estabilidad de 2 lotes × 3 meses, cuadro de especificaciones</div>
+<div class="ar">+</div>
+<div class="n" style="border-color:var(--ib);background:#fffbeb"><b>24 meses / &lt; 30 °C</b><br/>si difieren de lo aprobado: Q.II.f.1 → <span class="t ib">IB</span></div>
+</div>
+<p style="margin-top:10px">Todo puede ir <b>agrupado</b>, porque una de las modificaciones es una extensión, y entonces sigue el procedimiento de la extensión.</p>
+<p class="src">Fuentes: Reglamento (CE) n.º 1234/2008, anexos I y III; Directrices C/2025/5045, Q.II.e.1 y Q.II.f.1.</p>
+</div>
+
+</div>
+<script>
+var T={in:'IA IN',ia:'IA',ib:'IB',ii:'II',ex:'Extensión'};
+var D=[
+['Administrativos','E.4.a','Nombre o dirección del titular','in'],
+['Administrativos','E.4.b','Nombre o dirección del liberador de lotes','in'],
+['Administrativos','E.4.c','Nombre o dirección de otros centros','ia'],
+['Administrativos','E.5','Suprimir centros','ia'],
+['Principio activo','Q.I.a.1.a','Nuevo centro de fabricación del principio activo','in'],
+['Principio activo','Q.I.a.1.b','Nuevo centro con ruta o condiciones sustancialmente distintas','ii'],
+['Principio activo','Q.I.a.1.f','Nuevo centro respaldado por ASMF','ii'],
+['Principio activo','Q.III.1.a.1','Nuevo CEP','in'],
+['Principio activo','Q.III.1.a.2','CEP actualizado','ia'],
+['Principio activo','Anexo I','Otra sal, éster o isómero del principio activo','ex'],
+['Composición y forma','Q.II.a.3.b.1','Ajuste menor de excipientes','ia'],
+['Composición y forma','Q.II.a.3.b.4','Excipiente comparable, misma función','ib'],
+['Composición y forma','Q.II.a.3.b.3','Cambio de excipientes con bioequivalencia','ii'],
+['Composición y forma','Anexo I','Nueva dosis o potencia','ex'],
+['Composición y forma','Anexo I','Nueva forma farmacéutica o vía','ex'],
+['Composición y forma','Anexo I','Cambio de biodisponibilidad o tasa de liberación','ex'],
+['Centros y proceso','Q.II.b.1.a/b','Centro de acondicionamiento secundario o primario','in'],
+['Centros y proceso','Q.II.b.1.e','Nuevo centro de fabricación del producto (proceso convencional, centro con NCF acreditadas)','ib'],
+['Centros y proceso','Q.II.b.1.c','Nuevo centro que fabrica con un proceso novedoso o complejo','ii'],
+['Centros y proceso','Q.II.b.1.d','Nuevo centro que necesita una inspección inicial o específica de NCF','ii'],
+['Centros y proceso','Q.II.b.3.a','Cambio menor del proceso','ia'],
+['Centros y proceso','Q.II.b.3.b','Cambio sustancial del proceso','ii'],
+['Centros y proceso','Q.II.b.4.a/b','Tamaño de lote hasta 10 veces (oral de liberación inmediata o solución no estéril)','ia'],
+['Centros y proceso','Q.II.b.4.e','Tamaño de lote más de 10 veces','ib'],
+['Centros y proceso','Q.II.b.4.c','Cambio de tamaño de lote que obliga a repetir la bioequivalencia','ii'],
+['Proveedores','Q.I.a.1.c','Nuevo fabricante de un material de partida o reactivo del principio activo citado en el expediente','ia'],
+['Proveedores','Q.I.a.1.d','Nuevo centro de un principio activo o material biológico, o de un material con evaluación viral o de EET','ii'],
+['Proveedores','Q.II.c.3.a/b','Nueva fuente de un excipiente sin riesgo de EET, o que pasa a origen vegetal o sintético','ia'],
+['Proveedores','Q.II.c.3.c','Nueva fuente de un material con riesgo de EET sin certificado de la Farmacopea Europea','ii'],
+['Proveedores','Q.II.c.4.d','Nuevo centro de fabricación o ensayo de un excipiente descrito en el expediente','ib'],
+['Proveedores','Q.II.c.4.b','Cambio de centro o de fabricación del excipiente con repercusión en calidad, seguridad o eficacia','ii'],
+['Proveedores','Q.II.e.7.a','Nuevo proveedor de un componente del acondicionamiento citado en el expediente, mismas especificaciones','ia'],
+['Proveedores','Q.II.e.7.b','Nuevo centro de esterilización del acondicionamiento o cambio del proceso','ib'],
+['Especificaciones','Q.I.b.1.b · Q.II.d.1.a','Cambio dentro de los límites','ia'],
+['Especificaciones','Q.I.b.1.c · Q.II.d.1.c','Añadir un atributo','ia'],
+['Especificaciones','Q.II.d.1.d','Suprimir un atributo menor u obsoleto','ia'],
+['Especificaciones','Q.II.d.1.h','Uniformidad 2.9.40 en lugar de 2.9.5 o 2.9.6','ia'],
+['Especificaciones','Q.I.b.1.l · Q.II.d.1.j','Sustituir un atributo con su método','ib'],
+['Especificaciones','Q.I.b.1.f · Q.II.d.1.e','Cambio fuera de los límites','ii'],
+['Especificaciones','Q.II.d.1.f','Suprimir un atributo importante','ii'],
+['Métodos analíticos','Q.II.d.2.a','Cambio menor de un método','ia'],
+['Métodos analíticos','Q.II.d.2.d','Sustituir o añadir un método','ib'],
+['Métodos analíticos','Q.II.d.2.c','Método biológico o inmunoquímico','ii'],
+['Envase','Q.II.e.1.a.1','Otra composición del mismo recipiente (sólidos)','ia'],
+['Envase','Q.II.e.1.c','Suprimir un recipiente','ia'],
+['Envase','Q.II.e.6.a.1','Tamaño de envase dentro de lo aprobado','in'],
+['Envase','Q.II.e.1.b.1','Nuevo tipo de recipiente, no estéril','ib'],
+['Envase','Q.II.e.6.a.2','Tamaño de envase fuera de lo aprobado','ib'],
+['Envase','Q.II.e.1.b.2','Nuevo recipiente, estéril','ii'],
+['Estabilidad','Q.II.f.1.a','Reducir la validez del producto','in'],
+['Estabilidad','Q.I.d.1.a.5','Alargar reanálisis con datos reales conformes','ia'],
+['Estabilidad','Q.I.d.1.a.4 · Q.II.f.1.b.5','Alargar por extrapolación conforme','ib'],
+['Estabilidad','Q.II.f.1.d','Cambiar condiciones de conservación','ib'],
+['Estabilidad','Q.I.d.1.a.3 · Q.II.f.1.b.4','Alargar por extrapolación no conforme','ii'],
+['Estabilidad','Q.II.f.1.c','Conservación de un biológico','ii'],
+['Seguridad y eficacia','Anexo II','Nueva indicación o cambio de indicación','ii'],
+['Seguridad y eficacia','Anexo II','Cambio significativo de la ficha técnica por nuevos datos','ii']
+];
+var cols=['in','ia','ib','ii','ex'],col={in:'#0d9488',ia:'#16a34a',ib:'#d97706',ii:'#dc2626',ex:'#7c3aed'};
+var fams=[];D.forEach(function(r){if(fams.indexOf(r[0])<0)fams.push(r[0])});
+var mx=document.getElementById('mx'),h='<div></div>';
+cols.forEach(function(c){h+='<div class="h" style="background:'+col[c]+'">'+T[c]+'</div>'});
+fams.forEach(function(f){h+='<div class="f">'+f+'</div>';cols.forEach(function(c){h+='<div class="c '+c+'">';
+D.forEach(function(r){if(r[0]===f&&r[3]===c)h+='<div class="chip" title="'+r[1]+' · '+r[2]+'"><b>'+r[1]+'</b>'+r[2]+'</div>'});h+='</div>'})});
+mx.innerHTML=h;
+var cur=null,ok=0,tot=0,ord=[];
+function next(){if(!ord.length){ord=D.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}cur=D[ord.pop()];
+document.getElementById('q').innerHTML='<div>'+cur[2]+'</div><small>'+cur[0]+'</small>';document.getElementById('fb').textContent='';}
+function ans(a){if(!cur)return;tot++;var r=cur[3]===a;if(r)ok++;
+document.getElementById('fb').innerHTML=(r?'✅ Correcto':'❌ Es <b style="color:'+col[cur[3]]+'">'+T[cur[3]]+'</b>')+' · <span style="font-family:monospace">'+cur[1]+'</span>';
+document.getElementById('sc').textContent=ok+' / '+tot+' aciertos';cur=null;setTimeout(next,1400)}
+next();
+</script>
+</body></html>

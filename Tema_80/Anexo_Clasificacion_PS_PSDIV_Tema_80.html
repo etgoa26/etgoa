@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anexo Tema 80 — Clasificación de PS y PSDIV (método didáctico)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --mdr:#1565c0; --mdr-d:#0d47a1; --ivdr:#6a1b9a; --ivdr-d:#4a148c;
+  --bajo:#2e7d32; --medio:#f9a825; --medioalto:#ef6c00; --alto:#c62828;
+  --ink:#1f2933; --muted:#5b6b7a; --line:#e3e8ee; --bg:#f5f7fa; --card:#fff;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.5;}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 70px;}
+header.top{background:linear-gradient(120deg,var(--mdr-d),var(--ivdr-d));color:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 6px 22px rgba(20,40,80,.18);}
+header.top h1{margin:0 0 6px;font-size:1.5rem;font-weight:800;letter-spacing:-.3px;}
+header.top .sub{font-size:.95rem;opacity:.92;font-weight:500;}
+header.top .tag{display:inline-block;margin-top:12px;font-size:.72rem;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px;font-weight:600;letter-spacing:.4px;}
+h2.sec{font-size:1.18rem;font-weight:800;margin:34px 0 4px;padding-bottom:6px;border-bottom:3px solid;}
+h2.mdr{color:var(--mdr);border-color:var(--mdr);}
+h2.ivdr{color:var(--ivdr);border-color:var(--ivdr);}
+h3{font-size:1rem;font-weight:700;color:var(--muted);margin:22px 0 8px;}
+p{margin:8px 0;}
+.idea{background:#fff;border-left:5px solid var(--mdr);border-radius:10px;padding:16px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(20,40,80,.06);}
+.idea.iv{border-left-color:var(--ivdr);}
+.idea b{color:var(--mdr-d);}
+.idea.iv b{color:var(--ivdr-d);}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
+.scale .step{border-radius:10px;padding:12px;color:#fff;position:relative;overflow:hidden;}
+.scale .step .cl{font-size:1.35rem;font-weight:800;}
+.scale .step .lab{font-size:.74rem;opacity:.95;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.scale .step .ds{font-size:.82rem;margin-top:6px;line-height:1.35;}
+.s-bajo{background:var(--bajo);} .s-medio{background:var(--medio);} .s-medioalto{background:var(--medioalto);} .s-alto{background:var(--alto);}
+.arrow-note{text-align:center;font-size:.8rem;color:var(--muted);margin:-4px 0 10px;}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(20,40,80,.06);margin:12px 0;font-size:.88rem;}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:#eef2f7;font-weight:700;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;}
+tr:last-child td{border-bottom:none;}
+.axes th{background:var(--mdr);color:#fff;}
+.fam th{background:var(--mdr);color:#fff;}
+.rules th{background:var(--ivdr);color:#fff;}
+.pill{display:inline-block;font-weight:800;border-radius:6px;padding:2px 9px;color:#fff;font-size:.82rem;min-width:34px;text-align:center;}
+.p-I,.p-A{background:var(--bajo);}
+.p-IIa,.p-B{background:var(--medio);}
+.p-IIb,.p-C{background:var(--medioalto);}
+.p-III,.p-D{background:var(--alto);}
+.mnem{background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:13px 16px;margin:14px 0;font-size:.9rem;}
+.mnem .t{font-weight:800;color:#9a6b00;display:block;margin-bottom:4px;font-size:.86rem;text-transform:uppercase;letter-spacing:.3px;}
+
+.flow{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(20,40,80,.06);}
+.flow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0;}
+.node{border-radius:9px;padding:9px 13px;font-size:.84rem;font-weight:600;text-align:center;min-width:120px;}
+.n-start{background:#e8eef7;border:1.5px solid var(--mdr);color:var(--mdr-d);}
+.n-q{background:#eef0fb;border:1.5px solid #5c6bc0;color:#3949ab;border-radius:30px;}
+.n-fam{background:#f3f5f8;border:1.5px solid #90a4ae;color:#37474f;}
+.arrow{font-size:1.3rem;color:#90a4ae;font-weight:700;}
+.lbl{font-size:.72rem;color:var(--muted);font-style:italic;padding:0 2px;}
+
+.acc{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;}
+.acc>summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:.92rem;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+.acc>summary::-webkit-details-marker{display:none;}
+.acc>summary:hover{background:#f8fafc;}
+.acc>summary .chev{transition:transform .2s;color:var(--muted);}
+.acc[open]>summary .chev{transform:rotate(90deg);}
+.acc .body{padding:4px 16px 14px;font-size:.88rem;color:#374151;}
+
+.quizgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0;}
+.flip{perspective:1000px;height:120px;cursor:pointer;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip.on .flip-in{transform:rotateY(180deg);}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:11px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;box-shadow:0 2px 8px rgba(20,40,80,.1);}
+.flip-f{background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.9rem;}
+.flip-f .hint{font-size:.7rem;color:var(--muted);margin-top:8px;font-weight:500;}
+.flip-b{transform:rotateY(180deg);color:#fff;flex-direction:column;}
+.flip-b .cl{font-size:1.5rem;font-weight:800;}
+.flip-b .rl{font-size:.74rem;opacity:.95;margin-top:2px;font-weight:600;}
+.flip-b .wy{font-size:.72rem;opacity:.95;margin-top:6px;line-height:1.3;}
+.method{background:linear-gradient(120deg,#eef2f7,#f4eefb);border-radius:12px;padding:18px 20px;margin:16px 0;}
+.method ol{margin:6px 0 0;padding-left:20px;}
+.method li{margin:7px 0;font-size:.92rem;}
+.method b{color:var(--mdr-d);}
+.src{font-size:.78rem;color:var(--muted);background:#fff;border-radius:10px;padding:14px 16px;margin-top:26px;border:1px solid var(--line);}
+.src a{color:var(--mdr);}
+.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:22px;}
+@media(max-width:680px){.scale{grid-template-columns:repeat(2,1fr);}}
+
+.qz-intro{font-size:.9rem;color:var(--muted)}
+.qz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.qz-bar button,.qz-opt{font:inherit;cursor:pointer;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:6px 13px;font-size:.82rem;font-weight:600}
+.qz-bar button.on{background:#3949ab;border-color:#3949ab;color:#fff}
+.qz-bar .qz-act{border-style:dashed}
+.qz-score{margin-left:auto;font-size:.85rem;font-weight:700;color:#3949ab}
+.qz-card{background:#fff;border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 10px rgba(20,40,80,.07);border-left:5px solid #c5cae9}
+.qz-card.ok{border-left-color:var(--bajo)} .qz-card.ko{border-left-color:var(--alto)}
+.qz-meta{font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+.qz-meta .qz-par{background:#eef2f7;border-radius:10px;padding:2px 8px;margin-left:6px;text-transform:none;letter-spacing:0}
+.qz-prod{font-weight:700;font-size:1rem;margin:6px 0 2px}
+.qz-desc{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.qz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz-opt{border-radius:9px;padding:8px 14px;font-size:.85rem}
+.qz-opt:hover:not([disabled]){border-color:#3949ab}
+.qz-opt[disabled]{cursor:default;opacity:.55}
+.qz-opt.good{background:var(--bajo);border-color:var(--bajo);color:#fff;opacity:1}
+.qz-opt.bad{background:var(--alto);border-color:var(--alto);color:#fff;opacity:1}
+.qz-ans{display:none;margin-top:12px;font-size:.88rem}
+.qz-card.done .qz-ans{display:block}
+.qz-verd{font-weight:800;margin-bottom:6px}
+.qz-card.ok .qz-verd{color:var(--bajo)} .qz-card.ko .qz-verd{color:var(--alto)}
+.qz-rule{background:#f3f0fa;border-left:4px solid var(--ivdr);border-radius:8px;padding:9px 12px;margin:8px 0}
+.qz-rule .lbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--ivdr-d)}
+.qz-rule q{display:block;font-style:italic;margin-top:4px;quotes:"«" "»"}
+.qz-rule .qz-para{display:block;margin-top:4px}
+.qz-why{margin:6px 0}
+.qz-pair{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.85rem}
+.qz-src{font-size:.75rem;color:var(--muted)}
+@media (max-width:600px){.qz-score{margin-left:0;width:100%}}
+sup.f{font-size:.65rem;font-weight:700;margin-left:1px}sup.f a{color:#3949ab;text-decoration:none}
+ol.fa{font-size:.78rem;color:var(--muted);padding-left:22px}ol.fa li{margin:4px 0}ol.fa li:target{background:#fff6d5}
+.casa{background:#fff;border-left:4px solid #3949ab;border-radius:8px;padding:12px 16px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>🩺 Anexo Tema 80 — Clasificación de productos sanitarios y PSDIV</h1>
+<div class="sub">Método intuitivo · árboles de decisión · ejemplos resueltos de las guías MDCG</div>
+<span class="tag">ETGOA · material complementario al modelo de examen · MDR 2017/745 · IVDR 2017/746</span>
+</header>
+<div class="idea">
+<p><b>La idea de partida: cualificar → clasificar → controlar.</b> Primero se <b>cualifica</b> (¿es PS, PSDIV o medicamento?). Después, si es producto, se le asigna una <b>clase de riesgo</b>. La clase no es académica: <b>fija el rigor del control</b> — a mayor clase, más interviene el organismo notificado y más exigencias de poscomercialización.</p>
+<p><b>La intuición que lo gobierna todo:</b> la clase mide <i>cuánto daño puede causar el producto</i>. En el MDR ese daño crece cuanto <b>más adentro entra, más tiempo permanece y más energía o fármaco maneja</b>. En el IVDR el producto no toca al paciente: el daño se mide por <b>la gravedad de la decisión clínica que se tomaría con un resultado erróneo</b>.</p>
+</div>
+
+<h2 class="sec mdr">A · Productos sanitarios — MDR (Reglamento 2017/745)</h2>
+<h3>Las cuatro clases: una escala de riesgo creciente</h3>
+<div class="scale">
+<div class="step s-bajo"><span class="cl">I</span><div class="lab">riesgo bajo</div><div class="ds">No invasivos en general; soporte externo. Subclases Is/Im/Ir.</div></div>
+<div class="step s-medio"><span class="cl">IIa</span><div class="lab">medio-bajo</div><div class="ds">Invasivos de corto plazo; conducción de líquidos; activos ordinarios.</div></div>
+<div class="step s-medioalto"><span class="cl">IIb</span><div class="lab">medio-alto</div><div class="ds">Invasivos de uso prolongado; energía/fármaco peligrosos; anticonceptivos.</div></div>
+<div class="step s-alto"><span class="cl">III</span><div class="lab">riesgo alto</div><div class="ds">Implantables críticos; corazón/SNC; medicamento incorporado accesorio.</div></div>
+</div>
+<div class="arrow-note">◄ menor riesgo · menor control  ——  mayor riesgo · mayor control ►</div>
+<h3>Los tres ejes: las tres preguntas que suben de clase</h3>
+<table class="axes">
+<tr><th>Eje</th><th>Pregunta</th><th>Escala (a más, más clase)</th></tr>
+<tr><td><b>1 · Duración</b></td><td>¿Cuánto tiempo en contacto continuo?</td><td>Pasajero (&lt;60 min) &lt; corto plazo (60 min–30 días) &lt; prolongado (&gt;30 días)</td></tr>
+<tr><td><b>2 · Invasividad</b></td><td>¿Por dónde entra y cuánto?</td><td>No invasivo &lt; por orificio &lt; quirúrgico &lt; implantable</td></tr>
+<tr><td><b>3 · Carácter activo</b></td><td>¿Funciona con fuente de energía (no la del cuerpo ni la gravedad)?</td><td>Pasivo &lt; activo (y según energía/órgano)</td></tr>
+</table>
+<div class="mnem"><span class="t">Mnemotécnico de los tres ejes — «D·I·A»</span><b>D</b>uración — <b>I</b>nvasividad — carácter <b>A</b>ctivo. Y la duración en tres peldaños fáciles: <b>«1 hora — 1 mes»</b> (menos de 1 h = pasajero; entre 1 h y 1 mes = corto plazo; más de 1 mes = prolongado).</div>
+<h3>Las 22 reglas, en cuatro familias</h3>
+<table class="fam">
+<tr><th>Familia</th><th>Reglas</th><th>Lógica</th></tr>
+<tr><td><b>No invasivos</b></td><td>1–4</td><td>Por defecto clase I (regla 1). Suben si conducen líquidos (2), modifican composición biológica (3) o tocan piel lesionada (4).</td></tr>
+<tr><td><b>Invasivos</b></td><td>5–8</td><td>Por orificio (5), quirúrgico pasajero (6), corto plazo (7), implantable/prolongado (8). Suben por corazón/SNC, energía, fármaco.</td></tr>
+<tr><td><b>Activos</b></td><td>9–13</td><td>Terapéuticos (9), diagnóstico/vigilancia (10), <i>software</i> (11), administración de sustancias (12), resto (13).</td></tr>
+<tr><td><b>Especiales</b></td><td>14–22</td><td>Casos nombrados: medicamento incorporado (14), anticonceptivos (15), desinfección (16), sustancias absorbidas (21), bucle cerrado (22)…</td></tr>
+</table>
+<div class="mnem"><span class="t">Mnemotécnico de las familias — «No · In · Ac · Es»</span><b>No</b> invasivos (1–4) → <b>In</b>vasivos (5–8) → <b>Ac</b>tivos (9–13) → <b>Es</b>peciales (14–22). El orden de las reglas <i>es</i> el orden de la frase. Dentro de cada familia, la numeración va <i>de menos a más riesgo</i>.</div>
+<h3>Árbol de decisión MDR (las tres preguntas en cascada)</h3>
+<div class="flow">
+<div class="flow-row"><div class="node n-start">Producto sanitario (ya cualificado)</div></div>
+<div class="flow-row"><span class="arrow">↓</span></div>
+<div class="flow-row">
+<div class="node n-fam">No invasivo<br/><small>Reglas 1–4 → I / IIa / IIb</small></div>
+<span class="lbl">◄ no</span>
+<div class="node n-q">¿Invasivo?</div>
+<span class="lbl">sí ►</span>
+<div class="node n-fam">Invasivo<br/><small>Reglas 5–8</small></div>
+</div>
+<div class="flow-row"><span class="arrow">↓</span> <span class="lbl">si además usa energía</span> <span class="arrow">↓</span></div>
+<div class="flow-row"><div class="node n-fam">Activo — Reglas 9–13</div></div>
+<p class="arrow-note" style="margin-top:10px">Dentro de cada familia la clase sube por la excepción (corazón/SNC, energía peligrosa, medicamento, implante crítico). Si aplican varias reglas, prevalece <b>la más estricta</b>.</p>
+</div>
+<h3>Detalle de reglas clave (desplegar)</h3>
+<details class="acc"><summary>Familia no invasivos (1–4) <span class="chev">▸</span></summary><div class="body">
+<b>R1</b> — todo lo no invasivo es clase I salvo que aplique otra regla. <b>R2</b> — conducción/almacenamiento de sangre o líquidos para introducir en el cuerpo → IIa (bolsas de sangre → IIb). <b>R3</b> — modificar la composición biológica/química de sangre, células o líquidos a administrar → IIb (IIa si solo filtra/centrifuga/intercambia gases o calor). <b>R4</b> — contacto con piel/mucosa lesionada: barrera mecánica o absorción → I; lesión que rompe la dermis y cura por segunda intención → IIb; gestión del microentorno → IIa.
+</div></details>
+<details class="acc"><summary>Familia invasivos (5–8) <span class="chev">▸</span></summary><div class="body">
+<b>R5</b> — invasivo por orificio: pasajero → I, corto plazo → IIa, prolongado → IIb (con matices para boca/oído/nariz). <b>R6</b> — quirúrgico pasajero → IIa, salvo corazón/sistema circulatorio central o SNC → III; instrumento quirúrgico reutilizable → I; radiación ionizante o efecto biológico → IIb. <b>R7</b> — quirúrgico corto plazo → IIa, con las mismas excepciones que suben a IIb/III. <b>R8</b> — implantables y quirúrgicos de uso prolongado → IIb, salvo: dentro de los dientes → IIa; corazón/SNC, prótesis articular total, implante mamario, malla, disco intervertebral, implantable activo → III.
+</div></details>
+<details class="acc"><summary>Familia activos (9–13) <span class="chev">▸</span></summary><div class="body">
+<b>R9</b> — activos terapéuticos que administran energía → IIa (IIb si de forma peligrosa; III si controlan un implantable activo). <b>R10</b> — activos de diagnóstico/vigilancia → IIa (IIb si vigilan parámetros vitales con peligro inmediato; I si solo iluminan). <b>R11</b> — <i>software</i> de decisión clínica → IIa, IIb si error causa deterioro grave o cirugía, III si error causa muerte o daño irreversible. <b>R12</b> — administrar/retirar sustancias → IIa (IIb si peligroso). <b>R13</b> — los demás activos → I.
+</div></details>
+<details class="acc"><summary>Reglas especiales (14–22) <span class="chev">▸</span></summary><div class="body">
+<b>R14</b> — producto con medicamento incorporado de acción accesoria → III (p. ej. <i>stent</i> liberador de fármaco). <b>R15</b> — anticonceptivos o prevención de ITS → IIb (implantables/invasivos prolongados → III, p. ej. DIU). <b>R16</b> — desinfección/limpieza de lentes de contacto → IIb; de productos sanitarios → IIa (IIb si desinfección final de invasivos). <b>R18</b> — fabricados con células/tejidos inviables → III (salvo contacto con piel intacta). <b>R19</b> — nanomateriales → IIa/IIb/III según exposición interna. <b>R21</b> — sustancias absorbidas/dispersas → III si absorción sistémica, IIa si efecto local en piel/nariz/boca, IIb resto. <b>R22</b> — terapéutico activo con función diagnóstica integrada que dirige al paciente (bucle cerrado, desfibrilador externo automatizado) → III.
+</div></details>
+<h3>Ejemplos resueltos MDR (guía MDCG 2021-24)</h3>
+<table>
+<tr><th>Producto</th><th>Clase</th><th>Regla</th><th>Porqué</th></tr>
+<tr><td>Camilla, silla de ruedas, estetoscopio</td><td><span class="pill p-I">I</span></td><td>R1</td><td>No invasivo y sin función especial.</td></tr>
+<tr><td>Gasa / apósito como barrera mecánica</td><td><span class="pill p-I">I</span></td><td>R4</td><td>Contacta piel lesionada solo como barrera o para absorber exudados.</td></tr>
+<tr><td>Bisturí, separador (instrumental reutilizable)</td><td><span class="pill p-I">I</span></td><td>R6</td><td>Invasivo quirúrgico, pero la excepción de «instrumento reutilizable» lo baja a I.</td></tr>
+<tr><td>Jeringa / cánula de infusión (corto plazo)</td><td><span class="pill p-IIa">IIa</span></td><td>R7</td><td>Invasivo quirúrgico de corto plazo: IIa por defecto.</td></tr>
+<tr><td>Lentes de contacto correctoras de uso corto</td><td><span class="pill p-IIa">IIa</span></td><td>R5</td><td>Invasivo por orificio (globo ocular) de corto plazo.</td></tr>
+<tr><td>Empaste / obturación dental</td><td><span class="pill p-IIa">IIa</span></td><td>R8</td><td>Implantable, pero «colocado dentro de los dientes» lo baja a IIa.</td></tr>
+<tr><td>Apósito para úlcera/quemadura (segunda intención)</td><td><span class="pill p-IIb">IIb</span></td><td>R4</td><td>Lesión que rompe la dermis y solo cicatriza por segunda intención.</td></tr>
+<tr><td>Preservativo</td><td><span class="pill p-IIb">IIb</span></td><td>R15</td><td>Anticonceptivo / prevención de ITS (DIU implantable → III).</td></tr>
+<tr><td>Pluma de insulina recargable; bomba de analgesia</td><td><span class="pill p-IIb">IIb</span></td><td>R6</td><td>Administra medicamento por sistema de suministro de forma potencialmente peligrosa.</td></tr>
+<tr><td>Catéter cardiovascular; prótesis de cadera/rodilla; implante mamario</td><td><span class="pill p-III">III</span></td><td>R6/R8</td><td>Contacto con corazón/sistema circulatorio central o prótesis articular total.</td></tr>
+<tr><td><i>Stent</i> liberador de fármaco</td><td><span class="pill p-III">III</span></td><td>R14</td><td>Lleva un medicamento de acción accesoria incorporado.</td></tr>
+<tr><td><i>Software</i> de decisión cuyo error puede causar la muerte</td><td><span class="pill p-III">III</span></td><td>R11</td><td>Error que provoca muerte o deterioro irreversible.</td></tr>
+</table>
+
+<h2 class="sec ivdr">B · Productos para diagnóstico in vitro — IVDR (Reglamento 2017/746)</h2>
+<div class="idea iv">
+<p><b>El giro mental imprescindible: aquí el producto NO toca al paciente.</b> El PSDIV analiza una <b>muestra</b> extraída del cuerpo. El riesgo no se mide por invasividad ni duración, sino por <b>la consecuencia de un resultado erróneo</b> (falso negativo / falso positivo), en dos planos: <b>riesgo individual</b> y <b>riesgo para la salud pública</b>.</p>
+<p><b>¡Ojo a la inversión!</b> En el IVDR la <b>clase A es la de menor riesgo</b> y la <b>D la de mayor</b> — al revés de la numeración del MDR.</p>
+</div>
+<h3>Las cuatro clases: «¿a quién mata un error?»</h3>
+<div class="scale">
+<div class="step s-bajo"><span class="cl">A</span><div class="lab">riesgo bajo</div><div class="ds">No genera diagnóstico: instrumentos, recipientes, tampones, uso general de laboratorio.</div></div>
+<div class="step s-medio"><span class="cl">B</span><div class="lab">moderado</div><div class="ds">Cajón residual + autodiagnóstico exceptuado (embarazo, fertilidad, colesterol; glucosa y otros en orina).</div></div>
+<div class="step s-medioalto"><span class="cl">C</span><div class="lab">alto · individual</div><div class="ds">Un error mata o daña gravemente a la persona, al feto o a su descendencia.</div></div>
+<div class="step s-alto"><span class="cl">D</span><div class="lab">máximo · comunidad</div><div class="ds">Un error pone en peligro a la comunidad: sangre/órganos donados, agentes mortales contagiosos.</div></div>
+</div>
+<div class="mnem"><span class="t">Regla de oro IVDR — «cuanto más lejos llega el error, más alta la clase»</span><b>A</b> = no hay diagnóstico (el error no llega al paciente). <b>B</b> = el error queda en el paciente, sin gravedad vital. <b>C</b> = el error mata o daña a <i>una</i> persona (o a su feto/descendencia). <b>D</b> = el error salta del paciente a <i>la comunidad</i>.</div>
+<h3>Las 7 reglas: una cascada que se lee de arriba abajo</h3>
+<table class="rules">
+<tr><th>Regla</th><th>Clase</th><th>Contenido</th></tr>
+<tr><td>1</td><td><span class="pill p-D">D</span></td><td>Agentes transmisibles en sangre/órganos para donación; agentes mortales con alto riesgo de propagación; carga infecciosa vital.</td></tr>
+<tr><td>2</td><td><span class="pill p-C">C</span>/<span class="pill p-D">D</span></td><td>Grupo sanguíneo e histotipado para transfusión/trasplante → C; salvo marcadores ABO, Rhesus, Kell, Kidd, Duffy → D.</td></tr>
+<tr><td>3</td><td><span class="pill p-C">C</span></td><td>Gran cajón de riesgo individual alto (indents a–m): ITS, cáncer, pruebas genéticas, selección terapéutica, cribado prenatal/neonatal vital…</td></tr>
+<tr><td>4</td><td><span class="pill p-C">C</span>/<span class="pill p-B">B</span></td><td>(a) Autodiagnóstico → C, <i>salvo</i> embarazo, fertilidad y colesterol, y glucosa, eritrocitos, leucocitos y bacterias <i>en orina</i> → B (la glucosa capilar de autodiagnóstico es C). (b) Lugar de asistencia (point-of-care) → se clasifica por sí mismo.</td></tr>
+<tr><td>5</td><td><span class="pill p-A">A</span></td><td>Uso general de laboratorio, accesorios sin características críticas, tampones/lavados, instrumentos y recipientes para muestras.</td></tr>
+<tr><td>6</td><td><span class="pill p-B">B</span></td><td><b>Residual</b>: todo lo no cubierto por las reglas anteriores.</td></tr>
+<tr><td>7</td><td><span class="pill p-B">B</span></td><td>Material de control <i>sin</i> valores asignados.</td></tr>
+</table>
+<div class="mnem"><span class="t">Mnemotécnicos IVDR</span>
+<b>Clase D = «SANGRE y PESTE»</b>: sangre y órganos <i>donados</i> + agentes mortales muy propagables (VIH, hepatitis, Ébola, vCJD) + carga infecciosa vital.<br/>
+<b>Clase C = «CÁNCER · GENES · SEXO · FETO · FÁRMACO»</b>: cáncer, pruebas genéticas, ITS, cribado prenatal/neonatal, selección terapéutica.<br/>
+<b>Clase A = «APARATOS y FRASCOS»</b>: instrumentos, recipientes, tampones, uso general de laboratorio (no dan diagnóstico).</div>
+<h3>Árbol de decisión IVDR (cascada D → C → B, con A aparte)</h3>
+<div class="flow">
+<div class="flow-row"><div class="node n-start" style="border-color:var(--ivdr);color:var(--ivdr-d);background:#f3eefb">PSDIV (finalidad prevista)</div></div>
+<div class="flow-row"><span class="arrow">↓</span></div>
+<div class="flow-row">
+<div class="node n-fam">Clase A (R5)<br/><small>apoyo de lab.</small></div>
+<span class="lbl">◄ sí</span>
+<div class="node n-q">¿Apoyo de laboratorio<br/>sin diagnóstico?</div>
+<span class="lbl">no ↓</span>
+</div>
+<div class="flow-row">
+<div class="node n-q">¿Amenaza a la comunidad?</div>
+<span class="lbl">sí ►</span>
+<div class="node n-fam">Clase D (R1/R2)</div>
+</div>
+<div class="flow-row"><span class="lbl">no ↓</span></div>
+<div class="flow-row">
+<div class="node n-q">¿El error mata/daña<br/>al individuo?</div>
+<span class="lbl">sí ►</span>
+<div class="node n-fam">Clase C (R2/R3/R4)</div>
+</div>
+<div class="flow-row"><span class="lbl">no ↓</span></div>
+<div class="flow-row"><div class="node n-fam">Clase B (R6/R7) — residual</div></div>
+<p class="arrow-note" style="margin-top:10px">El autodiagnóstico (regla 4) modula: es C salvo las excepciones nombradas (embarazo, fertilidad, colesterol; glucosa y otros en orina), que bajan a B.</p>
+</div>
+<h3>Ejemplos resueltos IVDR (guía MDCG 2020-16)</h3>
+<table>
+<tr><th>Producto</th><th>Clase</th><th>Regla</th><th>Porqué</th></tr>
+<tr><td>Cribado de VIH, hepatitis B/C en sangre/tejidos donados</td><td><span class="pill p-D">D</span></td><td>R1</td><td>Evalúa la aptitud de la donación: un error contagia a los receptores.</td></tr>
+<tr><td>Detección de Ébola, viruela, vCJD</td><td><span class="pill p-D">D</span></td><td>R1</td><td>Agente mortal con riesgo elevado de propagación.</td></tr>
+<tr><td>Determinación ABO / Rh(D) para transfusión</td><td><span class="pill p-D">D</span></td><td>R2</td><td>Marcadores ABO/Rhesus: excepción que eleva la regla 2 a clase D.</td></tr>
+<tr><td>Histotipado HLA para trasplante</td><td><span class="pill p-C">C</span></td><td>R2</td><td>Histocompatibilidad para trasplante (sin los marcadores que lo elevarían a D).</td></tr>
+<tr><td>Detección de <i>Chlamydia</i>, VPH, herpes (ITS)</td><td><span class="pill p-C">C</span></td><td>R3a</td><td>Agente de transmisión sexual.</td></tr>
+<tr><td>Cribado/diagnóstico/estadificación de cáncer</td><td><span class="pill p-C">C</span></td><td>R3h</td><td>Un error retrasa el tratamiento de un tumor.</td></tr>
+<tr><td>Prueba genética humana</td><td><span class="pill p-C">C</span></td><td>R3i</td><td>Resultado con consecuencias graves y permanentes.</td></tr>
+<tr><td>Cribado prenatal de trisomía 21</td><td><span class="pill p-C">C</span></td><td>R3l</td><td>Cribado de trastorno congénito en el feto (caso clásico de examen).</td></tr>
+<tr><td>Diagnóstico de selección terapéutica (<i>companion</i>)</td><td><span class="pill p-C">C</span></td><td>R3f</td><td>Indispensable para usar con seguridad un medicamento concreto.</td></tr>
+<tr><td>Test de embarazo de autodiagnóstico; tira de glucosa en orina de autodiagnóstico</td><td><span class="pill p-B">B</span></td><td>R4a</td><td>Autodiagnóstico, pero entre las excepciones que bajan a clase B.</td></tr>
+<tr><td>Reactivo de química clínica común (no cubierto arriba)</td><td><span class="pill p-B">B</span></td><td>R6</td><td>Cajón residual.</td></tr>
+<tr><td>Recipiente para muestras; tampón de lavado; instrumento</td><td><span class="pill p-A">A</span></td><td>R5</td><td>Apoyo que no genera por sí mismo un resultado diagnóstico.</td></tr>
+</table>
+
+<h2 class="sec mdr" style="border-color:#5c6bc0;color:#3949ab">🎯 Autoevaluación: ¿qué clase es? (toca para girar)</h2>
+<p style="font-size:.9rem;color:var(--muted)">Piensa la clase y la regla antes de girar cada tarjeta. Mezcla MDR e IVDR a propósito: el primer paso siempre es <b>¿es PS o PSDIV?</b></p>
+<div class="quizgrid" id="quiz"></div>
+
+<h2 class="sec mdr" id="activos-software">⚡ Productos activos, software y diabetes</h2>
+<div class="idea">
+<b>Qué es un producto activo.</b> El que funciona con una fuente de energía distinta de la del propio cuerpo o de la gravedad. El MDR añade que <b>un programa informático también es un producto activo</b><sup class="f"><a href="#fa-1">1</a></sup>: por eso la regla del software (regla 11) está en la familia de los activos, junto a las reglas 9 a 13, y la regla especial 22 cierra el grupo con los sistemas que diagnostican y tratan a la vez<sup class="f"><a href="#fa-2">2</a></sup>.
+</div>
+<h3>Mapa de los productos activos, con ejemplos de la guía MDCG 2021-24</h3>
+<table class="fam">
+<tr><th>Regla</th><th>Qué cubre</th><th>Clase y ejemplos</th></tr>
+<tr><td>9</td><td>Terapéuticos que administran o intercambian energía</td><td><b>IIa</b>: estimulador nervioso transcutáneo (TENS), audífono externo, fototerapia neonatal.<br/><b>IIb</b> si la energía es potencialmente peligrosa: ventilador pulmonar, incubadora.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-3">3</a></sup></td></tr>
+<tr><td>10</td><td>Diagnóstico y vigilancia</td><td><b>I</b>: lámpara de exploración (solo ilumina).<br/><b>IIa</b>: termómetro electrónico, electrocardiógrafo, tensiómetro electrónico.<br/><b>IIb</b> si vigila parámetros vitales con peligro inmediato: monitor multiparamétrico de pacientes con alarmas, monitor de apnea, también el de asistencia domiciliaria.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-4">4</a></sup></td></tr>
+<tr><td>11</td><td>Software que informa decisiones o vigila procesos fisiológicos</td><td>De I a III según el daño que causaría un error (tabla siguiente).<sup class="f"><a href="#fa-2">2</a></sup></td></tr>
+<tr><td>12</td><td>Administran o retiran medicamentos, líquidos u otras sustancias</td><td><b>IIa</b>: bomba de nutrición enteral, bomba de aspiración.<br/><b>IIb</b> si es potencialmente peligroso: bomba de infusión, equipo de diálisis.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-5">5</a></sup></td></tr>
+<tr><td>13</td><td>Todos los demás activos</td><td><b>I</b>: silla de ruedas eléctrica, cama de hospital eléctrica, grúa de pacientes.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-6">6</a></sup></td></tr>
+<tr><td>22</td><td>Terapéuticos con una función diagnóstica integrada que decide el tratamiento</td><td><b>III</b>: desfibrilador externo automatizado, sistema de bucle cerrado de administración de insulina.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-7">7</a></sup></td></tr>
+</table>
+<h3>¿Cuándo una app es producto sanitario?</h3>
+<p>Una app es software, y el software es producto sanitario si tiene una <b>finalidad médica</b> para un paciente concreto y hace algo más que guardar, mostrar o buscar datos. La guía MDCG 2019-11 lo concreta así:</p>
+<ul>
+<li><b>No es producto sanitario</b> el software que solo registra, almacena o muestra información, o que hace una búsqueda simple. Ejemplo: un diario donde el paciente apunta sus dosis de insulina.<sup class="f"><a href="#fa-8">8</a></sup></li>
+<li><b>Sí lo es</b> el que procesa o analiza los datos de un paciente para orientar un diagnóstico o un tratamiento. Ejemplo: la app de un reloj inteligente que reconoce latidos irregulares y avisa al usuario o al médico para detectar una arritmia.<sup class="f"><a href="#fa-9">9</a></sup></li>
+</ul>
+<p><b>¿PS o PSDIV?</b> La guía MDCG 2019-11 lo decide por el origen de los datos. Si la información sale solo de productos de diagnóstico in vitro, la app es PSDIV. Si combina datos de PSDIV y de PS, manda la fuente decisiva para el resultado: un índice de riesgo en cuidados intensivos basado sobre todo en constantes vitales es PS, y el cribado de trisomías, en el que deciden los marcadores séricos, es PSDIV. El software que solo archiva o envía al médico los resultados de una prueba hecha en casa no es PSDIV.<sup class="f"><a href="#fa-10">10</a></sup></p>
+<p><b>«Sostener decisiones diagnósticas»</b> no significa que la app diagnostique sola. Significa que da una información (por ejemplo, «este ritmo es irregular») que alguien usa para decidir: el médico, que pide un electrocardiograma o inicia un tratamiento, o el propio paciente, que consulta. La clase depende de lo grave que sería que esa información estuviera equivocada<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-11">11</a></sup>:</p>
+<table class="rules">
+<tr><th>Clase</th><th>Si un error de la información puede causar…</th><th>Ejemplo de la guía MDCG 2021-24</th></tr>
+<tr><td><span class="pill p-IIa">IIa</span></td><td>Ninguna de las consecuencias graves de las dos filas siguientes (regla general del software que informa decisiones)</td><td>Software que ordena las opciones de quimioterapia para el oncólogo; software de terapia cognitiva cuyo resultado valora un especialista.</td></tr>
+<tr><td><span class="pill p-IIb">IIb</span></td><td>Un deterioro grave de la salud o una intervención quirúrgica</td><td>App que analiza el latido, detecta anomalías y avisa al médico: si no detecta una arritmia, el paciente puede empeorar gravemente sin tratamiento.</td></tr>
+<tr><td><span class="pill p-III">III</span></td><td>La muerte o un deterioro irreversible</td><td>Software que analiza imágenes para decidir el tratamiento del ictus agudo.</td></tr>
+<tr><td><span class="pill p-I">I</span></td><td>Software que ni informa decisiones diagnósticas o terapéuticas ni vigila procesos fisiológicos</td><td>App para buscar embarazo que calcula los días fértiles con la temperatura basal.</td></tr>
+</table>
+<p class="arrow-note">El software que vigila procesos fisiológicos sigue una escala propia dentro de la misma regla 11: IIa, y IIb si vigila parámetros vitales con peligro inmediato<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-11">11</a></sup>.</p>
+<p><b>Cómo se mide la gravedad de un error.</b> La guía MDCG 2019-11 (Anexo III) cruza dos preguntas en una tabla orientativa: qué <b>peso</b> tiene la información en la decisión y en qué <b>situación</b> está el paciente. Para llegar a III hacen falta las dos cosas a la vez: que el software trate o diagnostique por sí mismo y que se use en una situación crítica<sup class="f"><a href="#fa-12">12</a></sup>.</p>
+<table class="rules">
+<tr><th>Situación del paciente</th><th>Trata o diagnostica</th><th>Dirige la decisión clínica</th><th>Informa la decisión clínica</th></tr>
+<tr><td><b>Crítica</b></td><td><span class="pill p-III">III</span></td><td><span class="pill p-IIb">IIb</span></td><td><span class="pill p-IIa">IIa</span></td></tr>
+<tr><td><b>Grave</b></td><td><span class="pill p-IIb">IIb</span></td><td><span class="pill p-IIa">IIa</span></td><td><span class="pill p-IIa">IIa</span></td></tr>
+<tr><td><b>No grave</b></td><td><span class="pill p-IIa">IIa</span></td><td><span class="pill p-IIa">IIa</span></td><td><span class="pill p-IIa">IIa</span></td></tr>
+</table>
+<p class="arrow-note">Ejemplos de la guía: el análisis de imagen que decide el tratamiento del ictus agudo es III (trata o diagnostica, situación crítica); el software que ordena las opciones de quimioterapia es IIa (informa, aunque el cáncer sea crítico). Una calculadora médica de uso rutinario en consulta es «al menos IIa» según el Manual de fronteras<sup class="f"><a href="#fa-13">13</a></sup>.</p>
+<h3>La app que acompaña a un producto: ¿junto a él o por separado?</h3>
+<p>Primero se cualifica la app y después se clasifica. El caso típico es el tensiómetro que envía las tomas al móvil por Bluetooth:</p>
+<table class="rules">
+<tr><th>Qué hace la app</th><th>Cómo se clasifica</th><th>Tensiómetro de brazo con app</th></tr>
+<tr><td>Solo recibe, guarda o muestra los datos</td><td>No es producto sanitario por sí misma<sup class="f"><a href="#fa-8">8</a></sup></td><td>La app que solo enseña las tomas en el móvil</td></tr>
+<tr><td>Maneja el producto o influye en su uso</td><td>Misma clase que el producto, como parte de él o como accesorio<sup class="f"><a href="#fa-22">22</a></sup></td><td><span class="pill p-IIa">IIa</span>, si inicia la medición o cambia los ajustes del aparato</td></tr>
+<tr><td>Tiene finalidad médica propia</td><td>Por sí misma, con la regla 11<sup class="f"><a href="#fa-22">22</a></sup></td><td><span class="pill p-IIa">IIa</span>, si calcula medias, clasifica la presión arterial o avisa de cifras anormales: obtiene lecturas de signos vitales en controles rutinarios<sup class="f"><a href="#fa-23">23</a></sup></td></tr>
+<tr><td>Hace las dos cosas</td><td>Por sí misma, según la finalidad que cumple, y nunca por debajo de la clase del producto que maneja<sup class="f"><a href="#fa-22">22</a></sup></td><td><span class="pill p-IIa">IIa</span> como mínimo</td></tr>
+</table>
+<div class="casa">
+<b>¿Cambia la clase que la app o el aparato se usen en casa?</b> El lugar de uso no es el criterio. La regla 11 mira la finalidad y la situación del paciente: qué peso tiene la información en la decisión y si las variaciones del parámetro pueden suponer un peligro inmediato<sup class="f"><a href="#fa-12">12</a>,<a href="#fa-23">23</a></sup>. Las guías lo ilustran con estos casos:
+<ul>
+<li><b>Lecturas en controles rutinarios.</b> Obtener lecturas de signos vitales en controles rutinarios, incluida la vigilancia en casa, es clase IIa, aunque la presión arterial figure entre los parámetros vitales<sup class="f"><a href="#fa-11">11</a>,<a href="#fa-23">23</a></sup>.</li>
+<li><b>Vigilancia continua.</b> La vigilancia continua de parámetros vitales en anestesia, cuidados intensivos o urgencias es clase IIb<sup class="f"><a href="#fa-11">11</a>,<a href="#fa-23">23</a></sup>.</li>
+<li><b>Monitor de apnea en casa.</b> Sigue siendo clase IIb aunque se use en asistencia domiciliaria, porque una apnea supone un peligro inmediato<sup class="f"><a href="#fa-4">4</a></sup>.</li>
+</ul>
+El uso en casa por profanos cambia los requisitos: el producto debe funcionar con las competencias y los medios del profano, y las instrucciones deben decir cuándo consultar a un profesional<sup class="f"><a href="#fa-24">24</a></sup>. En el IVDR, en cambio, el autodiagnóstico sí es un criterio de clasificación (regla 4 a)<sup class="f"><a href="#fa-17">17</a></sup>.
+</div>
+<h3>La diabetes, de la gota de sangre al bucle cerrado</h3>
+<div class="idea iv">
+<b>Primero, ¿PS o PSDIV?</b> El PSDIV es el producto destinado «a ser utilizado in vitro para el estudio de muestras procedentes del cuerpo humano». Si hay una <b>muestra fuera del cuerpo</b> (gota, tira, orina, tubo), es PSDIV; si el producto mide <b>dentro</b> del cuerpo o actúa sobre él, es PS. La glucosa cae en un reglamento u otro según <b>dónde</b> se mide. Un <b>glucómetro</b>, en sentido estricto, es el lector de una gota de sangre en una tira reactiva: siempre PSDIV. El sensor continuo, que a veces se anuncia como «glucómetro continuo», mide bajo la piel y es PS. El mismo criterio explica que el medidor de óxido nítrico en el aire espirado (FeNO) sea PSDIV aunque el paciente sople en él: el aire espirado ya es una muestra<sup class="f"><a href="#fa-14">14</a>,<a href="#fa-15">15</a></sup>.
+</div>
+<p><b>1 · Medir la glucosa</b></p>
+<table>
+<tr><th>Producto</th><th>Régimen y clase</th><th>Regla y razón</th></tr>
+<tr><td>Lanceta</td><td><span class="pill p-IIa">IIa</span> PS</td><td>Regla 6: invasivo quirúrgico pasajero (la guía cita las lancetas). El IVDR excluye expresamente «los productos invasivos de toma de muestras».<sup class="f"><a href="#fa-14">14</a>,<a href="#fa-16">16</a></sup></td></tr>
+<tr><td>Glucómetro y tiras de glucosa capilar, en casa</td><td><span class="pill p-C">C</span> PSDIV</td><td>Regla 4 a): autodiagnóstico; la excepción a B solo cubre la glucosa en orina. El software del glucómetro va en su misma clase.<sup class="f"><a href="#fa-17">17</a></sup></td></tr>
+<tr><td>Tiras de glucosa en la planta, por el profesional</td><td><span class="pill p-C">C</span> PSDIV</td><td>Regla 3: seguimiento del paciente en el lugar de asistencia (ejemplo de la guía MDCG 2020-16).<sup class="f"><a href="#fa-18">18</a></sup></td></tr>
+<tr><td>Tira de glucosa en orina, en casa</td><td><span class="pill p-B">B</span> PSDIV</td><td>Regla 4 a): excepción expresa.<sup class="f"><a href="#fa-17">17</a>,<a href="#fa-18">18</a></sup></td></tr>
+<tr><td>Glucosa y hemoglobina glicosilada (HbA1c) en el laboratorio</td><td><span class="pill p-C">C</span> PSDIV</td><td>Regla 3 k): gestión de una enfermedad que pone en peligro la vida.<sup class="f"><a href="#fa-17">17</a>,<a href="#fa-18">18</a></sup></td></tr>
+<tr><td>Sensor de monitorización continua (filamento bajo la piel)</td><td><span class="pill p-IIa">IIa</span> como mínimo, PS</td><td>Las guías no lo clasifican; aplicando las reglas salen dos vías a IIa. Por el filamento, invasivo quirúrgico de corto plazo (regla 7). Como producto activo de vigilancia, regla 10: según la nota 3 de la guía MDCG 2021-24, obtener lecturas de signos vitales en el autocontrol es IIa, y la vigilancia continua en anestesia, cuidados intensivos o urgencias, IIb. La clase concreta de cada modelo la fija el fabricante con su organismo notificado según la finalidad que declara, y puede ser superior.<sup class="f"><a href="#fa-19">19</a>,<a href="#fa-4">4</a></sup></td></tr>
+</table>
+<p><b>2 · Decidir y administrar la insulina</b></p>
+<table>
+<tr><th>Producto</th><th>Régimen y clase</th><th>Regla y razón</th></tr>
+<tr><td>App que recomienda la dosis al paciente</td><td>PS o PSDIV, según el origen de los datos</td><td>Analiza datos del paciente para orientar el tratamiento (guía MDCG 2019-11); el simple diario de dosis no es PS, como se vio arriba. Si calcula solo con las glucemias capilares del glucómetro, todos sus datos proceden de un PSDIV y la guía la lleva al IVDR. Si calcula con las lecturas del sensor continuo, que es PS, va al MDR y su clase sale de la regla 11 según la gravedad de un error de dosis. La guía cita el ejemplo sin fijar reglamento ni clase.<sup class="f"><a href="#fa-8">8</a>,<a href="#fa-10">10</a>,<a href="#fa-20">20</a></sup></td></tr>
+<tr><td>Insulina</td><td>Medicamento</td><td>Acción metabólica.</td></tr>
+<tr><td>Jeringa de insulina y aguja de pluma</td><td><span class="pill p-IIa">IIa</span> PS</td><td>Regla 6 (la guía cita agujas y jeringas).<sup class="f"><a href="#fa-16">16</a></sup></td></tr>
+<tr><td>Pluma recargable</td><td><span class="pill p-IIb">IIb</span> PS</td><td>Regla 6: administra medicamentos de forma potencialmente peligrosa (ejemplo de la guía).<sup class="f"><a href="#fa-16">16</a></sup></td></tr>
+<tr><td>Pluma precargada desechable</td><td>Medicamento</td><td>Producto único integrado, de uso exclusivo y no reutilizable, como la jeringa precargada; la parte de pluma cumple el Anexo I del MDR.<sup class="f"><a href="#fa-21">21</a></sup></td></tr>
+<tr><td>Bomba de insulina</td><td><span class="pill p-IIb">IIb</span> PS</td><td>Regla 12: bomba de infusión potencialmente peligrosa.<sup class="f"><a href="#fa-2">2</a>,<a href="#fa-5">5</a></sup></td></tr>
+</table>
+<p><b>3 · Tres montajes con sensor continuo: lo que cambia es quién decide la dosis</b></p>
+<table class="rules">
+<tr><th>Montaje</th><th>Quién decide</th><th>Clasificación</th></tr>
+<tr><td>Sensor + plumas</td><td>El paciente lee el sensor y se pincha</td><td>Cada producto en su clase de las tablas 1 y 2: sensor IIa como mínimo, pluma IIb o medicamento, agujas IIa.</td></tr>
+<tr><td>Sensor + bomba programada por el paciente</td><td>El paciente ajusta la bomba</td><td>Sensor IIa como mínimo; bomba IIb.</td></tr>
+<tr><td>Sistema híbrido de asa cerrada (sensor + algoritmo + bomba)</td><td>El algoritmo ajusta solo la insulina basal; el paciente pone los bolos de las comidas</td><td><span class="pill p-III">III</span> por la regla 22: la lectura de la glucosa determina por sí misma el tratamiento (ejemplo de la guía MDCG 2021-24). Si los componentes llevan marcados CE separados, cada uno se clasifica por su finalidad; el software que recibe la glucosa, calcula la dosis y dirige la bomba es el que cierra el bucle (guía MDCG 2019-11).<sup class="f"><a href="#fa-7">7</a>,<a href="#fa-20">20</a>,<a href="#fa-22">22</a></sup></td></tr>
+</table>
+<p class="arrow-note">El sensor no hace III al conjunto: lo hace III que el sistema decida la terapia a partir de lo que mide. «Híbrido» significa que las comidas siguen a cargo del paciente, y aun así la regla 22 se aplica.</p>
+<div class="src" id="fuentes-activos"><b>Fuentes de esta sección</b> (texto literal; los números volados del texto remiten a cada una):
+<ol class="fa">
+<li id="fa-1"><b>Reglamento (UE) 2017/745, art. 2, punto 4 (producto activo)</b>. «No se considerarán productos activos los productos destinados a transmitir energía, sustancias u otros elementos entre un producto activo y el paciente, sin ningún cambio significativo. Un programa informático también se considerará un producto activo» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0745-20261109" target="_blank">enlace</a></li>
+<li id="fa-2"><b>Reglamento (UE) 2017/745, Anexo VIII, reglas 9 a 13 y 22</b>. «6.1. Regla 9 Todos los productos activos terapéuticos destinados a administrar o intercambiar energía se clasifican en la clase IIa, salvo que sus características les permitan administrar energía […] de forma potencialmente peligrosa […], en cuyo caso se clasifican en la clase IIb. […] 6.2. Regla 10 Los productos activos con fines de diagnóstico y vigilancia se clasifican en la clase IIa: […] si se destinan a permitir un diagnóstico directo o la vigilancia de procesos fisiológicos vitales, salvo que se destinen específicamente a la vigilancia de parámetros fisiológicos vitales y la índole de variaciones de esos parámetros puedan suponer un inmediato peligro para el paciente […]. 6.3. Regla 11 Los programas informáticos destinados a proporcionar información que se utiliza para tomar decisiones con fines terapéuticos o de diagnóstico se clasifican en la clase IIa, salvo si estas decisiones tienen un impacto que pueda causar: — la muerte o un deterioro irreversible […], en cuyo caso se clasifican en la clase III, o — un deterioro grave […] o una intervención quirúrgica, en cuyo caso se clasifican en la clase IIb. Los programas informáticos destinados a la vigilancia de procesos fisiológicos se clasifican en la clase IIa, salvo si se destinan a vigilar parámetros fisiológicos vitales, cuando la índole de las variaciones de dichos parámetros sea tal que pudiera dar lugar a un peligro inmediato para el paciente, en cuyo caso se clasifican en la clase IIb. Todos los demás programas informáticos se clasifican en la clase I. […] 6.5. Regla 13 Todos los demás productos activos se clasifican en la clase I. […] 7.9. Regla 22 Los productos terapéuticos activos con una función diagnóstica integrada o incorporada, que determine de manera importante la gestión del paciente por el producto, tales como los sistemas de bucle cerrado o los desfibriladores externos automatizados, se clasifican en la clase III.» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0745-20261109" target="_blank">enlace</a></li>
+<li id="fa-3"><b>MDCG 2021-24 Rev.1, regla 9, ejemplos</b>. «IIa […] TENS devices […] phototherapy for skin treatment and for neonatal care • Sound: • external hearing aids […] IIb […] • lung ventilators […] • incubators for babies» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-4"><b>MDCG 2021-24 Rev.1, regla 10, ejemplos y nota 3</b>. «I […] • Examination lamps […] IIa - if they are intended to allow direct diagnosis or monitoring of vital physiological processes, • Electrocardiographs […] • Electronic thermometers […] • Electronic blood pressure measuring equipment […] IIb […] • Apnoea monitors, including apnoea monitors in home care • Patient monitors (intended use: […] intended for multi-parameter patient monitoring. The device will produce visual and audible alarms […]. Note 3: Vital physiological processes and parameters include, for example, respiration, heart rate, cerebral functions, blood gases, blood pressure and body temperature. Medical devices intended to be used for continuous surveillance of vital physiological parameters in anesthesia, intensive care or emergency care are in class IIb, whilst medical devices intended to be used to obtain readings of vital physiological signals as part of routine checkups or self-monitoring are in class IIa.» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-5"><b>MDCG 2021-24 Rev.1, regla 12, ejemplos</b>. «IIa […] • Suction pump […] • Feeding pumps […] IIb unless this is done in a manner that is potentially hazardous […] • Infusion pumps […] • Dialysis equipment» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-6"><b>MDCG 2021-24 Rev.1, regla 13, ejemplos</b>. «I All other active devices are classified as class I. • Electric wheelchairs • Dental curing lights • Electric hospital beds • Patient hoists» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-7"><b>MDCG 2021-24 Rev.1, regla 22, ejemplos</b>. «III […] • Automated external defibrillators (AED) […] • Automated closed loop insulin delivery system» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-8"><b>MDCG 2019-11, paso de decisión 3, y MDCG 2021-24 Rev.1, regla 11</b>. «[MDCG 2019-11] Decision step 3: if the software does perform an action on data, or performs an action beyond storage, archival, communication, simple search, lossless compression […] then it may be a medical device software […]. [MDCG 2021-24] Software used in conjunction with medical devices(s) which solely record, store or display information would generally not be considered devices […]. For example, software analogous to diaries for recording insulin doses would not be considered devices, unless an analysis is performed on the data or the device in some way alters the patients treatment, prescription, doses etc.» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-9"><b>MDCG 2019-11, apartado 3.2, nota 1</b>. «MDSW smartwatch app, which is intended to send alarm notifications to the user and/or health practitioner when it recognises irregular heartbeats for the purpose of detecting cardiac arrhythmia.» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-10"><b>MDCG 2019-11, apartado 3.4 y ejemplos de la figura 2; ejemplo f.4</b>. «Provided that MDSW is intended specifically by its manufacturer to be used together with an in vitro diagnostic medical device to enable it to be used in accordance with its intended purpose, this MDSW falls under the scope of the in vitro diagnostic medical devices regulation […]. [Ejemplo 2, índice de riesgo en UCI] resulting in the qualification of the software as an MD MDSW (as the data received from the in vitro diagnostic medical device is not deemed decisive for the overall calculation result […]). [Ejemplo 3, trisomías] the data received from the in vitro diagnostic medical devices (markers) are deemed decisive for the overall calculation result […]. f.4.) Home care monitoring […] Software intended for archiving patient results or for transferring results obtained from in vitro diagnostic medical devices from the home environment to the healthcare provider is not an in vitro diagnostic medical device.» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-11"><b>MDCG 2021-24 Rev.1, regla 11, ejemplos</b>. «IIa […] MDSW that lists and ranks all available chemotherapy options for BRCA-positive individuals. • Cognitive therapy MDSW where a specialist determines the necessary cognitive therapy based on the outcome provided by the MDSW. III […] • MDSW intended to perform diagnosis by means of image analysis for making treatment decisions in patients with acute stroke. IIb […] • A mobile app intended to analyse a user’s heartbeat, detect abnormalities and inform a physician accordingly. […] IIa Software intended to monitor physiological processes […] • Devices intended to be used to obtain readings of vital physiological signals in routine check-ups including monitoring at home. IIb […] • Medical devices including MDSW intended to be used for continuous surveillance of vital physiological processes in anaesthesia, intensive care or emergency care. I All other software is classified as class I. • MDSW app intended to support conception by calculating the user’s fertility status […] basal body temperature (BBT)» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-12"><b>MDCG 2019-11, apartado 4.2 y Anexo III, tabla 1</b>. «Rule 11, in particular, describes and categorises the significance of the information provided by the active device to the healthcare decision (patient management) in combination with the healthcare situation (patient condition). […] Treat or diagnose ~ IMDRF 5.1.1 […] Drives clinical management ~ IMDRF 5.1.2 […] Informs clinical management […] Critical situation or patient condition […] Serious situation or patient condition […] Non-serious situation or patient condition […] The IMDRF risk category II and IMDRF risk category I products are classified as MDR class IIa as per Rule 11.» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-13"><b>Manual de fronteras y clasificación (MDR/IVDR), 1.1.9.2, calculadoras médicas</b>. «Classification rule 11 applies, since it relates to software intended to provide information which is used to take decisions with diagnosis or therapeutic purposes, and classifies this product as at least class IIa.» <a href="https://health.ec.europa.eu/document/download/71a87df8-5ca1-4555-b453-b65bdf8de909_en?filename=md_borderline_manual_en.pdf" target="_blank">enlace</a></li>
+<li id="fa-14"><b>Reglamento (UE) 2017/746, art. 2, punto 2, y art. 1, apartado 3, letra b</b>. ««producto sanitario para diagnóstico in vitro» […] destinado por el fabricante a ser utilizado in vitro para el estudio de muestras procedentes del cuerpo humano […]. [Art. 1.3] El presente Reglamento no se aplicará a: […] b) los productos invasivos de toma de muestras o los productos que se aplican directamente al cuerpo humano con el fin de obtener una muestra» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0746-20250110" target="_blank">enlace</a></li>
+<li id="fa-15"><b>Manual de fronteras y clasificación (MDR/IVDR), 2.1.1.1, medidor de FeNO</b>. «The exhaled air is no longer part of the human body and therefore the exhaled air is considered to be a gaseous specimen derived from the human body, which is subsequently analysed by a device outside of the body.» <a href="https://health.ec.europa.eu/document/download/71a87df8-5ca1-4555-b453-b65bdf8de909_en?filename=md_borderline_manual_en.pdf" target="_blank">enlace</a></li>
+<li id="fa-16"><b>MDCG 2021-24 Rev.1, regla 6, ejemplos</b>. «IIa All surgically invasive devices intended for transient use are classified as class IIa • Needles used for suturing • Needles or syringes • Lancets […] IIb - are intended to administer medicinal products by means of a delivery system, if such administration of a medicinal product is done in a manner that is potentially hazardous […] • Refillable insulin pens» <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-17"><b>Reglamento (UE) 2017/746, Anexo VIII, 1.4 y reglas 3 k y 4 a</b>. «1.4. Los programas informáticos que sirvan para manejar un producto o tengan influencia en su utilización se incluirán en la misma clase que el producto. Si el programa informático es independiente de cualquier otro producto, será clasificado por sí mismo. […] Regla 3 Se clasifican en la clase C los productos destinados a: […] k) la gestión de los pacientes con una enfermedad o condición que ponga en peligro la vida; […] Regla 4 a) Los productos para autodiagnóstico se clasifican en la clase C, excepto […] los productos para la detección de glucosa, eritrocitos, leucocitos y las bacterias en la orina, que se clasifican en la clase B.» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0746-20250110" target="_blank">enlace</a></li>
+<li id="fa-18"><b>MDCG 2020-16 Rev.5, reglas 3 k, 4 a y 4 b, ejemplos</b>. «HbA1c and blood glucose tests for the management of patients with diabetes. […] devices for the detection of glucose, erythrocytes, leucocytes and bacteria in urine, which are classified as class B. […] For the below examples, the device is intended for near-patient testing: […] Class C (under Rule 3): Blood glucose reagents / strips for patient monitoring.» <a href="https://health.ec.europa.eu/document/download/12f9756a-1e0d-4aed-9783-d948553f1705_en" target="_blank">enlace</a></li>
+<li id="fa-19"><b>Reglamento (UE) 2017/745, Anexo VIII, regla 7</b>. «5.3. Regla 7 Todos los productos invasivos de tipo quirúrgico destinados a un uso a corto plazo se clasifican en la clase IIa salvo que […]» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0745-20261109" target="_blank">enlace</a></li>
+<li id="fa-20"><b>MDCG 2019-11, apartado 3.2, notas 2 y 4</b>. «Note 2: If the software drives or influences a (hardware) medical device and also has a medical purpose, then it is qualified as a MDSW […] MDSW intended to measure and transmit blood glucose levels, calculate insulin dose required and drive the insulin pump to administer the calculated dosage (closed loop insulin delivery system). […] Note 4: […] MDSW that provides insulin dose recommendations to a patient regardless of the method of delivery of the prescribed dose, whether via an insulin pump, insulin pen or insulin syringe.» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-21"><b>MDCG 2022-5 Rev.1, apartado sobre el producto único integrado</b>. «A device intended to administer a medicinal product and the respective medicinal product form a single integral product, within the meaning of Article 1 (9) of MDR, if and only if the device and the medicinal product form an integral entity when placed on the market and, furthermore, the product is intended exclusively for use in the given combination and which is not reusable.» <a href="https://health.ec.europa.eu/document/download/b5a27717-229f-4d7a-97b1-e1c7d819e579_en?filename=mdcg_2022-5_en.pdf" target="_blank">enlace</a></li>
+<li id="fa-22"><b>Reglamento (UE) 2017/745, Anexo VIII, 3.3, y MDCG 2019-11, apartado 4.1</b>. «3.3. Los programas informáticos que sirvan para manejar un producto o tengan influencia en su utilización se incluirán en la misma clase que el producto. Si el programa informático es independiente de cualquier otro producto, será clasificado por sí mismo. [MDCG 2019-11] Therefore, Medical Device Software that both achieves its own intended purpose and also drives or influences the use of a (hardware) device for a medical purpose is classified on its own, based on the intended purpose achieved. In such a case, however, the risk class shall not be lower than the risk class of the hardware medical device. […] Note: Software driving or influencing the use of a (hardware) medical device may be qualified as an accessory for a (hardware) medical device.» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0745-20261109" target="_blank">enlace</a></li>
+<li id="fa-23"><b>MDCG 2019-11, apartado 4.2.1 y Anexo IV</b>. «Vital physiological processes and parameters include, for example, respiration, heart rate, cerebral functions, blood gases, blood pressure and body temperature. […] Medical devices including MDSW intended to be used for continuous surveillance of vital physiological processes in anaesthesia, intensive care or emergency care should be classified as class IIb per (Rule 11(b)). • Medical devices, including MDSW intended to monitor physiological processes that are not considered to be vital, and devices intended to be used to obtain readings of vital physiological signals in routine check-ups including monitoring at home should be classified as class IIa (Rule 11(b)).» <a href="https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_qualification_classification_software_en_0.pdf" target="_blank">enlace</a></li>
+<li id="fa-24"><b>Reglamento (UE) 2017/745, Anexo I, 22.1 y 23.4 w; MDCG 2019-11, nota 17</b>. «22.1. Los productos destinados a ser utilizados por profanos se diseñarán y fabricarán de modo que funcionen adecuadamente para la finalidad prevista, teniendo en cuenta las competencias y los medios de que disponen estas personas […]. 23.4 w) en relación con los productos destinados a su uso por profanos, las circunstancias en las que el usuario debe consultar a un profesional de la salud; [MDCG 2019-11] Where MDSW is intended to be used by a lay person, the manufacturer shall apply safety and performance requirements outlined in MDR Annex I. 22 and 23.4 (w)» <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02017R0745-20261109" target="_blank">enlace</a></li>
+</ol>
+</div>
+
+<h2 class="sec ivdr" id="quiz-frontera">🧩 Quiz de clasificación: pares engañosos y casos frontera</h2>
+<p class="qz-intro">Elige la clase o el régimen y aparecerá la regla aplicada, con su texto. Las preguntas van <b>por parejas</b>: productos que se parecen pero cambian de clase por un rasgo concreto (duración, lugar anatómico, finalidad declarada, sustancia incorporada). Los dos últimos bloques no preguntan la clase sino la <b>cualificación</b>: si el producto es sanitario, medicamento, biocida, cosmético o queda fuera.</p>
+<div class="qz-bar" id="qz-filt"></div>
+<div class="qz-bar">
+<button class="qz-act" id="qz-shuf" type="button">🔀 Barajar</button>
+<button class="qz-act" id="qz-fail" type="button">↺ Repetir solo las falladas</button>
+<button class="qz-act" id="qz-reset" type="button">⟲ Reiniciar</button>
+<span class="qz-score" id="qz-score"></span>
+</div>
+<div id="qz-list"></div>
+
+<h2 class="sec mdr">Reglas de aplicación comunes (MDR e IVDR)</h2>
+<table>
+<tr><th>Norma «meta»</th><th>Qué dice</th></tr>
+<tr><td>Manda la finalidad prevista</td><td>La clase se determina por el uso que declara el fabricante (etiquetado, instrucciones, publicidad), no por lo que técnicamente «podría» hacer.</td></tr>
+<tr><td>Regla más estricta</td><td>Si aplican varias reglas/subreglas, se aplica la que dé la clasificación más elevada. Igual con varias finalidades declaradas → clase superior.</td></tr>
+<tr><td>Accesorios</td><td>Se clasifican por sí mismos, separados del producto al que sirven (ambos reglamentos).</td></tr>
+<tr><td>Software</td><td>Si maneja un producto o influye en su uso → misma clase que ese producto; si es independiente → se clasifica por sí mismo (en MDR, por la regla 11). Si hace las dos cosas → por sí mismo, sin bajar de la clase del producto que maneja.<sup class="f"><a href="#fa-22">22</a></sup></td></tr>
+<tr><td>IVDR · calibradores y control con valores</td><td>Se incluyen en la misma clase que el producto con el que se usan. El control <i>sin</i> valores asignados es clase B (regla 7).</td></tr>
+<tr><td>IVDR · ensayos</td><td>Cada regla se aplica a los ensayos de primera línea, confirmatorios y suplementarios.</td></tr>
+</table>
+<div class="method">
+<h3 style="margin-top:0;color:#3949ab">Método de 4 pasos para atacar una pregunta de clasificación</h3>
+<ol>
+<li><b>Cualifica:</b> ¿es PS (actúa sobre/en el cuerpo) o PSDIV (examina una muestra)? Esto decide MDR o IVDR.</li>
+<li><b>Lee la finalidad prevista</b>, no el producto «en abstracto». Ahí está casi siempre la clave.</li>
+<li><b>Aplica el eje correcto:</b> en MDR, las tres preguntas D·I·A y la familia de reglas; en IVDR, «¿a quién mata un error?» y la cascada D → C → B (A aparte).</li>
+<li><b>Sube por la excepción y resuelve el empate:</b> ¿hay agravante nombrado (corazón/SNC, medicamento, salud pública…)? Si aplican varias reglas, quédate con la <b>clase más alta</b>.</li>
+</ol>
+</div>
+<div class="src">
+<b>Fuentes.</b> Reglamento (UE) 2017/745 (MDR), Anexo VIII · Reglamento (UE) 2017/746 (IVDR), Anexo VIII · guía <a href="https://health.ec.europa.eu/system/files/2021-10/mdcg_2021-24_en_0.pdf" target="_blank">MDCG 2021-24 Rev.1</a> (clasificación de productos sanitarios) · guía <a href="https://health.ec.europa.eu/document/download/12f9756a-1e0d-4aed-9783-d948553f1705_en" target="_blank">MDCG 2020-16 Rev.5</a> (reglas de clasificación de PSDIV). El quiz de casos frontera usa además la guía MDCG 2022-5 Rev.1 (frontera entre producto sanitario y medicamento), el Manual de fronteras y clasificación de la Comisión (MDR/IVDR), el manual de frontera de los cosméticos, el Reglamento (UE) 528/2012 de biocidas (Anexo V) y el Reglamento de Ejecución (UE) 2022/2346 (Anexo XVI). Las clases y reglas son contenido verificado contra fuente; los ejemplos proceden de las tablas y listas de las guías MDCG. Las guías MDCG no son vinculantes: solo el TJUE interpreta el Derecho de la Unión con carácter obligatorio.
+</div>
+<p class="foot">Anexo Tema 80 · ETGOA — Tercer ejercicio · complemento didáctico del modelo de examen</p>
+</div>
+<script>
+const quizData = [
+  {p:"Silla de ruedas", reg:"MDR · R1", cl:"I", c:"p-I", wy:"No invasivo y sin función especial."},
+  {p:"Empaste dental", reg:"MDR · R8", cl:"IIa", c:"p-IIa", wy:"Implantable, pero «dentro de los dientes» lo baja a IIa."},
+  {p:"Preservativo", reg:"MDR · R15", cl:"IIb", c:"p-IIb", wy:"Anticonceptivo / prevención de ITS."},
+  {p:"Prótesis de cadera", reg:"MDR · R8", cl:"III", c:"p-III", wy:"Prótesis articular total → clase III."},
+  {p:"Stent liberador de fármaco", reg:"MDR · R14", cl:"III", c:"p-III", wy:"Medicamento incorporado de acción accesoria."},
+  {p:"Bisturí reutilizable", reg:"MDR · R6", cl:"I", c:"p-I", wy:"Instrumento quirúrgico reutilizable: excepción a clase I."},
+  {p:"Recipiente para muestras", reg:"IVDR · R5", cl:"A", c:"p-A", wy:"Apoyo de laboratorio: no genera diagnóstico."},
+  {p:"Test de embarazo doméstico", reg:"IVDR · R4a", cl:"B", c:"p-B", wy:"Autodiagnóstico, pero excepción que baja a B."},
+  {p:"Cribado prenatal trisomía 21", reg:"IVDR · R3l", cl:"C", c:"p-C", wy:"Cribado de trastorno congénito en el feto."},
+  {p:"Prueba genética humana", reg:"IVDR · R3i", cl:"C", c:"p-C", wy:"Consecuencias graves y permanentes para la persona."},
+  {p:"Cribado de VIH en sangre donada", reg:"IVDR · R1", cl:"D", c:"p-D", wy:"Aptitud de donación: riesgo de salud pública."},
+  {p:"Determinación ABO/Rh para transfusión", reg:"IVDR · R2", cl:"D", c:"p-D", wy:"Marcadores ABO/Rhesus: excepción que sube a D."}
+];
+const colorOf={'p-I':'var(--bajo)','p-A':'var(--bajo)','p-IIa':'var(--medio)','p-B':'var(--medio)','p-IIb':'var(--medioalto)','p-C':'var(--medioalto)','p-III':'var(--alto)','p-D':'var(--alto)'};
+const q=document.getElementById('quiz');
+quizData.forEach(d=>{
+  const el=document.createElement('div'); el.className='flip';
+  el.innerHTML=`<div class="flip-in">
+    <div class="flip-f">${d.p}<span class="hint">¿qué clase? · toca</span></div>
+    <div class="flip-b" style="background:${colorOf[d.c]}"><span class="cl">${d.cl}</span><span class="rl">${d.reg}</span><span class="wy">${d.wy}</span></div>
+  </div>`;
+  el.addEventListener('click',()=>el.classList.toggle('on'));
+  q.appendChild(el);
+});
+</script>
+<script>
+/* ===== Quiz de clasificación: pares engañosos y casos frontera (oct-2026) =====
+   Cada caso: b bloque · par pareja · p producto · d descripción · o opciones · k índice correcto
+   r regla aplicada · c texto de la norma o de la guía · w por qué · pa contraste con su pareja · f fuente */
+(function(){
+const M=["I","IIa","IIb","III"], V=["A","B","C","D"];
+const MDR="Reglamento (UE) 2017/745 (MDR), Anexo VIII", IVDR="Reglamento (UE) 2017/746 (IVDR), Anexo VIII";
+const G21="guía MDCG 2021-24", G16="guía MDCG 2020-16 rev.5", G5="guía MDCG 2022-5 rev.1", MF="Manual de fronteras y clasificación de la Comisión (MDR/IVDR)";
+const BL={mdr:"Pares MDR",ivd:"Pares IVDR",med:"Frontera con el medicamento",otr:"Biocidas, cosméticos y otros"};
+const Q=[
+/* ---------- PARES MDR ---------- */
+{b:"mdr",par:"Bisturí",p:"Bisturí de acero reutilizable",d:"Mango y hoja metálicos que se limpian y reesterilizan entre intervenciones. No se conecta a ningún producto activo.",o:M,k:0,
+ r:"Regla 6 · instrumento quirúrgico reutilizable",c:"«sean instrumentos quirúrgicos reutilizables, en cuyo caso se clasifican en la clase I»",
+ w:"Es invasivo de tipo quirúrgico y de uso pasajero: cada corte dura segundos aunque la operación dure horas. La regla 6 lo pondría en IIa, pero el guión de los instrumentos reutilizables lo baja a I.",
+ pa:"La hoja de un solo uso es IIa. Y un instrumento conectado a un producto activo deja de contar como «instrumento quirúrgico reutilizable».",f:MDR+" · "+G21+" (ejemplos y nota 1 de la regla 6)"},
+{b:"mdr",par:"Bisturí",p:"Hoja de bisturí de un solo uso",d:"Estéril, desechable tras la intervención.",o:M,k:1,
+ r:"Regla 6 · regla general",c:"«Todos los productos invasivos de tipo quirúrgico destinados a un uso pasajero se clasifican en la clase IIa»",
+ w:"Mismo uso y misma invasividad que el bisturí reutilizable, pero sin el guión que lo baja: se queda en la regla general.",
+ pa:"El bisturí reutilizable es I. Lo que cambia la clase es la reutilización, no la función.",f:MDR+" · "+G21+" (ejemplo «single use scalpels»)"},
+{b:"mdr",par:"Guantes",p:"Guantes de exploración",d:"Para una exploración vaginal o bucal de pocos minutos.",o:M,k:0,
+ r:"Regla 5 · invasivo por orificio, uso pasajero",c:"«en la clase I si se destinan a un uso pasajero»",
+ w:"Penetra por un orificio corporal natural, no por una abertura quirúrgica, y menos de 60 minutos.",
+ pa:"Los guantes quirúrgicos son IIa por la regla 6: trabajan dentro de una abertura creada artificialmente.",f:MDR+" · "+G21+" (ejemplos de la regla 5)"},
+{b:"mdr",par:"Guantes",p:"Guantes quirúrgicos",d:"Para operar dentro del campo quirúrgico.",o:M,k:1,
+ r:"Regla 6 · invasivo quirúrgico pasajero",c:"«Todos los productos invasivos de tipo quirúrgico destinados a un uso pasajero se clasifican en la clase IIa»",
+ w:"La guía los trata como invasivos de tipo quirúrgico porque penetran a través de una abertura creada artificialmente, aunque sea la incisión que otro ha hecho.",
+ pa:"Los guantes de exploración, por orificio natural y pasajeros, son I.",f:MDR+" · "+G21+" (definición de invasivo quirúrgico y ejemplos de la regla 6)"},
+{b:"mdr",par:"Lentes de contacto",p:"Lentes de contacto correctoras desechables diarias",d:"Graduadas; se retiran cada noche.",o:M,k:1,
+ r:"Regla 5 · invasivo por orificio, corto plazo",c:"«en la clase IIa si se destinan a un uso a corto plazo, salvo si se utilizan en la cavidad oral hasta la faringe, en el conducto auditivo externo hasta el tímpano o en la cavidad nasal […]»",
+ w:"La superficie externa del globo ocular cuenta como orificio corporal. El uso continuo queda entre 60 minutos y 30 días, porque la retirada nocturna interrumpe el uso.",
+ pa:"Las lentes de uso prolongado (más de 30 días seguidos) son IIb; su solución de mantenimiento es IIb por la regla 16; y la lente de color sin graduación ni siquiera tiene finalidad médica.",f:MDR+" · "+G21+" (duración y ejemplos de la regla 5)"},
+{b:"mdr",par:"Lentes de contacto",p:"Lentes de contacto correctoras de uso prolongado",d:"Diseñadas para llevarse de forma continuada más de 30 días.",o:M,k:2,
+ r:"Regla 5 · invasivo por orificio, uso prolongado",c:"«en la clase IIb si se destinan a un uso prolongado, salvo si se utilizan en la cavidad oral hasta la faringe, en el conducto auditivo externo hasta el tímpano o en la cavidad nasal, y no pueden ser absorbidos por la membrana mucosa […]»",
+ w:"Mismo producto que la lente diaria; sube un peldaño solo por la duración. El ojo no está entre las cavidades exceptuadas.",
+ pa:"La lente diaria es IIa.",f:MDR+" · "+G21+" (ejemplo «long term corrective contact lenses»)"},
+{b:"mdr",par:"Lentes de contacto",p:"Solución única para limpiar, desinfectar y conservar lentes de contacto",d:"Se usa en el estuche, fuera del ojo.",o:M,k:2,
+ r:"Regla 16 · productos para lentes de contacto",c:"«Todos los productos destinados específicamente a usos de desinfección, limpieza, enjuague o, en su caso, a la hidratación de lentes de contacto, se clasifican en la clase IIb.»",
+ w:"La regla especial la sube a IIb aunque sea un líquido que no se aplica al paciente; puede quedar por encima de la lente que conserva.",
+ pa:"Un desinfectante para productos sanitarios no invasivos es solo IIa por la misma regla 16.",f:MDR+" · "+G21+" (ejemplos de la regla 16)"},
+{b:"mdr",par:"Dental",p:"Empaste definitivo de composite",d:"Obturación que permanece años en la pieza.",o:M,k:1,
+ r:"Regla 8 · colocado dentro de los dientes",c:"«se destinen a colocarse dentro de los dientes, en cuyo caso se clasifican en la clase IIa»",
+ w:"Es implantable (más de 30 días), lo que daría IIb, pero el guión de los dientes lo baja a IIa. Igual las coronas y los puentes.",
+ pa:"El implante dental de titanio, que va en el hueso y no dentro del diente, es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 8)"},
+{b:"mdr",par:"Dental",p:"Implante dental de titanio",d:"Raíz artificial atornillada en el hueso maxilar, sin recubrimiento bioactivo.",o:M,k:2,
+ r:"Regla 8 · regla general",c:"«Todos los productos implantables y los productos invasivos de uso prolongado de tipo quirúrgico se clasifican en la clase IIb»",
+ w:"No se coloca dentro del diente sino en el hueso. La guía precisa que los implantes que fijan dientes o prótesis al hueso maxilar o mandibular siguen la regla general.",
+ pa:"El empaste, la corona y el puente, dentro del diente, son IIa.",f:MDR+" · "+G21+" (nota 4 de la regla 8)"},
+{b:"mdr",par:"Ortopedia",p:"Prótesis total de rodilla",d:"Sustituye la articulación completa.",o:M,k:3,
+ r:"Regla 8 · prótesis articulares",c:"«sean prótesis articulares totales o parciales, en cuyo caso se clasifican en la clase III, excepto los componentes auxiliares, como tornillos, cuñas, placas e instrumentos»",
+ w:"Las prótesis articulares, totales o parciales, están nombradas expresamente en clase III.",
+ pa:"Los tornillos, cuñas y placas que la acompañan son IIb; una placa de osteosíntesis para una fractura también es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 8)"},
+{b:"mdr",par:"Columna",p:"Tornillo pedicular para artrodesis lumbar",d:"Se ancla en el pedículo de la vértebra y sujeta las barras del montaje.",o:M,k:2,
+ r:"Regla 8 · excepción de componentes",c:"«sean prótesis implantables de discos intervertebrales o productos implantables que entren en contacto con la columna vertebral, en cuyo caso se clasifican en la clase III, excepto los componentes tales como tornillos, cuñas, placas e instrumentos»",
+ w:"Toca la columna vertebral, pero es un tornillo: la propia excepción lo devuelve a la regla general IIb. La guía cita los tornillos pediculares y los ganchos que fijan barras como ejemplos IIb.",
+ pa:"La caja de fusión intersomática, colocada en el espacio discal, es III.",f:MDR+" · "+G21+" (ejemplos y nota 7 de la regla 8)"},
+{b:"mdr",par:"Columna",p:"Caja de fusión intersomática",d:"Implante que se coloca en el espacio discal entre dos vértebras.",o:M,k:3,
+ r:"Regla 8 · contacto con la columna vertebral",c:"«productos implantables que entren en contacto con la columna vertebral, en cuyo caso se clasifican en la clase III»",
+ w:"No es un componente auxiliar del tipo tornillo, cuña o placa; la guía lo pone entre los ejemplos de clase III.",
+ pa:"El tornillo pedicular del mismo montaje es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 8)"},
+{b:"mdr",par:"Catéteres",p:"Cánula venosa periférica para infusión",d:"En una vena del antebrazo; se retira a los 3 días.",o:M,k:1,
+ r:"Regla 7 · invasivo quirúrgico de corto plazo",c:"«Todos los productos invasivos de tipo quirúrgico destinados a un uso a corto plazo se clasifican en la clase IIa»",
+ w:"Entra por un pinchazo (abertura artificial), dura entre 60 minutos y 30 días y no alcanza el sistema circulatorio central.",
+ pa:"El PICC, que también entra por el brazo, es III.",f:MDR+" · "+G21+" (ejemplo «infusion cannulae»)"},
+{b:"mdr",par:"Catéteres",p:"Catéter central de inserción periférica (PICC)",d:"Se inserta en una vena del brazo y su extremo queda en la vena cava superior; 2 semanas.",o:M,k:3,
+ r:"Regla 7 · contacto con el sistema circulatorio central",c:"«se destinen específicamente a utilizarse en contacto directo con el corazón, el sistema circulatorio central o el sistema nervioso central, en cuyo caso se clasifican en la clase III»",
+ w:"La puerta de entrada es periférica, pero la vena cava superior forma parte del sistema circulatorio central según las definiciones del Anexo VIII. Cuenta dónde llega el producto, no por dónde entra.",
+ pa:"La cánula periférica de la misma vena es IIa.",f:MDR+" (definición 2.6 y regla 7) · "+G21+" (ejemplos de las reglas 6 y 7)"},
+{b:"mdr",par:"Apósitos",p:"Gasa estéril y tiritas",d:"Para cubrir una herida y absorber el exudado.",o:M,k:0,
+ r:"Regla 4 · barrera mecánica o absorción",c:"«en la clase I si están destinados a ser utilizados como barrera mecánica, para la compresión o para la absorción de exudados»",
+ w:"Toca piel lesionada, pero solo como barrera o para absorber.",
+ pa:"El hidrogel para heridas superficiales es IIa; el apósito para úlceras que rompen la dermis, IIb; el que incorpora un antimicrobiano auxiliar, III.",f:MDR+" · "+G21+" (ejemplos de la regla 4)"},
+{b:"mdr",par:"Apósitos",p:"Apósito de hidrogel para herida superficial",d:"La herida no ha roto la dermis; el fabricante declara que mantiene el ambiente húmedo que favorece la cicatrización.",o:M,k:1,
+ r:"Regla 4 · microentorno",c:"«en la clase IIa si se destinan principalmente a actuar en el microentorno de la piel o la membrana mucosa lesionadas»",
+ w:"La finalidad declarada ya no es tapar ni absorber, sino gestionar el microentorno de la herida.",
+ pa:"La gasa es I; el apósito para úlcera profunda, IIb.",f:MDR+" · "+G21+" (ejemplo «hydrogel dressings»)"},
+{b:"mdr",par:"Apósitos",p:"Apósito para úlcera por presión profunda",d:"Úlcera que ha roto la dermis y solo cicatriza por segunda intención.",o:M,k:2,
+ r:"Regla 4 · rotura de la dermis",c:"«en la clase IIb si se destinan principalmente a utilizarse para lesiones de la piel que hayan producido una ruptura de la dermis o de la membrana mucosa y solo puedan cicatrizar por segunda intención»",
+ w:"La clase la fija la herida a la que se destina, no el material: el mismo tejido puede ser I o IIb según la finalidad declarada.",
+ pa:"La gasa para heridas superficiales es I.",f:MDR+" · "+G21+" (ejemplos de la regla 4)"},
+{b:"mdr",par:"Apósitos",p:"Apósito que incorpora un agente antimicrobiano de acción auxiliar",d:"La función principal es cubrir y absorber; el antimicrobiano ayuda al apósito.",o:M,k:3,
+ r:"Regla 14 · medicamento incorporado con acción auxiliar",c:"«Todos los productos que lleven incorporada como parte integrante una sustancia que, utilizada por separado, puede considerarse un medicamento […], que tenga una acción accesoria respecto a la del producto, se clasifican en la clase III.»",
+ w:"La sustancia sería medicamento por separado y su acción es accesoria: regla 14, que prevalece sobre la regla 4 por ser la más estricta.",
+ pa:"Si la finalidad principal del apósito es administrar el antimicrobiano para controlar la infección, ya no es producto sanitario sino medicamento.",f:MDR+" · "+G21+" (ejemplos de la regla 14) · "+G5},
+{b:"mdr",par:"Suturas y adhesivos",p:"Sutura no absorbible de polipropileno",d:"Cierre de la pared abdominal; queda en el cuerpo de forma permanente.",o:M,k:2,
+ r:"Regla 8 · regla general",c:"«Todos los productos implantables y los productos invasivos de uso prolongado de tipo quirúrgico se clasifican en la clase IIb»",
+ w:"Implantable, no absorbible y fuera del corazón y del sistema nervioso central.",
+ pa:"La sutura absorbible es III; la sutura cardiovascular, III por contacto con el corazón o el sistema circulatorio central.",f:MDR+" · "+G21+" (ejemplos de la regla 8)"},
+{b:"mdr",par:"Suturas y adhesivos",p:"Sutura absorbible",d:"Se degrada y el organismo elimina sus productos de degradación.",o:M,k:3,
+ r:"Reglas 7 y 8 · absorbido totalmente o en gran parte",c:"«ejerzan un efecto biológico o sean absorbidos totalmente o en gran parte, en cuyo caso se clasifican en la clase III»",
+ w:"Ser absorbida la sube a III tanto si es de corto plazo (regla 7) como si es de larga duración (regla 8).",
+ pa:"La no absorbible es IIb.",f:MDR+" · "+G21+" (ejemplos de las reglas 7 y 8)"},
+{b:"mdr",par:"Suturas y adhesivos",p:"Adhesivo de cianoacrilato para cerrar la vena safena",d:"Sella la vena por vía endovascular; se degrada muy lentamente.",o:M,k:3,
+ r:"Regla 8 · absorbido totalmente o en gran parte",c:"«ejerzan un efecto biológico o sean absorbidos totalmente o en gran parte, en cuyo caso se clasifican en la clase III»",
+ w:"Unos fabricantes lo situaban en IIb y otros en III según el tiempo de degradación. La Comisión resolvió que la regla no menciona el tiempo de absorción: III.",
+ pa:"Una sutura no absorbible es IIb; el tiempo que tarda un material en absorberse no cambia la clase.",f:MF+" (regla 8, adhesivos de n-butil-2-cianoacrilato)"},
+{b:"mdr",par:"Activos de diagnóstico",p:"Lámpara de exploración",d:"Ilumina al paciente con luz visible.",o:M,k:0,
+ r:"Regla 10 · iluminación en el espectro visible",c:"«excluidos los productos destinados a la iluminación del organismo del paciente en el espectro visible, en cuyo caso se clasifican en la clase I»",
+ w:"Es un producto activo de diagnóstico que aplica energía, pero solo luz visible para ver.",
+ pa:"El termómetro electrónico es IIa; el monitor de UCI con alarmas, IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 10)"},
+{b:"mdr",par:"Activos de diagnóstico",p:"Termómetro clínico electrónico",d:"Mide la temperatura corporal.",o:M,k:1,
+ r:"Regla 10 · vigilancia de procesos fisiológicos vitales",c:"«si se destinan a permitir un diagnóstico directo o la vigilancia de procesos fisiológicos vitales»",
+ w:"Activo de diagnóstico que vigila un proceso fisiológico vital, sin peligro inmediato asociado a las variaciones.",
+ pa:"El monitor multiparamétrico de UCI es IIb.",f:MDR+" · "+G21+" (ejemplo «electronic thermometers»)"},
+{b:"mdr",par:"Activos de diagnóstico",p:"Monitor multiparamétrico de cuidados intensivos",d:"Electrocardiograma, saturación y respiración en continuo, con alarmas.",o:M,k:2,
+ r:"Regla 10 · parámetros vitales con peligro inmediato",c:"«salvo que se destinen específicamente a la vigilancia de parámetros fisiológicos vitales y la índole de variaciones de esos parámetros puedan suponer un inmediato peligro para el paciente […], en cuyo caso se clasifican en la clase IIb»",
+ w:"Una variación del ritmo cardíaco o de la respiración en un paciente crítico supone peligro inmediato.",
+ pa:"El termómetro electrónico, que también vigila un proceso vital, es IIa.",f:MDR+" · "+G21+" (ejemplo «patient monitors»)"},
+{b:"mdr",par:"Software",p:"App que solo registra las dosis de insulina que anota el paciente",d:"Diario electrónico: no calcula ni recomienda nada.",o:["No es producto sanitario","I","IIa","IIb"],k:0,
+ r:"Cualificación previa · software que solo registra o muestra",c:"Guía MDCG 2021-24, regla 11: el software que solo registra, almacena o muestra información no se considera en general producto sanitario; un diario de dosis de insulina no lo es salvo que analice los datos o modifique el tratamiento, la prescripción o la dosis.",
+ w:"Sin finalidad médica propia no hay producto sanitario y no se llega a clasificar.",
+ pa:"Si la app calculara la dosis a partir de la glucemia, sí sería producto sanitario: del MDR (regla 11) si toma los datos del sensor continuo, y PSDIV si solo usa las glucemias del glucómetro (guía MDCG 2019-11).",f:G21+" (regla 11) · guía MDCG 2019-11"},
+{b:"mdr",par:"Software",p:"App que analiza el latido con el sensor del móvil",d:"Detecta anomalías del ritmo y avisa al médico.",o:["No es producto sanitario","I","IIa","IIb"],k:3,
+ r:"Regla 11 · decisión con impacto grave",c:"«un deterioro grave del estado de salud de una persona o una intervención quirúrgica, en cuyo caso se clasifican en la clase IIb»",
+ w:"Informa decisiones diagnósticas (IIa de partida), y un error puede causar un deterioro grave: IIb. La guía lo pone como ejemplo.",
+ pa:"El diario de insulina no es producto sanitario.",f:MDR+" · "+G21+" (ejemplos de la regla 11)"},
+{b:"mdr",par:"Software",p:"App de fertilidad para buscar embarazo",d:"Calcula los días fértiles con la temperatura basal y la fecha de la menstruación.",o:["No es producto sanitario","I","IIa","IIb"],k:1,
+ r:"Regla 11 · resto del software",c:"«Todos los demás programas informáticos se clasifican en la clase I.»",
+ w:"Tiene finalidad médica (ayuda a la concepción), pero ni informa decisiones diagnósticas o terapéuticas ni vigila procesos fisiológicos. La guía lo pone como ejemplo de clase I.",
+ pa:"La misma app con finalidad anticonceptiva es IIb por la regla 15.",f:MDR+" · "+G21+" (ejemplos de la regla 11)"},
+{b:"mdr",par:"Software",p:"App de anticoncepción natural",d:"El mismo algoritmo de temperatura basal, pero el fabricante declara que sirve para evitar el embarazo.",o:["No es producto sanitario","I","IIa","IIb"],k:3,
+ r:"Regla 15 · anticoncepción",c:"«Todos los productos utilizados con fines anticonceptivos o para la prevención de la transmisión de enfermedades transmisibles por contacto sexual se clasifican en la clase IIb […]»",
+ w:"El código es igual; cambia la finalidad prevista. La regla 15 cubre también el software usado en anticoncepción, y prevalece por ser la más estricta.",
+ pa:"La app para buscar embarazo es I.",f:MDR+" · "+G21+" (ejemplos de la regla 15)"},
+{b:"mdr",par:"Software",p:"Calculadora médica para el profesional",d:"App o web que el médico usa en la consulta, de forma rutinaria: aplica fórmulas como el riesgo de ictus (CHA₂DS₂-VASc) para decidir si anticoagular o el aclaramiento de creatinina, y el médico integra el resultado con el resto de la historia.",o:["No es producto sanitario","I","Al menos IIa","III"],k:2,
+ r:"Regla 11 · información para decisiones diagnósticas o terapéuticas",c:"«Los programas informáticos destinados a proporcionar información que se utiliza para tomar decisiones con fines terapéuticos o de diagnóstico se clasifican en la clase IIa […]»",
+ w:"Aplicar una fórmula a los datos de un paciente concreto es actuar sobre los datos, más allá de una búsqueda simple: es producto sanitario y, por la regla 11, al menos IIa. No llega a III porque el resultado informa la decisión del médico, que lo contrasta, y se usa en un contexto rutinario: según la tabla de la guía MDCG 2019-11, III exige que el software trate o diagnostique por sí mismo en una situación crítica.",
+ pa:"Un diario que solo registra datos no llega a ser producto sanitario; el análisis de imagen que decide el tratamiento del ictus agudo, sí es III.",f:MF+" (calculadoras médicas) · guía MDCG 2019-11 (Anexo III)"},
+{b:"mdr",par:"Uso en casa",p:"App del tensiómetro de brazo, en casa",d:"Recibe las tomas por Bluetooth, calcula las medias de la semana, clasifica la presión arterial y avisa al paciente si las cifras son altas. La usa el propio paciente.",o:["No es producto sanitario","I","IIa","IIb"],k:2,
+ r:"Regla 11 · vigilancia de procesos fisiológicos",c:"Guía MDCG 2019-11: «devices intended to be used to obtain readings of vital physiological signals in routine check-ups including monitoring at home should be classified as class IIa (Rule 11(b))»",
+ w:"Procesa los datos de un paciente concreto con finalidad médica, así que es producto sanitario y se clasifica por sí misma con la regla 11. La presión arterial es un parámetro vital, pero las lecturas en controles rutinarios no suponen un peligro inmediato: IIa. El lugar de uso no cambia la clase; si además manejara el tensiómetro, no podría quedar por debajo de él, también IIa.",
+ pa:"El monitor de apnea es IIb aunque se use en casa: lo que cuenta es el peligro inmediato.",f:MDR+" (regla 11 y regla de aplicación 3.3) · guía MDCG 2019-11 (apartados 4.1 y 4.2.1) · "+G21+" (ejemplos de la regla 11)"},
+{b:"mdr",par:"Uso en casa",p:"Monitor de apnea en asistencia domiciliaria",d:"Vigila la respiración de un lactante en casa y da una alarma si se detiene.",o:["No es producto sanitario","I","IIa","IIb"],k:3,
+ r:"Regla 10 · parámetros vitales con peligro inmediato",c:"Guía MDCG 2021-24, regla 10, ejemplos de clase IIb: «Apnoea monitors, including apnoea monitors in home care»",
+ w:"Una parada respiratoria es un peligro inmediato, y eso lo lleva a IIb con independencia de dónde se use. El domicilio no rebaja la clase.",
+ pa:"La app del tensiómetro en casa es IIa: obtiene lecturas en controles rutinarios.",f:MDR+" · "+G21+" (ejemplos de la regla 10)"},
+{b:"mdr",par:"Anticoncepción",p:"Preservativo",d:"De látex, sin ninguna sustancia añadida.",o:M,k:2,
+ r:"Regla 15 · anticoncepción y prevención de ETS",c:"«Todos los productos utilizados con fines anticonceptivos o para la prevención de la transmisión de enfermedades transmisibles por contacto sexual se clasifican en la clase IIb, salvo que sean productos implantables o invasivos de uso prolongado, en cuyo caso se clasifican en la clase III.»",
+ w:"Un producto invasivo por orificio y pasajero sería I por la regla 5; la regla especial lo sube a IIb.",
+ pa:"El preservativo con espermicida es III; el gel espermicida por sí solo es medicamento.",f:MDR+" · "+G21+" (ejemplos de la regla 15)"},
+{b:"mdr",par:"Anticoncepción",p:"Preservativo recubierto de espermicida",d:"El espermicida refuerza la barrera física.",o:M,k:3,
+ r:"Regla 14 · medicamento incorporado con acción auxiliar",c:"«[…] una sustancia que, utilizada por separado, puede considerarse un medicamento […], que tenga una acción accesoria respecto a la del producto, se clasifican en la clase III.»",
+ w:"Por separado, la preparación espermicida es medicamento; aquí su acción es accesoria. Concurren la regla 15 (IIb) y la 14 (III): se aplica la más estricta.",
+ pa:"El preservativo sin recubrimiento es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 14) · "+G5},
+{b:"mdr",par:"Anticoncepción",p:"DIU de cobre",d:"Dispositivo intrauterino sin hormonas, de varios años.",o:M,k:3,
+ r:"Reglas 15 y 14 · ambas conducen a III",c:"Regla 15: «salvo que sean productos implantables o invasivos de uso prolongado, en cuyo caso se clasifican en la clase III». Regla 14: la guía MDCG 2021-24 incluye los DIU con sustancias medicamentosas, cobre incluido, cuando su efecto es auxiliar.",
+ w:"Anticonceptivo de uso prolongado y, además, con una sustancia de acción auxiliar.",
+ pa:"El DIU que libera progestágeno es medicamento: ahí el efecto principal es el de la hormona.",f:MDR+" · "+G21+" (reglas 14 y 15) · "+G5},
+{b:"mdr",par:"Sustancias (regla 21)",p:"Spray nasal de agua de mar isotónica",d:"Disuelve y arrastra el moco en la nariz.",o:M,k:1,
+ r:"Regla 21 · cavidad nasal",c:"«la clase IIa cuando se apliquen en la piel o si se aplican en la cavidad nasal o la cavidad oral hasta la faringe, y alcanzan su finalidad prevista en dichas cavidades»",
+ w:"Es un producto compuesto de sustancias que se dispersa localmente y actúa en la nariz. Algunos fabricantes lo ponían en clase I por la regla 5; la Comisión lo corrigió a IIa por la regla 21.",
+ pa:"Las gotas oculares hidratantes son IIb: el ojo no es piel ni cavidad nasal u oral.",f:MDR+" · "+G21+" (ejemplos de la regla 21) · "+MF+" (soluciones salinas nasales)"},
+{b:"mdr",par:"Sustancias (regla 21)",p:"Gotas oculares hidratantes",d:"Lágrima artificial sin principio activo.",o:M,k:2,
+ r:"Regla 21 · todos los demás casos",c:"«la clase IIb en todos los demás casos»",
+ w:"El ojo queda fuera del guión de la piel y de las cavidades nasal y oral, así que cae en el cajón residual de la regla 21.",
+ pa:"El agua de mar nasal es IIa.",f:MDR+" · "+G21+" (ejemplo «eye drops for hydration»)"},
+{b:"mdr",par:"Sustancias (regla 21)",p:"Gotas óticas para disolver el tapón de cera",d:"Indicadas con el tímpano íntegro.",o:M,k:1,
+ r:"Regla 21 · aplicación en la piel",c:"«la clase IIa cuando se apliquen en la piel […]»",
+ w:"Con el tímpano íntegro las gotas no pasan del conducto auditivo, cuya capa externa es epitelio: la guía lo equipara a aplicación en la piel.",
+ pa:"Si se destinan a usarse con el tímpano perforado, son IIb.",f:MDR+" · "+G21+" (nota 2 de la regla 21)"},
+{b:"mdr",par:"Sustancias (regla 21)",p:"Gotas óticas para usar con el tímpano perforado",d:"Misma fórmula, pero el fabricante incluye el tímpano perforado en la finalidad.",o:M,k:2,
+ r:"Regla 21 · todos los demás casos",c:"«la clase IIb en todos los demás casos»",
+ w:"Con el tímpano perforado la sustancia alcanza el oído medio; deja de ser aplicación en la piel.",
+ pa:"Con el tímpano íntegro son IIa.",f:MDR+" · "+G21+" (nota 2 de la regla 21)"},
+{b:"mdr",par:"Sustancias (regla 21)",p:"Simeticona oral para los gases",d:"Actúa en el tubo digestivo y no se absorbe.",o:M,k:2,
+ r:"Regla 21 · todos los demás casos",c:"«la clase IIb en todos los demás casos»",
+ w:"Actúa en el estómago y el intestino sin absorción sistémica: no llega a III y tampoco está en el guión de piel, nariz o boca.",
+ pa:"Si el producto o sus metabolitos se absorbieran para lograr la finalidad, sería III. Antes de clasificar hay que cualificar: si actuara por mecanismo farmacológico sería medicamento.",f:MDR+" · "+G21+" (ejemplos de la regla 21)"},
+{b:"mdr",par:"Implantes de sustancias",p:"Ácido hialurónico de origen no animal para inyección intraarticular",d:"Viscosuplemento para mejorar el movimiento de la rodilla.",o:M,k:3,
+ r:"Regla 8 · absorbido o con efecto biológico",c:"«ejerzan un efecto biológico o sean absorbidos totalmente o en gran parte, en cuyo caso se clasifican en la clase III»",
+ w:"Implantable y absorbible. La guía lo cita expresamente: líquidos elastoviscosos para el movimiento articular.",
+ pa:"Si el hialurónico fuera de origen animal, también sería III, pero por la regla 18 (derivados de tejidos animales inviables).",f:MDR+" · "+G21+" (ejemplos de las reglas 8 y 18)"},
+{b:"mdr",par:"Cemento óseo",p:"Cemento óseo no biodegradable, sin antibiótico",d:"Fija el vástago de una prótesis de cadera.",o:M,k:2,
+ r:"Regla 8 · regla general",c:"«Todos los productos implantables y los productos invasivos de uso prolongado de tipo quirúrgico se clasifican en la clase IIb»",
+ w:"Experimenta un cambio químico al fraguar, pero la guía aclara que el guión del cambio químico no se aplica cuando ocurre durante la colocación y no continúa después.",
+ pa:"El mismo cemento con antibiótico es III; el cemento biodegradable, también III.",f:MDR+" · "+G21+" (ejemplos y nota 5 de la regla 8)"},
+{b:"mdr",par:"Cemento óseo",p:"Cemento óseo con antibiótico",d:"El antibiótico reduce el riesgo de infección del implante.",o:M,k:3,
+ r:"Regla 14 · medicamento incorporado con acción auxiliar",c:"«[…] una sustancia que, utilizada por separado, puede considerarse un medicamento […], que tenga una acción accesoria respecto a la del producto, se clasifican en la clase III.»",
+ w:"La función principal sigue siendo mecánica, fijar el implante; el antibiótico es accesorio.",
+ pa:"Las perlas de polímero con antibiótico para tratar una osteomielitis son medicamento: allí lo principal es liberar el antibiótico.",f:MDR+" · "+G21+" (ejemplos de la regla 14) · "+G5},
+
+{b:"mdr",par:"Diabetes",p:"Lanceta para pinchar el dedo",d:"La usa el paciente diabético para obtener una gota de sangre capilar.",o:M,k:1,
+ r:"Regla 6 · invasivo quirúrgico pasajero",c:"«Todos los productos invasivos de tipo quirúrgico destinados a un uso pasajero se clasifican en la clase IIa»",
+ w:"Atraviesa la piel (abertura artificial) durante un instante. La guía cita las lancetas entre los ejemplos IIa.",
+ pa:"El glucómetro y las tiras que analizan esa gota son diagnóstico in vitro de clase C, porque son de autodiagnóstico.",f:MDR+" · "+G21+" (ejemplos de la regla 6)"},
+{b:"mdr",par:"Diabetes",p:"Bomba de insulina",d:"Infunde insulina de forma continua según la pauta que programa el paciente o el médico.",o:M,k:2,
+ r:"Regla 12 · administración potencialmente peligrosa",c:"Regla 12: los productos activos destinados a administrar medicamentos, líquidos corporales u otras sustancias son IIa, salvo que lo hagan de forma potencialmente peligrosa, en cuyo caso son IIb.",
+ w:"Es una bomba de infusión, y un error de dosis de insulina es peligroso. La guía cita las bombas de infusión entre los ejemplos IIb.",
+ pa:"Si la bomba recibe la glucosa de un sensor y un algoritmo decide la dosis sin intervención (bucle cerrado), el sistema es III por la regla 22.",f:MDR+" · "+G21+" (ejemplos de la regla 12)"},
+{b:"mdr",par:"Diabetes",p:"Sistema de bucle cerrado de administración de insulina",d:"Sensor de glucosa, algoritmo y bomba: mide, calcula la dosis y la administra de forma automática.",o:M,k:3,
+ r:"Regla 22 · terapéutico con diagnóstico integrado",c:"«Los productos terapéuticos activos con una función diagnóstica integrada o incorporada, que determine de manera importante la gestión del paciente por el producto, tales como los sistemas de bucle cerrado o los desfibriladores externos automatizados, se clasifican en la clase III.»",
+ w:"La función diagnóstica (la lectura de la glucosa) decide por sí misma el tratamiento. La guía lo cita expresamente.",
+ pa:"La bomba de insulina sola, programada por el paciente, es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 22)"},
+
+/* ---------- PARES IVDR ---------- */
+{b:"ivd",par:"Autodiagnóstico",p:"Test de embarazo de autodiagnóstico",d:"Tira de orina para uso en casa.",o:V,k:1,
+ r:"Regla 4 a) · excepción a clase B",c:"«Los productos para autodiagnóstico se clasifican en la clase C, excepto los productos para la detección del embarazo, pruebas de fertilidad y determinación del nivel de colesterol, y los productos para la detección de glucosa, eritrocitos, leucocitos y las bacterias en la orina, que se clasifican en la clase B.»",
+ w:"El autodiagnóstico es C por defecto; el embarazo está entre las excepciones que bajan a B.",
+ pa:"El autotest de glucosa capilar no está exceptuado: es C.",f:IVDR+" · "+G16+" (regla 4)"},
+{b:"ivd",par:"Autodiagnóstico",p:"Glucómetro y tiras para autocontrol de glucosa capilar",d:"El paciente diabético se pincha el dedo en casa.",o:V,k:2,
+ r:"Regla 4 a) · autodiagnóstico, sin excepción",c:"«[…] y los productos para la detección de glucosa, eritrocitos, leucocitos y las bacterias en la orina, que se clasifican en la clase B.»",
+ w:"La excepción de la glucosa es solo para orina. En sangre capilar el autodiagnóstico queda en C; la guía lo pone como ejemplo.",
+ pa:"La tira de glucosa en orina para uso en casa es B: la excepción se refiere solo a la orina.",f:IVDR+" · "+G16+" (ejemplos de la regla 4 a)"},
+{b:"ivd",par:"Autodiagnóstico",p:"Tira de orina de autodiagnóstico para glucosa",d:"Lectura visual en casa.",o:V,k:1,
+ r:"Regla 4 a) · excepción a clase B",c:"«[…] los productos para la detección de glucosa, eritrocitos, leucocitos y las bacterias en la orina, que se clasifican en la clase B.»",
+ w:"Mismo analito que el glucómetro, pero en orina: entra en la excepción.",
+ pa:"El glucómetro capilar es C.",f:IVDR+" · "+G16+" (regla 4 a)"},
+{b:"ivd",par:"Autodiagnóstico",p:"Autotest de anticuerpos frente al VIH en sangre del dedo",d:"Para uso en casa por una persona lega.",o:V,k:3,
+ r:"Regla 1 y norma de aplicación 1.9",c:"Regla 1: «la detección de la presencia de, o la exposición a, un agente transmisible causante de una enfermedad potencialmente mortal y con un riesgo elevado o supuestamente elevado de propagación». Norma 1.9: «Si para el mismo producto son aplicables varias reglas, se aplicará la que conduzca a la clasificación más elevada.»",
+ w:"Como autodiagnóstico sería C, pero el VIH es un agente con riesgo elevado de propagación: la regla 1 manda.",
+ pa:"El autotest de SARS-CoV-2 es C; el autotest de embarazo, B.",f:IVDR+" · "+G16+" (ejemplos de la regla 4 a)"},
+{b:"ivd",par:"SARS-CoV-2",p:"Autotest de antígeno de SARS-CoV-2",d:"Hisopo nasal y casete, en casa.",o:V,k:2,
+ r:"Regla 4 a) · autodiagnóstico",c:"«Los productos para autodiagnóstico se clasifican en la clase C […]»",
+ w:"Para el profesional sería B; el autodiagnóstico lo sube a C porque lo hace un lego.",
+ pa:"El test profesional de SARS-CoV-2 es B por la regla 6.",f:IVDR+" · "+G16+" (ejemplos de las reglas 4 a y 6)"},
+{b:"ivd",par:"SARS-CoV-2",p:"Test de SARS-CoV-2 para laboratorio clínico",d:"Detección del virus por un profesional.",o:V,k:1,
+ r:"Regla 6 · residual",c:"«Los productos no cubiertos por las anteriores reglas de clasificación se clasifican en la clase B.»",
+ w:"La guía lo coloca entre los ejemplos de la regla 6: no se considera agente con riesgo elevado de propagación en la población europea.",
+ pa:"El mismo analito en autodiagnóstico es C. El SARS-CoV (el de 2003) aparece en cambio entre los ejemplos de la regla 1 (D).",f:IVDR+" · "+G16+" (ejemplos de las reglas 1 y 6)"},
+{b:"ivd",par:"Infecciosos",p:"Detección de Chlamydia trachomatis",d:"Prueba de laboratorio en muestra genital.",o:V,k:2,
+ r:"Regla 3 a) · agente de transmisión sexual",c:"«la detección de la presencia de un agente de transmisión sexual o la exposición al mismo»",
+ w:"Su vía principal de transmisión es sexual.",
+ pa:"La detección de Candida albicans es B (regla 6), aunque también se busque en muestras genitales.",f:IVDR+" · "+G16+" (ejemplos de la regla 3 a)"},
+{b:"ivd",par:"Infecciosos",p:"Detección de Candida albicans",d:"Prueba de laboratorio en exudado vaginal.",o:V,k:1,
+ r:"Regla 6 · residual",c:"«Los productos no cubiertos por las anteriores reglas de clasificación se clasifican en la clase B.»",
+ w:"No es un agente de transmisión principalmente sexual ni está en otra regla: cajón residual.",
+ pa:"Chlamydia es C por la regla 3 a).",f:IVDR+" · "+G16+" (ejemplos de la regla 6)"},
+{b:"ivd",par:"Hepatitis",p:"Diagnóstico de la infección por el virus de la hepatitis B",d:"En un paciente, fuera del contexto de la donación.",o:V,k:3,
+ r:"Regla 1 · agente con riesgo elevado de propagación",c:"«la detección de la presencia de, o la exposición a, un agente transmisible causante de una enfermedad potencialmente mortal y con un riesgo elevado o supuestamente elevado de propagación»",
+ w:"Es D aunque no se trate de sangre donada: la guía incluye el VHB en el segundo guión de la regla 1.",
+ pa:"Los anticuerpos frente a la hepatitis A son B; la detección del propio virus de la hepatitis A en sangre, C.",f:IVDR+" · "+G16+" (ejemplos de la regla 1)"},
+{b:"ivd",par:"Hepatitis",p:"Anticuerpos frente al virus de la hepatitis A",d:"Para saber si hubo exposición.",o:V,k:1,
+ r:"Regla 6 · residual",c:"«Los productos no cubiertos por las anteriores reglas de clasificación se clasifican en la clase B.»",
+ w:"La regla 3 b) cubre la detección del agente en sangre; la guía precisa que no cubre los anticuerpos frente a él, que la propia guía sitúa en la regla 6.",
+ pa:"La detección del virus de la hepatitis A en sangre es C por la regla 3 b).",f:IVDR+" · "+G16+" (reglas 3 b y 6)"},
+{b:"ivd",par:"Hepatitis",p:"Detección del virus de la hepatitis A en sangre",d:"Se busca el agente, no los anticuerpos.",o:V,k:2,
+ r:"Regla 3 b) · agente infeccioso en sangre",c:"«la detección en el líquido cefalorraquídeo o la sangre la presencia de un agente infeccioso sin un riesgo elevado o supuestamente elevado de propagación»",
+ w:"Mismo virus que la prueba de anticuerpos, pero se detecta el agente en sangre.",
+ pa:"Los anticuerpos frente al mismo virus son B.",f:IVDR+" · "+G16+" (ejemplos de la regla 3 b)"},
+{b:"ivd",par:"Grupo sanguíneo",p:"Determinación ABO y RhD en donantes y receptores",d:"Para transfusión.",o:V,k:3,
+ r:"Regla 2 · marcadores nombrados",c:"«Se clasifican en la clase C los productos destinados a la determinación del grupo sanguíneo […], excepto cuando estén destinados para la determinación de cualquiera de los siguientes marcadores: sistema AB0 […]; sistema Rhesus […]; sistema Kell: [Kel1 (K)]; sistema Kidd […]; sistema Duffy […]; en cuyo caso se clasifican en la clase D.»",
+ w:"La regla 2 es C, pero ABO y Rh están en la lista que sube a D.",
+ pa:"El tipado HLA para trasplante es C; un reactivo anti-k (k minúscula de Kell), también C.",f:IVDR+" · "+G16+" (regla 2)"},
+{b:"ivd",par:"Grupo sanguíneo",p:"Reactivo anti-k (k minúscula del sistema Kell) para transfusión",d:"Anticuerpo IgG de grupo sanguíneo.",o:V,k:2,
+ r:"Regla 2 · marcador no incluido en la lista",c:"«sistema Kell: [Kel1 (K)]»: solo el antígeno K (Kel1) está en la lista que sube a D.",
+ w:"El sistema Kell está en la regla 2, pero solo por su antígeno K mayúscula. El anti-k (minúscula) es C; la guía pone ambos ejemplos.",
+ pa:"El reactivo anti-K (K mayúscula, Kel1) es D.",f:IVDR+" · "+G16+" (ejemplos de la regla 2)"},
+{b:"ivd",par:"Grupo sanguíneo",p:"Tipado HLA para trasplante",d:"Histocompatibilidad donante–receptor.",o:V,k:2,
+ r:"Regla 2 · histotipado",c:"«Se clasifican en la clase C los productos destinados […] al histotipado para garantizar la compatibilidad inmunológica de la sangre y sus componentes, células, tejidos u órganos destinados a transfusiones o trasplantes […]»",
+ w:"El HLA no está entre los marcadores que suben a D.",
+ pa:"El ABO y el RhD son D.",f:IVDR+" · "+G16+" (regla 2)"},
+{b:"ivd",par:"Heces",p:"Test de sangre oculta en heces para cribado de cáncer colorrectal",d:"Lo procesa el laboratorio del programa de cribado.",o:V,k:2,
+ r:"Regla 3 h) · cáncer",c:"«ser utilizados en el cribado, el diagnóstico o la estadificación del cáncer»",
+ w:"La finalidad declarada, el cribado de cáncer, es la que fija la clase.",
+ pa:"El kit con el que la persona recoge la muestra en casa para ese mismo programa es A.",f:IVDR+" · "+G16+" (ejemplos de la regla 3 h)"},
+{b:"ivd",par:"Heces",p:"Kit para que la persona recoja en casa la muestra de heces del cribado",d:"Papel, palito y tubo con conservante; la prueba la hace el laboratorio.",o:V,k:0,
+ r:"Regla 5 c) · recipientes para muestras",c:"«Se clasifican en la clase A los productos siguientes: […] c) recipientes para muestras.»",
+ w:"Lo usa un lego, pero solo para recoger la muestra: no es autodiagnóstico, y el kit de recogida sigue la clase de su recipiente.",
+ pa:"El test del laboratorio es C. Si el lego hiciera también parte de la prueba, todo el kit sería autodiagnóstico.",f:IVDR+" · "+G16+" (regla 5 c y regla 4 a)"},
+{b:"ivd",par:"Heces",p:"Calprotectina fecal en el laboratorio",d:"Para detectar inflamación por enfermedad activa.",o:V,k:1,
+ r:"Regla 6 · residual",c:"«Los productos no cubiertos por las anteriores reglas de clasificación se clasifican en la clase B.»",
+ w:"Marcador de inflamación sin regla específica.",
+ pa:"La calprotectina de autodiagnóstico, en que el lego hace la prueba con un casete y envía una foto del resultado, es C.",f:IVDR+" · "+G16+" (ejemplos de las reglas 4 a y 6)"},
+{b:"ivd",par:"Heces",p:"Calprotectina de autodiagnóstico",d:"El lego recoge la muestra, hace la prueba con un casete y envía una foto al profesional para que la interprete.",o:V,k:2,
+ r:"Regla 4 a) · autodiagnóstico",c:"«Los productos para autodiagnóstico se clasifican en la clase C […]»",
+ w:"Aunque interprete un profesional, el lego realiza parte del procedimiento: es autodiagnóstico y la calprotectina no está entre las excepciones.",
+ pa:"En el laboratorio es B.",f:IVDR+" · "+G16+" (ejemplos de la regla 4 a)"},
+{b:"ivd",par:"Fertilidad",p:"Determinación de FSH en sangre para estudio de fertilidad",d:"Prueba de laboratorio.",o:V,k:1,
+ r:"Regla 6 · residual",c:"«Los productos no cubiertos por las anteriores reglas de clasificación se clasifican en la clase B.»",
+ w:"Hormona de química clínica sin regla específica.",
+ pa:"El test de fertilidad de autodiagnóstico también es B, por la excepción de la regla 4 a). Aquí el autodiagnóstico no sube la clase.",f:IVDR+" · "+G16+" (ejemplos de la regla 6)"},
+{b:"ivd",par:"Instrumentos y controles",p:"Analizador de inmunoensayo (ELISA)",d:"Solo ejecuta el ensayo y lee el resultado de los reactivos.",o:V,k:0,
+ r:"Regla 5 b) · instrumentos",c:"«instrumentos específicamente destinados por el fabricante a procedimientos de diagnóstico in vitro»",
+ w:"El riesgo del resultado lo asumen los reactivos, que se clasifican por sí mismos.",
+ pa:"Un instrumento con función de medida propia, sin reactivos (gases en sangre o glucosa con sus sensores), se clasifica según la finalidad del análisis.",f:IVDR+" · "+G16+" (regla 5 b)"},
+{b:"ivd",par:"Instrumentos y controles",p:"Gasómetro que mide con sus propios sensores, sin reactivos",d:"Gases en sangre.",o:["A, como todo instrumento","Según la finalidad del análisis que realiza"],k:1,
+ r:"Regla 5 b), tal como la interpreta la guía",c:"Guía MDCG 2020-16, regla 5 b): si el instrumento tiene una función de medida independiente que no usa reactivos adicionales, se clasifica según la finalidad prevista del análisis.",
+ w:"Aquí el instrumento es el que da el resultado, así que asume su riesgo.",
+ pa:"El analizador ELISA, que solo lee reactivos, es A.",f:G16+" (regla 5 b)"},
+{b:"ivd",par:"Instrumentos y controles",p:"Suero control sin valores asignados",d:"Control no ensayado: el fabricante no asigna valores y los valores diana los fija el laboratorio.",o:V,k:1,
+ r:"Regla 7",c:"«El material de control sin valores cuantitativos o cualitativos asignados se clasifica en la clase B.»",
+ w:"Regla propia para los controles sin valores asignados.",
+ pa:"Un control con valores asignados para un analito sigue la clase del producto con el que se usa (norma de aplicación 1.6).",f:IVDR+" · "+G16+" (regla 7)"},
+{b:"ivd",par:"Instrumentos y controles",p:"Control de calidad independiente cuyas instrucciones indican el rango de concentración del analito",d:"Lo compra el laboratorio para vigilar sus procedimientos, además de los controles que traen los reactivos.",o:["A","B","La clase del ensayo que vigila","D"],k:1,
+ r:"Regla 7, tal como la aclara la guía (rev.5)",c:"Guía MDCG 2020-16 rev.5, regla 7: la información sobre la presencia o el rango de concentración del analito que da el fabricante de un control independiente no se considera «valor asignado»; los valores diana que usa el laboratorio son los que él mismo determina. Salvo que se apliquen otras reglas, este control es clase B.",
+ w:"Dar un rango orientativo no convierte el control en «control con valores asignados». Sus instrucciones deben decir que solo sirve para vigilar la validez de los procedimientos del laboratorio y que no sustituye a los controles obligatorios del propio producto.",
+ pa:"Los controles de validez del kit, con valores asignados por el fabricante, siguen la clase del producto con el que se usan (norma de aplicación 1.6).",f:IVDR+" · "+G16+" (regla 7)"},
+{b:"ivd",par:"Instrumentos y controles",p:"Control con valores asignados para un ensayo de troponina de seguimiento",d:"El fabricante declara los valores esperados.",o:["A","B","La clase del ensayo de troponina (C)","D"],k:2,
+ r:"Norma de aplicación 1.6",c:"«El material de control con valores cuantitativos o cualitativos asignados y destinado a un análito específico o varios análitos se incluirá en la misma clase que el producto.»",
+ w:"La troponina para seguimiento de la lesión cardíaca es C por la regla 3 j); su control con valores asignados va con ella.",
+ pa:"Un control sin valores asignados es B por la regla 7.",f:IVDR+" (normas de aplicación) · "+G16+" (ejemplos de la regla 3 j)"},
+{b:"ivd",par:"Cualificación",p:"Sensor de monitorización continua de glucosa",d:"Un filamento bajo la piel mide la glucosa del líquido intersticial y la envía al móvil; cada sensor se sustituye antes de 30 días.",o:["Producto sanitario (MDR), clase IIa como mínimo","Producto sanitario para diagnóstico in vitro (IVDR), clase C como el glucómetro","Producto sanitario (MDR), clase III por la regla 22","Medicamento"],k:0,
+ r:"Cualificación: no hay muestra separada del cuerpo · Clasificación: reglas 7 y 10 del MDR",c:"Definición del IVDR: producto destinado «a ser utilizado in vitro para el estudio de muestras procedentes del cuerpo humano». Regla 7 del MDR: «Todos los productos invasivos de tipo quirúrgico destinados a un uso a corto plazo se clasifican en la clase IIa». Guía MDCG 2021-24, nota 3 de la regla 10: los productos para obtener lecturas de signos fisiológicos vitales en revisiones rutinarias o en el autocontrol son IIa, y los de vigilancia continua en anestesia, cuidados intensivos o urgencias, IIb.",
+ w:"Mide la glucosa dentro del cuerpo, sin extraer ninguna muestra: no es in vitro. Por eso es producto sanitario, aunque a veces se le llame «glucómetro continuo». Las guías no lo clasifican; aplicando las reglas salen dos vías a IIa. Por el filamento, invasivo de tipo quirúrgico de uso a corto plazo (entre 60 minutos y 30 días): regla 7. Como producto activo de vigilancia en el autocontrol: regla 10, según la nota 3 de la guía. La clase concreta de cada modelo la fija el fabricante con su organismo notificado según la finalidad que declara, y puede ser superior.",
+ pa:"El glucómetro con tira y gota del dedo sí es PSDIV (clase C en autodiagnóstico): la gota ya está fuera del cuerpo. Si el sensor se integra con un algoritmo que ajusta solo la bomba de insulina (asa cerrada), el sistema es III por la regla 22; el sensor por sí solo no lo hace III.",f:IVDR.replace(", Anexo VIII","")+" (definición de PSDIV) · "+MDR+" (regla 7) · "+G21+" (nota 3 de la regla 10 y ejemplos de la regla 22)"},
+{b:"ivd",par:"Cualificación",p:"Medidor de óxido nítrico en el aire espirado (FeNO)",d:"El paciente sopla por una boquilla con filtro; se usa en el asma.",o:["Producto sanitario (MDR): el paciente sopla en él","Producto sanitario para diagnóstico in vitro (IVDR)","Medicamento","No es un producto regulado"],k:1,
+ r:"Cualificación · muestra derivada del cuerpo",c:"Manual de fronteras: el aire espirado ya no forma parte del cuerpo humano; es una muestra gaseosa que se analiza fuera de él, de modo que el producto es para diagnóstico in vitro.",
+ w:"Lo decisivo es dónde se hace el examen. El filtro desechable de la boquilla, en cambio, lleva marcado como producto sanitario de clase I.",
+ pa:"Para la cualificación cuenta que se examine una muestra fuera del cuerpo, aunque no sea sangre ni tejido.",f:MF+" (medidor de FeNO)"},
+
+/* ---------- FRONTERA CON EL MEDICAMENTO ---------- */
+{b:"med",par:"Jeringas",p:"Jeringa vacía de un solo uso",d:"Jeringa hipodérmica con aguja; se carga con un medicamento que se vende aparte.",o:["Medicamento","Producto sanitario clase I","Producto sanitario clase IIa","Producto sanitario clase IIb"],k:2,
+ r:"MDR · producto para administrar un medicamento + regla 6",c:"«Todo producto que esté destinado a administrar un medicamento […] estará regulado por el presente Reglamento, sin perjuicio de las disposiciones de la mencionada Directiva […] por lo que respecta al medicamento.» Regla 6: invasivo quirúrgico pasajero, IIa.",
+ w:"Producto y medicamento llegan por separado: cada uno sigue su propio régimen.",
+ pa:"La jeringa precargada es medicamento. Una jeringa de plástico para medir un medicamento antes de tomarlo por boca es clase I (regla 5).",f:"MDR (artículo 1 y Anexo VIII) · "+G21+" (ejemplos de las reglas 5 y 6)"},
+{b:"med",par:"Jeringas",p:"Jeringa precargada con heparina",d:"Lista para usar; se desecha tras la administración.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase IIb","Producto sanitario clase III"],k:0,
+ r:"MDR · producto único integrado",c:"«No obstante, si el producto destinado a administrar un medicamento y el medicamento se introducen en el mercado de modo que constituyan un único producto integrado destinado a ser utilizado exclusivamente como tal y que no sea reutilizable, dicho producto único integrado estará regulado por la Directiva 2001/83/CE […]»",
+ w:"Se cumplen las tres condiciones: integrado, de uso exclusivo en esa combinación y no reutilizable. La parte de jeringa debe cumplir los requisitos generales de seguridad y funcionamiento del Anexo I del MDR, que se acreditan en el expediente del medicamento.",
+ pa:"La jeringa vacía es producto sanitario IIa.",f:MDR+" · "+G5+" (apartado 4.2.1)"},
+{b:"med",par:"Jeringas",p:"Pluma de insulina recargable",d:"El paciente cambia el cartucho de insulina, que se vende aparte.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase IIb","Producto sanitario clase III"],k:2,
+ r:"Regla 6 · administración potencialmente peligrosa",c:"«se destinen a la administración de medicamentos mediante un sistema de suministro, si tal administración de medicamentos se efectúa de manera potencialmente peligrosa teniendo en cuenta el modo de aplicación, en cuyo caso se clasifican en la clase IIb»",
+ w:"Es reutilizable, así que no forma un producto único integrado con la insulina; y el error de dosis de insulina es peligroso.",
+ pa:"La jeringa precargada desechable es medicamento.",f:MDR+" · "+G21+" (ejemplo «refillable insulin pens»)"},
+{b:"med",par:"Jeringas",p:"Envase monodosis con cánula rectal de un laxante",d:"La cánula forma parte del envase; no se vende por separado.",o:["Medicamento (la cánula cumple el Anexo I del MDR)","Producto sanitario clase I","Envase sin requisitos de producto sanitario","Producto sanitario clase IIa"],k:0,
+ r:"MDR · producto único integrado",c:"Manual de fronteras: el envase invasivo por orificio que sirve para administrar el medicamento es producto sanitario; al formar un producto único integrado, no reutilizable, el conjunto es medicamento y la parte de producto sanitario debe cumplir el Anexo I del MDR.",
+ w:"No es un simple envase: una cánula rectal ya cumple la definición de producto sanitario.",
+ pa:"Una jeringa vacía vendida sola es producto sanitario IIa.",f:MF+" (producto destinado a administrar un medicamento)"},
+{b:"med",par:"Anticoncepción",p:"Gel espermicida vaginal",d:"Se vende solo, sin preservativo.",o:["Medicamento","Producto sanitario clase IIb","Producto sanitario clase III","Biocida"],k:0,
+ r:"Cualificación · acción farmacológica",c:"Guía MDCG 2022-5, ejemplos de medicamentos: las preparaciones espermicidas.",
+ w:"Por sí solo actúa sobre los espermatozoides por vía química, no físicamente.",
+ pa:"Incorporado a un preservativo, con acción auxiliar, el conjunto es producto sanitario III (regla 14).",f:G5+" (apartado 1.2.6.3)"},
+{b:"med",par:"Anticoncepción",p:"DIU liberador de progestágeno",d:"El efecto anticonceptivo principal lo produce la hormona.",o:["Medicamento","Producto sanitario clase IIb","Producto sanitario clase III","Producto sanitario clase IIa"],k:0,
+ r:"MDR · sustancia de acción principal",c:"«No obstante, si la acción de esa sustancia es principal y no es accesoria respecto a la del producto, el producto integrado estará regulado por la Directiva 2001/83/CE o el Reglamento (CE) n.º 726/2004 […]»",
+ w:"La guía de fronteras lo nombra entre las combinaciones integradas que son medicamento.",
+ pa:"El DIU de cobre es producto sanitario III.",f:MDR+" · "+G5+" (apartados 1.2.6.1 y 4.2.1)"},
+{b:"med",par:"Antibiótico en el hueso",p:"Perlas de polímero con antibiótico para tratar una osteomielitis",d:"Se implantan para liberar el antibiótico en el foco.",o:["Medicamento","Producto sanitario clase IIb","Producto sanitario clase III","Producto de terapia avanzada"],k:0,
+ r:"MDR · sustancia de acción principal",c:"Guía MDCG 2022-5, combinaciones integradas que son medicamento: implantes con medicamento en una matriz polimérica cuya finalidad es liberarlo, por ejemplo perlas de plástico con antibiótico para tratar infecciones óseas.",
+ w:"La matriz no tiene función propia: es el vehículo del antibiótico.",
+ pa:"El cemento óseo con antibiótico, cuya función principal es fijar la prótesis, es producto sanitario III.",f:G5+" (apartado 4.2.1)"},
+{b:"med",par:"Antimicrobiano en apósito",p:"Apósito cuya finalidad principal es administrar un antimicrobiano a la herida",d:"El fabricante declara que su objetivo es controlar la infección.",o:["Medicamento","Producto sanitario clase IIb","Producto sanitario clase III","Biocida"],k:0,
+ r:"MDR · sustancia de acción principal",c:"Guía MDCG 2022-5: productos para heridas con una matriz cuya finalidad es administrar medicamentos, por ejemplo apósitos con un antimicrobiano cuya acción principal es administrarlo a la herida para controlar la infección.",
+ w:"La finalidad principal la cumple el antimicrobiano.",
+ pa:"Si el antimicrobiano solo ayuda a un apósito que cubre y absorbe, es producto sanitario III (regla 14).",f:G5+" (apartados 4.2.1 y 4.4.1)"},
+{b:"med",par:"Fluoresceína",p:"Tiras de fluoresceína para adaptar lentes de contacto",d:"Solo para ver el ajuste de la lente sobre el ojo.",o:["Medicamento (diagnóstico in vivo)","Producto sanitario","Producto sanitario para diagnóstico in vitro","Cosmético"],k:1,
+ r:"Cualificación · visualizar sin diagnosticar",c:"Guía MDCG 2022-5: se consideran productos sanitarios las tiras de fluoresceína usadas solo para adaptar lentes de contacto; las destinadas a evaluar la integridad de la córnea no deben cualificarse como producto sanitario.",
+ w:"Teñir para colocar o ajustar un producto sanitario no es diagnosticar.",
+ pa:"Las mismas tiras para valorar lesiones corneales son medicamento (agente de diagnóstico in vivo).",f:G5+" (apartado 1.2.2, nota 3)"},
+{b:"med",par:"Fluoresceína",p:"Tiras de fluoresceína para valorar la integridad de la córnea",d:"Para detectar erosiones y úlceras.",o:["Medicamento (diagnóstico in vivo)","Producto sanitario","Producto sanitario para diagnóstico in vitro","Cosmético"],k:0,
+ r:"Cualificación · diagnóstico in vivo",c:"Guía MDCG 2022-5: las tiras de fluoresceína con fines diagnósticos son medicamentos, como los demás agentes de diagnóstico in vivo.",
+ w:"Distinguir tejido sano de lesionado en el paciente es diagnosticar; la sustancia lo hace dentro del cuerpo, así que no es in vitro.",
+ pa:"Para adaptar lentes de contacto, son producto sanitario.",f:G5+" (apartados 1.2.2 y 1.2.6.3)"},
+{b:"med",par:"Irrigación",p:"Solución salina de irrigación vesical",d:"Arrastre mecánico de coágulos y restos.",o:["Medicamento","Producto sanitario","Biocida","Cosmético"],k:1,
+ r:"Cualificación · acción física",c:"Guía MDCG 2022-5, ejemplos de productos sanitarios: soluciones de irrigación para el lavado mecánico (por ejemplo, irrigación vesical u ocular).",
+ w:"Actúa por arrastre, de modo físico.",
+ pa:"Con clorhexidina como acción principal antimicrobiana, sería medicamento; con un conservante de acción auxiliar, sigue siendo producto sanitario.",f:G5+" (apartado 1.2.6.1)"},
+{b:"med",par:"Irrigación",p:"Solución de irrigación con clorhexidina para efecto antimicrobiano local",d:"El fabricante declara como finalidad principal la acción antimicrobiana.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase III","Biocida"],k:0,
+ r:"Cualificación · acción principal farmacológica",c:"Guía MDCG 2022-5: si la solución contiene un medicamento de acción principal, por ejemplo clorhexidina para un efecto antimicrobiano local, es medicamento.",
+ w:"La finalidad principal ya no la cumple el arrastre sino la clorhexidina.",
+ pa:"La solución salina solo de arrastre es producto sanitario.",f:G5+" (apartado 1.2.6.1, nota)"},
+{b:"med",par:"Gases",p:"Dióxido de carbono para insuflar el abdomen en laparoscopia",d:"Solo distiende la cavidad para operar.",o:["Medicamento","Producto sanitario clase I","Producto sanitario clase IIa","Producto sanitario clase IIb"],k:2,
+ r:"Regla 7 · invasivo quirúrgico de corto plazo",c:"«Todos los productos invasivos de tipo quirúrgico destinados a un uso a corto plazo se clasifican en la clase IIa»",
+ w:"Acción física (inflar). La guía lo pone entre los ejemplos IIa de la regla 7; tampoco se considera absorbido, porque se elimina sin modificarse.",
+ pa:"El oxígeno para oxigenoterapia es medicamento.",f:MDR+" · "+G21+" (ejemplos de la regla 7) · "+G5},
+{b:"med",par:"Gases",p:"Oxígeno medicinal en botella para oxigenoterapia",d:"Para un paciente con insuficiencia respiratoria.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase IIb","Gas industrial sin régimen sanitario"],k:0,
+ r:"Cualificación · gases de inhalación terapéutica",c:"Guía MDCG 2022-5, ejemplos de medicamentos: los gases para anestesia e inhalación terapéutica (oxígeno, aire medicinal en envases), con sus envases primarios.",
+ w:"El gas actúa sobre la fisiología del paciente.",
+ pa:"El dióxido de carbono que solo distiende el abdomen es producto sanitario IIa.",f:G5+" (apartado 1.2.6.3)"},
+{b:"med",par:"Sangre",p:"Bolsa de sangre vacía",d:"Para recoger y almacenar sangre.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase IIb","Producto sanitario clase III"],k:2,
+ r:"Regla 2 · excepción de las bolsas de sangre",c:"«[…] a excepción de las bolsas de sangre que se clasifican en la clase IIb.»",
+ w:"Los productos para conducir o almacenar sangre son IIa por la regla 2, pero las bolsas de sangre están nombradas en IIb.",
+ pa:"La bolsa que incorpora heparina u otro anticoagulante es III por la regla 14.",f:MDR+" · "+G21+" (ejemplos de las reglas 2 y 14)"},
+{b:"med",par:"Sangre",p:"Bolsa de sangre con anticoagulante incorporado",d:"El anticoagulante sería medicamento por separado.",o:["Medicamento","Producto sanitario clase IIa","Producto sanitario clase IIb","Producto sanitario clase III"],k:3,
+ r:"Regla 14 · medicamento incorporado con acción auxiliar",c:"«[…] una sustancia que, utilizada por separado, puede considerarse un medicamento […], que tenga una acción accesoria respecto a la del producto, se clasifican en la clase III.»",
+ w:"La función principal sigue siendo contener la sangre; el anticoagulante ayuda.",
+ pa:"La bolsa vacía es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 14)"},
+{b:"med",par:"Mentol",p:"Gel de mentol para el dolor muscular",d:"Alivio de molestias musculares y articulares.",o:["Medicamento","Producto sanitario clase IIa (regla 21)","Cosmético","Biocida"],k:0,
+ r:"Cualificación · acción farmacológica",c:"Guía MDCG 2022-5: los productos con aceite de menta o mentol con finalidades médicas como el alivio del dolor muscular y articular son medicamentos, porque actúan sobre los receptores de frío de la piel.",
+ w:"Interactuar con un receptor es acción farmacológica, aunque el producto se aplique en la piel.",
+ pa:"Un producto de sustancias que actúa en la piel por mecanismo físico sería producto sanitario IIa por la regla 21.",f:G5+" (apartado 1.2.6.3)"},
+
+/* ---------- BIOCIDAS, COSMÉTICOS Y OTROS ---------- */
+{b:"otr",par:"Desinfección",p:"Gel hidroalcohólico para la higiene de manos",d:"Finalidad principal: desinfectar la piel sana de las manos.",o:["Medicamento","Producto sanitario","Biocida, tipo de producto 1","Cosmético"],k:2,
+ r:"Reglamento de biocidas · tipo de producto 1",c:"«Los productos de este grupo son los biocidas empleados con fines de higiene humana, que se aplican sobre la piel o el cuero cabelludo o en contacto con ellos, con la finalidad principal de desinfectar la piel o el cuero cabelludo.»",
+ w:"Desinfectar es su finalidad principal y no se declara ninguna finalidad médica sobre un paciente.",
+ pa:"El antiséptico para la piel del paciente antes de operar es medicamento.",f:"Reglamento (UE) 528/2012 de biocidas, Anexo V"},
+{b:"otr",par:"Desinfección",p:"Antiséptico de clorhexidina para la piel del paciente antes de la cirugía",d:"Preparación del campo quirúrgico.",o:["Medicamento","Producto sanitario clase IIa","Biocida, tipo de producto 1","Cosmético"],k:0,
+ r:"Cualificación · antisepsia del paciente",c:"Guía MDCG 2022-5, ejemplos de medicamentos: los desinfectantes para piel no intacta o para el paciente antes de un procedimiento quirúrgico.",
+ w:"Se aplica al paciente con finalidad de prevenir la infección quirúrgica.",
+ pa:"El gel de manos es biocida; el desinfectante de endoscopios, producto sanitario IIb.",f:G5+" (apartado 1.2.6.3)"},
+{b:"otr",par:"Desinfección",p:"Desinfectante para suelos y paredes del hospital",d:"Multiusos, no destinado específicamente a productos sanitarios.",o:["Producto sanitario clase IIa","Biocida, tipo de producto 2","Medicamento","Cosmético"],k:1,
+ r:"Reglamento de biocidas · tipo de producto 2",c:"«Productos empleados para la desinfección de superficies, materiales, equipos y muebles que no se utilizan en contacto directo con alimentos o piensos.» La guía MDCG 2022-5 añade que los desinfectantes multiuso no destinados específicamente a productos sanitarios no están cubiertos por el MDR.",
+ w:"Que se use en un hospital no lo convierte en producto sanitario: falta el destino específico a productos sanitarios.",
+ pa:"La solución destinada específicamente a desinfectar camillas y manguitos (productos sanitarios no invasivos) es producto sanitario IIa.",f:"Reglamento (UE) 528/2012, Anexo V · "+G5+" (apartado 1.2.6.1)"},
+{b:"otr",par:"Desinfección",p:"Solución para desinfectar camillas y manguitos de tensión",d:"El fabricante la destina específicamente a productos sanitarios no invasivos.",o:["Biocida, tipo de producto 2","Producto sanitario clase I","Producto sanitario clase IIa","Producto sanitario clase IIb"],k:2,
+ r:"Regla 16 · desinfección de productos sanitarios",c:"«Todos los productos destinados específicamente a usos de desinfección o esterilización de productos sanitarios se clasifican en la clase IIa, salvo que sean soluciones de desinfección o equipos de lavado y desinfección destinados específicamente a la desinfección de productos invasivos, como punto final del procesado, en cuyo caso se clasifican en la clase IIb.»",
+ w:"La misma química que un desinfectante de superficies; la cambia de régimen el destino específico declarado.",
+ pa:"Para endoscopios, como paso final del procesado, es IIb.",f:MDR+" · "+G21+" (ejemplos de la regla 16)"},
+{b:"otr",par:"Desinfección",p:"Lavadora-desinfectadora de endoscopios",d:"Deja el endoscopio listo para usar, sin otro procesado posterior.",o:["Biocida, tipo de producto 2","Producto sanitario clase I","Producto sanitario clase IIa","Producto sanitario clase IIb"],k:3,
+ r:"Regla 16 · paso final para productos invasivos",c:"«[…] salvo que sean soluciones de desinfección o equipos de lavado y desinfección destinados específicamente a la desinfección de productos invasivos, como punto final del procesado, en cuyo caso se clasifican en la clase IIb.»",
+ w:"Si falla, el endoscopio llega contaminado al paciente.",
+ pa:"Para productos no invasivos es IIa; un cepillo que limpia productos sanitarios solo por acción mecánica queda fuera de la regla 16.",f:MDR+" · "+G21+" (ejemplos de la regla 16)"},
+{b:"otr",par:"Desinfección",p:"Cartucho de óxido de etileno para esterilizar productos sanitarios",d:"Fuente del gas en el ciclo de esterilización del hospital.",o:["No es producto sanitario: solo es el gas","Producto sanitario, al menos clase IIa","Biocida, tipo de producto 2","Medicamento"],k:1,
+ r:"Regla 16 · esterilización de productos sanitarios",c:"«Todos los productos destinados específicamente a usos de desinfección o esterilización de productos sanitarios se clasifican en la clase IIa […]»",
+ w:"El cartucho no esteriliza por sí solo, pero el ciclo no puede hacerse sin él y está destinado específicamente a esterilizar productos sanitarios.",
+ pa:"El esterilizador de productos sanitarios también es IIa por la regla 16.",f:MF+" (cartuchos de óxido de etileno)"},
+{b:"otr",par:"Sin finalidad médica",p:"Lentes de contacto de color sin graduación",d:"Solo cambian el aspecto del ojo.",o:["Producto sanitario clase IIa","Cosmético","Producto del Anexo XVI del MDR","Producto de consumo sin régimen específico"],k:2,
+ r:"MDR · productos sin finalidad médica del Anexo XVI",c:"Anexo XVI del MDR, punto 1: «Lentes de contacto u otros artículos destinados a ser introducidos o colocados en el ojo.» Sus especificaciones comunes están en el Reglamento de Ejecución (UE) 2022/2346.",
+ w:"No tienen finalidad médica, pero el MDR las incluye en su Anexo XVI y les aplica sus reglas y unas especificaciones comunes.",
+ pa:"Las lentes correctoras son producto sanitario IIa o IIb según la duración.",f:"MDR, Anexo XVI · Reglamento de Ejecución (UE) 2022/2346"},
+{b:"otr",par:"Sin finalidad médica",p:"Quitamanchas dentales por microabrasión",d:"El fabricante alega fluorosis y otras alteraciones del esmalte, pero lo que hace es mejorar el aspecto del diente.",o:["Producto sanitario clase IIa (dientes)","No es producto sanitario: finalidad estética","Medicamento","Producto sanitario clase I"],k:1,
+ r:"Cualificación · finalidad estética",c:"Manual de fronteras: quitar manchas dentales para mejorar el aspecto no es una finalidad médica, sea cual sea la técnica y aunque la mancha venga de una enfermedad o de un tratamiento.",
+ w:"Sin pruebas de que prevenga, trate o alivie una enfermedad, no cumple la definición de producto sanitario.",
+ pa:"Un empaste, que restaura la pieza, es producto sanitario IIa.",f:MF+" (quitamanchas dentales por microabrasión)"},
+{b:"otr",par:"Sin finalidad médica",p:"Champú contra los piojos",d:"Elimina piojos y liendres del cuero cabelludo.",o:["Cosmético","No es cosmético: medicamento, producto sanitario o biocida según cómo actúe","Producto sanitario clase I en todo caso","Producto de consumo"],k:1,
+ r:"Cualificación · ausencia de finalidad cosmética",c:"Manual de fronteras de cosméticos: los productos contra los piojos no son cosméticos porque no tienen finalidad cosmética; su cualificación es una frontera entre medicamentos, productos sanitarios y biocidas.",
+ w:"Que tenga forma de champú no lo hace cosmético: su finalidad no es limpiar ni embellecer.",
+ pa:"Un champú que solo limpia el cabello sí es cosmético: lo que cambia es la finalidad.",f:"Manual de la Comisión sobre la frontera de los cosméticos (Reglamento (CE) 1223/2009)"},
+{b:"otr",par:"No actúan sobre el paciente",p:"Tratamiento antimicrobiano para textiles del hospital",d:"Concentrado que da propiedades antimicrobianas a la ropa para prevenir infecciones.",o:["Producto sanitario clase I","No es producto sanitario","Medicamento","Producto sanitario clase IIa"],k:1,
+ r:"Cualificación · no actúa sobre el paciente",c:"Manual de fronteras: el producto no actúa sobre pacientes concretos, sino que confiere propiedades a los tejidos; no debe cualificarse como producto sanitario.",
+ w:"Prevenir infecciones de forma genérica a través de las superficies no basta para la finalidad médica individual.",
+ pa:"El desinfectante destinado específicamente a productos sanitarios sí es producto sanitario (regla 16).",f:MF+" (frontera con los biocidas)"},
+{b:"otr",par:"No actúan sobre el paciente",p:"Sistema móvil de aire estéril para quirófano",d:"Crea con flujo laminar una zona estéril sobre el campo quirúrgico.",o:["Producto sanitario clase IIa","No es producto sanitario","Producto sanitario clase I","Biocida, tipo de producto 2"],k:1,
+ r:"Cualificación · controla el entorno",c:"Manual de fronteras: el producto controla el entorno y no actúa directamente en o sobre el cuerpo humano, por lo que no cumple la definición de producto sanitario.",
+ w:"Crea condiciones adecuadas para la intervención sin tener una finalidad médica propia.",
+ pa:"Una lámpara quirúrgica, que ilumina al paciente, es producto sanitario I por la regla 10.",f:MF+" (sistema móvil de aire estéril)"},
+{b:"otr",par:"No actúan sobre el paciente",p:"Sistema que prepara espuma esclerosante (cápsula y agitador)",d:"Mezcla el esclerosante con aire; la espuma se extrae con una jeringa que no forma parte del sistema.",o:["Producto sanitario clase IIa","No es producto sanitario","Medicamento","Producto sanitario clase IIb"],k:1,
+ r:"Cualificación · solo prepara el medicamento",c:"Manual de fronteras: el sistema solo prepara en el momento la espuma, que es medicamento, y no la administra al paciente; no cumple la definición de producto sanitario.",
+ w:"Preparar no es administrar.",
+ pa:"Si el fabricante incluyera una jeringa con marcado CE para administrar la espuma, el conjunto sería un sistema para procedimientos.",f:MF+" (espuma esclerosante)"}
+];
+
+/* ---------- motor ---------- */
+const $=s=>document.querySelector(s);
+const st={blk:"all",ans:{},order:Q.map((_,i)=>i),only:null};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function filt(){
+  const f=$("#qz-filt"); f.innerHTML="";
+  [["all","Todas"],...Object.entries(BL)].forEach(([k,t])=>{
+    const n=k==="all"?Q.length:Q.filter(q=>q.b===k).length;
+    const b=document.createElement("button"); b.type="button"; b.textContent=t+" ("+n+")";
+    if(st.blk===k) b.className="on";
+    b.onclick=()=>{st.blk=k; st.only=null; filt(); draw();};
+    f.appendChild(b);
+  });
+}
+function score(){
+  const vis=visible(); const done=vis.filter(i=>i in st.ans); const ok=done.filter(i=>st.ans[i]===Q[i].k);
+  $("#qz-score").textContent=ok.length+" / "+done.length+" aciertos · "+(vis.length-done.length)+" sin responder";
+}
+function visible(){return st.order.filter(i=>(st.blk==="all"||Q[i].b===st.blk)&&(!st.only||st.only.includes(i)));}
+function draw(){
+  const L=$("#qz-list"); L.innerHTML="";
+  visible().forEach((i,n)=>{
+    const q=Q[i]; const card=document.createElement("div"); card.className="qz-card";
+    card.innerHTML='<div class="qz-meta">'+(n+1)+' · '+BL[q.b]+'<span class="qz-par">'+esc(q.par)+'</span></div>'+
+      '<div class="qz-prod">'+esc(q.p)+'</div><p class="qz-desc">'+esc(q.d)+'</p><div class="qz-opts"></div>'+
+      '<div class="qz-ans"><div class="qz-verd"></div>'+
+      '<div class="qz-rule"><div class="lbl">Regla aplicada · '+esc(q.r)+'</div>'+(/^«.*»$/.test(q.c)?'<q>'+esc(q.c).slice(1,-1)+'</q>':'<span class="qz-para">'+esc(q.c)+'</span>')+'</div>'+
+      '<p class="qz-why"><b>Por qué.</b> '+esc(q.w)+'</p>'+
+      '<div class="qz-pair"><b>Compárala con su pareja.</b> '+esc(q.pa)+'</div>'+
+      '<div class="qz-src">Fuente: '+esc(q.f)+'</div></div>';
+    const box=card.querySelector(".qz-opts");
+    q.o.forEach((t,j)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="qz-opt"; b.textContent=t;
+      b.onclick=()=>{st.ans[i]=j; paint(card,q,i); score();};
+      box.appendChild(b);
+    });
+    if(i in st.ans) paint(card,q,i);
+    L.appendChild(card);
+  });
+  score();
+}
+function paint(card,q,i){
+  const j=st.ans[i]; const ok=j===q.k;
+  card.classList.add("done", ok?"ok":"ko"); card.classList.remove(ok?"ko":"ok");
+  card.querySelectorAll(".qz-opt").forEach((b,x)=>{b.disabled=true; if(x===q.k) b.classList.add("good"); else if(x===j) b.classList.add("bad");});
+  card.querySelector(".qz-verd").textContent=(ok?"✔ Correcto: ":"✘ No. La respuesta es: ")+q.o[q.k];
+}
+$("#qz-shuf").onclick=()=>{shuffle(st.order); draw();};
+$("#qz-reset").onclick=()=>{st.ans={}; st.only=null; st.order=Q.map((_,i)=>i); draw();};
+$("#qz-fail").onclick=()=>{
+  const bad=Object.keys(st.ans).map(Number).filter(i=>st.ans[i]!==Q[i].k);
+  if(!bad.length){$("#qz-score").textContent="No hay falladas que repetir"; return;}
+  bad.forEach(i=>delete st.ans[i]); st.only=bad; draw();
+};
+filt(); draw();
+})();
+</script>
+</body>
+</html>

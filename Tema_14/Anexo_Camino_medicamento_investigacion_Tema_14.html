@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Anexo — Tema 14 · Camino del medicamento en investigación</title>
+<style>
+  :root{
+    --paper:#E9EDF2; --card:#FFFFFF; --ink:#16283F; --muted:#65788F; --hair:#CBD5E0;
+    --h0:#2B5FA8; --h1:#0E7C66; --alfa:#C0392B; --beta:#E0A02A; --calc:#6D4AA8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{width:min(1180px,100%); margin:0 auto; padding:22px 26px 0; flex:1; display:flex; flex-direction:column; gap:16px}
+
+  
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .rail{display:flex; gap:5px; align-items:center}
+  .rail button{
+    width:26px; height:5px; padding:0; border:0; border-radius:0; background:var(--hair);
+    cursor:pointer; transition:background .3s ease
+  }
+  .rail button[aria-current="true"]{background:var(--ink)}
+  .rail button.done{background:var(--muted)}
+  .rail button:focus-visible{outline:2px solid var(--calc); outline-offset:3px}
+
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.1vw,34px);
+    line-height:1.12; margin:0; letter-spacing:-.01em; max-width:22ch;
+  }
+  .stepno{font-family:var(--mono); font-size:clamp(22px,3.1vw,34px); color:var(--hair); margin-right:.5em}
+  .titlerow{display:flex; align-items:baseline; gap:0}
+
+  
+  .card{
+    background:var(--card); border:1px solid var(--hair); position:relative;
+    background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  svg{display:block; width:100%; height:auto; max-height:53vh; transition:max-height .4s ease}
+  body.dense svg{max-height:34vh}
+  body.dense.mas svg{max-height:29vh}
+  body.dense.mas .prose{font-size:14.6px; line-height:1.5}
+  body.dense h1{font-size:clamp(20px,2.5vw,28px)}
+  body.dense .stepno{font-size:clamp(20px,2.5vw,28px)}
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .draw{stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw{stroke-dashoffset:0}
+  #gH1{transform:translateX(55px); transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gDbrk,#gDlab{transition:transform .95s cubic-bezier(.5,0,.15,1)}
+  #gH1.fixed{transform:translateX(0)}
+  #h1curve{stroke-dasharray:7 6; transition:stroke-dasharray .5s ease .5s}
+  #gH1.fixed #h1curve{stroke-dasharray:2400}
+  #gRegla{transform:translateY(16px); transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .6s ease}
+  #gRegla.on{transform:translateY(0)}
+  .delay{transition-delay:.75s}
+  #LH0,#LH1,#LAlfa,#LBeta,#L196,#L128,#LDelta,#LN{transition:opacity .55s ease}
+  svg.resultado #LH0.on,svg.resultado #LH1.on,svg.resultado #LAlfa.on,svg.resultado #LBeta.on{opacity:.16}
+  svg.resultado #L196.on,svg.resultado #L128.on,svg.resultado #LDelta.on,svg.resultado #LN.on{opacity:0}
+  .cirow{transition:opacity .5s ease}
+  .cirow[data-off="1"]{opacity:0}
+  text{font-family:var(--sans); fill:var(--ink)}
+  .num{font-family:var(--mono)}
+  .tick{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+  .cap{font-size:12.5px; fill:var(--muted)}
+  .brk{font-family:var(--mono); font-size:12.5px}
+
+  
+  .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:start}
+  .prose{font-size:15.2px; line-height:1.55; margin:0; max-width:62ch}
+  .prose p{margin:0 0 9px}
+  .prose p:last-child{margin-bottom:0}
+  .recap{display:flex; flex-direction:column; gap:9px}
+  .recap .r{border-left:3px solid var(--ink); padding:2px 0 2px 11px}
+  .recap .r.calc{border-left-color:var(--calc)}
+  .recap .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .caveat{border-left:3px solid var(--alfa); padding:2px 0 2px 11px; font-size:14.2px; color:#3D4B5C}
+  .prose b{font-weight:600}
+  .prose .n{font-family:var(--mono)}
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:6px; grid-auto-rows:1fr}
+  .chip{
+    border:1px solid var(--hair); background:#fff; padding:7px 9px; opacity:.4;
+    transition:opacity .45s ease,border-color .45s ease,background .45s ease;
+  }
+  .chip .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block}
+  .chip .v{font-family:var(--mono); font-size:13px; display:block; margin-top:2px}
+  .chip.on{opacity:1}
+  .chip.on[data-kind="dato"]{border-left:3px solid var(--ink)}
+  .chip.on[data-kind="calc"]{border-left:3px solid var(--calc); background:#F7F4FB}
+  .chip.on[data-kind="calc"] .v{color:var(--calc)}
+  .legend{margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  .legend i{font-style:normal; display:inline-flex; align-items:center; gap:5px}
+  .legend i::before{content:""; width:9px; height:9px; background:var(--ink)}
+  .legend i.c::before{background:var(--calc)}
+
+  
+  footer{border-top:1px solid var(--hair); margin-top:auto; padding:12px 0 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button.ctl{
+    font-family:var(--sans); font-size:13px; padding:8px 15px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); cursor:pointer; transition:background .2s,color .2s
+  }
+  button.ctl:hover{background:var(--ink); color:#fff}
+  button.ctl[disabled]{opacity:.3; cursor:default}
+  button.ctl[disabled]:hover{background:#fff; color:var(--ink)}
+  button.ctl.primary{background:var(--ink); color:#fff}
+  button.ctl.primary:hover{background:#000}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto}
+  button:focus-visible{outline:2px solid var(--calc); outline-offset:2px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr; gap:16px}
+    .chips{grid-template-columns:1fr 1fr}
+    .wrap{padding:16px 16px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+    .draw{stroke-dashoffset:0}
+  }
+
+  .lay{opacity:0; transition:opacity .55s ease}
+  .lay.on{opacity:1}
+  .lay.dim{opacity:.18}
+  .draw{stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+  .lay.on .draw,.lay.dim .draw{stroke-dashoffset:0}
+  .refs{margin-top:10px; font-size:12px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .refs button{font-family:var(--mono); font-size:11.5px; border:1px solid var(--hair); background:#fff; color:var(--ink); padding:1px 7px; cursor:pointer}
+  .refs button:hover{border-color:var(--ink)}
+  .exam{border:1px solid var(--hair); border-left:3px solid var(--h1); background:#F3FAF7; padding:9px 12px; font-size:13.6px; line-height:1.5; margin-top:12px}
+  .exam .rl{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--h1); margin-bottom:3px}
+  .side .note{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.45}
+  button.ctl.fu{margin-left:6px}
+  #fuentes{position:fixed; inset:0; background:rgba(22,40,63,.38); display:none; z-index:10}
+  #fuentes.open{display:block}
+  #fuentes .panel{position:absolute; right:0; top:0; bottom:0; width:min(620px,100%); background:#fff; overflow:auto; padding:20px 22px 30px; box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  #fuentes h2{font-family:var(--serif); font-size:22px; margin:0 0 4px}
+  #fuentes .sub{font-size:12.5px; color:var(--muted); margin:0 0 14px}
+  .card-f{border-top:1px solid var(--hair); padding:10px 0}
+  .card-f.hl{background:#FFF8E6}
+  .card-f .n{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card-f .nm{font-weight:600; font-size:13.5px; margin:2px 0 4px}
+  .card-f blockquote{margin:0; font-family:var(--serif); font-size:14px; line-height:1.5; color:#2A3B52}
+  .card-f a{font-size:12px; color:var(--h0); word-break:break-all}
+  .card-f.calc blockquote{font-family:var(--sans); font-size:13.4px}
+  #fuentes .x{position:sticky; top:0; float:right; border:1px solid var(--ink); background:#fff; padding:4px 10px; cursor:pointer}
+  .ok{fill:#0E7C66} .ko{fill:#C0392B}
+  @media (max-width:820px){ .hint{display:none} }
+
+  body{display:block}
+  .wrap{gap:18px; padding-bottom:30px}
+  h1{max-width:none}
+  .lead{font-size:15.2px; line-height:1.55; max-width:80ch; margin:0}
+  .lead p{margin:0 0 8px}
+  svg{max-height:none}
+  .card{overflow-x:auto}
+  .chips{grid-template-columns:repeat(6,1fr)}
+  .stages{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .stage{background:var(--card); border:1px solid var(--hair); border-top:4px solid var(--sc); padding:14px 18px 14px}
+  .stage h2{font-family:var(--serif); font-weight:600; font-size:21px; margin:4px 0 8px; color:var(--sc)}
+  .stage .prose{font-size:14.6px; max-width:none}
+  .prose ul{margin:4px 0 9px; padding-left:18px} .prose li{margin-bottom:4px}
+  .top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .note{font-size:12.5px; color:var(--muted)}
+  @media (max-width:820px){
+    .stages{grid-template-columns:1fr}
+    .chips{grid-template-columns:1fr 1fr}
+    svg{min-width:760px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="eyebrow">Tema 14 · ETGOA · Anexo de repaso</span><button class="ctl fu" id="btnfu" type="button">Fuentes (22)</button></div>
+<h1>El camino de un medicamento veterinario en investigación</h1>
+<div class="lead"><p>El medicamento veterinario en investigación pasa por tres regímenes sucesivos. Primero, el <b>desarrollo no clínico</b>, sin calificación del medicamento. Después, la <b>investigación clínica</b> del Real Decreto 1157/2021, con la calificación y el ensayo clínico. Por último, el <b>medicamento autorizado</b>, con la autorización de comercialización y los estudios posautorización.</p><p>El Reglamento (UE) 2019/6 traza la línea que lo ordena todo: el ensayo clínico es el estudio en <b>condiciones de campo</b>, y el preclínico, cualquier otro estudio de seguridad o eficacia.</p></div>
+<div class="card">
+<svg aria-label="Camino del medicamento veterinario en investigación en seis etapas" id="plot" role="img" viewbox="0 0 1135 340">
+<defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#65788F"></path></marker></defs>
+<rect fill="#2E7D32" height="26" opacity=".12" width="351" x="20" y="30"></rect><text class="tick" style="fill:#2E7D32;font-weight:700;letter-spacing:.08em" text-anchor="middle" x="195.5" y="47.5">DESARROLLO NO CLÍNICO · SIN CALIFICACIÓN</text>
+<rect fill="#1F4E9A" height="26" opacity=".12" width="351" x="392" y="30"></rect><text class="tick" style="fill:#1F4E9A;font-weight:700;letter-spacing:.08em" text-anchor="middle" x="567.5" y="47.5">INVESTIGACIÓN CLÍNICA · RD 1157/2021</text>
+<rect fill="#A23B2A" height="26" opacity=".12" width="351" x="764" y="30"></rect><text class="tick" style="fill:#A23B2A;font-weight:700;letter-spacing:.08em" text-anchor="middle" x="939.5" y="47.5">MEDICAMENTO AUTORIZADO</text>
+<line marker-end="url(#ah)" stroke="#65788F" stroke-width="1.6" x1="187" x2="202" y1="167.0" y2="167.0"></line>
+<line marker-end="url(#ah)" stroke="#65788F" stroke-width="1.6" x1="373" x2="388" y1="167.0" y2="167.0"></line>
+<line marker-end="url(#ah)" stroke="#65788F" stroke-width="1.6" x1="559" x2="574" y1="167.0" y2="167.0"></line>
+<line marker-end="url(#ah)" stroke="#65788F" stroke-width="1.6" x1="745" x2="760" y1="167.0" y2="167.0"></line>
+<line marker-end="url(#ah)" stroke="#65788F" stroke-width="1.6" x1="931" x2="946" y1="167.0" y2="167.0"></line>
+<g class="lay on" id="L1">
+<rect fill="#fff" height="178" stroke="#2E7D32" stroke-width="1.6" width="165" x="20" y="78"></rect><rect fill="#2E7D32" height="5" width="165" x="20" y="78"></rect>
+<circle cx="40" cy="106" fill="#2E7D32" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="40" y="110.5">1</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#2E7D32" x="32" y="142">Calidad del</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#2E7D32" x="32" y="161">producto</text>
+<text class="cap" x="32" y="190">Desarrollo</text><text class="cap" x="32" y="206">farmacéutico</text>
+<line stroke="#CBD5E0" x1="32" x2="173" y1="222" y2="222"></line><text class="brk" style="fill:#2E7D32" x="32" y="242">Sin autorización</text>
+</g>
+<g class="lay on" id="L2">
+<rect fill="#fff" height="178" stroke="#2E7D32" stroke-width="1.6" width="165" x="206" y="78"></rect><rect fill="#2E7D32" height="5" width="165" x="206" y="78"></rect>
+<circle cx="226" cy="106" fill="#2E7D32" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="226" y="110.5">2</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#2E7D32" x="218" y="142">Estudios</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#2E7D32" x="218" y="161">preclínicos</text>
+<text class="cap" x="218" y="190">Laboratorio o</text><text class="cap" x="218" y="206">granja experimental</text>
+<line stroke="#CBD5E0" x1="218" x2="359" y1="222" y2="222"></line><text class="brk" style="fill:#2E7D32" x="218" y="242">Con animales: CCAA</text>
+</g>
+<g class="lay on" id="L3">
+<rect fill="#fff" height="178" stroke="#1F4E9A" stroke-width="1.6" width="165" x="392" y="78"></rect><rect fill="#1F4E9A" height="5" width="165" x="392" y="78"></rect>
+<circle cx="412" cy="106" fill="#1F4E9A" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="412" y="110.5">3</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#1F4E9A" x="404" y="142">Calificación</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#1F4E9A" x="404" y="161">del medicamento</text>
+<text class="cap" x="404" y="190">Solo si es</text><text class="cap" x="404" y="206">novedoso</text>
+<line stroke="#CBD5E0" x1="404" x2="545" y1="222" y2="222"></line><text class="brk" style="fill:#1F4E9A" x="404" y="242">AEMPS · 3 años</text>
+</g>
+<g class="lay on" id="L4">
+<rect fill="#fff" height="178" stroke="#1F4E9A" stroke-width="1.6" width="165" x="578" y="78"></rect><rect fill="#1F4E9A" height="5" width="165" x="578" y="78"></rect>
+<circle cx="598" cy="106" fill="#1F4E9A" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="598" y="110.5">4</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#1F4E9A" x="590" y="142">Ensayo</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#1F4E9A" x="590" y="161">clínico</text>
+<text class="cap" x="590" y="190">Campo: explotación</text><text class="cap" x="590" y="206">o clínica</text>
+<line stroke="#CBD5E0" x1="590" x2="731" y1="222" y2="222"></line><text class="brk" style="fill:#1F4E9A" x="590" y="242">AEMPS · 60 días</text>
+</g>
+<g class="lay on" id="L5">
+<rect fill="#fff" height="178" stroke="#A23B2A" stroke-width="1.6" width="165" x="764" y="78"></rect><rect fill="#A23B2A" height="5" width="165" x="764" y="78"></rect>
+<circle cx="784" cy="106" fill="#A23B2A" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="784" y="110.5">5</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#A23B2A" x="776" y="142">Autorización de</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#A23B2A" x="776" y="161">comercialización</text>
+<text class="cap" x="776" y="190">Expediente con</text><text class="cap" x="776" y="206">los datos 1, 2 y 4</text>
+<line stroke="#CBD5E0" x1="776" x2="917" y1="222" y2="222"></line><text class="brk" style="fill:#A23B2A" x="776" y="242">Comisión o AEMPS</text>
+</g>
+<g class="lay on" id="L6">
+<rect fill="#fff" height="178" stroke="#A23B2A" stroke-width="1.6" width="165" x="950" y="78"></rect><rect fill="#A23B2A" height="5" width="165" x="950" y="78"></rect>
+<circle cx="970" cy="106" fill="#A23B2A" r="12"></circle><text class="num" style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle" x="970" y="110.5">6</text>
+<text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#A23B2A" x="962" y="142">Estudio</text><text style="font-family:var(--serif);font-size:16px;font-weight:600;fill:#A23B2A" x="962" y="161">posautorización</text>
+<text class="cap" x="962" y="190">Condiciones</text><text class="cap" x="962" y="206">autorizadas</text>
+<line stroke="#CBD5E0" x1="962" x2="1103" y1="222" y2="222"></line><text class="brk" style="fill:#A23B2A" x="962" y="242">AEMPS</text>
+</g>
+<g class="lay on" id="Lcampo">
+<path class="draw" d="M20 276 v8 H371 v-8" fill="none" stroke="#2E7D32" stroke-width="1.6"></path>
+<text class="cap" style="fill:#2E7D32" text-anchor="middle" x="195.5" y="304">laboratorio · animalario · granja experimental</text>
+<path class="draw" d="M578 276 v8 H743 v-8" fill="none" stroke="#1F4E9A" stroke-width="1.6"></path>
+<text class="cap" style="fill:#1F4E9A" text-anchor="middle" x="660.5" y="304">condiciones de campo</text>
+<line stroke="#C0392B" stroke-dasharray="5 4" stroke-width="1.6" x1="474.5" x2="474.5" y1="266" y2="330"></line>
+<text class="brk" style="fill:#C0392B" x="481.5" y="326">frontera preclínico | clínico</text>
+</g></svg>
+</div>
+<div class="chips"><div class="chip on" data-kind="dato"><span class="k">1 · Calidad</span><span class="v">sin autorización</span></div><div class="chip on" data-kind="dato"><span class="k">2 · Preclínico</span><span class="v">comunidad autónoma</span></div><div class="chip on" data-kind="dato"><span class="k">3 · Calificación</span><span class="v">AEMPS · 3 años</span></div><div class="chip on" data-kind="dato"><span class="k">4 · Ensayo clínico</span><span class="v">AEMPS · 60 días</span></div><div class="chip on" data-kind="dato"><span class="k">5 · Comercialización</span><span class="v">Comisión o AEMPS</span></div><div class="chip on" data-kind="dato"><span class="k">6 · Posautorización</span><span class="v">AEMPS</span></div></div>
+<div class="stages">
+<section class="stage" style="--sc:#2E7D32"><span class="eyebrow">Etapa 1</span><h2>Calidad del producto</h2><div class="prose"><p>Composición, método de fabricación, controles y estabilidad. Es <b>desarrollo farmacéutico</b> y se documenta en la parte de calidad del expediente.</p><p>No es un estudio preclínico: el Reglamento reserva ese nombre a los estudios que investigan la seguridad o la eficacia. No requiere autorización previa.</p></div><div class="refs">Fuentes: <button data-n="1" type="button">1</button></div></section>
+<section class="stage" style="--sc:#2E7D32"><span class="eyebrow">Etapa 2</span><h2>Estudios preclínicos</h2><div class="prose"><p>Estudios farmacológicos, toxicológicos, de residuos y de seguridad y eficacia, in vitro o en animales, en el <b>laboratorio</b> (animalario incluido) o en una <b>granja experimental</b>.</p><ul><li><b>Buenas prácticas de laboratorio:</b> las exige el anexo II del Reglamento a los estudios farmacológicos, toxicológicos, de residuos y preclínicos de seguridad.</li><li><b>Con animales:</b> se realizan como proyecto del Real Decreto 53/2013, con informe del comité de ética, evaluación del órgano habilitado y autorización de la comunidad autónoma.</li><li><b>Sin animales:</b> el estudio in vitro es preclínico, pero queda fuera del Real Decreto 53/2013.</li></ul></div><div class="refs">Fuentes: <button data-n="2" type="button">2</button><button data-n="3" type="button">3</button><button data-n="4" type="button">4</button><button data-n="5" type="button">5</button><button data-n="6" type="button">6</button></div></section>
+<section class="stage" style="--sc:#2E7D32"><span class="eyebrow">Trampa · etapas 2 y 4</span><h2>Laboratorio y preclínico no se oponen</h2><div class="prose"><p>La frontera con el ensayo clínico no es el laboratorio sino el <b>campo</b>: la explotación comercial o la clínica veterinaria. Un estudio en el animalario y otro en una granja experimental son igual de preclínicos.</p><p>La granja experimental conserva esa condición si cumple dos requisitos: medidas de contención biológica y de protección del medio ambiente, y animales no destinados al consumo humano. Si falta alguno, la AEMPS puede considerar el estudio ensayo clínico.</p><div class="exam"><span class="rl">En el examen</span>Tema 14, apartados 1.1, 1.2 y 3.3 del modelo.</div></div><div class="refs">Fuentes: <button data-n="1" type="button">1</button><button data-n="4" type="button">4</button><button data-n="7" type="button">7</button><button data-n="8" type="button">8</button></div></section>
+<section class="stage" style="--sc:#1F4E9A"><span class="eyebrow">Etapa 3</span><h2>Calificación del medicamento</h2><div class="prose"><p>La AEMPS califica el producto antes de ensayarlo en el campo. Basta uno de estos supuestos:</p><ul><li><b>Principio activo nuevo:</b> no registrado en medicamentos veterinarios en España.</li><li><b>Uso sustancialmente distinto:</b> nueva especie, indicación o vía.</li><li><b>Nueva terapia:</b> si la AEMPS lo establece.</li></ul><p>Se aporta un resumen de los datos de las etapas 1 y 2 y el plan de investigación clínica. La calificación vale 3 años, en biológicos con informe vinculante del Ministerio de Agricultura, y un ensayo del plan debe iniciarse en 1 año.</p></div><div class="refs">Fuentes: <button data-n="9" type="button">9</button><button data-n="10" type="button">10</button><button data-n="11" type="button">11</button><button data-n="12" type="button">12</button></div></section>
+<section class="stage" style="--sc:#1F4E9A"><span class="eyebrow">Etapa 4</span><h2>Ensayo clínico</h2><div class="prose"><p>Es el estudio en la especie de destino y en <b>condiciones de campo</b>. La AEMPS lo autoriza uno a uno, con medicamento calificado o sin calificar, decide en 60 días según el Reglamento e informa a las comunidades autónomas. Se realiza con las buenas prácticas clínicas de la directriz VICH GL9.</p><p>Dos garantías propias de la veterinaria: la etiqueta «uso exclusivo en ensayos clínicos veterinarios» y que los animales productores de alimentos y sus productos no entren en la cadena alimentaria sin un tiempo de espera adecuado.</p></div><div class="refs">Fuentes: <button data-n="13" type="button">13</button><button data-n="14" type="button">14</button><button data-n="15" type="button">15</button><button data-n="16" type="button">16</button><button data-n="17" type="button">17</button></div></section>
+<section class="stage" style="--sc:#A23B2A"><span class="eyebrow">Etapa 5</span><h2>Autorización de comercialización</h2><div class="prose"><p>Los datos de calidad, preclínicos y clínicos forman el expediente. El procedimiento decide quién autoriza:</p><ul><li><b>Centralizado:</b> la Agencia Europea de Medicamentos emite un dictamen y la Comisión decide.</li><li><b>Nacional, descentralizado y reconocimiento mutuo:</b> la autoridad competente, en España la AEMPS.</li></ul><p>El solicitante ha de estar establecido en la Unión.</p></div><div class="refs">Fuentes: <button data-n="18" type="button">18</button><button data-n="19" type="button">19</button></div></section>
+<section class="stage" style="--sc:#A23B2A"><span class="eyebrow">Etapa 6</span><h2>Estudio posautorización</h2><div class="prose"><p>Completa datos de seguridad o eficacia con el medicamento autorizado y en las condiciones de su ficha técnica; nunca para promover la prescripción.</p><ul><li><b>Autorización previa:</b> si responde a una condición de la autorización, a una exigencia de la autoridad o al plan de gestión de riesgos.</li><li><b>Notificación:</b> en los demás casos, con copia del protocolo.</li></ul><p>Si se aparta de la ficha técnica, se asimila a ensayo clínico.</p></div><div class="refs">Fuentes: <button data-n="20" type="button">20</button><button data-n="21" type="button">21</button><button data-n="22" type="button">22</button></div></section>
+</div>
+<p class="note">Material de repaso, no se escribe a mano en el ejercicio. El contenido citable está en el modelo y en su trazabilidad; cada número abre la cita literal.</p>
+</div>
+<div aria-label="Fuentes" id="fuentes" role="dialog"><div class="panel">
+<button class="x" type="button">Cerrar ✕</button>
+<h2>Fuentes de esta ficha</h2>
+<p class="sub">Cita literal de la biblioteca local; las mismas tarjetas que la trazabilidad del tema 14.</p>
+<div class="card-f" id="fu1"><span class="n">1</span><div class="nm">Reglamento (UE) 2019/6 — art. 4, definiciones 17 y 18</div><blockquote>««ensayo clínico» : estudio cuyo objetivo es examinar, en condiciones de campo, la seguridad o la eficacia de un medicamento veterinario en condiciones normales de cría de animales o como parte de prácticas veterinarias normales con el fin de obtener una autorización de comercialización o una modificación de esta; […] «estudio preclínico» : estudio no cubierto por la definición de ensayo clínico cuyo objetivo es investigar la seguridad o la eficacia de un medicamento veterinario con el fin de obtener una autorización de comercialización o una modificación de esta;»</blockquote><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128</a></div><div class="card-f" id="fu2"><span class="n">2</span><div class="nm">Reglamento (UE) 2019/6 — anexo II, puntos I.1.6 y I.1.7, buenas prácticas de laboratorio y experimentación animal</div><blockquote>«I.1.6. Se llevarán a cabo estudios farmacológicos, toxicológicos, de residuos y preclínicos de seguridad de conformidad con las disposiciones sobre buenas prácticas de laboratorio establecidas en las Directivas 2004/10/CE y 2004/9/CE del Parlamento Europeo y del Consejo. I.1.7. Todos los experimentos con animales deberán llevarse a cabo teniendo en consideración los principios establecidos en la Directiva 2010/63/UE, independientemente del lugar donde se efectúen.»</blockquote><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128</a></div><div class="card-f" id="fu3"><span class="n">3</span><div class="nm">MAPA — Guía de evaluación y autorización de Estudios en Animales (24/11/2023) — apdos. B y B.3, estudios preclínicos</div><blockquote>«realicen en condiciones de laboratorio, aunque están incluidos en el ámbito de aplicación de la reglamentación de medicamentos veterinarios (Reglamento UE 2019/6), también lo están en el RD 53/2013 […] Los mismos se realizan en animales en condiciones ‘no de campo’ (animalario o granja experimental)»</blockquote><a href="https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf" rel="noopener" target="_blank">https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf</a></div><div class="card-f" id="fu4"><span class="n">4</span><div class="nm">MAPA — Guía de evaluación y autorización de Estudios en Animales (24/11/2023) — apdo. B.3 y tabla 4, estudios preclínicos</div><blockquote>«Los estudios preclínicos están definidos e incluidos en el Reglamento UE 2019/6. Sin embargo, la realización de los Estudios Preclínicos con medicamentos veterinarios en investigación está regulada y es autorizada de acuerdo al RD 53/2013. […] se realizan en animales en los Centros Usuarios (laboratorios y/o granjas experimentales) y están regulados por el RD 53/2013.»</blockquote><a href="https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf" rel="noopener" target="_blank">https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf</a></div><div class="card-f" id="fu5"><span class="n">5</span><div class="nm">MAPA — Guía de evaluación y autorización de Estudios en Animales (24/11/2023) — apdo. C.2, proyectos (RD 53/2013)</div><blockquote>«Estos Estudios en Animales deben ser autorizados previamente a su realización por las autoridades competentes de las Comunidades Autónomas.»</blockquote><a href="https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf" rel="noopener" target="_blank">https://www.mapa.gob.es/es/ganaderia/temas/produccion-y-mercados-ganaderos/guiadeestudiosenanimalesvs24nov23_tcm30-674263.pdf</a></div><div class="card-f" id="fu6"><span class="n">6</span><div class="nm">Real Decreto 53/2013 — arts. 33.1 y 36.1, solicitud de autorización y resumen no técnico</div><blockquote>«1. Para la comunicación y solicitud de autorización de un proyecto el usuario o la persona responsable del proyecto debe presentar al órgano competente la propuesta del proyecto, acompañada del informe del comité ético, de copia de la solicitud de evaluación del proyecto, y al menos la información correspondiente de entre la que se relaciona en el anexo X, y en el caso de los proyectos de tipo II y III, del resumen no técnico previsto en el artículo 36 del presente real decreto. […] Dichos resúmenes, que serán presentados por los responsables de los proyectos, serán anónimos y, por ello, no contendrán denominaciones de usuarios, nombres de personas, ni ningún otro dato de carácter personal.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337</a></div><div class="card-f" id="fu7"><span class="n">7</span><div class="nm">Real Decreto 1157/2021 — art. 68.3, granjas experimentales</div><blockquote>«3. Quedan excluidos de la consideración de ensayo clínico los ensayos realizados en granjas experimentales definidas en el punto 2.3 de anexo III del Real Decreto 479/2004, de 26 de marzo , por el que se establece y regula el Registro general de explotaciones ganaderas, siendo considerados como estudios preclínicos siempre que se hayan previsto medidas de contención biológica y de protección del medio ambiente, y siempre que el destino de estos animales no sea la producción de alimentos para consumo humano.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu8"><span class="n">8</span><div class="nm">AEMPS — Preguntas y respuestas sobre MIV, ECV y EPA veterinarios (18/01/2023) — plan de investigación clínica y granjas experimentales</div><blockquote>«Se deberá tener en cuenta que, si van a ser realizados en España, cada uno de estos ensayos tendrá que ser previamente autorizado por la AEMPS. […] Si estos ensayos de granjas experimentales no cumplen lo anteriormente indicado, podrían llegar a considerarse por AEMPS como ECV.»</blockquote><a href="https://www.aemps.gob.es/medicamentos-veterinarios/investigacionclinica_medicamentos_vet/documento-de-preguntas-y-respuestas-sobre-medicamentos-veterinarios-en-fase-de-investigacion-clinica-miv-ensayos-clinicosecv-y-estudios-posautorizacion-epa-veterinarios/" rel="noopener" target="_blank">https://www.aemps.gob.es/medicamentos-veterinarios/investigacionclinica_medicamentos_vet/documento-de-preguntas-y-respuestas-sobre-medicamentos-veterinarios-en-fase-de-investigacion-clinica-miv-ensayos-clinicosecv-y-estudios-posautorizacion-epa-veterinarios/</a></div><div class="card-f" id="fu9"><span class="n">9</span><div class="nm">Real Decreto 1157/2021 — art. 62.1, calificación</div><blockquote>«1. Se calificará como medicamento en fase de investigación clínica veterinaria aquel destinado a la investigación y el desarrollo cuando: a) Los principios activos químicos o biológicos de su composición no estén incluidos como principios activos en medicamentos veterinarios registrados en España. b) Las características solicitadas lo diferencien sustancialmente de los medicamentos autorizados hasta el momento. c) Así lo establezca excepcionalmente la Agencia Española de Medicamentos y Productos Sanitarios respecto de los medicamentos considerados nuevas terapias.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu10"><span class="n">10</span><div class="nm">Real Decreto 1157/2021 — art. 64.8, validez de la calificación</div><blockquote>«8. La validez de la calificación de un medicamento en fase de investigación clínica veterinaria será de tres años, salvo que en la resolución se indique otra menor, y sin perjuicio de su posterior renovación, conforme lo previsto en el artículo 65.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu11"><span class="n">11</span><div class="nm">Real Decreto 1157/2021 — art. 64.9, medicamentos biológicos</div><blockquote>«9. En el caso particular de los biológicos, tras la recepción de la solicitud, se dará traslado de la misma al Ministerio de Agricultura, Pesca y Alimentación, quien dentro del plazo de 15 días emitirá informe motivado, que tendrá carácter vinculante.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu12"><span class="n">12</span><div class="nm">Real Decreto 1157/2021 — art. 74, obligaciones del promotor, monitor e investigador</div><blockquote>«1. El promotor está obligado a: a) Cumplir la normativa vigente en materia de buenas prácticas clínicas. b) Iniciar, dentro del plazo de un año a partir de la fecha de autorización del medicamento como medicamento en fase de investigación clínica, al menos uno de los ensayos clínicos previstos en el plan de investigación. c) Guardar toda la documentación original correspondiente al ensayo clínico al menos los cinco años posteriores a su realización y/o de la autorización del medicamento en su caso. d) En el caso de medicamentos veterinarios autorizados o registrados, comunicar toda sospecha de acontecimiento adverso grave inmediatamente, y en todo caso en un plazo máximo de quince días, a la Agencia Española del Medicamento y Productos Sanitarios. 2. El monitor y el investigador están obligados a cumplir la normativa vigente en materia de buenas prácticas clínicas.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu13"><span class="n">13</span><div class="nm">Reglamento (UE) 2019/6 — art. 9, ensayos clínicos</div><blockquote>«La solicitud de aprobación de un ensayo clínico se enviará, de conformidad con el Derecho nacional aplicable, a la autoridad competente del Estado miembro en el que vaya a realizarse el ensayo. […] La autoridad competente emitirá una decisión sobre la aprobación o el rechazo de un ensayo clínico en los sesenta días siguientes a la recepción de una solicitud válida. […] Los ensayos clínicos se efectuarán teniendo debidamente en cuenta las directrices internacionales de buenas prácticas clínicas de la Conferencia Internacional sobre Armonización de los Requisitos Técnicos para el registro de Medicamentos Veterinarios. […] Los datos procedentes de ensayos clínicos realizados fuera de la Unión podrán ser tomados en consideración al evaluar una solicitud de autorización de comercialización únicamente si dichos ensayos han sido diseñados, aplicados y comunicados de conformidad con las directrices internacionales de buenas prácticas clínicas de la Conferencia Internacional sobre Armonización de los Requisitos Técnicos para el registro de Medicamentos Veterinarios.»</blockquote><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128</a></div><div class="card-f" id="fu14"><span class="n">14</span><div class="nm">Real Decreto 1157/2021 — art. 68.1 y 68.2, autorización del ensayo clínico</div><blockquote>«1. Estarán sometidos a autorización previa de la Agencia Española de Medicamentos y Productos Sanitarios todos los ensayos clínicos que se realicen en España con un medicamento calificado como medicamento en fase de investigación clínica veterinaria por la Agencia Española del Medicamentos y Productos Sanitarios o con un medicamento que no ha sido calificado como tal, pero se vaya a usar en el ámbito de un ensayo clínico. 2. Para solicitar la autorización de un ensayo clínico con un medicamento que requiera la calificación de medicamento en fase de investigación veterinaria, esta deberá solicitarse, al menos, al mismo tiempo que el ensayo clínico.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu15"><span class="n">15</span><div class="nm">Real Decreto 1157/2021 — art. 70, procedimiento de autorización y resolución del ensayo clínico</div><blockquote>«Artículo 70. Procedimiento de autorización y resolución de un ensayo clínico veterinario. 1. La Agencia Española de Medicamentos y Productos Sanitarios, en el plazo de 15 días desde la presentación de la solicitud, verificará que esta reúne los requisitos previstos y notificará al solicitante su admisión a trámite con indicación del procedimiento aplicable, así como del plazo para la notificación de la resolución. 2. En el caso de que la solicitud no reúna los requisitos establecidos, se requerirá al solicitante que subsane las deficiencias en el plazo máximo de 10 días, con indicación de que si no lo hiciera se archivará su solicitud, previa resolución que se dictará en los términos establecidos en el artículo 21 de la Ley 39/2015, de 1 de octubre . 3. El plazo máximo para la notificación de la resolución del procedimiento de autorización del ensayo clínico veterinario será de 60 días […] 5. La Agencia Española de Medicamentos y Productos Sanitarios comunicará la resolución al promotor o a la persona autorizada por él. Asimismo, se informará a la autoridad competente de las comunidades autónomas donde se desarrollen los ensayos clínicos. Se dará traslado de la resolución al promotor y a las Comunidades Autónomas implicadas. 6. En el caso particular de los biológicos, tras la recepción de la solicitud se dará traslado de la misma al Ministerio de Agricultura, Pesca y Alimentación quien dentro del plazo de 15 días emitirá informe motivado, que tendrá carácter vinculante.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu16"><span class="n">16</span><div class="nm">Real Decreto 1157/2021 — art. 71.1 y 71.2, condiciones de autorización y etiquetado</div><blockquote>«1. En la resolución de un ensayo clínico se fijarán el plazo y las condiciones para su realización, que se incluirán en la resolución del mismo, específicamente: a) Objetivo. b) Composición cualitativa y cuantitativa del medicamento, incluyendo las sustancias activas. c) Forma farmacéutica. d) Especies y categorías de animales de destino. e) Indicaciones. f) Vía o vías de administración. g) Pauta posológica. h) Tiempo de espera, aunque sea igual a cero, si se trata de ensayos en explotaciones de animales productores de alimentos, tal como se definen en el artículo 2, letra b), del Reglamento (CE) 470/2009 . 2. Se deberá garantizar la inequívoca identificación del medicamento como medicamento para uso exclusivo en el marco de un ensayo clínico. Para ello, en todos los casos, en el etiquetado deberá figurar de forma visible e indeleble la expresión «uso exclusivo en ensayos clínicos veterinarios» acompañado de su número de autorización correspondiente.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu17"><span class="n">17</span><div class="nm">Real Decreto 1157/2021 — art. 71.3, cadena alimentaria</div><blockquote>«3. La autorización de un ensayo clínico se concederá con la condición de que ni los animales productores de alimentos utilizados en los ensayos clínicos ni sus productos entren en la cadena alimentaria, a no ser que la autoridad competente haya establecido un tiempo de espera adecuado.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu18"><span class="n">18</span><div class="nm">Reglamento (UE) 2019/6 — art. 5.4, solicitante establecido en la Unión</div><blockquote>«Se concederá una autorización de comercialización de un medicamento veterinario únicamente a aquellos solicitantes que estén establecidos en la Unión.»</blockquote><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128</a></div><div class="card-f" id="fu19"><span class="n">19</span><div class="nm">Reglamento (UE) 2019/6 — arts. 44.1, 44.9 y 47.1, procedimientos centralizado y nacional</div><blockquote>«La Agencia evaluará la solicitud contemplada en el artículo 43. La Agencia preparará, como resultado de la evaluación, un dictamen […] 9. La Comisión, mediante actos de ejecución, adoptará una decisión por la que se conceda o deniegue una autorización de comercialización centralizada […] 1. El procedimiento para la concesión o la denegación de una autorización nacional de comercialización de un medicamento veterinario se completará dentro de un máximo de doscientos diez días a partir de la presentación de la solicitud válida.»</blockquote><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128" rel="noopener" target="_blank">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02019R0006-20220128</a></div><div class="card-f" id="fu20"><span class="n">20</span><div class="nm">Real Decreto 1157/2021 — art. 75.1 a 75.4, estudios posteriores a la autorización</div><blockquote>«1. Los estudios posteriores a la autorización deberán tener como finalidad la obtención de datos de un medicamento tras su autorización para completar datos de seguridad y/o eficacia. 2. No se planificarán, realizarán o financiarán estudios posteriores a la autorización con la finalidad de promover la prescripción de los medicamentos. 3. Se realizará siempre con un medicamento autorizado y en las condiciones descritas en el resumen de las características del medicamento objeto del estudio. 4. Se considerará estudios posteriores a la autorización asimilable a ensayo clínico aquel realizado en condiciones distintas a las descritas en el resumen de las características del medicamento objeto del estudio, en cuyo caso serán de aplicación los procedimientos establecidos en la sección 2.ª del capítulo IX, según corresponda.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu21"><span class="n">21</span><div class="nm">Real Decreto 1157/2021 — art. 75.5, estudios con autorización previa</div><blockquote>«5. Se consideran estudios posteriores a la autorización sometidos a autorización previa de la Agencia Española de Medicamentos y Productos Sanitarios los realizados para cumplir con una condición establecida en el momento de la autorización de comercialización de un medicamento, o bien en los casos en los que constituya una exigencia de la autoridad competente para aclarar cuestiones relativas a la seguridad y/o eficacia del medicamento, o formen parte del plan de gestión de riesgos que debe llevar a cabo el titular.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div><div class="card-f" id="fu22"><span class="n">22</span><div class="nm">Real Decreto 1157/2021 — art. 75.6 y 75.7, estudios notificados</div><blockquote>«6. El resto de los estudios posteriores a la autorización cuyo objetivo sea recabar información para el promotor no requerirán autorización, pero deberán ser notificados a la Agencia Española de Medicamentos y Productos Sanitarios, que procederá a su registro. 7. A efectos del registro, el promotor del estudio deberá remitir a la Agencia Española de Medicamentos y Productos Sanitarios una copia del protocolo del estudio.»</blockquote><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662" rel="noopener" target="_blank">https://www.boe.es/buscar/act.php?id=BOE-A-2021-21662</a></div>
+</div></div>
+<script>
+(function(){
+  var fu=document.getElementById("fuentes");
+  function abrir(n){ fu.classList.add("open");
+    [].forEach.call(document.querySelectorAll(".card-f"),function(c){c.classList.remove("hl");});
+    if(n){ var c=document.getElementById("fu"+n); if(c){ c.classList.add("hl"); c.scrollIntoView({block:"center"}); } } }
+  document.getElementById("btnfu").addEventListener("click",function(){abrir(0);});
+  [].forEach.call(document.querySelectorAll(".refs button"),function(b){ b.addEventListener("click",function(){abrir(+b.dataset.n);}); });
+  fu.addEventListener("click",function(e){ if(e.target===fu||e.target.classList.contains("x")) fu.classList.remove("open"); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") fu.classList.remove("open"); });
+})();
+</script>
+</body>
+</html>

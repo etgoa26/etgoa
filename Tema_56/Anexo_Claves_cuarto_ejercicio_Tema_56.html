@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tema 56 · Claves del cuarto ejercicio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --blue:#1565c0; --blue-d:#0d47a1; --teal:#00695c; --purple:#6a1b9a;
+  --amber:#8a6100; --rose:#ad1457; --green:#2e7d32; --slate:#3f525c;
+  --ink:#1a2230; --muted:#4f5a66; --line:#d9dee6; --bg:#f6f8fb; --card:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  margin:0;padding:0 16px 64px;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue-d);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{left:16px}
+a{color:var(--blue-d)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ffb300;outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto}
+header.top{padding:28px 0 14px;border-bottom:3px solid var(--blue)}
+header.top .kick{font-size:.78rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--slate)}
+header.top h1{font-size:1.65rem;margin:4px 0 8px;color:var(--blue-d);font-weight:800;letter-spacing:-.3px}
+header.top p{margin:4px 0;color:#33404f;max-width:860px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:18px 0}
+nav.toc h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);margin:0 0 6px}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+nav.toc li{margin:2px 0;break-inside:avoid}
+@media(max-width:720px){nav.toc ol{columns:1}}
+h2.sec{font-size:1.25rem;color:var(--blue-d);margin:38px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--blue);font-weight:800;scroll-margin-top:12px}
+h3{font-size:1.05rem;color:var(--ink);margin:0;font-weight:700}
+h4{font-size:.86rem;color:var(--slate);margin:12px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+p{margin:6px 0}
+.lead{font-size:1rem;color:#33404f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card h3{font-size:.98rem;margin-bottom:4px}
+.card.b{border-top:4px solid var(--blue)} .card.t{border-top:4px solid var(--teal)}
+.card.p{border-top:4px solid var(--purple)} .card.a{border-top:4px solid var(--amber)}
+.card.r{border-top:4px solid var(--rose)} .card.g{border-top:4px solid var(--green)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.88rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eaf1fb;color:var(--blue-d);font-weight:700;font-size:.82rem}
+caption{text-align:left;font-size:.82rem;color:var(--muted);padding:4px 0}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:.72rem;font-weight:700;color:#fff;margin:0 4px 0 0;vertical-align:middle;letter-spacing:.2px}
+.tag.ya{background:var(--rose)} .tag.alta{background:var(--blue-d)} .tag.media{background:var(--teal)} .tag.baja{background:#5f6b76}
+.tag.eje{background:var(--purple)}
+.hl{background:#e3f0fd;color:var(--blue-d);padding:0 4px;border-radius:3px;font-weight:600}
+.note{background:#fff8e6;border:1px solid #ecd9a6;border-left:4px solid var(--amber);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.92rem}
+.ok{background:#f1f8f2;border:1px solid #cfe5d2;border-left:4px solid var(--green);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.92rem}
+details.ficha{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;margin:12px 0;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+details.ficha[open]{border-left-color:var(--blue-d)}
+details.ficha>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+details.ficha>summary::-webkit-details-marker{display:none}
+details.ficha>summary::before{content:"▸";color:var(--blue-d);font-weight:800;margin-top:1px}
+details.ficha[open]>summary::before{content:"▾"}
+details.ficha>summary h3{flex:1 1 380px}
+.fbody{padding:0 18px 14px 34px}
+.fbody ul{margin:4px 0 8px;padding-left:20px} .fbody li{margin:3px 0}
+.preg{background:#f3f6fb;border-left:3px solid var(--slate);padding:7px 11px;margin:5px 0;border-radius:4px;font-style:italic}
+.trap{background:#fdeef3;border-left:3px solid var(--rose);padding:7px 11px;margin:8px 0;border-radius:4px;font-size:.92rem}
+.fund{font-size:.86rem;color:var(--slate);border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+.fund b{color:var(--ink)}
+.where{font-size:.86rem;color:var(--muted)}
+.caso{background:#eef2f8;border:1px solid #d3dbe8;border-left:5px solid var(--slate);border-radius:10px;padding:14px 18px;margin:12px 0}
+.caso .etit{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--slate)}
+details.resp{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+details.resp>summary{cursor:pointer;padding:10px 14px;font-weight:600}
+details.resp>div{padding:0 16px 12px 16px;border-top:1px dashed var(--line)}
+.oral{display:grid;grid-template-columns:1fr;gap:8px}
+.oral details{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.oral summary{cursor:pointer;padding:9px 14px;font-weight:600}
+.oral details>p{padding:0 16px 10px;margin:0}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btns a,.btns button{display:inline-block;background:var(--card);color:var(--blue-d);border:1.5px solid var(--blue);border-radius:18px;padding:5px 13px;font-size:.84rem;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+.btns a:hover,.btns button:hover{background:var(--blue);color:#fff}
+@media(max-width:720px){table{display:block;overflow-x:auto}details.ficha>summary h3{flex:1 1 100%}.fbody{padding:0 14px 14px 18px}}
+@media print{details{border:none}details>summary::before{content:""}nav.toc,.btns{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="wrap">
+<header class="top">
+<div class="kick">ETGOA · Tema 56 · Cuarto ejercicio</div>
+<h1>Claves del cuarto ejercicio: qué se puede preguntar del tema 56 y cómo</h1>
+<p>Medicamentos veterinarios biológicos (inmunológicos y no inmunológicos): directrices de calidad y aspectos específicos de seguridad y eficacia de los inmunológicos.</p>
+<p class="where">Página de estudio. Cruza los supuestos prácticos de 2022 a 2024 con el contenido del modelo y señala, para cada bloque, cómo puede formularse la pregunta y qué debe contener la respuesta. La probabilidad que se indica es una estimación del preparador, no un dato oficial.</p>
+<div class="btns">
+<a href="Tema_56_Modelo_Examen.pdf" rel="noopener" target="_blank">📄 Modelo de examen</a>
+<a href="Trazabilidad_Tema_56.html" rel="noopener" target="_blank">🔗 Trazabilidad</a>
+<a href="Informe_EJ1_EJ4_Tema_56.html" rel="noopener" target="_blank">🔍 Informe EJ1/EJ4</a>
+<a href="../Mapa_expediente/Mapa_expediente_CTD_veterinario.html" rel="noopener" target="_blank">🗂 Mapa del expediente</a>
+<button id="abrir" type="button">Desplegar todo</button>
+<button id="cerrar" type="button">Plegar todo</button>
+</div>
+</header>
+<nav aria-label="Índice de la página" class="toc">
+<h2>En esta página</h2>
+<ol>
+<li><a href="#formato">Cómo es el cuarto ejercicio</a></li>
+<li><a href="#historico">Lo que ya se ha preguntado</a></li>
+<li><a href="#puertas">Las cinco puertas de entrada del tema</a></li>
+<li><a href="#fichas">Fichas de lo preguntable</a></li>
+<li><a href="#simulacro">Supuesto de entrenamiento</a></li>
+<li><a href="#oral">Preguntas del tribunal tras la lectura</a></li>
+<li><a href="#cobertura">Comprobación del modelo</a></li>
+</ol>
+</nav>
+<main id="main">
+<h2 class="sec" id="formato">1 · Cómo es el cuarto ejercicio</h2>
+<div class="grid">
+<div class="card b">
+<h3>Convocatorias 2022 a 2024</h3>
+<p>Supuesto práctico por área. En Medicamentos Veterinarios, un enunciado con uno o dos productos ficticios y <span class="hl">10 preguntas de 2 puntos</span>, con la instrucción «conteste breve y razonadamente».</p>
+</div>
+<div class="card p">
+<h3>Convocatoria 2025</h3>
+<p>Especialidad fusionada «Garantías de calidad, seguridad, eficacia e información». Un <span class="hl">supuesto práctico único de 2 horas</span> sobre la segunda parte del programa, que se <b>lee en público</b>; después el tribunal puede preguntar durante <span class="hl">15 minutos</span>.</p>
+</div>
+<div class="card g">
+<h3>Qué se valora</h3>
+<p>De 0 a 20 puntos, con un mínimo de 10. Conocimientos, rigor analítico, sistemática, secuencia lógica y claridad de ideas «en orden a la elaboración de una propuesta razonada».</p>
+</div>
+</div>
+<div class="note"><b>Consecuencia práctica.</b> Con el formato de 2025 el biológico veterinario puede llegar como un bloque dentro de un caso mayor, junto a procedimientos, calidad o farmacovigilancia. Lo que puntúa es la secuencia: clasificar el producto, situarlo en el expediente, decidir la vía y la clase de solicitud y justificar los estudios. Cada respuesta cierra con la norma que la funda, nombrada sin artículo.</div>
+<h2 class="sec" id="historico">2 · Lo que ya se ha preguntado</h2>
+<table>
+<caption>Supuestos de Medicamentos Veterinarios. En negrita, las preguntas que caen en el tema 56; el resto se atribuye a su tema dueño.</caption>
+<thead><tr><th scope="col">Convocatoria</th><th scope="col">Producto</th><th scope="col">Preguntas del tema 56</th><th scope="col">Preguntas vecinas (tema dueño)</th></tr></thead>
+<tbody>
+<tr><td>2022A</td><td>FLOXPRIM, enrofloxacino inyectable</td><td>Ninguna: el principio activo es de síntesis</td><td>Procedimientos (23), clase de solicitud (22), calidad y punto de inyección, cascada (26), farmacovigilancia (60)</td></tr>
+<tr><td>2022</td><td>SYNTRAMINK D y SYNTRALEUTIN, vacunas</td><td><b>P2</b> clase de solicitud de un inmunológico · <b>P6</b> estudios para añadir una especie de destino</td><td>P1 procedimiento (23) · P3–P4 mercado limitado y circunstancias excepcionales (26) · P5 y P7 protección de datos (31) · P8 uso fuera de ficha (26) · P9–P10 farmacovigilancia (60)</td></tr>
+<tr><td>2023</td><td>FAGIVET, terapia de fagos intramamaria</td><td><b>P7</b> apartados del expediente según el tipo de medicamento</td><td>P6 procedimiento (23, 66) · P8 uso en ovino y tiempo de espera (26) · P9 falta de eficacia (60) · P10 nueva especie (23)</td></tr>
+<tr><td>2024</td><td>X-CELL, terapia celular para ligamentos de perro</td><td><b>P3</b> procedimiento según las características del producto · <b>P4</b> completar la tabla del expediente IIIa</td><td>P1–P2 ensayo clínico veterinario (14)</td></tr>
+</tbody>
+</table>
+<p class="where">Enunciados en PDF: <a href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2022/Resolucion_12122022_21413.htm" rel="noopener" target="_blank">2022</a> · <a href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2023/Resolucion_20122023_26362.htm" rel="noopener" target="_blank">2023</a> · <a href="https://www.sanidad.gob.es/servCiudadanos/oposicionesConcursos/ofertasEmpleo/personalFuncionario/2024/Resolucion_16122024_27092.htm" rel="noopener" target="_blank">2024</a>. Resoluciones razonadas en el <a href="Informe_EJ1_EJ4_Tema_56.html" rel="noopener" target="_blank">informe EJ1/EJ4</a>.</p>
+<h2 class="sec" id="puertas">3 · Las cinco puertas de entrada del tema</h2>
+<p class="lead">Los tres supuestos que tocan el tema lo hacen siempre desde el producto. Las mismas preguntas se repiten con productos distintos: vacuna, fagos, células.</p>
+<div class="grid">
+<div class="card r"><h3>① ¿Qué es y dónde va?</h3><p>Clasificar el producto y nombrar la sección del anexo II con sus apartados. <span class="tag ya">Preguntada 2023 y 2024</span></p></div>
+<div class="card r"><h3>② ¿Por qué procedimiento?</h3><p>Centralizado obligatorio por la naturaleza del producto o libre elección. <span class="tag ya">Preguntada 2022, 2023 y 2024</span></p></div>
+<div class="card r"><h3>③ ¿Con qué clase de solicitud?</h3><p>El genérico no cabe en un biológico; híbrida, consentimiento, bibliográfica, mercado limitado. <span class="tag ya">Preguntada 2022</span></p></div>
+<div class="card r"><h3>④ ¿Qué estudios pide una alegación?</h3><p>Especie nueva, pauta nueva, hembras gestantes: seguridad y eficacia por categoría. <span class="tag ya">Preguntada 2022</span></p></div>
+<div class="card b"><h3>⑤ ¿Qué falla en calidad y quién controla el lote?</h3><p>Origen de un problema, controles, títulos de liberación y control oficial de lotes. <span class="tag alta">No preguntada aún</span></p></div>
+</div>
+<h2 class="sec" id="fichas">4 · Fichas de lo preguntable</h2>
+<p class="lead">Cada ficha recoge cómo puede formularse la pregunta, qué debe contener una respuesta completa, la trampa habitual y dónde está en el modelo. Pulsa el título para desplegarla.</p>
+<details class="ficha" open="">
+<summary><h3>A. Clasificar el producto y nombrar su sección del expediente</h3><span class="tag ya">Ya preguntada</span><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Teniendo en cuenta el tipo de medicamento, enumere los apartados que comprenden las diferentes partes de su expediente (calidad, seguridad y eficacia).»</p>
+<p class="preg">«Indique qué información falta en la tabla del expediente en los huecos marcados.»</p>
+<p class="preg">«¿Se trata de un medicamento inmunológico? ¿Qué sección del anexo II le es aplicable?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Dos preguntas encadenadas.</b> Si el principio activo procede de una fuente biológica, es biológico. Si además busca una inmunidad activa o pasiva o diagnosticar el estado inmunitario, es inmunológico.</li>
+<li><b>La sección.</b> Biológico no inmunológico → <span class="hl">IIIa</span> (anticuerpo monoclonal, proteína recombinante, células, fagos). Inmunológico → <span class="hl">IIIb</span> (vacunas, inmunosueros, diagnóstico inmunitario).</li>
+<li><b>La nueva terapia.</b> No crea un expediente aparte: sigue la sección de su categoría y suma el apartado <span class="hl">V.1</span> con sus requisitos por tipo (terapia génica, celular, fagos, nanotecnología, ARN).</li>
+<li><b>La diferencia que más se pregunta.</b> Dónde y con qué se estudia la seguridad. En la sección II y en IIIa hay un apartado de toxicología (II.3A3, IIIa.3A3) con el <i>principio activo</i> en <i>animales de laboratorio</i>: dosis única, administración repetida, función reproductora, genotoxicidad, carcinogenicidad, orientados sobre todo a la seguridad del usuario. IIIb no tiene ese apartado: sus estudios de seguridad (IIIb.3B: una dosis, sobredosis, dosis repetida, reproducción…) se hacen con el <i>producto terminado</i> a la dosis recomendada en la <i>especie de destino</i>. Son también estudios de seguridad, pero de tolerancia de la vacuna en el animal, no de toxicidad intrínseca de una sustancia. IIIb añade además riesgo medioambiental (IIIb.3D) y organismos modificados genéticamente (IIIb.3E), y IIIa suma la caracterización con estructura e impurezas (IIIa.2A3).</li>
+<li><b>Residuos.</b> Bloque desarrollado en IIIa para especies productoras de alimentos; exención general en IIIb.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Las células madre y los fagos son biológicos <i>no inmunológicos</i>: vivo no significa inmunológico. Un suero hiperinmune sí es inmunológico, porque aporta inmunidad pasiva.</div>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios (definiciones de medicamento biológico e inmunológico) · anexo II en la redacción del Reglamento Delegado (UE) 2021/805, secciones IIIa, IIIb y V.</p>
+<p class="where">Modelo: §1.1, §1.2 (secciones y los tres bloques en que se separan), §2 (introducción) y la tabla del anexo. Mapa del expediente: secciones IIIa, IIIb y V.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>B. Elegir el procedimiento de autorización</h3><span class="tag ya">Ya preguntada</span><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«El laboratorio solo quiere presentar la solicitud en tres Estados miembros. ¿Podría hacerlo? ¿Qué procedimiento corresponde según las características del medicamento?»</p>
+<p class="preg">«¿Qué procedimiento debería escoger el titular para autorizar la vacuna en España, Italia y Portugal?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Centralizado obligatorio</b> si el producto se obtiene por ADN recombinante, por expresión controlada de genes o por hibridoma y anticuerpo monoclonal; si contiene un principio activo no autorizado como medicamento veterinario en la Unión; si contiene células o tejidos alogénicos obtenidos mediante ingeniería; o si es una nueva terapia. Los dos últimos supuestos no alcanzan a lo que consiste solo en componentes sanguíneos.</li>
+<li><b>Consecuencia.</b> La autorización centralizada vale en toda la Unión: limitar la comercialización a tres países es una decisión comercial, no una opción de procedimiento.</li>
+<li><b>Vacuna convencional.</b> Fuera de esos supuestos, procedimiento nacional, descentralizado (varios Estados a la vez y sin autorización previa) o de reconocimiento mutuo (ya autorizada en un Estado miembro). Puede optar al centralizado si no hay otra autorización del mismo medicamento en la Unión.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Una vacuna atenuada por deleción génica se ha obtenido por ADN recombinante: va al centralizado y además incorpora la documentación de organismos modificados genéticamente. Una vacuna clásica con antígeno ya autorizado, no.</div>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 sobre medicamentos veterinarios (ámbito del procedimiento centralizado y procedimientos nacional, descentralizado y de reconocimiento mutuo).</p>
+<p class="where">Modelo: §1.5 «Del producto a la solicitud». Desarrollo de los procedimientos: tema 23.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>C. Elegir la clase de solicitud</h3><span class="tag ya">Ya preguntada</span><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Explique bajo qué clase o clases de solicitud sería posible autorizar esta vacuna, teniendo en cuenta que se trata de un medicamento inmunológico, y razone por qué.»</p>
+<p class="preg">«¿Podría el laboratorio presentar un genérico de esta vacuna?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Genérico, no.</b> El planteamiento normal del genérico no se considera apropiado para los biológicos, incluidos los inmunológicos: se sigue un planteamiento <span class="hl">híbrido</span> con una revisión exhaustiva de comparabilidad de calidad, seguridad y eficacia.</li>
+<li><b>Completa.</b> Partes 1 a 4 de la sección IIIb.</li>
+<li><b>Consentimiento informado.</b> Composición, forma farmacéutica y proceso idénticos a los de una autorizada, con el consentimiento escrito de su titular: solo partes 1A y 1B.</li>
+<li><b>Datos bibliográficos.</b> Uso veterinario bien establecido: partes 1 y 2 completas y bibliografía en 3 y 4.</li>
+<li><b>Mercado limitado.</b> Partes 1 y 2 completas; pueden omitirse datos de seguridad o eficacia; la ficha técnica advierte de la evaluación limitada.</li>
+<li><b>Circunstancias excepcionales.</b> Por sanidad animal o salud pública: parte 1 con justificación; pueden faltar datos de las partes 2, 3 y 4, calidad incluida, y cabe exigir estudios posteriores.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Confundir mercado limitado y circunstancias excepcionales. El primero exige la calidad completa; el segundo admite omitir también datos de calidad.</div>
+<p class="fund"><b>Fundamento:</b> anexo II del Reglamento (UE) 2019/6 en la redacción del Reglamento Delegado (UE) 2021/805, sección IV (genéricos, híbridos, consentimiento informado, datos bibliográficos, mercados limitados y circunstancias excepcionales).</p>
+<p class="where">Modelo: §1.2 (planteamiento híbrido) y §1.5. Validez y renovación de mercados limitados y circunstancias excepcionales: tema 26.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>D. Ampliar alegaciones: especie, categoría o pauta nuevas</h3><span class="tag ya">Ya preguntada</span><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«El titular quiere añadir los hurones como especie de destino. ¿Sería necesario aportar todos los estudios de seguridad y eficacia?»</p>
+<p class="preg">«Se quiere recomendar la vacuna en cerdas gestantes» o «añadir una revacunación anual».</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Regla.</b> La seguridad y la eficacia se demuestran para cada categoría de especie de destino, por cada vía y modo y con la pauta propuesta. La calidad no cambia.</li>
+<li><b>Seguridad.</b> Una dosis con observación diaria de al menos 14 días; dosis repetida si la pauta lo prevé; sobredosis de normalmente diez dosis si es viva; función reproductora si se alega uso en gestantes.</li>
+<li><b>Eficacia.</b> Prueba de provocación con el título o la potencia mínimos; inicio y duración de la inmunidad para la nueva pauta; anticuerpos maternales si se vacunan animales jóvenes.</li>
+<li><b>Ajuste.</b> Para una especie menor caben requisitos reducidos (mercado limitado) y, en la Farmacopea, adaptar ensayos para un uso menor con la aprobación de la autoridad.</li>
+<li><b>Vía administrativa.</b> Modificación que exige evaluación (tema 23).</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Responder solo con el trámite. Lo que puntúa es justificar qué estudios hacen falta y por qué la calidad se mantiene.</div>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, partes 3 y 4 · Farmacopea Europea, monografía de vacunas para uso veterinario · Reglamento (UE) 2019/6 (modificaciones que exigen evaluación).</p>
+<p class="where">Modelo: §3.2 (cobertura de la etiqueta), §3.3 y §3.6.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>E. Estudios de seguridad de una vacuna, sobre todo si es viva</h3><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Indique qué estudios de seguridad en la especie de destino debe incluir el expediente de esta vacuna viva atenuada.»</p>
+<p class="preg">«¿Qué estudios específicos se exigen por tratarse de una cepa atenuada?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Lógica del peor caso.</b> La seguridad se ensaya con el título o la potencia máximos, y la sobredosis sirve de base al título máximo de liberación.</li>
+<li><b>Una dosis.</b> En cada categoría, incluidas la edad mínima y las gestantes, con observación diaria al menos 14 días y examen del punto de inyección.</li>
+<li><b>Sobredosis.</b> Solo si contiene microorganismos vivos: normalmente diez dosis por cada vía, en las categorías más sensibles.</li>
+<li><b>Dosis repetida, función reproductora, función inmunitaria e interacciones</b> cuando procedan.</li>
+<li><b>Los cinco ensayos de la atenuada.</b> Transmisión a no vacunados; distribución en el vacunado (heces, orina, leche, huevos, secreciones); aumento de la virulencia por pases seriados en cinco grupos; propiedades biológicas; recombinación con cepas silvestres.</li>
+<li><b>Cierre.</b> Seguridad para el usuario; riesgo medioambiental en dos fases, con el riesgo zoonótico de la atenuada y la línea germinal de las vacunas de ADN; residuos, normalmente sin estudio.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Exigir sobredosis a una vacuna inactivada, o tratar la transmisión de la cepa como dato de calidad: es seguridad.</div>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 3 · Farmacopea Europea, evaluación de la seguridad de vacunas e inmunosueros veterinarios · VICH GL44.</p>
+<p class="where">Modelo: §3.1 a §3.5.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>F. Demostración de la eficacia</h3><span class="tag alta">Probabilidad alta</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«¿Cómo debe demostrarse la eficacia de la vacuna? ¿Es imprescindible un ensayo de campo?»</p>
+<p class="preg">«La vacuna se administrará a lechones de tres semanas. ¿Qué aspecto específico de eficacia habría que estudiar?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Laboratorio primero.</b> Prueba de provocación en la especie de destino, con cepa de desafío pertinente y en condiciones que reflejen la infección natural.</li>
+<li><b>Diseño.</b> Grupo testigo no vacunado, salvo razones de bienestar animal; parámetro primario fijado antes; cepas elegidas con datos epizoóticos.</li>
+<li><b>Lote.</b> Título o potencia mínimos (en las demás, el contenido mínimo previsto al final de la validez).</li>
+<li><b>Alegaciones.</b> Inicio y duración de la inmunidad; anticuerpos maternales; cada componente de una multivalente; efecto de recuerdo en un programa; vacunas marcadoras.</li>
+<li><b>Campo.</b> Confirma lo del laboratorio. Dos excepciones: si el laboratorio confirma plenamente las alegaciones, no hace falta campo; si el laboratorio no puede demostrar la eficacia, cabe solo campo.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Usar el lote de título máximo para la eficacia. La eficacia se prueba en el mínimo; la seguridad, en el máximo.</div>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 4 · Farmacopea Europea, evaluación de la eficacia de vacunas e inmunosueros veterinarios.</p>
+<p class="where">Modelo: §3.1 y §3.6.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>G. Un problema de calidad: qué pudo originarlo y qué controles lo detectan</h3><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Se han detectado abscesos en el punto de inyección. Describa qué aspectos relacionados con la calidad podrían haberlos originado y qué medidas adoptaría como titular.»</p>
+<p class="preg">«Un lote de la vacuna inactivada ha producido signos de la enfermedad en los animales vacunados.»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Composición.</b> Cantidad y naturaleza del adyuvante, que se verifica en cada lote; conservante fuera de su límite superior o inferior; otros componentes capaces de reacción adversa, con límite superior.</li>
+<li><b>Esterilidad y pureza.</b> Contaminación o agentes extraños en el lote o en los materiales de partida.</li>
+<li><b>Inactivación.</b> Inactivación incompleta: se comprueba en cada ciclo de producción, y el tiempo necesario no supera el 67 % de la duración del proceso.</li>
+<li><b>Cepa.</b> En vivas, reversión de la atenuación o pases por encima del límite desde el lote de siembra maestro.</li>
+<li><b>Medidas.</b> Investigar el lote con las muestras que el titular conserva, valorar la retirada y la modificación del expediente, y notificar como farmacovigilancia (tema 60).</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Contestar solo con farmacovigilancia. La pregunta pide causas de calidad y la respuesta debe recorrer los controles del expediente.</div>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 2 · Farmacopea Europea, monografía de vacunas para uso veterinario.</p>
+<p class="where">Modelo: §2.2 a §2.5.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>H. Composición, títulos de liberación, constancia y estabilidad</h3><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«¿Cómo se expresa la composición cuantitativa de la vacuna y qué significan sus valores mínimo y máximo?»</p>
+<p class="preg">«¿Qué datos de estabilidad debe aportar el solicitante para una vacuna liofilizada multidosis?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Unidades.</b> Vivas: título vírico o recuento de bacterias vivas por dosis. Inactivadas: contenido de antígeno, masa o unidades de actividad biológica, y potencia en unidades internacionales cuando existen.</li>
+<li><b>Mínimo y máximo.</b> El mínimo da resultados satisfactorios en potencia y eficacia; el máximo es el aceptable en seguridad y en la viva fija el título máximo de cada lote en la liberación.</li>
+<li><b>Sobredosificación.</b> Se justifica en el desarrollo farmacéutico para garantizar el mínimo al final de la validez.</li>
+<li><b>Tres lotes consecutivos.</b> Para validar el proceso y para demostrar la constancia entre lotes.</li>
+<li><b>Estabilidad.</b> En tiempo real, en al menos tres lotes en su envase final, hasta 3 meses después del final de la validez, también tras reconstituir y tras abrir el multidosis. Conservantes: no en el liofilizado; si se justifica, en el disolvente del multidosis.</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 2 · Farmacopea Europea, monografía de vacunas para uso veterinario · VICH GL44.</p>
+<p class="where">Modelo: §2.1, §2.2, §2.5 y §3.1.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>I. Control oficial de los lotes</h3><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Indique qué actuaciones podría llevar a cabo la Agencia Española de Medicamentos y Productos Sanitarios sobre los lotes de la vacuna antes de su comercialización.»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Marco.</b> Reglamento (UE) 2019/6; en España, el Real Decreto 1157/2021 faculta a la AEMPS para la liberación oficial de lotes, documental o analítica, en los laboratorios oficiales de control, sin perjuicio de la contrastación previa de la Ley 8/2003, de sanidad animal.</li>
+<li><b>Piezas.</b> Copia de los informes de control firmados por la persona cualificada; muestras de cada lote hasta su caducidad; análisis por un laboratorio oficial que repite los del fabricante; plazo de 60 días; reconocimiento de los resultados por los demás Estados.</li>
+<li><b>Red.</b> Comunicación a los Estados miembros, a la Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria y, si es centralizada, a la Agencia Europea de Medicamentos; programas OCABR y OBPR.</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (prueba de la calidad específica de los inmunológicos) · Real Decreto 1157/2021 · Ley 8/2003, de sanidad animal.</p>
+<p class="where">Modelo: §1.3.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>J. Formatos propios de las vacunas: antígenos, multicepas y plataforma</h3><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«El fabricante tiene el mismo antígeno en varias vacunas combinadas. ¿Qué herramienta documental podría utilizar?»</p>
+<p class="preg">«La cepa circulante cambia cada temporada. ¿Cómo podría organizar el expediente?»</p>
+<p class="preg">«El laboratorio prepara su segunda vacuna sobre la misma plataforma de ARNm para la misma especie.»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Archivo maestro de antígenos vacunales (V.2).</b> Parte independiente con la calidad de cada antígeno, común a varias vacunas del mismo titular; opcional; certificado de la Agencia válido en toda la Unión.</li>
+<li><b>Expediente multicepas (V.3).</b> Vacunas inactivadas frente a agentes con variabilidad antigénica; un expediente por especie vírica, género bacteriano o vector.</li>
+<li><b>Plataforma vacunal (V.4).</b> Expediente completo para el primer medicamento de la plataforma y la especie; archivo maestro de plataforma certificado y datos reducidos después.</li>
+</ul>
+<div class="trap"><b>Trampa.</b> Proponer un expediente multicepas para una vacuna viva: solo cabe en inactivadas.</div>
+<p class="fund"><b>Fundamento:</b> anexo II, sección V (apartados V.2 a V.4).</p>
+<p class="where">Modelo: §1.4. Vacunas de ARN y ADN: tema 65 §5.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>K. Residuos y tiempo de espera de una vacuna</h3><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«¿Es necesario un estudio de residuos para esta vacuna inactivada con adyuvante oleoso destinada a vacuno?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Regla.</b> En los inmunológicos normalmente no hace falta un estudio de residuos.</li>
+<li><b>Excepción.</b> Antibióticos, adyuvantes y conservantes en especies productoras de alimentos obligan a valorar la exposición del consumidor y los límites máximos de residuos.</li>
+<li><b>Dato memorizable.</b> El tiomersal figura en el Reglamento (UE) 37/2010 solo como conservante de vacunas multidosis, hasta el 0,02 %.</li>
+<li><b>Etiqueta.</b> El expediente incluye siempre una propuesta de tiempo de espera justificada.</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 3 (pruebas de residuos) · Reglamento (UE) 37/2010.</p>
+<p class="where">Modelo: §2.4 y §3.5.</p>
+</div>
+</details>
+<details class="ficha">
+<summary><h3>L. Biológicos no inmunológicos y nuevas terapias</h3><span class="tag ya">Ya preguntada</span><span class="tag media">Probabilidad media</span></summary>
+<div class="fbody">
+<h4>Cómo puede preguntarse</h4>
+<p class="preg">«Para un anticuerpo monoclonal veterinario frente al dolor artrósico, ¿qué datos de calidad específicos exigirá el expediente?»</p>
+<h4>Qué debe contener la respuesta</h4>
+<ul>
+<li><b>Caracterización.</b> Propiedades fisicoquímicas, actividad biológica, propiedades inmunoquímicas y estructura con sus modificaciones postraduccionales; no basta la bibliografía.</li>
+<li><b>Impurezas.</b> Del proceso (proteínas y ADN de la célula hospedadora, restos de medios, lixiviables) y del producto (precursores, formas escindidas, degradación, agregados).</li>
+<li><b>Flexibilidad justificada.</b> Las desviaciones se justifican científicamente en propiedades del biológico.</li>
+<li><b>Nueva terapia.</b> Además, el apartado V.1: perfil de riesgo, plan de gestión de riesgos y requisitos por tipo (tema 66).</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> anexo II, secciones IIIa y V.</p>
+<p class="where">Modelo: §1.2 y §2.3. Requisitos de nuevas terapias: tema 66 §3.3.</p>
+</div>
+</details>
+<h2 class="sec" id="simulacro">5 · Supuesto de entrenamiento</h2>
+<div class="caso">
+<div class="etit">Enunciado (producto ficticio)</div>
+<p>El laboratorio VETIBER quiere autorizar en España, Francia y Portugal <b>PORCIVAC VIVA</b>, liofilizado y disolvente para suspensión inyectable intramuscular. Contiene una cepa viva atenuada de un virus respiratorio porcino; el principio activo ya está autorizado en otra vacuna en la Unión, y la atenuación se obtuvo por pases en cultivo celular. Se recomienda en lechones desde las tres semanas de vida y en cerdas gestantes. Se presenta en viales multidosis.</p>
+<p>Tras dos años en el mercado, varias granjas comunican abscesos en el punto de inyección y el titular quiere añadir una revacunación a los seis meses.</p>
+</div>
+<p class="where">Intenta responder antes de desplegar. Cada respuesta indica su fundamento.</p>
+<details class="resp"><summary>1. ¿Qué tipo de medicamento es y qué sección del anexo II sigue su expediente?</summary><div>
+<p>Medicamento veterinario biológico e inmunológico: el principio activo procede de una fuente biológica y busca una inmunidad activa. Sigue la sección <b>IIIb</b> en sus cuatro partes. No es una nueva terapia. Está sujeto a prescripción veterinaria por su sola condición de inmunológico.</p>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (definiciones y clasificación de la prescripción) · anexo II, sección IIIb.</p></div></details>
+<details class="resp"><summary>2. ¿Qué procedimiento debe utilizar?</summary><div>
+<p>No entra en el centralizado obligatorio: no es biotecnológico (la atenuación por pases no es ADN recombinante), su principio activo ya está autorizado en la Unión y no es nueva terapia. Para tres Estados a la vez y sin autorización previa, el <b>descentralizado</b>. Si la atenuación se hubiera logrado por deleción génica, sería ADN recombinante: centralizado obligatorio y documentación de organismos modificados genéticamente.</p>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 (ámbito del procedimiento centralizado y procedimiento descentralizado).</p></div></details>
+<details class="resp"><summary>3. ¿Podría presentarse como genérico de la vacuna ya autorizada?</summary><div>
+<p>No: el planteamiento normal del genérico no se considera apropiado para los inmunológicos. Cabe una solicitud <b>híbrida</b> con una revisión exhaustiva de comparabilidad de calidad, seguridad y eficacia, o la solicitud completa.</p>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IV (genéricos e híbridos).</p></div></details>
+<details class="resp"><summary>4. ¿Qué exigencias de calidad son propias de esta vacuna?</summary><div>
+<ul>
+<li>Sistema de lotes de siembra y líneas celulares establecidas; producción sin superar 5 pases desde el lote de siembra maestro, salvo justificación.</li>
+<li>Origen y antecedentes de los materiales de partida; ausencia de agentes extraños; riesgo de encefalopatías espongiformes en materiales animales.</li>
+<li>Estabilidad de la atenuación, confirmada por la ausencia de reversión a la virulencia.</li>
+<li>Composición en título vírico mínimo y máximo por dosis; humedad residual del liofilizado; sin conservante en el liofilizado.</li>
+<li>Tres lotes consecutivos para la validación y la constancia; estabilidad en tiempo real hasta 3 meses después de la validez, tras reconstituir y tras abrir el multidosis.</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 2 · Farmacopea Europea, monografía de vacunas para uso veterinario.</p></div></details>
+<details class="resp"><summary>5. ¿Qué estudios de seguridad deben aportarse?</summary><div>
+<ul>
+<li>Una dosis en lechones de la edad mínima y en cerdas gestantes, con observación diaria al menos 14 días.</li>
+<li>Sobredosis de normalmente diez dosis, por ser viva, con el título máximo de liberación.</li>
+<li>Función reproductora en gestantes, con observación hasta el parto.</li>
+<li>Los cinco ensayos de la atenuada: transmisión, distribución, aumento de la virulencia por pases seriados en cinco grupos, propiedades biológicas y recombinación.</li>
+<li>Usuario y riesgo medioambiental (si la cepa fuera potencialmente zoonótica, riesgo para las personas).</li>
+</ul>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 3 · VICH GL44.</p></div></details>
+<details class="resp"><summary>6. ¿Cómo se demuestra su eficacia?</summary><div>
+<p>Prueba de provocación en cerdos con un lote de título mínimo, grupo testigo no vacunado y parámetro primario fijado antes. Hay que establecer el inicio y la duración de la inmunidad y estudiar la <b>interferencia de los anticuerpos maternales</b>, porque se vacunan lechones de tres semanas. Ensayos de campo para confirmar, salvo que el laboratorio confirme plenamente las alegaciones.</p>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 4 · Farmacopea Europea, evaluación de la eficacia.</p></div></details>
+<details class="resp"><summary>7. ¿Necesita estudio de residuos y tiempo de espera?</summary><div>
+<p>Normalmente no hace falta un estudio de residuos en un inmunológico. Si llevara adyuvante o conservante, habría que valorar la exposición del consumidor y los límites máximos de residuos. El expediente incluye en todo caso una propuesta justificada de tiempo de espera.</p>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 3.</p></div></details>
+<details class="resp"><summary>8. ¿Qué podría hacer la AEMPS con los lotes antes de su comercialización?</summary><div>
+<p>Pedir los informes de control firmados por la persona cualificada y muestras, y someter el lote a liberación oficial, documental o analítica, en un laboratorio oficial de control, que repite los análisis del fabricante en 60 días. Los resultados se comunican a los demás Estados y a la Dirección Europea de Calidad del Medicamento y la Asistencia Sanitaria, y se reconocen.</p>
+<p class="fund"><b>Fundamento:</b> Reglamento (UE) 2019/6 · Real Decreto 1157/2021 · Ley 8/2003, de sanidad animal.</p></div></details>
+<details class="resp"><summary>9. ¿Qué causas de calidad podrían explicar los abscesos?</summary><div>
+<p>Contaminación del lote o fallo de esterilidad; agentes extraños en materiales de partida; componentes capaces de reacción adversa por encima de su límite; problemas del disolvente o del multidosis tras la apertura. El titular investiga los lotes con las muestras de retención, valora la retirada y modifica el expediente si procede; la notificación sigue la farmacovigilancia (tema 60).</p>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, parte 2 · Reglamento (UE) 2019/6 (farmacovigilancia).</p></div></details>
+<details class="resp"><summary>10. ¿Qué datos exige añadir la revacunación a los seis meses?</summary><div>
+<p>Es una modificación que exige evaluación. En seguridad, estudio de dosis repetida con la primovacunación más la primera revacunación. En eficacia, la duración de la inmunidad y el efecto de recuerdo que justifican la nueva pauta. La calidad no cambia.</p>
+<p class="fund"><b>Fundamento:</b> anexo II, sección IIIb, partes 3 y 4 · Reglamento (UE) 2019/6 (modificaciones).</p></div></details>
+<h2 class="sec" id="oral">6 · Preguntas del tribunal tras la lectura</h2>
+<p class="lead">Con el formato de 2025 el tribunal puede preguntar 15 minutos. Suelen pedir el porqué de lo que has escrito.</p>
+<div class="oral">
+<details><summary>¿Por qué la sobredosis solo se exige en las vacunas vivas?</summary><p>Porque el riesgo de un microorganismo vivo depende de cuánto se multiplica: la sobredosis, calculada sobre el título máximo, comprueba el peor caso que puede salir de liberación.</p></details>
+<details><summary>¿Por qué la eficacia con el mínimo y la seguridad con el máximo?</summary><p>Porque el lote comercial puede estar en cualquier punto entre ambos títulos de liberación: si protege con el mínimo y es seguro con el máximo, lo es todo lote conforme.</p></details>
+<details><summary>¿Por qué no cabe el genérico de una vacuna?</summary><p>Porque el principio activo biológico depende de su proceso de fabricación: la identidad con el de referencia no puede darse por supuesta y se demuestra por comparabilidad.</p></details>
+<details><summary>¿Una vacuna de ARNm va a IIIb o a la sección V?</summary><p>Va a IIIb por ser inmunológica. Si además se clasifica como nueva terapia, por ejemplo por la nanopartícula, suma el apartado V.1; y si comparte plataforma, puede usar el archivo maestro de plataforma (V.4).</p></details>
+<details><summary>¿Quién libera oficialmente los lotes en España?</summary><p>La AEMPS, con controles documentales o analíticos en laboratorios oficiales de control, sin perjuicio de la contrastación previa de la Ley de sanidad animal.</p></details>
+<details><summary>¿Por qué la estabilidad llega a 3 meses más allá de la validez?</summary><p>Para cubrir con datos el final del periodo de validez alegado con margen, ya que el producto debe mantener el mínimo eficaz hasta la caducidad.</p></details>
+</div>
+<h2 class="sec" id="cobertura">7 · Comprobación del modelo</h2>
+<p>Se ha comprobado, ficha a ficha, que el modelo de examen permite responder.</p>
+<table>
+<thead><tr><th scope="col">Ficha</th><th scope="col">Estado</th><th scope="col">Dónde</th></tr></thead>
+<tbody>
+<tr><td>A · Clasificación y sección</td><td>Cubierta</td><td>§1.1, §1.2 (con toxicología IIIa.3A3, tolerancia y residuos, pasados del anexo al cuerpo), §2 y tabla del anexo</td></tr>
+<tr><td>B · Procedimiento</td><td><b>Añadida</b></td><td>§1.5 «Del producto a la solicitud», en el cuerpo, con los supuestos del centralizado obligatorio</td></tr>
+<tr><td>C · Clase de solicitud</td><td><b>Ampliada</b></td><td>§1.2 (híbrido) y §1.5 con las seis clases</td></tr>
+<tr><td>D · Nuevas alegaciones</td><td>Cubierta</td><td>§3.2, §3.3, §3.6 y §1.5 (paso 4)</td></tr>
+<tr><td>E · Seguridad</td><td>Cubierta</td><td>§3.1 a §3.5</td></tr>
+<tr><td>F · Eficacia</td><td>Cubierta</td><td>§3.6</td></tr>
+<tr><td>G y H · Calidad</td><td>Cubierta</td><td>§2.1 a §2.5</td></tr>
+<tr><td>I · Control oficial de lotes</td><td>Cubierta</td><td>§1.3</td></tr>
+<tr><td>J · Formatos de vacunas</td><td>Cubierta</td><td>§1.4</td></tr>
+<tr><td>K · Residuos</td><td>Cubierta</td><td>§2.4 y §3.5</td></tr>
+<tr><td>L · No inmunológicos y nuevas terapias</td><td>Cubierta</td><td>§1.2, §2.3; tema 66 §3.3</td></tr>
+</tbody>
+</table>
+<div class="ok">Las respuestas del supuesto de entrenamiento salen del cuerpo del modelo; el anexo queda solo para la tabla de apartados. Lo que pertenece a otros temas (procedimientos, modificaciones, farmacovigilancia, protección de datos, cascada) se nombra con su tema dueño y no se desarrolla aquí.</div>
+</main>
+<footer>Tema 56 ETGOA · Claves del cuarto ejercicio · Fuentes: Reglamento (UE) 2019/6 y su anexo II en la redacción del Reglamento Delegado (UE) 2021/805; Real Decreto 1157/2021; Ley 8/2003, de sanidad animal; Farmacopea Europea; VICH GL44; enunciados oficiales del cuarto ejercicio 2022A a 2024 y bases de la convocatoria de 2025. Probabilidades: estimación del preparador.</footer>
+</div>
+<script>
+document.getElementById('abrir').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+document.getElementById('cerrar').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=false})};
+</script>
+</body>
+</html>

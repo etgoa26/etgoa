@@ -200,7 +200,7 @@
 </div></div>
 <script>window.FICHA={"id": "confusion", "steps": [{"t": "Una asociación sin ajustar", "p": "<p>Una base de datos sanitaria reúne 2.000 pacientes con la misma enfermedad, la mitad tratados con el medicamento X. Ingresa el 8,4 % de los tratados y el 3,6 % de los no tratados: <b>RR = 2,3</b>.</p><p>A primera vista, el medicamento duplica el riesgo de ingreso.</p>", "on": ["Ldag", "Lcrudo"], "r": [7]}, {"t": "El factor de confusión", "p": "<p>Un <b>factor de confusión</b> es una variable asociada a la vez con la exposición y con el desenlace, sin estar en la vía causal entre ambos. Su presencia distorsiona la medida de asociación.</p><p>Aquí el candidato es la gravedad: los graves reciben más el tratamiento y además ingresan más por su propia enfermedad.</p>", "on": ["Ldag", "Lconf", "Lcrudo"], "r": [1], "ex": "Examen 2023, pregunta 108: un factor de confusión altera la relación aparente entre la exposición y el desenlace."}, {"t": "Confusión por indicación", "p": "<p>El médico prescribe precisamente a quien está peor. Entre los tratados hay 800 graves y 200 leves; entre los no tratados, al revés. La gravedad, que es la indicación del tratamiento, es a la vez un determinante del desenlace.</p><p>Es la <b>confusión por indicación</b>, llamada también canalización; cuando confunde la gravedad se habla de <b>confusión por gravedad</b>. La guía de la ENCePP la encuentra, en mayor o menor medida, en casi todos los estudios farmacoepidemiológicos.</p>", "on": ["Ldag", "Lconf", "Lind", "Lcrudo", "Lcomp"], "r": [2, 7]}, {"t": "Estratificar por gravedad", "p": "<p>Dentro de cada estrato el medicamento no cambia nada: 10 % de ingresos en los graves, tratados o no, y 2 % en los leves. <b>RR = 1,0</b> en ambos, y la combinación de Mantel-Haenszel da 1,0.</p><p>La asociación sin ajustar, 2,3, se debía por entero a la confusión: los tratados ingresaban más porque eran, sobre todo, graves.</p>", "on": ["Ldag", "Lconf", "Lcrudo", "Lcomp", "Lestr"], "dim": ["Lcrudo"], "r": [3, 7]}, {"t": "Control en el diseño", "p": "<p>El ensayo clínico neutraliza la confusión con la aleatorización. El estudio observacional la previene al diseñarlo:</p><ul><li><b>Restricción:</b> estudiar solo a los leves elimina la gravedad como confusor (RR 1,0).</li><li><b>Emparejamiento:</b> cada tratado con no tratados de la misma gravedad.</li><li><b>Comparador activo:</b> otro medicamento para la misma indicación y gravedad, mejor con usuarios nuevos; reduce además la confusión por fragilidad y el efecto del usuario sano.</li><li><b>Diseños de solo casos:</b> cada caso es su propio control.</li></ul>", "on": ["Ldag", "Lconf", "Lcomp", "Lestr", "Lrestr"], "dim": ["Lcomp"], "r": [3, 4, 6]}, {"t": "Control en el análisis", "p": "<p>Si la variable se ha medido, la confusión se controla también al analizar:</p><ul><li><b>Estratificación:</b> la de esta ficha, estimar dentro de cada estrato y combinar.</li><li><b>Regresión multivariante:</b> ajustar a la vez por varios confusores.</li><li><b>Puntuación de propensión:</b> la probabilidad de recibir el tratamiento según las covariables observadas; emparejar o estratificar por ella tiende a equilibrar las variables medidas.</li><li><b>Análisis de sensibilidad:</b> repetir con otros supuestos.</li></ul>", "on": ["Ldag", "Lconf", "Lcomp", "Lestr"], "dim": ["Lcomp"], "r": [3, 5], "ex": "Examen 2022A, pregunta 111: los factores de confusión pueden controlarse en el diseño y en el análisis si se dispone de la información, y la confusión por indicación es un problema frecuente en farmacoepidemiología."}, {"t": "Lo que no se midió", "p": "<p>Todo lo anterior exige haber medido la gravedad. Si la base de datos no la registra, la tabla estratificada no puede construirse y el 2,3 queda como <b>confusión residual</b>.</p><p>La puntuación de propensión tampoco lo resuelve: a diferencia de la asignación aleatoria, puede no equilibrar las covariables no observadas. Contra lo no medido quedan el comparador activo, que iguala la indicación por diseño, y los diseños de solo casos, que eliminan lo constante en el tiempo.</p>", "on": ["Ldag", "Lconf", "Lestr", "Lnomed"], "dim": ["Lestr"], "r": [5, 4, 6]}], "chips": [["Sin ajustar", "8,4 % frente a 3,6 %", "dato", 0], ["RR sin ajustar", "2,3", "calc", 0], ["Tratados graves", "80 % frente a 20 %", "dato", 2], ["RR en graves", "1,0 (10 % y 10 %)", "calc", 3], ["RR en leves", "1,0 (2 % y 2 %)", "calc", 3], ["RR ajustado", "1,0", "calc", 3]], "fuentes": [[1, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.2, confusión)", "«Confounding occurs when the estimate of measure of association is distorted by the presence of another risk factor. For a variable to be a confounder, it must be associated with both the exposure and the outcome, without being in the causal pathway.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [2, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.2.1, confusión por indicación)", "«Confounding by indication refers to a determinant of the outcome parameter that is present in people at perceived high risk or poor prognosis and is an indication for intervention. (…) Another name for this type of confounding is ‘channeling’. Confounding by severity is a type of confounding by indication, where not only the disease but its severity acts as confounder (…) This type of confounding has frequently been reported in studies evaluating the efficacy of pharmaceutical interventions and is almost always encountered in various extents in pharmacoepidemiological studies.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [3, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.1, prevención y control)", "«it is preferable to understand the underlying mechanisms of information bias, selection bias and confounding, be alert to their presence and likelihood of occurrence in a study, and recognise methods for their prevention, detection, and control at the analytical stage if possible - such as restriction, stratification, matching, regression and sensitivity analyses.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [4, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.3.2, comparador activo)", "«The main purpose of using an active comparator is to reduce confounding by indication and by disease severity. Its use is optimal in the context of the new user design (see Chapter 6.1.1), where patients with the same indication initiating different treatments are compared (…) Active comparators implicitly restrict comparisons to patients with an indication for treatment who are actually receiving treatment. Therefore, use of an active comparator not only reduces confounding by indication, but also confounding by frailty and healthy user bias.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [5, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 6.2.3.2, puntuación de propensión)", "«A propensity score (PS) is analogous to the disease risk score in that it combines a large number of possible confounders into a single variable (the score). The exposure propensity score (EPS) is the conditional probability of exposure to a treatment given observed covariates. In a cohort study, matching or stratifying treated and comparison subjects on EPS tends to balance all of the observed covariates. However, unlike random assignment of treatments, the propensity score may not balance unobserved covariates.»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [6, "ENCePP — Guide on Methodological Standards in Pharmacoepidemiology (EMA/95098/2010 Rev. 11) (apartado 4.2.3.1, diseños de solo casos)", "«Case-only designs are designs in which cases are the only subjects; they reduce confounding by using the exposure and outcome history of each case as its own control, thereby eliminating confounding by characteristics that are constant over time, such as sex, socio-economic factors, genetic factors or chronic diseases. They are also best suited to studying transient exposures in relation to acute outcomes. (…) These are split into outcome-anchored (case-crossover, case-time-control and case-case-time control) and exposure-anchored (self-controlled case series and self-controlled risk interval)»", "https://encepp.europa.eu/encepp-toolkit/methodological-guide_en"], [7, "Cálculo propio: cohorte ilustrativa estratificada por gravedad", "Dos mil pacientes con la misma enfermedad, la mitad tratados con el medicamento X. Enfermedad grave: 800 tratados con 80 ingresos (10 %) y 200 no tratados con 20 (10 %); RR = 1,0. Enfermedad leve: 200 tratados con 4 ingresos (2 %) y 800 no tratados con 16 (2 %); RR = 1,0. Análisis sin ajustar: tratados 84 / 1.000 = 8,4 %; no tratados 36 / 1.000 = 3,6 %; RR = 8,4 / 3,6 = 2,33. La gravedad se asocia con el tratamiento (el 80 % de los graves se trata, frente al 20 % de los leves) y con el desenlace (10 % de ingresos frente a 2 %). Combinación de Mantel-Haenszel de los dos estratos: Σ(a·n0/N) / Σ(c·n1/N) = (80·200/1.000 + 4·800/1.000) / (20·800/1.000 + 16·200/1.000) = (16 + 3,2) / (16 + 3,2) = 1,0.", ""]]};</script>
 <script>
-(function{
+(function(){
   "use strict";
   var D=window.FICHA, $=function(id){return document.getElementById(id);};
   var STEPS=D.steps, CHIPS=D.chips||[], FU=D.fuentes||[];
@@ -221,13 +221,13 @@
     [].forEach.call(document.querySelectorAll('.card-f'),function(c){c.classList.remove('hl');});
     if(n){ var c=$("fu"+n); if(c){ c.classList.add('hl'); c.scrollIntoView({block:"center"}); } }
   }
-  $("btnfu").addEventListener("click",function{abrirFuentes(0);});
+  $("btnfu").addEventListener("click",function(){abrirFuentes(0);});
   $("fuentes").addEventListener("click",function(e){ if(e.target.id==="fuentes"||e.target.classList.contains("x")) $("fuentes").classList.remove("open"); });
   // raíl
   var rail=$("rail");
   rail.innerHTML=STEPS.map(function(s,k){return '<button type="button" data-i="'+k+'" aria-label="Paso '+k+'"></button>';}).join("");
-  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop; go(+b.dataset.i);}});
-  function render{
+  rail.addEventListener("click",function(e){var b=e.target.closest("button"); if(b){stop(); go(+b.dataset.i);}});
+  function render(){
     var s=STEPS[i];
     $("stepno").textContent=String(i).padStart(2,"0");
     $("title").textContent=s.t;
@@ -235,7 +235,7 @@
     if(s.ex) h+='<div class="exam"><span class="rl">En el examen</span>'+s.ex+'</div>';
     if(s.r&&s.r.length) h+='<div class="refs">Fuentes: '+s.r.map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join("")+'</div>';
     $("prose").innerHTML=h;
-    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function{abrirFuentes(+b.dataset.n);});});
+    [].forEach.call($("prose").querySelectorAll(".refs button"),function(b){b.addEventListener("click",function(){abrirFuentes(+b.dataset.n);});});
     LAYERS.forEach(function(id){
       var el=$(id); el.classList.toggle("on", s.on.indexOf(id)>=0); el.classList.toggle("dim", (s.dim||[]).indexOf(id)>=0);
     });
@@ -246,23 +246,23 @@
     // recordar el paso: dentro del índice lo apunta el índice; abierta sola, la propia ficha en su dirección
     try{ if(window.parent!==window) window.parent.postMessage({atlas:D.id, paso:i},"*"); else history.replaceState(null,"","#paso="+i); }catch(e){}
   }
-  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render; }
-  function stop{ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
-  function play{ if(timer){stop;return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
-    timer=setInterval(function{ if(i>=STEPS.length-1){stop;return;} go(i+1); },7000); }
-  $("next").addEventListener("click",function{stop; go(i+1);});
-  $("prev").addEventListener("click",function{stop; go(i-1);});
+  function go(k){ i=Math.max(0,Math.min(STEPS.length-1,k)); render(); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; $("play").textContent="Reproducir"; } }
+  function play(){ if(timer){stop();return;} if(i===STEPS.length-1) go(0); $("play").textContent="Pausa";
+    timer=setInterval(function(){ if(i>=STEPS.length-1){stop();return;} go(i+1); },7000); }
+  $("next").addEventListener("click",function(){stop(); go(i+1);});
+  $("prev").addEventListener("click",function(){stop(); go(i-1);});
   $("play").addEventListener("click",play);
-  $("reset").addEventListener("click",function{stop; go(0);});
+  $("reset").addEventListener("click",function(){stop(); go(0);});
   document.addEventListener("keydown",function(e){
     if($("fuentes").classList.contains("open")){ if(e.key==="Escape") $("fuentes").classList.remove("open"); return; }
-    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault; stop; go(i+1);}
-    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault; stop; go(i-1);}
-    else if(e.key==="Home"){stop; go(0);} else if(e.key==="End"){stop; go(STEPS.length-1);}
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault(); stop(); go(i+1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault(); stop(); go(i-1);}
+    else if(e.key==="Home"){stop(); go(0);} else if(e.key==="End"){stop(); go(STEPS.length-1);}
   });
   var m=(location.hash||"").match(/paso=(\d+)/); if(m) i=Math.min(STEPS.length-1,+m[1]);
-  render;
-});
+  render();
+})();
 </script>
 </body>
 </html>

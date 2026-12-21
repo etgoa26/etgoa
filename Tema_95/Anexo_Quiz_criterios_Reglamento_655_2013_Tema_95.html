@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Tema 95 ETGOA · Quiz de los seis criterios comunes (Reglamento 655/2013)</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--mut:#5b6470;--line:#dcd9d0;--ok:#1f7a4d;--okb:#e3f3ea;--ko:#b3261e;--kob:#fbe7e5;--acc:#2f4b7c}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--ink:#e8e6e1;--mut:#9aa3ad;--line:#343840;--ok:#5fcf95;--okb:#17301f;--ko:#ff8a80;--kob:#3a1b19;--acc:#8fb0e8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.35rem;margin:0 0 4px}.sub{color:var(--mut);font-size:.92rem;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select,button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 16px}.prog i{display:block;height:100%;background:var(--acc);width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.num{color:var(--mut);font-size:.85rem}.caso{font-size:1.08rem;margin:6px 0 16px}
+.ops{display:grid;gap:8px}.ops button{text-align:left;padding:10px 14px}
+.ops button b{display:inline-block;width:1.6em;color:var(--acc)}
+.ops button.ok{background:var(--okb);border-color:var(--ok)}.ops button.ko{background:var(--kob);border-color:var(--ko)}
+.ops button:disabled{cursor:default;opacity:1}
+.fb{margin-top:16px;border-left:4px solid var(--ok);padding:10px 14px;background:var(--okb);border-radius:6px;display:none}
+.fb.ko{border-color:var(--ko);background:var(--kob)}.fb .src{color:var(--mut);font-size:.85rem;margin-top:6px}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.score{font-size:1.1rem;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.chuleta{margin-top:22px;font-size:.9rem}.chuleta summary{cursor:pointer;color:var(--acc)}
+.chuleta li{margin:4px 0}.kbd{color:var(--mut);font-size:.8rem;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>Tema 95 · ¿Qué criterio común se incumple?</h1>
+<p class="sub">Reglamento (UE) n.º 655/2013 de la Comisión, por el que se establecen los criterios comunes a los que deben responder las reivindicaciones relativas a los productos cosméticos. Casos tomados del anexo I del Reglamento y del documento técnico sobre reivindicaciones cosméticas del subgrupo de trabajo (versión de 3 de julio de 2017).</p>
+<div class="bar">
+<label>Bloque: <select id="filtro"><option value="*">Todos los casos</option></select></label>
+<button class="pri" id="nuevo">Empezar / barajar</button>
+<button id="fallos">Repasar fallos</button>
+</div>
+<div class="prog"><i id="pg"></i></div>
+<div id="zona"></div>
+<details class="chuleta"><summary>Chuleta de los seis criterios (CVD-HIT)</summary><ol>
+<li><b>Cumplimiento de la legislación</b>: sin «autorizado por la autoridad»; percepción del usuario final medio; sin vender como ventaja el mero cumplimiento legal.</li>
+<li><b>Veracidad</b>: ingrediente reivindicado presente deliberadamente; sin trasladar al producto propiedades del ingrediente que no tiene; opinión no presentada como verificada.</li>
+<li><b>Datos que sustentan la reivindicación</b>: pruebas apropiadas y verificables, estado de la técnica, estudios pertinentes y bien diseñados, nivel de prueba según el riesgo, hipérbole exenta, concentración eficaz del ingrediente, ponderación de pruebas.</li>
+<li><b>Honradez</b>: no ir más allá de las pruebas; sin atribuir como únicas características comunes; indicar las condiciones de uso de las que depende el efecto.</li>
+<li><b>Imparcialidad</b>: objetividad, sin denigrar competidores ni ingredientes legales; sin crear confusión con productos competidores.</li>
+<li><b>Toma de decisiones con conocimiento de causa</b>: claras y comprensibles para el usuario final medio, adaptadas al público destinatario.</li></ol>
+<p>Los seis criterios tienen la misma importancia. Cuando un caso podría encajar en dos, el quiz sigue la clasificación que da el propio documento técnico.</p></details>
+<p class="kbd">Atajos de teclado: teclas 1 a 7 para responder, Intro o flecha derecha para pasar.</p>
+</div>
+<script>
+const CASOS=[
+{"t":"Crema facial con la leyenda «Producto aprobado por la AEMPS».","c":"C","ap":"1.1","e":"Un cosmético se comercializa en la Unión sin autorización administrativa previa. Reivindicar aprobación de una autoridad competente está expresamente prohibido.","f":"Reglamento 655/2013, anexo I, 1.1"},
+{"t":"Gel de ducha que destaca en el frontal: «Cumple la legislación europea de cosméticos».","c":"C","ap":"1.3","e":"Presenta como beneficio lo que es el mero cumplimiento de los requisitos mínimos legales: todo producto en el mercado de la Unión debe cumplirla.","f":"Reglamento 655/2013, anexo I, 1.3; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Crema de cuidado de la piel con la reivindicación «No contiene hidroquinona».","c":"C","ap":"1.3","e":"La hidroquinona está prohibida para ese uso por la legislación cosmética. Destacar su ausencia convierte en ventaja el simple cumplimiento de la norma.","f":"Reglamento 655/2013, anexo I, 1.3; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Loción corporal etiquetada «Sin corticoides».","c":"C","ap":"1.3 · «sin»","e":"Los corticoides están prohibidos en cosméticos por el Reglamento 1223/2009. Una reivindicación «sin» referida a un ingrediente prohibido incumple el criterio de cumplimiento de la legislación.","f":"Documento técnico, anexo III (ejemplo oficial)"},
+{"t":"Champú (que no es a la vez juguete) que lleva impreso el marcado CE.","c":"C","ap":"1","e":"El marcado CE hace creer al consumidor que el producto está bajo un régimen distinto del Reglamento de cosméticos. Solo cabe en productos que son a la vez cosmético y juguete.","f":"Documento técnico, anexo I, criterio de cumplimiento de la legislación"},
+{"t":"Acondicionador «Sin siliconas» cuya lista de ingredientes incluye Dimethicone.","c":"V","ap":"2","e":"La reivindicación se basa en información falsa: el producto contiene silicona.","f":"Documento técnico, anexo I, criterio de veracidad (ejemplo oficial)"},
+{"t":"Crema «Hidratación 48 horas»; el conjunto de pruebas del expediente solo respalda 24 horas.","c":"V","ap":"2","e":"El documento técnico encuadra este ejemplo en veracidad: la reivindicación descansa sobre información falsa respecto de la duración demostrada.","f":"Documento técnico, anexo I, criterio de veracidad (ejemplo oficial)"},
+{"t":"Mascarilla capilar con un tarro de miel en el envase y «con miel»; solo contiene aroma de miel.","c":"V","ap":"2.1","e":"Si se reivindica un ingrediente, este tiene que estar presente de forma deliberada. El aroma de miel no es miel.","f":"Reglamento 655/2013, anexo I, 2.1; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Gel con una gran imagen de aloe vera y «con aloe vera hidratante»; el producto acabado no tiene efecto hidratante.","c":"V","ap":"2.2","e":"La reivindicación de un ingrediente no debe dar a entender que el producto acabado tiene sus propiedades cuando no las tiene. La imagen reivindica igual que el texto.","f":"Reglamento 655/2013, anexo I, 2.2; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Champú infantil «Sin formaldehído» que contiene Diazolidinyl Urea.","c":"V","ap":"2 · «sin»","e":"Si se reivindica la ausencia de un ingrediente, este no debe estar presente ni liberarse. La diazolidinil urea es liberadora de formaldehído.","f":"Documento técnico, anexo III, veracidad (ejemplo oficial)"},
+{"t":"Leche corporal «Sin conservantes» que contiene un conservante del anexo V del Reglamento 1223/2009.","c":"V","ap":"2 · «sin»","e":"Cuando el «sin» se refiere a un grupo funcional definido en el Reglamento 1223/2009, como los conservantes, el producto no debe contener ningún ingrediente de ese grupo.","f":"Documento técnico, anexo III, veracidad"},
+{"t":"Anuncio de sérum: una influencer dice que «le borra las ojeras», y el rótulo lo presenta como «resultado comprobado». No hay estudio.","c":"V","ap":"2.3","e":"Los mensajes publicitarios no deben hacer pasar una opinión por una reivindicación verificada, salvo que se sustente en pruebas comprobables.","f":"Reglamento 655/2013, anexo I, 2.3"},
+{"t":"Crema reafirmante: «Aumenta la firmeza de la piel un 30 %»; el único dato es un ensayo in vitro en cultivo celular, presentado como si fuera un resultado en piel.","c":"D","ap":"3","e":"La presentación de resultados de estudios in vitro o in silico no debe sugerir un resultado in vivo. La prueba no es pertinente para el beneficio reivindicado.","f":"Reglamento 655/2013, anexo I, 3.3; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Producto «Dermatológicamente probado»; la persona responsable solo tiene un cuestionario de autopercepción de consumidores.","c":"D","ap":"3","e":"«Dermatológicamente probado» implica ensayo en humanos bajo supervisión de un dermatólogo; los estudios de autopercepción no son apropiados para sustentarla.","f":"Documento técnico, anexo II, buenas prácticas de estudios experimentales"},
+{"t":"Sérum «Rellena las arrugas gracias al ácido hialurónico»; el expediente solo contiene bibliografía sobre el ingrediente, sin datos de la concentración en la fórmula.","c":"D","ap":"3.6","e":"La reivindicación que extrapola al producto acabado propiedades de un ingrediente exige pruebas adecuadas y verificables, como la presencia del ingrediente en una concentración eficaz.","f":"Reglamento 655/2013, anexo I, 3.6"},
+{"t":"Protector solar «FPS 50» cuyo factor se apoya en un método casero sin validar, no conforme al estado de la técnica.","c":"D","ap":"3.2 y 3.4","e":"Las pruebas deben tener en cuenta las prácticas más avanzadas, y el nivel de prueba debe ser mayor cuando la ineficacia puede provocar un problema de seguridad, como en la protección solar.","f":"Reglamento 655/2013, anexo I, 3.2 y 3.4; Documento técnico, anexo I"},
+{"t":"Desodorante «Un millón de consumidores lo prefieren», basado solo en haber vendido un millón de unidades.","c":"H","ap":"4.1","e":"La presentación de la eficacia del producto no debe ir más allá de las pruebas disponibles: vender no equivale a ser preferido.","f":"Reglamento 655/2013, anexo I, 4.1; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Anuncio de antiarrugas con fotografías «antes/después» retocadas digitalmente que exageran el resultado.","c":"H","ap":"4.1","e":"Las reivindicaciones de eficacia no deben basarse en imágenes manipuladas electrónicamente cuando inducen a error sobre el rendimiento del producto.","f":"Documento técnico, anexo I, criterio de honradez (ejemplo oficial)"},
+{"t":"Publicidad de un perfume (eau de parfum de alta graduación alcohólica) que destaca «Sin conservantes».","c":"H","ap":"4.2 · «sin»","e":"Los perfumes finos llevan tanto alcohol que no necesitan conservantes. Destacar la ausencia de un ingrediente típicamente no usado en esa clase de producto es deshonesto.","f":"Documento técnico, anexos I y III, honradez (ejemplo oficial)"},
+{"t":"Champú «Reparación total» cuyo estudio de eficacia se hizo usándolo junto con el acondicionador de la gama; el envase no lo indica.","c":"H","ap":"4.3","e":"Si la acción del producto está vinculada a condiciones específicas, como el uso con otros productos, debe indicarse claramente.","f":"Reglamento 655/2013, anexo I, 4.3; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Crema para piel sensible «Sin sustancias alergénicas».","c":"H","ap":"4 · «sin»","e":"Un «sin» no puede implicar propiedades garantizadas que no pueden darse: la ausencia total del riesgo de reacción alérgica no puede garantizarse.","f":"Documento técnico, anexo III, honradez (ejemplo oficial)"},
+{"t":"Bálsamo «Sin perfume» que contiene un ingrediente que, además de otra función, ejerce función perfumante en el producto.","c":"H","ap":"4 · «sin»","e":"Un «sin» referido a un grupo funcional no cabe si el producto contiene ingredientes multifuncionales que cumplen esa función, con independencia de sus otras funciones.","f":"Documento técnico, anexo III, honradez (ejemplo oficial)"},
+{"t":"Tónico «Sin conservantes» que contiene alcohol en cantidad con efecto protector frente a microorganismos; no hay prueba de eficacia del conservante de la fórmula sin él.","c":"H","ap":"4 · «sin»","e":"El alcohol, aunque no figure en el anexo V del Reglamento 1223/2009, protege frente a microorganismos. La excepción exige demostrar que el alcohol no contribuye a proteger el producto: por ejemplo, que la misma fórmula preparada sin alcohol supera la prueba de eficacia de la conservación (challenge test). Sin esa prueba, «sin conservantes» es deshonesto.","f":"Documento técnico, anexo III, honradez (ejemplo oficial)"},
+{"t":"Gel «A diferencia de la marca X, no contiene el ingrediente Y, conocido por ser irritante».","c":"I","ap":"5.1","e":"La reivindicación no es objetiva y denigra al competidor y a un ingrediente de uso legal.","f":"Reglamento 655/2013, anexo I, 5.1; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Crema corporal «Sin parabenos».","c":"I","ap":"5.1 · «sin»","e":"Determinados parabenos son seguros usados conforme al Reglamento 1223/2009; el mensaje denigra a todo el grupo apoyándose en una supuesta percepción negativa de su seguridad.","f":"Documento técnico, anexo III, imparcialidad (ejemplo oficial)"},
+{"t":"Crema «Bien tolerada porque no contiene aceites minerales».","c":"I","ap":"5.1","e":"Es injusta con otros productos igualmente bien tolerados que sí los contienen.","f":"Documento técnico, anexo I, imparcialidad (ejemplo oficial)"},
+{"t":"Loción «Baja en alérgenos porque no lleva conservantes».","c":"I","ap":"5.1","e":"Presupone que todos los conservantes son alergénicos y denigra ingredientes de uso legal.","f":"Documento técnico, anexo I, imparcialidad (ejemplo oficial)"},
+{"t":"Desodorante «Sin fenoxietanol ni triclosán».","c":"I","ap":"5.1 · «sin»","e":"Ambas sustancias son seguras usadas según el Reglamento 1223/2009; el «sin» denigra sustancias autorizadas.","f":"Documento técnico, anexo III, imparcialidad (ejemplo oficial)"},
+{"t":"Publicidad que compara la eficacia contra la humedad de un antitranspirante con la de un desodorante de la competencia.","c":"I","ap":"5.2","e":"Son productos distintos con funciones distintas; la comparación crea confusión con el producto competidor.","f":"Reglamento 655/2013, anexo I, 5.2; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Crema de supermercado dirigida al público general que solo explica su efecto como «acción queratolítica por modulación de desmosomas mediante AHA», sin aclaración alguna.","c":"T","ap":"6.1 y 6.3","e":"Las reivindicaciones deben ser claras y comprensibles para el usuario final medio y adaptarse a la capacidad de comprensión de los destinatarios. Aquí el destinatario es la población general.","f":"Reglamento 655/2013, anexo I, 6.1 y 6.3"},
+{"t":"Perfume anunciado con «Este perfume te da alas».","c":"N","ap":"3.5","e":"Es una hipérbole que el usuario final medio no toma literalmente; las afirmaciones claramente exageradas no necesitan justificación.","f":"Reglamento 655/2013, anexo I, 3.5; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"Colutorio de uso familiar con la reivindicación «Sin alcohol» (y cumple los demás criterios).","c":"N","ap":"6 · «sin»","e":"El «sin» es admisible cuando permite una elección informada a un grupo concreto de usuarios.","f":"Documento técnico, anexo III, toma de decisiones con conocimiento de causa (ejemplo oficial)"},
+{"t":"Esmalte de uñas «Sin acetona», para usuarios que quieren evitar su olor (y cumple los demás criterios).","c":"N","ap":"6 · «sin»","e":"Reivindicación «sin» admisible: informa la elección de un grupo determinado de usuarios.","f":"Documento técnico, anexo III, toma de decisiones con conocimiento de causa (ejemplo oficial)"},
+{"t":"Champú «Sin ingredientes de origen animal», dirigido a consumidores veganos (y la fórmula lo cumple).","c":"N","ap":"6 · «sin»","e":"Admisible: permite a un grupo destinatario concreto decidir con conocimiento de causa.","f":"Documento técnico, anexo III, toma de decisiones con conocimiento de causa (ejemplo oficial)"},
+{"t":"Tinte de uso exclusivamente profesional en peluquería cuyo folleto usa terminología técnica capilar.","c":"N","ap":"6.3","e":"Si el producto se dirige a profesionales, puede ser apropiado el lenguaje técnico: la comunicación se adapta a la capacidad de comprensión de su público.","f":"Reglamento 655/2013, anexo I, 6.3; Documento técnico, anexo I (ejemplo oficial)"},
+{"t":"«La pasta de dientes más vendida de Europa», respaldada por datos de ventas de una empresa independiente de estudios de mercado.","c":"N","ap":"3","e":"Los datos de mercado pertinentes y representativos, de fuente fiable, son una prueba legítima para esta reivindicación.","f":"Documento técnico, anexo II, buenas prácticas sobre información publicada (ejemplo oficial)"}
+]
+;
+const CRIT={C:"Cumplimiento de la legislación",V:"Veracidad",D:"Datos que sustentan la reivindicación",H:"Honradez",I:"Imparcialidad",T:"Toma de decisiones con conocimiento de causa",N:"Ninguno: la reivindicación es admisible"};
+const ORD=["C","V","D","H","I","T","N"];
+CASOS.forEach((c,i)=>c.id=i);
+const sel=document.getElementById('filtro');
+ORD.forEach(k=>{if(CASOS.some(c=>c.c===k)){const o=document.createElement('option');o.value=k;o.textContent=(k==='N'?'Admisibles':CRIT[k])+' ('+CASOS.filter(c=>c.c===k).length+')';sel.appendChild(o)}});
+{const o=document.createElement('option');o.value='sin';o.textContent='Solo reivindicaciones «sin» ('+CASOS.filter(c=>c.ap.includes('«sin»')).length+')';sel.appendChild(o)}
+let mazo=[],pos=0,acier=0,resp=[],fallados=new Set();
+const Z=document.getElementById('zona'),PG=document.getElementById('pg');
+function baraja(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function empezar(lista){mazo=baraja(lista);pos=0;acier=0;resp=[];if(!mazo.length){Z.innerHTML='<div class="card">No hay fallos que repasar.</div>';return}pinta()}
+function pinta(){PG.style.width=(pos/mazo.length*100)+'%';
+ if(pos>=mazo.length)return fin();
+ const c=mazo[pos];
+ Z.innerHTML=`<div class="card"><div class="num">Caso ${pos+1} de ${mazo.length} · aciertos ${acier}</div><div class="caso">${c.t}</div><div class="ops">${ORD.map((k,i)=>`<button data-k="${k}"><b>${i+1}</b>${CRIT[k]}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="nav"><span></span><button id="sig" class="pri" style="display:none">Siguiente →</button></div></div>`;
+ Z.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>responde(b.dataset.k));
+ document.getElementById('sig').onclick=()=>{pos++;pinta()};}
+function responde(k){const c=mazo[pos];if(resp[pos])return;const ok=k===c.c;resp[pos]={k,ok};if(ok){acier++;fallados.delete(c.id)}else fallados.add(c.id);
+ Z.querySelectorAll('.ops button').forEach(b=>{b.disabled=true;if(b.dataset.k===c.c)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('ko')});
+ const fb=document.getElementById('fb');fb.className='fb'+(ok?'':' ko');fb.style.display='block';
+ fb.innerHTML=`<b>${ok?'Correcto.':'No es ese.'}</b> ${c.c==='N'?'Admisible':'Criterio incumplido: <b>'+CRIT[c.c]+'</b>'} (apartado ${c.ap}).<br>${c.e}<div class="src">Fuente: ${c.f}</div>`;
+ const s=document.getElementById('sig');s.style.display='inline-block';s.focus();}
+function fin(){PG.style.width='100%';const por={};mazo.forEach((c,i)=>{por[c.c]=por[c.c]||[0,0];por[c.c][1]++;if(resp[i]&&resp[i].ok)por[c.c][0]++});
+ Z.innerHTML=`<div class="card"><p class="score">Resultado: ${acier} de ${mazo.length} (${Math.round(acier/mazo.length*100)} %)</p><table><tr><th>Criterio</th><th>Aciertos</th></tr>${ORD.filter(k=>por[k]).map(k=>`<tr><td>${CRIT[k]}</td><td>${por[k][0]} / ${por[k][1]}</td></tr>`).join('')}</table><div class="nav"><button onclick="empezar(filtrados())">Otra vuelta</button><button class="pri" onclick="empezar(CASOS.filter(c=>fallados.has(c.id)))">Repasar fallos (${fallados.size})</button></div></div>`;}
+function filtrados(){const v=sel.value;return v==='*'?CASOS:v==='sin'?CASOS.filter(c=>c.ap.includes('«sin»')):CASOS.filter(c=>c.c===v)}
+document.getElementById('nuevo').onclick=()=>empezar(filtrados());
+document.getElementById('fallos').onclick=()=>empezar(CASOS.filter(c=>fallados.has(c.id)));
+sel.onchange=()=>empezar(filtrados());
+document.addEventListener('keydown',e=>{if(pos>=mazo.length)return;const n=parseInt(e.key);if(n>=1&&n<=7&&!resp[pos])responde(ORD[n-1]);else if((e.key==='Enter'||e.key==='ArrowRight')&&resp[pos]){pos++;pinta()}});
+empezar(CASOS);
+</script></body></html>

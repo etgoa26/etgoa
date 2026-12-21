@@ -1,0 +1,47 @@
+name: Errata o dato desactualizado
+description: Avisa de un error, de una norma derogada o modificada, o de un enlace roto
+title: "[Tema ] "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Cuanto más concreta sea la indicación, antes se corrige.
+        Si puedes, enlaza la fuente oficial (BOE, EUR-Lex, EMA, AEMPS…).
+  - type: input
+    id: tema
+    attributes:
+      label: Tema o página
+      description: Número de tema, supuesto del 4.º ejercicio o recurso (por ejemplo, «Tema 57» o «4.º ejercicio 2023 FV»).
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de problema
+      options:
+        - Dato incorrecto
+        - Norma o guía desactualizada
+        - Falta algo importante
+        - Enlace roto
+        - Errata de redacción
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: donde
+    attributes:
+      label: Dónde está
+      description: Copia la frase o indica el apartado (modelo en PDF, esquema, preguntas, trazabilidad…).
+    validations:
+      required: true
+  - type: textarea
+    id: correccion
+    attributes:
+      label: Qué debería decir
+      description: La versión correcta, si la conoces.
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial
+      description: Enlace a la norma o guía que lo respalda.

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Tema 42 · Repaso del cuarto ejercicio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+
+:root {
+  --page: #E7ECEA;
+  --stage: #F5F7F4;
+  --ink: #12333A;
+  --ink-soft: #4A6268;
+  --water: #1D6A86;
+  --water-pale: #DCE9EE;
+  --exam: #B8641A;
+  --exam-pale: #F6E7D6;
+  --rule: #C9D4D2;
+  --ctrl-bg: #12333A;
+  --ctrl-fg: #F5F7F4;
+  --f-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0D1F23; --ctrl-bg: #F5F7F4; --ctrl-fg: #12333A; color-scheme: dark } }
+:root[data-theme="dark"] { --page: #0D1F23; --ctrl-bg: #F5F7F4; --ctrl-fg: #12333A; color-scheme: dark }
+
+html, body { height: 100% }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); margin: 0; }
+.wrap { margin: 0 auto; padding-inline: 16px; padding-block: 12px; align-items: center; display: flex; flex-direction: column; gap: 10px; }
+.screen { position: relative; width: var(--sw, 100%); aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--stage); border-radius: 6px; box-shadow: 0 10px 40px rgb(0 0 0 / .18); }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--stage); color: var(--ink); }
+
+
+.bar { width: var(--sw, 100%); max-width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--ctrl-bg); color: var(--ctrl-fg); border-radius: 6px; padding: 8px 12px; font-family: var(--f-mono); font-size: 13px; }
+.bar button { background: transparent; color: var(--ctrl-fg); border: 1px solid currentColor; border-radius: 4px; font: inherit; padding: 5px 10px; cursor: pointer; min-width: 40px; }
+.bar button:focus-visible, .time { font-variant-numeric: tabular-nums; white-space: nowrap }
+.sel { flex: 1 1 220px; min-width: 0 }
+.sel select { width: 100%; font: inherit; font-family: var(--f-body); background: transparent; color: var(--ctrl-fg); border: 1px solid currentColor; border-radius: 4px; padding: 5px 8px }
+.sel select option { color: #12333A; background: #F5F7F4 }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+.screen { touch-action: pan-y }
+
+
+.scene { position: absolute; inset: 0; padding: 92px 120px 96px; display: flex; flex-direction: column; gap: 30px; }
+.chrome { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 20px; color: var(--ink-soft); letter-spacing: .04em; }
+.kicker { font-family: var(--f-mono); font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--water); font-weight: 500 }
+.kicker.exam { color: var(--exam) }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: 104px; line-height: .98; letter-spacing: -.02em; margin: 0; text-wrap: balance; max-width: 1500px }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 68px; line-height: 1.04; letter-spacing: -.01em; margin: 0; text-wrap: balance; max-width: 1600px }
+p, li { font-size: 38px; line-height: 1.34; margin: 0 }
+.lead { font-size: 40px; color: var(--ink-soft); max-width: 1500px }
+.small { font-size: 26px; color: var(--ink-soft) }
+b, strong { font-weight: 600 }
+.hl { color: var(--water); font-weight: 600 }
+.ex { color: var(--exam); font-weight: 600 }
+ul.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px }
+ul.list li { padding-left: 38px; position: relative }
+ul.list li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--water) }
+ul.list.tight li { font-size: 33px }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: flex; flex-direction: column; gap: 12px }
+ol.steps li { counter-increment: s; padding-left: 64px; position: relative; font-size: 30px }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--water); color: var(--stage); font-family: var(--f-mono); font-size: 24px; display: grid; place-items: center }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+.panel { border-top: 6px solid var(--water); padding-top: 20px; display: flex; flex-direction: column; gap: 14px }
+.panel.exam { border-color: var(--exam) }
+.panel h3 { font-family: var(--f-display); font-size: 42px; font-weight: 700; margin: 0 }
+.formula { font-family: var(--f-mono); font-size: 54px; background: var(--water-pale); padding: 22px 34px; border-radius: 4px; align-self: flex-start; font-weight: 500 }
+.formula .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .25em }
+.formula .frac span:first-child { border-bottom: 3px solid var(--ink); padding: 0 .3em .1em }
+.formula .frac span:last-child { padding: .1em .3em 0 }
+.formula.sm { font-size: 40px }
+sub { font-size: .6em }
+.q { background: var(--exam-pale); border-left: 8px solid var(--exam); padding: 24px 32px; font-size: 34px; line-height: 1.35; font-style: italic }
+.verdict { font-family: var(--f-display); font-size: 52px; font-weight: 800; color: var(--exam) }
+.axes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 20px }
+.axis { border-top: 6px solid var(--water); padding-top: 18px; display: flex; flex-direction: column; gap: 12px }
+.axis .n { font-family: var(--f-mono); font-size: 64px; color: var(--water); font-weight: 600; line-height: 1 }
+.axis .t { font-family: var(--f-display); font-size: 38px; font-weight: 700; line-height: 1.05 }
+.axis .d { font-size: 25px; color: var(--ink-soft); line-height: 1.3 }
+.figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 32px }
+.fig { border-top: 3px solid var(--rule); padding-top: 14px }
+.fig .v { font-family: var(--f-mono); font-size: 42px; white-space: nowrap; font-weight: 600; color: var(--water); font-variant-numeric: tabular-nums }
+.fig .l { font-size: 25px; color: var(--ink-soft); line-height: 1.3 }
+.tree { display: flex; flex-direction: column; gap: 14px; }
+.node { display: flex; gap: 24px; align-items: baseline; font-size: 31px; }
+.node .tag { font-family: var(--f-mono); font-size: 24px; color: var(--stage); background: var(--water); padding: 4px 12px; border-radius: 3px; white-space: nowrap }
+.node .tag.exam { background: var(--exam) }
+.cover { justify-content: center; gap: 36px }
+.cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: repeating-linear-gradient(180deg, var(--water-pale) 0 14px, transparent 14px 30px); opacity: .9 }
+
+
+
+.dt { display: flex; flex-direction: column; }
+.dn { display: flex; align-items: center; gap: 16px }
+.dt.h .dn { display: grid; grid-template-columns: minmax(0,1fr) 590px }
+.dt.h .dn .dx { justify-self: start }
+.dn.v { flex-direction: column; align-items: stretch; gap: 8px }
+.dn.v .dx { align-self: flex-end }
+.dq { flex: 1; min-width: 0; border: 3px solid var(--water); border-radius: 12px; padding: 9px 18px; font-size: 26px; line-height: 1.22; background: var(--stage) }
+.dq .qn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--water); color: var(--stage); font-family: var(--f-mono); font-size: 20px; margin-right: 10px; vertical-align: 2px }
+.dq small { display: block; font-size: 21px; color: var(--ink-soft) }
+.dx { flex: none; font-family: var(--f-mono); font-size: 21px; padding: 7px 14px; border-radius: 999px; white-space: nowrap; font-weight: 500 }
+.dx.fin { background: var(--water-pale); color: var(--water); border: 2px solid var(--water) }
+.dx.f2 { background: var(--exam); color: var(--stage); border: 2px solid var(--exam) }
+.dx.re { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft) }
+.dxs { display: flex; flex-direction: column; gap: 6px; align-items: flex-end }
+.dc { height: 26px; margin-left: 44px; border-left: 3px solid var(--ink-soft); padding-left: 12px; font-family: var(--f-mono); font-size: 19px; color: var(--ink-soft); display: flex; align-items: center }
+.dend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.dend .big { font-family: var(--f-display); font-weight: 800; font-size: 34px; color: var(--stage); background: var(--exam); padding: 8px 22px; border-radius: 10px }
+.vgrid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 34px; align-items: start }
+.btag { font-family: var(--f-mono); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--stage); background: var(--water); padding: 6px 14px; border-radius: 4px; align-self: flex-start; margin-bottom: 12px }
+.btag.t { background: var(--ink) }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 20px; color: var(--ink-soft); align-items: center }
+
+.vt .dq { font-size: 23px; padding: 7px 14px }
+.vt .dc { height: 20px; font-size: 17px }
+.vt .dx { font-size: 19px; padding: 5px 12px }
+.vt .btag { font-size: 19px; margin-bottom: 8px }
+
+.r { opacity: 0; transform: translateY(18px); animation: up .45s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s) }
+.paused .r { animation-play-state: paused }
+@keyframes up { to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .r { animation: none; opacity: 1; transform: none } }
+
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<div class="screen" id="screen"><div class="stage" id="stage"></div></div>
+<div class="bar" id="bar">
+<button aria-label="Fase anterior" id="prev">◀ Anterior</button>
+<span class="time" id="time">1 / 22</span>
+<button aria-label="Fase siguiente" id="next">Siguiente ▶</button>
+<label class="sel"><span class="vh">Ir a la fase</span><select aria-label="Ir a la fase" id="jump"></select></label>
+<button aria-label="Pantalla completa" id="full">⛶</button>
+</div>
+</div>
+<script>
+const S = [
+{ t: "Portada", cls: "cover", h: `
+  <div class="kicker r">ETGOA · Tema 42 · Repaso para el 4.º ejercicio</div>
+  <h1 class="r">Evaluación del riesgo medioambiental de los medicamentos</h1>
+  <p class="lead r">Las claves del tema, cómo lo han preguntado los casos prácticos y cómo pueden preguntarlo.</p>
+  <p class="small r">Basado en el modelo de examen del tema 42 y en su informe EJ1/EJ4. Avanza con las flechas del teclado, los botones o deslizando el dedo.</p>
+  <div class="band"></div>`, min: 12 },
+
+{ t: "Los cinco ejes", h: `
+  <div class="kicker r">Mapa del tema</div>
+  <h2 class="r">Toda pregunta cae en uno de estos cinco ejes</h2>
+  <div class="axes">
+    <div class="axis r"><span class="n">1</span><span class="t">Uso humano</span><span class="d">Guía del Comité de Medicamentos de Uso Humano (CHMP), fases I y II, ficha técnica</span></div>
+    <div class="axis r"><span class="n">2</span><span class="t">Veterinario</span><span class="d">VICH GL6 y GL38, ramas acuática y terrestre, denegación</span></div>
+    <div class="axis r"><span class="n">3</span><span class="t">Plan Estratégico UE</span><span class="d">Comunicación de la Comisión: 4 objetivos y 6 ámbitos</span></div>
+    <div class="axis r"><span class="n">4</span><span class="t">Resistencias en el medio</span><span class="d">Una sola salud, depuradoras, lodos y estiércol, plan nacional</span></div>
+    <div class="axis r"><span class="n">5</span><span class="t">Método común</span><span class="d">PEC, PNEC, cociente de riesgo, residuo total, sustancias PBT</span></div>
+  </div>`},
+
+{ t: "La idea que ordena el tema", h: `
+  <div class="kicker r">La idea central</div>
+  <h2 class="r">Mismo método, consecuencia distinta</h2>
+  <div class="cols">
+    <div class="panel r"><h3>Uso humano</h3>
+      <p>Directiva 2001/83/CE y guía del CHMP.</p>
+      <p>El resultado <span class="hl">no puede ser criterio de denegación</span>.</p>
+      <p>Su efecto llega a la ficha técnica, el prospecto y las medidas de mitigación.</p></div>
+    <div class="panel exam r"><h3>Veterinario</h3>
+      <p>Reglamento (UE) 2019/6.</p>
+      <p>El riesgo ambiental <span class="ex">forma parte de la relación beneficio-riesgo</span>.</p>
+      <p>Se deniega si los riesgos ambientales no se han abordado, o si el principio activo es PBT y el medicamento va a animales productores de alimentos, salvo que sea esencial frente a un peligro grave para la sanidad animal.</p></div>
+  </div>`},
+
+{ t: "El cociente de riesgo", h: `
+  <div class="kicker r">Método común · 1</div>
+  <h2 class="r">Lo que llega frente a lo que el ecosistema tolera</h2>
+  <div class="formula r">RQ = <span class="frac"><span>PEC</span><span>PNEC</span></span></div>
+  <ul class="list">
+    <li class="r"><b>PEC</b>: concentración ambiental prevista. Lo que llega al agua, al suelo o al sedimento.</li>
+    <li class="r"><b>PNEC</b>: concentración prevista sin efecto sobre organismos no diana. Lo que el medio tolera.</li>
+    <li class="r"><span class="hl">RQ &lt; 1</span>: no se recomiendan más ensayos en ese compartimento.</li>
+    <li class="r"><span class="ex">RQ ≥ 1</span>: se sube de nivel (nivel B) para refinar la exposición o ampliar los estudios.</li>
+  </ul>`},
+
+{ t: "La concentración sin efecto", h: `
+  <div class="kicker r">Método común · 2</div>
+  <h2 class="r">PNEC: el ensayo más sensible dividido por un margen de prudencia</h2>
+  <div class="formula sm r">PNEC = <span class="frac"><span>valor de efecto</span><span>AF</span></span></div>
+  <ul class="list tight">
+    <li class="r">El factor de evaluación (AF) va <b>de 1000 a 10</b>: 1000 con pocos datos, 10 con una base experimental amplia.</li>
+    <li class="r"><b>Veterinario, nivel A</b>: datos agudos. CE50 de algas con factor 100; CE50 de dafnia y CL50 de peces con factor 1000.</li>
+    <li class="r"><b>Veterinario, nivel B</b>: NOEC crónica con factor 10.</li>
+    <li class="r"><b>Uso humano</b>: datos crónicos de algas, dafnia y peces; factor 10 sobre la CE10 o NOEC más baja.</li>
+  </ul>`},
+
+{ t: "La concentración prevista en uso humano", h: `
+  <div class="kicker r">Método común · 3</div>
+  <h2 class="r">PEC en agua superficial: la ecuación de la fase I</h2>
+  <div class="formula sm r">PEC<sub>SW</sub> = <span class="frac"><span>DOSE<sub>AS</sub> · F<sub>PEN</sub></span><span>WASTEW<sub>INHAB</sub> · DILUTION</span></span></div>
+  <div class="cols">
+    <ul class="list tight">
+      <li class="r">Dosis diaria máxima por paciente, en mg</li>
+      <li class="r">Penetración de mercado: <b>0,01</b> (el 1 % de la población)</li>
+      <li class="r">Agua residual: <b>200 L</b> por habitante y día</li>
+      <li class="r">Dilución: <b>10</b></li>
+      <li class="r"><b>Límite de acción</b>: 0,01 µg/L. Por debajo, riesgo improbable y fin de la evaluación. Desde ahí, fase II.</li>
+    </ul>
+    <div class="panel exam r"><h3>Ejemplo</h3>
+      <p>Dosis de 100 mg → 100 · 0,01 / 2000 = <b>0,5 µg/L</b></p>
+      <p>Supera el <span class="ex">límite de acción de 0,01 µg/L</span>: pasa a fase II.</p>
+      <p class="small">Con los valores por defecto, cualquier dosis desde 2 mg diarios lo alcanza, salvo que se refine la penetración con la prevalencia o el régimen de tratamiento.</p></div>
+  </div>`},
+
+{ t: "Uso humano: el marco", h: `
+  <div class="kicker r">Eje 1 · Uso humano</div>
+  <h2 class="r">Qué se evalúa, cuándo y dónde</h2>
+  <ul class="list tight">
+    <li class="r"><b>Cuándo</b>: toda solicitud inicial, <span class="ex">cualquiera que sea la base legal</span>, genéricos incluidos. Variaciones y extensiones, si aumenta la exposición. Renovaciones, no.</li>
+    <li class="r"><b>Qué</b>: cada sustancia activa. Fuera quedan los excipientes y los medicamentos con organismos modificados genéticamente.</li>
+    <li class="r"><b>Qué riesgos</b>: los del uso, la conservación y la eliminación. Los de la fabricación quedan fuera.</li>
+    <li class="r"><b>Dónde</b>: módulo 1.6 de la solicitud. Todo estudio que falte se justifica.</li>
+    <li class="r"><b>Guía</b>: guía del CHMP sobre la evaluación del riesgo medioambiental, revisión 1, aplicable desde el 1 de septiembre de 2024.</li>
+  </ul>`},
+
+{ t: "Uso humano: fase I", h: `
+  <div class="kicker r">Eje 1 · Fase I · Guía del CHMP (árbol simplificado)</div>
+  <h2 class="r">Árbol de decisión de la fase I en uso humano</h2>
+  <div class="dt h r">
+    <div class="dn"><div class="dq"><span class="qn">1</span>¿Sustancia natural o vacuna sin adyuvante?</div><span class="dx fin">Sí → Fin: basta justificar</span></div>
+    <div class="dc">No</div>
+    <div class="dn"><div class="dq"><span class="qn">2</span>¿Hay una evaluación previa de la misma sustancia?</div><span class="dx re">Sí → se reutiliza (o se actualiza)</span></div>
+    <div class="dc">No</div>
+    <div class="dn"><div class="dq"><span class="qn">3</span>¿Péptido o proteína no natural?</div><span class="dx fin">Sí, y excreta &lt; 10 % o biodegradable → Fin</span></div>
+    <div class="dc">No</div>
+    <div class="dn"><div class="dq"><span class="qn">4</span>¿Vale el límite de acción para esta sustancia?<small>No vale para alteradores endocrinos ni antiparasitarios (salvo antiprotozoarios)</small></div><span class="dx f2">No → Fase II directa</span></div>
+    <div class="dc">Sí</div>
+    <div class="dn"><div class="dq"><span class="qn">5</span>¿PEC<sub>SW</sub> ≥ 0,01 µg/L? <small>Primer cálculo de la PEC</small></div><span class="dx fin">No → Fin</span></div>
+    <div class="dc">Sí</div>
+    <div class="dn"><div class="dq"><span class="qn">6</span>¿Sigue ≥ 0,01 µg/L tras refinar F<sub>PEN</sub> (prevalencia, régimen)?</div><span class="dx fin">No → Fin</span></div>
+    <div class="dc">Sí</div>
+    <div class="dend"><span class="big">Fase II</span><div class="dq" style="flex:0 1 auto"><span class="qn">7</span>¿Ensayos a medida?</div><span class="dx f2">Sí → endocrinos, antibacterianos</span><span class="dx re">No → batería estándar</span></div>
+  </div>`},
+
+{ t: "Uso humano: grupos especiales y fase II", h: `
+  <div class="kicker r">Eje 1 · Grupos especiales y fase II</div>
+  <h2 class="r">Tres grupos con reglas propias</h2>
+  <div class="cols3">
+    <div class="panel r"><h3>Alteradores endocrinos</h3><p>Fase II siempre, sea cual sea la PEC, y ensayos a medida.</p></div>
+    <div class="panel r"><h3>Antiparasitarios</h3><p>Fase II siempre, salvo los antiprotozoarios.</p></div>
+    <div class="panel exam r"><h3>Antibacterianos</h3><p>Mantienen el límite. Batería propia: <b>2 cianobacterias</b>, alga verde, lodos activos y Daphnia. <span class="ex">Sin peces.</span></p></div>
+  </div>
+  <p class="r"><b>Fase II, nivel A</b>: solubilidad, reparto octanol-agua, adsorción, biodegradabilidad, algas, Daphnia, peces en primeras etapas, lodos activos y sedimento. <b>Nivel B</b>: solo si el A muestra riesgo.</p>
+  <p class="small r">Agua superficial, sedimento y depuradora se evalúan siempre; suelo, aguas subterráneas y envenenamiento secundario, solo por desencadenante. El medio marino no se evalúa por separado.</p>`},
+
+{ t: "Veterinario: fase I", h: `
+  <div class="kicker r">Eje 2 · Veterinario · Fase I · VICH GL6 (árbol simplificado)</div>
+  <h2 class="r">Árbol de decisión de la fase I veterinaria</h2>
+  <div class="vgrid vt">
+    <div class="dt r">
+      <span class="btag">Filtros comunes · cualquier sí → Fin</span>
+      <div class="dn v"><div class="dq">¿Exento por la normativa?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Sustancia natural que no altera el medio?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Solo animales no productores de alimentos?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Especie menor asimilada o pocos animales tratados?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Metabolización extensa? <small>Nada supera el 5 % de la radiactividad excretada</small></div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No → según el medio de cría ▶</div>
+    </div>
+    <div class="dt r">
+      <span class="btag">Rama acuática</span>
+      <div class="dn v"><div class="dq">¿Residuos eliminados sin llegar al medio (incineración)?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Instalación confinada? <small>Efluente tratado y vertido controlado</small></div><span class="dx f2">No (jaulas flotantes) → Fase II</span></div>
+      <div class="dc">Sí</div>
+      <div class="dn v"><div class="dq">¿Ecto o endoparasiticida?</div><span class="dx f2">Sí → Fase II</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿EIC &lt; 1 µg/L? <small>Concentración de introducción en el medio</small></div><div class="dxs"><span class="dx fin">Sí → Fin</span><span class="dx re">No → recalcular con mitigación</span><span class="dx f2">Sigue ≥ 1 → Fase II</span></div></div>
+    </div>
+    <div class="dt r">
+      <span class="btag t">Rama terrestre</span>
+      <div class="dn v"><div class="dq">¿Residuos eliminados sin llegar al medio (incineración)?</div><span class="dx fin">Sí → Fin</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿Animales en pastoreo?</div><span class="dx re">No (cría intensiva) → PEC suelo</span></div>
+      <div class="dc">Sí</div>
+      <div class="dn v"><div class="dq">¿Ecto o endoparasiticida?</div><span class="dx f2">Sí → Fase II</span></div>
+      <div class="dc">No</div>
+      <div class="dn v"><div class="dq">¿PEC en suelo &lt; 100 µg/kg? <small>Entrada directa, 5 cm superiores</small></div><div class="dxs"><span class="dx fin">Sí → Fin</span><span class="dx re">No → recalcular con mitigación</span><span class="dx f2">Sigue ≥ 100 → Fase II</span></div></div>
+    </div>
+  </div>`},
+
+{ t: "Veterinario: fase II y expediente", h: `
+  <div class="kicker r">Eje 2 · Veterinario · VICH GL38 y Reglamento (UE) 2019/6</div>
+  <h2 class="r">Fase II, mitigación y expediente</h2>
+  <ul class="list tight">
+    <li class="r"><b>Tres ramas</b>: acuicultura, cría intensiva y pastoreo. Nivel A conservador; nivel B si hay riesgo, sumando los metabolitos que superen el 10 % de la dosis.</li>
+    <li class="r"><b>Mitigación</b>, con 4 criterios acumulativos: reducir la exposición, encajar en la práctica agrícola, cumplir la legislación y poder demostrar su efecto reevaluando la exposición <span class="ex">con</span> la medida.</li>
+    <li class="r"><b>Expediente</b>: parte 3, último apartado de las pruebas de seguridad. II.3A6 en no biológicos, IIIa.3A6 en biológicos no inmunológicos, IIIb.3D en inmunológicos.</li>
+    <li class="r"><b>Organismos modificados genéticamente</b>: documento separado, conforme a la Directiva 2001/18/CE.</li>
+    <li class="r"><b>Genéricos</b>: por regla general no presentan documentación de seguridad, y con ella tampoco evaluación ambiental. Se les pueden exigir datos ambientales si la referencia se autorizó <span class="ex">antes del 1 de octubre de 2005</span>. En uso humano es al revés: el genérico siempre presenta la evaluación.</li>
+  </ul>`},
+
+{ t: "Sustancias PBT", h: `
+  <div class="kicker r">Método común · 4 · El peligro</div>
+  <h2 class="r">Persistente, bioacumulable y tóxica: se juzga la propiedad, no la exposición</h2>
+  <div class="cols3">
+    <div class="panel r"><h3>P</h3><p>Semivida &gt; 40 días en agua dulce y 60 en marina; 120 en sedimento dulce y suelo; 180 en sedimento marino.</p></div>
+    <div class="panel r"><h3>B</h3><p>Factor de bioconcentración &gt; 2000. Muy bioacumulable: &gt; 5000.</p></div>
+    <div class="panel r"><h3>T</h3><p>NOEC o CE10 a largo plazo &lt; 0,01 mg/L, o carcinógeno, mutágeno o tóxico para la reproducción.</p></div>
+  </div>
+  <p class="r">En uso humano el resultado <span class="hl">no altera la evaluación del riesgo</span> y va a la ficha técnica. En veterinaria, con animales productores de alimentos, <span class="ex">es motivo de denegación</span>.</p>`},
+
+{ t: "Plan Estratégico de la UE", h: `
+  <div class="kicker r">Eje 3 · Plan Estratégico</div>
+  <h2 class="r">Comunicación de la Comisión sobre productos farmacéuticos en el medio ambiente</h2>
+  <div class="cols">
+    <ul class="list tight">
+      <li class="r">Responde al mandato de la Directiva 2008/105/CE sobre calidad ambiental de las aguas.</li>
+      <li class="r"><b>4 objetivos</b>: medidas frente a los riesgos, innovación y economía circular, lagunas de conocimiento, y no comprometer el acceso a los tratamientos.</li>
+      <li class="r"><b>6 ámbitos de actuación</b>: concienciación y uso prudente, diseño menos dañino, mejor evaluación del riesgo, menos residuos, más vigilancia y más conocimiento.</li>
+    </ul>
+    <ul class="list tight">
+      <li class="r"><b>Vías principales</b>: depuradoras urbanas, esparcimiento de estiércol y acuicultura.</li>
+      <li class="r"><b>Ejemplos</b>: diclofenaco y buitres; ivermectina y escarabajos peloteros; feminización de peces.</li>
+      <li class="r"><b>Medidas</b>: envases ajustados, recogida de medicamentos no utilizados y vigilancia del agua.</li>
+    </ul>
+  </div>`},
+
+{ t: "Resistencias en el medio ambiente", h: `
+  <div class="kicker r">Eje 4 · Una sola salud</div>
+  <h2 class="r">El medio como reservorio y motor de la resistencia</h2>
+  <div class="cols">
+    <ul class="list tight">
+      <li class="r">Las <b>depuradoras</b> son un punto de entrada de genes y organismos resistentes.</li>
+      <li class="r"><b>Lodos y estiércol</b> usados como fertilizantes propagan la resistencia hasta la cadena alimentaria.</li>
+      <li class="r">Las <b>fábricas de terceros países</b> pueden contribuir a la resistencia a escala mundial.</li>
+    </ul>
+    <ul class="list tight">
+      <li class="r"><b>Directiva (UE) 2024/3019</b>: tratamiento cuaternario y responsabilidad ampliada del productor, que cubre <span class="ex">al menos el 80 %</span> de los costes.</li>
+      <li class="r">La exención alcanza a menos de 1 tonelada al año o a las sustancias fácilmente biodegradables.</li>
+      <li class="r"><b>PRAN</b>: línea de vigilancia ambiental de residuos de antibióticos y resistencias en depuradoras y aguas superficiales.</li>
+    </ul>
+  </div>`},
+
+{ t: "Cómo se pregunta en el 4.º ejercicio", h: `
+  <div class="kicker exam r">4.º ejercicio · El patrón</div>
+  <h2 class="r">Los casos no piden calcular: piden decidir y fundamentar</h2>
+  <p class="lead r">Los casos son integrados: un medicamento ficticio de principio a fin. El tema 42 ocupa una o dos subpreguntas.</p>
+  <div class="q r">El solicitante omite la evaluación medioambiental o la sustituye por una justificación. ¿Es aceptable?</div>
+  <p class="r">Ha salido así en <b>2023</b> (Evaluación Clínica y Preclínica) y en <b>2024</b> (Medicamentos Veterinarios), una vez por cada vertiente.</p>`},
+
+{ t: "Caso 2023: Rybiko®", h: `
+  <div class="kicker exam r">4.º ejercicio · 2023 · Evaluación Clínica y Preclínica · Pregunta 3</div>
+  <h2 class="r">Rybiko® (opoglutida): péptido de aminoácidos naturales, para control de peso</h2>
+  <div class="q r">En el módulo 1.6 la compañía presenta una justificación para no realizar estudios de evaluación del riesgo medioambiental. ¿Sería aceptable?</div>
+  <div class="cols">
+    <div class="r"><div class="verdict">Sí, con condiciones</div>
+      <p>La guía admite una justificación cuando el principio activo es una <span class="hl">sustancia natural</span>, como los péptidos. El enunciado dice que la molécula está formada por aminoácidos naturales.</p></div>
+    <ul class="list tight">
+      <li class="r">Si fuera un péptido <b>no natural</b>: excreción menor del 10 % o fácilmente biodegradable.</li>
+      <li class="r">Es una justificación razonada en el módulo 1.6, no una omisión.</li>
+      <li class="r">La evaluación es obligatoria con cualquier base legal y en uso humano no motiva denegación.</li>
+    </ul>
+  </div>`},
+
+{ t: "Caso 2024: genérico de Ricamed", h: `
+  <div class="kicker exam r">4.º ejercicio · 2024 · Medicamentos Veterinarios · Pregunta 8</div>
+  <h2 class="r">Genérico de Ricamed: oxitetraciclina, premezcla para terneros. Referencia autorizada en 2000</h2>
+  <div class="q r">El solicitante no aporta datos de ecotoxicidad porque es un genérico y la bioequivalencia está demostrada. ¿Hace falta el informe de evaluación medioambiental?</div>
+  <div class="cols">
+    <div class="r"><div class="verdict">Sí, debe aportarse</div>
+      <p>La referencia es <span class="ex">anterior al 1 de octubre de 2005</span>, así que la autoridad puede exigir al genérico datos ambientales.</p></div>
+    <ul class="list tight">
+      <li class="r">La bioequivalencia mide la exposición del animal tratado, no la de los organismos del medio.</li>
+      <li class="r">La fase I se hace siempre.</li>
+      <li class="r">Terneros en cría intensiva: rama terrestre, por el estiércol, con umbral de 100 µg/kg.</li>
+      <li class="r">Es un antimicrobiano: añade la lectura de resistencias.</li>
+    </ul>
+  </div>`},
+
+{ t: "Otras apariciones", h: `
+  <div class="kicker exam r">4.º ejercicio · Otras apariciones</div>
+  <h2 class="r">También aparece de forma indirecta</h2>
+  <ul class="list">
+    <li class="r"><b>2024 · X-CELL (perros), pregunta 4</b>: completar el cuadro del expediente. La evaluación medioambiental (IIIa.3A6) cierra las pruebas de seguridad de la parte 3. El perro no produce alimentos: no hay residuos, pero la evaluación ambiental se mantiene.</li>
+    <li class="r"><b>2024 · pregunta 10</b>: encuadrar el uso de antimicrobianos en el PRAN. El tema 42 aporta su pata ambiental.</li>
+    <li class="r"><b>2023 · INTESTIVET, pregunta 7</b>: enumerar los apartados del expediente de un biológico, entre ellos la evaluación medioambiental.</li>
+  </ul>`},
+
+{ t: "Cómo pueden preguntarlo: uso humano", h: `
+  <div class="kicker exam r">Posibles supuestos · Uso humano</div>
+  <h2 class="r">Variantes verosímiles del mismo patrón</h2>
+  <div class="tree">
+    <div class="node r"><span class="tag exam">Genérico sin ERA</span><span>No está exento por su base legal. Puede apoyarse en la evaluación aceptada de la referencia si justifica que sigue valiendo, con la misma información en ficha técnica y prospecto.</span></div>
+    <div class="node r"><span class="tag exam">Nueva indicación</span><span>Se actualiza si aumenta la exposición: nueva población, más dosis, nueva vía o forma. En la renovación no se exige.</span></div>
+    <div class="node r"><span class="tag exam">Te dan cifras</span><span>Dosis y penetración: calcula la PEC y decide si pasa a fase II.</span></div>
+    <div class="node r"><span class="tag exam">PEC &lt; 0,01</span><span>Si es un alterador endocrino o un antiparasitario, va igualmente a fase II.</span></div>
+    <div class="node r"><span class="tag exam">Antibiótico</span><span>¿Qué batería? Cianobacterias, alga verde, lodos activos y Daphnia, sin peces.</span></div>
+    <div class="node r"><span class="tag exam">RQ ≥ 1</span><span>Nivel B. Si persiste: ficha técnica, prospecto y mitigación. No se deniega.</span></div>
+  </div>`},
+
+{ t: "Cómo pueden preguntarlo: veterinario", h: `
+  <div class="kicker exam r">Posibles supuestos · Veterinario</div>
+  <h2 class="r">Donde el resultado sí decide la autorización</h2>
+  <div class="tree">
+    <div class="node r"><span class="tag exam">Pastoreo</span><span>Antiparasitario para vacuno en pastoreo: no para en fase I, pasa a fase II.</span></div>
+    <div class="node r"><span class="tag exam">PBT</span><span>Principio activo PBT para animales productores de alimentos: denegación, salvo carácter esencial frente a un peligro grave.</span></div>
+    <div class="node r"><span class="tag exam">Mitigación</span><span>Te proponen una medida: compruébala contra los 4 criterios acumulativos.</span></div>
+    <div class="node r"><span class="tag exam">Pocos animales</span><span>Tratamiento individual o de animales de compañía: parada en fase I.</span></div>
+    <div class="node r"><span class="tag exam">Acuicultura</span><span>Tratamiento en jaulas flotantes: no para en fase I.</span></div>
+    <div class="node r"><span class="tag exam">Con OMG</span><span>Documento separado conforme a la Directiva 2001/18/CE.</span></div>
+  </div>`},
+
+{ t: "Cómo construir la respuesta", h: `
+  <div class="kicker exam r">Método de respuesta</div>
+  <h2 class="r">Cuatro pasos para cada subpregunta</h2>
+  <ol class="steps">
+    <li class="r" style="font-size:36px"><b>Veredicto</b> en la primera línea: sí, no, o sí con condiciones.</li>
+    <li class="r" style="font-size:36px"><b>El dato del enunciado que decide</b>: fecha de autorización de la referencia, naturaleza de la molécula, especie y tipo de cría, uso humano o veterinario.</li>
+    <li class="r" style="font-size:36px"><b>La regla y su fuente</b>, por su nombre: Directiva 2001/83/CE, Reglamento (UE) 2019/6, guía del CHMP, VICH GL6 y GL38.</li>
+    <li class="r" style="font-size:36px"><b>Las cautelas</b>: qué cambiaría la respuesta.</li>
+  </ol>`},
+
+{ t: "Cifras para memorizar", h: `
+  <div class="kicker r">Para llevar al examen</div>
+  <h2 class="r">Las cifras que deciden</h2>
+  <div class="figs">
+    <div class="fig r"><div class="v">0,01 µg/L</div><div class="l">Límite de acción, agua superficial, uso humano</div></div>
+    <div class="fig r"><div class="v">0,01 · 200 · 10</div><div class="l">Penetración de mercado, litros por habitante y día, dilución</div></div>
+    <div class="fig r"><div class="v">1 µg/L</div><div class="l">Umbral veterinario, rama acuática</div></div>
+    <div class="fig r"><div class="v">100 µg/kg</div><div class="l">Umbral veterinario, suelo</div></div>
+    <div class="fig r"><div class="v">1000 → 10</div><div class="l">Horquilla del factor de evaluación</div></div>
+    <div class="fig r"><div class="v">1-10-2005</div><div class="l">Referencia anterior: se pueden exigir datos al genérico veterinario</div></div>
+    <div class="fig r"><div class="v">10 % · 5 %</div><div class="l">Péptido no natural excretado y metabolitos sumados · radiactividad excretada (metabolización extensa)</div></div>
+    <div class="fig r"><div class="v">4,5 · 80 %</div><div class="l">log Kow para la evaluación PBT definitiva · costes del tratamiento cuaternario a cargo del productor</div></div>
+  </div>`},
+];
+
+const stage = document.getElementById('stage'), screen = document.getElementById('screen'), wrap = document.getElementById('wrap');
+const jump = document.getElementById('jump');
+let idx = 0;
+S.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + s.t; jump.appendChild(o) });
+function render(i){
+  idx = Math.min(Math.max(0, i), S.length - 1); const s = S[idx];
+  stage.innerHTML = `<section class="scene ${s.cls || ''}">${s.h}</section>
+    <div class="chrome"><span>TEMA 42 · ETGOA</span><span>${idx+1} / ${S.length} · ${s.t}</span></div>`;
+  stage.querySelectorAll('.r').forEach((el, k) => el.style.setProperty('--d', (k * 0.06) + 's'));
+  document.getElementById('time').textContent = (idx + 1) + ' / ' + S.length;
+  jump.value = idx;
+  document.getElementById('prev').disabled = idx === 0;
+  document.getElementById('next').disabled = idx === S.length - 1;
+  try { history.replaceState(null, '', '#' + (idx + 1)) } catch (e) {}
+}
+function fit(){
+  const barH = document.getElementById('bar').offsetHeight + 34;
+  const w = Math.min(wrap.clientWidth - 32, (window.innerHeight - barH) * 16 / 9);
+  const sw = Math.max(240, w);
+  document.documentElement.style.setProperty('--sw', sw + 'px');
+  stage.style.transform = `scale(${sw / 1920})`;
+}
+document.getElementById('prev').onclick = () => render(idx - 1);
+document.getElementById('next').onclick = () => render(idx + 1);
+jump.onchange = () => render(+jump.value);
+document.addEventListener('keydown', e => {
+  if (e.target === jump) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); render(idx + 1) }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); render(idx - 1) }
+  if (e.key === 'Home') render(0);
+  if (e.key === 'End') render(S.length - 1);
+});
+screen.addEventListener('click', e => { const r = screen.getBoundingClientRect(); render(e.clientX - r.left < r.width / 3 ? idx - 1 : idx + 1) });
+let tx = null;
+screen.addEventListener('touchstart', e => { tx = e.touches[0].clientX }, { passive: true });
+screen.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) render(dx < 0 ? idx + 1 : idx - 1); tx = null });
+document.getElementById('full').onclick = () => { try { const p = document.documentElement.requestFullscreen?.(); p && p.catch(()=>{}) } catch(e){} };
+window.addEventListener('resize', fit); document.addEventListener('fullscreenchange', fit);
+fit();
+const h = parseInt((location.hash || '').slice(1), 10);
+render(Number.isFinite(h) ? h - 1 : 0);
+</script>
+</body>
+</html>
