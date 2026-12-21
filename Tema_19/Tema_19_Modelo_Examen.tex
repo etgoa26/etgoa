@@ -1,0 +1,225 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 19}}
+\rhead{\small ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 19}}\\
+    \vspace{0.15cm}
+        {\normalsize \textit{<<Evaluación de ensayos clínicos con medicamentos de uso humano y veterinarios:}}\\
+    {\normalsize \textit{ensayos de superioridad y no-inferioridad; elección del margen de no inferioridad;}}\\
+    {\normalsize \textit{diseños adaptativos.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+\section*{INTRODUCCIÓN}
+
+El \textbf{objetivo del contraste} es la primera decisión de un ensayo confirmatorio, y de ella dependen el comparador, el tamaño muestral, el peso de cada conjunto de análisis y la firmeza de la conclusión. Un medicamento puede necesitar demostrar que \textbf{gana} a su control, o solo que \textbf{no pierde} frente a él por más de una cantidad tolerable.
+
+En medicamentos de \textbf{uso humano} el marco jurídico es el \textbf{Reglamento (UE) n.º 536/2014 sobre los ensayos clínicos de medicamentos de uso humano}, desarrollado en España por el \textbf{Real Decreto 1090/2015}, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos. El Reglamento define el protocolo como el documento que describe los objetivos, el diseño, la metodología y las consideraciones estadísticas del ensayo, y evalúa la solicitud atendiendo a el planteamiento estadístico, los comparadores y los criterios de valoración. En medicamentos \textbf{veterinarios} rige el \textbf{Reglamento (UE) 2019/6 sobre medicamentos veterinarios}, cuyo anexo II ordena aplicar principios estadísticos establecidos conforme a las directrices publicadas por la Agencia.
+
+Tres directrices lo desarrollan con un armazón común a los dos ámbitos, la ICH E9 del Consejo Internacional de Armonización de Requisitos Técnicos para Medicamentos de Uso Humano (ICH) y la ICH E10, y la guía del Comité de Medicamentos de Uso Veterinario (CVMP), básicamente similar a su homóloga humana.
+
+\section*{1. ENSAYOS DE SUPERIORIDAD Y DE NO INFERIORIDAD}
+
+\textit{Fuente: directrices ICH E9 e ICH E10, y guía del CVMP sobre principios estadísticos.}
+
+\subsection*{1.1. El ensayo de superioridad}
+
+El ensayo de superioridad se diseña para \textbf{detectar una diferencia} entre tratamientos. Su hipótesis nula afirma la igualdad y la alternativa, la diferencia; cuando el contraste es significativo, con un valor de $p$ bilateral inferior a 0,05 o unilateral inferior a 0,025, se rechaza la hipótesis nula y se concluye que hay evidencia de una diferencia.
+
+Es la vía \textbf{más convincente} de establecer la eficacia, y admite tres formas:
+
+\begin{itemize}
+\item superioridad frente a placebo en un ensayo controlado con placebo;
+\item superioridad frente a un tratamiento activo de control;
+\item demostración de una relación dosis-respuesta.
+\end{itemize}
+
+El control activo sirve a ese fin únicamente cuando su eficacia está acreditada en la misma indicación y cabe esperar que vuelva a manifestarla en el nuevo ensayo.
+
+El nivel de significación acota el \textbf{error de tipo I}, la probabilidad de declarar una diferencia que no existe, y su control es requisito del ensayo. La trampa recurrente está en la lectura del resultado negativo. Un contraste no significativo solo permite concluir que no hay evidencia de diferencia, y esa ausencia de evidencia deja sin probar que ambos tratamientos sean igual de eficaces. El ensayo que sí gana aporta además una garantía interna, porque mostrar dentro del ensayo una eficacia distinta demuestra por sí mismo que el ensayo tenía sensibilidad.
+
+El conjunto de análisis principal es el \textbf{completo}, formado por todos los aleatorizados según su grupo de asignación. La superioridad debe demostrarse sobre el conjunto completo, porque incluir a los incumplidores diluye el efecto estimado y evita las estimaciones optimistas propias del análisis \textit{por protocolo}. Un resultado favorable no agota la evaluación, ya que el informe recoge las diferencias entre tratamientos y discute la relevancia clínica de los efectos observados y el beneficio adicional en relación con los posibles efectos adversos.
+
+En enfermedades graves con un control positivo disponible el ensayo frente a placebo puede resultar inaceptable. En veterinaria esa inaceptabilidad puede venir del bienestar animal o de la salud pública, y la idoneidad de un control u otro se decide estudio por estudio. El diseño de tres brazos sirve también a este objetivo, porque mide el tamaño del efecto frente a placebo y compara el producto en estudio con el control activo en un contexto donde la comparación entre control y placebo establece la sensibilidad del ensayo. El anexo II del Reglamento (UE) 2019/6 concreta la exigencia comparativa y ordena que los ensayos clínicos se realicen con animales testigo, comparando la eficacia del nuevo medicamento con la obtenida en la especie de destino con un medicamento veterinario autorizado en la Unión de eficacia aceptable acreditada para las mismas indicaciones y especies, con un placebo, o sin tratamiento.
+
+\subsection*{1.2. El ensayo de no inferioridad y el de equivalencia}
+
+\begin{defbox}[Def. --- Ensayo de no inferioridad]
+Ensayo que pretende demostrar que el producto en investigación \textbf{no es peor} que el comparador \textbf{en más de una cantidad pequeña preespecificada}, llamada margen de no inferioridad o delta ($\Delta$). El nombre induce a error, porque solo un ensayo de superioridad demuestra que un producto no es inferior a otro.
+\end{defbox}
+
+Ambos objetivos comparten la lógica del \textbf{intervalo de confianza} y se distinguen por su lateralidad:
+
+\begin{itemize}
+\item equivalencia, con el intervalo entero dentro de $[-\delta_1; \delta_2]$, márgenes que admiten ser asimétricos;
+\item no inferioridad, versión unilateral, con el intervalo entero por encima de $-\Delta$.
+\end{itemize}
+
+El nivel de confianza es el intervalo bilateral del 95 \%, y del 97,5 \% si se emplea unilateral, salvo los intervalos bilaterales del 90 \% de la bioequivalencia. La hipótesis nula sostiene aquí la \textbf{inferioridad}, de modo que el error de tipo I consiste en declarar no inferior un producto peor, y concluir no inferioridad desde el no rechazo de la hipótesis nula de ausencia de diferencia nunca es aceptable, porque intercambia los errores de tipo I y de tipo II.
+
+La guía de la EMA sobre la elección del margen de no inferioridad enumera cuándo procede el diseño: (i) similitud esencial sin bioequivalencia posible; (ii) ventaja potencial de seguridad sobre el estándar; (iii) comparación directa necesaria con el control activo; (iv) inaceptabilidad de toda pérdida importante de eficacia; (v) áreas sin brazo placebo posible. Todos ellos, salvo el primero, decaerían si pudiera demostrarse superioridad sobre la referencia. Las ventajas que lo motivan quedan fuera de la eficacia, y la guía admite un margen mayor con una ventaja de seguridad, una vía o una posología más cómodas, o superioridad en una variable secundaria, con dos variables principales. El margen tampoco se ciñe a la eficacia, porque también puede definirse para parámetros de seguridad.
+
+Estos ensayos tienen una propiedad incómoda que gobierna su ejecución. No son conservadores, de modo que los defectos de diseño o de conducta sesgan el resultado hacia la equivalencia, y por eso el conjunto completo y el \textit{por protocolo} son coprimarios. De ahí la exigencia de minimizar incumplimientos, retiradas y pérdidas de seguimiento. El comparador se elige igual en ambos ámbitos, ya que el idóneo está autorizado en la Unión y su eficacia consta cuantificada en ensayos de superioridad bien documentados.
+
+\subsection*{1.3. Sensibilidad del ensayo}
+
+\begin{defbox}[Def. --- Sensibilidad del ensayo]
+Capacidad de un ensayo clínico de \textbf{distinguir un tratamiento eficaz de otro menos eficaz o ineficaz}. Si falta en superioridad, el ensayo fracasa en demostrar la ventaja; si falta en no inferioridad, puede declarar no inferior a un tratamiento ineficaz.
+\end{defbox}
+
+En un ensayo de no inferioridad la sensibilidad se deduce de la evidencia histórica de sensibilidad a los efectos de los fármacos y la conducta apropiada del ensayo, de donde salen sus cuatro pasos críticos: (i) determinar que existe esa evidencia; (ii) diseñar el ensayo ajustándose al de los estudios que la sustentan; (iii) fijar el margen; (iv) ejecutarlo con alta calidad.
+
+La ejecución la erosionan el cumplimiento deficiente, la población poco respondedora o que mejora sola, la medicación concomitante que interfiere, los criterios diagnósticos mal aplicados y la evaluación sesgada. El promotor que persigue una diferencia se esfuerza en evitarlos; el que solo necesita no encontrarla tiene un estímulo menor.
+
+El uso sucesivo de comparadores algo peores erosiona el efecto real a lo largo de generaciones de productos, fenómeno llamado \textbf{efecto de arrastre} o \textit{biocreep}, que la exigencia de constancia y el tope del margen contienen. Sin sensibilidad histórica el diseño no sirve, porque en áreas donde los agentes eficaces no baten de forma constante al placebo, como la depresión o la rinitis alérgica, un ensayo de no inferioridad sin brazo placebo no es apropiado.
+
+\subsection*{1.4. Cambio de objetivo}
+
+El sentido ascendente es viable. Si el intervalo del 95 \% queda por encima de $-\Delta$ y también de cero, hay superioridad al 5 \%, y cabe calcular su valor de $p$ sin problema de multiplicidad, por corresponder a un contraste cerrado. Exige rigor de ensayo de no inferioridad, valores de $p$ reales de superioridad y mayor peso del análisis por intención de tratar.
+
+El sentido descendente obliga a justificar a posteriori un margen que nadie fijó, y solo es viable con margen predefinido o justificable, coincidencia del análisis por intención de tratar y del \textit{por protocolo}, rigor de ensayo de no inferioridad, sensibilidad suficiente y evidencia de que el control mostró su eficacia habitual. Lo prudente es fijar el margen en el protocolo siempre que la no inferioridad sea un desenlace admisible. Un intervalo más estrecho que el previsto se acepta tal cual, mientras que cambiar los márgenes a posteriori no es aceptable. La guía del CVMP recoge ambos sentidos y advierte que los conjuntos de análisis pesan distinto en uno y otro objetivo.
+
+\section*{2. ELECCIÓN DEL MARGEN DE NO INFERIORIDAD}
+
+\textit{Fuente: guía de la EMA sobre la elección del margen de no inferioridad y directriz ICH E10.}
+
+La selección del margen combina razonamiento estadístico y juicio clínico, se adapta al contexto clínico concreto y ninguna regla cubre todas las situaciones. Se preespecifica en el protocolo junto con la probabilidad de cobertura, porque siempre es posible encontrar un valor que produzca la conclusión deseada si se elige tras mirar los datos. La justificación satisface \textbf{dos exigencias acumulativas}, y el margen definitivo es el menor de los dos valores.
+
+\subsection*{2.1. Eficacia frente al placebo putativo}
+
+El requisito mínimo es la confianza en que el producto habría batido al placebo, y la forma de acreditarlo depende del diseño:
+
+\begin{itemize}
+\item \textbf{Tres brazos.} La superioridad sobre placebo se demuestra directamente y no hace falta definir delta para establecer la eficacia. Es el diseño recomendado, que valida dentro del propio ensayo la elección del margen.
+\item \textbf{Dos brazos.} La comparación con placebo es indirecta y obliga a definir el margen mediante una revisión sistemática de los estudios de la referencia frente a placebo, siendo delta el valor que mantiene por encima de cero el límite inferior del intervalo indirecto entre estudio y placebo; la solicitud presenta ambos intervalos.
+\end{itemize}
+
+El nombre técnico de ese placebo que nunca se administró es \textbf{placebo putativo}. Apoyarse en datos históricos arrastra cuatro amenazas que la solicitud debe discutir: (i) el sesgo de selección de los estudios incluidos; (ii) la constancia del diseño y de la práctica clínica; (iii) la constancia del efecto en el tiempo; (iv) el sesgo de publicación.
+
+La directriz ICH E10 fija el techo que resulta de todo ello, porque el margen no puede superar el menor tamaño de efecto que quepa esperar de forma fiable del fármaco activo frente a placebo en el contexto previsto, ya que una diferencia igual o mayor a favor del control dejaría al nuevo fármaco sin efecto demostrable.
+
+\subsection*{2.2. Ausencia de pérdida importante de eficacia}
+
+Acreditar que el producto habría batido al placebo rara vez basta, porque la comparación con la referencia importa por sí misma. Demostrar la no inferioridad no es un objetivo suficientemente detallado para un ensayo, y este segundo margen exige evidencia sobre qué diferencia se considera irrelevante en el área terapéutica.
+
+Cuatro justificaciones están expresamente excluidas:
+
+\begin{itemize}
+\item una proporción de la diferencia entre comparador y placebo, porque una gran ventaja de la referencia significa solo que la referencia es muy eficaz;
+\item el tamaño del efecto, que informa de lo difícil que es detectar una diferencia, no de su relevancia;
+\item una proporción fija de la variabilidad interindividual de la referencia;
+\item la potencia, pues la diferencia clínicamente importante no cambia con el tamaño del estudio.
+\end{itemize}
+
+La relación entre el margen y el tamaño de la muestra corre en sentido inverso al que sugiere la intuición. El tamaño muestral se basa en obtener un intervalo que muestre que los tratamientos difieren como mucho en una diferencia clínicamente aceptable; cuanto \textbf{más estrecho} sea el margen, más estrecho ha de ser el intervalo, y eso solo se logra con \textbf{más sujetos}. Un margen amplio exige menos.
+
+En variables dicotómicas una misma diferencia en puntos porcentuales no significa lo mismo cerca del 50 \% que cerca de los extremos, donde los márgenes deben acortarse o expresarse en razones de posibilidades. Nada obliga a que todas las variables del ensayo compartan un mismo margen.
+
+La guía de la EMA sobre la evaluación de medicamentos indicados para el tratamiento de infecciones bacterianas fija para la neumonía adquirida en la comunidad un análisis principal de resultado clínico en la población por intención de tratar, con un margen de no inferioridad del $-10$ \%, y agrupa la sinusitis bacteriana aguda entre las indicaciones que se sustentan con ensayos de superioridad.
+
+\subsection*{2.3. Cuando ningún margen es justificable}
+
+En la prevención de la muerte o de la morbilidad irreversible resulta muy difícil justificar un margen de cualquier tamaño, y un margen nulo impediría que productos igual de eficaces dieran datos positivos. La guía ofrece dos salidas:
+
+\begin{itemize}
+\item \textbf{Significación relajada.} Un ensayo de superioridad con nivel de significación menos estricto que 0,05, planificado y justificado en el protocolo, nunca adoptado al ver resultados no significativos, y con asesoramiento científico previo.
+\item \textbf{Ventaja en otro aspecto.} Dos variables principales, no inferioridad para la eficacia y superioridad para el otro factor importante del perfil.
+\end{itemize}
+
+El rendimiento del comparador dentro del ensayo condiciona todo lo anterior, ya que si difiere mucho del supuesto al definir el margen, este puede dejar de ser apropiado; el ensayo de tres brazos protege de ese riesgo porque estima directamente el efecto de la referencia.
+
+\section*{3. DISEÑOS ADAPTATIVOS}
+
+\textit{Fuente: documento de reflexión de la EMA sobre ensayos confirmatorios con diseño adaptativo, y guía del CVMP sobre principios estadísticos.}
+
+\begin{defbox}[Def. --- Diseño adaptativo]
+Diseño en el que la metodología estadística permite \textbf{modificar un elemento del diseño}, como el tamaño muestral, la razón de aleatorización o el número de brazos, \textbf{en un análisis intermedio}, con control completo del error de tipo I.
+\end{defbox}
+
+La postura reguladora combina interés y cautela. El diseño adaptativo puede acelerar el desarrollo o asignar los recursos con más eficiencia sin rebajar los estándares, y a la vez modificar el diseño en fase III contradice la naturaleza confirmatoria del estudio y rara vez es aceptable sin justificación; no alivia la carga de una planificación rigurosa, y las adaptaciones no planificadas convierten el ensayo en exploratorio. Su terreno propio es la \textbf{situación experimental difícil}, aquella en que la respuesta al placebo es difícil de predecir, la población es pequeña o la enfermedad rara, o hay restricciones éticas.
+
+Los requisitos mínimos son cinco:
+
+\begin{itemize}
+\item control del error de tipo I preespecificado;
+\item estimaciones del efecto e intervalos con la cobertura preespecificada;
+\item métodos preplanificados que justifiquen la combinación de las etapas;
+\item número limitado de modificaciones;
+\item datos intermedios de estadístico independiente a comité independiente.
+\end{itemize}
+
+Cada adaptación tiene su condición propia:
+
+\begin{itemize}
+\item \textbf{Tamaño muestral.} Se prefieren los métodos sobre datos ciegos, y más de una reestimación levanta la duda de que las condiciones experimentales no se comprendan.
+\item \textbf{Retirada de brazos.} Cabe parar el reclutamiento al placebo tras demostrar superioridad sobre él y seguir para la no inferioridad frente a la referencia; solo las hipótesis llevadas a la segunda etapa sustentan una reivindicación, y el rechazo de la hipótesis nula global no basta.
+\item \textbf{Variable principal.} Su cambio es difícil de justificar, porque describe un beneficio clínicamente relevante que no debería cambiar con resultados intermedios.
+\item \textbf{Razón de aleatorización.} La razón 1:1, habitual en superioridad, puede no ser la más eficiente en no inferioridad, donde conviene tratar a más pacientes con el producto experimental.
+\item \textbf{Cambio de objetivo.} Lo prudente es planificar como no inferioridad previendo el paso a superioridad; pasar de superioridad a no inferioridad con resultados intermedios a la vista no es aceptable.
+\item \textbf{Futilidad.} Continuar pese a que el análisis intermedio aconseja parar deja sin control la tasa de error de tipo I.
+\end{itemize}
+
+Los aleatorizados después del corte y antes de conocerse el resultado intermedio, el llamado \textit{overrunning}, reciben trato propio, porque la decisión se basa en los resultados finales y no en el análisis intermedio, presentándolos con y sin esos pacientes. Los cambios sustanciales introducidos por modificación del protocolo exigen que el análisis principal se estratifique según si los pacientes fueron aleatorizados antes o después del cambio.
+
+La armonización internacional está en curso. La directriz \textbf{ICH E20}, refrendada bajo el paso 2 y sometida a consulta pública, define el diseño adaptativo como el que permite modificaciones planificadas prospectivamente a partir del análisis intermedio de los datos acumulados y ordena las adaptaciones en cinco tipos: (i) parada temprana; (ii) adaptación del tamaño muestral; (iii) selección de población; (iv) selección de tratamiento; (v) adaptación de la asignación de participantes. Sigue siendo un borrador que hasta la guía definitiva del paso 5 no confirma la aceptación reguladora de su contenido ni desplaza a la guía regional vigente.
+
+En veterinaria la guía del CVMP admite el análisis intermedio dirigido a adaptar el diseño, para reestimar el tamaño muestral, parar por eficacia, futilidad o acontecimientos adversos, y suprimir o añadir brazos o grupos de dosis, si está justificado, planificado de antemano y descrito en el protocolo, con los métodos de ajuste de la inflación del error de tipo I y las reglas que ligan cada resultado a cada modificación.
+
+\section*{CONCLUSIÓN}
+
+La distancia entre ganar y no perder por poco decide el comparador, el tamaño de la muestra, el peso de cada conjunto de análisis y la firmeza de la conclusión. El margen y la adaptación se preespecifican porque elegirlos a la vista de los datos convierte una prueba en una descripción.
+
+\vspace{0.2cm}
+\section*{ANEXO. LECTURA DEL INTERVALO DE CONFIANZA SEGÚN EL OBJETIVO}
+
+Toda la materia se resume en dónde cae el intervalo de confianza de la diferencia entre el producto en estudio y el control, con el cero en la ausencia de diferencia y los valores positivos a favor del producto en estudio.
+
+\begin{itemize}
+\item \textbf{Superioridad demostrada.} El intervalo queda entero por encima de \textbf{cero}. Equivale a un valor de $p$ bilateral inferior a 0,05.
+\item \textbf{No inferioridad demostrada.} El intervalo queda entero por encima de \textbf{$-\Delta$}. Un intervalo situado entre $-\Delta$ y cero ---el producto es inferior, pero no más de $\Delta$--- sigue siendo suficiente; si ese desenlace no parece aceptable, lo que demuestra es que delta se eligió mal.
+\item \textbf{Equivalencia demostrada.} El intervalo queda entero dentro de $[-\delta_1; \delta_2]$.
+\item \textbf{Nada demostrado.} El intervalo cruza el límite pertinente. El punto estimado por sí solo no basta como indicador de eficacia relativa, porque con dos tratamientos igual de eficaces tiene un 50 \% de probabilidad de ser positivo y un 50 \% de ser negativo, sea cual sea el tamaño muestral.
+\end{itemize}
+
+Dos consecuencias prácticas se leen en el mismo dibujo. La primera es que el límite inferior del intervalo representa el grado de inferioridad respecto de la referencia que los datos permiten excluir, y es el número que se compara con el margen. La segunda es que no cabe excluir todo grado de inferioridad por muchos sujetos que se recluten, ya que si los tratamientos son en verdad igual de eficaces, descartar cualquier grado de inferioridad exigiría un experimento infinitamente grande; de ahí que un margen nulo haga imposible el desarrollo de productos de eficacia equivalente.
+
+\end{multicols}
+\end{document}

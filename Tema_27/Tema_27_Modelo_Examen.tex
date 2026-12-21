@@ -1,0 +1,478 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
+\definecolor{verde}{RGB}{10,125,107}
+\definecolor{azulm}{RGB}{43,98,196}
+\definecolor{ambar}{RGB}{224,169,74}
+\definecolor{gris}{RGB}{90,107,114}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 27}}
+\rhead{\small Última revisión: 17/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{cajaclave}[1][]{colback=green!5, colframe=green!45!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{cajaojo}[1][Ojo (examen)]{colback=orange!6, colframe=orange!65!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 27}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Información de medicamentos de uso humano y veterinarios: la ficha técnica/resumen de}}\\
+    {\normalsize \textit{características, el etiquetado y el prospecto. Consideraciones específicas de medicamentos de uso}}\\
+    {\normalsize \textit{humano: test de legibilidad, y excipientes de declaración obligatoria.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+La \textbf{información del medicamento} es una garantía sanitaria tan exigible como la calidad, la seguridad o la eficacia: de poco sirve un medicamento bien fabricado si quien lo prescribe o lo usa no dispone de instrucciones fiables. El ordenamiento configura \textbf{tres documentos oficiales}, parte de la autorización de comercialización y aprobados previamente por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS):
+
+\begin{cajaclave}[Los tres documentos de información]
+\textbf{Ficha técnica (FT)} $\rightarrow$ profesional sanitario (documento matriz).\\
+\textbf{Etiquetado} $\rightarrow$ identifica el medicamento sobre el envase.\\
+\textbf{Prospecto} $\rightarrow$ paciente o usuario, en lenguaje comprensible.
+\end{cajaclave}
+
+\textbf{Marco normativo, por rango:}
+\begin{itemize}
+\item \textbf{Legislación vinculante.} El texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios, aprobado por el \textbf{Real Decreto Legislativo 1/2015} (TRLGURMPS), exige que esta información se presentará, al menos, en la lengua española oficial del Estado y con ella se elaborará la ficha técnica, el prospecto y el etiquetado. En \textbf{uso humano} lo desarrolla el \textbf{Real Decreto 1345/2007}, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente, que transpone la \textbf{Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano}. En \textbf{uso veterinario} rige directamente el \textbf{Reglamento (UE) 2019/6 sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE} (aplicable desde 2022), complementado en España por el \textbf{Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente}.
+\item \textbf{Desarrollo técnico no vinculante.} Las directrices de la Comisión y de la Agencia Europea de Medicamentos (EMA) --- las plantillas armonizadas de \textbf{Revisión de la Calidad de los Documentos} (QRD, \textit{Quality Review of Documents}) y la \textbf{guía de legibilidad} --- concretan el \textbf{cómo}; la exigencia jurídica nace de la legislación anterior.
+\end{itemize}
+
+\begin{cajaclave}[Dónde va en el expediente (CTD)]
+Los tres documentos forman el \textbf{Módulo 1.3} del \textbf{Documento Técnico Común} (CTD, \textit{Common Technical Document}) de la solicitud: el submódulo 1.3.1 aloja la ficha técnica, el etiquetado y el prospecto, y el 1.3.4 la consulta a grupos diana de pacientes (test de legibilidad). En \textbf{veterinario}, el Reglamento (UE) 2019/6 no emplea el CTD humano: el resumen de las características del medicamento (RCP) acompaña a la solicitud y la documentación técnica sigue su \textbf{Anexo II}.
+\end{cajaclave}
+
+\section*{1. LA FICHA TÉCNICA (FT) O RESUMEN DE LAS CARACTERÍSTICAS DEL MEDICAMENTO}
+
+\begin{defbox}[Def. --- Ficha técnica (FT) / RCP]
+Documento autorizado por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) que recoge las condiciones de uso autorizadas y sintetiza la \textbf{información científica dirigida a los profesionales sanitarios}. Es el \textbf{documento matriz}: el etiquetado y el prospecto se ajustan a su contenido; su modificación exige autorización previa o notificación.
+\end{defbox}
+
+\subsection*{1.1. Estructura de la FT humana (10 apartados)}
+La ficha técnica o el resumen de características del producto contendrá, por este orden, los datos siguientes:
+\begin{enumerate}
+\item Nombre del medicamento.
+\item Composición cualitativa y cuantitativa.
+\item Forma farmacéutica.
+\item Datos clínicos.
+\item Propiedades farmacológicas: 5.1 Propiedades farmacodinámicas. 5.2 Propiedades farmacocinéticas. 5.3 Datos preclínicos sobre seguridad.
+\item Datos farmacéuticos: 6.1 Lista de excipientes. 6.2 Incompatibilidades. 6.3 Periodo de validez. 6.4 Precauciones especiales de conservación. 6.5 Naturaleza y contenido del envase. 6.6 Precauciones especiales de eliminación, y «otras manipulaciones», en su caso.
+\item Titular de la autorización.
+\item Número de autorización.
+\item Fecha de la primera autorización/renovación.
+\item Fecha de la revisión del texto.
+\end{enumerate}
+
+\begin{cajaclave}[Sección 4 --- Datos clínicos]
+\begin{itemize}
+\item 4.1 indicaciones terapéuticas;
+\item 4.2 posología y forma de administración;
+\item 4.3 contraindicaciones;
+\item 4.4 advertencias y precauciones especiales de empleo;
+\item \textbf{4.5 interacciones} con otros medicamentos y otras formas de interacción;
+\item 4.6 embarazo y lactancia;
+\item 4.7 efectos sobre la capacidad para conducir y utilizar máquinas;
+\item \textbf{4.8 reacciones adversas};
+\item 4.9 sobredosis.
+\end{itemize}
+\end{cajaclave}
+Los datos preclínicos se describen \textbf{en dos niveles}. La sección 4.6 recoge solo las conclusiones de los estudios de toxicidad para la reproducción, y la 5.3 los detalla de forma breve y cualitativa; si un efecto aparece solo a exposiciones suficientemente superiores a la exposición humana máxima, se declara su escasa relevancia clínica. La estructura está \textbf{armonizada} en la UE por las plantillas QRD y la guía de RCP de la Comisión.
+
+\subsection*{1.2. La FT veterinaria (Reg. (UE) 2019/6)}
+El Reglamento (UE) 2019/6 fija su contenido:
+El resumen de las características del medicamento contendrá, en el orden indicado:
+\begin{itemize}
+\item la denominación, concentración y forma farmacéutica;
+\item la composición cualitativa y cuantitativa de los principios activos;
+\item la información clínica (especies de destino, indicaciones, contraindicaciones, advertencias, precauciones, acontecimientos adversos, uso en gestación/lactancia, interacciones, vía y dosificación, sobredosis y, cuando proceda, los tiempos de espera);
+\item la información farmacológica (código ATC-VET, farmacodinámica y farmacocinética);
+\item los datos farmacéuticos;
+\item y los datos administrativos.
+\end{itemize}
+
+\begin{cajaojo}[Diferencias clave: humana vs. veterinaria]
+La FT veterinaria añade \textbf{especies de destino} y, en animales productores de alimentos, el \textbf{tiempo de espera} (plazo tras la administración que evita residuos peligrosos para el consumidor).
+\end{cajaojo}
+El \textbf{balance beneficio-riesgo} es una conclusión de la evaluación y figura en el \textbf{informe de evaluación}; el RCP humano y el veterinario carecen de esa sección.
+
+\section*{2. EL ETIQUETADO}
+
+\begin{defbox}[Def. --- Etiquetado]
+Conjunto de informaciones del \textbf{embalaje exterior} y del \textbf{acondicionamiento primario} que garantiza la \textbf{inequívoca identificación} del medicamento y su correcta administración.
+\end{defbox}
+Dos reglas transversales:
+\begin{itemize}
+\item El etiquetado y el prospecto del medicamento habrán de ser conformes a la información de su ficha técnica.
+\item los datos que han de mencionarse obligatoriamente estarán expresados en caracteres fácilmente legibles, claramente comprensibles e indelebles.
+\end{itemize}
+
+\subsection*{2.1. Etiquetado de uso humano}
+El Real Decreto 1345/2007 fija en un anexo los veintidós datos del \textbf{embalaje exterior}:
+\begin{enumerate}
+\item nombre del medicamento (denominación, dosificación, forma farmacéutica y, cuando proceda, destinatarios lactantes, niños o adultos), con la denominación oficial española o común internacional si tiene hasta tres principios activos;
+\item nombre en \textbf{braille};
+\item composición cualitativa y cuantitativa en principios activos;
+\item la relación de los excipientes que tengan una acción o efecto conocidos y que sean de declaración obligatoria. Además, deberán indicarse todos los excipientes cuando se trate de un producto inyectable, de una preparación tópica o de un colirio;
+\item forma farmacéutica y contenido en peso, volumen o unidades de administración;
+\item forma de administración y vía de administración;
+\item advertencia <<Mantener fuera del alcance y de la vista de los niños>>;
+\item advertencias especiales, cuando el medicamento las requiera;
+\item en los radiofármacos, condiciones de transporte de mercancías peligrosas;
+\item en los gases medicinales, especificaciones técnicas, condiciones de suministro y transporte y símbolos;
+\item caducidad en mes y año y, si la estabilidad se reduce tras reconstituir, diluir o abrir, tiempo de validez con un recuadro para anotarlo;
+\item precauciones particulares de conservación, en su caso;
+\item precauciones de eliminación y símbolos de recogida autorizados;
+\item nombre y dirección del titular de la autorización de comercialización del medicamento y, en su caso, el nombre del representante local designado por el titular;
+\item Código Nacional del Medicamento;
+\item lote de fabricación;
+\item indicación de uso en los medicamentos no sujetos a prescripción médica;
+\item condiciones de prescripción y dispensación;
+\item símbolos, siglas y leyendas normalizados (Anexo visual C), entre ellos las siglas H (uso hospitalario), DH (diagnóstico hospitalario o prescripción por determinados especialistas), TLD (dispensación renovable) y MTP (medicamentos tradicionales a base de plantas);
+\item recuadro para la posología recetada, la duración y la frecuencia;
+\item cupón precinto del Sistema Nacional de Salud, cuando proceda;
+\item en los medicamentos con \textbf{dispositivos de seguridad}, código de barras bidimensional y código de producto y número de serie en caracteres visibles.
+\end{enumerate}
+Los \textbf{acondicionamientos primarios} habrán de incluir las informaciones recogidas en la parte primera, salvo las condiciones de prescripción y dispensación, el recuadro de posología, el cupón precinto y las leyendas; sin embalaje exterior, los llevan todos. Dentro de un embalaje exterior admiten un \textbf{contenido reducido}:
+\begin{itemize}
+\item \textbf{Blíster y tiras}: nombre del medicamento, fecha de caducidad, número de lote de fabricación y nombre del titular de la autorización de comercialización, garantizando nombre, caducidad y lote en cada unidad si se corta.
+\item \textbf{Envase muy pequeño} (p. ej. ampollas): nombre (y vía de administración si es necesario), fecha de caducidad, número de lote, forma de administración si procede y contenido en peso, volumen o unidades; los radiofármacos añaden bequerelios, símbolo de radiactividad y fabricante.
+\item \textbf{Ampolla de disolvente}: identificación y volumen del contenido, titular, lote y caducidad.
+\end{itemize}
+Todos ellos llevan además cualquier otra información necesaria para la conservación y uso seguro del medicamento.
+
+\subsection*{2.2. Etiquetado veterinario: diferencias}
+El Reglamento (UE) 2019/6 regula el etiquetado de forma directa y el Real Decreto 1157/2021 se remite a él. Frente al uso humano, cambia en estos puntos:
+\begin{itemize}
+\item \textbf{Lista cerrada}: el acondicionamiento primario y el embalaje exterior llevan la información enumerada, y cada uno no contendrá otra información que no sea esa; los datos nacionales solo entran si la AEMPS admite, a petición del solicitante, información adicional de utilidad que sea compatible con el resumen de las características del medicamento y que no sea publicidad.
+\item \textbf{Datos propios}: las especies de destino y, cuando sea de aplicación, el tiempo de espera, aunque sea igual a cero; en el embalaje exterior, la advertencia de que es únicamente <<para el tratamiento de animales>> y, si procede, la indicación <<medicamento veterinario homeopático>>.
+\item \textbf{Formato armonizado}: lote precedido de <<Lot>>, caducidad <<mm/aaaa>> precedida de <<Exp.>>, y abreviaturas o pictogramas comunes a toda la Unión.
+\item \textbf{Datos coincidentes}: como en humano, el acondicionamiento primario incluye las precauciones de conservación, y el embalaje exterior, el contenido en peso, volumen o número de unidades de acondicionamiento primario, la advertencia sobre los niños, la recomendación de leer el prospecto y, sin prescripción veterinaria, las indicaciones.
+\item \textbf{Composición}: se declaran solo los principios activos, sin la relación de excipientes.
+\item \textbf{Titular}: basta su nombre, razón social o logotipo; el representante del titular figura en el prospecto.
+\item \textbf{Identificación nacional}: el número de autorización de comercialización; la AEMPS podrá autorizar que en el embalaje exterior se añada un código de identificación que podrá sustituir al número de autorización de comercialización.
+\item \textbf{Braille potestativo}: en el embalaje exterior o, en su defecto, en el etiquetado de los envases de los medicamentos destinados a animales de compañía, podrán figurar impreso en alfabeto braille los datos necesarios para la correcta identificación.
+\item \textbf{Unidades pequeñas}: denominación, datos cuantitativos del principio activo, lote y caducidad, sin titular, dentro de un embalaje exterior completo.
+\end{itemize}
+
+\section*{3. EL PROSPECTO}
+
+\begin{defbox}[Def. --- Prospecto]
+Información escrita que acompaña al medicamento \textbf{dirigida al paciente o usuario} (no al profesional). Se elabora conforme a la FT; el prospecto deberá ser legible, claro, asegurando su comprensión por el paciente y reduciendo al mínimo los términos de naturaleza técnica.
+\end{defbox}
+Su \textbf{inserción es obligatoria} en todos los medicamentos, salvo si toda la información exigida se incluye en el embalaje exterior o, en su defecto, en el acondicionamiento primario.
+
+\subsection*{3.1. Contenido humano (orden tasado)}
+Sigue el recorrido del paciente (ver \textbf{Anexo B}):
+\begin{enumerate}
+\item identificación y grupo farmacoterapéutico;
+\item indicaciones;
+\item información previa a la toma (contraindicaciones, precauciones, interacciones, advertencias);
+\item instrucciones de uso (posología, forma y vía, frecuencia, duración, sobredosis, dosis omitida);
+\item efectos adversos (con \textbf{invitación expresa a notificar} al Sistema Español de Farmacovigilancia);
+\item referencia a la fecha de caducidad que figure en el envase y conservación;
+\item composición;
+\item titular y responsable de fabricación;
+\item fecha de revisión.
+\end{enumerate}
+Además, el titular garantizará que, previa solicitud de las organizaciones de pacientes, el prospecto esté disponible en formatos apropiados para las personas invidentes o con visión parcial.
+
+\subsection*{3.2. Contenido veterinario}
+El prospecto veterinario contendrá:
+\begin{itemize}
+\item el titular, el fabricante y, en su caso, el representante del titular;
+\item la denominación, concentración y forma farmacéutica;
+\item la composición cualitativa y cuantitativa de los principios activos;
+\item las especies de destino, la posología por especie y la vía de administración;
+\item las indicaciones;
+\item las contraindicaciones y los acontecimientos adversos;
+\item el tiempo de espera, cuando sea de aplicación, aunque sea igual a cero;
+\item las precauciones de conservación;
+\item la información para la protección de la seguridad;
+\item y la clasificación del medicamento;
+\item el número de la autorización de comercialización, los sistemas de recogida y los datos de contacto para notificar acontecimientos adversos.
+\end{itemize}
+Como cierre del sistema, la información del etiquetado y del prospecto veterinarios se ajustará al resumen de las características del medicamento: el RCP es la fuente; etiquetado y prospecto, sus proyecciones.
+
+\section*{4. CONSIDERACIONES ESPECÍFICAS DE USO HUMANO: TEST DE LEGIBILIDAD}
+
+La comprensibilidad del prospecto se \textbf{demuestra} con usuarios reales. La Directiva 2001/83/CE exige que el prospecto refleje los resultados de las consultas con grupos diana de pacientes para garantizar su legibilidad, claridad y facilidad de utilización, y que al solicitar la autorización se proporcionen a la autoridad competente los resultados de las evaluaciones realizadas en cooperación con grupos diana de pacientes. El Real Decreto 1345/2007 reitera la \textbf{consulta a pacientes o usuarios} como condición del prospecto.
+
+\begin{defbox}[Def. --- Test de legibilidad]
+Se entrevista a usuarios reales con la maqueta del prospecto y se comprueba que \textbf{encuentran}, \textbf{entienden} y pueden \textbf{actuar} conforme a la información clave de seguridad.
+\end{defbox}
+
+\begin{cajaclave}[Criterio de éxito y logística]
+\textbf{Cuestionario.} el test se apoya en un cuestionario de entre 12 y 15 preguntas, cada una centrada en un mensaje clave de seguridad distinto del prospecto (p. ej. qué hacer si se olvida una dosis, cómo actuar ante un efecto adverso concreto).\\
+\textbf{Criterio 90/90.} la información solicitada puede ser encontrada por el 90\,\% de los participantes, de los cuales el 90\,\% demuestra que la entiende; es decir, 16 de 20 participantes son capaces de encontrar la información y responder correctamente a cada una de esas preguntas. El criterio se exige \textbf{pregunta por pregunta}: no se admite promediar ni agregar los resultados entre preguntas.\\
+\textbf{Muestra.} se recomienda una ronda piloto de unos 3 a 6 participantes y rondas sucesivas hasta lograr datos satisfactorios en un grupo de 10, hasta un total de 20 participantes (excluido el piloto).\\
+\textbf{Duración.} el test se diseña para no durar más de 45 minutos y evitar fatigar a los participantes.
+\end{cajaclave}
+
+La AEMPS precisa dos extremos:
+\begin{itemize}
+\item los resultados de las consultas a pacientes o usuarios deben presentarse en el módulo 1.3.4 del expediente CTD;
+\item las consultas deben realizarse con las maquetas reales del prospecto a color, porque la legibilidad no depende solo del texto, sino también del diseño (contraste, tamaño de letra, pictogramas).
+\end{itemize}
+Todos los prospectos se someten al test, salvo exención justificada (p. ej. prospectos puente muy similares a uno ya testado).
+
+\section*{5. EXCIPIENTES DE DECLARACIÓN OBLIGATORIA}
+
+\begin{defbox}[Def. --- Excipiente de declaración obligatoria]
+\textbf{Excipiente}: componente del medicamento distinto del principio activo y del material de acondicionamiento. Los de \textbf{declaración obligatoria} son los de \textbf{acción o efecto conocidos} cuyo conocimiento es necesario para una correcta administración y uso.
+\end{defbox}
+Por eso en el etiquetado, en la declaración de la composición del medicamento, se incluirán los excipientes de declaración obligatoria cuyo conocimiento resulte necesario para una correcta administración y uso, y se irán actualizando conforme a los avances científicos y técnicos y de acuerdo con lo que se establezca en la Unión Europea.
+
+La \textbf{lista armonizada} de esos excipientes, con su texto de advertencia, es europea. La Comisión Europea la elabora en el anexo de su guía «Excipients in the labelling and package leaflet of medicinal products for human use» (excipientes en el etiquetado y el prospecto de los medicamentos de uso humano), y los excipientes de acción o efecto conocidos incluidos en ella son los que deben figurar en el envase, y el Real Decreto 1345/2007 remite a lo que se establezca en la Unión Europea.
+
+La declaración opera en dos planos:
+\begin{itemize}
+\item \textbf{Etiquetado:} se declaran los excipientes de \textbf{esa lista armonizada}, y deberán indicarse todos los excipientes cuando se trate de un producto inyectable, de una preparación tópica o de un colirio.
+\item \textbf{Ficha técnica:} la sección 2 declara los de declaración obligatoria cualitativa y cuantitativamente, y la 6.1 lista todos los excipientes solo cualitativamente, incluso los presentes en pequeñas cantidades, como las tintas de impresión.
+\item \textbf{Prospecto:} listado completo de la composición + \textbf{advertencia explicativa} sobre el excipiente y la precaución que comporta.
+\end{itemize}
+Ejemplos paradigmáticos:
+
+\begin{itemize}
+\item \textbf{Lactosa}: intolerancia a azúcares.
+\item \textbf{Manitol}: efecto laxante leve por vía oral desde 10 g.
+\item \textbf{Sorbitol}: fuente de fructosa, a evitar en la intolerancia hereditaria a la fructosa.
+\item \textbf{Aspartamo}: fuente de fenilalanina (fenilcetonuria).
+\item \textbf{Sodio}: control en dietas hiposódicas.
+\item \textbf{Etanol}: alcohol (embarazo, hepatopatía, niños).
+\item \textbf{Colorantes azoicos}: reacciones de tipo alérgico.
+\end{itemize}
+En cada caso, la advertencia permite que el paciente sensible evite el riesgo sin renunciar al tratamiento.
+
+\section*{CONCLUSIÓN}
+
+La ficha técnica, el etiquetado y el prospecto forman un sistema jerárquico de información. La ficha técnica, dirigida al profesional, es la fuente de la que el etiquetado toma los datos que identifican el medicamento y el prospecto, lo esencial que el paciente necesita en lenguaje comprensible. En uso humano, el test de legibilidad y la declaración de excipientes hacen esa información útil y segura.
+
+\end{multicols}
+
+\clearpage
+\begin{center}
+{\large\bfseries Anexo visual A \textemdash{} El etiquetado del embalaje exterior}
+\end{center}
+\vspace{1pt}
+{\footnotesize\color{gris} Material de repaso, no se escribe a mano en el ejercicio: ilustra los datos del apartado 2 (etiquetado de uso humano).}
+\vspace{6pt}
+
+\begin{center}
+\fbox{\includegraphics[width=0.82\textwidth]{etiqueta_realista_Tema_27.png}}
+\end{center}
+\begin{center}\footnotesize\itshape Estuche de un medicamento de uso humano (ejemplo ilustrativo): as\'i se disponen sobre el embalaje exterior los datos obligatorios.\end{center}
+
+\vspace{4pt}
+\begin{center}{\bfseries\small El etiquetado, dato a dato}\end{center}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize,
+  campo/.style={draw=verde!60, fill=verde!5, rounded corners=2pt, align=left, inner sep=4pt},
+  nuance/.style={draw=ambar, fill=ambar!12, rounded corners=3pt, align=left, inner sep=5pt, text width=4.3cm},
+  esp/.style={draw=azulm, fill=azulm!8, rounded corners=3pt, align=left, inner sep=5pt, text width=4.3cm},
+  leader/.style={-{Stealth[length=2mm]}, gris, thick},
+]
+\node[draw=verde, line width=1pt, rounded corners=4pt, minimum width=8.4cm, minimum height=10.2cm, fill=white] (box) at (0,0) {};
+\node[anchor=north] at (box.north) {\scriptsize\color{gris} EMBALAJE EXTERIOR (estuche)};
+\node[draw=verde!40, fill=verde!8, minimum width=0.7cm, minimum height=9.4cm, rounded corners=2pt] (braille) at (-3.6,-0.25) {};
+\node[rotate=90, font=\tiny\bfseries, verde] at (-3.6,-0.25) {NOMBRE EN BRAILLE};
+\node[campo, text width=6.1cm] (nombre) at (0.35,3.7)
+  {\textbf{Amoxicilina 500 mg} \\ \scriptsize c\'apsulas duras $\cdot$ \textbf{V\'ia oral} $\cdot$ 20 c\'apsulas};
+\node[campo, text width=6.1cm, below=3pt of nombre] (comp)
+  {\scriptsize\textbf{Composici\'on:} principio activo + \\ \scriptsize excipientes de \textbf{declaraci\'on obligatoria}};
+\node[campo, text width=6.1cm, below=3pt of comp] (adv)
+  {\scriptsize\textbf{<<Mantener fuera del alcance y de la vista de los ni\~nos>>}};
+\node[campo, text width=2.9cm, below=3pt of comp.south west, anchor=north west, yshift=-0.9cm] (simb)
+  {\scriptsize \textbf{S\'imbolos y siglas} \\ H $\cdot$ DH $\cdot$ TLD $\cdot$ MTP};
+\node[campo, text width=2.9cm, right=3pt of simb] (cad)
+  {\scriptsize \textbf{Caducidad} (mes/a\~no) \\ \textbf{Lote}};
+\node[campo, text width=6.1cm, below=1.0cm of simb.south west, anchor=north west] (cn)
+  {\scriptsize \textbf{C\'odigo Nacional} + c\'odigo de barras};
+\node[campo, text width=6.1cm, below=3pt of cn] (disp)
+  {\scriptsize \textbf{Dispositivos de seguridad:} identificador \'unico (DataMatrix) + contra manipulaciones};
+\node[esp] (n-braille) at (-8.2,2.7) {\textbf{Rasgo espa\~nol 1 --- Braille.} El \textbf{nombre en braille} es obligatorio en el embalaje exterior.};
+\draw[leader] (n-braille.east) to[out=0,in=180] (braille.west);
+\node[esp] (n-simb) at (-8.2,-1.2) {\textbf{Rasgo espa\~nol 2 --- S\'imbolos.} Siglas de dispensaci\'on: \textbf{H} hospitalario, \textbf{DH} diagn\'ostico hospitalario, \textbf{TLD} dispensaci\'on renovable, \textbf{MTP} tradicional a base de plantas. Los s\'imbolos gr\'aficos, en el Anexo visual C.};
+\draw[leader] (n-simb.east) to[out=0,in=180] (simb.west);
+\node[nuance] (n-exc) at (8.2,3.3) {\textbf{Ojo (examen).} Se declaran los excipientes de la lista; pero \textbf{todos} si es \textbf{inyectable}, \textbf{t\'opico} o \textbf{colirio}.};
+\draw[leader] (n-exc.west) to[out=180,in=0] (comp.east);
+\node[nuance] (n-disp) at (8.2,-1.5) {\textbf{Reglamento Delegado (UE) 2016/161.} El \textbf{identificador \'unico} + el dispositivo \textbf{contra manipulaciones} = dispositivos de seguridad (SEVeM).};
+\draw[leader] (n-disp.west) to[out=180,in=0] (disp.east);
+\node[nuance, text width=4.3cm] (n-red) at (8.2,-5.0) {\textbf{Envase peque\~no} (en embalaje exterior): \textbf{contenido reducido}. \textbf{Bl\'ister}: nombre, caducidad, lote y \textbf{titular}. \textbf{Ampolla}: nombre, caducidad, lote, forma de administraci\'on y \textbf{contenido}.};
+\draw[leader] (n-red.west) to[out=180,in=0] (cad.east);
+\end{tikzpicture}}
+\vspace{4pt}
+{\footnotesize\color{gris} El acondicionamiento primario (bl\'ister/frasco) repite los datos esenciales de identificaci\'on; cuando es demasiado peque\~no, la norma admite el contenido reducido indicado arriba. El etiquetado veterinario (Reg. (UE) 2019/6) sigue una l\'ogica paralela: <<Lot>>, <<Exp.>>, especies de destino, <<para el tratamiento de animales>> y tiempo de espera.}
+
+\clearpage
+\begin{center}
+{\large\bfseries Anexo visual B \textemdash{} El prospecto de uso humano: orden tasado como recorrido del paciente}
+\end{center}
+\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[
+  font=\small,
+  paso/.style={draw, rounded corners=4pt, minimum height=1.0cm, text width=8.6cm, align=left, inner sep=6pt},
+  q/.style={font=\scriptsize\itshape, gris, align=left, text width=5.0cm},
+  fl/.style={-{Stealth[length=2.4mm]}, gris, line width=1pt},
+]
+\definecolor{c1}{RGB}{13,127,163}
+\definecolor{c2}{RGB}{46,125,50}
+\definecolor{c3}{RGB}{224,120,40}
+\definecolor{c4}{RGB}{198,40,40}
+\definecolor{c5}{RGB}{123,76,150}
+\node[paso, fill=c1!12, draw=c1] (p1) at (0,0)
+  {\textbf{1. \textquestiondown Qu\'e es y para qu\'e se usa?} \\ \scriptsize Identificaci\'on + grupo farmacoterap\'eutico $\cdot$ indicaciones};
+\node[paso, fill=c2!12, draw=c2, below=0.55cm of p1] (p2)
+  {\textbf{2. Antes de tomarlo} \\ \scriptsize Contraindicaciones $\cdot$ precauciones $\cdot$ interacciones $\cdot$ advertencias especiales};
+\node[paso, fill=c3!12, draw=c3, below=0.55cm of p2] (p3)
+  {\textbf{3. C\'omo tomarlo} \\ \scriptsize Posolog\'ia $\cdot$ forma y v\'ia $\cdot$ frecuencia $\cdot$ duraci\'on $\cdot$ sobredosis $\cdot$ dosis omitida};
+\node[paso, fill=c4!12, draw=c4, below=0.55cm of p3] (p4)
+  {\textbf{4. Efectos adversos} \\ \scriptsize + invitaci\'on expresa a \textbf{notificar} al Sistema Espa\~nol de Farmacovigilancia};
+\node[paso, fill=c5!12, draw=c5, below=0.55cm of p4] (p5)
+  {\textbf{5. Conservaci\'on} \\ \scriptsize Caducidad $\cdot$ condiciones de conservaci\'on};
+\node[paso, fill=gris!14, draw=gris, below=0.55cm of p5] (p6)
+  {\textbf{6. Informaci\'on adicional} \\ \scriptsize Composici\'on completa $\cdot$ titular y responsable de fabricaci\'on $\cdot$ fecha de revisi\'on};
+\foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} \draw[fl] (\a.south) -- (\b.north);
+\node[q, right=0.35cm of p1.east] {<<\textquestiondown Qu\'e me han recetado?>>};
+\node[q, right=0.35cm of p2.east] {<<\textquestiondown Puedo tomarlo yo?>>};
+\node[q, right=0.35cm of p3.east] {<<\textquestiondown C\'omo y cu\'anto?>>};
+\node[q, right=0.35cm of p4.east] {<<\textquestiondown Qu\'e me puede pasar?>>};
+\node[q, right=0.35cm of p5.east] {<<\textquestiondown C\'omo lo guardo?>>};
+\node[q, right=0.35cm of p6.east] {<<\textquestiondown Qu\'e lleva y qui\'en lo hace?>>};
+\end{tikzpicture}
+\end{center}
+\vspace{6pt}
+{\footnotesize\color{gris}\textbf{Ancla de memoria:} el prospecto responde, en orden, a las seis preguntas que se hace el paciente. Adem\'as, el titular garantiza formatos accesibles (braille/visi\'on parcial) a solicitud de las organizaciones de pacientes. En veterinaria (Reg. (UE) 2019/6), el prospecto a\~nade especies de destino, tiempo de espera y clasificaci\'on, y se ajusta al RCP.}
+
+\clearpage
+\begin{center}
+{\large\bfseries Anexo visual C \textemdash{} Los s\'imbolos, siglas y leyendas del etiquetado}
+\end{center}
+\vspace{-4pt}
+{\footnotesize\color{gris} Material de repaso, no se escribe a mano en el ejercicio: s\'imbolos que el Real Decreto 1345/2007 obliga a incluir en el etiquetado (dato 19 del embalaje exterior, apartado 2.1), en reproducci\'on esquem\'atica de las figuras del Bolet\'in Oficial del Estado.}
+\vspace{0pt}
+
+\definecolor{rojosim}{RGB}{214,31,38}
+\definecolor{amarsim}{RGB}{255,213,0}
+\definecolor{naransim}{RGB}{247,148,29}
+\tikzset{
+  lblsim/.style={font=\footnotesize, align=center, text width=5.2cm, anchor=north},
+  leysim/.style={font=\scriptsize\bfseries, anchor=north},
+  grupo/.style={font=\scriptsize\bfseries\color{gris}, anchor=west},
+}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\node[grupo] at (-3.1,1.25) {1. DISPENSACI\'ON Y SUSTANCIAS CONTROLADAS (\'angulo superior derecho, junto al C\'odigo Nacional)};
+\draw[line width=1.6pt] (0,0) circle (0.42);
+\node[lblsim] at (0,-0.65) {\textbf{a)} Dispensaci\'on sujeta a \textbf{prescripci\'on m\'edica}};
+\fill (6,0) circle (0.44);
+\node[lblsim] at (6,-0.65) {\textbf{b)} Receta oficial de \textbf{estupefacientes} (lista I de la Convenci\'on \'Unica de 1961 sobre Estupefacientes)};
+\fill (12,-0.43) arc (270:90:0.43) -- cycle;
+\draw[line width=1.6pt] (12,0) circle (0.42);
+\node[lblsim] at (12,-0.65) {\textbf{c)} \textbf{Psic\'otropos} del anexo I del Real Decreto 2829/1977 (media luna negra a la izquierda)};
+\begin{scope}[yshift=-2.9cm]
+\draw[line width=1.6pt] (0,0) circle (0.42);
+\draw[line width=1.6pt] (0,-0.42) -- (0,0.42);
+\node[lblsim] at (0,-0.65) {\textbf{d)} \textbf{Psic\'otropos} del anexo II del Real Decreto 2829/1977 (c\'irculo partido por una vertical)};
+\foreach \a in {0,45,90,135} \draw[line width=3.6pt] (6,0) ++(\a:0.40) -- ++(\a+180:0.80);
+\fill[white] (6,0) circle (0.07);
+\node[lblsim] at (6,-0.65) {\textbf{e)} Conservaci\'on en \textbf{frigor\'ifico}};
+\node[draw=ambar, fill=ambar!12, rounded corners=3pt, align=left, text width=6.4cm, inner sep=5pt, font=\scriptsize, anchor=west] at (8.9,-0.35)
+ {\textbf{Ya no figuran en el texto vigente.} La letra g), \textbf{fotosensibilidad} (tri\'angulo rojo con sol y nube), la suprimi\'o el Real Decreto 686/2013; por eso el listado salta de la f) a la h). Entre las siglas, desaparecieron \textbf{EFP} (medicamento publicitario) y \textbf{ECM} (especial control m\'edico).};
+\end{scope}
+\node[grupo] at (-3.1,-5.3) {2. ADVERTENCIAS DE USO Y PELIGROSIDAD (en otro lugar bien visible del embalaje exterior)};
+\begin{scope}[yshift=-7.1cm]
+\filldraw[fill=white, draw=rojosim, line width=4pt] (-1.0,-0.58) -- (1.0,-0.58) -- (0,1.15) -- cycle;
+\begin{scope}[yshift=-0.12cm, scale=0.95]
+ \fill (-0.46,-0.10) rectangle (0.46,0.08);
+ \fill[rounded corners=1.5pt] (-0.50,-0.10) -- (-0.50,0.06) -- (-0.22,0.10) -- (-0.12,0.28) -- (0.18,0.28) -- (0.30,0.10) -- (0.50,0.06) -- (0.50,-0.10) -- cycle;
+ \fill[white] (-0.08,0.13) -- (-0.03,0.23) -- (0.14,0.23) -- (0.21,0.13) -- cycle;
+ \fill (-0.28,-0.12) circle (0.11); \fill[white] (-0.28,-0.12) circle (0.04);
+ \fill (0.28,-0.12) circle (0.11);  \fill[white] (0.28,-0.12) circle (0.04);
+\end{scope}
+\node[leysim] at (0,-0.72) {Conducci\'on: ver prospecto};
+\node[lblsim, text width=4.2cm] at (0,-1.08) {\textbf{f)} Puede reducir la capacidad de \textbf{conducir} o manejar maquinaria peligrosa. Tri\'angulo \textbf{rojo}, coche negro, fondo blanco};
+\begin{scope}[xshift=4.6cm]
+ \fill (-1.0,-0.58) -- (1.0,-0.58) -- (0,1.15) -- cycle;
+ \fill[amarsim] (-0.80,-0.46) -- (0.80,-0.46) -- (0,0.92) -- cycle;
+ \begin{scope}[yshift=-0.02cm]
+  \fill (0,0) circle (0.065);
+  \foreach \c in {30,150,270} \fill (\c-30:0.11) arc (\c-30:\c+30:0.11) -- (\c+30:0.36) arc (\c+30:\c-30:0.36) -- cycle;
+ \end{scope}
+ \node[leysim] at (0,-0.72) {Material radiactivo};
+ \node[lblsim, text width=4.2cm] at (0,-1.08) {\textbf{h)} Medicamentos con \textbf{radionucleidos}: s\'imbolo internacional de radiactividad sobre fondo amarillo, tri\'angulo negro};
+\end{scope}
+\begin{scope}[xshift=9.2cm, yshift=0.2cm]
+ \filldraw[fill=naransim, draw=black, line width=2.2pt] (0,-0.85) -- (0.85,0) -- (0,0.85) -- (-0.85,0) -- cycle;
+ \draw[line width=2.2pt] (0,-0.12) circle (0.19);
+ \fill (-0.13,0.03) .. controls (-0.26,0.22) and (-0.12,0.34) .. (-0.07,0.52) .. controls (-0.02,0.40) and (0.05,0.36) .. (0.06,0.30)
+       .. controls (0.10,0.38) and (0.12,0.44) .. (0.12,0.50) .. controls (0.24,0.34) and (0.24,0.18) .. (0.13,0.03)
+       .. controls (0.06,0.12) and (-0.06,0.12) .. cycle;
+ \draw[line width=2.2pt] (-0.24,-0.44) -- (0.24,-0.44);
+ \node[lblsim, text width=4.2cm] at (0,-1.28) {\textbf{i)} \textbf{Gas medicinal comburente}: llama sobre un c\'irculo, fondo amarillo anaranjado, rombo negro};
+\end{scope}
+\begin{scope}[xshift=13.8cm, yshift=0.2cm]
+ \filldraw[fill=rojosim, draw=black, line width=2.2pt] (0,-0.85) -- (0.85,0) -- (0,0.85) -- (-0.85,0) -- cycle;
+ \fill (-0.26,-0.36) .. controls (-0.40,-0.10) and (-0.30,0.18) .. (-0.12,0.52) .. controls (-0.10,0.30) and (-0.02,0.22) .. (0.04,0.16)
+       .. controls (0.06,0.30) and (0.12,0.40) .. (0.16,0.46) .. controls (0.36,0.20) and (0.40,-0.10) .. (0.26,-0.36) -- cycle;
+ \fill[rojosim] (-0.10,-0.32) .. controls (-0.18,-0.14) and (-0.10,0.02) .. (0.0,0.14) .. controls (0.08,0.02) and (0.16,-0.14) .. (0.10,-0.32) -- cycle;
+ \node[lblsim, text width=4.2cm] at (0,-1.28) {\textbf{j)} \textbf{Gas medicinal inflamable}: llama negra, fondo rojo, rombo negro};
+\end{scope}
+\end{scope}
+\node[grupo] at (-3.1,-10.75) {3. SIGLAS (\'angulo superior derecho, como los c\'irculos)};
+\begin{scope}[yshift=-11.55cm]
+ \foreach \x/\s/\t in {0/H/Uso hospitalario, 4.1/DH/Diagn\'ostico hospitalario o prescripci\'on por determinados especialistas, 8.2/TLD/Dispensaci\'on renovable, 12.3/MTP/Tradicional a base de plantas}{
+   \node[draw, line width=1pt, minimum width=1.3cm, minimum height=0.7cm, font=\large\bfseries] at (\x,0) {\s};
+   \node[font=\scriptsize, align=center, text width=3.6cm, anchor=north] at (\x,-0.45) {\t};
+ }
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+\subsection*{Anexo visual C (cont.) --- C\'omo se colocan}
+\begin{itemize}
+\item \textbf{Ángulo superior derecho}: los símbolos de dispensación, de sustancias controladas y de frigorífico, junto con las siglas, se sitúan en el ángulo superior derecho de las dos caras principales del embalaje exterior, junto al Código Nacional, y en el del acondicionamiento primario cuando proceda; los demás, en otro lugar bien visible.
+\item \textbf{Tamaño y color}: los triángulos y rombos se adaptan al tamaño del envase, con un lado nunca inferior a 10 mm; esa medida es el mínimo para los envases más reducidos, y los colores descritos no pueden modificarse.
+\item \textbf{Leyendas de dispensación}: «MEDICAMENTO SUJETO A PRESCRIPCIÓN MÉDICA» va en lugar bien visible del embalaje exterior, en mayúsculas de al menos 2 mm de altura, en negrita y en negro o en un color que destaque sobre el fondo; el resto lleva «Medicamento no sujeto a prescripción médica».
+\item \textbf{Criterio de conducción}: el pictograma se incluye cuando la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) lo indica al evaluar la autorización o la variación, y en principio se omite cuando es la propia enfermedad la que reduce la capacidad de conducir; es obligatorio en el embalaje exterior y en el acondicionamiento primario que se presente sin él.
+\item \textbf{Símbolo de recogida}: el autorizado por la AEMPS va en cualquier lugar salvo el ángulo superior derecho de las caras principales y del acondicionamiento primario.
+\item \textbf{Otros motivos gráficos}: la AEMPS puede autorizar otros, conformes a la ficha técnica y sin carácter publicitario, que faciliten al paciente la interpretación del etiquetado.
+\item \textbf{Fotosensibilidad}: el Real Decreto 686/2013 suprimió su símbolo, aunque la guía de preguntas y respuestas de la AEMPS todavía lo exija; manda el real decreto.
+\end{itemize}
+
+\end{document}

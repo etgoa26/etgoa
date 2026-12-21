@@ -297,6 +297,7 @@ table.pst td.pst-tm{width:9%;white-space:normal}
 <a class="doc-btn" href="Limites_Microbiologicos_ETGOA.pdf" rel="noopener" target="_blank" title="Recopilación transversal de límites microbiológicos (PDF)">🦠 Límites</a>
 <a class="doc-btn" href="Mapa_expediente/Mapa_expediente_CTD_veterinario.html" rel="noopener" target="_blank" title="Mapa del expediente de autorización: CTD de uso humano y Anexo II veterinario, cada parte enlazada a su tema">🗂 Expediente</a>
 <a class="doc-btn" href="novedades.html" rel="noopener" target="_blank" title="Qué ha cambiado en cada versión">🆕 Novedades</a>
+<a class="doc-btn" download="" href="descargas/ETGOA_modelos_LaTeX.zip" title="Todos los modelos de examen en LaTeX, para editarlos">⬇ LaTeX (ZIP)</a>
 <button class="doc-btn" onclick="abrirAviso()" title="Aviso, trazabilidad y cómo avisar de errores">ℹ️ Aviso</button>
 <a class="doc-btn" href="https://github.com/etgoa26/etgoa/issues/new?template=errata.yml" rel="noopener" target="_blank" title="Avisar de un error o de algo desactualizado">✏️ Proponer corrección</a>
 <div class="searchbox">
@@ -723,6 +724,7 @@ function renderActions(t){
   if(t.anexos&&t.anexos.length)t.anexos.forEach(function(a){h+='<a class="btn" href="'+U(a.path)+'" target="_blank" rel="noopener">📎 Anexo: '+a.label+'</a>'});
   if(t.animaciones&&t.animaciones.length)t.animaciones.forEach(function(a){h+='<a class="btn" href="'+U(a.path)+'" target="_blank" rel="noopener">▶︎ Animación: '+a.label+'</a>'});
   h+='<a class="btn" href="https://github.com/etgoa26/etgoa/issues/new?template=errata.yml&title='+encodeURIComponent('[Tema '+t.n+'] ')+'" target="_blank" rel="noopener">✏️ Proponer corrección</a>';
+  if(t.modelo)h+='<a class="btn" href="'+t.modelo.replace(/\.pdf$/,'.tex')+'" download title="Modelo en LaTeX, para editarlo">⬇ LaTeX</a>';
   h+='<button class="btn" onclick="toggleNotes()">📝 Notas</button>';
   h+='<button class="btn" onclick="toggleFocus()">⤢ Focus</button>';
   h+='<div class="rev-ctl"><span class="lbl">Revisiones</span><button class="rev-btn" onclick="chRev(-1)">−</button><span class="rev-count" id="revCount">'+p.rev+'</span><button class="rev-btn" onclick="chRev(1)">+</button></div>';

@@ -1,0 +1,459 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 35}}
+\rhead{\small Última revisión: 12/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 35}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Evaluación de la toxicidad a dosis única y repetida de medicamentos de uso}}\\
+    {\normalsize \textit{humano. Diseño de los estudios y duración de estos para la autorización y el}}\\
+    {\normalsize \textit{registro de medicamentos de uso humano. Margen de seguridad.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+La evaluación toxicológica no clínica forma parte del expediente que sustenta la autorización de ensayos clínicos y la autorización y el registro de medicamentos de uso humano. Su finalidad es cuádruple:
+\begin{itemize}
+\item Caracterizar el perfil de seguridad del candidato.
+\item Identificar órganos diana.
+\item Definir relaciones dosis-respuesta y exposición-respuesta.
+\item Establecer un margen frente a la exposición clínica prevista.
+\end{itemize}
+
+\textbf{Marco legal.} En España, el \textbf{Real Decreto Legislativo 1/2015}, texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (\textbf{TRLGURMPS}), exige, entre las garantías de seguridad, estudios de \textbf{toxicidad aguda y crónica} (además de teratogenia, fertilidad, mutagénesis y, en su caso, carcinogénesis) realizados bajo \textbf{Buenas Prácticas de Laboratorio (BPL)} y proporcionados a la duración prevista del tratamiento. En la UE, la \textbf{Directiva 2001/83/CE}, por la que se establece un código comunitario sobre medicamentos para uso humano, los integra como pruebas preclínicas (toxicológicas y farmacológicas) en el expediente de autorización, y el \textbf{Reglamento (UE) 536/2014} sobre los ensayos clínicos de medicamentos de uso humano los exige en el expediente del medicamento en investigación (\textbf{IMPD}). Sobre ese armazón legal, el marco técnico \textbf{armonizado} lo fijan las guías del \textbf{Consejo Internacional de Armonización (ICH)} adoptadas por la \textbf{Agencia Europea de Medicamentos (EMA)}: el reparto depende de la naturaleza del producto.
+\begin{itemize}
+\item \textbf{Moléculas pequeñas.} Rige la guía \textbf{ICH M3(R2)}, sobre estudios de seguridad no clínicos para ensayos clínicos y autorización, acompañada por la \textbf{ICH S4}, sobre duración de la toxicidad crónica, y por la \textbf{guía EMA de toxicidad a dosis repetida}, sobre diseño.
+\item \textbf{Medicamentos biotecnológicos.} Manda la \textbf{ICH S6(R1)}: los estudios apropiados se determinan conforme a ella, y la M3(R2) solo orienta sobre el momento de los estudios no clínicos respecto del desarrollo clínico. El primer \textbf{anexo} desarrolla ese régimen.
+\end{itemize}
+
+\textbf{Dónde se documentan.} Los informes de estos estudios se presentan en el \textbf{Módulo 4} (estudios no clínicos) del Documento Técnico Común (DTC/CTD) del expediente de comercialización, dentro del apartado \textbf{4.2.3 Toxicología}:
+\begin{itemize}
+\item \textbf{4.2.3.1} (\textit{Single-Dose Toxicity}): toxicidad a dosis única.
+\item \textbf{4.2.3.2} (\textit{Repeat-Dose Toxicity}): toxicidad a dosis repetida, con su toxicocinética de apoyo.
+\item \textbf{4.2.3.7} (\textit{Other Toxicity Studies}): estudios no encuadrables en las categorías estándar.
+\end{itemize} La visión de conjunto y los resúmenes escritos y tabulados de estos datos se sitúan en el \textbf{Módulo 2} (2.4 \textit{Nonclinical Overview} y 2.6 \textit{Nonclinical Written and Tabulated Summaries}). Para un ensayo clínico, los datos farmacológicos y toxicológicos no clínicos se incluyen en el IMPD siguiendo ese mismo formato del Módulo 4. Bajo el principio de las \textbf{3R} (reemplazo, reducción y refinamiento), el tema aborda la toxicidad sistémica por administración \textbf{única} y \textbf{repetida}, su diseño y duración, y el margen de seguridad.
+
+\section*{TOXICIDAD A DOSIS ÚNICA (AGUDA)}
+
+La toxicidad a dosis única, o aguda, estudia los efectos adversos de \textbf{una sola exposición} al medicamento (una administración, o varias dentro de 24 horas), seguida de un período de observación. El término \textbf{única} alude a que cada animal recibe el fármaco una sola vez, frente a la administración continuada de la toxicidad \textbf{repetida}; siempre se comparan varios niveles de dosis en grupos distintos. Lo que se busca son los \textbf{órganos diana}, los signos clínicos y la \textbf{dosis tolerada}.
+
+\textbf{De dónde sale hoy la información.} Históricamente salía de un \textbf{estudio dedicado}, en dos especies de mamífero y por dos vías, la clínica y una parenteral. El enfoque actual de M3(R2) suprime ese estudio y rescata el dato de los \textbf{estudios de selección de dosis} que preceden a los ensayos largos, la \textbf{escalada de dosis} hasta la \textbf{dosis máxima tolerada (MTD)} y la \textbf{búsqueda del rango de dosis} (\textit{dose-ranging}), contrastados en el \textbf{Anexo}. En ellos ya se administran dosis altas, de modo que la información aguda se extrae de ahí sin un ensayo separado. La ICH S6(R1) conserva utilidad al estudio de dosis única en biofármacos (anexo). De ello se siguen tres consecuencias:
+\begin{itemize}
+    \item \textbf{Especies.} Las del programa general de toxicidad, un roedor y un no roedor.
+    \item \textbf{Vía de administración.} Basta la prevista en humanos (oral, intravenosa), sin repetir por una segunda vía parenteral.
+    \item \textbf{Régimen de calidad.} Pueden ser \textbf{no-BPL} siempre que los estudios formales o pivotales de dosis repetida que respaldan la administración clínica sí cumplan BPL.
+\end{itemize}
+
+\textbf{La letalidad deja de ser objetivo.} La toxicidad aguda se cuantificaba clásicamente mediante la \textbf{DL$_{50}$} (dosis letal 50, la dosis que causa la muerte del 50\,\% de los animales), lo que obligaba a sacrificar un gran número de animales. En coherencia con las \textbf{3R}, M3(R2) abandona ese criterio y establece que la letalidad no debe ser un objetivo previsto en estos estudios. La información aguda sigue siendo necesaria. Sirve para \textbf{predecir las consecuencias de una sobredosis humana} y debe estar disponible para apoyar la \textbf{fase III}; su evaluación temprana importa sobre todo en indicaciones con mayor riesgo de sobredosis (depresión, dolor, demencia) en ensayos ambulatorios.
+
+\section*{DISEÑO DE LOS ESTUDIOS DE TOXICIDAD A DOSIS REPETIDA}
+
+Los estudios de toxicidad a dosis repetida caracterizan cuatro cosas:
+\begin{itemize}
+\item La toxicidad acumulativa.
+\item Los órganos diana.
+\item La reversibilidad de los efectos.
+\item La relación con la exposición sistémica.
+\end{itemize} Su diseño sigue la guía EMA de toxicidad a dosis repetida, coherente con M3(R2).
+
+\textbf{Especies.} Con carácter general se emplean \textbf{dos especies de mamíferos, una de ellas no roedora} ---típicamente un roedor (rata) y un no roedor (perro o primate no humano)---; basta una sola especie cuando se justifica adecuadamente. La especie elegida debe ser sensible al efecto farmacodinámico y metabólicamente representativa del humano.
+
+\textbf{Vía y frecuencia.} La regla es que el medicamento se administre por la misma vía prevista para humanos, admitiéndose otras vías si se justifican. La frecuencia no es necesariamente diaria: se determina caso por caso atendiendo al régimen posológico clínico previsto, de modo que el régimen reproduzca la pauta clínica.
+
+\textbf{Niveles de dosis.} El estudio incluye un grupo control y, típicamente, tres niveles de dosis, \textbf{fijados de antemano} a partir de los estudios de selección de dosis:
+\begin{itemize}
+\item \textbf{Dosis baja:} suficiente para producir un efecto farmacodinámico o una exposición comparable a la clínica.
+\item \textbf{Dosis intermedia:} normalmente la media geométrica entre las otras dos.
+\item \textbf{Dosis alta:} la que permita identificar la toxicidad en el órgano diana.
+\end{itemize}
+
+\textbf{Qué se mide y en quién.} El programa de exploraciones abarca cuatro planos:
+\begin{itemize}
+\item \textbf{Vigilancia durante el estudio.} Consumo de alimento, comportamiento, peso corporal, hematología, bioquímica clínica, análisis de orina y oftalmología; el \textbf{registro electrocardiográfico} se obtiene en las \textbf{especies no roedoras}.
+\item \textbf{A cuántos animales.} En las especies con pocos animales, a todos ellos y a todas las dosis; en roedores, a un subgrupo por nivel de dosis.
+\item \textbf{Grupo control.} Se le practican las mismas exploraciones, y conviene analizar muestras de su sangre para comprobar que no ha habido contaminación con el producto en estudio.
+\item \textbf{Examen terminal.} Autopsia a todos los animales. La histopatología de los órganos y tejidos de la lista se realiza, en las \textbf{especies no roedoras}, en \textbf{todos los animales y a todos los niveles de dosis}; en \textbf{roedores}, en el grupo de \textbf{dosis alta y en el control}, y los grupos de dosis inferiores solo en los órganos con hallazgos macroscópicos o con cambios ya detectados en la dosis alta.
+\end{itemize}
+
+\textbf{Hasta dónde subir la dosis alta.} La elección de esa dosis alta \textbf{no se improvisa durante el estudio}: se decide antes, en los \textbf{estudios de selección de dosis} ---escalada y búsqueda del rango--- descritos más arriba, que son precisamente los que exploran la ventana útil. Lo que la M3(R2) aporta es el \textbf{criterio de parada} que se aplica al elegirla, porque pasado cierto punto subir más no aporta información de seguridad y solo sacrifica más animales. Basta con alcanzar \textbf{cualquiera} de estos techos:
+\begin{itemize}
+\item La \textbf{dosis máxima tolerada (MTD)}, que determina el estudio de escalada.
+\item La \textbf{saturación de la exposición} sistémica: subir la dosis ya no aumenta proporcionalmente el AUC (anexo).
+\item La \textbf{dosis máxima factible (MFD)}, cuando el techo lo pone la propia formulación.
+\item La \textbf{dosis límite de 1000 mg/kg/día}, en toxicidad aguda, subcrónica y crónica.
+\item Un \textbf{margen de 50 veces} de exposición ---sobre el AUC medio--- frente a la exposición sistémica clínica.
+\end{itemize}
+Son todos criterios de \textbf{diseño} ---fijan hasta dónde se dosifica---, no el margen de seguridad, que se calcula después sobre el resultado. El último merece una precisión: hablar de un margen de 50 veces \textbf{presupone una exposición clínica de referencia}, que en preclínica todavía no se ha medido. Antes de la primera administración en humanos esa cifra es una \textbf{predicción} obtenida por modelización a partir de los datos animales; desde la fase I se sustituye por la \textbf{exposición humana ya medida}, y así se emplea en los estudios que sustentan las fases posteriores y el registro. De dónde sale esa exposición se explica en el \textbf{anexo}.
+
+De comparar los \textbf{hallazgos de los distintos niveles ensayados} ---control, dosis baja, intermedia y alta--- surge el \textbf{NOAEL} (\textit{No Observed Adverse Effect Level}), la dosis más alta sin efecto adverso observable. Determinado en estos estudios de seguridad no clínicos, en la especie animal más apropiada, es el dato que aporta la información más relevante, y será el \textbf{ancla del margen de seguridad}. Se estudian \textbf{ambos sexos} y se integra la \textbf{toxicocinética} (guía \textbf{ICH S3A}, evaluación de la exposición sistémica) para relacionar dosis y exposición (AUC, Cmax).
+
+\textbf{Período de recuperación.} Suele añadirse a algunos \textbf{grupos satélite}, animales adicionales sumados al diseño a los que se suspende el tratamiento al terminar la dosificación y se mantienen en observación unas semanas más para valorar la reversibilidad. Comparando su estado con el del final del tratamiento se valoran tres desenlaces:
+\begin{itemize}
+\item Los efectos \textbf{revierten}.
+\item \textbf{Persisten o se agravan}.
+\item Aparece \textbf{toxicidad retardada} que no se había manifestado durante la administración.
+\end{itemize}
+
+\section*{DURACIÓN DE LOS ESTUDIOS}
+
+La duración es el parámetro más examinado. El principio de M3(R2) es que la duración de los estudios de toxicidad animal en dos especies de mamíferos (una no roedora) debe ser igual o superior a la duración de los ensayos clínicos en humanos, hasta la duración máxima recomendada.
+
+\textbf{Para autorizar ensayos clínicos (M3(R2), Tabla 1).} Para tratamientos de más de 6 meses, estudios de 6 meses en roedor y 9 meses en no roedor respaldan en general la administración clínica de más de 6 meses. En conjunto:
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\textbf{Duración del EC} & \textbf{Roedor} & \textbf{No roedor} \\
+\hline
+$\leq$ 2 semanas & 2 sem & 2 sem \\
+2 sem -- 6 meses & = EC & = EC \\
+$>$ 6 meses & 6 meses & 9 meses \\
+\hline
+\end{tabular}
+\end{center}}
+
+En la UE se aceptan \textbf{6 meses en no roedor}.
+
+\textbf{Para autorización y registro (M3(R2), Tabla 2).} La duración mínima exigida según la duración del tratamiento indicado:
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\textbf{Tratamiento indicado} & \textbf{Roedor} & \textbf{No roedor} \\
+\hline
+$\leq$ 2 semanas & 1 mes & 1 mes \\
+$>$ 2 sem -- 1 mes & 3 meses & 3 meses \\
+$>$ 1 -- 3 meses & 6 meses & 6 meses \\
+$>$ 3 meses & 6 meses & 9 meses \\
+\hline
+\end{tabular}
+\end{center}}
+
+\textbf{Armonización ICH S4.} La duración crónica se fijó en 6 meses para roedor y 9 para no roedor; los estudios de 12 meses no suelen ser necesarios y pueden bastar duraciones inferiores a 9 meses, evitando los estudios de 12 meses previamente duplicativos.
+
+\textbf{Medicamentos biotecnológicos (ICH S6(R1)).} En biofármacos la duración depende de la indicación:
+\begin{itemize}
+\item \textbf{1--3 meses} para la mayoría de los productos biotecnológicos.
+\item \textbf{2 semanas} para uso corto o agudo.
+\item \textbf{6 meses} para indicaciones crónicas.
+\end{itemize}
+
+\textbf{Especies en biofármacos.} La elección sigue tres reglas:
+\begin{itemize}
+\item \textbf{Estudios cortos.} Se realizan en las dos especies relevantes.
+\item \textbf{Estudios largos.} Basta una sola cuando los hallazgos son similares, preferentemente la roedora.
+\item \textbf{Dos no roedoras.} No es apropiado realizar estudios en dos especies no roedoras.
+\end{itemize}
+La \textbf{especie relevante} es aquella en la que el producto es farmacológicamente activo por expresar el \textbf{epítopo} o receptor diana y presentar un \textbf{perfil de reactividad cruzada tisular similar al humano}. Una especie que no expresa el epítopo deseado puede conservar cierta relevancia si su reactividad cruzada tisular no intencional es comparable a la humana. Cuando no existe especie relevante se recurre a animales transgénicos o proteínas homólogas.
+
+\section*{MARGEN DE SEGURIDAD}
+
+El margen de seguridad mide la \textbf{distancia} entre la exposición a la que aparecen efectos adversos en el animal y la exposición terapéutica humana prevista, es decir, cuántas veces por encima de la dosis clínica se ha llegado sin observar daño. Se \textbf{calcula} a partir de los estudios de toxicidad ya descritos, sin ensayo propio, tomando como referencia el \textbf{NOAEL} determinado en ellos, la dosis más alta sin efecto adverso y \textbf{ancla} del cálculo.
+
+\textbf{Cómo se expresa.} El margen se cuantifica en \textbf{múltiplos de exposición}: se compara la exposición sistémica (\textbf{AUC}, y en su caso Cmax) alcanzada en el NOAEL animal con la exposición clínica prevista, y el cociente indica cuántas veces la primera supera a la segunda. Es la misma lógica que, en el diseño de los estudios (apartado anterior), permite \textbf{detener la dosis alta} al lograr un margen de 50 veces sobre el AUC clínico: asegurado un margen amplio, dosis superiores no mejoran la predicción de seguridad. Cuanto mayor es el margen, más holgura hay entre la dosis terapéutica y la que produce daño.
+
+\textbf{Estimación de la primera dosis en humanos.} Es la \textbf{aplicación esencial} del margen, pues traduce los datos animales en una \textbf{dosis inicial segura} para el primer ensayo en humanos. La \textbf{guía EMA de primera dosis en humanos} articula dos enfoques complementarios:
+\begin{enumerate}
+
+\item \textbf{Anclaje en el NOAEL.} El \textbf{NOAEL es una dosis}, la más alta sin efecto adverso, y es el punto de partida aceptado. Pero al humano no se traslada la dosis, sino la \textbf{exposición} que produce (su \textbf{AUC}, medida por toxicocinética). Se toma esa exposición del NOAEL en la especie \textbf{más relevante} ---no necesariamente la más sensible--- y se estima la \textbf{exposición equivalente en el humano} mediante modelización \textbf{PK/PD o PBPK} y/o factores \textbf{alométricos}. De esa exposición diana se deriva la \textbf{dosis humana} que la produciría. Sobre esa dosis se aplica un \textbf{factor de seguridad}: se obtiene así la dosis máxima recomendada de inicio (\textbf{MRSD}). La magnitud del factor se gradúa según cinco elementos: (i) la \textbf{novedad} de la sustancia; (ii) sus características \textbf{farmacodinámicas}, incluidos los efectos irreversibles o duraderos y la pendiente de la curva dosis-respuesta; (iii) la \textbf{relevancia del modelo animal}; (iv) la naturaleza de los hallazgos de toxicidad; (v) la \textbf{incertidumbre} de las estimaciones. El desglose por etapas, en el anexo.
+
+\item \textbf{Anclaje en el MABEL.} Cuando el riesgo deriva del \textbf{mecanismo de acción} ---típicamente biológicos de alto riesgo--- la primera dosis se ancla en la \textbf{actividad farmacológica} y no en la toxicidad. Se calcula el \textbf{MABEL} (nivel mínimo previsto de efecto biológico), junto con la dosis farmacológicamente activa (\textbf{PAD}) y el intervalo de dosis terapéutica previsto, a partir de estudios de unión y ocupación del receptor y de las exposiciones a dosis farmacológicas. La dosis de inicio debe quedar \textbf{por debajo de la PAD}. Es el criterio \textbf{más conservador} y se impone cuanto mayor es la incertidumbre sobre la traslación animal-humano.
+\end{enumerate}
+
+\section*{CONCLUSIÓN}
+
+La evaluación de la toxicidad a dosis única y repetida, con un diseño y una duración proporcionados al uso clínico previsto y un margen de seguridad anclado en el NOAEL, constituye el cimiento preclínico que protege a los sujetos y sustenta la autorización y el registro de los medicamentos de uso humano.
+
+\end{multicols}
+
+\section*{ANEXO --- Estudios de selección de dosis: \textit{escalada} frente a \textit{dose-ranging}}
+
+Ambos son estudios \textbf{exploratorios} (no pivotales), de corta duración y con pocos animales, que \textbf{preceden} a los estudios formales de dosis repetida y sirven para \textbf{dimensionarlos}: exploran la ventana de dosis útil antes de comprometer un estudio largo y caro. No responden a la misma pregunta, y por eso su \textbf{diseño} difiere.
+
+\subsection*{1. Escalada de dosis (\textit{dose-escalation}, estudio de MTD)}
+
+\textbf{Pregunta que responde:} «¿hasta dónde puedo subir la dosis sin toxicidad inaceptable?».
+
+\textbf{Diseño (secuencial).} Se parte de una dosis baja y se \textbf{sube escalonadamente} en \textbf{cohortes sucesivas} de animales (o, en el mismo grupo, por incrementos), evaluando la tolerancia tras cada escalón antes de autorizar el siguiente. La subida se detiene cuando aparece toxicidad limitante: ese techo es la \textbf{dosis máxima tolerada (MTD)}. Es un diseño \textbf{adaptativo y en el tiempo}: cada escalón depende del resultado del anterior.
+
+\textbf{Resultado:} un \textbf{punto} ---la MTD---, que después servirá de límite superior de dosis del estudio pivotal.
+
+\textit{Ejemplo:} en rata se ensaya 10 → 30 → 100 → 300 mg/kg/día; a 300 aparecen vómitos y pérdida de peso limitantes, luego la MTD se fija en 100 mg/kg/día.
+
+\subsection*{2. Búsqueda del rango de dosis (\textit{dose-ranging} o \textit{dose range-finding})}
+
+\textbf{Pregunta que responde:} «¿qué dosis \textbf{baja, intermedia y alta} pongo en el estudio pivotal?».
+
+\textbf{Diseño (paralelo).} Un \textbf{control} y varios grupos \textbf{simultáneos} a \textbf{dosis fijas} distintas, administradas con la \textbf{pauta repetida} prevista pero durante poco tiempo (p. ej. 1--2 semanas): es, por tanto, un \textbf{estudio de dosis repetida corto} ---no «de dosis única»---. Al comparar los grupos entre sí se \textbf{acota la relación dosis--respuesta}: dónde empieza el efecto, dónde aparece la toxicidad, cuál es la pendiente de la curva.
+
+\textbf{Resultado:} un \textbf{intervalo} de dosis y una primera curva dosis--respuesta, de la que se eligen los tres niveles del estudio pivotal.
+
+\textit{Ejemplo:} grupos de rata a 0 / 15 / 50 / 150 mg/kg/día durante 14 días; a 150 hay toxicidad hepática, a 15 no hay efecto: el pivotal de 3 meses se diseña con 15 (baja), 50 (intermedia) y 150 (alta).
+
+\subsection*{¿Se hace uno u otro? Cómo se relacionan}
+
+Son \textbf{complementarios}, no excluyentes, y responden a preguntas \textbf{sucesivas}. Lo habitual es que la \textbf{escalada preceda}: primero se busca el \textbf{techo} (MTD) subiendo la dosis y, con ese techo ya conocido, se diseña la \textbf{búsqueda de rango}, que reparte varios grupos \textbf{por debajo de la MTD} para dibujar la curva dosis--respuesta y elegir los niveles del pivotal. Por eso, en la práctica, suelen \textbf{encadenarse}: escalada $\to$ rango $\to$ estudio pivotal. A menudo ambas fases se \textbf{integran en un mismo estudio} exploratorio de selección de dosis (una fase de escalada seguida de grupos a dosis fijas), sin dos protocolos separados.
+
+No obstante, M3(R2) los cita como \textbf{fuentes alternativas} de la información de toxicidad aguda ---acepta que ésta se obtenga «de estudios de escalada de dosis \textbf{o} de estudios breves de rango de dosis»---, de modo que no siempre se realizan los dos: basta el que, en cada programa, \textbf{defina la MTD} y aporte los datos agudos. La regla práctica: se hacen \textbf{ambos cuando} hace falta primero encontrar el techo y luego repartir dosis por debajo; se hace \textbf{solo uno} cuando un único estudio ya cumple las dos funciones.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+\begin{scope}[shift={(0,0)}]
+  \draw[->] (0,0) -- (4.6,0) node[right]{tiempo};
+  \draw[->] (0,0) -- (0,3.1) node[above]{dosis};
+  \draw[very thick, blue!70!black]
+    (0.2,0.4) -- (1.2,0.4) -- (1.2,1.1) -- (2.2,1.1) -- (2.2,1.8) -- (3.2,1.8) -- (3.2,2.5) -- (4.2,2.5);
+  \node[blue!70!black] at (0.7,0.15) {\tiny cohorte 1};
+  \node[blue!70!black] at (1.7,0.85) {\tiny cohorte 2};
+  \node[blue!70!black] at (2.7,1.55) {\tiny cohorte 3};
+  \draw[dashed, red!70!black] (0,2.5) -- (4.4,2.5) node[right, red!70!black]{\textbf{MTD}};
+  \node[align=center] at (2.3,-0.5) {\textbf{Escalada de dosis}\\(secuencial $\to$ un punto: MTD)};
+\end{scope}
+\begin{scope}[shift={(6.4,0)}]
+  \draw[->] (0,0) -- (4.6,0) node[right]{dosis};
+  \draw[->] (0,0) -- (0,3.1) node[above]{respuesta};
+  \foreach \x/\h/\l in {0.6/0.15/0, 1.6/0.8/baja, 2.6/1.7/inter., 3.6/2.6/alta}{
+    \draw[fill=teal!30, draw=teal!70!black] (\x-0.28,0) rectangle (\x+0.28,\h);
+    \node at (\x,-0.28) {\tiny \l};
+  }
+  \draw[very thick, teal!70!black] (0.6,0.15) .. controls (1.6,0.7) and (2.6,1.9) .. (3.6,2.6);
+  \node[align=center] at (2.3,-0.75) {\textbf{Dose-ranging}\\(paralelo $\to$ curva dosis--respuesta)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Diferencias en una tabla}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.4cm}p{5.4cm}p{5.4cm}@{}}
+\hline
+ & \textbf{Escalada de dosis} & \textbf{Búsqueda del rango (\textit{dose-ranging})} \\
+\hline
+\textbf{Pregunta} & ¿Hasta dónde subir? & ¿Qué dosis usar en el pivotal? \\
+\textbf{Diseño} & Secuencial: cohortes que suben escalón a escalón & Paralelo: varios grupos simultáneos a dosis fijas \\
+\textbf{Qué fija} & Un punto: la \textbf{MTD} (techo de tolerancia) & Un intervalo: la \textbf{relación dosis--respuesta} \\
+\textbf{Duración} & Muy corta (días) & Corta (p. ej. 1--2 semanas), ya con pauta repetida \\
+\textbf{Alimenta al pivotal} & Límite superior de dosis & Los tres niveles (baja/intermedia/alta) \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Diferencia con los estudios clásicos de toxicidad aguda (DL$_{50}$)}
+
+Lo anterior es el \textbf{enfoque actual}. Antes, la toxicidad aguda se evaluaba con un \textbf{estudio dedicado de toxicidad a dosis única} (separado, hoy en desuso), cuyo diseño era muy distinto:
+
+\begin{itemize}
+\item \textbf{Dos especies} de mamífero (una roedora y una no roedora).
+\item \textbf{Dos vías} de administración: la prevista en clínica \textbf{y además} una vía parenteral.
+\item Grupos a dosis crecientes hasta provocar \textbf{mortalidad}, con el objetivo de calcular la \textbf{DL$_{50}$} (dosis letal 50: la dosis que mata al 50\,\% de los animales).
+\item Un \textbf{período de observación} posterior (habitualmente $\sim$2 semanas) para registrar mortalidad diferida y signos.
+\item Consecuencia: se \textbf{sacrificaba un gran número de animales} para obtener un dato ---la DL$_{50}$--- de escaso valor predictivo clínico.
+\end{itemize}
+
+El giro de M3(R2), coherente con las \textbf{3R}, es \textbf{suprimir ese estudio separado}: la información aguda se \textbf{rescata} de los estudios de selección de dosis (escalada / rango) que de todos modos se hacen. La diferencia se ve mejor enfrentando ambos enfoques:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.9cm}p{5.4cm}p{5.9cm}@{}}
+\hline
+\textbf{Eje} & \textbf{Clásico (DL$_{50}$)} & \textbf{Actual (M3(R2), 3R)} \\
+\hline
+Estudio & Dedicado y separado, solo para tox. aguda & \textbf{Ninguno} separado: la info se rescata de escalada/rango \\
+Especies & Dos (roedor + no roedor) & Las del programa general (mismas) \\
+Vías & \textbf{Dos} (clínica + parenteral) & \textbf{Solo la clínica} \\
+Objetivo & \textbf{DL$_{50}$} (matar al 50\,\%) & Dosis tolerada y órganos diana; \textbf{letalidad NO} \\
+BPL & Requerido & \textbf{No-BPL} admisible (si el pivotal sí es BPL) \\
+Animales & Muchos & Pocos (principio de reducción) \\
+\hline
+\end{tabular}
+\end{center}
+
+Así, los estudios de escalada y de rango no son «otro tipo» de ensayo de toxicidad aguda: son estudios \textbf{de selección de dosis} para los pivotales, de los que \textbf{de paso} se extrae la información aguda que antes exigía un ensayo propio. Y esa misma información aguda es la que \textbf{apoya la fase III} y permite \textbf{predecir la sobredosis}: no hay que resucitar el estudio de letalidad (DL$_{50}$): basta lo que aportan la escalada y el rango. Lo que desaparece es el \textbf{objetivo de matar animales}, no la necesidad de conocer qué hace una dosis alta.
+
+\subsection*{Precisión terminológica: «dosis única» nombra el dato, no estos estudios}
+
+Conviene separar el \textbf{nombre del dato} del \textbf{nombre del estudio}, porque coinciden y confunden:
+
+\begin{itemize}
+\item \textbf{«Toxicidad a dosis única» (aguda)} = el \textbf{tipo de dato} ---los efectos de una \textbf{exposición única y alta}--- y el \textbf{apartado 4.2.3.1} del CTD que debe rellenarse. \textit{Dosis única} aquí significa que el dato describe lo que ocurre tras \textbf{una sola administración}.
+\item El \textbf{estudio clásico} que obtenía ese dato se llamaba igual (\textit{estudio de toxicidad a dosis única}: cada animal, una sola administración; endpoint la DL$_{50}$). Ese estudio dedicado \textbf{desaparece}.
+\item Los \textbf{estudios de escalada y de rango} \textbf{no} se llaman «a dosis única»: se nombran por su \textbf{objetivo} ---hallar la MTD y seleccionar dosis---, no por el número de administraciones. Es más, la \textbf{búsqueda de rango es de dosis repetida} (varios días de dosificación, como el ejemplo de 14 días); la \textbf{escalada} da dosis \textbf{crecientes}. Ninguno es un ensayo «a dosis única».
+\end{itemize}
+
+En una frase: \textbf{«dosis única» es el dato agudo}; \textbf{«escalada» y «rango» son los estudios} de selección de dosis de los que ese dato se obtiene. Por eso el dato agudo que aportan cubre el apartado \textbf{4.2.3.1}, aunque los estudios en sí no sean ensayos «a dosis única».
+
+\subsection*{¿Qué es un «estudio pivotal»? ¿Es de fase III?}
+
+\textbf{No.} En toxicología preclínica, \textbf{«pivotal» significa el estudio formal o definitivo} ---de \textbf{dosis repetida} y larga duración, realizado bajo \textbf{Buenas Prácticas de Laboratorio (BPL/GLP)}--- que \textbf{sustenta jurídicamente} la solicitud de ensayo clínico o de registro. Se opone a los estudios \textbf{exploratorios} (la escalada y el \textit{dose-ranging} de este anexo), que lo preparan y pueden ser \textbf{no-BPL}.
+
+La \textbf{fase III} es algo distinto: una fase del \textbf{ensayo clínico en humanos} (estudios confirmatorios de eficacia y seguridad). El estudio pivotal \textbf{preclínico} se hace en \textbf{animales}, \textbf{antes} incluso de la primera administración a personas. El adjetivo «pivotal» se emplea en ambos mundos, pero designa cosas diferentes: en desarrollo \textbf{clínico}, el «ensayo pivotal» suele ser el confirmatorio de \textbf{fase III}; en desarrollo \textbf{preclínico}, el «estudio pivotal» es el estudio de toxicidad \textbf{definitivo GLP}. No deben confundirse.
+
+\subsection*{Del animal al humano: cómo se calcula la primera dosis (NOAEL $\to$ MRSD)}
+
+El cálculo alterna \textbf{dos magnitudes} que conviene no confundir: la \textbf{dosis} (mg/kg, lo que se administra) y la \textbf{exposición} (el \textbf{AUC}/Cmax en sangre, lo que el organismo realmente «ve»). El puente entre especies se tiende sobre la \textbf{exposición}, no sobre la dosis, porque una misma dosis en mg/kg produce exposiciones muy distintas en rata, perro y humano (difieren la absorción, el metabolismo y el aclaramiento). Por eso el cálculo \textbf{sube} de dosis a AUC en el animal y luego \textbf{baja} de AUC a dosis en el humano. Las etapas:
+
+\begin{enumerate}
+\item \textbf{Dosis en el animal (NOAEL).} En los estudios de toxicidad a dosis repetida se identifica el \textbf{NOAEL}: la \textbf{dosis} más alta (mg/kg/día) sin efecto adverso. Es una dosis, no una exposición.
+\item \textbf{Exposición en el animal (AUC en el NOAEL).} La \textbf{toxicocinética} (ICH S3A) mide el \textbf{AUC} (y Cmax) alcanzado en el grupo dosificado al NOAEL. Aquí se pasa de \emph{dosis} a \emph{exposición}: el NOAEL deja de ser un mg/kg y se expresa como un AUC.
+\item \textbf{Exposición equivalente en el humano.} A partir del AUC animal del NOAEL se estima el \textbf{AUC} que sería la referencia segura en el humano, mediante modelización \textbf{PK/PD} y \textbf{PBPK} y/o \textbf{factores alométricos}. Sigue siendo una \emph{exposición}, ahora humana.
+\item \textbf{Dosis humana correspondiente.} Con la \textbf{farmacocinética humana} prevista se calcula qué \textbf{dosis} (mg) produciría esa exposición diana. Se vuelve de \emph{exposición} a \emph{dosis}.
+\item \textbf{Factor de seguridad $\to$ MRSD.} A esa dosis se le aplica un \textbf{factor de seguridad} (mayor cuanto mayores son la novedad, la irreversibilidad de los efectos o la incertidumbre del modelo). El resultado es la \textbf{dosis máxima recomendada de inicio (MRSD)} del primer ensayo en humanos.
+\end{enumerate}
+
+\textbf{Vía alternativa para biológicos (MABEL).} Cuando el riesgo nace del \textbf{mecanismo de acción} (biológicos de alto riesgo), la primera dosis no se ancla en la toxicidad sino en la \textbf{actividad farmacológica}: se calcula el \textbf{MABEL} y la \textbf{dosis farmacológicamente activa (PAD)} a partir de estudios de unión y ocupación del receptor, y la dosis de inicio se fija \textbf{por debajo de la PAD}. Es el criterio más conservador.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  dose/.style={draw=blue!70!black, fill=blue!8, rounded corners=3pt, align=center, inner sep=5pt, text width=3cm, minimum height=1.15cm},
+  expo/.style={draw=teal!60!black, fill=teal!12, rounded corners=3pt, align=center, inner sep=5pt, text width=3cm, minimum height=1.15cm},
+  lbl/.style={font=\scriptsize\itshape, align=center}]
+  \node[dose] (n1) at (0,2.6)  {\textbf{NOAEL}\\dosis animal\\(mg/kg/día)};
+  \node[expo] (n2) at (5,2.6)  {Exposición en el NOAEL\\\textbf{AUC} animal};
+  \node[expo] (n3) at (10,2.6) {Exposición\\equivalente humana\\(\textbf{AUC})};
+  \node[dose] (n4) at (10,0)   {Dosis humana\\que da ese AUC};
+  \node[dose, fill=blue!18] (n5) at (5,0) {\textbf{MRSD}\\dosis de inicio};
+  \draw[->, thick] (n1) -- (n2) node[lbl, midway, above] {toxicocinética\\(ICH S3A)};
+  \draw[->, thick] (n2) -- (n3) node[lbl, midway, above] {PK/PD, PBPK,\\alometría};
+  \draw[->, thick] (n3) -- (n4) node[lbl, midway, left] {PK humana\\prevista};
+  \draw[->, thick] (n4) -- (n5) node[lbl, midway, above] {$\div$ factor de\\seguridad};
+  \fill[blue!70!black] (0.05,0.35) rectangle (0.25,0.55);
+  \node[anchor=west, font=\scriptsize] at (0.3,0.45) {dosis (mg/kg)};
+  \fill[teal!60!black] (0.05,-0.15) rectangle (0.25,0.05);
+  \node[anchor=west, font=\scriptsize] at (0.3,-0.05) {exposición (AUC)};
+\end{tikzpicture}
+\end{center}
+
+\textit{Lectura del esquema:} el salto entre especies (rata $\to$ humano) ocurre \textbf{en el plano de la exposición} (verde), no en el de la dosis. En azul están las \textbf{dosis} (lo que se administra) y en verde las \textbf{exposiciones} (el AUC en sangre); el cálculo alterna entre ambas.
+
+\subsection*{Relación entre la dosis y el AUC (por qué el puente es la exposición)}
+
+La exposición no es independiente de la dosis: en \textbf{cinética lineal} el AUC es \textbf{proporcional} a la dosis administrada. La relación fundamental es
+\[ \mathrm{AUC} = \frac{F \cdot D}{\mathrm{CL}} \]
+donde $D$ es la \textbf{dosis}, $F$ la \textbf{fracción biodisponible} (parte de la dosis que alcanza la circulación sistémica; $F=1$ por vía intravenosa) y $\mathrm{CL}$ el \textbf{aclaramiento} (volumen de sangre depurado por unidad de tiempo). De aquí se leen las dos ideas clave:
+
+\begin{itemize}
+\item \textbf{Dentro de una misma especie} (y con cinética lineal), doblar la dosis dobla el AUC: la proporcionalidad permite escalar la exposición conociendo la dosis.
+\item \textbf{Entre especies}, la \textbf{misma dosis} (mg/kg) produce \textbf{AUC distintos}, porque $F$ y sobre todo $\mathrm{CL}$ difieren entre rata, perro y humano. Por eso el puente animal$\to$humano se tiende sobre la \textbf{exposición} (AUC), no sobre la dosis: igualar los mg/kg no garantiza igualar lo que el organismo «ve».
+\end{itemize}
+
+\textbf{Cuando la proporcionalidad se rompe (cinética no lineal).} A dosis altas pueden \textbf{saturarse} la absorción, el metabolismo o el transporte. Si se satura la \textbf{eliminación}, el aclaramiento cae y el AUC crece \textbf{más que proporcionalmente} a la dosis; si se satura la \textbf{absorción}, el AUC crece \textbf{menos que proporcionalmente}. Esa \textbf{saturación de la exposición} es justamente uno de los techos que permiten \textbf{detener la dosis alta} en el diseño (apartado 2): superado ese punto, subir la dosis ya no aumenta proporcionalmente el AUC ni añade información de seguridad.
+
+\section*{ANEXO --- De dónde sale la <<exposición clínica prevista>>}
+
+El margen de seguridad es un cociente entre dos exposiciones. La del \textbf{animal} la dan los propios estudios de toxicidad; la del \textbf{paciente}, no. Conviene tener claro de dónde sale cada una.
+
+\textbf{La exposición animal: la miden los estudios de toxicidad.} No es un dato externo. La \textbf{toxicocinética} integrada en los estudios de dosis repetida (guía \textbf{ICH S3A}) determina el AUC y la C\textsubscript{máx} realmente alcanzados en cada nivel de dosis y, en particular, en el \textbf{NOAEL}. Ese es el numerador del margen.
+
+\textbf{La exposición clínica, antes de la fase I: se predice.} En preclínica no hay paciente al que medir, de modo que la cifra es una \textbf{estimación}. La guía EMA de primera dosis en humanos parte de las exposiciones alcanzadas en el NOAEL de la \textbf{especie más relevante} ---que no es necesariamente la más sensible--- y estima la exposición humana equivalente mediante modelización de vanguardia (PK/PD y modelos farmacocinéticos de base fisiológica, PBPK) o factores \textbf{alométricos}. En paralelo, y a partir de los estudios de farmacología ---incluidos los \textit{ex vivo} e \textit{in vitro} sobre tejido humano---, se determinan el \textbf{MABEL} (nivel mínimo con efecto biológico anticipado), la \textbf{dosis farmacológicamente activa (PAD)} y el \textbf{intervalo terapéutico previsto (ATD)}. De ahí sale la <<exposición terapéutica prevista>> que aparece en el apartado del margen de seguridad.
+
+\textbf{Desde la fase I: se mide.} En cuanto hay sujetos expuestos, la estimación se sustituye por AUC y C\textsubscript{máx} humanos reales, y los márgenes se recalculan sobre ellos. Esa es la exposición de referencia que emplean los estudios que sustentan las fases posteriores y el registro ---y también el techo de las \textbf{50 veces} del apartado de diseño, que por eso resulta manejable ahí y no antes de la primera administración---.
+
+\textbf{Por qué se comparan exposiciones y no dosis.} Porque las especies difieren en absorción, metabolismo y aclaramiento: la misma dosis en mg/kg produce concentraciones distintas. La propia guía lo dice: la exposición esperada en humanos a una dosis dada, comparada con la exposición a la que se observaron los efectos en animales, es \textbf{más relevante} que la relación entre los niveles de dosis. Por eso el margen se expresa en múltiplos de AUC y no de mg/kg.
+
+\section*{ANEXO --- La evaluación preclínica de los medicamentos biotecnológicos}
+
+El paquete no clínico de un biofármaco lo gobierna la guía \textbf{ICH S6(R1)}, sobre evaluación preclínica de medicamentos biotecnológicos. Los estudios apropiados se determinan conforme a ella, y la ICH M3(R2) solo orienta sobre el momento de los estudios no clínicos respecto del desarrollo clínico. La tabla de duraciones y la supresión del estudio dedicado de dosis única, propias de la M3(R2), rigen por tanto las moléculas pequeñas.
+
+\subsection*{Qué productos cubre}
+Alcanza a proteínas y péptidos, sus derivados y los productos de los que forman parte, obtenidos de cultivos celulares o por tecnología de ADN recombinante: citocinas, factores de crecimiento, proteínas de fusión, enzimas, hormonas y anticuerpos monoclonales. Quedan fuera los antibióticos, los extractos alergénicos, la heparina, las vitaminas, los componentes celulares de la sangre, las vacunas bacterianas o víricas convencionales, las vacunas de ADN y las terapias celular y génica.
+
+\subsection*{La especie relevante}
+\begin{defbox}[Def. --- Especie relevante]
+Aquella en la que el producto es farmacológicamente activo por expresar el receptor o, en los anticuerpos monoclonales, el epítopo. Una especie que no expresa el epítopo deseado puede conservar cierta relevancia para valorar la toxicidad si demuestra una reactividad cruzada tisular no intencional comparable a la humana.
+\end{defbox}
+
+La relevancia se acredita por tres caminos, ordenados de mayor a menor peso:
+\begin{itemize}
+\item \textbf{Unión a la diana.} Comparación entre especies de la afinidad de unión, de la ocupación del receptor y de su cinética.
+\item \textbf{Actividad funcional.} Se demuestra en sistemas celulares específicos de especie o en estudios de farmacología o toxicología \textit{in vivo}.
+\item \textbf{Reactividad cruzada.} Su valoración en tejidos animales tiene un valor limitado para seleccionar la especie, y solo guía la elección cuando los dos caminos anteriores no permiten identificar una especie farmacológicamente relevante.
+\end{itemize}
+
+El número de especies y la duración siguen cuatro reglas:
+\begin{itemize}
+\item \textbf{Estudios cortos.} Con dos especies farmacológicamente relevantes, un roedor y un no roedor, ambas se emplean en los estudios generales de hasta 1 mes.
+\item \textbf{Estudios largos.} Basta una, preferentemente la roedora, cuando los hallazgos son similares. Una sola especie para todo el programa se justifica cuando el candidato es farmacológicamente activo en una sola, y los estudios en dos especies no roedoras no son apropiados.
+\item \textbf{Especies no relevantes.} Sus estudios pueden inducir a error y se desaconsejan; a falta de especie relevante se recurre a animales transgénicos que expresen el receptor humano o a proteínas homólogas.
+\item \textbf{Uso crónico.} Los estudios de dosis repetida de 6 meses en roedor o en no roedor se consideran suficientes, y las duraciones mayores no han aportado información que cambiara el curso clínico del desarrollo.
+\end{itemize}
+
+\subsection*{Qué cambia frente a las moléculas pequeñas}
+\begin{itemize}
+\item \textbf{Dosis única.} Los estudios de dosis única pueden generar datos útiles sobre la relación de la dosis con la toxicidad sistémica o local y sirven para seleccionar las dosis de los estudios de dosis repetida; la información puede obtenerse dentro de estudios de farmacología o de eficacia en modelos animales.
+\item \textbf{Genotoxicidad.} La gama y el tipo de estudios habituales no son aplicables a los medicamentos biotecnológicos y no se necesitan; se reservan para los casos con motivo de preocupación.
+\item \textbf{Carcinogenicidad.} Los bioensayos estándar son en general inapropiados; la evaluación del potencial carcinogénico se hace producto a producto según la duración de la administración, la población y la actividad biológica.
+\end{itemize}
+
+\section*{ANEXO --- La reactividad cruzada tisular}
+
+\begin{defbox}[Def. --- Estudio de reactividad cruzada tisular]
+Ensayo \textit{in vitro} de unión a tejidos, realizado con técnicas inmunohistoquímicas, que caracteriza la unión de los anticuerpos monoclonales y de productos similares a los determinantes antigénicos presentes en los tejidos.
+\end{defbox}
+
+De un anticuerpo monoclonal se describen en detalle sus propiedades inmunológicas: la especificidad antigénica, la unión al complemento y cualquier reactividad o citotoxicidad no intencional frente a tejidos humanos distintos de la diana prevista; esos estudios de reactividad cruzada se realizan por procedimientos inmunohistoquímicos adecuados sobre una gama de tejidos humanos. El panel de tejidos humanos es el ensayo de referencia y acompaña a la primera administración clínica.
+
+Dos uniones distintas conviven bajo el mismo nombre:
+\begin{itemize}
+\item \textbf{Unión prevista.} La que se produce sobre el epítopo diana allí donde se expresa. Es la que define a la especie relevante.
+\item \textbf{Unión no intencional.} La que aparece sobre determinantes antigénicos distintos de la diana. Es la que permite conservar cierta relevancia a una especie que no expresa el epítopo deseado, cuando resulta comparable a la humana.
+\end{itemize}
+
+Dos cautelas gobiernan su lectura: la unión al tejido por sí sola no indica actividad biológica \textit{in vivo}, y la unión a zonas a las que el anticuerpo no accede normalmente \textit{in vivo}, como el citoplasma, carece por lo general de relevancia.
+
+\section*{ANEXO --- Los estudios de tolerancia local}
+
+\begin{defbox}[Def. --- Estudio de tolerancia local]
+Evalúa los efectos del medicamento en el lugar del organismo donde se aplica. Sus variables pueden limitarse a los signos clínicos y al examen macroscópico y microscópico del lugar de aplicación.
+\end{defbox}
+
+La regla es de integración, y sobre ella se recortan cuatro supuestos:
+\begin{itemize}
+\item \textbf{Dentro de la toxicidad general.} Conviene evaluar la tolerancia local por la vía terapéutica prevista dentro de los estudios de toxicidad general; los estudios aislados se desaconsejan por lo general.
+\item \textbf{Vías no terapéuticas.} Para una administración humana limitada por una vía distinta de la terapéutica, como una dosis intravenosa única destinada a determinar la biodisponibilidad absoluta de un medicamento oral, se considera apropiado un estudio de tolerancia local de dosis única en una sola especie.
+\item \textbf{Formulación ensayada.} Basta con que sea similar a la clínica: la formulación administrada para la tolerancia local no necesita ser idéntica, aunque sí similar a la clínica.
+\item \textbf{Sitios de inyección no previstos.} En los productos parenterales, su evaluación, cuando proceda, se realiza antes de exponer a un gran número de pacientes; en la Unión Europea se recomienda la administración paravenosa de dosis única para la vía intravenosa.
+\item \textbf{Medicamentos biotecnológicos.} La tolerancia local debe evaluarse y se ensaya la formulación destinada a comercialización; en algunos casos los efectos adversos pueden valorarse dentro de los estudios de dosis única o repetida, lo que hace innecesario un estudio de tolerancia local separado.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,521 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 15}}
+\rhead{\small Última revisión: 04/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 15}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Ensayos clínicos con medicamentos de uso humano y veterinarios: fases de la}}\\
+    {\normalsize \textit{investigación clínica. Consideraciones estadísticas durante la realización del ensayo:}}\\
+    {\normalsize \textit{ajuste del tamaño muestral; análisis intermedios; criterios de parada.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+El \textbf{ensayo clínico} es el instrumento experimental que demuestra con rigor científico la seguridad y la eficacia de un medicamento, antes y después de su autorización. En medicamentos de \textbf{uso humano}, la obligación jurídica nace del Reglamento (UE) n.º 536/2014 sobre los ensayos clínicos de medicamentos de uso humano, de aplicación directa, desarrollado en España por el \textbf{Real Decreto 1090/2015}, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de estudios clínicos. En medicamentos \textbf{veterinarios}, el marco es el \textbf{Reglamento (UE) 2019/6 sobre medicamentos veterinarios}, desarrollado por el Real Decreto 1157/2021, de los medicamentos veterinarios. La garantía de calidad se apoya además en el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (Real Decreto Legislativo 1/2015).
+
+El desarrollo técnico corresponde al \textit{soft law} armonizado. En uso humano rigen las directrices del \textbf{Consejo Internacional para la Armonización (ICH)}:
+\begin{itemize}
+\item \textbf{ICH E8(R1)}, consideraciones generales para los estudios clínicos;
+\item \textbf{ICH E9}, principios estadísticos para los ensayos clínicos;
+\item \textbf{ICH E6}, buenas prácticas clínicas.
+\end{itemize} En veterinaria, la \textbf{Conferencia Internacional sobre Armonización de los Requisitos Técnicos para el Registro de Medicamentos Veterinarios (VICH)} aporta las suyas:
+\begin{itemize}
+\item \textbf{VICH GL9}, buenas prácticas clínicas, que orienta el diseño y la realización de todos los estudios clínicos de productos veterinarios en la especie de destino;
+\item \textbf{VICH GL43}, seguridad en la especie de destino de los productos farmacológicos, y \textbf{VICH GL44}, la de las vacunas veterinarias vivas e inactivadas, ambas previas al campo;
+\item directrices de \textbf{eficacia por categoría de producto}, como la serie sobre antihelmínticos, porque pueden existir otras directrices que definan el diseño del estudio y los criterios de eficacia para categorías concretas de productos veterinarios.
+\end{itemize} La estadística de los ensayos veterinarios tiene guía propia del \textbf{Comité de Medicamentos de Uso Veterinario (CVMP)} de la Agencia Europea de Medicamentos.
+
+\section*{1. CONCEPTO Y TIPOS DE ENSAYO CLÍNICO}
+
+\textbf{Medicamentos de uso humano.} El Reglamento (UE) 536/2014 parte de un concepto amplio, el \textbf{estudio clínico}, dentro del cual el \textbf{ensayo clínico} es la categoría intervencionista. Un estudio clínico es \textbf{ensayo clínico} cuando cumple al menos \textbf{una} de estas tres condiciones:
+\begin{itemize}
+\item el sujeto se \textbf{asigna de antemano} a una estrategia terapéutica que no forma parte de la práctica clínica habitual del Estado miembro;
+\item la decisión de \textbf{prescribir} el medicamento se toma junto con la de \textbf{incluir} al sujeto en el estudio;
+\item se aplican al sujeto \textbf{procedimientos de diagnóstico o seguimiento} que van más allá de la práctica clínica habitual.
+\end{itemize}
+Si no concurre ninguna, es un \textbf{estudio observacional}, que no debe interferir con la práctica clínica habitual.
+
+La autorización combina la resolución de la \textbf{Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)} con el dictamen único del \textbf{Comité de Ética de la Investigación con medicamentos (CEIm)}, y todo ensayo se inscribe en el \textbf{Registro Español de estudios clínicos (REec)}. Su conducción se rige por las \textbf{Buenas Prácticas Clínicas (BPC)} de la directriz \textbf{ICH E6}, norma internacional de calidad ética y científica que, conforme a la Declaración de Helsinki, protege los derechos, la seguridad y el bienestar de los sujetos y da credibilidad a los datos.
+
+\textbf{Medicamentos veterinarios.} El concepto es distinto. El Reglamento (UE) 2019/6 define el ensayo clínico veterinario como un estudio cuyo objetivo es examinar, en condiciones de campo, la seguridad o la eficacia de un medicamento veterinario en condiciones normales de cría de animales o como parte de prácticas veterinarias normales, con el fin de obtener una autorización de comercialización o una modificación de esta. Lo aprueba la autoridad competente del Estado miembro donde se realice, en España la AEMPS, que decide sobre la aprobación o el rechazo en los 60 días siguientes a la recepción de una solicitud válida, condicionada a que ni los animales productores de alimentos utilizados ni sus productos entren en la cadena alimentaria, salvo que se haya establecido un tiempo de espera adecuado. Se efectúan conforme a las buenas prácticas clínicas de la VICH GL9, equivalente veterinario de la ICH E6, exigencia que alcanza a los datos generados fuera de la Unión. En este marco, el \textbf{investigador} es la persona responsable de la realización del estudio en su centro —incluida la protección del bienestar animal—, frente al \textbf{promotor}, que lo inicia y financia, y el \textbf{monitor}, que supervisa su marcha.
+
+\section*{2. FASES DE LA INVESTIGACIÓN CLÍNICA}
+
+La investigación clínica se ordena clásicamente en \textbf{cuatro fases temporales} (fases 1 a 4), con un matiz que la ICH E8(R1) subraya: el concepto de fase es una descripción, no un requisito, y las fases del desarrollo pueden solaparse o combinarse. Por eso prefiere clasificarlos por su \textbf{objetivo}. Late en ella una progresión de \textbf{poblaciones pequeñas} a \textbf{amplias y representativas}, y son la pregunta y el objetivo los que determinan en cada estudio el tamaño y el control.
+
+\subsection*{2.1. Uso humano: las cuatro fases}
+
+La ordenación en fases 1 a 4 es propia del desarrollo de medicamentos de \textbf{uso humano}, tal como la describe la ICH E8(R1).
+
+\textbf{Fase 1 --- Farmacología humana.} Es la primera administración del producto en investigación a seres humanos. Estos estudios pueden realizarse en voluntarios sanos o en una población seleccionada de pacientes con la enfermedad, según las propiedades del fármaco. Sus objetivos típicos son tres:
+\begin{itemize}
+\item estimar la \textbf{seguridad y tolerabilidad} iniciales;
+\item caracterizar la \textbf{farmacocinética} (absorción, distribución, metabolismo y excreción);
+\item obtener primeras señales \textbf{farmacodinámicas} de actividad.
+\end{itemize} La \textbf{dosis} se acota ya en esta etapa. La administración inicial y las siguientes buscan determinar la tolerabilidad del intervalo de dosis que se prevé evaluar en los estudios clínicos posteriores y la naturaleza de las reacciones adversas esperables, e incluyen tanto la administración en dosis única como en dosis repetidas. De ahí que los diseños característicos sean los estudios de tolerancia a la dosis, los de dosis ascendente única y múltiple, los de interacción entre fármacos y el de prolongación del intervalo QTc, y que los datos farmacodinámicos puedan orientar la dosis y el régimen de dosificación de los estudios posteriores. La protección del participante es la prioridad en este diseño temprano.
+
+\textbf{Fase 2 --- Estudios exploratorios.} Tras disponer de información suficiente de seguridad, farmacología y dosis, se realizan los estudios exploratorios y confirmatorios (denominados habitualmente fases 2 y 3, respectivamente) para evaluar la seguridad y la eficacia del fármaco. Los \textbf{exploratorios}, en una población seleccionada de pacientes a los que el fármaco va destinado, afinan la dosis o dosis y el régimen eficaces, precisan la definición de la población diana, perfilan un perfil de seguridad más robusto y evalúan las posibles variables de los estudios posteriores. En concreto se hacen ensayos aleatorizados y controlados de duración relativamente corta, en poblaciones de pacientes estrechas y bien definidas, con variables subrogadas, farmacológicas o clínicas; estudios de búsqueda de dosis; y estudios de exploración de biomarcadores o de validación de resultados comunicados por el paciente, explorando además la relación dosis-respuesta o exposición-respuesta. De ahí el nombre de «búsqueda de dosis».
+
+\textbf{Fase 3 --- Estudios confirmatorios.} Confirman la evidencia preliminar acumulada de que el fármaco es seguro y eficaz para la indicación y la población previstas; suelen constituir la base adecuada para la autorización de comercialización y para sustentar las instrucciones de uso y la información oficial del producto. Se evalúan en participantes que \textbf{representan a quienes lo recibirán} tras la aprobación, comparando dosis, estadios de la enfermedad o combinaciones, con variables \textbf{clínicamente relevantes}. Metodológicamente son ensayos aleatorizados y controlados en poblaciones más amplias y representativas, y a ellos se suman estudios de dosis-respuesta, de seguridad clínica, de morbimortalidad y en poblaciones especiales: aquí se establece la relación dosis-respuesta o exposición-respuesta y se confirman la eficacia y el perfil de seguridad en poblaciones concretas, como la pediátrica o la de edad avanzada. Son los de mayor tamaño y rigor del programa.
+
+\textbf{Fase 4 --- Estudios posautorización.} Tras la aprobación pueden realizarse estudios adicionales para comprender mejor la seguridad y la eficacia del medicamento en su indicación autorizada (denominados habitualmente fase 4):
+estudios de \textbf{interacciones}, de \textbf{dosis-respuesta}, de \textbf{seguridad} y de \textbf{morbimortalidad}. Optimizan el uso del fármaco en condiciones más próximas a la práctica real y pueden responder a una exigencia regulatoria.
+
+\subsection*{2.2. Veterinaria: del estudio preclínico al ensayo confirmatorio}
+
+El desarrollo veterinario prescinde de las fases 1 a 4 y ordena sus ensayos en una progresión de objetivos crecientes. Su finalidad es determinar una dosis o un intervalo de dosis y una pauta de administración con los que el producto se muestre simultáneamente seguro y eficaz, y definir la población diana y las indicaciones; alcanzarla exige una serie de ensayos clínicos, cada uno con sus objetivos específicos, recogidos en un plan de desarrollo con puntos de decisión y flexibilidad para modificarlo a medida que se acumula conocimiento.
+
+El punto de partida es el \textbf{estudio preclínico}, que el Reglamento (UE) 2019/6 define como el estudio no cubierto por la definición de ensayo clínico cuyo objetivo es investigar la seguridad o la eficacia de un medicamento veterinario para obtener o modificar una autorización de comercialización. La diferencia con el ensayo clínico es de escenario: el preclínico no se realiza en condiciones de campo, y ahí se sitúan los estudios de seguridad en la especie de destino de las VICH GL43 y GL44.
+
+La guía del CVMP clasifica cada ensayo según su objetivo: exploratorio, también llamado piloto, o confirmatorio, también llamado pivotal; el protocolo debe distinguir con claridad qué aspectos del ensayo son confirmatorios y cuáles exploratorios.
+
+\textbf{Ensayos exploratorios.} Sus rasgos son cuatro:
+\begin{itemize}
+\item son \textbf{estudios piloto}, precursores de los confirmatorios;
+\item tienen objetivos claros y precisos, si bien sus \textbf{hipótesis pueden no estar predefinidas};
+\item permiten explorar los datos durante el análisis y sugerir hipótesis futuras;
+\item contribuyen a la \textbf{prueba de concepto}, sin poder ser la única base de la prueba formal de eficacia o de seguridad en uso.
+\end{itemize} Quedan a menudo fuera de las buenas prácticas clínicas, aunque su realización ha de tener calidad, ser ética y estar planificada de antemano. Solo los estudios preclínicos y los ensayos exploratorios pueden realizarse, por lo general, en un único centro.
+
+\textbf{Ensayos confirmatorios.} Comprenden los estudios de determinación de dosis y de confirmación de dosis, además de los ensayos clínicos controlados, y se realizan conforme a la VICH GL9. Sus rasgos son los de la prueba formal:
+\begin{itemize}
+\item son \textbf{controlados};
+\item tienen procedimientos adecuados de \textbf{aleatorización y enmascaramiento};
+\item cuentan con un \textbf{protocolo} escrito y firmado antes de comenzar;
+\item contrastan una \textbf{hipótesis enunciada de antemano};
+\item abordan un \textbf{número limitado de preguntas};
+\item son necesarios para aportar \textbf{prueba firme} de eficacia o de seguridad en uso.
+\end{itemize} Demuestran la eficacia y la seguridad en uso en la especie de destino, y cuando hay directrices por categoría de producto —antihelmínticos, ectoparasiticidas— sus umbrales de eficacia y sus números de animales se respetan en primer lugar. La población acompaña la progresión. En las etapas tempranas los animales pueden proceder de un subgrupo muy estrecho, mientras que en los confirmatorios deben reflejar más de cerca la población diana prevista; conviene relajar allí los criterios de inclusión y exclusión cuanto permita la indicación, porque ningún ensayo la representa del todo: influyen la localización, el momento, el manejo zootécnico y las prácticas veterinarias locales. El peso de la evidencia de un solo ensayo confirmatorio basta normalmente; si hay debilidades de validez, de relevancia clínica, de significación estadística o de calidad de los datos, debe realizarse un segundo.
+
+\section*{3. CONSIDERACIONES ESTADÍSTICAS DURANTE LA REALIZACIÓN DEL ENSAYO}
+
+La integridad estadística del ensayo se construye en el protocolo y se preserva durante su conducción. La guía de referencia es la \textbf{ICH E9} en uso humano y, en \textbf{veterinaria}, la \textbf{guía del CVMP sobre principios estadísticos para los ensayos clínicos de medicamentos veterinarios}, básicamente similar a su homóloga humana (ICH E9), a la que añade las cuestiones específicas veterinarias, y que complementa la VICH GL9. Ambas fijan en el protocolo las decisiones que gobiernan la marcha del ensayo, y los \textbf{anexos} finales ilustran con gráficas y ejemplos las tres que siguen.
+
+\subsection*{3.1. Ajuste del tamaño muestral}
+
+El número de sujetos debe ser suficiente para dar una respuesta fiable a la pregunta principal del ensayo. Para determinar el tamaño muestral por el método habitual deben especificarse:
+\begin{itemize}
+\item la \textbf{variable principal} y el \textbf{estadístico de contraste};
+\item la \textbf{hipótesis nula} y la \textbf{hipótesis alternativa} («de trabajo»);
+\item el \textbf{error de tipo I} —probabilidad de rechazar erróneamente la hipótesis nula— y el \textbf{error de tipo II} —probabilidad de no rechazarla erróneamente—;
+\item el modo de tratar las \textbf{retiradas} y las \textbf{violaciones del protocolo}.
+\end{itemize}
+Convencionalmente, la probabilidad de error de tipo I se fija en el 5\% o menos, y la de error de tipo II entre el 10\% y el 20\%. El método de cálculo y las estimaciones empleadas deben constar en el protocolo, junto con su base.
+
+El \textbf{ajuste} del tamaño muestral durante el ensayo tiene una causa concreta. El cálculo inicial parte de \textbf{asunciones}: al diseñar el ensayo hay que \textbf{fijar de antemano} un valor esperado para la \textbf{variabilidad} de la respuesta, para la \textbf{tasa de eventos} y para la \textbf{diferencia clínica a detectar}. En los ensayos confirmatorios esas asunciones se basan normalmente en datos publicados o en resultados de estudios anteriores. Si resultan inexactas, el tamaño puede quedar corto —y perder potencia— o sobrado, y por eso en ensayos largos suelen comprobarse. Un control intermedio sobre datos ciegos puede revelar que las varianzas, las tasas de eventos o la supervivencia no son las previstas, y permite recalcular un tamaño muestral revisado, justificado y documentado en una enmienda al protocolo. Se hace \textbf{sin desenmascarar los datos ni comparar los tratamientos}, de modo que no infla el error de tipo I, y debe preverse en el protocolo. En los ensayos de \textbf{no inferioridad} el tamaño muestral depende del \textbf{margen} elegido; debe basarse en obtener un intervalo de confianza que muestre que los tratamientos difieren como mucho en una diferencia clínicamente aceptable. Cuanto más amplio el margen, \textbf{menor} el número de sujetos.
+
+\subsection*{3.2. Análisis intermedios}
+
+Un análisis intermedio es cualquier análisis dirigido a comparar los brazos de tratamiento respecto a eficacia o seguridad en cualquier momento anterior a la finalización formal del ensayo. Como su número, método y consecuencias afectan a la interpretación, \textbf{todos} los análisis intermedios deben planificarse de antemano y describirse en el protocolo (o en enmiendas previas al primer análisis), incluyendo el calendario y las reglas. Si circunstancias especiales obligan a uno no previsto, debe completarse una enmienda antes del acceso no ciego a los datos comparativos.
+
+Tres rasgos definen su conducción correcta.
+\begin{enumerate}
+\item \textbf{Confidencialidad.} La ejecución de un análisis intermedio debe ser un proceso completamente confidencial, porque implica datos no ciegos; el personal involucrado en la realización del ensayo debe permanecer ciego a sus resultados, y a los investigadores solo se les comunica la decisión de continuar, interrumpir o modificar el ensayo. Así los resultados parciales no alteran el reclutamiento ni las comparaciones.
+\item \textbf{Diseño.} Para decidir si se termina el ensayo suele emplearse un \textbf{diseño secuencial por grupos}, planificado \textbf{por etapas}: al término de cada grupo de sujetos se analizan los datos acumulados con opción de parar según fronteras prefijadas. Facilita la realización de análisis intermedios y es el más usado, aunque no es el único tipo de diseño que los permite. El reparto del $\alpha$ global admite dos vías:
+\begin{itemize}
+\item \textbf{fronteras predeterminadas}, más exigentes en los análisis tempranos (tipo O'Brien-Fleming) o de umbral casi constante (tipo Pocock);
+\item \textbf{funciones de gasto de $\alpha$} (\textit{alpha spending}), que distribuyen el error de tipo I sin fijar de antemano el número exacto de análisis.
+\end{itemize}
+El protocolo debe describir el calendario de análisis intermedios o, al menos, los criterios que gobernarán su generación.
+\item \textbf{Supervisión independiente.} El examen de los datos desenmascarados corresponde a un comité ajeno. En ensayos de gran relevancia pública, la responsabilidad de vigilar las comparaciones de eficacia o seguridad debe asignarse a un grupo externo e independiente, el Comité Independiente de Monitorización de Datos (IDMC), que recomienda al promotor continuar, modificar o terminar el ensayo. Es el \textbf{único} que los ve; a los demás solo les llega su recomendación.
+\end{enumerate}
+
+Toda comparación intermedia se hace, además, sobre el \textbf{conjunto de análisis fijado en el protocolo}, nunca sobre uno elegido tras ver los datos.
+
+\subsection*{3.3. Criterios de parada}
+
+La decisión de \textbf{detener un ensayo antes de tiempo} se adopta mediante reglas estadísticas prefijadas (\textit{stopping guidelines}) descritas en el protocolo. El objetivo de un análisis intermedio orientado a la parada es detener el ensayo precozmente en tres supuestos:
+\begin{itemize}
+\item parada por \textbf{eficacia}, si la superioridad del tratamiento queda claramente establecida;
+\item parada por \textbf{futilidad}, si la demostración de una diferencia relevante se ha vuelto improbable;
+\item parada por \textbf{seguridad}, si aparecen efectos adversos inaceptables.
+\end{itemize}
+
+Una regla práctica gobierna su calibración: las fronteras para monitorizar la eficacia exigen más evidencia para terminar el ensayo —son más conservadoras— que las fronteras para monitorizar la seguridad. Parar por eficacia con poca evidencia podría llevar a una conclusión falsa de beneficio; ante una señal de daño conviene poder detener antes. Por ello la mayoría de los ensayos deben llegar a completar el tamaño muestral previsto y solo deben detenerse precozmente por razones éticas o si la potencia ha dejado de ser aceptable. Toda desviación de lo planificado puede invalidar los resultados y debe recogerse en una enmienda al protocolo que preserve el control global del error de tipo I.
+
+\textbf{Aplicación al ámbito veterinario.} Las tres consideraciones rigen por igual en los ensayos clínicos veterinarios, donde la guía del CVMP replica los principios de la ICH E9 y añade los matices propios del ámbito.
+
+\section*{CONCLUSIÓN}
+
+El ensayo clínico, intervencionista en humanos y de campo en veterinaria, se ordena en fases definidas por su objetivo más que por su cronología. Su validez depende de un diseño que controle el sesgo y de reglas fijadas en el protocolo: el tamaño muestral, los análisis intermedios confidenciales y unos criterios de parada que exigen más evidencia para la eficacia que para la seguridad.
+
+\end{multicols}
+
+\section*{ANEXO --- Un producto en investigación, etapa a etapa}
+
+Supóngase un antiinflamatorio en investigación que se desarrolla a la vez para uso humano y para bovino de carne. Cada etapa responde a una pregunta distinta.
+
+\textbf{Uso humano.}
+\begin{enumerate}
+\item \textbf{Fase 1.} Lo administra por primera vez a personas, voluntarios sanos, en dosis única y después repetida y ascendente: mide qué intervalo de dosis se tolera y cómo se absorbe, distribuye, metaboliza y excreta; no pretende demostrar todavía que alivia el dolor.
+\item \textbf{Fase 2.} Lo lleva a un grupo seleccionado de pacientes con artrosis de rodilla y compara varias dosis frente a placebo sobre una escala de dolor; de ahí salen la dosis, la población y la variable con las que se jugará la confirmación.
+\item \textbf{Fase 3.} Aleatoriza varios centenares de pacientes representativos, hipertensos y diabéticos incluidos, frente al comparador habitual y con una variable clínicamente relevante; ese resultado sostiene la autorización.
+\item \textbf{Fase 4.} Estudia, ya autorizado, sus interacciones con anticoagulantes.
+\end{enumerate}
+
+\textbf{Uso veterinario.}
+\begin{enumerate}
+\item \textbf{Estudio preclínico.} Comprueba en terneros estabulados la seguridad del producto a la dosis prevista y a múltiplos de ella, fuera de condiciones de campo.
+\item \textbf{Ensayo exploratorio.} Lo administra en una explotación a pocos animales con cojera, para ver si la respuesta existe y estimar la dosis: aporta prueba de concepto y por sí solo no puede ser la base de la prueba formal de eficacia.
+\item \textbf{Ensayo confirmatorio.} Se realiza en varias explotaciones, con aleatorización y enmascaramiento, con protocolo escrito y firmado antes de comenzar y con una hipótesis enunciada de antemano, sobre animales que reflejan de cerca la población diana prevista; ese resultado sí sustenta la autorización de comercialización.
+\end{enumerate}
+
+\newpage
+\section*{ANEXO DIDÁCTICO --- Las tres consideraciones estadísticas, en imágenes}
+{\small\textit{Material de repaso. No forma parte del desarrollo escrito de 60 minutos: sirve para entender y fijar las ideas del Bloque 3.}}
+
+\vspace{0.3cm}
+\subsection*{A. La idea base: error aleatorio frente a sesgo}
+
+Antes de las tres cuestiones, conviene separar los dos errores que amenazan al ensayo, porque \textbf{se combaten con armas distintas}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (-0.3,0) -- (10.5,0) node[right]{\footnotesize efecto medido};
+\fill[blue!12] (1.7,1.6) circle (0.95);
+\fill[blue!12] (6.9,1.6) circle (0.55);
+\foreach \x/\y in {1.2/1.4, 1.9/1.9, 2.3/1.3, 1.5/1.9, 2.1/1.6, 1.0/1.8}
+  {\fill[blue!70!black] (\x,\y) circle (1.2pt);}
+\foreach \x/\y in {6.7/1.5, 7.1/1.8, 6.9/1.5, 7.2/1.6, 6.6/1.8}
+  {\fill[red!70!black] (\x,\y) circle (1.2pt);}
+\draw[dashed] (4.0,0) -- (4.0,2.6) node[above,align=center]{\footnotesize valor\\[-2pt]\footnotesize verdadero};
+\node[blue!60!black] at (1.7,0.45) {\footnotesize disperso};
+\node[red!70!black] at (6.9,0.55) {\footnotesize desplazado};
+\draw[<->,blue!60!black] (0.75,2.55) -- (2.65,2.55) node[midway,above]{\scriptsize\(\downarrow\) con más \(n\)};
+\draw[->,red!70!black] (4.1,2.3) -- (6.6,2.3) node[midway,above]{\scriptsize sesgo: NO baja con \(n\)};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Cómo leerlo.} El grupo azul está \textbf{disperso} pero centrado en el valor verdadero: es \textbf{error aleatorio}, y se estrecha aumentando el tamaño muestral $n$. El grupo rojo está \textbf{apretado pero desplazado}: es \textbf{sesgo}; por más sujetos que se añadan, la nube sigue en el sitio equivocado. Por eso el sesgo se evita con \textbf{diseño} (enmascaramiento y aleatorización), no con más $n$.
+
+\vspace{0.25cm}
+\subsection*{B. Tamaño muestral: un ejemplo y las cuatro decisiones que lo fijan}
+
+\noindent\textbf{El ejemplo.} Un ensayo compara un antihipertensivo nuevo con el tratamiento habitual en adultos con hipertensión esencial. Antes de reclutar a nadie hay que decir cuántos pacientes se necesitan, y ese número sale de una fórmula. Las cuatro cosas que el apartado 3.1 exige especificar entran en ella por sitios distintos. Para comparar dos medias:
+
+\[ n \;\approx\; \frac{2\,(z_{1-\alpha/2}+z_{1-\beta})^2\;\sigma^2}{\Delta^2} \]
+
+\noindent donde $n$ es el \textbf{número de sujetos por grupo}, la \textbf{única incógnita}; $\sigma^2$, la \textbf{varianza} de la respuesta, el «ruido», estimada de estudios previos; $\Delta$, la \textbf{diferencia a detectar}, la «señal», decidida en el protocolo; $z_{1-\alpha/2}$ y $z_{1-\beta}$, dos \textbf{números puros} que la tabla de la distribución normal estándar devuelve a partir del error de tipo I y de la potencia; y el \textbf{2} refleja que se comparan dos grupos.
+
+\noindent\textbf{Cómo se lee la fórmula.} Los dos valores $z$ quedan fijados en cuanto se eligen $\alpha$ y la potencia: con $\alpha=5\%$ bilateral y potencia del $90\%$ valen $1{,}96$ y $1{,}28$, y esos números carecen de unidades y son ajenos al ruido y al número de pacientes. Conviene distinguirlos del \textbf{estadístico de contraste} que se calcula al terminar el ensayo, que divide la diferencia observada entre el error estándar y por tanto sí necesita $n$: ese se obtiene después, con los datos en la mano. En el lado derecho de la fórmula del diseño hay solo cantidades conocidas de antemano —dos números de tabla, una varianza estimada y una diferencia decidida—, y $n$ aparece \textbf{una sola vez y despejada} en el izquierdo. El cálculo avanza así en línea recta, sin necesitar $n$ para obtener $n$. El apartado B ter recorre esa línea recta sobre el gráfico.
+
+\noindent Un matiz completa el cuadro. Cuando en lugar de la distribución normal se emplea la distribución $t$, su valor crítico depende de los grados de libertad y estos del propio $n$, con lo que ahí sí se cierra un círculo: se resuelve por iteración, arrancando con el valor de la normal, obteniendo un primer $n$ y recalculando con él, y converge en dos o tres vueltas. De ahí el signo $\approx$ de la fórmula y el redondeo al alza del resultado.
+
+\vspace{0.15cm}
+\noindent\textbf{Decisión 1 --- La variable principal y el estadístico de contraste.} Medir el efecto como \textbf{descenso de la presión arterial en mmHg} obliga a comparar \textbf{medias}, y con ello a usar la fórmula anterior: con $\sigma=15$ mmHg y $\Delta=5$ mmHg salen $\approx190$ pacientes por grupo. Medirlo como \textbf{proporción de pacientes con la tensión controlada} obliga a comparar \textbf{proporciones}, lo que cambia la fórmula y las cantidades que la alimentan: pasar de un $50\%$ a un $60\%$ de pacientes controlados exige $\approx515$ por grupo. Mismo fármaco, misma pregunta clínica y casi el triple de pacientes. La variable principal elegida arrastra el estadístico de contraste, y el estadístico decide qué se calcula y con qué números.
+
+\noindent\textbf{Decisión 2 --- La hipótesis nula y la alternativa «de trabajo».} La hipótesis nula afirma que los dos tratamientos no difieren. La alternativa, llamada «de trabajo», es la que \textbf{pone la cifra}: incorpora la diferencia que se quiere detectar en la dosis y en la población elegidas, y esa cifra es $\Delta$, el denominador de la fórmula. Fijarla en $5$ mmHg da $\approx190$ pacientes por grupo; fijarla en $10$ mmHg, $\approx48$. Como $\Delta$ entra \textbf{al cuadrado}, doblar la diferencia buscada divide por cuatro el número de pacientes. Esa cifra se justifica por el \textbf{mínimo efecto con relevancia clínica} para el manejo del paciente, o por el efecto que se espera del tratamiento nuevo cuando este es mayor. Una hipótesis alternativa sin cifra deja la fórmula sin denominador.
+
+\noindent\textbf{Decisión 3 --- El error de tipo I y el error de tipo II.} Son las dos formas de equivocarse al concluir, y fijan el numerador. $\alpha$ (\textbf{error tipo I}) = declarar eficaz un fármaco que no lo es; se fija convencionalmente en $\le 5\%$, o en menos si hay que ajustar por multiplicidad. $\beta$ (\textbf{error tipo II}) = no detectar un fármaco que sí funciona; se fija convencionalmente entre el $10\%$ y el $20\%$. La \textbf{potencia} es $1-\beta$: la \textbf{probabilidad de detectar un efecto real cuando de verdad existe} —esto es, de rechazar la hipótesis nula cuando es falsa—; convencionalmente se busca un $80$--$90\%$. Cada uno de los dos entra en la fórmula a través de un valor de la distribución normal, $z_{1-\alpha/2}$ y $z_{1-\beta}$, y el apartado B ter los sitúa sobre el gráfico.
+
+\noindent Cuanto más exigentes se fijen ambos, mayores son $z_{1-\alpha/2}$ y $z_{1-\beta}$ y más crece $n$. En el ejemplo, bajar el error de tipo I del $5\%$ al $1\%$ lleva de $\approx190$ a $\approx268$ pacientes por grupo; subir la potencia del $80\%$ al $90\%$ lleva de $\approx142$ a $\approx190$. Al promotor le interesa mantener el error de tipo II lo más bajo que sea viable, sobre todo en ensayos difíciles o imposibles de repetir.
+
+\noindent\textbf{Decisión 4 --- Las retiradas y las violaciones del protocolo.} El cálculo se refiere al número de sujetos necesarios \textbf{para el análisis principal}, y de ahí salen dos ajustes. Cuando ese análisis se hace sobre el \textbf{conjunto de análisis completo}, la estimación del efecto debe reducirse respecto de la que se usaría con el conjunto por protocolo, porque incluir los datos de quienes abandonaron el tratamiento o cumplieron mal \textbf{diluye} el efecto; las asunciones sobre la variabilidad pueden tener que revisarse también. Un efecto diluido es un $\Delta$ más pequeño, y un $\Delta$ más pequeño exige más sujetos. El segundo ajuste es aritmético: quien se pierde durante el seguimiento deja de aportar, de modo que previendo un $15\%$ de retiradas hay que reclutar $\approx224$ por grupo para conservar los $190$ evaluables.
+
+\vspace{0.15cm}
+\noindent\textbf{El mismo ensayo, seis veces.} Cada fila cambia una sola decisión respecto de la base.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Escenario} & $\Delta$ & \textbf{tipo I / potencia} & \textbf{n por grupo}\\
+\hline
+Base: medias, $\sigma=15$ mmHg & $5$ mmHg & $5\%$ / $90\%$ & $\approx190$\\
+Variable binaria: control del $50$ al $60\%$ & --- & $5\%$ / $90\%$ & $\approx515$\\
+Diferencia buscada mayor & $10$ mmHg & $5\%$ / $90\%$ & $\approx48$\\
+Potencia menor & $5$ mmHg & $5\%$ / $80\%$ & $\approx142$\\
+Error de tipo I más exigente & $5$ mmHg & $1\%$ / $90\%$ & $\approx268$\\
+Base con un $15\%$ de retiradas & $5$ mmHg & $5\%$ / $90\%$ & $\approx224$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Explorar así la sensibilidad del tamaño muestral a desviaciones razonables de las asunciones forma parte del propio cálculo, y el protocolo recoge el método empleado, las estimaciones que lo alimentan y la base de cada una.
+
+\vspace{0.25cm}
+\subsection*{B bis. Por qué hay que conocer (o estimar) la varianza}
+
+El tamaño muestral responde a la relación entre \textbf{señal} y \textbf{ruido}. La señal es la diferencia buscada $\Delta$; el ruido es lo que varían las medidas entre individuos, medido por la varianza $\sigma^2$ (o la desviación típica $\sigma$). En la fórmula del apartado anterior el número por grupo resulta \textbf{proporcional a la varianza} ($n\propto\sigma^2$) e inversamente proporcional al cuadrado de la diferencia buscada.
+
+La consecuencia práctica es directa. La varianza está \textbf{dentro} de la fórmula, así que \textbf{sin un valor de $\sigma$ no se puede calcular $n$}. Como al diseñar el ensayo todavía no se ha medido nada en él, ese valor se \textbf{estima} de antemano a partir de estudios previos o de la literatura, y en los ensayos confirmatorios las asunciones se basan normalmente en datos publicados o en resultados de ensayos anteriores. Si la varianza real resulta mayor que la supuesta, el tamaño se queda corto y el ensayo pierde potencia: con $\sigma=20$ mmHg en lugar de $15$, el mismo ejemplo pasaría de $\approx190$ a $\approx337$ pacientes por grupo.
+
+El ruido adopta la forma que corresponde a la variable principal, y con ella cambia la asunción que hay que fijar de antemano:
+\begin{itemize}
+\item \textbf{Variable continua} (descenso en mmHg): el ruido es la varianza $\sigma^2$, que se estima aparte.
+\item \textbf{Variable binaria} (paciente controlado o no): la varianza de una proporción queda determinada por la propia proporción, $p(1-p)$, de modo que la asunción es la \textbf{tasa de respuesta o de eventos} esperada en el grupo control; el $50\%$ de controlados de la Decisión 1 es esa asunción.
+\item \textbf{Tiempo hasta el evento} (recaída, muerte): la potencia depende del \textbf{número de eventos} observados, y el tamaño muestral se extrapola a partir de los eventos necesarios suponiendo una tasa de aparición; si ocurren menos de los previstos, el ensayo pierde potencia aunque haya reclutado a todos los sujetos.
+\end{itemize}
+\noindent Las dos primeras asunciones, varianza y tasa de eventos, son las que el control intermedio sobre datos ciegos permite reestimar.
+
+La intuición es visual. Con la \textbf{misma} distancia entre las medias, si los datos están muy dispersos (varianza alta) las distribuciones de los dos grupos se \textbf{solapan} y la diferencia se confunde con el azar, y hacen falta más sujetos. Si los datos son consistentes (varianza baja), las mismas medias quedan \textbf{bien separadas} y bastan pocos.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, domain=-3.4:3.4, samples=120]
+\begin{scope}
+  \draw[thick,blue!70!black] plot (\x,{1.15*exp(-(\x+0.7)^2/1.7)});
+  \draw[thick,red!65!black]  plot (\x,{1.15*exp(-(\x-0.7)^2/1.7)});
+  \draw[->] (-3.5,0) -- (3.5,0);
+  \draw[dashed,gray] (-0.7,0) -- (-0.7,1.2);
+  \draw[dashed,gray] (0.7,0) -- (0.7,1.2);
+  \node at (0,-0.55) {\scriptsize varianza \textbf{alta}: curvas solapadas};
+  \node at (0,-1.0) {\scriptsize $\Rightarrow$ más sujetos};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+  \draw[thick,blue!70!black] plot (\x,{2.3*exp(-(\x+0.7)^2/0.22)});
+  \draw[thick,red!65!black]  plot (\x,{2.3*exp(-(\x-0.7)^2/0.22)});
+  \draw[->] (-3.5,0) -- (3.5,0);
+  \draw[dashed,gray] (-0.7,0) -- (-0.7,2.4);
+  \draw[dashed,gray] (0.7,0) -- (0.7,2.4);
+  \node at (0,-0.55) {\scriptsize varianza \textbf{baja}: curvas separadas};
+  \node at (0,-1.0) {\scriptsize $\Rightarrow$ pocos sujetos};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent En los dos paneles la distancia entre las medias (líneas grises) es \textbf{idéntica}; lo único que cambia es la dispersión. Por eso conocer $\sigma$ es imprescindible: es lo que dice cuánta señal se pierde entre el ruido y, por tanto, cuántos sujetos se necesitan.
+
+\vspace{0.25cm}
+\subsection*{B ter. El gráfico de las dos curvas, paso a paso: qué se decide y qué se calcula}
+
+El eje horizontal lleva una cantidad concreta: \textbf{la diferencia entre las medias de los dos grupos que el ensayo llegará a observar}. Un ensayo concreto produce un único valor; repetido muchas veces con pacientes distintos daría valores distintos alrededor de un centro, y esa dispersión es la que dibujan las curvas. Lo que varía en ellas es el resultado del ensayo, no la presión arterial de un paciente: los individuos se separan entre sí con una desviación típica de $\sigma=15$ mmHg, mientras que la media de un grupo de $n$ pacientes se mueve mucho menos. La anchura de las dos curvas es el \textbf{error estándar} de la diferencia, $\mathrm{EE}=\sigma\sqrt{2/n}$, y encoge al crecer $n$. \textbf{Ambas curvas tienen la misma anchura}, porque esa anchura depende del ruido y del número de pacientes, y ninguno de los dos cambia según cuál de las dos hipótesis sea cierta.
+
+\noindent\textbf{Los pasos, en orden.}
+\begin{enumerate}\itemsep2pt
+\item \textbf{Se elige la variable principal y el estadístico.} La diferencia de medias en mmHg fija qué cantidad se representa en el eje.
+\item \textbf{La curva de $H_0$ se sitúa en el cero.} La hipótesis nula afirma que los tratamientos no difieren, de modo que la primera curva se centra en una diferencia de cero.
+\item \textbf{Se decide la diferencia a detectar.} Con $\Delta=10$ mmHg, la hipótesis alternativa «de trabajo» centra ahí la segunda curva, y las dos quedan separadas por $\Delta$.
+\item \textbf{Se decide el error de tipo I.} Con $\alpha=5\%$ bilateral, la tabla de la distribución normal estándar da $z_{1-\alpha/2}=1{,}96$, un número puro y ajeno al ruido y al número de pacientes. Ese número dice \textbf{cuántos} errores estándar separan el umbral del centro de $H_0$, y cuánto mide cada uno queda por averiguar. Por encima del umbral, el resultado se declara estadísticamente significativo; la cola simétrica de la izquierda recoge el otro $2{,}5\%$ y corresponde a un resultado contrario al esperado.
+\item \textbf{Se decide la potencia.} Con un $90\%$, o sea $\beta=10\%$, solo una décima parte de la curva de $H_1$ puede quedar por debajo del umbral, y eso obliga a que su centro esté $z_{1-\beta}=1{,}28$ errores estándar por encima del umbral.
+\item \textbf{Se lee la consecuencia geométrica.} La separación entre los dos centros, medida en errores estándar, vale $1{,}96+1{,}28=3{,}24$. Esa misma separación vale $\Delta=10$ mmHg. Un error estándar equivale entonces a $10/3{,}24\approx3{,}1$ mmHg.
+\item \textbf{Se despeja el tamaño muestral.} De $\sigma\sqrt{2/n}\approx3{,}1$ mmHg con $\sigma=15$ mmHg salen $n\approx48$ pacientes por grupo, que es el mismo resultado de la fórmula del apartado B.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.22, yscale=1.0, samples=150]
+\def\uc{1.96} \def\hb{3.2415}
+\fill[orange!35, domain=0.05:\uc] plot (\x,{2.2*exp(-(\x-\hb)^2/2)}) -- (\uc,0) -- (0.05,0) -- cycle;
+\fill[red!30, domain=\uc:3.6] plot (\x,{2.2*exp(-\x*\x/2)}) -- (3.6,0) -- (\uc,0) -- cycle;
+\draw[thick,blue!70!black,domain=-3.3:3.6] plot (\x,{2.2*exp(-\x*\x/2)});
+\draw[thick,green!55!black,domain=0.05:6.5] plot (\x,{2.2*exp(-(\x-\hb)^2/2)});
+\draw[->] (-3.4,0) -- (6.6,0) node[right]{\scriptsize diferencia observada};
+\draw[dashed] (\uc,0) -- (\uc,2.62) node[above]{\scriptsize umbral};
+\draw[dotted,gray] (0,0) -- (0,2.35);
+\draw[dotted,gray] (\hb,0) -- (\hb,2.35);
+\node[blue!70!black] at (-1.15,1.95) {\footnotesize $H_0$};
+\node[green!45!black] at (4.45,1.95) {\footnotesize $H_1$};
+\node[red!70!black] at (2.95,0.62) {\scriptsize $\alpha/2$};
+\draw[red!70!black,thin] (2.78,0.52) -- (2.35,0.13);
+\node[orange!80!black] at (1.68,0.24) {\scriptsize $\beta$};
+\node[align=center] at (0,-0.42) {\scriptsize $0$\\[-1pt]\scriptsize $0$ mmHg};
+\node[align=center] at (\uc,-0.42) {\scriptsize $1{,}96$ EE\\[-1pt]\scriptsize $\approx6$ mmHg};
+\node[align=center] at (\hb,-0.42) {\scriptsize $3{,}24$ EE\\[-1pt]\scriptsize $10$ mmHg};
+\draw[<->,blue!70!black] (0,-1.18) -- (\uc,-1.18) node[midway,below=2.5pt]{\scriptsize $z_{1-\alpha/2}=1{,}96$};
+\draw[<->,orange!80!black] (\uc,-1.18) -- (\hb,-1.18) node[midway,below=2.5pt,xshift=8pt]{\scriptsize $z_{1-\beta}=1{,}28$};
+\draw[<->] (0,-2.15) -- (\hb,-2.15) node[midway,below=2.5pt]{\scriptsize $\Delta=10$ mmHg $=3{,}24$ errores estándar};
+\end{tikzpicture}
+\end{center}
+
+\noindent Las dos escalas del eje se leen a la vez. En errores estándar, las posiciones son siempre las mismas en cualquier ensayo con $\alpha=5\%$ bilateral y potencia del $90\%$: umbral en $1{,}96$ y centro de $H_1$ en $3{,}24$. En mmHg, las posiciones dependen de lo que valga un error estándar, y eso es justo lo que el tamaño muestral ajusta.
+
+\noindent El umbral cae en $\approx6$ mmHg, por debajo de los $10$ mmHg que se querían detectar. De ahí que un efecto verdadero de $10$ mmHg se detecte el $90\%$ de las veces: la mayoría de los ensayos observarán algo por encima de $6$. Lo mismo explica que un resultado pueda salir estadísticamente significativo con una diferencia observada menor que la clínicamente relevante, y esa es una de las razones para acompañar el contraste con el intervalo de confianza de la diferencia.
+
+\vspace{0.15cm}
+\noindent\textbf{Qué entra y qué sale.}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\hline
+\textbf{Entra: decisión del protocolo o dato previo} & \textbf{Sale: resultado del cálculo}\\
+\hline
+Variable principal y estadístico de contraste & Error estándar compatible con las tres decisiones ($\approx3{,}1$ mmHg)\\
+Hipótesis nula: diferencia cero & Tamaño muestral: $n\approx48$ por grupo\\
+Diferencia a detectar $\Delta=10$ mmHg (hipótesis alternativa «de trabajo») & Umbral de significación en la escala de la variable ($\approx6$ mmHg)\\
+Error de tipo I: $\alpha=5\%$ bilateral & Número a reclutar por encima de $n$, según las retiradas previstas\\
+Potencia: $1-\beta=90\%$ & \\
+Desviación típica $\sigma=15$ mmHg, estimada de estudios previos & \\
+Plan frente a retiradas y violaciones del protocolo & \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent De las cantidades que intervienen, todas menos una entran como decisión del protocolo o como estimación traída de fuera, y el tamaño muestral es la que sale despejada. El recorrido admite la marcha atrás: cuando el número de pacientes está limitado de antemano por la prevalencia de la enfermedad, por el plazo o por los recursos, se fijan $n$, $\Delta$ y $\alpha$, y lo que se despeja es la potencia que ese número permite alcanzar. Un ensayo con potencia insuficiente para la diferencia que importa se reconoce así antes de empezarlo, y por eso el protocolo recoge el método de cálculo junto con las estimaciones que lo alimentan y la base de cada una.
+
+\vspace{0.25cm}
+\subsection*{C. No inferioridad: por qué un margen ancho exige menos sujetos}
+
+En un ensayo de no inferioridad no se busca ganar, sino \textbf{no perder por más de un margen $\Delta$} clínicamente aceptable. Se mira dónde cae el \textbf{intervalo de confianza} de la diferencia.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-0.2,0) -- (8.2,0) node[right]{\scriptsize peor $\leftarrow$ \ diferencia \ $\rightarrow$ mejor};
+\draw[dashed] (4.0,-0.2) -- (4.0,3.3) node[above]{\scriptsize $0$ (igual)};
+\draw[red!70!black,thick] (2.7,-0.2) -- (2.7,3.0);
+\node[red!70!black] at (2.55,3.2) {\scriptsize $-\Delta$ estrecho};
+\draw[orange!80!black,thick,dotted] (1.5,-0.2) -- (1.5,2.2);
+\node[orange!80!black] at (1.35,-0.45) {\scriptsize $-\Delta$ ancho};
+\draw[blue!70!black,very thick] (2.4,2.6) -- (5.2,2.6);
+\fill[blue!70!black] (3.8,2.6) circle (1.6pt);
+\node[blue!70!black,align=left] at (9.3,2.6) {\scriptsize cruza $-\Delta$ estrecho:\\[-2pt]\scriptsize NO concluye};
+\draw[blue!40!black,very thick] (2.4,1.4) -- (5.2,1.4);
+\fill[blue!40!black] (3.8,1.4) circle (1.6pt);
+\node[blue!40!black,align=left] at (9.3,1.4) {\scriptsize no cruza $-\Delta$ ancho:\\[-2pt]\scriptsize SÍ concluye};
+\end{tikzpicture}
+\end{center}
+
+\noindent La no inferioridad se concluye cuando \textbf{todo} el intervalo de confianza queda por encima de $-\Delta$. Con un \textbf{margen ancho} (naranja) es fácil que el intervalo lo supere, incluso siendo ancho (pocos sujetos). Con un \textbf{margen estrecho} (rojo) hay que estrechar mucho el intervalo —y eso solo se logra con \textbf{más sujetos}—. De ahí la regla: \textbf{margen más amplio $\Rightarrow$ menor tamaño muestral; margen estrecho $\Rightarrow$ más sujetos}. Un margen demasiado ancho «aprueba» fármacos peores, por eso se elige combinando juicio clínico y estadística.
+
+\vspace{0.25cm}
+\subsection*{D. Análisis intermedios: por qué se «dispara» el error $\alpha$}
+
+El error $\alpha$ es la probabilidad de un falso positivo \textbf{en una sola prueba} ($5\%$). El problema no es la prueba, es \textbf{repetirla}. Si el fármaco en realidad no sirve y miramos los datos varias veces \textbf{permitiéndonos declarar «significativo» en cualquiera de las miradas}, basta que \textbf{una} cruce el umbral por azar para concluir mal. Cada mirada es una tirada de dados nueva: es el problema de la \textbf{multiplicidad}, idéntico a repetir un test diagnóstico sobre una persona sana hasta que «dé positivo».
+
+Si cada vistazo usara $\alpha=5\%$ de forma independiente, el riesgo global sería $1-(0{,}95)^{k}$ tras $k$ miradas:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-0.2,0) -- (8.6,0) node[right]{\scriptsize n.\textsuperscript{o} de miradas $k$};
+\draw[->] (0,-0.1) -- (0,3.5) node[above]{\scriptsize riesgo global de falso positivo};
+\draw[dashed,gray] (0,0.375) -- (8.2,0.375) node[right]{\scriptsize $5\%$ deseado};
+\foreach \x/\h/\lab/\pct in {1/0.375/1/5\%, 2.2/0.73/2/10\%, 3.4/1.07/3/14\%, 4.6/1.70/5/23\%, 5.8/3.01/10/40\%}{
+  \fill[blue!55!black] (\x-0.28,0) rectangle (\x+0.28,\h);
+  \node[font=\scriptsize,white] at (\x,\h-0.22) {\pct};
+  \node[font=\scriptsize] at (\x,-0.25) {\lab};
+}
+\end{tikzpicture}
+\end{center}
+
+\noindent Con $5$ miradas el riesgo real de un falso positivo ya ronda el $23\%$; con $10$, el $40\%$. (En la práctica algo menos, porque los datos de cada mirada se solapan con los anteriores, pero la inflación es real.) Por eso se usan \textbf{fronteras secuenciales} que \textbf{reparten} el $\alpha$ total: exigen en los análisis tempranos una evidencia \textbf{muy fuerte} (un $p$ diminuto) para parar, de modo que el $\alpha$ \textbf{global} se mantenga en el $5\%$. Esto explica además dos reglas ya vistas en el apartado 3: que \textbf{todos} los análisis intermedios se planifiquen en el protocolo (improvisar miradas gasta $\alpha$ sin control) y que reestimar el tamaño muestral sobre \textbf{datos ciegos} no gaste $\alpha$ (no compara tratamientos: no es una prueba de hipótesis).
+
+\vspace{0.25cm}
+\subsection*{E. El diseño secuencial por grupos: por qué «secuencial» y por qué «por grupos»}
+
+\begin{defbox}[Diseño secuencial por grupos]
+Diseño de ensayo planificado con uno o más análisis intermedios previstos y con reglas de parada basadas en contrastes de significación repetidos. Al completarse cada grupo sucesivo de sujetos se analizan los datos acumulados hasta ese momento y se decide, según fronteras fijadas de antemano, continuar el ensayo o detenerlo.
+\end{defbox}
+
+\noindent\textbf{«Secuencial»: el contraste se repite por etapas.} La pregunta estadística vuelve a plantearse varias veces a lo largo de la marcha del ensayo. Cada análisis intermedio la aplica sobre todos los datos acumulados hasta ese instante —¿hay ya diferencia suficiente?— y desemboca en una decisión que condiciona la etapa siguiente, la de seguir reclutando o parar. El ensayo avanza así en una secuencia de etapas encadenadas y su desenlace puede producirse en cualquiera de ellas. Esa repetición del contraste es la que gasta $\alpha$ y obliga al reparto del apartado F.
+
+\noindent\textbf{«Por grupos»: se mira de bloque en bloque.} Un esquema estrictamente secuencial analizaría los datos cada vez que un sujeto completa su seguimiento, con un contraste por sujeto. Resulta más practicable evaluar los resultados de sujetos \textbf{agrupados} a intervalos periódicos que hacerlo de forma continua según van llegando los datos de cada uno. Cada «grupo» es el bloque de sujetos cuyo seguimiento se cierra entre dos miradas consecutivas, y el análisis intermedio trabaja sobre el acumulado de todos los grupos cerrados hasta entonces.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[blue!12] (0,0) rectangle (2,0.6);
+\fill[blue!20] (2,0) rectangle (4,0.6);
+\fill[blue!28] (4,0) rectangle (6,0.6);
+\fill[blue!36] (6,0) rectangle (8,0.6);
+\draw[gray] (0,0) rectangle (8,0.6);
+\foreach \x/\g in {1/1, 3/2, 5/3, 7/4} {\node[font=\scriptsize] at (\x,0.3) {grupo \g};}
+\draw[->] (0,-0.12) -- (8.9,-0.12) node[right]{\scriptsize sujetos reclutados y seguidos $\rightarrow$};
+\foreach \x/\n in {2/1, 4/2, 6/3, 8/4}{
+  \draw[dashed,red!60!black] (\x,0.6) -- (\x,1.3);
+  \fill[red!70!black] (\x,0.6) circle (1.6pt);
+  \node[font=\scriptsize,red!60!black] at (\x,1.5) {mirada \n};
+}
+\draw[<->,blue!60!black] (0,-0.6) -- (2,-0.6) node[midway,below,font=\scriptsize]{$n_1$};
+\draw[<->,blue!60!black] (0,-1.15) -- (4,-1.15) node[midway,below,font=\scriptsize]{$n_1+n_2$};
+\draw[<->,blue!60!black] (0,-1.7) -- (6,-1.7) node[midway,below,font=\scriptsize]{$n_1+n_2+n_3$};
+\node[font=\scriptsize,align=left,blue!60!black] at (10.9,-1.15) {cada mirada contrasta\\[-2pt] el \textbf{acumulado} de\\[-2pt] todos los grupos cerrados};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Cómo leerlo.} El reclutamiento se cierra por bloques (azul). Al completarse cada bloque se abre una mirada (rojo), y esa mirada analiza todo lo reunido desde el principio, de manera que las miradas se solapan entre sí. De ahí que el riesgo de falso positivo crezca algo menos que en el cálculo del apartado D y que, aun así, haya que repartir el $\alpha$.
+
+\noindent Los métodos estadísticos quedan completamente especificados \textbf{antes} de disponer de información sobre los resultados por tratamiento y sobre la asignación de los sujetos a cada rama. El \textbf{tamaño muestral exacto no puede fijarse de antemano}, porque depende del azar, de la regla de parada elegida y de la diferencia real entre tratamientos; la regla se calibra entonces con el tamaño muestral \textbf{esperado} y con el \textbf{máximo}. El examen de los datos desenmascarados de cada etapa puede encomendarse al \textbf{comité independiente de monitorización de datos}, que revisa o realiza el análisis intermedio. Es el tipo de diseño más aplicado entre los que permiten análisis intermedios, aunque no el único; se consolidó en los ensayos grandes y largos de mortalidad o de variables no mortales mayores, y su uso se ha extendido a otros contextos.
+
+\vspace{0.25cm}
+\subsection*{F. Tres formas de repartir el $\alpha$ entre las miradas}
+
+El apartado 3 mencionó tres maneras de distribuir el $\alpha$ global (el $5\%$) entre los sucesivos análisis. Todas persiguen lo mismo ---que la \textbf{suma} del riesgo gastado en las miradas no supere el $5\%$---, pero difieren en \textbf{cuándo} gastan ese presupuesto.
+
+\begin{itemize}
+\item \textbf{Pocock --- umbral constante.} Exige el \textbf{mismo} nivel de significación nominal en \textbf{todas} las miradas. Reparte el $\alpha$ de forma pareja y \textbf{lo gasta pronto}: es fácil parar en un análisis temprano, pero, si el ensayo llega al final, el contraste final ya no dispone del $5\%$ íntegro y usa un umbral reducido. Con tres análisis, el nivel nominal es $\approx 0{,}022$ en cada uno.
+\item \textbf{O'Brien--Fleming --- frontera decreciente.} Es \textbf{muy exigente al principio} (un $p$ diminuto para parar pronto) y se \textbf{relaja} a medida que se acumulan datos, de modo que casi todo el $\alpha$ se \textbf{reserva para el final}. Con dos análisis intermedios y uno final: $p<0{,}0005$, luego $p<0{,}014$ y al final $\approx 0{,}045$ ---casi el $0{,}05$ habitual---. Rara vez para por un hallazgo temprano frágil y apenas penaliza el contraste final; es la \textbf{más usada}.
+\item \textbf{Funciones de gasto de $\alpha$ (\textit{alpha spending}, Lan--DeMets).} No fijan las fronteras según un número de miradas prefijado, sino que definen una \textbf{función} $\alpha^*(t)$ que indica cuánto $\alpha$ puede \textbf{haberse consumido} cuando se ha acumulado una \textbf{fracción de información} $t$ (de $0$ a $1$). Su ventaja es la \textbf{flexibilidad}: el número y el momento de los análisis intermedios \textbf{no} tienen que fijarse de antemano ---pueden añadirse o moverse--- siempre que el $\alpha$ acumulado siga la función. Eligiendo la forma de $\alpha^*(t)$ se puede \textbf{imitar} a Pocock (gasto rápido) o a O'Brien--Fleming (gasto lento). Es el enfoque \textit{flexible} al que remite la ICH E9.
+\end{itemize}
+
+\noindent La diferencia se ve mejor dibujando cuánto $\alpha$ se ha \textbf{gastado acumulado} según avanza la información:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (0,0) -- (7,0) node[right]{\scriptsize fracción de información $t$};
+\draw[->] (0,0) -- (0,3.5) node[above]{\scriptsize $\alpha$ gastado (acumulado)};
+\draw[dashed,gray] (0,3) -- (6,3);
+\node[gray] at (6.7,3) {\scriptsize $5\%$};
+\draw[dashed,gray] (6,0) -- (6,3);
+\node at (6,-0.3) {\scriptsize $1$};
+\draw[blue!70!black,thick] plot[smooth] coordinates {(0,0)(1.5,1.02)(3,1.74)(4.5,2.40)(6,3)};
+\node[blue!70!black] at (2.0,2.25) {\scriptsize Pocock};
+\draw[red!70!black,thick] plot[smooth] coordinates {(0,0)(1.5,0.06)(3,0.48)(4.5,1.44)(6,3)};
+\node[red!70!black] at (4.5,0.65) {\scriptsize O'Brien--Fleming};
+\foreach \x in {1.5,3,4.5,6} \draw[fill=black] (\x,0) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+
+\noindent Ambas curvas terminan en el $5\%$ cuando $t=1$: reparten el \textbf{mismo} presupuesto total. Pocock (azul) lo gasta \textbf{pronto} ---sube deprisa al principio---; O'Brien--Fleming (rojo) lo \textbf{guarda} ---se mantiene casi plano y solo sube al final---. Una \textbf{función de gasto} es, precisamente, elegir la \textbf{forma} de esta curva; por eso permite decidir sobre la marcha cuántas miradas dar sin pasarse del $5\%$.
+
+\vspace{0.25cm}
+\subsection*{G. Criterios de parada: qué frontera exige más evidencia}
+
+\noindent Las fronteras que gobiernan la parada se dibujan a distinta altura según el motivo que la justifique.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (0,0) -- (8.4,0) node[right]{\scriptsize análisis intermedios $\rightarrow$ fin};
+\draw[->] (0,-2.4) -- (0,2.6) node[above]{\scriptsize evidencia};
+\draw[red!70!black,thick] (0.6,2.3) .. controls (3,1.4) and (5,1.15) .. (7.6,1.05);
+\node[red!70!black] at (6.2,1.75) {\scriptsize parada por EFICACIA (conservadora)};
+\draw[orange!80!black,thick,dashed] (0.6,-0.7) .. controls (3,-1.0) and (5,-1.1) .. (7.6,-1.15);
+\node[orange!80!black] at (5.6,-1.5) {\scriptsize parada por SEGURIDAD (más sensible)};
+\draw[gray,thick,dotted] (0.6,0.15) -- (7.6,0.9);
+\node[gray] at (2.5,0.7) {\scriptsize futilidad};
+\foreach \x in {1.5,3.2,4.9,6.6} \draw[fill=black] (\x,0) circle (1.4pt);
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Tres familias de criterios de parada.} Se puede detener el ensayo por \textbf{eficacia} (la superioridad ya es indiscutible), por \textbf{futilidad} (demostrar la diferencia se ha vuelto improbable) o por \textbf{seguridad} (daño inaceptable). La \textbf{frontera de eficacia es más conservadora} —más alta y difícil de cruzar pronto— que la de seguridad: parar antes por un beneficio aún incierto puede ser un falso hallazgo, mientras que ante una señal de daño interesa poder detener cuanto antes. Por eso la regla general es que \textbf{el ensayo se complete}, deteniéndose precozmente solo por razones éticas o si la potencia ya no es aceptable.
+
+\vspace{0.15cm}
+\noindent\textbf{¿Por qué puede dejar de ser aceptable la potencia?} Recuérdese que la potencia ($1-\beta$, el $80$--$90\%$ buscado) se calcula al inicio a partir de \textbf{asunciones}: una varianza, una tasa de eventos y un efecto esperados. Si a mitad de ensayo esas asunciones fallan —aparecen \textbf{menos eventos} de los previstos, hay \textbf{más abandonos} o el \textbf{efecto real} es menor de lo supuesto—, la probabilidad de detectar la diferencia buscada cae por debajo de ese $80$--$90\%$. Llegado cierto punto, la potencia real es tan baja que continuar solo expondría a más sujetos \textbf{sin una opción realista de obtener un resultado concluyente}: eso es, precisamente, la \textbf{futilidad}, y justifica éticamente la parada.
+
+\end{document}

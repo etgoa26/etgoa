@@ -1,0 +1,263 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{array}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 71}}
+\rhead{\small Última revisión: 12/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 71}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Sistemas informatizados en entornos regulados (NCF; BPC). Validación de los}}\\
+    {\normalsize \textit{sistemas informatizados e integridad de datos. Normas de referencia.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+\section*{INTRODUCCIÓN Y NORMAS DE REFERENCIA}
+
+\textit{Fuentes --- \textbf{Directiva (UE) 2017/1572}; \textbf{Reglamento Delegado (UE) 2017/1569}; \textbf{Reglamento de Ejecución (UE) 2025/2091}; \textbf{Reglamento (UE) 536/2014}; \textbf{Real Decreto 1090/2015}; guías citadas.}
+
+Cuando un lote se certifica o un ensayo se concluye con datos nacidos en una aplicación informática, la decisión es tan fiable como el sistema y el dato. De ahí los dos deberes del tema, \textbf{validar el sistema} y \textbf{garantizar la integridad del dato}. La legislación impone esos deberes y las guías concretan cómo cumplirlos. Las normas vinculantes son estas:
+
+\begin{itemize}
+\item \textbf{Uso humano} --- la Directiva (UE) 2017/1572, por la que se complementa la Directiva 2001/83/CE del Parlamento Europeo y del Consejo en lo que respecta a los principios y directrices de las prácticas correctas de fabricación de los medicamentos de uso humano, exige validar antes el sistema electrónico que sustituye a la documentación escrita, proteger los datos contra la pérdida, el daño y el acceso no autorizado y mantener pistas de auditoría.
+\item \textbf{Medicamentos en investigación} --- el Reglamento Delegado (UE) 2017/1569, por el que se complementa el Reglamento (UE) 536/2014 especificando los principios y directrices de las normas de correcta fabricación y las disposiciones de inspección de los medicamentos en investigación de uso humano, exige validar antes los sistemas y mantener pistas de auditoría con todos los cambios y supresiones de los datos.
+\item \textbf{Veterinarios} --- el \textbf{Reglamento de Ejecución (UE) 2025/2091, por el que se establecen buenas prácticas de fabricación de medicamentos veterinarios de conformidad con el Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo}, aplicable desde el 16 de julio de 2026, recoge en su anexo IV, «Sistemas informáticos», las mismas exigencias que el anexo 11 de uso humano.
+\item \textbf{Ensayo clínico} --- el Reglamento (UE) 536/2014, sobre los ensayos clínicos de medicamentos de uso humano, obliga a registrar, tratar y conservar toda la información del ensayo de modo que pueda comunicarse, interpretarse y verificarse con exactitud. Lo completa el \textbf{Real Decreto 1090/2015, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos}. Promotor e investigador garantizan la buena práctica clínica y tienen en cuenta las directrices de la ICH, y conservan el archivo maestro del ensayo durante al menos 25 años en soportes que lo mantengan completo y legible.
+\end{itemize}
+
+Las guías que desarrollan esas obligaciones son estas:
+
+\begin{itemize}
+\item \textbf{Guía de normas de correcta fabricación (NCF)} --- el anexo 11, «Sistemas informatizados», en su revisión 1, vigente desde el 30 de junio de 2011. Lo completan el capítulo 4, «Documentación», y el anexo 15, «Cualificación y validación». El anexo 11 solo pide considerar el registro de auditoría según el riesgo, mientras que la Directiva (UE) 2017/1572 lo impone para los datos en soporte electrónico.
+\item \textbf{Buena práctica clínica (BPC)} --- la directriz E6(R3) del Consejo Internacional de Armonización (ICH) y la guía de la Agencia Europea de Medicamentos (EMA) sobre sistemas informatizados y datos electrónicos en ensayos clínicos, adoptada el 7 de marzo de 2023.
+\item \textbf{Doctrina del PIC/S} --- el Esquema de Cooperación en Inspección Farmacéutica (PIC/S) publica la guía PI 041-1 de buenas prácticas de gestión e integridad de datos en entornos regulados por las normas de correcta fabricación y de correcta distribución y la guía PI 011-3 de buenas prácticas para sistemas informatizados, de la que la traducción española del anexo 11 toma la definición de usuario regulado.
+\item \textbf{Revisión en curso} --- la Comisión Europea sometió a consulta, del 7 de julio al 7 de octubre de 2025, un capítulo 4 y un anexo 11 revisados y un anexo 22 nuevo sobre inteligencia artificial, redactados por los inspectores de la EMA con el PIC/S.
+\end{itemize}
+
+\section*{1. SISTEMAS INFORMATIZADOS EN ENTORNOS REGULADOS (NCF; BPC)}
+
+\textit{Fuentes --- \textbf{anexo 11} y \textbf{capítulo 4} de la Guía de NCF; \textbf{anexo IV} del Reglamento de Ejecución (UE) 2025/2091; \textbf{ICH E6(R3)}; guía \textbf{PI 041-1} del PIC/S.}
+
+\begin{defbox}[Def. --- Sistema informatizado]
+\textbf{Sistema informatizado}: conjunto de componentes de programas y de equipos informáticos que juntos satisfacen ciertas funcionalidades.
+\end{defbox}
+
+El anexo 11 aplica a todos los sistemas informatizados usados en actividades reguladas por las NCF, y el anexo IV del Reglamento de Ejecución (UE) 2025/2091 delimita el mismo ámbito. Quedan fuera los que se usan para fines ajenos al sistema de calidad farmacéutica, como la gestión de personal o la comercial, ejemplos que el texto veterinario cita de forma expresa. Sustituir una operación manual por un sistema informatizado se admite si no va en detrimento de la calidad del producto, del control del proceso ni de la garantía de calidad ni aumenta el riesgo total del proceso.
+
+La \textbf{gestión de riesgos} ordena el anexo entero. Se aplica durante todo el ciclo de vida del sistema teniendo en cuenta la seguridad del paciente, la integridad de datos y la calidad del producto, y de una evaluación de riesgos justificada y documentada dependen la extensión de la validación y los controles de integridad de datos.
+
+\textbf{Quién responde del sistema.} El anexo 11 habla del \textbf{usuario regulado} sin definirlo. La traducción de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) añade una definición, tomada de la guía PI 011-3 del PIC/S, según la cual es quien utiliza el sistema en una actividad regulada y responde de él y de sus datos. En fabricación es la empresa titular de la autorización de fabricación o importación, a la que el anexo llama \textbf{fabricante}. En el ensayo clínico ocupan ese lugar el promotor y el investigador.
+
+Dentro de esa empresa, el anexo 11 exige que cooperen estrechamente cuatro figuras y que todo el personal tenga definidas su cualificación, su nivel de acceso y sus responsabilidades. Las dos primeras llevan el nombre de «propietario», que traduce el inglés \textit{owner} y designa a un responsable dentro de la empresa, no al dueño del programa.
+
+\begin{defbox}[Def. --- Las cuatro figuras del anexo 11]
+\begin{itemize}
+\item \textbf{Propietario del proceso}: la persona responsable de la actividad a la que sirve el sistema. Pertenece al área que usa el sistema. Para el programa que registra los análisis del laboratorio de control de calidad, por ejemplo, sería el jefe de control de calidad.
+\item \textbf{Propietario del sistema}: la persona responsable de que el sistema esté disponible y mantenido y de la seguridad de sus datos. Responde del funcionamiento del programa, no de la actividad a la que sirve. El anexo no lo adscribe a ningún departamento concreto.
+\item \textbf{Persona cualificada}: la única a quien el sistema debe permitir certificar la liberación de los lotes.
+\item \textbf{Servicio de informática}: el departamento propio que da soporte técnico a los sistemas. El anexo 11 lo trata de forma análoga a un proveedor externo. Como no cabe un contrato dentro de la empresa, sus servicios y responsabilidades se fijan por escrito en un acuerdo interno o en procedimientos.
+\end{itemize}
+\end{defbox}
+
+Son \textbf{terceros} los grupos que la empresa no gestiona directamente, como los proveedores de programas o de servicios.
+
+\textbf{Proveedores y terceros.} Cuatro reglas mantienen el control del fabricante sobre lo que hacen otros:
+
+\begin{itemize}
+\item \textbf{Acuerdo con responsabilidades} --- todo tercero que suministre, instale, configure, integre, valide, mantenga (también por acceso remoto), modifique o conserve el sistema, o que procese datos, trabaja con un acuerdo formal que fija con claridad sus responsabilidades. En uso humano y veterinario la externalización se formaliza en un contrato escrito que delimita las responsabilidades de cada parte, como exigen el capítulo 7 de la Guía de NCF, «Actividades subcontratadas», y el anexo IV veterinario.
+\item \textbf{Selección del proveedor} --- competencia y fiabilidad son los factores clave para elegirlo, y la necesidad de auditarlo se decide por evaluación de riesgos.
+\item \textbf{Programas comerciales} --- el usuario regulado revisa su documentación para comprobar que satisface sus requerimientos.
+\item \textbf{Información para el inspector} --- el sistema de calidad de proveedores y desarrolladores y sus auditorías están disponibles a petición de los inspectores.
+\end{itemize}
+
+\textbf{El sistema en el ensayo clínico.} La directriz ICH E6(R3) traslada esta lógica al promotor y al investigador:
+
+\begin{itemize}
+\item \textbf{Reparto documentado} --- las responsabilidades del promotor y del investigador y las actividades de otras partes respecto del sistema deben ser claras y estar documentadas.
+\item \textbf{Procedimientos y formación} --- el uso de los sistemas en la recogida, el manejo y la gestión de los datos se rige por procedimientos documentados, y quien los usa debe estar formado en su manejo.
+\end{itemize}
+
+\textbf{Sistemas híbridos.} Un sistema híbrido combina papel y soporte electrónico, y los requisitos de documentación se aplican por igual a todos los soportes. La guía PI 041-1 del PIC/S desaconseja los sistemas híbridos y pide sustituirlos siempre que sea posible, por su complejidad y su mayor vulnerabilidad a la manipulación del dato. Una hoja de cálculo al margen del sistema validado es un registro paralelo que escapa a sus controles.
+
+\section*{2. VALIDACIÓN DE LOS SISTEMAS INFORMATIZADOS}
+
+\textit{Fuentes --- \textbf{anexo 11} y \textbf{anexo 15} de la Guía de NCF; guía \textbf{PI 041-1} del PIC/S; \textbf{ICH E6(R3)}.}
+
+\begin{defbox}[Def. --- Cualificar frente a validar]
+\begin{itemize}
+\item \textbf{Cualificación}: operación por la que se comprueba que un equipo funciona correctamente y produce realmente los resultados previstos.
+\item \textbf{Validación}: obtención de pruebas de que cualquier procedimiento, proceso, equipo, material, actividad o sistema produce en realidad el resultado previsto.
+\end{itemize}
+La cualificación forma parte de la validación, pero sus pasos por sí solos no constituyen la validación del proceso. En el sistema informatizado, la aplicación debe validarse y la infraestructura informatizada debe cualificarse:
+\begin{itemize}
+\item \textbf{Aplicación}: programa instalado en una plataforma o equipo definido que proporciona una funcionalidad específica.
+\item \textbf{Infraestructura informática}: equipos y programas, como el programa de red y el sistema operativo, que hacen posible la función de la aplicación.
+\end{itemize}
+\end{defbox}
+
+La diferencia está en lo que se demuestra. Al cualificar se comprueba que el equipo y su base técnica están bien instalados y funcionan, como un servidor, la red o el sistema operativo. Al validar se demuestra que el programa, con su configuración, hace correctamente su tarea dentro del proceso regulado y da resultados fiables. Por eso la infraestructura se cualifica y la aplicación se valida, y la cualificación de la infraestructura es un paso previo de la validación del sistema.
+
+Antes de su uso rutinario, el sistema se somete a pruebas definidas frente a criterios de aceptación, y se espera una validación prospectiva; para los sistemas ya en uso deben existir datos de validación apropiados.
+
+El enfoque de riesgo se apoya en dos documentos del fabricante:
+
+\begin{itemize}
+\item \textbf{Inventario} --- una lista actualizada de todos los sistemas relevantes y de su funcionalidad en relación con las NCF.
+\item \textbf{Descripción del sistema crítico} --- su disposición física y lógica, sus flujos de datos e interfaces, sus prerrequisitos de equipos y programas y sus medidas de seguridad.
+\end{itemize}
+
+La validación recorre el \textbf{ciclo de vida} con las etapas del anexo 15, ya que el anexo 15 remite al anexo 11 para validar los sistemas informatizados utilizados en la fabricación:
+
+\begin{enumerate}
+\item \textbf{Requisitos de usuario} --- la especificación describe las funciones requeridas, se basa en una evaluación de riesgos documentada y en su impacto en NCF, y se traza a lo largo del ciclo de vida. Debe recoger los requisitos de gestión e integridad de datos desde la adquisición del sistema.
+\item \textbf{Cualificación y pruebas} --- cualificación del diseño, pruebas de aceptación en fábrica y en planta y cualificaciones de la instalación, del funcionamiento y de la ejecución del proceso, según proceda. Los escenarios de prueba deben demostrar su idoneidad y cubrir los límites de los parámetros, los límites de datos y el manejo de errores. Las pruebas son específicas del uso previsto, sin confiar únicamente en el paquete de cualificación del proveedor.
+\item \textbf{Operación} --- todo cambio, incluida la configuración, se realiza de forma controlada conforme a un procedimiento definido, y el sistema se evalúa periódicamente para confirmar que sigue en estado válido y cumple las NCF.
+\item \textbf{Migración y archivo} --- si los datos pasan a otro formato o sistema, la validación comprueba que no se alteran en valor ni en significado, y tras un cambio relevante del sistema se garantiza y se comprueba la capacidad de recuperar los datos archivados.
+\end{enumerate}
+
+\textbf{Ejemplo de validación.} Un laboratorio de control de calidad implanta un programa comercial que adquiere los datos del cromatógrafo y calcula la riqueza de cada lote. Las etapas se concretan así:
+
+\begin{enumerate}
+\item \textbf{Requisitos} --- el laboratorio escribe lo que necesita: usuarios con contraseña individual, perfiles distintos para analista y supervisor, registro de auditoría siempre activo, cálculo de la riqueza con la fórmula de la especificación y copia de seguridad diaria.
+\item \textbf{Proveedor y diseño} --- revisa la documentación del programa y decide, según el riesgo, si audita al proveedor. Comprueba que el producto ofrecido cubre esos requisitos.
+\item \textbf{Instalación} --- cualifica el servidor, la red y el sistema operativo, e instala el programa con la configuración aprobada.
+\item \textbf{Pruebas de funcionamiento} --- intenta entrar con una contraseña errónea, modifica un resultado para ver si el registro de auditoría guarda el valor anterior y el motivo, introduce un dato fuera de rango y comprueba que un analista no puede borrar un análisis.
+\item \textbf{Pruebas en uso real} --- analiza lotes conocidos y compara el cálculo del programa con un cálculo independiente.
+\item \textbf{Informe y puesta en uso} --- un informe resume las pruebas y las desviaciones, y la unidad de calidad aprueba el uso rutinario.
+\end{enumerate}
+
+Desde ese momento, cada actualización del programa pasa por el control de cambios, y la evaluación periódica confirma que sigue en estado válido. Si años después los datos se trasladan a otro programa, se comprueba que llegan sin alterarse.
+
+La documentación de validación incluye el control de cambios y las desviaciones de la validación.
+
+\textbf{Validación en el ensayo clínico.} La directriz ICH E6(R3) aplica el mismo esquema con tres acentos propios:
+
+\begin{itemize}
+\item \textbf{Enfoque de riesgo} --- pondera el uso previsto del sistema, la importancia de los datos que recoge y conserva y su potencial para afectar a los participantes y a la fiabilidad de los resultados. El sistema se valida antes de su uso, y los cambios posteriores según el riesgo y conforme al control de cambios.
+\item \textbf{Funcionalidades críticas} --- la prueba se centra en la aleatorización, la dosificación y sus ajustes, y la recogida de los datos de las variables de valoración. Se validan también las configuraciones propias del protocolo, con sus comprobaciones automáticas y sus cálculos.
+\item \textbf{Activación por centro} --- el sistema específico del ensayo solo se activa en un centro cuando este ha recibido todas las autorizaciones necesarias.
+\end{itemize}
+
+\section*{3. INTEGRIDAD DE DATOS}
+
+\textit{Fuentes --- guía \textbf{PI 041-1} del PIC/S; \textbf{anexo 11} de la Guía de NCF; guía de la \textbf{EMA} sobre sistemas informatizados en ensayos clínicos; \textbf{ICH E6(R3)}.}
+
+\begin{defbox}[Def. --- Integridad, gobernanza y ciclo de vida del dato]
+\textbf{Integridad de datos}: grado en que los datos son completos, consistentes, exactos, fiables y dignos de confianza, y en que esas características se mantienen a lo largo del ciclo de vida del dato. \textbf{Gobernanza del dato}: suma de las disposiciones que dan garantía de integridad. \textbf{Ciclo de vida}: el modo en que el dato se genera, procesa, comunica, comprueba, usa para decidir, almacena y descarta al final del periodo de conservación.
+\end{defbox}
+
+La responsabilidad de la buena gestión del dato recae en el fabricante o distribuidor inspeccionado, que debe evaluar las vulnerabilidades de sus sistemas y diseñar su gobernanza. Los principios rigen igual para el papel y para el soporte electrónico y se resumen en el acrónimo \textbf{ALCOA++}, que exige que el dato sea:
+
+\begin{itemize}
+\item atribuible;
+\item legible;
+\item contemporáneo;
+\item original;
+\item exacto;
+\item completo;
+\item consistente;
+\item perdurable;
+\item disponible;
+\item trazable.
+\end{itemize}
+
+El control se gradúa por la \textbf{criticidad} del dato, que depende de la decisión en la que influye y de su impacto sobre la calidad o la seguridad del producto, y por su \textbf{riesgo}, que mide su vulnerabilidad a la alteración o la falsificación y la probabilidad de detectarlas.
+
+\textbf{Controles sobre el dato.} Cada uno protege un atributo:
+
+\begin{itemize}
+\item \textbf{Usuarios y accesos} --- protegen la atribución. Cada persona tiene su propio identificador y contraseña, y las credenciales compartidas se prohíben porque impiden saber quién actuó. Los perfiles siguen la regla del mínimo privilegio, los usuarios normales no tienen derechos de administrador y el administrador es independiente de quien genera el dato. La creación, el cambio y la cancelación de un acceso se registran, y el sistema genera la lista de usuarios con acceso real, que sirve para revisarlos periódicamente.
+\item \textbf{Registro de auditoría} --- protege la trazabilidad. El anexo 11 pide considerarlo según el riesgo, documentar el motivo de cada cambio o eliminación y que el registro esté disponible, sea inteligible y se revise regularmente. Debe estar activado y bloqueado, sin posibilidad de desactivarlo, y el de los datos críticos se revisa de forma independiente antes de cerrar la operación, por ejemplo antes de liberar el lote.
+\item \textbf{Entrada manual} --- protege la exactitud. Todo dato crítico introducido a mano lleva una comprobación adicional por un segundo operario o por un medio electrónico validado, también en un sistema validado. Los pasos críticos del lote los verifica en el momento personal independiente.
+\item \textbf{Copias y archivo} --- protegen la perdurabilidad. Las copias de seguridad son regulares, y su integridad, su exactitud y la capacidad de restablecer los datos se comprueban en la validación y se controlan periódicamente. El acceso a los datos se asegura durante todo el periodo de conservación, tiene que poder obtenerse una copia impresa clara de ellos, y un sistema alternativo o manual asegura la continuidad de los procesos críticos si el sistema colapsa.
+\item \textbf{Firma y liberación} --- protegen la autoría de la decisión. La firma electrónica tiene el mismo impacto que la manuscrita, queda ligada de forma permanente al registro e incluye fecha y hora. Si el sistema registra la certificación, solo la persona cualificada puede certificar, queda identificada y firma electrónicamente, y las impresiones de los registros de liberación muestran si un dato cambió respecto de la entrada original.
+\end{itemize}
+
+\textbf{El registro de auditoría en el ensayo clínico.} Muestra la entrada inicial y cada cambio, con el valor anterior y el actual, qué se cambió, quién, cuándo y, cuando procede, por qué. El investigador, el promotor y el inspector deben poder revisarlo en formato legible. Su revisión se basa en el riesgo, se centra en los datos críticos y se documenta.
+
+\textbf{Clasificación de las deficiencias en NCF.} La guía PI 041-1 está escrita para los entornos de NCF y de buenas prácticas de distribución. Es crítica la deficiencia que revela fraude, tergiversación o falsificación de productos o datos. Fuera de ese caso, el PIC/S gradúa los fallos por mala práctica y por ausencia de controles según su impacto:
+
+\begin{itemize}
+\item \textbf{Crítica} --- producto que incumple la especificación autorizada, comunicación de un resultado «deseado» en lugar de un fuera de especificación real en ensayos de control o en parámetros críticos, o falsificación generalizada que destruye la confianza en el sistema de calidad.
+\item \textbf{Mayor con impacto} --- impacto sobre el producto sin riesgo para el paciente, como alterar un resultado conforme para mejorar la tendencia o capturar datos en papeles sueltos para transcribirlos después.
+\item \textbf{Mayor sin impacto} --- malas prácticas o sistemas mal diseñados que abren la puerta a fallos de integridad o a la pérdida de trazabilidad en un número limitado de áreas funcionales.
+\item \textbf{Otra} --- esos mismos defectos en un área concreta, o un fallo limitado en un sistema por lo demás aceptable.
+\end{itemize}
+
+La clasificación exige una visión de conjunto de la gobernanza, el diseño de los sistemas, el uso del registro de auditoría y los accesos, para distinguir un fallo de toda la compañía de una deficiencia de alcance limitado.
+
+\textbf{Clasificación de los hallazgos en BPC.} La inspección de buena práctica clínica usa otra escala, la de la guía de la EMA para preparar los informes de inspección, que mide el efecto sobre los derechos, la seguridad y el bienestar de los sujetos y sobre la calidad e integridad de los datos:
+
+\begin{itemize}
+\item \textbf{Crítico} --- afecta negativamente a esos bienes, es totalmente inaceptable y puede llevar al rechazo de los datos o a acciones legales. Incluye la manipulación y la tergiversación intencionada de datos, y puede consistir en un patrón de hallazgos mayores.
+\item \textbf{Mayor} --- podría afectar a esos bienes; es una deficiencia grave que vulnera directamente los principios de la BPC.
+\item \textbf{Menor} --- no se espera que los afecte e indica la necesidad de mejorar.
+\end{itemize}
+
+\textbf{Respuesta ante un fallo de integridad en NCF.} El fallo detectado por la propia empresa se trata como una desviación, con su alcance, su causa raíz, su corrección completa y medidas preventivas. Ante un fallo significativo hallado en inspección, la empresa presenta un plan de remediación con cuatro piezas:
+
+\begin{enumerate}
+\item \textbf{Investigación exhaustiva} --- delimita los datos, productos, procesos y lotes afectados y el periodo, e identifica la causa raíz.
+\item \textbf{Evaluación del riesgo} --- sobre la calidad de los productos, sobre los pacientes que recibieron lotes afectados y sobre los datos presentados a las autoridades, incluidos los expedientes de registro.
+\item \textbf{Medidas provisionales} --- para proteger al paciente, como avisar a los clientes, retirar producto, hacer análisis adicionales o incluir lotes en el programa de estabilidad.
+\item \textbf{Medidas definitivas y eficacia} --- mejoras de procedimientos, sistemas, supervisión y formación, con comprobaciones de la eficacia de las acciones correctivas y preventivas.
+\end{enumerate}
+
+\section*{CONCLUSIÓN}
+
+Validar el sistema y gobernar el dato son dos caras de una misma garantía: que cada decisión regulatoria descanse en registros atribuibles, trazables y perdurables. Fabricación y ensayo clínico llegan a ella por normas distintas, y la inspección la comprueba siguiendo el rastro del acceso y del cambio.
+
+\end{multicols}
+
+\section*{ANEXO A --- Del hallazgo de inspección al requisito y a la acción correctora}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\textbf{Hallazgo} & \textbf{Requisito que incumple} & \textbf{Acción correctora} \\
+\hline
+Resultados anotados en una hoja de cálculo al margen del sistema validado & Mismos requisitos para todos los soportes; sistemas híbridos desaconsejados. & Migrar los datos al sistema validado y controlar el tramo híbrido mientras dure. \\
+Usuarios compartidos o con derechos de administrador & Credenciales individuales, mínimo privilegio y administrador independiente. & Cuentas individuales, revisión periódica de usuarios y segregación de funciones. \\
+Registro de auditoría desactivado o sin revisar & Pistas de auditoría mantenidas y revisadas regularmente. & Activarlo y bloquearlo, y revisar según riesgo antes de liberar. \\
+Programa sin cualificar ni validar & Aplicación validada e infraestructura cualificada. & Validación con requisitos de usuario y pruebas, y evaluación de los datos ya generados. \\
+Pesadas o datos críticos sin segunda comprobación & Comprobación adicional por un segundo operario o un medio validado. & Verificación secundaria y procedimiento de datos críticos. \\
+Sin procedimiento de integridad de datos & Gobernanza del dato integrada en el sistema de calidad. & Política y procedimientos de gobernanza, con formación. \\
+\end{tabular}
+\end{center}
+
+\end{document}

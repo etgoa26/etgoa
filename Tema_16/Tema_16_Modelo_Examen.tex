@@ -1,0 +1,310 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 16}}
+\rhead{\small Última revisión: 25/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 16}}\\
+    \vspace{0.15cm}
+        {\normalsize \textit{<<Metodología del ensayo clínico con medicamentos de uso humano y veterinarios:}}\\
+    {\normalsize \textit{tipos de diseños. Control del error aleatorio y prevención de sesgos.}}\\
+    {\normalsize \textit{Uso del placebo.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+La metodología del \textbf{ensayo clínico} responde a tres amenazas:
+\begin{itemize}
+\item el \textbf{error aleatorio}, que dispersa la estimación del efecto;
+\item el \textbf{sesgo}, que la desplaza;
+\item la evolución natural de la enfermedad, que se confunde con el efecto del fármaco si falta un \textbf{grupo control}, que cuando es ético recibe \textbf{placebo}.
+\end{itemize}
+
+En medicamentos de \textbf{uso humano} la obligación jurídica nace del Reglamento (UE) n.º 536/2014 sobre los ensayos clínicos de medicamentos de uso humano, desarrollado en España por el \textbf{Real Decreto 1090/2015}, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos. El Reglamento exige que el protocolo describa las medidas adoptadas para minimizar sesgos, incluidas la aleatorización y el enmascaramiento. En medicamentos \textbf{veterinarios} rige el \textbf{Reglamento (UE) 2019/6 sobre medicamentos veterinarios}, cuyo anexo II fija los requisitos de los ensayos clínicos.
+
+El cómo técnico lo aportan las directrices del \textbf{Consejo Internacional para la Armonización (ICH)}: la \textbf{ICH E9} de principios estadísticos, la \textbf{ICH E10} de elección del grupo control y la \textbf{ICH E8(R1)} de consideraciones generales. En veterinaria rigen la \textbf{VICH GL9} de buenas prácticas clínicas, de la Conferencia Internacional sobre Armonización de los Requisitos Técnicos para el Registro de Medicamentos Veterinarios (VICH), y la guía estadística del \textbf{Comité de Medicamentos de Uso Veterinario (CVMP)}. El marco ético es la \textbf{Declaración de Helsinki} de la Asociación Médica Mundial.
+
+\section*{1. TIPOS DE DISEÑOS}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{ICH E10}, \textbf{ICH E8(R1)}, \textbf{anexo II del Reglamento (UE) 2019/6} y \textbf{guía estadística del CVMP}.}
+
+El diseño se describe en dos planos: la \textbf{configuración}, que dice cómo se reparten los sujetos entre los tratamientos, y el \textbf{tipo de control}, que dice frente a qué se compara el producto en investigación.
+
+\subsection*{1.1. Configuración del ensayo}
+
+\begin{itemize}
+\item \textbf{Grupos paralelos.} Es el diseño más frecuente en los confirmatorios: los sujetos se aleatorizan a uno de dos o más brazos, que incluyen el producto en investigación a una o varias dosis y uno o más controles, como placebo o comparador activo. 
+\item \textbf{Diseño cruzado.} Cada sujeto se aleatoriza a una secuencia de dos o más tratamientos y actúa como su propio control, lo que reduce el número de sujetos necesarios para una potencia dada. En el 2×2 cada sujeto recibe ambos tratamientos en orden aleatorio, en dos periodos separados por un \textbf{periodo de lavado}. Su riesgo es el \textbf{efecto residual} (\textit{carryover}); por eso se reserva a enfermedades crónicas y estables, con efectos reversibles en el lavado y pocas pérdidas previstas.
+\item \textbf{Diseño factorial.} Dos o más tratamientos se evalúan a la vez mediante combinaciones: en el 2×2 los sujetos se asignan a A solo, B solo, A y B, o ninguno. Su uso característico es examinar la interacción entre A y B, que interesa cuando los dos van a emplearse juntos. Sin interacción, cada sujeto sirve a las dos comparaciones y bastan los sujetos que exigiría evaluar un solo tratamiento.
+\item \textbf{Ensayo multicéntrico.} Un único protocolo en varios centros, para reclutar sujetos suficientes en un plazo razonable, con aleatorización centralizada.
+\item \textbf{Secuencial por grupos.} Facilita los análisis intermedios evaluando los resultados por grupos a intervalos. Es el más aplicado de los diseños que permiten análisis intermedios, y donde más se ha usado es en los ensayos grandes y prolongados de mortalidad o de acontecimientos no mortales mayores, porque allí detener el ensayo a tiempo evita exposiciones inútiles.
+\item \textbf{Diseños complejos.} La ICH E8(R1) recoge los adaptativos, los protocolos maestros y los ensayos de plataforma.
+\end{itemize}
+
+\subsection*{1.2. Tipo de control}
+
+La ICH E10 clasifica los controles por el tratamiento que recibe el grupo control y por cómo se decide quién lo forma, aleatorización o selección de una población externa. Resultan cinco tipos:
+\begin{enumerate}
+\item \textbf{Placebo concurrente.} Tratamiento de apariencia idéntica sin el principio activo, casi siempre con doble ciego.
+\item \textbf{Sin tratamiento concurrente.} Sujetos e investigadores conocen la asignación, y eso afecta a la permanencia de los sujetos en el ensayo, al manejo clínico y a toda la observación. Cabe donde se haría un ensayo controlado con placebo y el enmascaramiento no resulta viable ni practicable, con un observador ciego a la asignación para las decisiones críticas.
+\item \textbf{Dosis-respuesta concurrente.} Varias dosis fijas del propio producto, incluido el placebo como dosis cero cuando procede.
+\item \textbf{Activo o positivo.} Un tratamiento eficaz conocido, frente al que el producto en investigación puede buscar la superioridad o demostrar que es tan bueno como él.
+\item \textbf{Externo o histórico.} Pacientes ajenos al ensayo, tratados en otro momento o entorno; la falta de comparabilidad lo relega a casos excepcionales, y la guía veterinaria pide evitarlo.
+\end{enumerate}
+El \textbf{ensayo de tres brazos} añade un control activo al grupo placebo y despeja una ambigüedad propia del ensayo de dos brazos. Permite saber si la falta de diferencia frente a placebo significa que el nuevo tratamiento es ineficaz o que el ensayo no era capaz de detectar un fármaco activo. Si el producto de eficacia ya establecida tampoco se separa del placebo, el ensayo ha fallado en detectar un efecto que existe y el resultado se queda sin interpretación.
+
+\begin{defbox}[Def. --- Sensibilidad del ensayo]
+La \textbf{sensibilidad del ensayo} (\textit{assay sensitivity}) es la capacidad de un ensayo clínico para distinguir un tratamiento eficaz de otro menos eficaz o ineficaz. Si carece de ella un ensayo de superioridad, fracasa en demostrar la ventaja; si carece de ella uno de no inferioridad, puede declarar no inferior a un tratamiento ineficaz.
+\end{defbox}
+
+\subsection*{1.3. El diseño en el ensayo veterinario}
+
+El anexo II del Reglamento (UE) 2019/6 exige que los ensayos clínicos sigan las buenas prácticas clínicas de la VICH y que, salvo justificación, sean comparativos, con animales testigo que reciben un medicamento autorizado en la Unión para la misma indicación y especie, un placebo o ningún tratamiento. Su finalidad es examinar en condiciones de campo la seguridad para el animal de destino y la eficacia en condiciones normales de cría. En los \textbf{inmunológicos} la eficacia se demuestra en principio en laboratorio, mediante una prueba de provocación en el animal de destino, con testigos no tratados salvo que el bienestar animal lo impida, y se confirma en campo, que puede ser la única prueba cuando el laboratorio no permite demostrarla.
+
+\section*{2. CONTROL DEL ERROR ALEATORIO}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{guía estadística del CVMP} y \textbf{guía de la Agencia Europea de Medicamentos sobre el ajuste por covariables basales}.}
+
+\begin{defbox}[Def. --- Error aleatorio]
+El \textbf{error aleatorio} es la variación debida al azar que reduce la precisión de la estimación. Se mantiene pequeño aumentando el tamaño muestral y su magnitud se estima con el intervalo de confianza, cuya anchura depende de él.
+\end{defbox}
+
+Nace de la variabilidad biológica y de medida, y se distingue del sesgo, que reduce la validez y desplaza el intervalo de confianza a un lugar incorrecto.
+
+La anchura del intervalo de confianza depende de cuántas unidades experimentales aporta el ensayo y de cuánto varían sus respuestas. Sobre esas dos magnitudes actúa el diseño, y por eso la ICH E9 pide que las estimaciones del efecto vayan acompañadas de intervalos de confianza, que son los que muestran la precisión conseguida. Cinco palancas actúan sobre una u otra:
+\begin{itemize}
+\item \textbf{Número de unidades.} El error aleatorio se mantiene pequeño aumentando el tamaño muestral, que ha de ser suficiente para responder con fiabilidad a la pregunta planteada. Lo que se cuenta es la \textbf{unidad experimental}, la que recibe el tratamiento de forma independiente, y en veterinaria puede ser un grupo de animales, como un corral, una sala, un pasto o una camada: el cálculo del tamaño se refiere al número de unidades experimentales necesarias para el análisis principal, de modo que contar animales donde la unidad es el corral atribuye al ensayo una precisión que no tiene.
+\item \textbf{Variable precisa y validada.} Cada medición añade su error propio al de la variabilidad biológica, y ese ruido entra entero en la varianza que gobierna el tamaño muestral, porque la variable principal es por lo general la que se usa para estimarlo. De ahí que la ICH E9 recomiende una variable fiable y validada, con experiencia ganada en estudios anteriores o en la literatura publicada. Con escalas de valoración se exige comprobar la validez de contenido y la concordancia de un mismo evaluador consigo mismo y entre evaluadores, y se entrena a los evaluadores para mejorarla. En el ensayo multicéntrico la variación de los criterios y de los esquemas de evaluación se reduce con reuniones de investigadores, con la formación previa del personal y con una monitorización cuidadosa.
+\item \textbf{Cada sujeto como su propio control.} El diseño cruzado reduce el número de sujetos necesarios para una \textbf{potencia} dada, esto es, para la misma probabilidad de detectar el efecto si existe, porque retira de la comparación la variabilidad entre individuos y deja solo la de cada uno.
+\item \textbf{Ajuste por la covariable basal.} Una covariable medida antes de aleatorizar explica parte de la variabilidad de la respuesta, y el análisis que la modela, por ejemplo el análisis de covarianza, reparte la variabilidad bruta y da una representación más ajustada del efecto verdadero. Cuando la asociación con la variable principal es fuerte o moderada, el ajuste mejora la eficiencia del análisis y evita el sesgo condicional que produciría un desequilibrio de azar, de modo que sirve a los dos fines a la vez. La \textbf{aleatorización estratificada} actúa antes, en el reparto: reduce la probabilidad de esos desequilibrios dentro de los niveles de las covariables señaladas y mejora la eficiencia de la estimación, sobre todo en ensayos pequeños o de tamaño medio; estratificar y ajustar son métodos complementarios.
+\item \textbf{Población homogénea.} Reduce la varianza al precio de restar validez externa, y el ensayo equilibra precisión y representatividad.
+\end{itemize}
+
+\section*{3. PREVENCIÓN DE SESGOS}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{ICH E8(R1)}, \textbf{Reglamento (UE) 536/2014}, \textbf{guía estadística del CVMP} y \textbf{VICH GL9}.}
+
+\begin{defbox}[Def. --- Sesgo]
+El \textbf{sesgo} es la tendencia sistemática de cualquier factor asociado al diseño, la realización, el análisis o la interpretación de un ensayo a hacer que la estimación del efecto del tratamiento se desvíe de su valor verdadero.
+\end{defbox}
+
+Aumentar el tamaño muestral deja el sesgo intacto, porque más sujetos solo estrechan la dispersión en torno a un valor desplazado. Compromete la \textbf{validez interna}, la capacidad del estudio de medir lo que pretende, distinta de la \textbf{validez externa}, que es la generalización a otros pacientes y entornos. Sus tipos, según el CVMP, son:
+\begin{itemize}
+\item \textbf{de selección}, por el modo en que se eligen los sujetos, con diferencias de pronóstico entre grupos;
+\item \textbf{de realización}, por diferencias de cuidados entre grupos;
+\item \textbf{de detección o información}, por errores de medida distintos entre grupos, cuyo riesgo aparece sin enmascaramiento;
+\item \textbf{de desgaste}, por retiradas desiguales;
+\item \textbf{de notificación}, por comunicar las variables según su resultado;
+\item \textbf{confusión}, cuando un tercer factor ligado al resultado se reparte de forma desigual entre los grupos.
+\end{itemize}
+Las técnicas de diseño más importantes para evitarlo son el enmascaramiento y la aleatorización, rasgos normales de todo ensayo destinado a una solicitud de autorización.
+
+\subsection*{3.1. Aleatorización}
+
+\begin{defbox}[Def. --- Aleatorización]
+La \textbf{aleatorización} introduce un elemento deliberado de azar en la asignación de los tratamientos; da base estadística a la evaluación del efecto y tiende a producir grupos con una distribución similar de los factores pronósticos, conocidos y desconocidos.
+\end{defbox}
+
+Su objetivo es obtener grupos comparables al inicio, y no seleccionar una muestra representativa. Hay cuatro procedimientos:
+\begin{itemize}
+\item \textbf{Simple.} Lista secuencial, sin garantía de grupos iguales.
+\item \textbf{Por bloques.} Garantiza tamaños casi iguales; los bloques han de ser cortos para limitar el desequilibrio y largos para evitar la predictibilidad, que el investigador no debe conocer.
+\item \textbf{Estratificada.} Equilibra la asignación dentro de estratos definidos por factores pronósticos basales, como gravedad, edad o sexo, y rara vez necesita más de dos o tres factores.
+\item \textbf{Dinámica.} Depende del equilibrio alcanzado, con un elemento aleatorio.
+\end{itemize}
+La aleatorización protege solo si la secuencia es imprevisible para quien incluye al sujeto. Esa es la \textbf{ocultación de la asignación}, mantener a investigadores y propietarios ignorantes de las asignaciones venideras, sin la cual la aleatorización puede corromperse, posible también en ensayos no enmascarados. Para asegurarla, la longitud del bloque no figura en el protocolo y la lista la custodia el promotor o un tercero.
+
+\subsection*{3.2. Enmascaramiento}
+
+\begin{defbox}[Def. --- Enmascaramiento]
+El \textbf{enmascaramiento} o cegamiento limita el sesgo consciente e inconsciente que el conocimiento del tratamiento introduce en la asignación, los cuidados, la actitud de los sujetos, la evaluación de las variables y la exclusión de datos del análisis.
+\end{defbox}
+
+Sus grados son tres:
+\begin{itemize}
+\item \textbf{Doble ciego.} Ni el sujeto ni el personal del investigador o del promotor implicado en el tratamiento o la evaluación conocen el tratamiento; se mantiene hasta que los datos se han depurado. Es el óptimo. En veterinaria se especifica si el propietario o el cuidador del animal están enmascarados y desde qué fase.
+\item \textbf{Simple ciego.} El investigador conoce el tratamiento y el sujeto no, o a la inversa.
+\item \textbf{Abierto.} Todos conocen el tratamiento. Solo cabe cuando el doble ciego es impracticable o antiético, como cuando los tratamientos son de naturaleza completamente distinta, por ejemplo la cirugía frente al tratamiento farmacológico.
+\end{itemize}
+Cuando los tratamientos no pueden hacerse idénticos, la \textbf{doble simulación} (\textit{double-dummy}) prepara un placebo indistinguible de cada uno, y cada sujeto toma dos productos. En los ensayos abiertos o de simple ciego el sesgo se contiene con tres medidas:
+\begin{itemize}
+\item la inclusión del sujeto precede al conocimiento del tratamiento, con \textbf{aleatorización centralizada};
+\item las evaluaciones las hace un \textbf{evaluador ciego} ajeno al tratamiento;
+\item la variable principal es objetiva y el reclutamiento, el manejo y la determinación de la variable siguen reglas prefijadas.
+\end{itemize}
+La \textbf{apertura del ciego} de un sujeto solo procede cuando es pertinente para su seguridad, y al notificar una reacción adversa grave e inesperada el promotor desenmascara solo a ese sujeto, manteniendo el ciego para el resto del personal; toda apertura se comunica y explica al final del ensayo.
+
+\subsection*{3.3. El sesgo en el análisis}
+
+La aleatorización se conserva en el análisis mediante el principio de \textbf{intención de tratar}, por el que los sujetos se analizan como miembros del grupo asignado con independencia de su cumplimiento. Excluir sujetos según su cumplimiento reintroduce el sesgo que la asignación al azar había evitado.
+
+\section*{4. USO DEL PLACEBO}
+
+\textit{Fuentes --- \textbf{ICH E10}, \textbf{Declaración de Helsinki}, \textbf{Reglamento (UE) 536/2014}, \textbf{Real Decreto 1090/2015}, \textbf{anexo II del Reglamento (UE) 2019/6} y \textbf{VICH GL9}.}
+
+\begin{defbox}[Def. --- Placebo]
+El \textbf{placebo} es un tratamiento simulado que se parece todo lo posible al tratamiento en estudio en sus características físicas, como color, peso, sabor y olor, pero que no contiene el fármaco investigado. Para el Reglamento (UE) 536/2014 es \textbf{medicamento en investigación}, el que se somete a prueba o se utiliza como referencia, incluso como placebo, en un ensayo clínico.
+\end{defbox}
+
+\subsection*{4.1. Qué controla el placebo}
+
+El grupo control permite distinguir los resultados causados por el tratamiento de los causados por la progresión natural de la enfermedad. El control con placebo controla todas las influencias sobre el curso de la enfermedad ajenas a la acción farmacológica: el cambio espontáneo y la regresión a la media, las expectativas, el efecto de participar en un ensayo, el uso de otras terapias y los elementos subjetivos de la evaluación. Un ensayo con control activo que usa un placebo de cada fármaco para mantener el ciego sigue siendo un ensayo con control activo.
+
+\subsection*{4.2. Ventajas y límites}
+
+Sus ventajas son cuatro:
+\begin{itemize}
+\item \textbf{Demuestra la eficacia} con sensibilidad interna, porque cuando aparece una diferencia se interpreta sin acudir a datos externos.
+\item \textbf{Mide la eficacia y la seguridad absolutas}, el efecto mediado farmacológicamente, y separa las reacciones adversas del fármaco de las de la enfermedad.
+\item \textbf{Es eficiente}, porque detecta el efecto con menos sujetos que cualquier otro control concurrente.
+\item \textbf{Reduce las expectativas}, porque todos saben que algunos reciben placebo.
+\end{itemize}
+
+\subsection*{4.3. Cuándo es aceptable}
+
+La regla ética es la de la Declaración de Helsinki: la nueva intervención se evalúa en comparación con la mejor intervención probada, salvo que no exista intervención probada, o que por razones metodológicas científicamente sólidas y convincentes el placebo sea necesario para determinar la eficacia o la seguridad, sin exponer a los participantes a riesgos adicionales de daño serio o irreversible.. La ICH E10 lo concreta. Cuando el tratamiento disponible evita un daño grave, como la muerte o una morbilidad irreversible, el placebo es en general inapropiado; sin daño grave, es ético pedir la participación si el entorno no es coercitivo y el paciente conoce las alternativas y las consecuencias de retrasar el tratamiento.
+
+En el \textbf{ensayo de bajo nivel de intervención}, el Reglamento (UE) 536/2014 y el Real Decreto 1090/2015 exigen que los medicamentos en investigación, excluidos los placebos, estén autorizados; el placebo no impide esa calificación.
+
+\subsection*{4.4. Diseños que resuelven el problema ético}
+
+La ICH E10 describe diseños que conservan la capacidad inferencial del placebo cuando su uso prolongado no es aceptable:
+\begin{itemize}
+\item \textbf{Ensayo de adición.} Controlado con placebo en pacientes que reciben además el tratamiento estándar, cuando este reduce la mortalidad o la morbilidad irreversible; demuestra la eficacia solo de la combinación.
+\item \textbf{Escape precoz y rescate.} Los sujetos cuyo estado empeora se retiran de inmediato, y esa necesidad se convierte en variable del estudio.
+\item \textbf{Retirada aleatorizada.} Los sujetos tratados durante un tiempo se aleatorizan a continuar o a placebo, y la diferencia que emerge demuestra el mantenimiento del efecto con una exposición breve al placebo.
+\item \textbf{Aleatorización desequilibrada.} Una asignación 2:1 a favor del fármaco amplía la base de seguridad y hace el ensayo más aceptable.
+\end{itemize}
+
+\subsection*{4.5. El placebo en el ensayo veterinario}
+
+La VICH GL9 define el \textbf{producto control} como cualquier producto autorizado usado según su etiquetado, o cualquier placebo, empleado como referencia en un estudio clínico. El \textbf{control negativo} separa el efecto del tratamiento de la variación fisiológica propia de la especie, y deja de justificarse cuando existe un tratamiento eficaz cuya omisión causa sufrimiento.
+
+\section*{CONCLUSIÓN}
+
+La metodología del ensayo clínico encadena tres decisiones: la configuración y el control que responden a la pregunta, el tamaño y la precisión que acotan el azar, y la aleatorización con enmascaramiento que cierran la puerta al sesgo. El placebo, ético cuando falta un tratamiento probado o cuando el diseño lo hace inocuo, mide el efecto absoluto con menos sujetos.
+
+\end{multicols}
+
+\section*{ANEXO --- Guion para describir un ensayo confirmatorio en el caso práctico}
+
+El caso práctico pide cada año «describa el ensayo confirmatorio (diseño, población, comparador y duración)». La armadura se justifica con las guías generales; la de la patología añade comparador, variable y duración mínima.
+
+\begin{itemize}
+\item \textbf{Diseño.} Aleatorizado, doble ciego, de grupos paralelos y multicéntrico: el más frecuente de los confirmatorios; el enmascaramiento y la aleatorización son las técnicas más importantes contra el sesgo. Si los tratamientos no pueden hacerse idénticos, doble simulación; si el ciego es imposible, evaluador ciego y variable objetiva.
+\item \textbf{Población.} Representativa de la indicación solicitada, con criterios de inclusión que reproduzcan a los pacientes que recibirán el fármaco; estratificación por los factores pronósticos que la guía señale; y, cuando la guía lo pide, un \textbf{periodo de preinclusión} (\textit{run-in}) que estabiliza la dieta o el tratamiento de base antes de aleatorizar, porque los periodos de preinclusión son detalles del diseño que condicionan la sensibilidad del ensayo.
+\item \textbf{Comparador.} Placebo si falta un tratamiento probado o si la Declaración de Helsinki lo admite por razones metodológicas sin daño grave; con tratamiento establecido, control activo en no inferioridad, placebo en ensayo de adición sobre la terapia de base, o tres brazos. El tercer brazo permite saber si la ausencia de diferencia se debe al fármaco o a la falta de sensibilidad del ensayo.
+\item \textbf{Duración.} La que permite que el efecto se desarrolle por completo y que la seguridad se observe; la guía de la patología fija un mínimo, y la retirada aleatorizada demuestra el mantenimiento del efecto.
+\item \textbf{Análisis.} Variable principal única y prefijada, análisis principal por intención de tratar y por protocolo como sensibilidad; el 5 \% y el 10-20 \% son los valores convencionales del error de tipo I y de tipo II.
+\end{itemize}
+
+\section*{ANEXO --- Cómo se elige el diseño y el grupo control}
+
+El objetivo del estudio condiciona la elección del diseño, y concretar el diseño ayuda a su vez a precisar el objetivo. La elección se recorre como una cadena de decisiones, cada una con su guía detrás.
+
+\subsection*{1. Qué control sirve a cada finalidad}
+La ICH E10 cruza la finalidad del ensayo con el tipo de control concurrente:
+\begin{itemize}
+\item \textbf{Medir el efecto absoluto.} Solo lo consiguen los diseños que incluyen un grupo placebo, solo o combinado con control activo, con dosis-respuesta o con ambos.
+\item \textbf{Demostrar que el efecto existe.} Lo consiguen todos los tipos de control concurrente; con control activo en no inferioridad queda condicionado a que exista evidencia histórica de sensibilidad a los efectos de los fármacos.
+\item \textbf{Establecer la relación dosis-respuesta.} Exige un brazo de dosis-respuesta, solo o acompañado de placebo, de control activo o de los dos.
+\item \textbf{Comparar terapias.} Exige un brazo de control activo; el placebo solo y el dosis-respuesta solo no permiten comparación alguna.
+\end{itemize}
+
+\subsection*{2. El árbol de decisión del comparador}
+La eficacia se demuestra del modo más convincente mostrando superioridad frente a un control concurrente; si el ensayo de superioridad no es viable o resulta inapropiado por razones éticas o prácticas, y el efecto del control activo se observa con regularidad, cabe la no inferioridad o la equivalencia. A partir de ahí el comparador se resuelve en preguntas encadenadas:
+\begin{itemize}
+\item \textbf{Sin tratamiento probado.} Placebo con las modificaciones de diseño que procedan, control de dosis-respuesta, control activo buscando demostrar la superioridad del producto en investigación, o control sin tratamiento; caben también las combinaciones.
+\item \textbf{Tratamiento probado que salva la vida o evita una morbilidad irreversible.} Control activo, de superioridad o de no inferioridad si hay evidencia histórica de sensibilidad; placebo solo con las modificaciones apropiadas, como el ensayo de adición; dosis-respuesta en casos limitados.
+\item \textbf{Tratamiento probado sin esa gravedad y sin evidencia histórica de sensibilidad.} Placebo con las modificaciones que procedan, dosis-respuesta, control activo mostrando superioridad, control sin tratamiento, y el ensayo de tres brazos con placebo y control activo.
+\item \textbf{Tratamiento probado sin esa gravedad y con evidencia histórica de sensibilidad.} A lo anterior se suma el control activo de no inferioridad.
+\end{itemize}
+Las modificaciones que hacen aceptable el placebo son la adición, la sustitución, el escape precoz, el periodo breve de placebo y la retirada aleatorizada.
+
+\subsection*{3. Cuándo el enmascaramiento no es posible}
+El doble ciego exige que los tratamientos no puedan distinguirse —apariencia, sabor— ni antes ni durante la administración. Tres circunstancias lo impiden:
+\begin{itemize}
+\item \textbf{Naturaleza distinta.} Los tratamientos no admiten presentación común, como la cirugía frente al tratamiento farmacológico.
+\item \textbf{Formulaciones distintas.} Podrían hacerse indistinguibles encapsulándolas, pero cambiar la formulación puede alterar las propiedades farmacocinéticas o farmacodinámicas, y entonces obliga a demostrar la bioequivalencia de las formulaciones.
+\item \textbf{Pautas distintas.} El patrón diario de administración de los dos tratamientos difiere.
+\end{itemize}
+La \textbf{doble simulación} resuelve las tres, con dos límites: puede imponer un esquema de administración tan inusual que perjudique la motivación y el cumplimiento del sujeto, y resulta éticamente inaceptable cuando exigiría procedimientos quirúrgicos simulados. Un cuarto caso es de otra clase, porque el ciego se rompe solo: los efectos aparentes del propio tratamiento comprometen en parte el doble ciego, y entonces el enmascaramiento mejora ocultando a los investigadores determinados resultados de laboratorio. Cuando ninguna vía funciona se considera el simple ciego y, si tampoco cabe, el ensayo abierto, donde la inclusión del sujeto precede al conocimiento del tratamiento, la aleatorización se centraliza, la evaluación clínica la hace personal ajeno al tratamiento y la variable principal se elige lo más objetiva posible.
+
+\subsection*{4. Cómo se reparten los sujetos}
+\begin{itemize}
+\item \textbf{Grupos paralelos.} Opción por defecto, porque constituye el diseño más frecuente de los ensayos confirmatorios.
+\item \textbf{Diseño cruzado.} Cada sujeto se aleatoriza a una secuencia de dos o más tratamientos y actúa como su propio control, lo que reduce la muestra necesaria. Se elige solo con enfermedad crónica y estable, efecto reversible en el lavado y pocas pérdidas previstas, porque su riesgo propio es el efecto residual.
+\item \textbf{Diseño factorial.} Tres situaciones lo piden: (i) examinar la interacción entre dos tratamientos, lo que importa sobre todo cuando van a emplearse juntos; (ii) establecer las características de la relación dosis-respuesta del uso simultáneo de dos tratamientos cuya monoterapia ya se estableció en ensayos previos, combinando varias dosis de cada uno para identificar la combinación de uso clínico; y (iii) aprovechar los sujetos evaluando la eficacia de los dos con el mismo número que exigiría evaluar uno solo, estrategia valiosa en los grandes ensayos de mortalidad. La aritmética de esta tercera finalidad no es evidente. Cada sujeto entra en las dos comparaciones: para medir A se enfrentan las dos casillas que lo reciben —A solo y A con B— a las dos que no lo reciben —B solo y ninguno—, de modo que la comparación usa a todos los sujetos del ensayo; para medir B la misma muestra se reparte otra vez, ahora por la otra mitad de la tabla. La muestra se aprovecha dos veces sin que ninguna de las dos comparaciones pierda sujetos, y de ahí que dos preguntas de eficacia cuesten lo que una. La condición es que los efectos de A y de B sobre las variables principales de eficacia sigan un modelo aditivo, de modo que el efecto de A sea prácticamente idéntico se sume o no al de B. Con interacción la comparación entre quienes reciben A y quienes no lo reciben promedia dos efectos distintos —el de A solo y el de A sobre B— y no describe ninguno de los dos. Por eso esa condición ha de apoyarse en información y datos previos antes del ensayo, y la prueba de interacción puede quedarse sin potencia si el tamaño se calculó sobre los efectos principales.
+\item \textbf{Secuencial por grupos.} Se elige cuando conviene mirar los datos antes del final, porque resulta más practicable examinar los desenlaces agrupados a intervalos que a medida que los produce cada sujeto. Su terreno son los ensayos grandes y prolongados de mortalidad o de acontecimientos no mortales mayores, aunque su uso crece en otras circunstancias, y la vigilancia de la seguridad obliga a considerar siempre procedimientos formales de parada temprana. Los métodos estadísticos se fijan por completo antes de conocer los resultados y las asignaciones, y un comité independiente de monitorización de datos puede revisar o conducir el análisis intermedio.
+\item \textbf{Ensayo multicéntrico.} Permite evaluar un producto con mayor rapidez, reclutando los sujetos necesarios en un plazo razonable, y ofrece una base más amplia para aplicar después los resultados.
+\end{itemize}
+
+\subsection*{5. Si el ensayo es veterinario}
+\begin{itemize}
+\item \textbf{Carácter comparativo.} Salvo justificación debida, los ensayos se realizan con animales testigo que reciben un medicamento autorizado en la Unión para la misma indicación y especie, un placebo o ningún tratamiento.
+\item \textbf{Unidad experimental.} No siempre es el animal individual: puede ser la camada, el corral, el tanque o la jaula, y de ello depende el cálculo del tamaño.
+\item \textbf{Controles externos.} Se consideran menos apropiados, porque difieren del grupo en estudio en más factores que el tratamiento.
+\end{itemize}
+
+Un control final cierra la cadena: los detalles del diseño condicionan la sensibilidad del ensayo, de modo que la elección se revisa entera cuando cambia alguno de ellos.
+
+\section*{ANEXO --- Qué gana el ajuste por la covariable basal}
+
+Un ensayo de un antihipertensivo sirve de ejemplo. La variable principal es la presión arterial sistólica a las 12 semanas, y se compara el brazo experimental con el placebo. Las cifras son ilustrativas.
+
+\subsection*{1. De dónde sale el ruido}
+Los pacientes no llegan iguales: unos entran con 175 mmHg y otros con 145. Esa dispersión de partida se arrastra hasta la semana doce, porque quien empieza alto termina alto. Si el análisis compara solo los valores finales, toda la dispersión heredada se queda dentro del término de error, que es lo que fija la anchura del intervalo de confianza. El ensayo paga con sujetos una variabilidad que ya conocía antes de empezar.
+
+\subsection*{2. Qué hace el análisis de covarianza}
+El análisis de covarianza modela el valor final en función del tratamiento y del valor basal, de manera que la parte de la variabilidad que el basal explica sale del término de error. Con una desviación típica de 15 mmHg entre pacientes y una correlación de 0,7 entre el valor basal y el final, la desviación residual baja a unos 11 mmHg. Como el tamaño muestral es proporcional a la varianza, la misma potencia se alcanza con alrededor de la mitad de los pacientes; manteniendo el número, lo que se estrecha es el intervalo de confianza. La ganancia crece con la fuerza de la asociación y desaparece cuando la covariable no guarda relación con la variable principal.
+
+\subsection*{3. Los dos fines del ajuste}
+Con una asociación fuerte o moderada entre la covariable basal y la variable principal, el ajuste mejora la eficiencia del análisis y evita el sesgo condicional derivado de un desequilibrio de azar en esa covariable. Son dos cosas distintas:
+\begin{itemize}
+\item \textbf{Precisión.} La ganancia descrita arriba, que es la razón por la que el ajuste pertenece al control del error aleatorio.
+\item \textbf{Sesgo condicional.} Si el azar reparte a los pacientes más graves en un brazo, la diferencia bruta arrastra ese desequilibrio; el ajuste compara a igualdad de valor basal y lo corrige.
+\end{itemize}
+La \textbf{aleatorización estratificada} previene el desequilibrio en el momento de asignar y el ajuste lo corrige en el análisis; son métodos complementarios de tener en cuenta las covariables, y los factores que sirven de base a la estratificación se incluyen normalmente como covariables o como variables de estratificación en el modelo de la variable principal.
+
+\subsection*{4. Los límites}
+La covariable basal es un factor cualitativo o una variable cuantitativa medidos u observados antes de la aleatorización, y las elegidas por su asociación con la variable principal se preespecifican en el protocolo. Estratificar por más de unos pocos factores pronósticos no siempre es posible, sobre todo en ensayos pequeños. Y ninguna de las dos técnicas repara lo que ya se perdió por medir mal: el ajuste retira del error la variabilidad que la covariable explica, no la que introduce el propio instrumento de medida.
+
+\end{document}

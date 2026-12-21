@@ -1,0 +1,469 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 38}}
+\rhead{\small Última revisión: 27/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 38}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Fundamentos de los estudios toxicológicos agudos, subcrónicos y crónicos requeridos}}\\
+    {\normalsize \textit{para la evaluación de los efectos tóxicos de los medicamentos veterinarios. Determinación}}\\
+    {\normalsize \textit{de parámetros toxicológicos para la evaluación de riesgos sanitarios (NOEL, NOAEL, LOAEL,}}\\
+    {\normalsize \textit{IDA). Utilización de datos toxicológicos en la evaluación de medicamentos veterinarios.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+\textit{Fuente: Reglamento (UE) 2019/6 y su anexo II; Reglamento (UE) 2018/782; directrices de seguridad de la VICH.}
+
+El \textbf{Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE} condiciona la autorización de comercialización a que el solicitante aporte la documentación técnica necesaria para demostrar la calidad, seguridad y eficacia del medicamento veterinario, de conformidad con los requisitos del anexo II. En los medicamentos no biológicos la documentación de seguridad ocupa la \textbf{parte 3 de la sección II} de ese anexo, con el contenido que le dio el \textbf{Reglamento Delegado (UE) 2021/805 de la Comisión por el que se modifica el anexo II del Reglamento (UE) 2019/6}. El \textbf{Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente} traslada el régimen al ordenamiento español.
+
+La arquitectura técnica procede de la \textbf{Cooperación Internacional para la Armonización de los Requisitos Técnicos aplicables al Registro de los Medicamentos Veterinarios (VICH)}, con una directriz general de seguridad y una particular por bloque de ensayos. El \textbf{Reglamento (UE) 2018/782 de la Comisión, por el que se establecen los principios metodológicos aplicables a la evaluación de los riesgos y a las recomendaciones para la gestión de los riesgos} en materia de residuos convierte esa práctica en derecho vinculante.
+
+La materia recorre tres planos encadenados.
+\begin{itemize}
+\item \textbf{Qué se ensaya.} Estudios en animales de laboratorio describen los efectos tóxicos del principio activo tras exposición única, repetida y prolongada.
+\item \textbf{Qué se calcula.} De ellos salen los niveles de dosis con y sin efecto adverso, y la cantidad que una persona puede ingerir a diario de por vida.
+\item \textbf{Para qué sirve.} El dato protege al consumidor y al usuario, y decide si la sustancia cabe en animales productores de alimentos.
+\end{itemize}
+
+\section*{1. FUNDAMENTOS DE LOS ESTUDIOS TOXICOLÓGICOS}
+
+\textit{Fuente: directrices VICH GL33, GL31, GL37, GL22, GL32, GL23, GL28, GL36 y GL43; Reglamento de Ejecución (UE) 2017/12; anexo I del Reglamento (UE) 2018/782; anexo II del Reglamento (UE) 2019/6.}
+
+\subsection*{1.1. Animal de ensayo, persona protegida y expediente}
+
+La toxicidad se observa en el animal y se busca para la persona. Salvo la tolerancia, todos los estudios del tema se hacen en animales de laboratorio o en sistemas en vitro, y cada sustancia se estudia en la especie y cepa de animales que constituya el mejor modelo en cuanto a sus efectos en las personas. Cuando el protegido es el consumidor, la vía de administración será la oral, que es la de exposición de las personas.
+
+El mismo estudio puede servir a tres destinatarios.
+\begin{itemize}
+\item \textbf{El consumidor.} Ingiere residuos a dosis bajas durante toda la vida. Lo protege la batería de la VICH en animales de laboratorio, que conduce a la ingesta diaria admisible (IDA).
+\item \textbf{El usuario.} Quien administra el medicamento o convive con el animal tratado se expone de forma ocasional y por otras vías. Su evaluación reutiliza los datos de laboratorio y añade los ensayos con el producto terminado que su exposición exige.
+\item \textbf{El animal de destino.} Es el único destinatario cuya toxicidad se mide directamente, en la propia especie y normalmente con el producto terminado.
+\end{itemize}
+
+Los datos se presentan en dos expedientes sucesivos.
+\begin{itemize}
+\item \textbf{Solicitud de límites máximos de residuos (LMR).} Se dirige a la Agencia Europea de Medicamentos antes de autorizar el medicamento en especies productoras de alimentos. El \textbf{Reglamento de Ejecución (UE) 2017/12 de la Comisión, relativo a la forma y al contenido de las solicitudes y las peticiones para la fijación de los límites máximos de residuos} le da un capítulo 2 cuyo apartado A, el expediente de seguridad, agrupa la toxicología (en las especies de laboratorio) y los otros requisitos. El anexo I del Reglamento (UE) 2018/782 fija cómo se valoran.
+\item \textbf{Solicitud de autorización de comercialización.} En un medicamento no biológico la toxicología va en la sección II.3A3 del anexo II, los otros requisitos en la II.3A4 y los informes de tolerancia en la parte 4. Con la sustancia ya evaluada, el solicitante puede remitirse al informe público europeo de evaluación de los límites máximos de residuos (EPMAR, por sus siglas en inglés), y entonces no será necesario presentar estudios ya evaluados durante la evaluación del LMR. Se añaden estudios nuevos si la vía de exposición del usuario difiere de la ensayada para el consumidor.
+\end{itemize}
+
+\end{multicols}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{2.75cm}|L{3.0cm}|L{4.4cm}|L{2.9cm}|L{4.45cm}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Mapa de los estudios: en quién se observa la toxicidad, a quién protege y dónde se presenta}} \\
+\hline
+\textbf{Estudio} & \textbf{Sistema de ensayo} & \textbf{Toxicidad que busca} & \textbf{Solicitud de LMR (Reglamento de Ejecución 2017/12)} & \textbf{Autorización de un no biológico (anexo II, sección II)} \\
+\hline
+Dosis única (aguda) & Animal de laboratorio, por la vía de exposición prevista del usuario & Persona expuesta por accidente; animal de destino tras una sobredosis; orienta las dosis del ensayo repetido & A.3.1, si se dispone de ella & II.3A3, punto 3 \\
+\hline
+Repetida de 90 días (VICH GL31) & Rata y perro, vía oral & Persona (consumidor): órganos diana, nivel sin efecto adverso observado (NOAEL) y dosis del crónico & A.3.2.1 & Sin estudio propio: remisión al EPMAR \\
+\hline
+Repetida crónica (VICH GL37) & Rata, vía oral & Persona (consumidor expuesto de por vida): NOAEL & A.3.2.2 & Sin estudio propio: remisión al EPMAR \\
+\hline
+Repetida del expediente de autorización & Una especie animal de experimentación o la especie animal de destino; duración sin plazo fijo, según el uso o la exposición del usuario & Persona (usuario) y animal tratado & Sin apartado propio & II.3A3, punto 4 \\
+\hline
+Tolerancia en la especie de destino (VICH GL43) & Especie de destino, normalmente con el producto terminado & Animal tratado: signos de intolerancia y margen de seguridad & A.3.3, si se dispone de ella & Resumen en II.3A3, punto 5; informes detallados en la parte 4, II.4A4 \\
+\hline
+Reproducción en animal de laboratorio (VICH GL22) & Rata, dos generaciones, vía oral & Persona (consumidor) & A.3.4.1 & Sin estudio propio. Para el usuario no se prevé; para el consumidor, remisión al EPMAR \\
+\hline
+Seguridad reproductiva en la especie de destino (VICH GL43) & Especie de destino destinada a la cría & Animal tratado: efectos sobre la reproducción del macho o de la hembra o sobre la viabilidad de la descendencia & Sin apartado propio & II.3A3, punto 6, en el caso de medicamentos que vayan a administrarse a animales destinados a la cría \\
+\hline
+Desarrollo y teratogenia (VICH GL32) & Rata y, si el resultado es negativo o dudoso, conejo & Persona (consumidor; usuario con exposición significativa) y especie de destino de cría & A.3.4.2 & II.3A3, punto 7; si el estudio se realiza con la especie de destino, informe en la parte 4 \\
+\hline
+Genotoxicidad (VICH GL23) & Bacterias y células de mamífero en vitro; células hematopoyéticas de roedor en vivo & Persona: daño al material genético, indicio de cáncer y de enfermedades hereditarias & A.3.5 & II.3A3, punto 8 \\
+\hline
+Carcinogenicidad (VICH GL28) & Rata 2 años y ratón 18 meses & Persona (consumidor y usuario) & A.3.6 & II.3A3, punto 9 \\
+\hline
+Estudios especiales & Animal de laboratorio; irritación y sensibilización con el producto terminado & Persona: consumidor (inmunotoxicidad, neurotoxicidad) y usuario (irritación, sensibilización) & A.4.1 & II.3A4, estudios especiales \\
+\hline
+Flora intestinal humana (VICH GL36) & Géneros representativos de la flora intestinal humana, en vitro & Persona (consumidor): alteración de su flora por residuos antimicrobianos & A.4.2.1 & Sin apartado propio: la cubre el LMR \\
+\hline
+Observaciones en personas & Uso médico o exposición profesional & Persona: sensibilidad comparada con el animal & A.4.3 & II.3A4, uso terapéutico en personas \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{multicols}{2}
+
+\subsection*{1.2. Los tres niveles de ensayo}
+
+La \textbf{directriz VICH GL33, sobre el enfoque general de los estudios para evaluar la seguridad de los residuos de medicamentos veterinarios en los alimentos de consumo humano}, ordena la batería que protege al consumidor. El riesgo de comer alimentos con residuos se estudia en animales de laboratorio a los que se administra la sustancia, y la directriz selecciona los ensayos más útiles para identificar el nivel sin efecto adverso observado (NOAEL). Ese nivel es el punto de partida de la ingesta diaria admisible, a partir de la cual se fijan después el límite máximo de residuos y el tiempo de espera. La batería se mantiene en el número mínimo de ensayos por el principio de las \textbf{tres erres} --- reemplazo, refinamiento y reducción ---.
+
+\begin{itemize}
+\item \textbf{Pruebas básicas.} Exigibles a todo nuevo medicamento para animales productores de alimentos: administración repetida, reproducción, desarrollo y genotoxicidad.
+\item \textbf{Pruebas adicionales.} Exigibles para atender preocupaciones de seguridad como las basadas en la estructura, la clase y el modo de acción del compuesto: flora intestinal humana, efectos farmacológicos, inmunotoxicidad, neurotoxicidad y carcinogenicidad.
+\item \textbf{Pruebas especiales.} Se realizan para entender el modo de acción del medicamento y ayudar a interpretar o a valorar la pertinencia de los datos obtenidos en las pruebas básicas o adicionales.
+\end{itemize}
+
+La vía \textbf{oral} es la de elección para los ensayos en vivo, y los estudios de toxicidad se llevarán a cabo con el principio activo, no con el medicamento formulado, a menos que se exija específicamente lo contrario.
+
+\subsection*{1.3. Toxicidad por dosis única}
+
+El ensayo de dosis única revela los efectos tóxicos agudos y su curso temporal. Es el estudio con más destinatarios, porque el expediente de autorización le reconoce tres utilidades:
+\begin{itemize}
+\item prever los posibles efectos en la especie animal de destino tras una sobredosis aguda;
+\item prever los posibles efectos tras una administración accidental a personas;
+\item elegir las dosis convenientes para el estudio de la administración repetida.
+\end{itemize}
+
+Para el consumidor es un dato complementario. Se presenta si se dispone de ella y sirve para contribuir a establecer el perfil toxicológico de la sustancia y a subrayar efectos que estudiar en los estudios a más largo plazo; los niveles sin efecto adverso proceden de la administración repetida.
+
+\subsection*{1.4. Toxicidad subcrónica: el ensayo de 90 días}
+
+El ensayo de 90 días pertenece a la solicitud de límite máximo de residuos (apartado A.3.2.1) y protege al consumidor. La \textbf{directriz VICH GL31} lo regula como escalón intermedio entre la dosis única y el ensayo crónico. Se hace en una especie roedora y una no roedora, siendo la rata y el perro las aceptadas por defecto, y persigue tres objetivos:
+\begin{enumerate}[label=(\roman*)]
+\item identificar los órganos diana y los criterios de valoración toxicológicos;
+\item ayudar a fijar los niveles de dosis del ensayo crónico;
+\item señalar, cuando proceda, la especie más apropiada para ese ensayo crónico.
+\end{enumerate}
+
+Como se hace en dos especies, se obtienen dos ensayos, el del roedor y el del no roedor, y cada uno permitirá establecer su propio NOAEL. Para la ingesta diaria admisible se toma después el NOAEL más bajo observado en la especie más sensible.
+
+El diseño fija cuándo empieza la exposición y hasta qué dosis llega.
+\begin{itemize}
+\item \textbf{Inicio temprano.} La exposición empieza lo bastante pronto para abarcar la fase de crecimiento del animal de ensayo.
+\item \textbf{Dosis alta tóxica.} La dosis más alta debe bastar para producir toxicidad, y el estudio debe identificar además una dosis que no produzca toxicidad.
+\end{itemize}
+
+El protocolo técnico del estudio sigue las directrices de ensayo 408, para roedores, y 409, para no roedores, de la \textbf{Organización de Cooperación y Desarrollo Económicos (OCDE)}. La calidad del laboratorio que lo ejecuta la garantizan las \textbf{buenas prácticas de laboratorio} (BPL), a las que se ajustan los estudios de seguridad y de residuos para fijar límites máximos de residuos.
+
+\subsection*{1.5. Toxicidad crónica}
+
+La \textbf{directriz VICH GL37} se aplica a los medicamentos para animales productores de alimentos, porque sus datos sirven para fijar la ingesta diaria admisible de los residuos de medicamentos veterinarios en los alimentos. Como el consumidor puede estar expuesto a esos residuos de forma repetida durante toda su vida, se espera que la mayoría de esos medicamentos necesiten el ensayo crónico. Sus finalidades son cuatro:
+\begin{itemize}
+\item definir los efectos tóxicos de la exposición prolongada;
+\item identificar órganos diana y criterios de valoración según dosis y duración;
+\item determinar las dosis asociadas a respuestas tóxicas y biológicas;
+\item establecer un NOAEL.
+\end{itemize}
+
+La especie se elige por su parecido con el ser humano en metabolismo, farmacocinética y farmacodinamia. El ensayo crónico se llevará a cabo con al menos una especie, la más apropiada, elegida sobre la base de todos los datos científicos disponibles, incluidos los estudios de 90 días, y la especie por defecto es la rata. Si se ensayan dos, una debe ser un roedor y la otra no.
+
+\subsection*{1.6. Administración repetida en el expediente de autorización}
+
+El expediente de autorización del medicamento exige su propio estudio de toxicidad por administración repetida, en la sección II.3A3, punto 4. Protege al usuario y al animal tratado, y es independiente de los ensayos de 90 días y crónico, que pertenecen a la solicitud de límite máximo de residuos y protegen al consumidor. Sus reglas son tres:
+\begin{itemize}
+\item \textbf{Objeto.} Revelar las alteraciones fisiológicas o patológicas subsiguientes a la administración repetida del principio activo y establecer la relación de dichas alteraciones con la posología.
+\item \textbf{Una sola especie.} Normalmente será suficiente el estudio de la toxicidad por administración repetida en una especie animal de experimentación, y puede sustituirse por uno realizado en la especie animal de destino.
+\item \textbf{Duración sin plazo fijo.} La vía, la frecuencia y la duración se eligen según las condiciones previstas de uso clínico o exposición del usuario, y el solicitante justificará la envergadura y la duración de los estudios.
+\end{itemize}
+
+En especies productoras de alimentos, los ensayos de 90 días y crónico ya evaluados para el límite se incorporan por remisión al EPMAR.
+
+\subsection*{1.7. Reproducción y desarrollo}
+
+La solicitud de límite máximo de residuos incluye dos estudios distintos en animales de laboratorio, ambos para proteger al consumidor:
+\begin{itemize}
+\item \textbf{Reproducción (VICH GL22, apartado A.3.4.1).} Se trata a varias generaciones sucesivas y se observan la fertilidad del macho y de la hembra, el apareamiento, la concepción, la implantación, la gestación, el parto, la lactancia, la supervivencia, el crecimiento y el desarrollo de la descendencia hasta el destete, la madurez sexual y la función reproductora de esa descendencia ya adulta.
+\item \textbf{Desarrollo o teratogenia (VICH GL32, apartado A.3.4.2).} Se trata solo a la hembra gestante, desde la implantación hasta el día anterior a la cesárea, y se examinan los fetos antes del parto. Busca muerte embriofetal, crecimiento fetal alterado y alteraciones estructurales del feto, además de una toxicidad mayor en la hembra gestante.
+\end{itemize}
+
+El estudio de reproducción es \textbf{multigeneracional}, en el que la administración se prolonga durante más de una generación, porque la exposición a residuos de medicamentos veterinarios en los alimentos puede ser prolongada, incluso de por vida. La VICH GL22 hace tres recomendaciones:
+\begin{itemize}
+\item \textbf{Una especie.} Un estudio en una sola especie roedora, preferentemente la rata.
+\item \textbf{Dos generaciones.} Un estudio de dos generaciones, porque una sola no permite valorar la función reproductora de animales expuestos antes de nacer y hasta la pubertad.
+\item \textbf{Una camada.} Un estudio con una camada por generación, ampliable a una segunda para aclarar efectos dudosos.
+\end{itemize}
+
+El estudio de desarrollo sigue un \textbf{enfoque escalonado} que empieza por el ensayo de toxicidad para el desarrollo en la rata. Sus dos salidas son:
+\begin{itemize}
+\item \textbf{Teratogenia clara.} Sin segunda especie, salvo que la revisión de los estudios principales indique que la ingesta diaria admisible se fijaría sobre esa teratogenia en rata.
+\item \textbf{Resultado negativo o dudoso.} Ensayo en una segunda especie, preferentemente el \textbf{conejo}.
+\end{itemize}
+
+La solicitud de autorización tiene también su apartado de función reproductora y teratogenicidad (II.3A3, puntos 6 y 7), con estudios distintos según el destinatario:
+\begin{itemize}
+\item \textbf{Animal de destino de cría.} Recibe estudios de seguridad reproductiva conforme a la VICH GL43, a ser posible en la propia especie, y un estudio de teratogenicidad como mínimo en una especie, que podrá ser la especie de destino.
+\item \textbf{Usuario.} No se prevé la presentación de estudios sobre los efectos tóxicos en la función reproductora en animales de laboratorio para la evaluación de los efectos en el usuario. La teratogenicidad se estudia con la VICH GL32 siempre que quepa prever una exposición significativa del usuario.
+\end{itemize}
+
+\subsection*{1.8. Genotoxicidad y carcinogenicidad}
+
+La genotoxicidad y la carcinogenicidad se presentan en los dos expedientes. En la solicitud de límite máximo de residuos ocupan los apartados A.3.5 y A.3.6 y protegen al consumidor; en la de autorización, los puntos 8 y 9 de la sección II.3A3, que remiten a las mismas directrices VICH y sirven también al usuario.
+
+La \textbf{directriz VICH GL23} recomienda dos opciones de batería estándar de ensayos, ambas consideradas igualmente idóneas para la identificación del peligro de genotoxicidad:
+\begin{itemize}
+\item \textbf{Primera opción.} Mutación génica en bacterias, ensayo en células de mamífero en vitro y ensayo en vivo de efectos cromosómicos en células hematopoyéticas de roedor.
+\item \textbf{Segunda opción.} Mutación génica en bacterias, ensayo en vivo de efectos cromosómicos en células hematopoyéticas de roedor y un segundo ensayo en vivo, el del cometa alcalino o el de mutación en roedor transgénico.
+\end{itemize}
+
+La primera opción es la recomendada, salvo que haya justificación científica para usar la opción 2, o que el segundo ensayo en vivo pueda integrarse en los ensayos de dosis repetida sin exigir un número mayor de animales.
+
+La \textbf{directriz VICH GL28}, sobre carcinogenicidad, articula una decisión razonada a partir de la genotoxicidad, las relaciones entre estructura y actividad y los hallazgos de toxicidad sistémica que apunten a lesiones preneoplásicas. Los compuestos \textbf{genotóxicos} se tratan como carcinógenos salvo prueba convincente en contra. Los \textbf{no genotóxicos}, en cambio, se presume que presentan una dosis umbral para la carcinogenicidad y no necesitan ensayarse de forma rutinaria, con tres excepciones tasadas:
+\begin{enumerate}[label=(\roman*)]
+\item clase química de carcinógenos conocidos para el animal o para el ser humano;
+\item lesiones preneoplásicas o hallazgos indicativos de neoplasia en los estudios sistémicos;
+\item mecanismos epigenéticos de carcinogenicidad relevantes para el ser humano.
+\end{enumerate}
+
+Procedente el bioensayo, se realizan un estudio de 2 años en rata y un estudio de 18 meses en ratón, con un mínimo de cincuenta animales por sexo y dosis, vía oral y preferentemente dietaria, y tres niveles de dosis además del control.
+
+\section*{2. DETERMINACIÓN DE LOS PARÁMETROS TOXICOLÓGICOS}
+
+\textit{Fuente: Reglamento (CE) n.º 470/2009 y Reglamento (UE) 2018/782; directrices VICH GL36 y GL54.}
+
+Los estudios anteriores entregan una relación entre dosis y respuesta, de la que se leen tres niveles; el \textbf{Reglamento (CE) n.º 470/2009 del Parlamento Europeo y del Consejo, por el que se establecen procedimientos comunitarios para la fijación de los límites de residuos de las sustancias farmacológicamente activas en los alimentos de origen animal} nombra el cuarto.
+
+\begin{defbox}[Niveles de dosis]
+\textbf{NOEL}: nivel sin efecto observado, la dosis administrada más alta de la que se observó que no causaba efecto alguno en un estudio determinado.\\
+\textbf{NOAEL}: nivel sin efecto adverso observado, la dosis administrada más alta de la que se observó que no causaba un efecto adverso en un estudio determinado.\\
+\textbf{LOAEL}: nivel mínimo con efecto adverso observado; si no es posible determinar el NOAEL, se hallará el LOAEL.
+\end{defbox}
+
+\begin{defbox}[Ingesta diaria admisible (IDA)]
+Cantidad de residuo que puede ser ingerida por las personas durante toda la vida sin riesgo aparente para la salud, expresada en miligramos por kilogramo de peso corporal y día.
+\end{defbox}
+
+\subsection*{2.1. Punto de partida y factor de incertidumbre}
+
+La ingesta diaria admisible resulta de dividir un punto de partida por un factor de incertidumbre: IDA (mg/kg pc/día) = NO(A)EL o BMDL (mg/kg pc/día) dividido por el factor de incertidumbre. El punto de partida es, salvo justificación en contra, el NO(A)EL o BMDL más bajos observados en la especie más sensible; la sigla BMDL designa el límite inferior de confianza de la dosis de referencia, alternativa estadística al NOAEL. Cuando todas las dosis producen efectos frente al control cabe partir del LOAEL, con un factor adicional de dos a cinco por la distancia desconocida hasta el umbral verdadero.
+
+El punto de partida se busca en todos los estudios de exposición repetida y en los que sostienen las otras dos IDA:
+\begin{itemize}
+\item \textbf{Administración repetida.} Los ensayos de 90 días en roedor y no roedor (VICH GL31) y el crónico (VICH GL37) evalúan los cambios ligados a la dosis y permitirán establecer los NO(A)EL, LO(A)EL o BMDL.
+\item \textbf{Reproducción y desarrollo.} En el estudio multigeneracional (VICH GL22) y en el de toxicidad para el desarrollo (VICH GL32) los datos también permitirán establecer los NO(A)EL, LO(A)EL o BMDL; con teratogenia sin toxicidad materna el factor sube hasta 1 000.
+\item \textbf{Estudios especiales.} Los de neurotoxicidad harán posible establecer NO(A)EL, LO(A)EL o BMDL que se tendrán en cuenta al determinar una IDA toxicológica.
+\item \textbf{Farmacodinamia.} Atiende a los efectos que aparecen en dosis inferiores a las tóxicas y establecerán los NOEL o BMDL de la IDA farmacológica.
+\item \textbf{Flora intestinal.} Los estudios de la VICH GL36, in vitro o in vivo, dan la concentración o el nivel sin efecto; con datos in vivo, la IDA microbiológica es el NOAEL dividido por el factor de incertidumbre.
+\end{itemize}
+
+La dosis única solo orienta las dosis de los estudios largos, y la genotoxicidad decide si cabe una IDA.
+
+Las dos magnitudes de la fórmula se expresan en \textbf{miligramos por kilogramo de peso corporal y día} (mg/kg pc/día), pero el peso corresponde a individuos distintos:
+\begin{itemize}
+\item \textbf{En el punto de partida.} El NO(A)EL o el BMDL se refiere al peso del \textbf{animal de experimentación}, es decir, a los miligramos administrados a la rata por cada kilogramo de rata y día.
+\item \textbf{En la ingesta diaria admisible.} El resultado se refiere al peso de la \textbf{persona}, es decir, a la cantidad que puede ser ingerida por las personas durante toda la vida sin riesgo aparente para la salud por cada kilogramo de su peso y día.
+\end{itemize}
+
+Expresar la dosis por kilogramo de peso permite comparar especies de tamaño muy distinto, y el factor de incertidumbre cubre la posibilidad de que las personas puedan ser hasta diez veces más sensibles que las especies animales de los ensayos. Como ese factor no tiene unidades, la ingesta conserva las del punto de partida. Para un NOAEL de 5 mg/kg pc/día en rata, la ingesta es de 0,05 mg/kg pc/día, y una persona de 60 kilogramos puede ingerir hasta 3 mg diarios de residuos.
+
+El factor de incertidumbre traduce dos supuestos de sensibilidad:
+\begin{itemize}
+\item \textbf{Valor ordinario.} La hipótesis de partida es que las personas pueden ser hasta diez veces más sensibles que las especies de ensayo, y que entre personas la diferencia se mueve en un intervalo de uno a diez; disponiendo de los estudios apropiados se aplica un factor de incertidumbre de 100.
+\item \textbf{Valor agravado.} Cuando hay efectos teratogénicos a dosis que no causan toxicidad materna, y en carcinógenos no genotóxicos de mecanismo con umbral, se aplica un factor general de hasta 1 000.
+\item \textbf{Valor reducido.} Con datos humanos de calidad se suprime la extrapolación entre especies y basta un factor de diez, que cubre la variación entre personas.
+\end{itemize}
+
+El intervalo habitual queda entre diez y mil, con refinamientos justificados por datos toxicocinéticos y toxicodinámicos de la sustancia.
+
+\subsection*{2.2. Las tres IDA y la IDA global}
+
+Por lo general, la IDA se calculará partiendo de datos toxicológicos, farmacológicos o microbiológicos. Cada una se calcula por separado.
+\begin{itemize}
+\item \textbf{IDA toxicológica.} Parte del NO(A)EL o BMDL de los estudios toxicológicos.
+\item \textbf{IDA farmacológica.} Parte del NOEL o BMDL más bajos de los estudios farmacológicos, y solo se calcula cuando esos criterios de valoración no quedan ya cubiertos por los toxicológicos.
+\item \textbf{IDA microbiológica.} Se exige a las sustancias con actividad antimicrobiana, que pueden producir efectos en la flora intestinal humana en dosis inferiores a las que causan toxicidad.
+\end{itemize}
+
+La integración se hace por mayor cautela: la IDA global (la utilizada para la evaluación del riesgo y la fijación de los LMR) será la más baja de ellas.
+
+La \textbf{directriz VICH GL36} condiciona el cálculo microbiológico a un examen escalonado. Se comprueba que los residuos sean microbiológicamente activos frente a los géneros representativos de la flora intestinal, que lleguen al colon humano y que conserven allí su actividad, y una respuesta negativa en cualquiera de esos pasos cierra la vía. Cuando procede, la fórmula reparte la concentración mínima inhibitoria (CMI) sin efecto entre el contenido colónico y la persona expuesta.
+
+\begin{center}
+\textbf{IDA} $=$ (CMI$_{\mathrm{calc}}$ $\times$ 500 mL/día) $\div$\\ (fracción oral disponible $\times$ 60 kg)
+\end{center}
+
+El volumen de 500 mL procede de mediciones abdominales por resonancia magnética, y la fracción disponible se estima, a falta de dato directo, como la unidad menos la fracción excretada por orina.
+
+\subsection*{2.3. Dosis de referencia aguda y alternativas a la ingesta}
+
+Algunos residuos causan efectos adversos tras una sola comida, situación que la ingesta diaria admisible no describe. La \textbf{directriz VICH GL54} cubre ese supuesto con una dosis de referencia aguda, de aritmética idéntica: el punto de partida dividido por el factor de incertidumbre.
+
+La ingesta diaria admisible resulta impracticable en cuatro situaciones tasadas:
+\begin{itemize}
+\item \textbf{Efectos sin umbral.} En carcinógenos genotóxicos no cabe calcular un NO(A)EL ni, por tanto, una ingesta.
+\item \textbf{Nutrientes esenciales.} En minerales, oligoelementos y vitaminas se recurre a valores dietéticos de referencia, como la ingesta diaria recomendada o la ingesta semanal tolerable.
+\item \textbf{Sustancias endógenas.} Idéntica la sustancia a una molécula del organismo, se compara la ingesta de residuos con los niveles basales y con la producción endógena diaria.
+\item \textbf{Sustancias sin biodisponibilidad.} Sin absorción oral, la evaluación demuestra esa ausencia con modelos adecuados y comenta los efectos locales en el aparato digestivo.
+\end{itemize}
+
+Para los metabolitos secundarios que interaccionan con el ácido desoxirribonucleico, y a falta de datos químicos específicos, se emplea el \textbf{umbral de preocupación toxicológica}. La concentración prácticamente segura es la que garantiza que el riesgo de cáncer resultante de la exposición del consumidor a la sustancia sería menor a 1 por millón.
+
+\section*{3. UTILIZACIÓN DE LOS DATOS TOXICOLÓGICOS}
+
+\textit{Fuente: anexo II del Reglamento (UE) 2019/6, sección II, en la redacción del Reglamento Delegado (UE) 2021/805; Reglamento (UE) 2018/782.}
+
+La documentación de seguridad será adecuada para evaluar la toxicidad del medicamento en la especie de destino, los riesgos de la exposición de las personas y los riesgos medioambientales. En un medicamento no biológico se ordena en la \textbf{parte 3} de la sección II del anexo II con esta secuencia fija:
+\begin{enumerate}
+\item identificación del medicamento y de sus principios activos;
+\item farmacología, con farmacodinamia y farmacocinética;
+\item toxicología: dosis única, administración repetida, tolerancia en la especie de destino, función reproductora y teratogenicidad, genotoxicidad, carcinogenicidad y excepciones;
+\item otros requisitos: estudios especiales, observaciones sobre el uso terapéutico en personas, y aparición de resistencia con riesgo para las personas;
+\item seguridad para el usuario;
+\item evaluación del riesgo medioambiental;
+\item estudio de los residuos, con identificación del medicamento, eliminación de los residuos y método de análisis.
+\end{enumerate}
+
+La documentación toxicológica se ajustará a las directrices publicadas por la Agencia en cuanto al planteamiento general de la prueba y a los estudios particulares, directrices que son las de la VICH ya descritas.
+
+\subsection*{3.1. Del dato a la decisión}
+
+Cada destinatario convierte el mismo cuerpo de datos en una decisión distinta.
+\begin{itemize}
+\item \textbf{Ingesta para el consumidor.} El NOAEL crítico conduce a la ingesta diaria admisible, punto de partida del límite máximo de residuos y, a través de él, del tiempo de espera.
+\item \textbf{Advertencias para el usuario.} La sección II.3A5 evaluará los efectos encontrados desde la parte II.3A hasta la parte II.3A4, que se relacionarán con el tipo y grado de exposición humana al medicamento, y de ella salen las advertencias de la ficha técnica y del prospecto.
+\item \textbf{Margen para el animal tratado.} La tolerancia se estudia en la parte 4 para caracterizar los signos de intolerancia y establecer un margen adecuado de seguridad para las vías de administración recomendadas. Ese dato queda fuera de la seguridad de las personas, porque para evaluar la seguridad de los consumidores no se necesitarán datos de tolerancia en las especies de destino.
+\end{itemize}
+
+\subsection*{3.2. Estudios que pueden ahorrarse}
+
+Los medicamentos de uso tópico obligan a estudiar la absorción sistémica en la especie de destino. Demostrada una absorción desdeñable, se podrán omitir las pruebas de toxicidad por administración repetida, las de toxicidad sobre la función reproductora y de teratogenicidad y las de carcinogenicidad, salvo en dos supuestos:
+\begin{itemize}
+\item se prevea la ingestión del medicamento veterinario por parte del animal en las condiciones de uso establecidas;
+\item se prevea la exposición del usuario del medicamento veterinario por vía oral en las condiciones de uso establecidas.
+\end{itemize}
+
+\subsection*{3.3. Consecuencias regulatorias del resultado}
+
+El resultado toxicológico condiciona la suerte de la sustancia en animales productores de alimentos.
+\begin{itemize}
+\item \textbf{Genotoxicidad positiva.} Sin datos que demuestren su falta de pertinencia para el consumidor, no puede establecerse una IDA y la sustancia no es adecuada para su uso en especies destinadas a la producción de alimentos.
+\item \textbf{Carcinogenicidad positiva.} Solo se aceptará el uso de sustancias que den resultados claramente positivos en los ensayos de carcinogenicidad si se demuestra que tales resultados no son pertinentes para el consumidor --- por ejemplo, un tipo de tumor que no se da en las personas --- o si la carcinogenicidad obedece a un mecanismo con umbral, y entonces se establecen los NO(A)EL o BMDL correspondientes.
+\end{itemize}
+
+\section*{CONCLUSIÓN}
+
+La toxicidad veterinaria se observa en animales de laboratorio para proteger a dos personas distintas, el consumidor de residuos y el usuario del medicamento, y solo la tolerancia se mide en el propio animal tratado. El nivel sin efecto adverso observado, dividido por el factor de incertidumbre, se convierte en la ingesta diaria admisible.
+
+\section*{ANEXO --- Las directrices de seguridad de la VICH}
+
+\begin{center}
+\small
+\begin{tabular}{|p{1.2cm}|p{3.1cm}|p{3.1cm}|}
+\hline
+\textbf{Guía} & \textbf{Objeto} & \textbf{Diseño por defecto} \\
+\hline
+GL33 & Enfoque general de los ensayos & Básicas, adicionales y especiales \\
+\hline
+GL31 & Dosis repetida, 90 días & Rata y perro \\
+\hline
+GL37 & Dosis repetida, crónica & Rata, una sola especie en la Unión Europea \\
+\hline
+GL22 & Reproducción & Rata, dos generaciones, una camada \\
+\hline
+GL32 & Toxicidad para el desarrollo & Rata y, si procede, conejo \\
+\hline
+GL23 & Genotoxicidad & Dos opciones de batería estándar \\
+\hline
+GL28 & Carcinogenicidad & Rata 2 años, ratón 18 meses \\
+\hline
+GL36 & IDA microbiológica & Cinco pasos de decisión \\
+\hline
+GL54 & Dosis de referencia aguda & Punto de partida dividido por el factor \\
+\hline
+GL43 & Seguridad en la especie de destino & Especie de destino, múltiplos de la dosis propuesta \\
+\hline
+\end{tabular}
+\end{center}
+
+Las guías de metabolismo y cinética de residuos quedan fuera de este tema: sus estudios consisten en medir la velocidad de eliminación de los residuos en la especie animal de destino después de la última administración del medicamento veterinario y conducen al tiempo de espera.
+
+\end{multicols}
+
+\newpage
+\section*{ANEXO --- Los parámetros sobre la curva dosis-respuesta}
+
+Ejemplo ilustrativo de un estudio con un grupo control y cuatro dosis, con dos respuestas distintas:
+\begin{itemize}
+\item la curva naranja cuenta los animales con \textbf{cualquier efecto}, adverso o no, y sobre ella se lee el NOEL;
+\item la curva azul cuenta solo los animales con \textbf{efecto adverso}, y sobre ella se leen el NOAEL, el LOAEL y la dosis de referencia; la azul discontinua es su límite inferior de confianza del 95 \%.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[green!7] (0,0) rectangle (4.6,5.4);
+\fill[red!6] (5.5,0) rectangle (12.6,5.4);
+\node[green!40!black,font=\scriptsize\bfseries] at (2.3,5.15) {zona sin efecto adverso};
+\node[red!50!black,font=\scriptsize\bfseries] at (9.05,5.15) {zona con efecto adverso};
+\node[gray!70!black,font=\scriptsize,rotate=90,fill=white,inner sep=1pt] at (5.05,4.0) {umbral real: entre D2 y D3};
+\draw[->] (0,0) -- (13,0) node[above left,font=\scriptsize]{dosis (mg/kg pc/día)};
+\draw[->] (0,0) -- (0,5.6) node[above right,font=\scriptsize]{animales con efecto (\%)};
+\foreach \y/\l in {0/0,1.25/25,2.5/50,3.75/75,5/100} {\draw (0,\y) -- (-0.1,\y) node[left,font=\scriptsize]{\l};}
+\draw[thick,orange!85!black,domain=0:12.5,samples=90] plot (\x,{5/(1+exp(-1.3*(\x-5.5)))});
+\foreach \d/\r in {1.5/0.03,4/0.62,7/4.38} {\fill[orange!85!black] (\d,\r) circle (2.2pt);}
+\node[orange!85!black,font=\scriptsize\bfseries,fill=white,inner sep=1pt] at (7.6,2.6) {cualquier efecto};
+\draw[thick,blue!70!black,domain=0:12.5,samples=90] plot (\x,{5/(1+exp(-1.1*(\x-8)))});
+\node[blue!70!black,font=\scriptsize\bfseries,fill=white,inner sep=1pt] at (10.9,3.0) {efecto adverso};
+\draw[dashed,blue!60,domain=0:12.5,samples=90] plot (\x,{5/(1+exp(-1.1*(\x-7)))});
+\draw[densely dotted] (0,0.5) -- (12.5,0.5) node[right,font=\scriptsize]{respuesta de referencia: 10 \%};
+\draw[red!70!black,thick] (6.0,0.5) -- (6.0,-0.15);
+\draw[red!70!black,thick,dashed] (5.0,0.5) -- (5.0,-0.15);
+\node[red!70!black,font=\scriptsize\bfseries,below] at (6.05,-0.15) {BMD};
+\node[red!70!black,font=\scriptsize\bfseries,below] at (4.95,-0.15) {BMDL};
+\foreach \d/\r in {1.5/0.004,4/0.06,7/1.25,10/4.5} {\fill[black] (\d,\r) circle (2.2pt); \draw (\d,0) -- (\d,-0.1);}
+\fill[black] (0,0) circle (2.2pt);
+\node[font=\scriptsize,below] at (1.5,-0.1) {D1};
+\node[font=\scriptsize,below] at (4,-0.1) {D2};
+\node[font=\scriptsize,below] at (7,-0.1) {D3};
+\node[font=\scriptsize,below] at (10,-0.1) {D4};
+\node[draw,rounded corners,fill=white,font=\scriptsize,text width=2.1cm,align=center] (a) at (1.5,-1.55) {Ningún efecto en ninguna curva\\[1pt]\textbf{NOEL}};
+\node[draw,rounded corners,fill=white,font=\scriptsize,text width=2.1cm,align=center] (b) at (4,-1.55) {Efecto en la naranja, no en la azul\\[1pt]\textbf{NOAEL}};
+\node[draw,rounded corners,fill=white,font=\scriptsize,text width=2.4cm,align=center] (c) at (7,-1.55) {Primer efecto adverso\\[1pt]\textbf{LOAEL}};
+\node[draw,rounded corners,fill=white,font=\scriptsize,text width=2.4cm,align=center] (d) at (10,-1.55) {Toxicidad franca\\[1pt]\phantom{X}};
+\draw[->,gray] (1.5,-0.55) -- (a.north);
+\draw[->,gray] (4,-0.55) -- (b.north);
+\draw[->,gray] (7,-0.55) -- (c.north);
+\draw[->,gray] (10,-0.55) -- (d.north);
+\node[draw,thick,fill=blue!5,font=\small,text width=9.5cm,align=center] (ida) at (6,-3.3) {\textbf{IDA} = NOAEL o BMDL $\div$ factor de incertidumbre (habitualmente 100)};
+\draw[->,thick,blue!70!black] (b.south) -- (ida.north -| b.south);
+\end{tikzpicture}
+\end{center}
+
+Cómo se lee cada parámetro sobre el gráfico:
+\begin{itemize}
+\item \textbf{NOEL}: D1, la última dosis sin efecto en la curva naranja, la dosis administrada más alta de la que se observó que no causaba efecto alguno.
+\item \textbf{NOAEL}: D2, la última dosis sin efecto en la curva azul, la dosis administrada más alta de la que se observó que no causaba un efecto adverso; en D2 ya hay efectos en la curva naranja, pero no son adversos, como una adaptación enzimática.
+\item \textbf{LOAEL}: D3, la dosis más baja ensayada con efecto adverso; si no es posible determinar el NOAEL, se hallará el LOAEL.
+\item \textbf{BMD y BMDL}: la dosis de referencia es la que produce la respuesta fijada de antemano, aquí el 10 \%, leída sobre la curva ajustada; el BMDL es el límite inferior unilateral del intervalo de confianza del 95 \% de esa dosis. Sale de todos los datos y puede caer entre dos dosis ensayadas.
+\item \textbf{IDA}: NO(A)EL o BMDL (mg/kg pc/día) dividido por el factor de incertidumbre.
+\end{itemize}
+
+Los tres primeros parámetros solo pueden coincidir con una dosis ensayada; por eso dependen de cómo se espaciaron las dosis del estudio.
+
+\end{document}

@@ -1,0 +1,421 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{patterns,positioning}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 42}}
+\rhead{\small Última revisión: 12/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 42}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Evaluación del riesgo medioambiental de los medicamentos de uso humano y}}\\
+    {\normalsize \textit{veterinarios. El Plan Estratégico de medicamentos en el medio ambiente de la Unión}}\\
+    {\normalsize \textit{Europea; Resistencias a antimicrobianos en el medio ambiente. Evaluación del}}\\
+    {\normalsize \textit{Riesgo Ambiental (ERA) de medicamentos.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+Los residuos de medicamentos llegan al agua, al suelo y al sedimento por el uso ordinario del producto, y la legislación farmacéutica exige evaluar ese impacto antes de autorizar. La \textbf{Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano} y el \textbf{Reglamento (UE) 2019/6 del Parlamento Europeo y del Consejo sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE} imponen la \textbf{evaluación del riesgo medioambiental}, conocida por la sigla inglesa ERA. La desarrollan la guía del Comité de Medicamentos de Uso Humano de la Agencia Europea de Medicamentos y las directrices de la Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de los Medicamentos Veterinarios, conocidas como VICH. Sobre ellas se superponen dos políticas: el enfoque estratégico de la Unión sobre productos farmacéuticos en el medio ambiente y la lucha contra la resistencia a los antimicrobianos desde la perspectiva de una sola salud.
+
+Tres rasgos ordenan la materia.
+\begin{itemize}
+\item \textbf{Método compartido.} Ambos regímenes comparan una concentración prevista con una concentración sin efecto y trabajan por fases.
+\item \textbf{Consecuencia distinta.} El resultado pesa de modo diferente en la decisión de autorizar.
+\item \textbf{Marco de política.} La evaluación producto a producto se completa con vigilancia, tratamiento de aguas y uso prudente.
+\end{itemize}
+
+\section*{1. CONCEPTOS COMUNES DE LA EVALUACIÓN DEL RIESGO MEDIOAMBIENTAL}
+
+\textit{Fuentes --- Guía sobre la evaluación del riesgo medioambiental de los medicamentos de uso humano, directriz VICH GL38 sobre la evaluación del impacto medioambiental de los medicamentos veterinarios, fase II, y \textbf{Reglamento (CE) 1907/2006 relativo al registro, la evaluación, la autorización y la restricción de las sustancias y mezclas químicas}, conocido como REACH.}
+
+\subsection*{1.1. Riesgo y peligro}
+
+Toda evaluación responde a dos preguntas, cada una con su propio método.
+\begin{itemize}
+\item \textbf{Evaluación del riesgo.} Pregunta si la sustancia llegará al medio en una concentración capaz de dañar. Mide la posibilidad de que se produzca un efecto y valora a la vez la exposición de los organismos del medio a la sustancia activa y su ecotoxicidad.
+\item \textbf{Evaluación del peligro.} Pregunta si la sustancia es dañina por sí misma, llegue en la cantidad que llegue. Identifica propiedades intrínsecas y se realiza con independencia de los cálculos de exposición.
+\end{itemize}
+
+Una imagen ayuda a separarlas: el riesgo compara la carga que soporta un puente con su resistencia; el peligro examina si el material del puente es defectuoso, cualquiera que sea la carga.
+
+\subsection*{1.2. El cociente de riesgo}
+
+\begin{defbox}[Cociente de riesgo]
+Cociente entre la concentración ambiental prevista (PEC, por sus siglas en inglés) y la concentración prevista sin efecto (PNEC) sobre organismos no diana:
+\[ RQ = \frac{\mathrm{PEC}}{\mathrm{PNEC}} \]
+Se compara con la unidad: un valor inferior a uno indica que no se recomiendan más ensayos.
+\end{defbox}
+
+El numerador mide lo que llega al medio; el denominador, lo que el ecosistema tolera. La lectura del resultado es binaria:
+\begin{itemize}
+\item $RQ < 1$: la exposición prevista queda por debajo de la tolerada, no se requieren más ensayos en ese compartimento y se concluye que es improbable que la sustancia suponga un riesgo para él;
+\item $RQ \geq 1$: hay riesgo potencial y se pasa al nivel B, con opciones de refinamiento.
+\end{itemize}
+
+Se calcula un cociente para cada compartimento evaluado, con la concentración prevista y la concentración sin efecto propias de ese medio, como el sedimento, el suelo o la depuradora.
+
+\subsection*{1.3. El numerador: la concentración ambiental prevista}
+
+La concentración prevista estima cuánta sustancia alcanza un compartimento a partir del uso previsto del medicamento. Su lógica es la de cualquier cálculo de exposición: cantidad liberada dividida por el volumen que la recibe. La ecuación de la fase I de uso humano lo muestra con claridad:
+\[ \mathrm{PEC_{SW}} = \frac{\mathrm{DOSE_{AS}} \cdot F_{\mathrm{PEN}}}{\mathrm{WASTEW_{INHAB}} \cdot \mathrm{DILUTION}} \]
+Sus términos son estos, con sus valores por defecto:
+\begin{itemize}
+\item $\mathrm{DOSE_{AS}}$: dosis diaria máxima de sustancia activa por paciente, en mg;
+\item $F_{\mathrm{PEN}}$: factor de penetración de mercado, fracción de la población que recibe la sustancia, 0,01;
+\item $\mathrm{WASTEW_{INHAB}}$: agua residual por habitante y día, 200 L;
+\item $\mathrm{DILUTION}$: factor de dilución en el agua superficial, 10.
+\end{itemize}
+
+\begin{defbox}[Límite de acción]
+Concentración prevista en agua superficial a partir de la cual un medicamento de uso humano pasa a la fase II: 0,01 $\mu$g/L. Por debajo, y si no hay otros motivos de preocupación, se presume improbable que el medicamento suponga un riesgo para el medio y no se requiere más evaluación.
+\end{defbox}
+
+El límite de acción funciona como un filtro de exposición: aparta los productos que llegan al medio en cantidades tan pequeñas que no justifican ensayos. Por eso se excluyen de él las sustancias que pueden afectar a los organismos del medio a concentraciones inferiores a 0,01 $\mu$g/L, como los alteradores endocrinos y los antiparasitarios (apartado 2.2).
+
+\textit{Ejemplo.} Una sustancia ficticia con dosis diaria máxima de 100 mg da
+\[ \mathrm{PEC_{SW}} = \frac{100 \cdot 0{,}01}{200 \cdot 10} = 0{,}0005\ \mathrm{mg/L} = 0{,}5\ \mu\mathrm{g/L} \]
+El resultado supera el límite de acción y la sustancia pasa a la fase II. Despejando la dosis en la misma ecuación, con los valores por defecto el límite se alcanza con 2 mg diarios: toda sustancia de dosis igual o superior entra en fase II salvo que se refine el factor de penetración de mercado.
+
+\subsection*{1.4. El denominador: la concentración prevista sin efecto}
+
+La concentración prevista sin efecto parte del valor de efecto del ensayo de laboratorio más sensible y lo corrige con un \textbf{factor de evaluación}:
+\[ \mathrm{PNEC} = \frac{\text{valor de efecto}}{\mathrm{AF}} \]
+El valor de efecto procede de dos tipos de ensayo:
+\begin{itemize}
+\item agudos: concentración que produce un efecto del 50~\% respecto del grupo control (CE50) o la mortalidad del 50~\% de la especie ensayada (CL50);
+\item crónicos: concentración sin efecto observado (NOEC) o con efecto del 10~\% respecto del grupo control (CE10).
+\end{itemize}
+
+El factor de evaluación (AF) cubre la variabilidad intra- e interlaboratorio y entre especies, la extrapolación del laboratorio al campo y la del corto al largo plazo. Funciona como un margen de prudencia: cuanto menos se sabe de la sustancia, mayor es el divisor y más baja, y por tanto más exigente, la concentración aceptable. Por eso se mueve entre mil y diez: mil cuando los datos son escasos y diez cuando la base experimental es amplia. Cada régimen lo aplica así:
+\begin{itemize}
+\item \textbf{Veterinaria, nivel A.} Datos agudos: CE50 de algas con factor 100, y CE50 de dafnia y CL50 de peces con factor 1000.
+\item \textbf{Veterinaria, nivel B.} Datos crónicos: NOEC con factor 10.
+\item \textbf{Uso humano.} Datos crónicos de al menos tres niveles tróficos (algas, dafnia y peces) y factor 10 sobre la CE10 o la NOEC más baja.
+\end{itemize}
+
+\textit{Continuación del ejemplo.} Si el ensayo crónico más sensible diera una NOEC de 0,05 mg/L:
+\[ \mathrm{PNEC} = \frac{0{,}05}{10} = 0{,}005\ \mathrm{mg/L} = 5\ \mu\mathrm{g/L} \]
+\[ RQ = \frac{0{,}5}{5} = 0{,}1 < 1 \]
+El agua superficial queda sin riesgo. Con una CE10 de 0,004 mg/L, la PNEC bajaría a 0,4 $\mu$g/L, el cociente subiría a 1,25 y la evaluación pasaría al nivel B.
+
+\subsection*{1.5. El enfoque de residuo total}
+
+El cálculo de exposición arranca del peor caso razonable. El \textbf{enfoque de residuo total} asume que la sustancia se excreta íntegra como compuesto original, sin metabolismo, o bien que los metabolitos tienen toxicidad igual o menor. Si el compuesto se metaboliza en productos menos tóxicos, la hipótesis sobreestima la exposición, y ese sesgo deliberado protege el medio. Solo se refina cuando el cociente de riesgo obliga a ello; en veterinaria, con los datos de excreción y sumando los metabolitos relevantes (apartado 3.2).
+
+\subsection*{1.6. La lógica escalonada}
+
+Los conceptos anteriores se ordenan en fases y niveles que concentran los ensayos donde hacen falta. Cada escalón parte de supuestos más conservadores que el siguiente: el primer nivel emplea estudios más sencillos y baratos que producen una evaluación conservadora, y solo se sube cuando el anterior no descarta el riesgo.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, node distance=5mm,
+  caja/.style={draw=blue!55!black, fill=blue!4, rounded corners=1pt, text width=0.86\columnwidth, align=center, inner sep=3pt},
+  flecha/.style={-latex, thick, blue!55!black}]
+\node[caja] (f1) {\textbf{Fase I} · exposición con supuestos por defecto: ¿alcanza la PEC el umbral?};
+\node[caja, below=of f1] (a) {\textbf{Fase II, nivel A} · estudios básicos: $RQ = \mathrm{PEC}/\mathrm{PNEC}$};
+\node[caja, below=of a] (b) {\textbf{Fase II, nivel B} · se refina la PEC o se amplían los estudios};
+\node[caja, below=of b] (m) {\textbf{Riesgo que persiste} · información del medicamento, mitigación y, en veterinaria, peso en la relación beneficio-riesgo};
+\draw[flecha] (f1) -- node[right, font=\scriptsize] {sí} (a);
+\draw[flecha] (a) -- node[right, font=\scriptsize] {$RQ \geq 1$} (b);
+\draw[flecha] (b) -- node[right, font=\scriptsize] {$RQ \geq 1$} (m);
+\end{tikzpicture}
+\end{center}
+
+Cualquier respuesta negativa cierra la evaluación del riesgo en ese escalón.
+
+\subsection*{1.7. Las propiedades intrínsecas}
+
+La evaluación del peligro se reserva a propiedades para las que los riesgos a largo plazo para el medio son impredecibles: degradarse mal, acumularse en los organismos y ser tóxica. Como su efecto a largo plazo escapa al cálculo, se juzga la propiedad y no la concentración.
+
+\begin{defbox}[Sustancia PBT y mPmB]
+Sustancia persistente, bioacumulable y tóxica (PBT), o muy persistente y muy bioacumulable (mPmB), conforme a los criterios del Reglamento REACH, que ambos regímenes de medicamentos aplican.
+\end{defbox}
+
+\begin{itemize}
+\item \textbf{Persistencia.} Semivida de degradación superior a 40 días en agua dulce o estuarina y a 60 días en agua marina; 120 días en sedimento de agua dulce o estuarina y en suelo, y 180 días en sedimento marino.
+\item \textbf{Muy persistente.} Semivida superior a 60 días en agua marina, dulce o estuarina y a 180 días en sedimento y en suelo.
+\item \textbf{Bioacumulación.} Factor de bioconcentración en especies acuáticas superior a 2000, y superior a 5000 para la variante muy bioacumulable.
+\item \textbf{Toxicidad.} Concentración sin efecto observado o de efecto del 10~\% a largo plazo inferior a 0,01 mg/L en organismos marinos o de agua dulce, o clasificación como carcinógeno, mutágeno o tóxico para la reproducción conforme al \textbf{Reglamento (CE) 1272/2008, sobre clasificación, etiquetado y envasado de sustancias y mezclas}.
+\end{itemize}
+
+El factor de bioconcentración (BCF) relaciona la concentración en el organismo con la del agua en equilibrio:
+\[ \mathrm{BCF} = \frac{C_{\text{organismo}}}{C_{\text{agua}}} \]
+Un valor de 2000 significa que el pez acumula una concentración dos mil veces superior a la del agua que lo rodea.
+
+\section*{2. LOS MEDICAMENTOS DE USO HUMANO}
+
+\textit{Fuentes --- Directiva 2001/83/CE y guía del Comité de Medicamentos de Uso Humano de la Agencia Europea de Medicamentos sobre la evaluación del riesgo medioambiental de los medicamentos de uso humano, revisión 1.}
+
+\subsection*{2.1. El marco: qué se evalúa, cuándo y con qué efecto}
+
+Dos textos se reparten el trabajo. La Directiva 2001/83/CE fija la obligación: evaluar los riesgos medioambientales del uso del medicamento y considerar, caso por caso, disposiciones para limitarlos. La \textbf{guía del Comité de Medicamentos de Uso Humano} sobre la evaluación del riesgo medioambiental desarrolla el método; su revisión vigente se aplica desde el 1 de septiembre de 2024 y sustituye a la versión anterior. Esa guía fija el marco en cinco puntos.
+\begin{itemize}
+\item \textbf{Riesgos cubiertos.} Los que derivan del uso, la conservación y la eliminación del medicamento; quedan fuera los de su síntesis o fabricación.
+\item \textbf{Sustancias evaluadas.} Cada sustancia farmacológicamente activa, y por separado en las combinaciones fijas. Los excipientes quedan fuera del ámbito de la guía, y también los medicamentos compuestos por organismos modificados genéticamente, que siguen su régimen propio.
+\item \textbf{Solicitudes afectadas.} Toda solicitud inicial, cualquiera que sea la base legal, genéricos incluidos. En variaciones y extensiones se actualiza si se prevé un aumento de la exposición ambiental, y en las renovaciones no se exige.
+\item \textbf{Lugar en el expediente.} El módulo 1.6 de la solicitud, dentro del módulo administrativo.
+\item \textbf{Peso en la decisión.} Con los requisitos vigentes, el resultado no debe constituir un criterio de denegación de la autorización. Su efecto llega a la ficha técnica, al prospecto y a las medidas de mitigación (apartado 2.4).
+\end{itemize}
+
+\subsection*{2.2. Fase I: el cribado de la exposición}
+
+La fase I identifica, a partir de la naturaleza de la sustancia y del uso previsto, los productos que necesitan una fase II. Recorre un árbol de preguntas en este orden, y en cada una se indica adónde lleva el sí y adónde el no:
+\begin{enumerate}
+\item \textbf{¿Sustancia natural?} Si el principio activo es una sustancia presente de forma natural (vitaminas, electrolitos, aminoácidos, péptidos, proteínas, nucleótidos, hidratos de carbono o lípidos), la evaluación puede consistir en una justificación de por qué no se presentan estudios: por su naturaleza fisicoquímica, es improbable que supongan un riesgo para el medio. Las vacunas sin adyuvante siguen la misma regla, porque es improbable que supongan un riesgo; si llevan adyuvante, este exige justificación adicional. Con un sí, la evaluación termina con esa justificación, sin ensayos ni cálculo de la concentración prevista. Con un no, se pasa a la pregunta 2.
+\item \textbf{¿Evaluación previa de la misma sustancia?} Cada solicitante responde de la evaluación de su propio medicamento, y la guía anima a compartir datos para no repetir estudios, en particular los realizados con animales. Caben tres situaciones:
+\begin{itemize}
+\item \textbf{Con permiso del titular.} Si otro titular ya realizó los estudios con esa sustancia, el solicitante presenta esos informes de estudio junto con el consentimiento escrito del propietario de los datos.
+\item \textbf{Sin permiso, regla general.} El solicitante aporta una evaluación completa propia.
+\item \textbf{Sin permiso, genéricos.} Si una autoridad nacional ya consideró satisfactoria la evaluación del medicamento de referencia o de otro con la misma sustancia activa, el genérico no repite los estudios cuando justifica que aquellas conclusiones siguen siendo aplicables a su producto. Su ficha técnica y su prospecto recogen entonces la misma información y las mismas medidas de mitigación.
+\end{itemize}
+La evaluación previa se actualiza cuando aumenta la exposición, por ejemplo con una nueva indicación o población, una dosis diaria máxima mayor o una nueva vía o forma farmacéutica. Con un sí, la evaluación termina si se usó el factor de penetración de mercado por defecto y la posología es la misma, y se actualiza si aumenta la exposición. Con un no, se pasa a la pregunta 3.
+\item \textbf{¿Péptido o proteína no natural?} Con un sí, la evaluación termina si se excreta por debajo del 10~\% de la dosis o es fácilmente biodegradable. En los demás casos se pasa a la pregunta 4.
+\item \textbf{¿Vale el límite de acción para esta sustancia?} Para la mayoría, sí. Quedan fuera las que pueden afectar a los organismos del medio a concentraciones inferiores a 0,01 $\mu$g/L, porque con ellas el corte no garantiza ausencia de riesgo: los alteradores endocrinos y los antiparasitarios, salvo los antiprotozoarios. Estas sustancias entran en la fase II sea cual sea su concentración prevista y se saltan las preguntas 5 y 6. Con un sí, se pasa a la pregunta 5.
+\item \textbf{¿Alcanza la concentración prevista el límite de acción?} Es el primer punto del árbol en el que se calcula la concentración prevista. Se aplica la ecuación del apartado 1.3 al agua superficial, con sus valores por defecto y bajo hipótesis de peor caso: el 1~\% de la población recibe la sustancia a diario y el alcantarillado es la vía principal de entrada, sin biodegradación ni retención en la depuradora y sin metabolismo en el paciente. Si queda por debajo de 0,01 $\mu$g/L, no se requiere más evaluación. Si alcanza o supera 0,01 $\mu$g/L, el solicitante puede refinar el cálculo (pregunta 6) o pasar a la fase II.
+\item \textbf{¿Lo sigue alcanzando tras refinar?} El solicitante puede sustituir el 1~\% por defecto, el \textbf{factor de penetración de mercado} (apartado 1.3), por uno ajustado a la prevalencia de la enfermedad o al régimen de tratamiento. Si el valor refinado queda por debajo de 0,01 $\mu$g/L, no se requiere más evaluación. Si sigue alcanzándolo, el producto pasa a la fase II.
+\item \textbf{¿Necesita ensayos a medida?} La pregunta 4 decide si la sustancia entra en la fase II. Esta decide con qué ensayos se hace. Un mecanismo de acción específico exige una estrategia de ensayo a medida en vez de la batería estándar. Es el caso de los alteradores endocrinos y los antibacterianos. Los antiparasitarios entran sin límite de acción, pero con la batería estándar.
+\end{enumerate}
+
+El refinamiento de la sexta pregunta sigue esta ecuación:
+\[ F_{\mathrm{PEN,ref}} = \frac{P_{\mathrm{región}} \cdot t_{\mathrm{tratamiento}} \cdot n_{\mathrm{tratamientos}}}{365} \]
+$P_{\mathrm{región}}$ es la prevalencia en el Estado miembro de mayor prevalencia, $t$ la duración de cada tratamiento en días y $n$ el número de tratamientos al año. La propia guía pone el caso de un antineoplásico administrado 5 días en ciclos de 4 semanas: $t = 5$ y $n = 13$.
+
+\textit{Ejemplo.} Con ese régimen y una prevalencia ficticia de 1 por cada 1000 habitantes, la sustancia de 100 mg del apartado 1.3 queda así:
+\[ F_{\mathrm{PEN,ref}} = \frac{0{,}001 \cdot 5 \cdot 13}{365} \approx 0{,}00018 \]
+\[ \mathrm{PEC_{SW}} = \frac{100 \cdot 0{,}00018}{200 \cdot 10} \approx 0{,}009\ \mu\mathrm{g/L} \]
+El valor queda por debajo del límite de acción y la evaluación termina en la fase I.
+
+Tres grupos de sustancias siguen reglas propias, por su perfil de toxicidad o su mecanismo de acción.
+\begin{itemize}
+\item \textbf{Alteradores endocrinos.} Entran en fase II con independencia de la concentración prevista y siguen además una estrategia de ensayo a medida.
+\item \textbf{Antiparasitarios.} Entran también en fase II con independencia de la concentración prevista, salvo los antiprotozoarios.
+\item \textbf{Antibacterianos.} Mantienen el límite de acción y cambian la batería: la estrategia se concentra en niveles tróficos inferiores y los ensayos en peces no se exigen. Se ensayan dos cianobacterias, \textit{Anabaena flos-aquae} y \textit{Synechococcus leopoliensis}, el alga verde \textit{Raphidocelis subcapitata}, la inhibición de la respiración de lodos activos y \textit{Daphnia magna}.
+\end{itemize}
+
+\subsection*{2.3. Fase II: datos experimentales de destino y efectos}
+
+La fase II sustituye los supuestos por datos experimentales y calcula los cocientes de riesgo del apartado 1.2. Sus estudios siguen los métodos de la Organización de Cooperación y Desarrollo Económicos y se ordenan en dos niveles.
+
+El \textbf{nivel A} exige una batería básica, porque las propiedades fisicoquímicas condicionan el destino ambiental y la toxicidad de la sustancia.
+\begin{itemize}
+\item \textbf{Propiedades fisicoquímicas.} Solubilidad en agua, reparto octanol-agua y disociación en agua.
+\item \textbf{Destino ambiental.} Adsorción a suelos y lodos y biodegradabilidad inmediata.
+\item \textbf{Ecotoxicidad acuática.} Inhibición del crecimiento de algas, reproducción de \textit{Daphnia} y toxicidad en peces en las primeras etapas del desarrollo.
+\item \textbf{Depuradora.} Inhibición de la respiración de lodos activos.
+\item \textbf{Sedimento.} Uno o varios ensayos con organismos del sedimento.
+\end{itemize}
+
+Esa batería se exige aunque otros estudios muestren degradación en la depuradora, porque la disponibilidad de depuradoras varía en Europa y su eficacia de eliminación de medicamentos es muy desigual. El \textbf{nivel B} solo se aborda cuando el nivel A identifica riesgo, y entonces refina la concentración prevista y, si procede, amplía los estudios de efectos.
+
+Los compartimentos evaluados dependen de la vía de entrada. Agua superficial, sedimento y funcionamiento de la depuradora se evalúan siempre, porque se asume una exposición continua del medio acuático a través de los efluentes de las depuradoras. Suelo, aguas subterráneas y envenenamiento secundario, solo si se superan valores desencadenantes. El medio marino no se evalúa por separado: la evaluación en agua dulce se considera suficientemente conservadora por la dilución adicional en mar abierto.
+
+El coeficiente de reparto octanol-agua, expresado como logaritmo, mide la afinidad de la sustancia por las grasas frente al agua y anticipa su tendencia a acumularse en los organismos. Por eso dispara dos evaluaciones:
+\begin{itemize}
+\item \textbf{Envenenamiento secundario.} Con un logaritmo igual o superior a 3 se determina el factor de bioconcentración, y si este alcanza 100 L/kg se evalúa el envenenamiento secundario de los depredadores.
+\item \textbf{Propiedades intrínsecas.} Con un logaritmo superior a 4,5 se realiza la evaluación definitiva de sustancia persistente, bioacumulable y tóxica, tras el cribado que se aplica a toda sustancia activa.
+\end{itemize}
+El resultado de esta evaluación del peligro no influye en la evaluación del riesgo; sus consecuencias van a la información del medicamento.
+
+\subsection*{2.4. Consecuencias en la información del medicamento}
+
+Cuando no puede excluirse el riesgo, se adoptan disposiciones específicas para limitar el impacto: el solicitante propone y discute una estrategia de mitigación dirigida a minimizar la cantidad vertida al medio. Las medidas posibles son:
+\begin{itemize}
+\item la indicación del riesgo potencial en la información del producto;
+\item instrucciones de conservación y de eliminación del producto no utilizado;
+\item precauciones de uso que eviten el vertido al alcantarillado de formas como los parches.
+\end{itemize}
+
+Estas medidas deben incluirse en la ficha técnica y el prospecto. La misma información se incorpora cuando la sustancia se clasifica como persistente, bioacumulable y tóxica, aunque no haya riesgo calculado. Incluso sin riesgo significativo, la guía recomienda etiquetar adecuadamente los medicamentos que no requieren medidas especiales de eliminación: la ficha técnica remite la eliminación del producto no utilizado a la normativa local, y el prospecto pide no tirar los medicamentos por el desagüe ni a la basura y preguntar al farmacéutico cómo deshacerse de ellos.
+
+\section*{3. LOS MEDICAMENTOS VETERINARIOS}
+
+\textit{Fuentes --- Reglamento (UE) 2019/6, Reglamento Delegado (UE) 2021/805 sobre el expediente veterinario, directrices VICH GL6 y GL38 y la guía del Comité de Medicamentos de Uso Veterinario que las desarrolla en la Unión.}
+
+El régimen veterinario da al resultado un peso mayor. El Reglamento (UE) 2019/6 define la relación beneficio-riesgo incluyendo cualquier riesgo de efectos no deseados en el medio ambiente junto a los de calidad, seguridad y eficacia y a los de resistencias. De ahí que la autorización se deniegue cuando no se han abordado suficientemente los riesgos para el medio ambiente y cuando el principio activo es persistente, bioacumulable y tóxico y el medicamento se destina a animales productores de alimentos, salvo que se demuestre esencial frente a un peligro grave para la sanidad animal.
+
+\subsection*{3.1. Fase I según la directriz VICH GL6}
+
+La primera fase de la evaluación se realiza en todos los casos. Su árbol de decisión valora la exposición potencial a partir del uso previsto. En cada pregunta se indica adónde lleva cada respuesta.
+
+Los primeros filtros son comunes a todos los medicamentos. \textbf{Con cualquier sí, la evaluación termina en la fase I}; si no se cumple ninguno, el árbol se bifurca según el medio de cría.
+\begin{itemize}
+\item \textbf{Exención legal.} La normativa exime al medicamento de la evaluación.
+\item \textbf{Sustancia natural.} Su uso no altera la concentración ni la distribución de la sustancia en el medio; el supuesto alcanza a electrolitos, péptidos, proteínas, vitaminas y otros compuestos presentes de forma natural.
+\item \textbf{Animales no productores de alimentos.} La cría no es intensiva y el tratamiento suele ser individual.
+\item \textbf{Especie menor asimilada.} Criada en condiciones similares a una especie mayor que ya cuenta con evaluación, por la misma vía de administración y sin dosis total superior.
+\item \textbf{Número reducido de animales.} Tratamiento de un individuo o de unos pocos animales del rebaño, como la mamitis clínica, los anestésicos quirúrgicos o los oftálmicos.
+\item \textbf{Metabolización extensa.} El análisis de excretas muestra que ni el compuesto original ni ningún metabolito superan el cinco por ciento de la radiactividad excretada.
+\end{itemize}
+
+En la \textbf{rama acuática} las preguntas se encadenan así:
+\begin{enumerate}
+\item \textbf{¿Los residuos del tratamiento se eliminan sin llegar al medio?} Por ejemplo, por incineración. Con un sí, la evaluación termina. Con un no, pregunta 2.
+\item \textbf{¿Instalación confinada?} Lo es la que permite tratar el efluente y controlar el vertido, como tanques o estanques revestidos. Con un no, como en las jaulas flotantes, el medicamento no para en fase I y pasa a la fase II. Con un sí, pregunta 3.
+\item \textbf{¿Ectoparasiticida o endoparasiticida?} Con un sí, pasa a la fase II, porque su ecotoxicidad debe evaluarse con ensayos acuáticos en esa fase. Con un no, pregunta 4.
+\item \textbf{¿Concentración de introducción en el medio inferior a 1 $\mu$g/L?} Con un sí, para en la fase I. Con un no, se recalcula con las medidas de mitigación, como filtración, decantación o dilución: si el nuevo valor queda por debajo de 1 $\mu$g/L, para en la fase I, y si no, pasa a la fase II.
+\end{enumerate}
+
+En la \textbf{rama terrestre} el medicamento llega al suelo por dos caminos, según cómo se críen los animales tratados:
+\begin{itemize}
+\item \textbf{Pastoreo.} Los animales viven en el campo y excretan directamente en el medio: heces y orina caen sobre el pasto con el medicamento y sus metabolitos.
+\item \textbf{Cría intensiva.} Los animales están estabulados o en cebaderos; sus excretas se recogen como estiércol y purines, se almacenan y después se esparcen sobre terrenos agrícolas, de modo que el medicamento llega al suelo más tarde y diluido en el abono.
+\end{itemize}
+
+Sus preguntas se encadenan así:
+\begin{enumerate}
+\item \textbf{¿Los residuos del tratamiento se eliminan sin llegar al medio?} Por ejemplo, por incineración. Con un sí, la evaluación termina. Con un no, pregunta 2.
+\item \textbf{¿Animales en pastoreo?} Con un sí, pregunta 3. Con un no, que corresponde a la cría intensiva, pregunta 4.
+\item \textbf{¿Ectoparasiticida o endoparasiticida?} Con un sí, pasa a la fase II, porque son activos sobre organismos emparentados biológicamente con los invertebrados del pasto. Con un no, pregunta 4.
+\item \textbf{¿Concentración prevista en suelo inferior a 100 $\mu$g/kg?} Se calcula suponiendo entrada directa y distribución uniforme en los cinco centímetros superiores. Con un sí, para en la fase I. Con un no, se recalcula con las medidas de mitigación, como un periodo mínimo legal de almacenamiento del estiércol: si el nuevo valor queda por debajo de 100 $\mu$g/kg, para en la fase I, y si no, pasa a la fase II.
+\end{enumerate}
+
+\subsection*{3.2. Fase II según la directriz VICH GL38}
+
+La fase II se estructura en tres ramas: (i) acuicultura, (ii) animales terrestres de cría intensiva y (iii) animales en pastoreo, y en dos niveles. El nivel A emplea estudios más sencillos y baratos que producen una evaluación conservadora; el nivel B refina la evaluación cuando aquel predice un riesgo inaceptable. En el nivel A se asume excreción íntegra como compuesto original; si el cociente de riesgo alcanza la unidad, se refina la concentración prevista con los datos de excreción y se suman los metabolitos que representen el diez por ciento o más de la dosis administrada y no pertenezcan a rutas bioquímicas básicas.
+
+\subsection*{3.3. Medidas de mitigación del riesgo}
+
+Cuando el uso del medicamento supone un riesgo inaceptable para el medio, el solicitante debe proponer medidas de mitigación que lo reduzcan a un nivel aceptable. La mitigación puede limitar el riesgo a un nivel aceptable o incluso eliminarlo, y su eficacia se respalda, cuando procede, con datos del expediente. Todas las medidas actúan sobre la exposición, y pueden ser de tres tipos:
+\begin{itemize}
+\item \textbf{Restricción del uso.} Retirar una indicación o una especie de destino de la autorización; a veces basta para que no hagan falta más ensayos.
+\item \textbf{Prácticas de manejo.} Reducen la concentración que llega al medio, como la filtración, la decantación o la dilución del efluente en acuicultura, o un periodo mínimo legal de almacenamiento del estiércol durante el cual el medicamento se degrada.
+\item \textbf{Advertencias en la ficha técnica.} Por ejemplo, impedir que el producto llegue a las aguas superficiales, no dejar que los animales tratados naden en cursos de agua hasta horas o días después de la administración, o no tratar a los animales en el mismo pasto cada temporada para proteger a los escarabajos peloteros.
+\end{itemize}
+
+Para que una medida se acepte, debe cumplir cuatro criterios acumulativos:
+\begin{enumerate}
+\item \textbf{Reducir la exposición.} Mitigar la exposición del medicamento al medio ambiente.
+\item \textbf{Ser aplicable en la explotación.} Ser coherente con la práctica agrícola, porque una medida que el ganadero no puede seguir no protege el medio.
+\item \textbf{Ser legal.} Ajustarse a la legislación de la Unión y de los Estados miembros.
+\item \textbf{Ser demostrable.} Debe poder demostrarse su efecto reevaluando la exposición con la medida incluida: se repite el cálculo de la concentración prevista aplicando la medida y se comprueba que el cociente de riesgo queda por debajo de 1.
+\end{enumerate}
+
+Si la medida no cumple estos criterios, la conclusión es que existe un riesgo grave para el medio, que se pondera frente a los aspectos favorables de la autorización. En el régimen veterinario esa ponderación es la relación beneficio-riesgo, que incluye los efectos no deseados en el medio ambiente.
+
+\subsection*{3.4. Situación en el expediente y casos especiales}
+
+La evaluación va en la parte 3 del expediente veterinario, documentación relativa a la seguridad (pruebas de seguridad y de residuos), como último apartado de las pruebas de seguridad y antes de las de residuos. Su número depende del tipo de medicamento, conforme al anexo II del Reglamento (UE) 2019/6 en la redacción del Reglamento Delegado (UE) 2021/805:
+\begin{itemize}
+\item \textbf{No biológicos.} Apartado II.3A6.
+\item \textbf{Biológicos no inmunológicos.} Apartado IIIa.3A6, dividido en medicamentos que no contienen y que contienen organismos modificados genéticamente.
+\item \textbf{Inmunológicos.} Apartado IIIb.3D.
+\end{itemize}
+
+Tres casos especiales completan el cuadro:
+\begin{itemize}
+\item \textbf{Organismos modificados genéticamente.} El expediente incluye un documento separado con la evaluación del riesgo medioambiental, conforme a la \textbf{Directiva 2001/18/CE, sobre la liberación intencional en el medio ambiente de organismos modificados genéticamente}.
+\item \textbf{Genéricos veterinarios.} Por regla general, el genérico que demuestra la bioequivalencia con el medicamento de referencia no tiene que presentar la documentación sobre seguridad y eficacia, y la evaluación medioambiental forma parte de la de seguridad. La excepción depende de la antigüedad de la referencia: la autoridad competente o la Agencia pueden exigir al solicitante datos de seguridad relativos a los riesgos para el medio ambiente cuando la autorización del medicamento de referencia se concedió antes del 1 de octubre de 2005.
+\item \textbf{Genéricos de uso humano.} El régimen parte de la regla contraria: el genérico presenta la evaluación cualquiera que sea la base legal, aunque no repite los estudios cuando justifica que las conclusiones de una evaluación ya aceptada siguen siendo aplicables a su producto (apartado 2.2).
+\end{itemize}
+
+\section*{4. EL PLAN ESTRATÉGICO DE LA UNIÓN EUROPEA}
+
+\textit{Fuentes --- Comunicación de la Comisión <<Enfoque estratégico de la Unión Europea en materia de productos farmacéuticos en el medio ambiente>> y Directiva 2008/105/CE relativa a las normas de calidad ambiental en el ámbito de la política de aguas.}
+
+La comunicación de la Comisión conocida como Plan Estratégico de medicamentos en el medio ambiente cumple el mandato de la \textbf{Directiva 2008/105/CE, relativa a las normas de calidad ambiental en el ámbito de la política de aguas}, que encargó proponer un enfoque estratégico sobre la contaminación del agua por sustancias farmacéuticas. Alcanza a los medicamentos de uso humano y a los veterinarios.
+
+El documento identifica las vías de entrada al medio.
+\begin{itemize}
+\item \textbf{Vías principales.} Vertido de efluentes de instalaciones de tratamiento de aguas residuales urbanas, esparcimiento de estiércol y acuicultura, donde el medicamento suele dispensarse con el pienso.
+\item \textbf{Vías secundarias.} Efluentes de fábricas, sobre todo situadas fuera de la Unión, esparcimiento de lodos de aguas residuales, ganado herbívoro, tratamientos para mascotas y eliminación inadecuada en vertederos.
+\end{itemize}
+
+Los efectos documentados sirven de ejemplo: feminización de peces macho por el principal ingrediente de la píldora anticonceptiva, cambios de comportamiento por antidepresivos, efecto letal del diclofenaco en los buitres que ingieren canales de ganado tratado, y declive de los escarabajos peloteros asociado a la ivermectina.
+
+Cuatro objetivos vertebran el enfoque: identificar las medidas frente a los riesgos de los residuos y contribuir a la lucha contra la resistencia a los antimicrobianos, fomentar la innovación y la economía circular en el reciclado del agua, los lodos y el estiércol, colmar las lagunas de conocimientos, y garantizar que las medidas no comprometan el acceso a tratamientos seguros y eficaces.
+
+Sobre esos objetivos, la comunicación establece seis ámbitos de actuación:
+\begin{enumerate}
+\item concienciación y uso prudente de los productos farmacéuticos;
+\item desarrollo de medicamentos intrínsecamente menos perjudiciales y procesos de fabricación más limpios;
+\item mejora de la evaluación de los riesgos para el medio ambiente y de su revisión;
+\item reducción de la cantidad de residuos y mejora de su gestión;
+\item ampliación del seguimiento del medio ambiente;
+\item cobertura de otras lagunas de conocimientos.
+\end{enumerate}
+
+El reparto del esfuerzo explica el diseño: las medidas no deben consistir únicamente en controles en la parte final de los procesos, sino abordar también las fuentes en que se originan las emisiones. Tres actuaciones concretas lo ilustran.
+\begin{itemize}
+\item \textbf{Reducción en origen.} Optimizar el tamaño de los envases para dispensar cantidades acordes con las necesidades y ampliar, dentro de unos límites seguros, las fechas de caducidad, de modo que se desechen menos medicamentos en buenas condiciones.
+\item \textbf{Vigilancia del agua.} Analizar productos farmacéuticos concretos y grupos con efectos similares en apoyo de la revisión periódica de la lista de sustancias de riesgo a escala de la Unión, y desarrollar con los Estados miembros normas de calidad medioambiental.
+\item \textbf{Recogida de no utilizados.} Evaluar los sistemas existentes y mejorar su disponibilidad, su funcionamiento y la conciencia ciudadana sobre su uso.
+\end{itemize}
+
+El encaje normativo tiene una particularidad: los productos farmacéuticos, en cuanto productos, están exentos de la mayoría de las disposiciones de la legislación general de la Unión sobre sustancias químicas, aunque no de las relativas a restricciones.
+
+\section*{5. LAS RESISTENCIAS A LOS ANTIMICROBIANOS EN EL MEDIO AMBIENTE}
+
+\textit{Fuentes --- Recomendación del Consejo sobre la intensificación de las acciones de la UE para combatir la resistencia a los antimicrobianos desde una perspectiva <<Una sola salud>>, Directiva (UE) 2024/3019 sobre el tratamiento de las aguas residuales urbanas y Plan Nacional frente a la Resistencia a los Antibióticos.}
+
+La resistencia a los antimicrobianos se gobierna por el concepto de \textbf{una sola salud}, que abarca la salud humana, la animal, la fitosanidad y el medio ambiente y la convierte en una amenaza para la salud transfronteriza con múltiples facetas que ningún sector ni ningún país afronta por separado. La dimensión ambiental ha recibido menos atención, aunque la evidencia disponible muestra que el medio natural puede ser un reservorio importante y el motor de la resistencia.
+
+Tres mecanismos la explican.
+\begin{itemize}
+\item \textbf{Depuradoras como puerta de entrada.} Las plantas de tratamiento de aguas residuales son un posible punto de entrada de genes de resistencia y de organismos resistentes en el medio ambiente.
+\item \textbf{Lodos y estiércol.} Su aplicación como fertilizantes en suelo agrícola propaga bacterias y genes de resistencia y contamina así la cadena alimentaria, lo que aconseja prácticas prudentes de gestión del estiércol.
+\item \textbf{Emisiones de fabricación.} Las emisiones procedentes de determinadas fábricas de antimicrobianos situadas en terceros países, algunas de las cuales suministran productos para su consumo en la Unión, podrían estar contribuyendo al desarrollo y la propagación de la resistencia a los antimicrobianos a escala mundial.
+\end{itemize}
+
+La respuesta europea tiene dos planos. En vigilancia, la Recomendación del Consejo pide desarrollar sistemas integrados de vigilancia que abarquen la salud humana, la salud animal, la fitosanidad, los alimentos, las aguas residuales y el medio ambiente, y amplía la cooperación institucional a la Agencia Europea de Medio Ambiente. En tratamiento, la \textbf{Directiva (UE) 2024/3019, sobre el tratamiento de las aguas residuales urbanas} introduce el \textbf{tratamiento cuaternario}, definido como el que reduce un amplio abanico de microcontaminantes, y lo financia con la \textbf{responsabilidad ampliada del productor}: quienes introducen en el mercado medicamentos de uso humano y cosméticos cubrirán al menos el 80~\% de los costes totales, con exención si la cantidad de sustancias es inferior a una tonelada anual o si son rápidamente biodegradables.
+
+En España, el \textbf{Plan Nacional frente a la Resistencia a los Antibióticos} incorpora el medio ambiente como ámbito propio, con una línea de vigilancia ambiental cuyo objetivo es ampliar el piloto de vigilancia de residuos de antibióticos y resistencias. Sus trabajos se han centrado en identificar los puntos de emisión de determinantes de resistencia y en analizar los residuos de antibióticos en estaciones depuradoras y aguas superficiales.
+
+\section*{CONCLUSIÓN}
+
+La evaluación del riesgo medioambiental comparte método en las dos vertientes y se separa en la consecuencia: informa la ficha técnica en uso humano y entra en la decisión de autorizar en veterinaria. Las políticas de aguas y de resistencia a los antimicrobianos completan lo que la evaluación producto a producto no alcanza.
+
+\section*{ANEXO. LOS DOS REGÍMENES FRENTE A FRENTE}
+
+\textit{Fuentes --- las mismas de los apartados 2 y 3.}
+
+\begin{itemize}
+\item \textbf{Norma habilitante.} Directiva 2001/83/CE en uso humano; Reglamento (UE) 2019/6 y Reglamento Delegado (UE) 2021/805 en veterinaria.
+\item \textbf{Guía de referencia.} Guía del Comité de Medicamentos de Uso Humano, en vigor desde septiembre de 2024, frente a las directrices VICH GL6 y GL38 con su desarrollo europeo.
+\item \textbf{Ubicación en el expediente.} Módulo 1.6 de la solicitud humana; parte 3 del expediente veterinario, apartado II.3A6, IIIa.3A6 o IIIb.3D según el tipo de medicamento, con documento separado si hay organismos modificados genéticamente.
+\item \textbf{Compartimento de la fase I.} Agua superficial, con límite de acción de 0,01 $\mu$g/L, frente al doble umbral veterinario de 1 $\mu$g/L en la rama acuática y 100 $\mu$g/kg de suelo en la terrestre.
+\item \textbf{Consecuencia del resultado.} Información del medicamento y medidas de mitigación en uso humano, sin que el resultado sea criterio de denegación; elemento de la relación beneficio-riesgo en veterinaria.
+\item \textbf{Motivo tasado de denegación.} Principio activo persistente, bioacumulable y tóxico destinado a animales productores de alimentos, salvo carácter esencial frente a un peligro grave para la sanidad animal.
+\end{itemize}
+
+Un ejemplo aclara la diferencia práctica. Un antibacteriano de uso humano cuya concentración prevista supere el límite de acción entra en fase II con la batería a medida ---cianobacterias, alga verde, lodos activos e invertebrado--- y, si el cociente de riesgo alcanza la unidad, el resultado se traslada a la ficha técnica y al prospecto sin impedir la autorización. El mismo principio activo en un medicamento veterinario destinado a ganado en pastoreo recorre el árbol de la fase I por la rama terrestre y, si además cumpliera los criterios de sustancia persistente, bioacumulable y tóxica, la autorización quedaría cerrada por un motivo tasado de denegación.
+
+\end{multicols}
+
+\end{document}

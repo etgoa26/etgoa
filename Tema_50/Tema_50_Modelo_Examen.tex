@@ -1,0 +1,773 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black,
+  fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt,
+  leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt,
+  before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 50}}
+\rhead{\small Última revisión: 17/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 50}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Estudios de estabilidad de sustancias activas y medicamentos de uso humano}}\\
+    {\normalsize \textit{y veterinarios. Tipos. Diseño de protocolos. Estudios con muestreo reducido.}}\\
+    {\normalsize \textit{Análisis estadístico de resultados. Normativa de referencia.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{1. CONCEPTO, OBJETIVO Y MARCO NORMATIVO}
+
+La \textbf{estabilidad} es la capacidad de una sustancia activa o de un medicamento para mantener sus propiedades químicas, físicas, microbiológicas y biofarmacéuticas dentro de los límites especificados durante todo su período de conservación. Los \textbf{estudios de estabilidad} estudian cómo evoluciona esa calidad con el tiempo bajo la influencia de tres factores ambientales —\textbf{temperatura, humedad y luz}— y persiguen un objetivo doble: para la sustancia activa, fijar su \textbf{período de revalidación} (re-test), el plazo tras el cual debe reanalizarse antes de usarla; para el medicamento terminado, fijar su \textbf{período de validez} (shelf life), las condiciones de conservación y el envasado que figurarán en el etiquetado. Son exigibles en uso humano y veterinario. Su documentación se integra en el \textbf{Módulo 3} del expediente en formato Documento Técnico Común (CTD, Common Technical Document), secciones \textbf{3.2.S.7} para la sustancia activa y \textbf{3.2.P.8} para el producto terminado.
+
+\textbf{Marco normativo.} La \textbf{obligación jurídica} de demostrar la estabilidad y de fijar con ella el período de validez nace de la \textbf{legislación de medicamentos}, no de las guías técnicas. Para uso humano, el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS, Real Decreto Legislativo 1/2015) lo impone en sus \textbf{garantías de calidad}: exige controlar la calidad del producto final \textit{incluido su envasado y conservación} y mantener esos controles mientras dure la comercialización. El expediente lo concreta la \textbf{Directiva 2001/83/CE}, por la que se establece un código comunitario sobre medicamentos para uso humano, y su transposición, el \textbf{Real Decreto 1345/2007}, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente: ambos lo sitúan en el Módulo 3 (su Anexo I). Para uso veterinario, el \textbf{Reglamento (UE) 2019/6}, sobre medicamentos veterinarios y por el que se deroga la Directiva 2001/82/CE, exige el estudio de estabilidad en la Parte 2 (calidad) de su expediente —apartado \textbf{II.2F}, con \textbf{II.2F1} para la sustancia activa y \textbf{II.2F2} para el producto terminado, equivalente veterinario del 3.2.S.7/3.2.P.8 humano—. Y tras la comercialización, las \textbf{normas de correcta fabricación} (NCF) —en España, el \textbf{Real Decreto 824/2010}, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación— obligan a un programa de \textbf{estabilidad en curso} (EudraLex Vol. 4, Parte I, Cap. 6).
+
+Sobre esa base vinculante, el \textbf{cómo} técnico se rige por \textbf{soft law armonizado}, reconocido por la Agencia Europea de Medicamentos (EMA) y su Comité de Medicamentos de Uso Veterinario (CVMP). La guía matriz de uso humano —del Consejo Internacional para la Armonización (ICH, International Council for Harmonisation)— es \textbf{ICH Q1A(R2)}, sobre estabilidad de nuevas sustancias activas y medicamentos. Para uso veterinario, la \textbf{Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de los Medicamentos Veterinarios} (VICH) replica el esquema guía a guía:
+
+\begin{itemize}
+    \item \textbf{Q1B} fotoestabilidad --- espejo veterinario \textbf{GL5}.
+    \item \textbf{Q1C} nuevas formas farmacéuticas --- \textbf{GL4}.
+    \item \textbf{Q1D} diseños reducidos --- \textbf{GL45}.
+    \item \textbf{Q1E} evaluación de los datos --- \textbf{GL51}.
+    \item \textbf{Q5C} biológicos y biotecnológicos --- \textbf{GL17}.
+    \item (matriz \textbf{Q1A(R2)} --- \textbf{GL3(R)}.)
+\end{itemize}
+
+\textbf{Zonas climáticas.} Las condiciones de ensayo reproducen el clima de destino. El mundo se divide en cuatro zonas; las europeas de referencia son la \textbf{I} (templado) y la \textbf{II} (subtropical/mediterránea), y la condición general de largo plazo, \textbf{25\,°C/60\,\% HR}, cubre la zona II. Cuanto más cálido y húmedo el destino, más exigente el ensayo.
+
+\section*{2. TIPOS DE ESTUDIOS DE ESTABILIDAD}
+
+\subsection*{2.1. Según su finalidad}
+
+El momento del ciclo de vida separa dos bloques. Los cuatro primeros son \textbf{estudios del expediente de registro}; los dos últimos vigilan el producto ya autorizado. Dentro del expediente, \textbf{estudios formales} nombra en la guía solo tres —largo plazo, acelerada e intermedia—, los que establecen o confirman el plazo. Los demás aportan información que el plazo necesita, sin fijarlo.
+
+\textit{Antes de la autorización.}
+
+\textbf{Estudios de degradación forzada o de estrés.} Someten un único lote a condiciones drásticas: \textbf{temperaturas crecientes en incrementos de 10\,°C por encima de la acelerada} —50\,°C, 60\,°C y sucesivas—, \textbf{humedad del 75\,\% HR o superior}, oxidación, fotólisis e hidrólisis en un amplio rango de pH. La guía da el criterio, \textbf{no valores tasados}: el ensayo \textbf{depende de cada sustancia activa} y de la forma farmacéutica. El estrés identifica las \textbf{vías de degradación} y valida el \textbf{método analítico indicador de estabilidad}, el capaz de distinguir el principio activo de sus degradantes.
+
+\textbf{Estudios formales.} Fijan el período solicitado en el expediente, sobre \textbf{lotes primarios} y en tres condiciones con papeles distintos:
+
+\begin{itemize}
+    \item \textbf{Largo plazo.} Confirma la vida útil y las condiciones de conservación.
+    \item \textbf{Acelerada.} Predice el comportamiento a largo plazo con condiciones exageradas y evalúa las excursiones cortas del transporte. No siempre anticipa los cambios físicos.
+    \item \textbf{Intermedia.} Solo entra en juego si la acelerada presenta cambio significativo.
+\end{itemize}
+
+\textbf{Estudios de fotoestabilidad (ICH Q1B).} Se realizan sobre al menos un lote primario. Evalúan la sensibilidad a la luz en dos fases: primero pruebas \textit{forzadas} y después un \textit{estudio confirmatorio} con enfoque secuencial (producto expuesto, luego en envase primario y, si procede, en secundario). El confirmatorio expone la muestra hasta alcanzar una iluminación global \textbf{no inferior a 1,2 millones de lux·hora} y una energía ultravioleta cercana \textbf{no inferior a 200 W·h/m²}. La guía admite dos montajes de iluminación:
+
+\begin{itemize}
+    \item \textbf{Opción 1:} una \textbf{única lámpara que simula la luz diurna} (norma D65, luz solar exterior; o ID65, su variante filtrada a través de una ventana).
+    \item \textbf{Opción 2:} \textbf{dos lámparas}, una fluorescente blanca fría y otra de ultravioleta cercano (320--400 nm).
+\end{itemize}
+
+\textbf{Estabilidad durante el uso (in-use).} Fija el plazo durante el cual el producto conserva su especificación una vez abierto o preparado, y se declara en el etiquetado cuando la estabilidad se reduce. Lo fijan dos estudios, comunes a estériles y no estériles, según cómo se use el producto:
+
+\begin{itemize}
+    \item \textbf{Multidosis tras la primera apertura.} Es un estudio propio, fuera de los formales, que simula el uso real con extracciones repetidas a intervalos comparables a los de la práctica. Se hace sobre al menos \textbf{2 lotes} de tamaño piloto como mínimo, uno próximo al final de su validez o, si no se dispone de él, uno ensayado en el último punto del estudio de estabilidad presentado. El expediente aporta esos datos o justifica por qué no se fija el plazo. Sigue los atributos físicos, químicos y microbiológicos que pueden cambiar durante el uso, con recuento de microorganismos viables en los no estériles y esterilidad en los estériles, además del contenido de conservante.
+    \item \textbf{Reconstituido o diluido.} Forma parte de los estudios formales. El producto preparado se ensaya durante el periodo de uso propuesto sobre los \textbf{lotes primarios}, en el punto inicial y en el final, y a los 12 meses o en el último punto disponible si al registro no hay datos de toda la validez. No se repite en los lotes de compromiso.
+\end{itemize}
+
+Los dos cubren el \textbf{producto envejecido} por vías distintas: el multidosis elige un lote cercano al final de su validez, y el reconstituido se ensaya en el último punto del estudio formal. La guía del reconstituido remite a los lotes primarios del estudio formal, sin cifra propia de lotes. En el expediente, las conclusiones sobre las condiciones y el periodo de validez en uso van en el resumen de estabilidad del producto terminado (3.2.P.8.1), y la compatibilidad con los diluyentes de reconstitución, en el desarrollo farmacéutico (3.2.P.2.6).
+
+En los \textbf{no estériles}, el plazo en uso, también el microbiológico, es el que demuestra ese estudio. En los \textbf{estériles} el estudio es el mismo, y la nota de la Agencia Europea de Medicamentos sobre el periodo de validez máximo tras la apertura o la reconstitución fija además un \textbf{plazo microbiológico máximo}, que acota el del estudio sea cual sea su resultado y depende de que el producto lleve conservante. La ficha técnica declara por separado el plazo de estabilidad química y física demostrada y el microbiológico, y el producto se usa dentro del más corto:
+
+\begin{itemize}
+    \item \textbf{Sin conservante.} Uso inmediato, salvo que el modo de preparación excluya la contaminación. Si no se usa enseguida, la conservación es responsabilidad del usuario y, en perfusión o inyección, normalmente no supera 24 horas a 2--8\,°C, salvo preparación en condiciones asépticas controladas y validadas. Solo en esa preparación aséptica validada llega a aprovecharse entero el plazo químico y físico.
+    \item \textbf{Con conservante o no acuoso.} El solicitante justifica con los datos de su producto un plazo máximo tras la primera apertura, normalmente no más de 28 días.
+\end{itemize}
+
+La guía veterinaria del CVMP, que excluye los inmunológicos, fija los mismos topes y añade:
+
+\begin{itemize}
+    \item \textbf{Lote envejecido.} Si no hay cambio significativo a los 6 meses en largo plazo y acelerada, sus datos pueden aportarse tras la autorización.
+    \item \textbf{Patrón de uso.} El ensayo imita el uso real, desde vaciar gran parte del envase al inicio en un tratamiento estacional de rebaño hasta extracciones diarias en una clínica de animales de compañía.
+\end{itemize}
+
+\textit{Después de la autorización.}
+
+\textbf{Lotes de compromiso (commitment batches).} Cuando el largo plazo de los lotes primarios no cubre el plazo concedido, el solicitante se compromete a continuarlo tras la autorización sobre \textbf{lotes de producción}, con el mismo protocolo, hasta establecerlo en firme.
+
+\textbf{Estabilidad en curso (on-going).} Tras la comercialización, las normas de correcta fabricación obligan a un programa que \textbf{confirma que el período de validez (o de revalidación) se mantiene} durante toda la vida comercial. Incluye \textbf{al menos un lote al año} por dosis y tipo de envase, tanto del producto terminado (EudraLex Vol. 4, Parte I, Cap. 6) como de la sustancia activa (Parte II, §11.5). Las \textbf{muestras de referencia y de retención} (Anexo 19) son soporte documental del lote, no material de ensayo.
+
+\subsection*{2.2. Según la condición de almacenamiento}
+
+\begin{itemize}
+    \item \textbf{Largo plazo.} 25\,°C ± 2\,°C / 60\,\% HR ± 5\,\% HR, o alternativamente 30\,°C ± 2\,°C / 65\,\% HR ± 5\,\% HR, durante un mínimo de 12 meses.
+    \item \textbf{Acelerada.} 40\,°C ± 2\,°C / 75\,\% HR ± 5\,\% HR, 6 meses.
+    \item \textbf{Intermedia.} 30\,°C ± 2\,°C / 65\,\% HR ± 5\,\% HR; se diseña a 12 meses, aunque al registro bastan 6 meses de datos. Solo se exige si aparece cambio significativo en la acelerada \textbf{y} el largo plazo se hizo a 25/60. \textbf{Si el largo plazo se realiza a 30/65, la intermedia ya no procede}, porque esa condición es de por sí más exigente.
+\end{itemize}
+
+Casos especiales:
+
+\begin{itemize}
+    \item \textit{Nevera:} largo plazo \textbf{5\,°C ± 3\,°C}, con 12 meses de datos al registro, y acelerada 25\,°C/60\,\% HR, con 6 meses.
+    \item \textit{Congelador:} \textbf{-20\,°C ± 5\,°C}, con 12 meses de datos al registro y \textbf{sin} condición acelerada (se evalúa el efecto térmico sobre un lote a temperatura superior).
+    \item \textit{Envases semipermeables} (productos acuosos): añaden el control de la \textbf{pérdida de agua} y se ensayan a humedad baja —largo plazo 25\,°C/40\,\% HR (o 30\,°C/35\,\%), con 12 meses, y acelerada 40\,°C/$\leq$25\,\% HR, con 6 meses—. La intermedia, 30\,°C/65\,\% HR con 6 meses, solo procede con largo plazo a 25/40 y un cambio significativo en la acelerada distinto de la pérdida de agua.
+    \item \textit{Biológicos y biotecnológicos:} ICH Q5C basa la vida útil en \textbf{datos en tiempo real}, dada su fragilidad.
+    \item \textit{Veterinario:} VICH GL3(R) fija las mismas condiciones. En el medicamento rebaja a \textbf{6 meses} los datos de largo plazo exigidos al registro, también en nevera y congelador; la sustancia activa mantiene 12 meses.
+\end{itemize}
+
+\section*{3. DISEÑO DE PROTOCOLOS}
+
+\subsection*{3.1. Selección de lotes}
+
+\begin{defbox}[Def. --- Lote primario]
+\textbf{Lote primario} es el lote de sustancia activa o de medicamento empleado en un estudio formal de estabilidad cuyos datos se presentan en la solicitud de registro para fijar el período de revalidación o de validez. Puede ser un lote de producción.
+\end{defbox}
+
+\begin{defbox}[Def. --- Lote a escala piloto]
+\textbf{Lote a escala piloto} es el lote de sustancia activa o de medicamento fabricado con un procedimiento plenamente representativo del que se aplicará a escala de producción, que lo simula. En las formas orales sólidas es, en general, como mínimo una décima parte de la escala de producción o 100.000 comprimidos o cápsulas, la cifra que sea mayor.
+\end{defbox}
+
+El lote primario se define por su \textbf{función} y el piloto, por su \textbf{escala}, de modo que un lote primario puede ser piloto o de producción. El \textbf{lote de producción} es el fabricado a escala de producción, con los equipos de producción y en la instalación especificados en la solicitud.
+
+Para la \textbf{sustancia activa} se requieren al menos \textbf{tres lotes primarios}. La \textbf{escala} es de planta piloto como mínimo, con la misma vía de síntesis que la producción y un procedimiento que simule el proceso final. Para el \textbf{producto terminado}, tres lotes con la misma formulación y el mismo sistema de envase-cierre que se comercializarán, fabricados con un proceso que simule el de producción; al menos dos a escala piloto y el tercero menor si se justifica. Cada dosis y cada tamaño de envase se estudian, salvo que se aplique un diseño reducido. En veterinario rigen los mismos requisitos (VICH GL3(R)), que admiten además, con justificación, un envase menor que simule el comercial.
+
+\textbf{Sustancias activas conocidas.} La directriz de la EMA sobre ensayos de estabilidad de sustancias activas conocidas y de sus productos terminados amplía la ICH Q1A(R2) a estas sustancias, químicas o de plantas medicinales, y excluye radiofármacos y biológicos.
+
+\begin{defbox}[Def. --- Sustancia activa conocida y sustancia estable]
+\textbf{Sustancia activa conocida} es la autorizada previamente en un medicamento de la Unión Europea. Se considera \textbf{estable} si cumple sus especificaciones tras al menos 2 años a 25/60 o 30/65 y al menos 6 meses a 40/75.
+\end{defbox}
+
+La directriz fija mínimos propios para la sustancia activa y para el producto terminado:
+
+\begin{itemize}
+    \item \textbf{Sustancia activa.} Dos lotes a escala de producción o tres a escala piloto, por la misma vía de síntesis, con 6 meses de largo plazo y de acelerada al presentar la solicitud. Si una monografía de farmacopea controla sus productos de degradación sin fijar período de revalidación, basta declarar que la sustancia la cumple inmediatamente antes de fabricar el medicamento, sin estudio de estabilidad.
+    \item \textbf{Producto terminado.} En formas convencionales con sustancia activa estable bastan dos lotes piloto y 6 meses de largo plazo. En formas críticas o con sustancia inestable se exigen tres lotes primarios, dos al menos a escala piloto, y 12 meses de largo plazo.
+\end{itemize}
+
+\subsection*{3.2. Parámetros y cambio significativo}
+
+\textbf{Qué es una especificación.} Es la lista de \textbf{ensayos}, con su método y su \textbf{criterio de aceptación}, que el producto debe cumplir para considerarse apto. La propone y justifica el fabricante y la aprueba la autoridad. Cada ensayo mide un \textbf{atributo} de calidad, como la valoración, el pH o la disolución. El medicamento tiene dos:
+
+\begin{itemize}
+    \item \textbf{De liberación.} Es la que el lote debe cumplir en el momento de su liberación. Puede ser más estricta, por ejemplo en valoración y productos de degradación, y en la Unión Europea se presenta separada cuando difiere.
+    \item \textbf{De período de validez.} Es la que debe cumplir durante todo su período de validez. Es la referencia de \textbf{cada punto} del estudio, desde el inicial hasta el último. Las Advertencias generales de la Farmacopea recogen la misma regla, y exigen que el medicamento cumpla su monografía durante todo su período de validez.
+\end{itemize}
+
+La doble especificación solo existe en el medicamento. La sustancia activa cumple la suya durante su \textbf{período de revalidación}.
+
+\textbf{De dónde salen los ensayos.} La monografía general \textbf{Preparaciones farmacéuticas} de la Real Farmacopea Española exige un \textbf{programa de ensayos de estabilidad} para todo medicamento autorizado, con métodos \textbf{indicadores de estabilidad}, capaces de cuantificar los productos de degradación y los cambios físicos relevantes. Para los ensayos pertinentes remite a la monografía de cada forma farmacéutica, y la ICH Q6A, sobre especificaciones de nuevas sustancias activas y nuevos medicamentos, propone los propios de cada forma.
+
+\textbf{Qué ensayos entran en el estudio formal.} El protocolo del estudio formal de estabilidad, que se aplica a los lotes primarios y después a los de compromiso, toma de la especificación de período de validez los ensayos que miden atributos \textbf{susceptibles de cambiar} durante la conservación y capaces de influir en la calidad, la seguridad o la eficacia. Pueden ser físicos, químicos, biológicos o microbiológicos, y en el medicamento incluyen el \textbf{contenido de conservante} y los \textbf{ensayos de funcionalidad}. Un ensayo cuyo resultado no puede variar con el tiempo, como la identificación, se hace solo en la liberación.
+
+La guía de estabilidad de la Organización Mundial de la Salud (OMS) da ejemplos orientativos por forma farmacéutica, recogidos en el anexo I, que la ICH y la EMA no concretan. La misma guía precisa que no todo ensayo se hace en cada punto del calendario, y los tres últimos grupos lo ilustran:
+
+\begin{itemize}
+    \item \textbf{Base común.} En todo medicamento, aspecto, valoración y productos de degradación, más el contenido de conservante y de antioxidante si los lleva.
+    \item \textbf{Propios de la forma.} Algunos ejemplos:
+    \begin{itemize}
+        \item comprimidos y cápsulas: disolución y disgregación;
+        \item soluciones orales: pH, claridad y precipitados;
+        \item parenterales: color, claridad, partículas y pH.
+    \end{itemize}
+    \item \textbf{Estériles.} \textbf{Esterilidad} al menos al inicio y al final del estudio, sustituible por un ensayo validado de integridad del sistema de envase-cierre.
+    \item \textbf{Conservante antimicrobiano.} La Farmacopea pide investigar la eficacia del conservante en el envase final a lo largo del período de validez, con criterios más exigentes para parenterales y oftálmicas que para orales, y su ensayo no está pensado para el control rutinario. La ICH Q1A(R2) la verifica en un solo lote primario al final del período de validez propuesto, además del contenido de conservante. Si el criterio de contenido difiere entre liberación y período de validez, se justifica con una correlación validada entre contenido y eficacia; en veterinario, VICH GL3(R) pide un lote de desarrollo preparado con el mínimo de conservante permitido. La OMS pide controlar la calidad microbiológica de todo multidosis, con ensayos de eficacia al menos al inicio y al final del período de validez.
+    \item \textbf{Solo en la liberación.} Pirógenos y endotoxinas pueden ensayarse únicamente en el punto inicial, sin repetirse en los siguientes. El antioxidante de la base común admite el mismo trato cuando los datos de desarrollo y de estabilidad justifican prescindir de su control durante el período de validez.
+\end{itemize}
+
+\textbf{Aptitud para la recta.} Cuando se recurre al análisis estadístico, el período de validez se estima ajustando a los datos de largo plazo una \textbf{recta de regresión} frente al tiempo, y cada atributo se presta a ello en distinto grado:
+
+\begin{itemize}
+    \item \textbf{Cuantitativos químicos.} Valoración, productos de degradación y contenido de conservante. Se les supone cinética de orden cero durante el largo plazo, así que admiten la regresión lineal y el test de agrupación de lotes.
+    \item \textbf{Otros cuantitativos.} El pH y la disolución dan cifra, aunque con cinética desconocida. Admiten la misma recta cuando procede.
+    \item \textbf{Cualitativos y microbiológicos.} El aspecto, el color o los atributos microbiológicos no admiten este análisis estadístico. Se evalúan sin regresión, y extrapolar más allá de los datos observados exige datos de apoyo relevantes.
+\end{itemize}
+
+\textbf{Contra qué se compara.} Cada condición tiene su referencia:
+
+\begin{itemize}
+    \item \textbf{Largo plazo.} Los resultados de los tres lotes primarios se comparan con los criterios de la \textbf{especificación de período de validez}. De ellos se deduce un período de validez único, aplicable a \textbf{todos los lotes futuros} fabricados y envasados en condiciones similares.
+    \item \textbf{Acelerada e intermedia.} Se evalúan además frente a los criterios de \textbf{cambio significativo}, que deciden si hace falta la intermedia y cuánto puede extrapolarse.
+\end{itemize}
+
+\textbf{Cambio significativo.} Su definición depende del objeto:
+
+\begin{itemize}
+    \item \textit{Sustancia activa:} hay cambio significativo cuando incumple su \textbf{especificación}.
+    \item \textit{Producto terminado:} lista propia, en la que basta \textbf{uno} de estos supuestos generales:
+    \begin{itemize}
+        \item variación del \textbf{5\,\%} en la valoración respecto al valor inicial, o fallo de potencia por método biológico o inmunológico;
+        \item un \textbf{producto de degradación} por encima de su criterio de aceptación;
+        \item fallo de \textbf{apariencia}, propiedades físicas o funcionalidad;
+        \item según la forma farmacéutica, \textbf{pH} fuera de su criterio;
+        \item según la forma farmacéutica, fallo de la \textbf{disolución} en \textbf{12 unidades}.
+    \end{itemize}
+\end{itemize}
+
+La variación del 5\,\% en la valoración puede darse con el lote aún dentro de especificación, porque se mide sobre el valor inicial; los demás supuestos ya son incumplimientos. En acelerada pueden esperarse algunos cambios físicos, como el reblandecimiento de los supositorios o la fusión de las cremas. En envases semipermeables se suma una pérdida de agua del 5\,\% respecto al valor inicial tras el equivalente a 3 meses a 40\,°C y HR $\leq$ 25\,\%.
+
+\subsection*{3.3. Frecuencia de ensayo}
+
+\begin{itemize}
+    \item \textit{Largo plazo:} con un período propuesto de al menos 12 meses, \textbf{cada 3 meses el primer año, cada 6 el segundo y anualmente después} hasta el final de ese período (0, 3, 6, 9, 12, 18, 24 meses…).
+    \item \textit{Acelerada:} mínimo \textbf{3 puntos}, incluidos inicial y final, de un estudio de 6 meses (p. ej. 0, 3 y 6 meses). Si se prevé que los resultados se acerquen al cambio significativo, se añade un cuarto punto o más muestras en el final.
+    \item \textit{Intermedia:} mínimo \textbf{4 puntos}, incluidos inicial y final, de un estudio de 12 meses (p. ej. 0, 6, 9 y 12 meses).
+\end{itemize}
+
+\subsection*{3.4. Datos mínimos y contingencia ante el cambio significativo}
+
+El expediente de una sustancia nueva exige al menos \textbf{12 meses de datos a largo plazo} sobre tres lotes y \textbf{6 meses de acelerada}. En el medicamento veterinario bastan 6 meses de largo plazo; con solo esos datos, la extrapolación llega como mucho a 12 meses, porque los topes son los mismos. La respuesta a un cambio significativo en acelerada depende de la conservación:
+
+\begin{itemize}
+    \item \textbf{Caso general.} Con largo plazo a 25/60 se añade la \textbf{condición intermedia}, que se evalúa frente a los mismos criterios de cambio significativo. Su resultado decide cuánto se extrapola.
+    \item \textbf{Nevera.} La acelerada se hace a 25/60. Con cambio significativo en ella no se extrapola: el período se basa en los datos de largo plazo, y puede exigirse uno más corto que el cubierto por ellos. Si el cambio aparece en los \textbf{primeros 3 meses}, se razona además el efecto de las \textbf{salidas breves} de la condición declarada en el etiquetado, como el transporte o la manipulación. Ese razonamiento puede apoyarse en un ensayo sobre un solo lote, de menos de 3 meses y con puntos más frecuentes, y es innecesario prolongar la acelerada hasta los 6 meses.
+\end{itemize}
+
+Con estos datos se asigna el período de revalidación o de validez. Cuánto puede superar al cubierto por el largo plazo lo decide la extrapolación, según el cambio significativo y el análisis estadístico. Esos topes son los de la directriz, que admite enfoques alternativos si hay razones científicas que los justifiquen: una extrapolación que los supere, o que se apoye en una modelización que la directriz no prevé, puede proponerse, pero en una modificación posterior se tramita como de tipo II, frente al tipo IB de la extrapolación conforme.
+
+\subsection*{3.5. Declaración de las condiciones de conservación}
+
+La frase de conservación del etiquetado se basa en la evaluación de estabilidad del medicamento y guarda un \textbf{vínculo directo} con la estabilidad demostrada. Se evitan términos como «temperatura ambiente», y se dan instrucciones específicas cuando el producto no tolera la congelación. VICH GL3(R) impone la misma regla en veterinario.
+
+La \textbf{guía del CVMP sobre la declaración de las condiciones de conservación} reproduce para el medicamento veterinario las mismas frases, con dos particularidades:
+
+\begin{itemize}
+    \item \textbf{Ámbito.} Excluye los medicamentos inmunológicos.
+    \item \textbf{Uso en la explotación.} Para envases que se guardan en la explotación ganadera añade «Proteger de las heladas» y «Proteger de la luz», y admite otras justificadas, como «Conservar en lugar seco» o «Proteger de la luz solar directa».
+\end{itemize}
+
+La \textbf{Guía del Comité de Medicamentos de Uso Humano (CHMP) sobre la declaración de las condiciones de conservación} fija \textbf{frases uniformes} para toda la Unión Europea y las asigna según la condición en la que el producto ha resultado estable:
+
+\begin{itemize}
+    \item \textbf{Sin condiciones especiales.} Estable en largo plazo, a 25/60 o a 30/65, y en acelerada a 40/75. La ficha técnica y el prospecto indican que el medicamento «no requiere condiciones especiales de conservación».
+    \item \textbf{Por debajo de 30\,°C.} Estable en largo plazo a 25/60 y en intermedia a 30/60 o 30/65, o bien en largo plazo a 30/65. Se declara «No conservar a temperatura superior a 30\,°C» o «Conservar por debajo de 30\,°C».
+    \item \textbf{Por debajo de 25\,°C.} Estable solo en largo plazo a 25/60. Se declara «No conservar a temperatura superior a 25\,°C» o «Conservar por debajo de 25\,°C».
+    \item \textbf{En nevera.} Estable a 5\,±\,3\,°C. Se declara «Conservar en nevera», con el intervalo de temperatura en la ficha técnica y el prospecto, como en «Conservar en nevera (entre 2\,°C y 8\,°C)».
+    \item \textbf{En congelador.} Estable bajo cero. Se declara «Conservar en congelador».
+\end{itemize}
+
+La frase es menos restrictiva cuanto más exigentes son las condiciones en las que el producto ha resultado estable. El largo plazo a 25\,°C cubre la exposición real en toda Europa, incluidas las salidas puntuales por encima de esa temperatura, porque equivale a la \textbf{temperatura cinética media} de las zonas I y II, que integra inviernos y veranos. Si el frío puede dañar la forma farmacéutica o el envase, se añade «No refrigerar ni congelar», y en nevera, «No congelar». Para 25 y 30\,°C hay dos redacciones por diferencias lingüísticas entre Estados, y la autoridad competente elige cuál emplea.
+
+La declaración tiene dos límites:
+
+\begin{itemize}
+    \item nunca compensa datos de estabilidad insuficientes, como la omisión de la acelerada o de la intermedia;
+    \item nunca suple un envase inadecuado, y las frases de luz y humedad solo refuerzan la precaución ante el paciente, como «Conservar en el embalaje original para protegerlo de la humedad. Mantener el frasco perfectamente cerrado».
+\end{itemize}
+
+\section*{4. ESTUDIOS CON MUESTREO REDUCIDO}
+
+Con varias dosis, tamaños de envase o lotes, el \textbf{diseño completo} ensaya todas las combinaciones en todos los puntos. Los diseños reducidos (ICH Q1D / VICH GL45) ensayan menos y deben seguir \textbf{prediciendo adecuadamente} el período de validez, con el riesgo de obtener uno más corto que el del diseño completo. Hay dos:
+
+\textbf{Bracketing (agrupamiento por extremos).} Solo se ensayan en todos los puntos las muestras de los \textbf{extremos} de un factor (la dosis mayor y la menor, el envase de mayor y menor tamaño o llenado), asumiendo que los niveles intermedios quedan representados por ellos. Sus condiciones:
+
+\begin{itemize}
+    \item \textbf{Extremos demostrados.} Sin esa demostración el diseño no procede. Si varían a la vez el tamaño y el llenado, el envase mayor y el menor no se presumen extremos.
+    \item \textbf{Formulación próxima.} Dosis de formulación idéntica o muy parecida; si cambian las proporciones entre sustancia activa y excipientes, con justificación, y con excipientes distintos, en general no se aplica.
+    \item \textbf{Extremos dispares.} Si su estabilidad difiere, los intermedios no superan el período de validez del extremo menos estable.
+\end{itemize}
+
+\textbf{Matrixing (matrizado).} En cada punto se ensaya solo un \textbf{subconjunto} de las combinaciones, y en el siguiente otro. Con justificación admite factores que el bracketing rechaza, como dosis con excipientes distintos o sistemas de envase-cierre diferentes. Cada condición de almacenamiento lleva su propio diseño, y el recorte no se reparte entre los \textbf{atributos ensayados}: la muestra que toca ese día se analiza entera, con valoración, degradantes, disolución y pH, salvo que se justifique un diseño propio para cada atributo.
+
+Hay dos maneras de recortar, y no rinden igual:
+
+\begin{itemize}
+    \item \textbf{Por puntos temporales.} Todas las combinaciones siguen en el estudio y se ensayan completas en el punto \textbf{inicial} y en el \textbf{final}, y también a los 12 meses o en el último punto antes del registro si para entonces faltan datos de todo el período. En los intermedios cada una se mide en unas visitas sí y otras no: la reducción «a la mitad» elimina de partida una de cada dos visitas y la de «un tercio», una de cada tres. Predice casi tan bien como el diseño completo, porque se asume linealidad y se ensaya todo al principio y al final.
+    \item \textbf{Por factores.} Desaparecen combinaciones enteras de dosis, lote o tamaño de envase. Pierde precisión, suele dar un período de validez más corto y, si el recorte es excesivo, puede impedir estimar el de las combinaciones no ensayadas.
+\end{itemize}
+
+La variabilidad de los datos de apoyo decide si cabe matrizar: pequeña lo admite sin más, moderada obliga a justificarlo estadísticamente y grande lo descarta.
+
+\textbf{Aplicabilidad.} Para la sustancia activa el matrixing rinde poco y el bracketing generalmente no aplica; ambos lucen más en productos con varias dosis o formatos, y combinarlos exige justificación científica. En veterinario, VICH GL45 aplica los mismos principios.
+
+\section*{5. ANÁLISIS ESTADÍSTICO DE RESULTADOS}
+
+\textbf{Por qué hace falta.} Cada medida arrastra \textbf{incertidumbre}, del error del método y de las diferencias entre lotes. El \textbf{análisis estadístico} la descuenta al convertir los datos en un plazo. Lo regulan ICH Q1E y VICH GL51. Cada atributo se evalúa por separado, y el plazo propuesto no supera al que prediga el más corto de todos.
+
+\textbf{En qué consiste.} La \textbf{recta de regresión} del atributo cuantitativo describe su tendencia media. Como los datos están dispersos, alrededor de la recta se calcula una \textbf{banda de confianza del 95\,\%}, el intervalo donde con un 95\,\% de certeza se halla el verdadero valor medio del atributo en cada momento. La recta se ajusta a los datos del \textbf{largo plazo}.
+
+\textbf{Cómo se obtiene el período.} El período de validez es el primer instante en que el \textbf{borde} de la banda —no la recta— toca el \textbf{criterio de aceptación}. El borde depende del sentido del cambio:
+
+\begin{itemize}
+    \item \textbf{Inferior}, si el atributo \textbf{decrece} (la valoración baja).
+    \item \textbf{Superior}, si \textbf{crece} (un degradante sube).
+    \item \textbf{Ambos}, si se \textbf{desconoce} el sentido.
+\end{itemize}
+
+\textbf{Agrupar lotes (poolability).} Los tres lotes se combinan en una recta única solo si un test al \textbf{nivel de significación 0,25} no detecta diferencias de pendiente ni de ordenada. Cuando difieren, cada lote conserva su recta y rige el plazo del \textbf{lote menos estable}.
+
+\textbf{De dónde sale la banda.} Una sola medida por lote y por toma basta. La banda nace de la \textbf{dispersión de los puntos alrededor de la recta}: los seis o siete valores del lote estiman a la vez la pendiente y el error residual. Sin agrupar los lotes, ese error se calcula con los residuos de \textbf{todos} ellos, de modo que cada lote aporta su pendiente y su ordenada y toma del conjunto la precisión.
+
+\textbf{Extrapolación: árbol de decisión.} La extrapolación permite proponer un plazo mayor que el cubierto por los datos del largo plazo, y supone que el mismo patrón de cambio continúa más allá de ellos. Por eso todo plazo extrapolado se verifica con nuevos datos del largo plazo, y el protocolo de los lotes de compromiso incluye un punto al final de ese plazo. La evaluación arranca del cambio significativo en acelerada y, si procede, en intermedia, y sigue con la tendencia y la variabilidad del largo plazo. El árbol cruza así dos preguntas:
+
+\begin{itemize}
+    \item \textbf{Cambio significativo.} Si lo hay en acelerada y, cuando lo hay, si lo hay también en intermedia.
+    \item \textbf{Análisis estadístico.} El descrito arriba, la regresión con su banda del 95\,\%. Cuenta si el atributo admite la recta y si el análisis se ha realizado.
+\end{itemize}
+
+\textbf{Datos planos.} Los datos del largo plazo y de la acelerada son planos cuando muestran \textbf{poco o ningún cambio} con el tiempo y \textbf{poca o ninguna variabilidad}. Se ve entonces que el producto seguirá holgadamente dentro de los criterios de aceptación durante todo el plazo propuesto, y el análisis estadístico se omite con una justificación. La guía no fija un umbral numérico para esta rama, y la justificación se apoya en:
+
+\begin{itemize}
+    \item el patrón de cambio o su ausencia;
+    \item la relevancia de los datos de acelerada;
+    \item el balance de masas;
+    \item otros datos de apoyo.
+\end{itemize}
+
+\textbf{Cambio o variabilidad apreciables.} Nombra una tendencia visible con el producto aún dentro de especificación, como una valoración que baja de forma sostenida o un degradante que sube hacia su límite. La \textbf{variabilidad} puede darse dentro de un factor o entre factores, como los lotes, las dosis o los tamaños de envase. El cambio significativo se mide aparte, contra los criterios tasados de la acelerada y la intermedia. El árbol pregunta por los dos:
+
+\begin{itemize}
+    \item \textbf{Sin cambio significativo en acelerada:}
+    \begin{itemize}
+        \item datos planos: hasta el \textbf{doble} del largo plazo, sin superarlo en más de \textbf{12 meses};
+        \item cambio o variabilidad apreciables con análisis estadístico hecho: el mismo tope, \textbf{2$\times$} y \textbf{+12 meses};
+        \item cambio o variabilidad apreciables sin análisis, porque los datos no lo admiten o no se hizo: hasta \textbf{1,5$\times$}, sin pasar de \textbf{+6 meses}, con datos de apoyo relevantes.
+    \end{itemize}
+    \item \textbf{Con cambio significativo en acelerada} $\rightarrow$ decide la \textbf{intermedia}:
+    \begin{itemize}
+        \item intermedia sin cambio significativo y con análisis estadístico: hasta \textbf{1,5$\times$}, sin pasar de \textbf{+6 meses};
+        \item intermedia sin cambio significativo y sin análisis: hasta \textbf{+3 meses};
+        \item intermedia con cambio significativo: \textbf{no se extrapola}, la vida útil no supera el largo plazo y puede exigirse menor.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Plazo sin recta.} Con la regresión, los propios datos comprueban que el patrón de cambio supuesto es correcto. Extrapolar es conceder un plazo más allá de los datos, y su respaldo puede venir de un modelo matemático ajustado a ellos o de datos de apoyo relevantes. Sin la regresión falta esa comprobación, y el plazo es directamente el tope de su hoja, sin ningún cálculo y siempre más corto que el de la hoja con análisis. Las hojas sin análisis exigen \textbf{datos de apoyo relevantes}, que son resultados satisfactorios a largo plazo de lotes de desarrollo:
+
+\begin{itemize}
+    \item de formulación estrechamente relacionada con la de los lotes primarios;
+    \item fabricados a menor escala;
+    \item o envasados en un sistema de envase-cierre similar.
+\end{itemize}
+
+\textbf{Ejemplos.} Con 12 meses de largo plazo y sin cambio significativo en acelerada:
+
+\begin{itemize}
+    \item datos planos: $2\times12=24$ y $12+12=24$ $\Rightarrow$ \textbf{24 meses};
+    \item cambio apreciable sin análisis: $1{,}5\times12=18$ y $12+6=18$ $\Rightarrow$ \textbf{18 meses}, que se solicitan en el expediente y se confirman con los lotes de compromiso;
+    \item el mismo caso con 24 meses de datos: $1{,}5\times24=36$, y el tope de +6 lo deja en \textbf{30 meses}.
+\end{itemize}
+
+\section*{CONCLUSIÓN}
+
+Mediante un esquema armonizado ICH/VICH común a sustancias activas y medicamentos de uso humano y veterinario, los estudios de estabilidad encadenan tipos, protocolos, diseños reducidos y análisis estadístico para fijar el período de validez y las condiciones de conservación, garantizando la calidad del medicamento durante toda su vida útil.
+
+\end{multicols}
+
+\newpage
+\section*{ANEXO I --- Cuadro resumen de condiciones y protocolos}
+
+\textit{Material de repaso: reúne en cuadros las cifras dispersas por los apartados 2 y 3 y los atributos que se siguen por forma farmacéutica, y en un árbol la frase de conservación del apartado 3.5.}
+
+\textit{Condiciones de almacenamiento} (\,°C / \% HR; tolerancias ±2\,°C / ±5\,\% HR, nevera ±3\,°C, congelador ±5\,°C; m, meses mínimos de datos al registro):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\textbf{Conservación} & \textbf{Largo plazo} & \textbf{Interm.} & \textbf{Acelerada} \\
+\hline
+General & 25/60 ó 30/65 · 12 m & 30/65 · 6 m & 40/75 · 6 m \\
+Nevera & 5 ± 3 · 12 m & --- & 25/60 · 6 m \\
+Congelador & -20 ± 5 · 12 m & --- & --- \\
+Semipermeable & 25/40 ó 30/35 · 12 m & 30/65 · 6 m & 40/$\leq$25 · 6 m \\
+Biológico (Q5C) & tiempo real & --- & --- \\
+\hline
+\end{tabular}
+\end{center}
+
+\textit{Protocolo por estudio} (datos exigidos al registro):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\textbf{Estudio} & \textbf{Duración} & \textbf{Frecuencia} \\
+\hline
+Largo plazo & $\geq$12 meses (6 vet.) & 0,3,6,9,12,18,24\ldots \\
+Intermedia & 6 m (diseño 12) & $\geq$4 pts (0,6,9,12) \\
+Acelerada & 6 meses & $\geq$3 pts (0,3,6) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Lotes:} 3 primarios; en producto terminado, $\geq$2 a escala piloto y el 3.º menor si se justifica. \textbf{Cambio significativo:} sustancia activa $=$ incumplir su especificación; producto terminado $=$ uno de cinco supuestos (5\,\% en valoración, degradante sobre su límite, apariencia/funcionalidad, pH, disolución en 12 unidades). \textbf{Intermedia:} solo si hay cambio significativo en acelerada con largo plazo a 25/60. \textbf{Veterinario} (VICH GL3(R)): mismas condiciones; en el medicamento, 6 meses de largo plazo al registro.
+
+\textit{Atributos orientativos en estabilidad por forma farmacéutica} (guía de la OMS; no exhaustivos, y no todos en cada punto):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.2cm}p{12.4cm}@{}}
+\textbf{Producto} & \textbf{Atributos} \\
+\hline
+Sustancia activa & aspecto, valoración, productos de degradación y sustancias relacionadas especificadas; tamaño de partícula o polimorfismo si procede \\
+Todo medicamento & aspecto, valoración, productos de degradación; conservante y antioxidante si los lleva \\
+Comprimidos & disolución, disgregación, agua, dureza/friabilidad \\
+Cápsulas duras & fragilidad, disolución, disgregación, agua, contaminación microbiana \\
+Cápsulas blandas & disolución, disgregación, contaminación microbiana, pH, fugas, formación de película \\
+Soluciones, suspensiones y emulsiones orales & precipitados, claridad, pH, viscosidad, extraíbles, contaminación microbiana; suspensiones, además dispersabilidad, reología y tamaño de partícula; emulsiones, separación de fases y tamaño de glóbulo \\
+Polvos para reconstituir (oral) & agua y tiempo de reconstitución; el reconstituido, durante su período de uso \\
+Tópicos & claridad, homogeneidad, pH, consistencia, viscosidad, contaminación microbiana/esterilidad, pérdida de peso \\
+Oftálmicos y óticos & además: esterilidad, partículas y volumen extraíble \\
+Supositorios & disgregación, disolución a 37\,°C, fusión y reblandecimiento, fugas, pH \\
+Parenterales de pequeño volumen & color, claridad, partículas, pH, esterilidad, endotoxinas; polvos, además color, tiempo de reconstitución y agua \\
+Parenterales de gran volumen & color, claridad, partículas, pH, esterilidad, pirógenos/endotoxinas, volumen \\
+Parches transdérmicos & liberación \textit{in vitro}, fugas, contaminación microbiana/esterilidad, fuerzas de despegue y adhesión \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Reglas de frecuencia:} esterilidad al menos al inicio y al final, o integridad del cierre validada; pirógenos y endotoxinas, pueden limitarse a la liberación; eficacia del conservante, al menos al inicio y al final del período de validez; pérdida de peso en envases de plástico durante toda la validez.
+
+\subsection*{Árbol de decisión de la frase de conservación}
+
+\textit{Se recorre de arriba abajo con las condiciones en las que el producto ha resultado estable. Temperatura en °C y humedad relativa en \%.}
+
+\begin{center}
+\scalebox{0.85}{
+\begin{tikzpicture}[font=\footnotesize,
+  nodo/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm},
+  preg/.style={nodo, fill=blue!8, draw=blue!55!black, text width=6.2cm},
+  hoja/.style={nodo, fill=green!10, draw=green!45!black, text width=6.4cm},
+  frio/.style={nodo, fill=cyan!8, draw=cyan!50!black, text width=6.4cm},
+  lin/.style={-latex, gray!70},
+  et/.style={font=\scriptsize, inner sep=1pt, fill=white}]
+
+\node[preg] (q1) at (0,0) {¿Estable en \textbf{largo plazo} (25/60 o 30/65)\\y en \textbf{acelerada} (40/75)?};
+\node[preg] (q2) at (0,-2.0) {¿Estable en \textbf{intermedia} (30/60 o 30/65)\\o en largo plazo a \textbf{30/65}?};
+\node[preg] (q3) at (0,-4.0) {¿Estable en \textbf{largo plazo a 25/60}?};
+\node[preg] (q4) at (0,-6.0) {¿Estable a \textbf{5 ± 3}?};
+
+\node[hoja] (h1) at (7.4,0) {\textbf{Sin frase de temperatura}\\«No requiere condiciones especiales de conservación»};
+\node[hoja] (h2) at (7.4,-2.0) {\textbf{Por debajo de 30\,°C}\\«No conservar a temperatura superior a 30\,°C»};
+\node[hoja] (h3) at (7.4,-4.0) {\textbf{Por debajo de 25\,°C}\\«No conservar a temperatura superior a 25\,°C»};
+\node[frio] (h4) at (7.4,-6.0) {\textbf{Nevera}\\«Conservar en nevera (entre 2\,°C y 8\,°C)»\\\scriptsize añadido habitual: «No congelar»};
+\node[frio] (h5) at (0,-8.0) {\textbf{Congelador} (estable bajo cero)\\«Conservar en congelador»};
+
+\draw[lin] (q1) -- node[et]{sí} (h1);
+\draw[lin] (q2) -- node[et]{sí} (h2);
+\draw[lin] (q3) -- node[et]{sí} (h3);
+\draw[lin] (q4) -- node[et]{sí} (h4);
+\draw[lin] (q1) -- node[et]{no} (q2);
+\draw[lin] (q2) -- node[et]{no} (q3);
+\draw[lin] (q3) -- node[et]{no} (q4);
+\draw[lin] (q4) -- node[et]{no} (h5);
+
+\end{tikzpicture}}
+\end{center}
+
+Lectura del árbol:
+
+\begin{itemize}
+    \item cada «no» baja un escalón de temperatura, y la frase nombra la condición más cálida que el producto ha superado;
+    \item en las tres primeras hojas puede añadirse «No refrigerar ni congelar» si el frío daña la forma farmacéutica o el envase;
+    \item para 25 y 30\,°C existe la alternativa «Conservar por debajo de…», y la autoridad competente elige la redacción;
+    \item ninguna rama suple la falta de estudios en acelerada o intermedia.
+\end{itemize}
+
+\section*{ANEXO II --- El análisis estadístico, paso a paso}
+
+\textit{Material de repaso. No forma parte del cuerpo que se escribe a mano en el ejercicio: su
+función es que la sección 5 se entienda de un vistazo y no se memorice como una lista de cifras
+sueltas.}
+
+\subsection*{A.1. El problema que resuelve}
+
+Tenemos una nube de puntos (la valoración de tres lotes medida a lo largo del tiempo) y hay que
+convertirla en \textbf{un número}: el período de validez. La tentación es mirar cuándo la medida
+\textit{media} cruza el límite de especificación. Es un error, porque cada punto arrastra
+\textbf{incertidumbre} de dos orígenes: el error del método analítico y la variabilidad entre lotes.
+Si concedemos el plazo donde cruza la recta, la mitad de los lotes reales incumplirá antes. El
+análisis estadístico es, sencillamente, el procedimiento que descuenta esa incertidumbre.
+
+\subsection*{A.2. Los cuatro pasos}
+
+\begin{enumerate}
+    \item \textbf{Regresión.} Se ajusta una recta al atributo cuantitativo frente al tiempo,
+    sobre los datos del \textbf{largo plazo}. La recta describe la \textit{tendencia media} de
+    degradación.
+    \item \textbf{Banda de confianza del 95\,\%.} Alrededor de la recta se calcula el intervalo
+    donde, con un 95\,\% de certeza, está el verdadero valor medio. Se \textbf{ensancha} al
+    alejarnos del centro de los datos: cuanto más extrapolamos, menos sabemos.
+    \item \textbf{Corte.} El período es el primer instante en que el \textbf{borde} de la banda
+    ---no la recta--- toca el criterio de aceptación.
+    \item \textbf{Tope.} La extrapolación no es libre. En el mejor de los escenarios ---sin cambio
+    significativo en acelerada y con poco cambio y poca variabilidad--- llega al \textbf{doble}
+    del período cubierto por los datos de largo plazo y nunca a más de \textbf{12 meses} por encima de
+    él; los demás escenarios recortan ese margen.
+\end{enumerate}
+
+\subsection*{A.3. Ejemplo resuelto}
+
+Comprimidos con especificación de valoración $\geq$ 95\,\% del contenido declarado. Se dispone de
+\textbf{12 meses} de datos de largo plazo sobre tres lotes, sin cambio significativo en acelerada.
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm, y=0.95cm, font=\footnotesize]
+
+\fill[blue!12]
+  (0,6.55) -- (12,4.71) -- (24,2.87) -- (34,1.33) --
+  (34,-0.03) -- (24,1.37) -- (12,3.61) -- (0,5.85) -- cycle;
+
+\draw[->,thick] (-0.5,0) -- (36,0) node[right,yshift=-1pt] {meses};
+\draw[->,thick] (-0.5,0) -- (-0.5,7.3) node[above,align=center] {valoración\\(\% decl.)};
+\foreach \t in {0,6,12,18,24,30,36} \draw (\t,0.08) -- (\t,-0.08) node[below] {\t};
+\foreach \v/\lab in {1/95,3/97,5/99,7/101} \draw (-0.4,\v) -- (-0.6,\v) node[left] {\lab};
+
+\draw[red!75!black, thick, dashed] (-0.5,1) -- (36,1);
+\node[red!75!black, anchor=west, font=\scriptsize\bfseries] at (0.4,1.3) {Criterio de aceptación: 95\,\%};
+
+\draw[gray!55, dotted, thick] (12,0) -- (12,7);
+\node[gray!70, font=\scriptsize, anchor=south west, rotate=90] at (12.3,4.75) {fin de los datos reales};
+
+\draw[blue!70!black, very thick] (0,6.2) -- (12,4.16);
+\draw[blue!70!black, very thick, dashed] (12,4.16) -- (34,0.42);
+
+\draw[blue!45, thick] (0,5.85) -- (12,3.61) -- (24,1.37) -- (34,-0.03);
+
+\foreach \t/\v in {0/6.28, 3/5.82, 6/5.35, 9/4.78, 12/4.30}
+  \fill[blue!70!black] (\t,\v) circle (2.2pt);
+\foreach \t/\v in {0/6.10, 3/5.55, 6/5.12, 9/4.55, 12/4.02}
+  \draw[blue!70!black, thick] (\t,\v) circle (2.2pt);
+\foreach \t/\v in {0/6.22, 3/5.70, 6/5.20, 9/4.70, 12/4.15}
+  \fill[blue!70!black] (\t-0.22,\v-0.11) rectangle (\t+0.22,\v+0.11);
+
+\draw[blue!45, thick, dotted] (26,1) -- (26,-0.55);
+\node[blue!45!black, font=\scriptsize, anchor=north] at (26,-0.5) {26 m};
+\draw[blue!70!black, thick, dotted] (30.6,1) -- (30.6,-0.55);
+\node[blue!70!black, font=\scriptsize, anchor=north] at (31.2,-0.5) {31 m};
+\fill[blue!45] (26,1) circle (2.4pt);
+\fill[blue!70!black] (30.6,1) circle (2.4pt);
+
+\draw[green!45!black, very thick] (24,0) -- (24,2.6);
+\node[green!45!black, font=\scriptsize\bfseries, anchor=south, align=center] at (24,2.65)
+  {TOPE\\24 m};
+\node[green!45!black, font=\scriptsize, anchor=north west, align=left] at (25.2,-1.15)
+  {$2\times 12 = 24$\\$12+12 = 24$};
+
+\node[anchor=west, font=\scriptsize] at (0,-1.35) {\textcolor{blue!70!black}{\rule[0.6ex]{9pt}{1.1pt}} recta de regresión (media)};
+\node[anchor=west, font=\scriptsize] at (0,-1.85) {\textcolor{blue!45}{\rule[0.6ex]{9pt}{1.1pt}} borde inferior de la banda 95\,\%};
+\node[anchor=west, font=\scriptsize] at (13.5,-1.35) {$\bullet$ / $\circ$ / \rule[0.15ex]{5pt}{5pt}\ \ lotes 1, 2 y 3};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection*{A.4. Cómo se lee la figura (tres lecciones)}
+
+\begin{enumerate}
+    \item \textbf{La recta miente; el borde de la banda, no.} La \textit{recta} media no toca el 95\,\%
+    hasta los \textbf{31 meses}. Pero el \textbf{borde inferior} de la banda lo toca ya a los
+    \textbf{26}. Se toma \textbf{26}, no 31: esos 5 meses de diferencia son exactamente el margen de
+    seguridad que aporta el método. Se mira el borde \textit{inferior} porque la valoración
+    \textit{decrece}; si el atributo medido fuera un producto de degradación ---que crece--- se miraría
+    el \textit{superior}.
+    \item \textbf{La banda se abre.} Dentro de los 12 meses con datos reales es estrecha; a partir de
+    ahí se ensancha, porque estamos prediciendo, no midiendo. Esa apertura es la razón de que
+    extrapolar lejos salga caro en meses.
+    \item \textbf{El tope manda sobre el corte.} Con 12 meses de datos, la extrapolación admite como
+    mucho $2\times 12 = 24$ meses, y tampoco más de $12+12 = 24$. Ambas reglas dan 24, y \textbf{24 $<$
+    26}, así que \textbf{el período concedido es de 24 meses}, no los 26 del corte estadístico. Se
+    confirmará después con los lotes de compromiso.
+\end{enumerate}
+
+\textbf{Regla práctica:} período $=$ \textit{mín}(corte de la banda, tope de extrapolación).
+
+\subsection*{A.5. El muestreo reducido, visto en la cuadrícula}
+
+La forma más rápida de entender \textit{bracketing} y \textit{matrixing} es dibujar el diseño
+completo como una cuadrícula y tachar lo que se deja de ensayar. Los dos ejemplos siguientes son los
+de la propia ICH Q1D.
+
+\textbf{Bracketing --- se recorta en los \textit{factores}.} Producto en \textbf{3 dosis}
+(50, 75, 100 mg) y \textbf{3 tamaños de envase} (15, 100, 500 ml), con 3 lotes cada
+combinación: $3\times3\times3 = 27$ muestras en diseño completo. Se ensayan solo las
+\textbf{esquinas} ---dosis extremas $\times$ envases extremos--- y se asume que lo intermedio queda
+representado:
+
+\begin{center}
+\begin{tikzpicture}[x=1.75cm, y=0.78cm, font=\footnotesize]
+  \node[font=\scriptsize\bfseries, anchor=south] at (2,4.15) {Dosis};
+  \foreach \c/\lab in {1/50 mg, 2/75 mg, 3/100 mg}
+    \node[font=\scriptsize] at (\c,3.72) {\lab};
+  \node[font=\scriptsize\bfseries, rotate=90, anchor=south] at (-0.28,1.5) {Envase};
+  \foreach \r/\lab in {1/500 ml, 2/100 ml, 3/15 ml}
+    \node[font=\scriptsize, anchor=east] at (0.42,\r) {\lab};
+  \foreach \c in {1,3} \foreach \r in {1,3} {
+    \fill[green!22] (\c-0.42,\r-0.34) rectangle (\c+0.42,\r+0.34);
+    \draw[green!50!black, thick] (\c-0.42,\r-0.34) rectangle (\c+0.42,\r+0.34);
+    \node[green!35!black, font=\scriptsize\bfseries] at (\c,\r) {T T T};
+  }
+  \foreach \c/\r in {2/1, 2/2, 2/3, 1/2, 3/2} {
+    \fill[gray!12] (\c-0.42,\r-0.34) rectangle (\c+0.42,\r+0.34);
+    \draw[gray!45, dashed] (\c-0.42,\r-0.34) rectangle (\c+0.42,\r+0.34);
+    \node[gray!60, font=\scriptsize] at (\c,\r) {---};
+  }
+  \node[anchor=west, font=\scriptsize, align=left] at (3.62,2)
+    {\textcolor{green!35!black}{\textbf{12}} muestras\\ensayadas\\de \textbf{27}};
+\end{tikzpicture}
+\end{center}
+
+Las tres «T» de cada celda son los tres lotes: la esquina elegida se ensaya \textbf{en todos los
+puntos temporales}, como en un diseño completo. Lo que desaparece son combinaciones enteras, no
+puntos en el tiempo. Condición para poder hacerlo: demostrar que 15 y 500 ml \textit{son} realmente
+los extremos. Si las dosis llevan \textbf{excipientes distintos}, el bracketing por lo general
+no procede.
+
+\textbf{Matrixing --- se recorta en el \textit{tiempo}.} Producto en \textbf{2 dosis} (S1 y S2) con 3
+lotes cada una ---\textbf{L1}, \textbf{L2} y \textbf{L3}--- y 8 puntos temporales: $6\times8 = 48$ ensayos completos. En la reducción «a la
+mitad» se elimina inicialmente uno de cada dos puntos, \textbf{pero se ensaya todo} en el inicial, el
+final y el mes 12:
+
+\begin{center}
+\begin{tikzpicture}[x=0.86cm, y=0.46cm, font=\scriptsize]
+  \foreach \c/\lab in {1/0, 2/3, 3/6, 4/9, 5/12, 6/18, 7/24, 8/36}
+    \node[font=\scriptsize] at (\c,6.85) {\lab};
+  \node[font=\scriptsize\bfseries, anchor=east] at (0.35,6.85) {Mes};
+  \foreach \r/\lab in {6/{S1 L1}, 5/{S1 L2}, 4/{S1 L3}, 3/{S2 L1}, 2/{S2 L2}, 1/{S2 L3}}
+    \node[font=\scriptsize, anchor=east] at (0.35,\r) {\lab};
+  \foreach \c in {1,5,8} {
+    \fill[blue!10] (\c-0.43,0.55) rectangle (\c+0.43,6.45);
+    \foreach \r in {1,...,6} {
+      \draw[blue!45] (\c-0.36,\r-0.2) rectangle (\c+0.36,\r+0.2);
+      \node[blue!45!black, font=\scriptsize\bfseries] at (\c,\r) {T};
+    }
+  }
+  \foreach \c in {2,4,7} \foreach \r in {6,4,2} {
+      \draw[blue!45] (\c-0.36,\r-0.2) rectangle (\c+0.36,\r+0.2);
+      \node[blue!45!black, font=\scriptsize\bfseries] at (\c,\r) {T};
+  }
+  \foreach \c in {3,6} \foreach \r in {5,3,1} {
+      \draw[blue!45] (\c-0.36,\r-0.2) rectangle (\c+0.36,\r+0.2);
+      \node[blue!45!black, font=\scriptsize\bfseries] at (\c,\r) {T};
+  }
+  \foreach \c in {2,4,7} \foreach \r in {5,3,1}
+      \draw[gray!35, dashed] (\c-0.36,\r-0.2) rectangle (\c+0.36,\r+0.2);
+  \foreach \c in {3,6} \foreach \r in {6,4,2}
+      \draw[gray!35, dashed] (\c-0.36,\r-0.2) rectangle (\c+0.36,\r+0.2);
+  \node[anchor=north, font=\scriptsize, blue!45!black] at (1,0.35) {completo};
+  \node[anchor=north, font=\scriptsize, blue!45!black] at (5,0.35) {completo};
+  \node[anchor=north, font=\scriptsize, blue!45!black] at (8,0.35) {completo};
+\end{tikzpicture}
+\end{center}
+
+Aquí no desaparece ninguna combinación: \textbf{todas} se ensayan, pero no todas en cada visita.
+La reducción \textbf{nominal} sería a la mitad ($24/48$), pero como las tres columnas
+completas no se tocan, la reducción \textbf{real} es de solo $15/48$ ---quedan \textbf{33 de 48}
+ensayos---. En la reducción «a un tercio» se eliminan $10/48$ (quedan 38). El diseño reducido siempre rinde menos de lo que promete su nombre, y esa es la
+respuesta a la pregunta «¿cuánto ahorra realmente un matrixing a la mitad?».
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{6.4cm}@{}}
+ & \textbf{Bracketing} & \textbf{Matrixing} \\
+\hline
+Qué recorta & Combinaciones enteras (factores) & Puntos temporales y, a veces, combinaciones \\
+Qué conserva & Todos los puntos de las esquinas & Por tiempo, todas las combinaciones, repartidas \\
+Puntos intocables & --- & Inicial, final y mes 12 (o último antes del registro) \\
+Requisito & Demostrar cuáles son los extremos & No matrizar entre atributos; un diseño por condición \\
+Sustancia activa & Generalmente \textbf{no} aplicable & Utilidad \textbf{limitada} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ambos comparten la misma lógica de fondo: se puede ensayar menos, pero el diseño reducido debe
+\textbf{predecir adecuadamente el período de validez}; cuanto mayor es la variabilidad de los
+datos, menor es la reducción admisible.
+
+\subsection*{A.6. Por qué el test de agrupabilidad usa 0,25 y no 0,05}
+
+Antes de combinar los tres lotes en una sola recta hay que comprobar que se comportan igual
+(pendientes e interceptos). El contraste se hace al nivel de significación \textbf{0,25}, mucho más
+laxo que el 0,05 habitual. No es un descuido: aquí la hipótesis nula es «los lotes son iguales», y lo
+peligroso es \textbf{aceptarla por error} y agrupar lotes que en realidad difieren, porque eso
+diluiría al lote malo en la media y daría un plazo demasiado optimista. Subir el umbral a 0,25 hace
+más fácil \textit{rechazar} la agrupación, es decir, obliga a separar en caso de duda. Es un criterio
+\textbf{conservador}, no permisivo. La guía lo justifica por la baja potencia estadística que
+da el tamaño de muestra reducido de un estudio formal de estabilidad. Si no son
+agrupables, el período se fija con el \textbf{lote menos estable}.
+
+\subsection*{A.7. Árbol de decisión de la extrapolación}
+
+\textit{$X$ es el período cubierto por los datos de largo plazo. Cada hoja da el tope del plazo que
+puede proponerse. «Análisis» significa la regresión con su banda del 95\,\%.}
+
+\begin{center}
+\scalebox{0.78}{
+\begin{tikzpicture}[font=\footnotesize,
+  nodo/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7mm},
+  preg/.style={nodo, fill=blue!8, draw=blue!55!black},
+  hoja/.style={nodo, fill=green!10, draw=green!45!black, align=center},
+  stop/.style={nodo, fill=red!8, draw=red!60!black, align=center},
+  lin/.style={-latex, gray!70},
+  et/.style={font=\scriptsize, inner sep=1pt, fill=white}]
+
+\node[preg] (q1) at (0,0) {¿Hay \textbf{cambio significativo}\\en la condición \textbf{acelerada}?};
+
+\node[preg] (q2) at (-4.6,-2.0) {¿El atributo muestra\\\textbf{cambio o variabilidad}?};
+\node[hoja] (h1) at (-7.4,-4.3) {Tope $2X$\\y $X+12$ m\\\scriptsize sin análisis};
+\node[preg] (q3) at (-3.0,-4.3) {¿Se ha hecho\\el \textbf{análisis}?};
+\node[hoja] (h2) at (-5.1,-6.6) {Tope $2X$\\y $X+12$ m};
+\node[hoja] (h3) at (-1.5,-6.6) {Tope $1{,}5X$\\y $X+6$ m};
+
+\node[preg] (q4) at (4.6,-2.0) {¿Hay cambio significativo\\en la condición \textbf{intermedia}?};
+\node[preg] (q5) at (2.6,-4.3) {¿Se ha hecho\\el \textbf{análisis}?};
+\node[stop] (h6) at (6.6,-4.3) {\textbf{Sin extrapolar}\\plazo $\leq X$\\\scriptsize (puede ser menor)};
+\node[hoja] (h4) at (1.4,-6.6) {Tope $1{,}5X$\\y $X+6$ m};
+\node[hoja] (h5) at (4.6,-6.6) {Tope $X+3$ m};
+
+\draw[lin] (q1) -- node[et,pos=.55]{no} (q2);
+\draw[lin] (q1) -- node[et,pos=.55]{sí} (q4);
+\draw[lin] (q2) -- node[et,pos=.55]{no} (h1);
+\draw[lin] (q2) -- node[et,pos=.55]{sí} (q3);
+\draw[lin] (q3) -- node[et,pos=.55]{sí} (h2);
+\draw[lin] (q3) -- node[et,pos=.55]{no} (h3);
+\draw[lin] (q4) -- node[et,pos=.55]{no} (q5);
+\draw[lin] (q4) -- node[et,pos=.55]{sí} (h6);
+\draw[lin] (q5) -- node[et,pos=.55]{sí} (h4);
+\draw[lin] (q5) -- node[et,pos=.55]{no} (h5);
+
+\end{tikzpicture}}
+\end{center}
+
+Dos lecturas del árbol. El \textbf{cambio significativo} en acelerada mueve de rama, y quien resuelve
+esa rama es la \textbf{intermedia}: mientras la intermedia aguante, todavía se extrapola. El
+\textbf{análisis estadístico} mueve de hoja dentro de la rama, y siempre en la misma dirección:
+hacerlo vale 6 meses más de plazo cuando el atributo se mueve.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{5.6cm}p{5.2cm}p{5.0cm}@{}}
+\textbf{Situación} & \textbf{Qué se hace} & \textbf{Por qué} \\
+\hline
+Poco cambio y poca variabilidad & Se \textbf{omite} el análisis, justificándolo & Se ve a simple vista que cumplirá \\
+Cambio o variabilidad apreciables & Regresión $+$ banda 95\,\% & Hay que descontar la incertidumbre \\
+Los 3 lotes se comportan igual (test al 0,25) & Recta \textbf{global} con los tres & Más datos, banda más estrecha \\
+Los lotes difieren & Período del \textbf{lote menos estable} & El más conservador protege a todos \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}

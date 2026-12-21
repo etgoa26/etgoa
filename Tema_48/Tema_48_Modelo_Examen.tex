@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 48}}
+\rhead{\small ETGOA}
+\cfoot{\thepage}
+
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 48}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Validación de métodos analíticos. Nomenclatura y metodología.}}\\
+    {\normalsize \textit{Normas de referencia aplicables a medicamentos de uso humano y veterinarios.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+Validar un método analítico es demostrar, con datos experimentales documentados, que es \textbf{adecuado para el fin previsto} (\textit{fit for purpose}). Es uno de los pilares del aseguramiento de la calidad del medicamento: el control de calidad se apoya en las especificaciones, y una especificación es una lista de ensayos, con las referencias a los procedimientos analíticos y los criterios de aceptación apropiados —límites numéricos, intervalos u otros criterios. Esa especificación solo tiene valor probatorio si el procedimiento que la mide está validado; por eso la validación se documenta en el expediente de registro, dentro del Módulo 3 (Calidad) del \textbf{Documento Técnico Común (CTD)}.
+
+La obligación de demostrar la calidad, y de validar los métodos que la miden, deriva de la ley; el \emph{cómo} técnico lo fijan las guías adoptadas en la Unión Europea por la \textbf{Agencia Europea de Medicamentos (EMA)}. Las \textbf{normas de referencia} del tema se ordenan por su rango:
+
+\begin{itemize}
+\item \textbf{Legislación vinculante} --- en España, el Real Decreto Legislativo 1/2015, por el que se aprueba el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS); en la Unión Europea, la Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, y el Reglamento (UE) 2019/6 sobre medicamentos veterinarios, que además mantienen el carácter obligatorio de las monografías de la Farmacopea Europea.
+\item \textbf{Farmacopeas} --- la Farmacopea Europea (Ph. Eur.) y la Real Farmacopea Española (RFE), comunes a ambos sectores, aportan los métodos oficiales.
+\item \textbf{Guías de uso humano} --- del Consejo Internacional para la Armonización (ICH): Q2(R2), validación de procedimientos analíticos, y Q14, desarrollo del método, apoyadas en Q6A y Q6B (especificaciones) y M4Q (formato del expediente CTD).
+\item \textbf{Directrices veterinarias} --- de la Cooperación Internacional para la Armonización de los Requisitos Técnicos para el Registro de Medicamentos Veterinarios (VICH): GL1 y GL2, de validación, y GL49, de métodos de residuos.
+\end{itemize}
+
+En España, además, ningún medicamento veterinario elaborado industrialmente puede comercializarse sin autorización previa de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) e inscripción en el Registro de Medicamentos. Cada una de estas normas se desarrolla más adelante al hilo de la sección que sustenta.
+
+\section*{1. VALIDACIÓN DE MÉTODOS ANALÍTICOS}
+
+\subsection*{1.1. Concepto, finalidad y lugar en el expediente}
+
+Validar es generar la evidencia de que el método cumple su objetivo. La guía de referencia es ICH Q2(R2) «Validation of Analytical Procedures», que sustituye a la anterior Q2(R1) y se aplica junto con ICH Q14 «Analytical Procedure Development» de desarrollo. Su alcance cubre los procedimientos de valoración, potencia, pureza, impurezas e identidad, con un ejemplo específico para los \textbf{ensayos biológicos}. Los medicamentos biológicos comparten por tanto esa misma guía de validación, y lo específico de ellos está en la guía de \textbf{especificaciones} Q6B, aplicable en lugar de Q6A, propia de las sustancias químicas. Las directrices \textbf{VICH GL1/GL2} son su equivalente veterinario, de contenido paralelo, de modo que el marco de parámetros y ensayos vale para ambos sectores, con las especificidades veterinarias tratadas aparte (§1.5).
+
+La validación se integra en el \textbf{ciclo de vida} del método. El conocimiento adquirido en el desarrollo orienta la validación, y un cambio posterior puede exigir revalidación parcial o total según las características de desempeño afectadas.
+
+El formato del expediente lo fija \textbf{ICH M4Q} \textit{«The Common Technical Document: Quality»}. La información de validación se presenta en el Módulo 3 en dos lugares: para la sustancia activa, en el apartado 3.2.S.4.3 «Validación de los procedimientos analíticos», junto a la especificación (3.2.S.4.1) y los procedimientos analíticos (3.2.S.4.2); para el producto terminado, en 3.2.P.5.3. Las especificaciones, a su vez, se fijan conforme a ICH Q6A «Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances», y a Q6B para los productos biotecnológicos y biológicos. Así, la validación es el respaldo experimental que convierte la especificación en un criterio de calidad aprobado en la autorización de comercialización.
+
+\subsection*{1.2. Parámetros de validación (definición)}
+
+ICH Q2(R2) llama a estos parámetros \textbf{características de desempeño} (\textit{performance characteristics}) —la versión anterior los llamaba características de validación—. Sus definiciones:
+
+\begin{itemize}
+\item \textbf{Especificidad y selectividad} --- capacidad de distinguir el analito de otros componentes presentes (impurezas, productos de degradación, excipientes, matriz). La selectividad es el concepto gradual —en qué medida se mide el analito minimizando la interferencia de los demás componentes—; la especificidad es su caso límite: discriminación total, cuando el método responde únicamente al analito. Cuando un solo procedimiento no basta, se combinan dos o más.
+\item \textbf{Rango} --- intervalo entre las concentraciones inferior y superior en el que el método ofrece respuesta, exactitud y precisión adecuadas. La \textbf{respuesta} es la capacidad de obtener una señal relacionada con la concentración o la actividad del analito por una función matemática conocida, y se valida como \textbf{modelo de calibrado}: lineal, no lineal o multivariante. Por eso Q2(R2) suprime la \textit{linealidad} como parámetro independiente y la integra en el rango, su cambio terminológico más visible.
+\item \textbf{Exactitud} --- proximidad entre el valor hallado y el verdadero o de referencia.
+\item \textbf{Precisión} --- concordancia entre medidas repetidas, examinada en tres niveles: repetibilidad (mismas condiciones, intervalo corto), precisión intermedia (variaciones internas del laboratorio: días, analistas, equipos) y reproducibilidad (entre laboratorios distintos).
+\item \textbf{Límite de detección (DL)} --- menor cantidad detectable aunque no cuantificable.
+\item \textbf{Límite de cuantificación (QL)} --- menor cantidad cuantificable con exactitud y precisión aceptables. El DL y el QL se determinan por evaluación visual, por relación señal/ruido (habitualmente 3:1 para el DL y al menos 10:1 para el QL) o a partir de la desviación estándar de la respuesta y la pendiente de la recta de calibrado (DL${}=3{,}3\,\sigma/S$; QL${}=10\,\sigma/S$).
+\item \textbf{Robustez} --- resistencia del método a variaciones pequeñas y deliberadas de sus condiciones.
+\end{itemize}
+
+\subsection*{1.3. Parámetros exigibles según el tipo de ensayo}
+
+El alcance de la validación escala con la \textbf{información que el resultado debe aportar}. Por eso Q2(R2) clasifica los procedimientos en cuatro tipos de ensayo según lo que miden (Tabla 1): identificación, valoración (contenido o potencia), cuantificación de impurezas y ensayo límite de impurezas. Las características exigibles a cada uno son:
+
+\begin{itemize}
+\item \textbf{Especificidad --- exigible en los cuatro tipos de ensayo.} Cualquier resultado, cualitativo o cuantitativo, depende de que el método distinga el analito de los demás componentes, porque una señal ajena podría deberse a una interferencia. Es condición previa de cualquier otra propiedad.
+\item \textbf{Identificación --- solo especificidad.} Busca una respuesta binaria (¿es esta la sustancia?); no mide cantidad, de modo que exactitud, precisión, rango y límites carecen de objeto.
+\item \textbf{Valoración (contenido o potencia) --- especificidad, respuesta dentro del rango, exactitud y precisión (repetibilidad e intermedia).} Mide cuánto principio activo hay frente a una especificación (en torno al 80--120\,\% de lo declarado): la decisión de conformidad exige una cifra veraz (exactitud) y reproducible (precisión). El límite inferior queda fuera porque se trabaja cerca del 100\,\%, en concentraciones altas.
+\item \textbf{Cuantificación de impurezas --- los parámetros de la valoración más el límite de cuantificación (QL).} Mide igualmente frente a un criterio, en concentraciones muy bajas; por eso importa hasta qué cantidad mínima cuantifica con fiabilidad, que es lo que fija el QL como límite inferior del rango.
+\item \textbf{Ensayo límite de impurezas --- especificidad y límite de detección (DL).} Decide únicamente si la impureza supera un umbral (pasa/no pasa), sin cuantificarla. Lo crítico es \emph{detectarla} a la concentración del límite, papel del DL.
+\end{itemize}
+
+La falta de especificidad de un procedimiento debe compensarse con uno o más procedimientos analíticos de apoyo.
+
+\subsection*{1.4. Verificación y transferencia de métodos}
+
+El \textbf{alcance} de la validación decide cuándo hay que validar y cuándo basta con verificar. Un método propio se valida por completo (ICH Q2(R2)). Los métodos de las monografías de la Farmacopea Europea se consideran validados durante su elaboración, de modo que el usuario practica sobre ellos una \textbf{verificación}, esto es, la confirmación de su aptitud en las condiciones de uso del laboratorio.
+
+Los \textbf{métodos oficiales} de la Farmacopea Europea y de la RFE son comunes a uso humano y veterinario. La RFE establece la calidad que deben cumplir los principios activos y excipientes de los medicamentos de uso humano y veterinarios, y sus especificaciones constituyen exigencias mínimas de obligado cumplimiento. La \textbf{transferencia} de un método entre laboratorios se trata como un cambio del ciclo de vida (ICH Q14) y puede exigir revalidación parcial o total o un análisis comparativo de muestras.
+
+\subsection*{1.5. Especificidades veterinarias: VICH GL1/GL2 y GL49}
+
+Para uso veterinario la validación es la misma. Las directrices VICH GL1 (definición) y GL2 (metodología) se desarrollan sobre la base de las guías ICH de la misma materia y reproducen los mismos parámetros y los mismos cuatro tipos de ensayo ya descritos. Un matiz las separa de la versión vigente: GL1/GL2 siguen el esquema de la antigua ICH Q2(R1) y conservan la \textbf{linealidad} como parámetro independiente, sin integrarla en el rango como hace Q2(R2).
+
+La validación de residuos es propia del sector veterinario. VICH GL49 valida los métodos de los estudios de depleción de residuos en animales productores de alimentos —tejidos, leche, huevos y miel—, que sustentan los límites máximos de residuos (LMR) y los tiempos de espera; se realizan bajo buenas prácticas de laboratorio (BPL). Su adaptación a la matriz biológica introduce tres cambios:
+
+\begin{itemize}
+\item \textbf{Precisión intralaboratorio} --- sustituye la reproducibilidad entre laboratorios por precisión intralaboratorio, intra e inter-serie.
+\item \textbf{Criterios por concentración} --- los criterios de aceptación dependen de la concentración; para la exactitud van de $-50$ a $+20$\,\% por debajo de 1\,$\mu$g/kg y se estrechan a $-20$/$+10$\,\% por encima de 100\,$\mu$g/kg.
+\item \textbf{Controles de matriz} --- añade selectividad frente a interferencias endógenas, estabilidad en matriz y estabilidad de la muestra procesada.
+\end{itemize}
+
+\section*{2. NOMENCLATURA Y METODOLOGÍA}
+
+\subsection*{2.1. Metodología del estudio de validación}
+
+El estudio de validación se diseña de forma integrada y se documenta en dos piezas. Antes de empezar se redacta un protocolo de validación con el propósito previsto del método y las características de desempeño que se van a estudiar con sus criterios; los resultados se recogen después en un informe de validación. Para ganar eficiencia, los experimentos se agrupan cuando es posible —el caso típico es evaluar \textbf{exactitud y precisión} en un \textbf{enfoque combinado}, sobre las mismas series de medidas— y se cubre todo el intervalo de trabajo.
+
+Ese intervalo recibe en Q2(R2) un nombre preciso, el \textbf{rango notificable}.
+
+\begin{defbox}[Def. --- Rango notificable (\textit{reportable range})]
+\textbf{Rango notificable}: intervalo, derivado habitualmente de la especificación y dependiente del uso previsto, en el que el método debe ofrecer respuesta, exactitud y precisión aceptables. Se confirma demostrando que el procedimiento da resultados con ese nivel de calidad, y debe incluir los límites superior e inferior de la especificación.
+\end{defbox}
+
+El método ha de ser fiable en toda la franja de concentraciones en que se decide la conformidad, y no solo en el punto nominal. Caso especial son los \textbf{métodos indicadores de estabilidad} (\textit{stability-indicating}), los que detectan los cambios de calidad del producto durante su conservación. En ellos hay que demostrar la especificidad frente a los productos de degradación relevantes, incluyendo en el estudio muestras con esos degradantes —enriquecidas, sometidas a estrés o envejecidas—, porque de otro modo el método confundiría el principio activo con aquello en lo que se descompone.
+
+\subsection*{2.2. Nomenclatura del ciclo de vida: el desarrollo del método (ICH Q14)}
+
+Antes de la validación está el \textbf{desarrollo} del método, la etapa en que se diseña y se conoce. ICH Q14 «Analytical Procedure Development» ordena y nombra ese desarrollo y complementa a Q2, trasladando al laboratorio la lógica de \emph{calidad por diseño} de ICH Q8. Su nomenclatura forma una \textbf{cadena temporal} en la que cada eslabón alimenta al siguiente, y en ese orden se recorre.
+
+El primer eslabón es el \textbf{Perfil Analítico Objetivo} (ATP, \textit{Analytical Target Profile}), que se fija antes de elegir la técnica.
+
+\begin{defbox}[Def. --- Perfil Analítico Objetivo (ATP)]
+\textbf{Perfil Analítico Objetivo (ATP)}: definición fijada de antemano de qué debe medir el método y con qué calidad --- el propósito previsto, los atributos del producto que deben medirse y las características de desempeño con sus criterios de aceptación.
+\end{defbox}
+
+Del ATP depende la \textbf{elección de la técnica} analítica, porque varias técnicas pueden satisfacer un mismo perfil. Elegida una, el propio ATP sirve de base para derivar los criterios de validación de ICH Q2. Documentarlo formalmente es opcional, y su ventaja está en permitir sustituir una técnica por otra a lo largo de la vida del producto sin cambiar el objetivo de la medida.
+
+Con la técnica ya elegida, Q14 admite dos formas de desarrollar el método, combinables entre sí:
+
+\begin{itemize}
+\item \textbf{Enfoque mínimo} --- cubre lo imprescindible: (i) identificar los atributos del producto que hay que medir; (ii) elegir la técnica y el equipo; (iii) estudiar las características de desempeño —especificidad, exactitud y precisión en el rango notificable, robustez—; (iv) documentar el método con su estrategia de control.
+\item \textbf{Enfoque ampliado} (\textit{enhanced}) --- añade un estudio sistemático. Con análisis de riesgos y experimentos, a menudo multivariantes, se identifica qué parámetros del método influyen en el resultado y en qué márgenes sigue siendo fiable.
+\end{itemize}
+
+El enfoque ampliado estudia además los \textbf{márgenes} en que el método mantiene su desempeño, escalonados en dos niveles: uno para un solo parámetro y otro para varios combinados.
+
+\begin{defbox}[Def. --- PAR y MODR]
+\textbf{PAR} (\textit{proven acceptable range}, rango aceptable probado): margen de un parámetro dentro del cual, manteniendo fijos los demás, el método sigue cumpliendo los criterios de desempeño.
+
+\textbf{MODR} (\textit{method operable design region}, región operativa de diseño): combinación de rangos de dos o más parámetros dentro de la cual se cumplen los criterios y queda asegurada la calidad del resultado.
+\end{defbox}
+
+Su utilidad es regulatoria. Moverse dentro de un PAR o una MODR ya aprobados no exige notificar el cambio a la autoridad, lo que da flexibilidad para ajustar el método sin reabrir el expediente.
+
+Esa flexibilidad se concreta en las \textbf{condiciones establecidas} (EC, \textit{established conditions}), último eslabón de la cadena.
+
+\begin{defbox}[Def. --- Condiciones establecidas (EC)]
+\textbf{Condiciones establecidas (EC)}: elementos del método jurídicamente vinculantes, necesarios para asegurar la calidad; cualquier cambio en ellos obliga a presentar una variación a la autoridad (en línea con ICH Q12).
+\end{defbox}
+
+Un buen conocimiento del método, propio del enfoque ampliado, permite fijar un conjunto de EC más ajustado y reservar mayor margen de maniobra. Con el enfoque mínimo las condiciones tienden a ser numerosas y los parámetros quedan fijados.
+
+\section*{CONCLUSIÓN}
+
+La validación asegura que el control de calidad descansa en métodos fiables, y cada tipo de ensayo exige solo las características que su decisión requiere. ICH Q2(R2) y Q14 articulan parámetros, desarrollo y ciclo de vida; la Farmacopea Europea y la Real Farmacopea Española aportan los métodos oficiales, comunes a medicamentos de uso humano y veterinario.
+
+\end{multicols}
+
+\bigskip
+\section*{Anexo (repaso): el ciclo de vida del método analítico (ICH Q14)}
+\footnotesize
+La nomenclatura de Q14 forma una \textbf{cadena temporal}: cada eslabón alimenta el siguiente. Del \textbf{ATP} se derivan los criterios de validación de \textbf{Q2}; los estudios de rangos fijan \textbf{PAR} y \textbf{MODR}; y las \textbf{condiciones establecidas} determinan qué cambios habrá que notificar a la autoridad (Q12).
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, node distance=0.38cm,
+  box/.style={rectangle, rounded corners=2pt, draw=blue!55!black, fill=blue!5,
+    text width=2.35cm, align=center, minimum height=1.7cm, inner sep=3pt}]
+\node[box] (atp) {\textbf{1. ATP}\\¿qué medir y con qué calidad? (antes de elegir técnica)};
+\node[box, right=of atp] (tec) {\textbf{2. Elección de técnica}\\varias pueden cumplir un mismo ATP};
+\node[box, right=of tec] (des) {\textbf{3. Desarrollo}\\enfoque mínimo o ampliado (riesgos, DoE)};
+\node[box, right=of des] (val) {\textbf{4. Validación (Q2)}\\criterios derivados del ATP};
+\node[box, right=of val] (par) {\textbf{5. PAR / MODR}\\márgenes probados de aptitud};
+\node[box, right=of par] (ec) {\textbf{6. EC + Q12}\\qué cambios hay que notificar};
+\draw[->, very thick, blue!55!black] (atp) -- (tec);
+\draw[->, very thick, blue!55!black] (tec) -- (des);
+\draw[->, very thick, blue!55!black] (des) -- (val);
+\draw[->, very thick, blue!55!black] (val) -- (par);
+\draw[->, very thick, blue!55!black] (par) -- (ec);
+\end{tikzpicture}
+\end{center}
+
+\footnotesize\textit{Regla mnemotécnica:} «\textbf{A}ntes de \textbf{P}robar \textbf{M}árgenes, \textbf{E}stablece condiciones» (ATP $\to$ PAR $\to$ MODR $\to$ EC). Y para no confundir los márgenes: \textbf{PAR} = una recta (un parámetro); \textbf{MODR} = una región (varios parámetros combinados).
+
+\end{document}

@@ -1,0 +1,280 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 18}}
+\rhead{\small ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 18}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Evaluación de ensayos clínicos con medicamentos de uso humano:}}\\
+    {\normalsize \textit{análisis de supervivencia; análisis por subgrupos; ajuste por covariables;}}\\
+    {\normalsize \textit{multiplicidad; missing data.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+Un ensayo confirmatorio bien diseñado puede todavía dar una conclusión equivocada si el análisis se decide después de ver los datos. Los cinco apartados del título son las decisiones de análisis que más margen dejan a esa elección: cómo se trata el tiempo hasta el acontecimiento, qué se concluye de un subgrupo, qué covariables entran en el modelo, cuántos contrastes se hacen y qué se hace con lo que falta.
+
+La obligación de fijarlas por escrito nace del \textbf{Reglamento (UE) n.º 536/2014 sobre los ensayos clínicos de medicamentos de uso humano}, cuyo protocolo describe los métodos estadísticos, el nivel de significación, los procedimientos utilizados para contabilizar los datos perdidos, no utilizados y erróneos y para comunicar cualquier desviación del plan estadístico original, y la selección de los sujetos que se van a incluir en el análisis. El desarrollo técnico lo aportan la directriz \textbf{ICH E9} de principios estadísticos para los ensayos clínicos, del \textbf{Consejo Internacional para la Armonización (ICH)}, y tres guías de la \textbf{Agencia Europea de Medicamentos (EMA)} sobre subgrupos, covariables basales y datos faltantes, más sus puntos a considerar sobre multiplicidad.
+\section*{1. ANÁLISIS DE SUPERVIVENCIA}
+
+\textit{Fuentes --- \textbf{ICH E9}, guía de la EMA sobre \textbf{evaluación clínica de medicamentos antineoplásicos} y su \textbf{apéndice sobre supervivencia libre de progresión}, manual \textbf{Cochrane}.}
+
+Se aplica a las variables de \textbf{tiempo hasta el acontecimiento}, que reúnen dos datos por sujeto: un periodo durante el cual no se observó el acontecimiento y un indicador de si ese periodo terminó en acontecimiento o solo en el fin de la observación. Definir la variable ya obliga a elegir: enunciar «mortalidad» sin más es inadecuado, porque puede compararse la proporción de vivos en momentos fijos o la distribución de los tiempos.
+
+\begin{defbox}[Def. --- Censura y razón de riesgos]
+Un sujeto está \textbf{censurado} cuando su periodo de observación termina sin que se haya producido el acontecimiento; su tiempo libre de acontecimiento aporta información y el sujeto se incluye en el análisis. La \textbf{razón de riesgos} describe cuántas veces más o menos probable es que sufra el acontecimiento en un momento dado si recibe la intervención experimental en lugar del comparador, y suponer que se mantiene constante durante el seguimiento es el supuesto de \textbf{riesgos proporcionales}.
+\end{defbox}
+
+\subsection*{1.1. Las variables y los métodos}
+
+En oncología conviven tres variables: (i) la \textbf{supervivencia libre de progresión}, desde la aleatorización hasta la progresión objetiva o la muerte por cualquier causa, lo que ocurra antes; (ii) la \textbf{supervivencia libre de enfermedad}, que sustituye la progresión por la recidiva; (iii) la \textbf{supervivencia global}, hasta la muerte, que es, desde la perspectiva clínica y desde la metodológica, el resultado más convincente de un ensayo. Cuando la principal es la libre de progresión, la global se comunica como secundaria, y a la inversa.
+
+Tres herramientas resuelven el análisis.
+\begin{itemize}
+\item \textbf{Curva de Kaplan-Meier.} Estima la función de supervivencia teniendo en cuenta la censura de los acontecimientos. De ella sale la \textbf{mediana}, el instante en que la curva cruza el 50 \%: la mitad de los sujetos sobrevive más de ese tiempo.
+\item \textbf{Prueba de log-rank.} Compara las curvas completas; su estadístico, la diferencia entre acontecimientos observados y esperados dividida por su varianza, estima el logaritmo de la razón de riesgos.
+\item \textbf{Regresión de Cox.} El modelo de riesgos proporcionales produce estimaciones directas del logaritmo de la razón de riesgos y de su error estándar y admite covariables, lo que lo hace la vía habitual de ajuste con estas variables.
+\end{itemize}
+
+\subsection*{1.2. Lo que exige la evaluación}
+
+El tamaño del efecto se cuantifica representando las funciones de supervivencia y estimando la razón de riesgos, la mediana y el porcentaje de pacientes libres de acontecimiento en instantes concretos; conviene no apoyarse en exceso en la diferencia de medianas, porque informa menos que la curva completa. La supervivencia libre de progresión combina acontecimientos distintos, de modo que cada tipo se analiza por separado, con riesgos competitivos cuando procede. Dos cautelas más acompañan al método.
+\begin{itemize}
+\item \textbf{Censura no informativa.} Kaplan-Meier, log-rank y Cox manejan al paciente censurado con una suposición implícita: desde que deja de observarse, su riesgo es el mismo que el de los pacientes que siguen en el ensayo, y la censura solo oculta cuándo le habría llegado el acontecimiento. De ahí la condición de validez: los métodos habituales solo son válidos si la censura no guarda relación con factores asociados al verdadero tiempo de supervivencia, lo que se llama censura no informativa.
+
+La censura es \textbf{informativa} cuando el motivo por el que se deja de observar al paciente está ligado a su pronóstico. El caso típico es el paciente que deja el fármaco del estudio antes de que se haya documentado su progresión. Si en ese momento se le deja de evaluar y se le censura, el motivo del abandono, como la toxicidad o el deterioro clínico, suele anunciar un pronóstico peor que el de quien continúa. Por eso censurar a los pacientes que abandonan el tratamiento del estudio antes de la progresión confirmada produce probablemente censura informativa, y siempre ha de cuestionarse si es adecuado censurarlos en el análisis. Al censurarlo, el análisis le atribuye el riesgo de los que siguen, y su brazo aparece más favorable de lo que es. La salida es seguir evaluándolo: a todos los pacientes aleatorizados se les recogen los datos según el calendario de evaluación previsto, y la fecha de progresión se asigna por la primera evidencia objetiva, con independencia de la suspensión del fármaco o del cambio de tratamiento. La censura informativa puede llevar a conclusiones erróneas sobre la magnitud de la diferencia entre tratamientos, carece de corrección satisfactoria y se minimiza con un diseño y una conducción adecuados del ensayo.
+
+La probabilidad de que la censura sea informativa depende de por qué termina la observación.
+\begin{itemize}
+\item \textbf{Censura administrativa.} Paciente con seguimiento completo que llega al corte de datos del análisis sin haber sufrido el acontecimiento. Deja de observarse porque el análisis se hace en esa fecha, un motivo ajeno a su evolución, y el supuesto de censura no informativa se cumple en general.
+\item \textbf{Censura prematura.} Paciente con seguimiento incompleto al corte de datos: su observación terminó antes de lo previsto por una razón que puede estar ligada a su evolución. En este grupo el supuesto se examina de forma sistemática con los métodos habituales de supervivencia:
+\begin{itemize}
+\item tiempo hasta la censura, por ejemplo con curvas de Kaplan-Meier;
+\item patrones de censura según las covariables;
+\item asociación entre la censura y covariables que puedan relacionarse con el acontecimiento, como la carga tumoral, y diferencias entre brazos.
+\end{itemize}
+\end{itemize}
+La magnitud de la censura informativa se discute en el informe del ensayo clínico.
+\item \textbf{Sesgo de detección.} Los métodos y la frecuencia de evaluación son los mismos en todos los brazos, aunque los ciclos duren distinto: si un brazo tiene más toxicidad, sus progresiones se detectan antes, y los ensayos sin enmascaramiento quedan expuestos cuando un cambio clínico provoca una evaluación no programada.
+\end{itemize}
+
+\section*{2. ANÁLISIS POR SUBGRUPOS}
+
+\textit{Fuentes --- guía de la EMA sobre \textbf{investigación de subgrupos en ensayos clínicos confirmatorios}, puntos a considerar sobre \textbf{multiplicidad}, \textbf{ICH E9}.}
+
+\begin{defbox}[Def. --- Subgrupo y subpoblación]
+Un \textbf{subgrupo} es un subconjunto de la población del ensayo definido por uno o más factores intrínsecos y extrínsecos de los pacientes investigados, medidos habitualmente en el momento basal. Una \textbf{subpoblación} es un subconjunto de la población de pacientes descrita en la indicación terapéutica solicitada.
+\end{defbox}
+
+Los dos conceptos se distinguen por el conjunto del que se recortan. El subgrupo se recorta entre los pacientes que participaron en el ensayo, por ejemplo los mayores de 75 años que fueron aleatorizados. La subpoblación se recorta entre los pacientes que recibirán el medicamento si se autoriza con la indicación que se pide, por ejemplo todos los mayores de 75 años que padecen esa enfermedad. Trasladar lo observado en un subgrupo a la subpoblación correspondiente exige el mismo razonamiento que preguntarse si la población del ensayo representa a la población de la indicación, es decir, su validez externa.
+
+Los factores que definen un subgrupo son de dos clases, según la guía ICH E5 sobre factores étnicos.
+\begin{itemize}
+\item \textbf{Factores intrínsecos.} Características genéticas y fisiológicas del paciente, como el polimorfismo genético, la edad, el sexo, la talla, el peso, la composición corporal y la disfunción de órganos.
+\item \textbf{Factores extrínsecos.} Características culturales y ambientales, ligadas al entorno del paciente y a la práctica médica que recibe, como la medicación concomitante o la región.
+\end{itemize}
+
+La guía de la EMA pone como ejemplos de subgrupos los definidos por:
+\begin{itemize}
+\item características demográficas, incluidos biomarcadores genéticos o de otro tipo;
+\item características de la enfermedad, como su gravedad o su tipo;
+\item aspectos ambientales;
+\item consideraciones clínicas, como la medicación concomitante;
+\item la región o el centro.
+\end{itemize}
+
+Las covariables medidas después del momento basal pueden estar afectadas por el tratamiento y no suelen ser adecuadas para definir subgrupos. Los pacientes que quedan fuera de un subgrupo forman el subgrupo complementario: si el subgrupo son los mayores de 75 años, su complementario son los de 75 años o menos.
+
+\subsection*{2.1. Exploración frente a estrategia confirmatoria}
+
+Conviene distinguir dos usos.
+\begin{itemize}
+\item \textbf{Uso exploratorio.} Comprobar la aplicabilidad del efecto a toda la población. Son análisis exploratorios, deben identificarse como tales y se interpretan con cautela; una conclusión de eficacia o de falta de eficacia basada solo en ellos es improbable que se acepte.
+\item \textbf{Uso confirmatorio.} Reclamar eficacia en un subgrupo concreto. Exige preespecificar la hipótesis nula y una estrategia de análisis confirmatoria; en ausencia de efecto significativo en la población global es muy improbable que se acepte. Es entonces un problema de contraste múltiple, porque el ensayo contrasta a la vez hipótesis del subgrupo y de la población completa.
+\end{itemize}
+
+Alegar el riesgo de falsos positivos para ignorar los efectos diferenciales equivaldría a no investigar la hipótesis de consistencia, que no cabe suponer sin investigación ni discusión.
+
+\subsection*{2.2. Los conceptos de la evaluación}
+
+Cuatro nociones ordenan el juicio.
+\begin{itemize}
+\item \textbf{Heterogeneidad.} Grado de diferencias dentro de la población en factores pronósticos del desenlace o predictivos del efecto; cuanto más heterogénea, más importa investigar los subgrupos.
+\item \textbf{Consistencia.} Grado en que los efectos estimados en los subgrupos relevantes aseguran que el efecto global se aplica a toda la población del ensayo.
+\item \textbf{Credibilidad.} Grado en que un hallazgo puede darse por bien fundado; depende de la definición previa bien razonada, de la plausibilidad biológica y de la replicación.
+\item \textbf{Factores sospechosos.} Sexo, edad, región, gravedad de la enfermedad, origen étnico, insuficiencia renal o diferencias de absorción o metabolismo causan heterogeneidad conocida, y su análisis es parte habitual de la evaluación.
+\end{itemize}
+
+\subsection*{2.3. Presentación y decisión}
+
+Los resultados se presentan con estimaciones e intervalos de confianza, siempre junto al subgrupo complementario, y con variables dicotómicas o categóricas se espera un \textbf{gráfico de bosque}. Las pruebas de interacción tienen un papel limitado, generan señal para inspeccionar y no pueden ser la única herramienta; si se hacen, se emplean niveles de significación superiores al 5 \%. La interacción depende de la escala: en modelos lineales expresa desviaciones de la aditividad y en modelos logísticos o de Cox de un modelo multiplicativo. Esta exploración no se ajusta por multiplicidad, porque sirve de indicador de la necesidad de explorar más. La consecuencia reguladora llega al final: la indicación puede restringirse si aparece heterogeneidad fuerte e inexplicada en subpoblaciones importantes, o si cabe suponerla sin poder evaluarla.
+
+En la planificación, se prevén dos niveles: los \textbf{subgrupos clave}, entre ellos los factores usados para estratificar, y los \textbf{exploratorios}, para el resto de características; el protocolo recoge la lista y su clasificación.
+
+\section*{3. AJUSTE POR COVARIABLES}
+
+\textit{Fuentes --- guía de la EMA sobre \textbf{ajuste por covariables basales en ensayos clínicos}, \textbf{ICH E9}.}
+
+La aleatorización equilibra los grupos en promedio, y aun así se observan desequilibrios en un ensayo concreto. El ajuste por covariables persigue algo distinto del equilibrio: aprovechar lo que ya se sabe que influye en el resultado para estimar el efecto con más precisión.
+
+\begin{defbox}[Def. --- Covariable basal]
+Una \textbf{covariable basal} es un factor cualitativo o una variable cuantitativa medidos u observados antes de la aleatorización y de los que se espera que influyan en la variable principal. Pueden ser variables demográficas como la edad o el peso, características de la enfermedad como su duración o gravedad, factores pronósticos con fundamento fisiopatológico aceptado, o el centro; con frecuencia se dispone además del valor basal de la propia variable principal.
+\end{defbox}
+
+\subsection*{3.1. En el diseño}
+
+La \textbf{aleatorización estratificada} reduce la probabilidad de desequilibrios dentro de los niveles de covariables cualitativas o categorizadas; se estratifica (i) porque el equilibrio en covariables pronósticas aumenta la credibilidad, (ii) porque mejora la eficiencia de la estimación en ensayos pequeños, (iii) porque ayuda a interpretar el efecto cuando se espera que varíe entre subgrupos preespecificados y (iv) a veces por conveniencia administrativa. El número de factores tiene un límite práctico, y cuando no bastan se recurre a la \textbf{asignación dinámica}, que minimiza la suma ponderada de los desequilibrios; no garantiza el equilibrio dentro de las combinaciones, y los esquemas deterministas deben evitarse.
+
+\subsection*{3.2. En el análisis}
+
+La técnica depende de la naturaleza de la variable: análisis de la varianza o de la covarianza con variable principal cuantitativa, \textbf{regresión logística} con datos binarios o categóricos, \textbf{regresión de Cox} con datos de tiempo hasta el acontecimiento, y análisis estratificados como la prueba de Cochran-Mantel-Haenszel con datos binarios. Seis reglas gobiernan la elección de las covariables.
+\begin{itemize}
+\item \textbf{Asociación con el resultado.} El motivo es la asociación fuerte o moderada con la variable principal, aunque un valor p menor no basta para demostrar un efecto clínicamente útil.
+\item \textbf{Factores de estratificación.} Se incluyen en el análisis principal con independencia de su valor pronóstico, salvo las usadas solo por razones administrativas, y cualquier desajuste se explica.
+\item \textbf{Valor basal continuo.} Con variable principal continua, tanto si se analiza el valor bruto como el cambio respecto al basal, el valor basal se incluye como covariable.
+\item \textbf{Desequilibrio observado después.} Un desequilibrio basal observado no es razón para incluir esa medida como covariable en el análisis principal; si afecta a un factor pronóstico, se hacen análisis de sensibilidad que la incluyan.
+\item \textbf{Afectadas por el tratamiento.} Las medidas después de aleatorizar, como la duración del tratamiento, el cumplimiento o el uso de medicación de rescate, quedan fuera, porque el ajuste puede ocultar o exagerar el efecto.
+\item \textbf{Número y selección.} Sin conocimiento previo asentado, es más seguro un modelo con pocas covariables, y los métodos que las seleccionan a posteriori por su asociación con el resultado deben evitarse: la relevancia se justifica desde una fuente distinta del propio conjunto de datos.
+\end{itemize}
+
+El modelo principal no incluye interacciones entre el tratamiento y las covariables; si se esperan interacciones sustanciales, el ensayo se diseña para estimar por separado el efecto en los subgrupos correspondientes.
+
+\section*{4. MULTIPLICIDAD}
+
+\textit{Fuentes --- puntos a considerar de la EMA sobre \textbf{multiplicidad en ensayos clínicos}, \textbf{ICH E9}.}
+
+La preocupación habitual con la multiplicidad es que, mal tratada, se hagan afirmaciones infundadas sobre la eficacia por una tasa inflada de conclusiones falsamente positivas. Si se contrastan cinco subgrupos, de forma independiente y cada uno a un nivel de significación del 2,5 \% unilateral, la probabilidad de encontrar al menos un falso positivo estadísticamente significativo sube al 12 \%. El daño aparece siempre que cabe elegir el resultado más favorable entre dos o más análisis.
+
+\begin{defbox}[Def. --- Control del error de tipo I por familia]
+Controlar el error de tipo I significa controlarlo \textbf{por familia y en sentido fuerte}: se controla la probabilidad de rechazar al menos una hipótesis nula verdadera, sea cual sea el subconjunto de hipótesis nulas que resulte ser cierto.
+\end{defbox}
+
+La multiplicidad surge de varias variables principales, de varias comparaciones de tratamientos, de la evaluación repetida en el tiempo y de los análisis intermedios; se prefieren los métodos que la evitan, como identificar la variable principal clave o usar el área bajo la curva, y lo que quede se identifica en el protocolo con su procedimiento de ajuste o la explicación de por qué no hace falta.
+
+\subsection*{4.1. Cuándo no hace falta ajustar}
+
+El único estudio que no requiere ajuste alguno es el de dos grupos, una sola variable principal, una sola hipótesis nula preespecificada y sin análisis intermedios. Cinco situaciones frecuentes tampoco lo exigen.
+\begin{itemize}
+\item \textbf{Varias principales exigidas.} Cuando se necesita significación en todas las principales no hace falta ajuste formal, porque no hay oportunidad de elegir el resultado más favorable; a cambio se infla el error de tipo II, que en el peor caso es la suma de los individuales.
+\item \textbf{Orden jerárquico.} Con variables principales ordenadas por relevancia clínica tampoco, y no cabe reclamación confirmatoria por debajo de aquella cuya hipótesis nula fue la primera que no pudo rechazarse.
+\item \textbf{Conjuntos de análisis.} Los análisis sobre subconjuntos de sujetos hechos para investigar la sensibilidad de la conclusión principal no se someten a ajuste.
+\item \textbf{Diseño de tres brazos.} Si el estudio persigue a la vez la superioridad del investigado sobre placebo, la de la referencia sobre placebo y que el investigado conserve la mayor parte de la eficacia de la referencia, las tres deben ser significativas y no hace falta ajuste.
+\item \textbf{Combinación fija.} El estudio es positivo si la combinación se muestra superior a ambos componentes, y no hace falta ajustar porque ambas comparaciones por pares deben ser significativas.
+\end{itemize}
+
+\subsection*{4.2. Cuándo el control es obligatorio}
+
+En los estudios de dosis-respuesta terapéutica dirigidos a identificar una o varias dosis para su uso recomendado, el control del error de tipo I por familia en sentido fuerte es obligatorio; también para reclamar eficacia en un subgrupo o en una variable secundaria una vez alcanzado el objetivo primario. Ante una situación de contraste múltiple no prevista hace falta un enfoque conservador, como el procedimiento de Bonferroni o uno afín, con la pérdida de potencia que lleva aparejada.
+
+La seguridad sigue la regla inversa. Cuando se usan muchos contrastes como dispositivo de señalización de un riesgo potencial, el ajuste por multiplicidad es contraproducente, y la importancia y la plausibilidad de los resultados dependen del conocimiento previo de la farmacología del medicamento.
+
+\section*{5. DATOS FALTANTES}
+
+\textit{Fuentes --- guía de la EMA sobre \textbf{datos faltantes en ensayos clínicos confirmatorios}, \textbf{ICH E9}.}
+
+El objetivo es capturar todos los datos de todos los pacientes, incluidos los que interrumpen el tratamiento. Es inevitable que falten algunos, y simplemente ignorarlos no es una opción aceptable. La pérdida de potencia es la consecuencia menor; la grave es el sesgo, porque quienes abandonan tienden a valores extremos.
+
+La cantidad depende de cuatro factores: (i) la naturaleza de la variable, con menos pérdidas cuando es la mortalidad que cuando exige participación activa del paciente; (ii) la duración del ensayo; (iii) la indicación terapéutica, con más pérdidas donde la adherencia es baja, como en los trastornos psiquiátricos; (iv) la modalidad de tratamiento.
+
+\begin{defbox}[Def. --- Mecanismos de ausencia]
+Un dato \textbf{falta completamente al azar} si la probabilidad de que falte no depende de mediciones observadas ni no observadas; el ejemplo típico es el paciente que se muda por motivos ajenos a su salud. \textbf{Falta al azar} si depende solo de mediciones observadas, de modo que la respuesta puede estimarse sin sesgo con los datos observados. \textbf{No falta al azar} cuando depende de mediciones no observadas.
+\end{defbox}
+
+Saber si el supuesto de ausencia al azar es apropiado no resulta posible en la práctica, y sostener que ningún dato falta de forma no aleatoria es inverosímil.
+
+\subsection*{5.1. Prevención y preespecificación}
+
+Se recomienda seguir recogiendo datos de desenlace clínico después de que el paciente cese el tratamiento: ese abandono recuperado ofrece la mejor aproximación al conjunto de análisis completo. No hay método universalmente aplicable y distintos enfoques llevan a conclusiones distintas, de modo que preespecificarlos en el protocolo o en el plan de análisis evita que la elección la dirijan los datos.
+
+\subsection*{5.2. Métodos}
+
+El \textbf{análisis de casos completos} no puede recomendarse como principal: vulnera el principio de intención de tratar y está sujeto a sesgo; cabe como análisis secundario de apoyo. Los métodos admisibles forman tres familias.
+\begin{itemize}
+\item \textbf{Imputación simple.} El \textbf{último valor arrastrado} imputa el último valor medido a las evaluaciones posteriores y solo bajo supuestos restrictivos es insesgado. Si el estado del paciente se deteriora con el tiempo, como en la enfermedad de Alzheimer, da resultados demasiado optimistas y no se considera apropiado. Donde la condición mejora espontáneamente, como en la depresión, puede ser conservador. El \textbf{valor basal arrastrado} encaja en el dolor crónico, donde cabe suponer que el dolor vuelve a su nivel basal.
+\item \textbf{Imputación múltiple.} La imputación simple sesga a la baja el error estándar al ignorar la incertidumbre de lo imputado; la múltiple genera varias copias del conjunto original, las analiza como completas y combina las estimaciones teniendo en cuenta esa incertidumbre.
+\item \textbf{Modelos sin imputación explícita.} Con respuestas continuas, (i) modelos lineales mixtos para medidas repetidas; con categóricas o recuentos, (ii) ecuaciones de estimación generalizadas y (iii) modelos lineales generalizados mixtos. Son aplicables bajo los supuestos de ausencia completamente al azar y al azar. Presentarlos como solución integral suponiendo que los datos faltan al azar no es aceptable.
+\end{itemize}
+
+\subsection*{5.3. Análisis de sensibilidad}
+
+Los datos faltantes se manejan de forma distinta a como los maneja el análisis principal, y repetir métodos con los mismos supuestos no basta: debe mostrarse cómo influyen supuestos diferentes. El \textbf{análisis del peor caso} asigna el mejor desenlace posible a los valores que faltan del control y el peor a los del experimental: si aun así el resultado es favorable, es robusto. En el análisis de respondedores lo normal es contar como fracaso al que se retira prematuramente, y el informe incluye curvas de Kaplan-Meier de los patrones de abandono.
+
+\section*{CONCLUSIÓN}
+
+Las cinco decisiones comparten una misma exigencia: quedar escritas en el protocolo o en el plan de análisis estadístico antes de conocer los datos, con el método que evita el sesgo a favor del producto en investigación y con los análisis que ponen a prueba sus supuestos.
+
+\end{multicols}
+
+\section*{ANEXO --- Ajuste del error de tipo I: las situaciones tasadas}
+
+\noindent\textbf{Situaciones que NO exigen ajuste formal.}
+\begin{itemize}
+\item Dos grupos, una \textbf{sola variable principal}, una hipótesis nula y sin análisis intermedios (el único estudio que no requiere ajuste alguno).
+\item Varias variables principales que deban ser \textbf{todas} significativas (no hay oportunidad de elegir el resultado más favorable; se infla el error de tipo II).
+\item Variables principales ordenadas \textbf{jerárquicamente} (sin reclamación confirmatoria por debajo de la primera hipótesis no rechazada).
+\item Análisis sobre subconjuntos de sujetos para probar la \textbf{sensibilidad} del resultado principal (su fin es aumentar la confianza en el análisis principal).
+\item Diseño de \textbf{tres brazos} con las tres comparaciones exigidas (superioridad frente a placebo del investigado y de la referencia, y no inferioridad frente a la referencia).
+\item Una \textbf{combinación fija} superior a cada componente (ambas comparaciones por pares deben ser significativas).
+\item Exploración de \textbf{subgrupos} y pruebas de interacción (el ajuste sería contraintuitivo y no se recomienda).
+\item Contrastes de \textbf{seguridad} usados como señal (el ajuste es contraproducente para las consideraciones de seguridad).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Situaciones que SÍ lo exigen.}
+\begin{itemize}
+\item Estudios de \textbf{dosis-respuesta} que buscan recomendar una o varias dosis (el control por familia en sentido fuerte es obligatorio).
+\item Reclamación en un \textbf{subgrupo} (hipótesis nula preespecificada y estrategia confirmatoria).
+\item Situación de contraste múltiple \textbf{no prevista} (enfoque conservador, Bonferroni o afín, con pérdida de potencia).
+\end{itemize}
+\section*{ANEXO II --- El ensayo oncológico visto desde el análisis}
+
+\noindent\textbf{Elección de la variable.} Las variables principales posibles en un ensayo confirmatorio son la supervivencia global, la libre de progresión, la libre de enfermedad y determinados resultados comunicados por el paciente, como el control de síntomas, si la calidad del dato está asegurada.
+
+\medskip
+\noindent\textbf{Elección del comparador.} Entre las referencias disponibles se priorizan los regímenes con duraciones de ciclo similares, porque facilita programar las evaluaciones tumorales de forma idéntica.
+
+\medskip
+\noindent\textbf{Enmascaramiento.} El diseño doble ciego no siempre es útil, por el desenmascaramiento funcional que provocan las diferencias evidentes de toxicidad, ni siempre factible, por exigencias de vigilancia o por brazos control formados por medicamentos a elección del médico; aun así conviene sopesarlo, porque el enmascaramiento reduce los abandonos precoces en el brazo control y el sesgo del investigador en las variables de progresión.
+
+\medskip
+\noindent\textbf{Revisión central independiente.} La evaluación de la progresión está sujeta a error de medida, sobre todo en enfermedad avanzada con muchas lesiones que seguir; el error preocupa poco si se reparte por igual entre brazos y el efecto es grande, y compromete la interpretación si difiere entre brazos o si el efecto es pequeño o moderado.
+\end{document}

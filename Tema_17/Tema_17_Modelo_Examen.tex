@@ -1,0 +1,428 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 17}}
+\rhead{\small Última revisión: 11/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 17}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Evaluación de ensayos clínicos en medicamentos de uso humano y veterinarios:}}\\
+    {\normalsize \textit{interpretación de resultados; variables de eficacia clínicas y subrogadas; variables combinadas;}}\\
+    {\normalsize \textit{análisis por intención de tratar; análisis por protocolo; análisis de sensibilidad.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+Un ensayo clínico compara el efecto de dos o más tratamientos. Evaluarlo consiste en decidir si la diferencia observada entre los grupos es real y si merece la pena, con las reglas que el propio ensayo fijó antes de empezar.
+
+En medicamentos de \textbf{uso humano} la obligación nace del \textbf{Reglamento (UE) n.º 536/2014 sobre los ensayos clínicos de medicamentos de uso humano}, cuyo protocolo especifica los criterios de valoración principales y secundarios y los métodos estadísticos, el nivel de significación y la selección de los sujetos del análisis. En España lo desarrolla el \textbf{Real Decreto 1090/2015}, por el que se regulan los ensayos clínicos con medicamentos, los Comités de Ética de la Investigación con medicamentos y el Registro Español de Estudios Clínicos. En \textbf{veterinaria}, el anexo II del \textbf{Reglamento (UE) 2019/6 sobre medicamentos veterinarios} manda que el diseño, el análisis y la evaluación de los ensayos usen principios estadísticos conformes a las directrices de la Agencia.
+
+El cómo técnico lo aportan la directriz \textbf{ICH E9} de principios estadísticos del \textbf{Consejo Internacional para la Armonización (ICH)}, su adenda \textbf{ICH E9(R1)} sobre estimandos, los puntos a considerar de la \textbf{Agencia Europea de Medicamentos (EMA)} y la guía del \textbf{Comité de Medicamentos de Uso Veterinario (CVMP)}.
+
+\section*{1. INTERPRETACIÓN DE RESULTADOS}
+
+\textit{Fuentes --- \textbf{ICH E9}, puntos a considerar de la EMA sobre \textbf{multiplicidad} y sobre \textbf{un solo estudio pivotal}, \textbf{guía estadística del CVMP}, \textbf{manual Cochrane de revisiones sistemáticas}.}
+
+\subsection*{1.1. Solo cuenta el análisis que ya estaba previsto}
+
+Un ensayo \textbf{confirmatorio} es un ensayo adecuadamente controlado en el que las hipótesis se enuncian de antemano y se evalúan. La que se contrasta es la \textbf{hipótesis nula}, que enuncia que la relación pretendida no se da; el ensayo busca rechazarla. Rechazarla siendo cierta, esto es, dar por eficaz un tratamiento que no lo es, es el \textbf{error de tipo I}. El protocolo fija de antemano con qué probabilidad se admite cometerlo, el \textbf{nivel de significación}, que convencionalmente se sitúa en el 5 \% o menos.
+
+Ese nivel solo se respeta si el análisis estaba decidido antes de mirar los datos. Quien lo escoge después lo escoge por el resultado que ya ha visto, y la probabilidad real de dar por eficaz un tratamiento ineficaz pasa a ser mayor que la declarada. De ahí que solo los análisis previstos en el protocolo sean confirmatorios.
+
+El \textbf{enmascaramiento} es el procedimiento que mantiene al personal designado sin conocer a qué tratamiento se asignó cada sujeto. Esa asignación se guarda en los \textbf{códigos de tratamiento}, y abrir el ciego es consultarlos. El \textbf{plan de análisis estadístico} detalla los análisis previstos y se cierra antes de ese momento, tras la \textbf{revisión a ciegas} de los datos.
+
+La revisión a ciegas es una inspección de los datos ya recogidos que se hace sin conocer todavía la asignación. En ella se decide:
+\begin{itemize}
+\item qué sujetos y qué datos quedan fuera de cada conjunto de análisis;
+\item qué transformación se aplica a la variable y qué observaciones se tratan como valores atípicos;
+\item qué covariables entran en el modelo, esto es, qué características del paciente medidas antes de aleatorizar se descuentan al comparar los grupos.
+\end{itemize}
+Decidirlo sin conocer la asignación introduce menos sesgo que decidirlo después.
+
+Terminado el ensayo, el promotor redacta el \textbf{informe del estudio clínico}, cuya estructura y contenido fija la directriz \textbf{ICH E3}. En él queda por escrito qué parte del análisis estaba prevista y qué parte se decidió sobre la marcha:
+\begin{itemize}
+\item las decisiones de la revisión a ciegas se identifican por separado de las tomadas ya conociendo la asignación;
+\item cada diferencia entre el análisis previsto y el realmente hecho se explica;
+\item los análisis nuevos, surgidos al examinar los datos sin enmascarar, se presentan aparte de los planificados;
+\item todos los sujetos que entraron aparecen contabilizados, con el motivo de cada exclusión.
+\end{itemize}
+
+\subsection*{1.2. Las tres piezas con las que se comunica un resultado}
+
+\begin{itemize}
+\item \textbf{Estimación del efecto.} El tamaño de la diferencia entre tratamientos, medido en la escala de la variable; es la pieza que permite juzgar si el efecto es clínicamente relevante.
+\item \textbf{Intervalo de confianza.} El rango de valores del efecto compatibles con los datos. Uno bilateral del 95 \% deja fuera el valor real con probabilidad del 2,5 \% por cada lado; cuanto más estrecho, más precisa es la estimación. Si incluye la diferencia nula, el valor cero que significa ausencia de efecto, el resultado no es significativo, y un efecto próximo a cero no demuestra que no haya diferencia relevante cuando los límites son amplios.
+\item \textbf{Valor p.} La probabilidad de observar un resultado al menos tan extremo como el obtenido si la hipótesis nula fuera cierta. Uno pequeño indica que la diferencia probablemente existe, sin decir si es importante para el paciente; uno que no alcanza el nivel de significación indica que los datos no bastan para rechazar la hipótesis nula.
+\end{itemize}
+
+El valor p se comunica con su cifra exacta, «p = 0,034», y los contrastes son bilaterales salvo justificación clara.
+
+\subsection*{1.3. De la significación estadística a la relevancia clínica}
+
+El valor p y el intervalo de confianza responden a una sola pregunta, si existe diferencia entre los tratamientos, y son dos maneras de leer el mismo cálculo. La relevancia clínica es una segunda pregunta, si esa diferencia basta para que el paciente la note, y se responde comparando el efecto estimado con la mejora mínima que se considera valiosa en esa enfermedad. Significación estadística y relevancia clínica son por eso juicios distintos, y los valores p van siempre acompañados del intervalo de confianza del tamaño del efecto. Tres instrumentos concretan el segundo juicio.
+\begin{itemize}
+\item \textbf{Umbral de relevancia clínica.} El efecto mínimo que importa en el manejo del paciente, que es la diferencia que el ensayo se propone detectar y con la que se calcula el tamaño de la muestra. Contra ese umbral se lee el intervalo. En un ensayo de \textbf{superioridad}, que busca demostrar que el producto responde mejor que el comparador, el intervalo ha de quedar entero por encima de la diferencia nula; en uno de \textbf{no inferioridad}, que busca demostrar que no responde clínicamente peor, ha de quedar por encima del límite inferior de las diferencias clínicamente relevantes.
+\item \textbf{Análisis de respondedores.} La proporción de pacientes que alcanzan una mejora definida de antemano, que traduce el efecto medio del grupo a un número de pacientes que mejoran. Se usa tras establecer la significación sobre la variable original, con la definición prefijada en el protocolo. Clasificar a cada paciente en respondedor o no descarta cuánto mejoró, y esa pérdida de información obliga a más pacientes para demostrar el mismo efecto, de modo que no rescata un resultado decepcionante.
+\item \textbf{Medidas absolutas.} La \textbf{diferencia de riesgos}, o reducción absoluta del riesgo, resta la proporción de pacientes con el acontecimiento en un grupo y en el otro, y de ella se deriva el \textbf{número necesario a tratar}, los pacientes que hay que tratar con el producto experimental en lugar del comparador para que uno más evite el acontecimiento. Expresan el efecto en pacientes, y por eso permiten ponderar beneficio y daño. El cociente de riesgos y las demás medidas relativas no se interpretan sin conocer el riesgo de partida.
+\end{itemize}
+
+Cuando el expediente de autorización descansa en \textbf{un solo estudio pivotal}, la EMA exige evidencia excepcionalmente convincente.
+
+\section*{2. VARIABLES DE EFICACIA CLÍNICAS Y SUBROGADAS}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{guía estadística del CVMP}, guías de la EMA sobre \textbf{trastornos lipídicos} y \textbf{enfermedad de Alzheimer}.}
+
+\subsection*{2.1. La variable principal y las secundarias}
+
+La \textbf{variable principal} es la medida con la que el ensayo responde a su objetivo. Reúne cuatro rasgos:
+\begin{enumerate}
+\item es la capaz de aportar la evidencia más relevante y convincente relacionada directamente con el objetivo primario;
+\item en general debe haber una sola;
+\item suele ser de eficacia, aunque la seguridad, la calidad de vida y la economía de la salud pueden serlo;
+\item ha de ser fiable y validada, comprobada en su capacidad de medir lo que dice medir y de repetir el resultado, y es la que dimensiona la muestra.
+\end{enumerate}
+Su definición exacta va en el protocolo. Decir «mortalidad» no basta, porque admite comparar la proporción de pacientes vivos en un momento fijo o comparar los tiempos de supervivencia, que son dos análisis distintos; redefinir la variable tras abrir el ciego es casi siempre inaceptable. Las \textbf{variables secundarias} son medidas de apoyo del objetivo primario o medidas de los objetivos secundarios; se predefinen, se explica su papel en la interpretación y su número se limita. La guía del CVMP reproduce estos criterios.
+
+\subsection*{2.2. Variables clínicas y variables subrogadas}
+
+Una \textbf{variable clínica} mide directamente el beneficio para el paciente, como la supervivencia o la desaparición del síntoma que se quiere evitar. La mortalidad es la más robusta de todas porque no admite error de medida.
+
+\begin{defbox}[Def. --- Variable subrogada]
+La \textbf{variable subrogada} es una variable que proporciona una medida indirecta del efecto en situaciones en que la medida directa del efecto clínico no es factible o practicable.
+\end{defbox}
+
+Sustituye la medida directa por un marcador que se mueve antes que el acontecimiento clínico, y así acorta el ensayo y reduce la exposición de los pacientes. Sus dos riesgos son que no prediga el resultado clínico, porque mide un mecanismo sin recoger el conjunto de efectos del tratamiento, y que no ofrezca una medida del beneficio ponderable frente a los efectos adversos. La fuerza de la subrogación se juzga con tres criterios:
+\begin{enumerate}
+\item la plausibilidad biológica de la relación;
+\item la demostración epidemiológica del valor pronóstico de la subrogada para el resultado clínico;
+\item la evidencia de ensayos de que los efectos del tratamiento sobre la subrogada se corresponden con efectos sobre el resultado clínico.
+\end{enumerate}
+Los tres se suman, y el tercero es el más costoso de reunir, porque exige ensayos ya hechos en los que mover el marcador haya venido acompañado de mover el desenlace. La relación establecida para un producto no se transfiere a otro con distinto mecanismo de acción. En veterinaria la subrogada se justifica por su plausibilidad biológica y su valor pronóstico, y ha de estar validada para permitir conclusiones confirmatorias.
+
+Ser clínica o subrogada describe qué mide la variable; ser \textbf{principal o secundaria} describe qué papel cumple en el ensayo, y ambas clasificaciones se cruzan. Una principal puede ser clínica, como la mortalidad en un ensayo de morbimortalidad, y una subrogada puede ocupar cualquiera de los dos papeles:
+\begin{itemize}
+\item \textbf{Subrogada como principal.} Cuando está aceptada como predictor fiable del beneficio en la indicación, como la reducción del colesterol LDL en hipercolesterolemia primaria; ha de ser fiable y validada, igual que cualquier variable principal.
+\item \textbf{Subrogada como secundaria.} Cuando apoya a la principal; la guía de trastornos lipídicos admite la apolipoproteína B o la lipoproteína (a) como medidas secundarias de eficacia si son relevantes para la variable principal.
+\end{itemize}
+
+\subsection*{2.3. Cuándo un marcador alcanza la subrogación}
+
+En hipercolesterolemia primaria la reducción relativa del colesterol LDL es variable principal aceptable siempre que la indicación se limite al efecto hipolipemiante. La subrogación se sostiene ahí sobre dos pruebas:
+\begin{itemize}
+\item la evidencia epidemiológica demuestra una correlación positiva fuerte y una relación causal entre el colesterol LDL y el riesgo de cardiopatía coronaria;
+\item los ensayos han mostrado que el tratamiento hipolipemiante reduce ese riesgo.
+\end{itemize}
+Los marcadores de imagen de la aterosclerosis se quedan fuera, porque carecen de evidencia de que un cambio pequeño en ellos influya en el desenlace.
+
+Un marcador sin validar puede entrar en el ensayo como \textbf{biomarcador de apoyo}: respalda la lectura del resultado clínico y deja la demostración del beneficio a la variable principal. La enfermedad de Alzheimer es el ejemplo, porque ningún biomarcador es todavía una variable subrogada válida. La guía de la EMA pide que el enlentecimiento del declive clínico se acompañe de un programa de biomarcadores que muestre el retraso de la neurodegeneración. En un anticuerpo antiamiloide la reducción de las placas prueba sobre todo que el fármaco alcanza su diana, y pesan más los biomarcadores que reflejan un efecto sobre los mecanismos posteriores de la enfermedad, como los de neurodegeneración.
+
+\section*{3. VARIABLES COMBINADAS}
+
+\textit{Fuentes --- \textbf{ICH E9}, puntos a considerar de la EMA sobre \textbf{multiplicidad}, \textbf{ICH E9(R1)}, \textbf{guía estadística del CVMP}.}
+
+\begin{defbox}[Def. --- Variable combinada]
+Cuando no puede seleccionarse una única variable principal entre varias medidas asociadas al objetivo primario, se integran o combinan en una sola variable \textbf{combinada} o compuesta mediante un algoritmo predefinido.
+\end{defbox}
+
+La EMA distingue dos tipos:
+\begin{itemize}
+\item \textbf{Escala de valoración.} Combina varias medidas clínicas en una puntuación única que suma los distintos apartados, con larga experiencia en psiquiatría y neurología.
+\item \textbf{Tiempo hasta el primer acontecimiento} de una lista predefinida, como muerte, infarto de miocardio o ictus invalidante. Existe porque los componentes son acontecimientos raros que exigirían muestras inmanejables por separado; la combinación eleva la proporción de pacientes con acontecimiento y, con ella, la potencia, que es la probabilidad de que el contraste detecte el efecto cuando realmente existe.
+\end{itemize}
+
+Un ensayo que contrasta tres variables por separado tiene tres ocasiones de salir significativo por azar, y la probabilidad de que al menos una lo sea sin efecto real supera el 5 \% fijado como nivel de significación. Devolverla a ese 5 \% obliga a repartir el nivel entre los tres contrastes, y cada uno pasa a exigir una diferencia mayor. Una sola variable combinada deja un único contraste y evita ese reparto, que es su ventaja estadística: resuelve el problema de la multiplicidad sin requerir ajuste del error de tipo I. A cambio impone condiciones, la primera común a ambos tipos y las demás propias del tiempo hasta el primer acontecimiento (anexo E):
+\begin{itemize}
+\item \textbf{Algoritmo prefijado.} El método de combinación se especifica en el protocolo y la escala resultante se interpreta en términos del tamaño de un beneficio clínicamente relevante.
+\item \textbf{Componentes en el mismo sentido.} Solo entran componentes que el tratamiento afecte previsiblemente de modo similar; uno insensible aumenta la variabilidad y resta sensibilidad para demostrar superioridad.
+\item \textbf{Análisis separado.} Los componentes se analizan aparte como apoyo, y si la mortalidad es uno de ellos se presenta su análisis propio, para excluir un efecto adverso enmascarado por el beneficio en los demás.
+\item \textbf{Indicación fiel.} La \textbf{indicación terapéutica} autorizada no puede reclamar un componente poco frecuente, como la mortalidad cuando hubo pocas muertes.
+\end{itemize}
+
+Las \textbf{variables coprimarias} son más de una variable principal, cada una de las cuales, o un subconjunto de ellas, basta para cubrir el abanico de efectos del tratamiento. Cada variable se mide en su propia escala y se analiza con su propio contraste. El protocolo fija de antemano la \textbf{regla de éxito}, que dice en cuántas de esas variables debe demostrarse el efecto para dar por cumplido el objetivo del ensayo. Según la regla elegida cambia el tratamiento del error:
+\begin{itemize}
+\item \textbf{Sobre una cualquiera.} Basta el efecto sobre una cualquiera de ellas. El ensayo tiene tantas ocasiones de ganar como variables, y por eso el protocolo explica el efecto sobre el error de tipo I y con qué método lo controla.
+\item \textbf{Sobre un número mínimo.} Se exige el efecto sobre un número mínimo de ellas, por ejemplo dos de tres. Sigue habiendo varias combinaciones ganadoras, de modo que también aquí el protocolo explica el efecto sobre el error de tipo I y da el método para controlarlo.
+\item \textbf{Sobre todas.} Se exige el efecto sobre todas. Hay un solo modo de ganar y es el más exigente, así que no hace falta ajustar el error de tipo I, y se cuidan a cambio el error de tipo II y el tamaño muestral. El \textbf{error de tipo II} consiste en no rechazar una hipótesis nula falsa, y aquí crece porque basta que una variable falle para que falle el ensayo entero.
+\end{itemize}
+
+La ICH E9(R1) llama \textbf{estrategia de variable compuesta} a otra cosa distinta. Allí el acontecimiento intercurrente se incorpora a la variable, de modo que abandonar por toxicidad cuenta como fracaso. En veterinaria la combinación se define en el protocolo, incluido el manejo de los valores perdidos.
+
+\section*{4. ANÁLISIS POR INTENCIÓN DE TRATAR}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{guía estadística del CVMP}.}
+
+Un \textbf{conjunto de análisis} es el grupo de sujetos sobre el que se calcula un resultado. Dos principios deciden su composición:
+\begin{itemize}
+\item \textbf{Minimizar el sesgo.} El \textbf{sesgo} es la tendencia sistemática de cualquier factor del diseño, la conducción, el análisis o la evaluación a desviar la estimación de su valor verdadero.
+\item \textbf{Evitar la inflación del error.} El nivel de significación se fija de antemano, convencionalmente en el 5 \%, y solo se respeta si también estaba decidido sobre qué sujetos se calcula. Quien prueba varios conjuntos tras ver los datos y se queda con el más favorable eleva la probabilidad real de dar por eficaz un tratamiento ineficaz por encima de la declarada, igual que al escoger el análisis a posteriori.
+\end{itemize}
+
+\begin{defbox}[Def. --- Principio de intención de tratar]
+El \textbf{principio de intención de tratar} afirma que el efecto de una política de tratamiento se evalúa mejor según la intención de tratar al sujeto, es decir, la pauta planificada, que según el tratamiento realmente administrado; en consecuencia, los sujetos asignados a un grupo se siguen, evalúan y analizan como miembros de ese grupo con independencia de su cumplimiento.
+\end{defbox}
+
+La \textbf{aleatorización} reparte los tratamientos con un elemento deliberado de azar y tiende a producir grupos con distribuciones similares de los factores pronósticos. Ese principio se realiza en el \textbf{conjunto de análisis completo} (\textit{full analysis set}), tan próximo como sea posible al ideal de incluir a todos los aleatorizados; conservarlos en su grupo preserva el reparto al azar y evita el sesgo.
+
+Ese conjunto es \textbf{conservador}, es decir, tiende a quedarse corto al estimar el beneficio, porque los pacientes que incumplen la pauta diluyen el efecto; demostrar eficacia pese a esa dilución deja una conclusión más segura, y el efecto se parece más al de la práctica clínica. Solo tres circunstancias justifican excluir a un aleatorizado:
+\begin{itemize}
+\item no cumplir un criterio mayor de entrada;
+\item no haber tomado ninguna dosis;
+\item carecer de datos tras la aleatorización.
+\end{itemize}
+La primera queda libre de sesgo solo si el incumplimiento del criterio se detecta de forma completamente objetiva y todos los sujetos reciben el mismo escrutinio. Faltar a una visita, no tomar la medicación o recibir el tratamiento equivocado no son motivo de exclusión.
+
+El sujeto que abandona el tratamiento sigue perteneciendo a su grupo, y si deja de aportar datos y queda fuera del conjunto completo, el planteamiento se resiente. Por eso el protocolo prevé seguir midiendo en él la variable principal:
+\begin{itemize}
+\item \textbf{En el momento de retirarse.} Se registra ese mismo día, sea cual sea el motivo.
+\item \textbf{En las visitas siguientes.} Se le sigue citando en las fechas que el calendario del protocolo tenía fijadas, como si continuara en el ensayo, algo especialmente importante cuando la variable es la mortalidad o una morbilidad grave.
+\end{itemize}
+Así, quien deja el fármaco por náuseas en el cuarto mes de un ensayo de doce se evalúa ese día y a los 6 y 12 meses, dentro de su grupo. Cuando aun así falta el dato se recurre a la \textbf{imputación}, que lo sustituye por un valor estimado; el método se describe en el protocolo con una demostración de robustez. La guía del CVMP añade el \textbf{conjunto de seguridad}, formado por todos los animales que recibieron al menos una dosis, analizados según el tratamiento recibido.
+
+\section*{5. ANÁLISIS POR PROTOCOLO}
+
+\textit{Fuentes --- \textbf{ICH E9}, \textbf{ICH E9(R1)}, \textbf{guía estadística del CVMP}.}
+
+\begin{defbox}[Def. --- Conjunto por protocolo]
+El \textbf{conjunto por protocolo} (casos válidos, muestra de eficacia, sujetos evaluables) es el subconjunto del conjunto de análisis completo que cumple mejor el protocolo, definido por una exposición mínima prefijada al tratamiento, la disponibilidad de la variable principal y la ausencia de violaciones mayores, incluidas las de los criterios de entrada.
+\end{defbox}
+
+Las razones de exclusión se definen y documentan antes de abrir el ciego. Reúne a quienes siguieron el protocolo, y por eso maximiza la ocasión de que un tratamiento nuevo muestre eficacia adicional. Su estimación puede dejar de ser conservadora, con un sesgo grave, porque cumplir el protocolo se relaciona a la vez con el tratamiento recibido y con el desenlace.
+
+En los ensayos confirmatorios se planifican los dos análisis, el del conjunto completo y el del conjunto por protocolo, y cualquier diferencia entre ellos se discute. Que lleguen a la misma conclusión aumenta la confianza, aunque excluir a una proporción sustancial de pacientes del análisis por protocolo pone en duda la validez del ensayo. El objetivo del ensayo decide qué peso tiene cada uno:
+\begin{itemize}
+\item \textbf{Superioridad.} El análisis primario usa el conjunto completo, salvo circunstancias excepcionales, porque evita estimaciones optimistas. Los incumplidores diluyen la diferencia entre grupos, y demostrar que el nuevo tratamiento es mejor pese a esa dilución es la opción prudente; el conjunto por protocolo queda como apoyo.
+\item \textbf{No inferioridad y equivalencia.} Aquí el resultado buscado es que los tratamientos se parezcan. La \textbf{equivalencia} busca mostrar que la respuesta difiere en una cantidad clínicamente irrelevante, y la no inferioridad, que el nuevo no responde clínicamente peor. La misma dilución acerca ahora los grupos hacia el resultado buscado, de modo que el conjunto completo deja de ser conservador. Por eso ambos conjuntos tienen la misma importancia y deben llevar a conclusiones similares, tanto en medicamentos de uso humano como, según la guía del CVMP, en veterinarios. El anexo G lo ilustra con cifras.
+\end{itemize}
+
+Para la ICH E9(R1), puede no existir un estimando relevante al que el análisis por protocolo se alinee, porque no compara sujetos similares.
+
+\section*{6. ANÁLISIS DE SENSIBILIDAD}
+
+\textit{Fuentes --- \textbf{ICH E9(R1)}, \textbf{ICH E9}, puntos a considerar de la EMA sobre \textbf{multiplicidad}, guía de la EMA sobre \textbf{infecciones bacterianas}.}
+
+\subsection*{6.1. Primero la pregunta: el estimando}
+
+Un ensayo compara un antidiabético nuevo con placebo y mide la hemoglobina glicada a las 26 semanas. Durante esas semanas algunos pacientes dejan el fármaco por efectos adversos y otros, con la glucosa descontrolada, reciben insulina de rescate. La pregunta «¿baja la glucosa este fármaco?» admite entonces varias respuestas, según qué se haga con esos pacientes, y cada respuesta da una cifra distinta. La adenda de la ICH E9, la ICH E9(R1), obliga a fijar en el protocolo cuál de esas preguntas se contesta, y a esa pregunta precisa la llama estimando.
+
+\begin{defbox}[Def. --- Estimando]
+El \textbf{estimando} es una descripción precisa del efecto del tratamiento que refleja la pregunta clínica planteada por el objetivo del ensayo; resume a nivel poblacional cuáles serían los resultados en los mismos pacientes bajo las distintas condiciones de tratamiento comparadas.
+\end{defbox}
+
+El estimando se construye con cinco atributos, aquí rellenados para el ensayo del antidiabético:
+\begin{enumerate}
+\item \textbf{Tratamiento y comparador.} El tratamiento de interés y aquel con el que se compara: el fármaco nuevo frente a placebo, ambos añadidos a metformina.
+\item \textbf{Población.} Los pacientes a los que se dirige la pregunta: adultos con diabetes tipo 2 mal controlada.
+\item \textbf{Variable.} Lo que se obtiene de cada paciente: el cambio de hemoglobina glicada a las 26 semanas.
+\item \textbf{Acontecimientos intercurrentes.} Cómo se manejan: qué se hace con el rescate con insulina y con el abandono del fármaco.
+\item \textbf{Resumen poblacional.} La medida con la que se comparan los tratamientos, como la media de la diferencia observada o la razón de oportunidades: aquí, la diferencia de medias entre los dos grupos.
+\end{enumerate}
+
+\subsection*{6.2. Los acontecimientos intercurrentes y las cinco estrategias}
+
+Los \textbf{acontecimientos intercurrentes} son sucesos posteriores al inicio del tratamiento que afectan a la interpretación o a la existencia de las medidas. Afectan a la interpretación el abandono del tratamiento y el uso de medicación adicional, porque la glicada del paciente rescatado refleja también la insulina. Afecta a la existencia la muerte, porque tras ella no hay medida. Ocurren también en la práctica clínica, y por eso se incorporan a la pregunta en lugar de tratarse como un defecto del ensayo.
+
+La adenda separa dos situaciones que se parecen y se resuelven en momentos distintos:
+\begin{itemize}
+\item \textbf{Dejar el tratamiento.} El paciente deja de tomar el fármaco pero sigue acudiendo a las visitas, y su glicada se sigue midiendo. Es un acontecimiento intercurrente: el dato existe y lo que hay que decidir es qué significa. Se resuelve al definir el estimando, eligiendo una de las estrategias que siguen.
+\item \textbf{Dejar el estudio.} El paciente deja de acudir y su glicada ya no se mide. Genera un dato faltante: la pregunta ya estaba fijada y lo que falta es el número. Se resuelve en el análisis estadístico: como el valor no existe, se estima, por ejemplo suponiendo que ese paciente habría evolucionado como los pacientes parecidos que siguieron. Ese supuesto no puede comprobarse, y por eso el análisis de sensibilidad del apartado 6.3 repite el cálculo con supuestos más pesimistas para ver si la conclusión cambia.
+\end{itemize}
+Un mismo paciente puede pasar por las dos, primero deja el fármaco y después deja de acudir.
+
+Frente a cada intercurrente el protocolo elige una estrategia, y cada una responde a una pregunta distinta:
+\begin{enumerate}
+\item \textbf{Política de tratamiento.} El intercurrente se considera irrelevante y la variable se usa ocurra o no. Se toma la glicada de la semana veintiséis aunque el paciente haya recibido insulina, y la pregunta es qué ocurre cuando se prescribe el fármaco, se tome como se tome. Es la lectura propia de la intención de tratar.
+\item \textbf{Hipotética.} Se estima qué habría ocurrido de no producirse el intercurrente. La pregunta es qué glicada habrían tenido los pacientes si no hubiera existido el rescate, escenario que puede interesar al regulador cuando la medicación adicional se ofrece por razones éticas. Rara vez tiene interés clínico suponer que quien abandonó por una reacción adversa siguió tomándolo.
+\item \textbf{Variable compuesta.} El intercurrente pasa a formar parte de la definición de la variable, porque dice algo del resultado del paciente. Con una variable de éxito o fracaso, quien abandona por toxicidad cuenta como no tratado con éxito, y el rescate puede contar igual.
+\item \textbf{Mientras dura el tratamiento.} Interesa la respuesta anterior al intercurrente. Se usan las glicadas medidas hasta el abandono, lo que tiene sentido, por ejemplo, en un tratamiento sintomático de una enfermedad terminal, cuyo éxito se mide por los síntomas antes de la muerte.
+\item \textbf{Estrato principal.} La población se limita al subgrupo de pacientes en el que el intercurrente ocurriría, o en el que no ocurriría. La pregunta es, por ejemplo, cuánto baja la glicada en los pacientes capaces de tolerar el fármaco. La dificultad está en saber quiénes son:
+\begin{itemize}
+\item \textbf{En el brazo del fármaco.} Se ve quién lo toleró y quién lo abandonó.
+\item \textbf{En el brazo placebo.} Nadie tomó el fármaco, así que no se ve quién lo habría tolerado; hay tolerantes e intolerantes mezclados sin distinguir.
+\end{itemize}
+Comparar a los que siguieron con el fármaco con los que siguieron con placebo parece lo natural, y mezcla el efecto del fármaco con las diferencias entre esos pacientes. Los que toleran el fármaco pueden ser, por ejemplo, más jóvenes o estar menos enfermos, y habrían mejorado más con cualquier tratamiento. El estrato se define por cómo habría respondido cada paciente de haber recibido el fármaco, y localizarlo en el brazo placebo exige supuestos fuertes, como deducirlo de las características de los pacientes al inicio, cuya corrección es difícil de comprobar.
+\end{enumerate}
+
+El \textbf{estimador} es el método de análisis con el que se calcula una estimación del estimando a partir de los datos del ensayo. El estimando dice qué se quiere medir y el estimador cómo se calcula. El anexo H muestra cómo el mismo ensayo arroja cifras distintas según la estrategia.
+
+\subsection*{6.3. Después, la prueba de resistencia: el análisis de sensibilidad}
+
+Todo cálculo descansa en supuestos que no pueden comprobarse del todo. En el ensayo del antidiabético, treinta pacientes abandonan y dejan de acudir a las visitas, y el estimador principal les asigna una glicada suponiendo que habrían evolucionado como los pacientes parecidos que siguieron. Si se deja de observar a quien abandona, ese supuesto será a menudo poco verosímil. El análisis de sensibilidad pregunta si la conclusión aguanta cuando ese supuesto se cambia por otros más pesimistas.
+
+\begin{defbox}[Def. --- Análisis de sensibilidad]
+El \textbf{análisis de sensibilidad} es una serie de análisis realizados con la intención de explorar la robustez de las inferencias del estimador principal frente a desviaciones de sus supuestos de modelización y a limitaciones de los datos.
+\end{defbox}
+
+La \textbf{robustez} es la medida en que la conclusión se mantiene cuando cambian los supuestos del cálculo. El análisis de sensibilidad apunta al \textbf{mismo estimando} que el análisis principal, porque cambia la forma de calcular y mantiene la pregunta. Se prepara en tres pasos:
+\begin{enumerate}
+\item \textbf{A qué análisis.} Se planifica para los estimadores principales de todos los estimandos que importan para la decisión reguladora y la ficha técnica.
+\item \textbf{Qué supuestos.} Se documentan los supuestos del estimador, como el de que quien abandona evoluciona igual que quien sigue.
+\item \textbf{Cómo se ponen a prueba.} Se preespecifican los análisis que ponen a prueba esos supuestos, caracterizando hasta qué desviación cambia la interpretación, como en el análisis de punto de inflexión. Este busca cuánto tendría que empeorar lo supuesto para que la conclusión se diera la vuelta; si hace falta un empeoramiento inverosímil, el resultado es robusto.
+\end{enumerate}
+
+Conviene cambiar un supuesto cada vez, para saber cuál mueve el resultado, y distinguir supuestos comprobables de incomprobables. Es comprobable, por ejemplo, que la glicada siga la forma de distribución que da por hecha el modelo, porque los datos lo muestran. Es incomprobable qué glicada tenían los que dejaron de acudir, porque ese dato no existe. Los \textbf{datos faltantes} son los que habrían sido útiles para el análisis y no llegaron a recogerse, y siguen siendo el caso necesario del análisis de sensibilidad.
+
+El \textbf{análisis suplementario} explora otros aspectos del efecto y pesa menos en la evaluación; contesta preguntas adicionales, mientras el de sensibilidad pone a prueba la principal. El informe del estudio clínico indica de cada análisis si fue preespecificado, introducido mientras el ensayo seguía enmascarado o hecho después de conocer los resultados, y cambiar el estimando exige enmienda al protocolo.
+
+La ICH E9 ya pedía investigar la sensibilidad de los resultados al manejo de los valores faltantes y a los valores atípicos, y demostrar la falta de sensibilidad de las conclusiones a la elección del conjunto de sujetos. Estos análisis no se ajustan por multiplicidad, porque su finalidad es aumentar la confianza en el análisis primario. En infecciones bacterianas se planifican para las retiradas por fracaso o por acontecimientos adversos y para el uso de antibióticos ajenos al estudio.
+
+\section*{CONCLUSIÓN}
+
+La evaluación de un ensayo encadena la variable que mide el efecto, el conjunto de sujetos sobre el que se calcula y la robustez de la estimación, y termina en la lectura del intervalo de confianza frente al umbral clínico. El estimando pone nombre a lo que el protocolo decidió de antemano, qué efecto se mide y en quién.
+
+\end{multicols}
+
+\section*{ANEXO A --- Poblaciones de análisis y variables en las guías de patología}
+
+\noindent\textbf{Poblaciones de la guía de infecciones bacterianas (Rev. 3).} ITT: todos los aleatorizados, análisis primario con variable clínica. ITT microbiológica: aleatorizados con patógeno relevante, análisis primario con variable microbiológica o combinada. En no inferioridad se retira antes de abrir el ciego al paciente con patógeno basal resistente al comparador. Clínicamente evaluable: cumplió criterios de inclusión, protocolo y tratamiento; microbiológicamente evaluable: su subconjunto con patógeno relevante; ambas para análisis secundarios.
+
+\medskip
+\noindent\textbf{Variables que piden las guías del cuarto ejercicio.}
+\begin{itemize}
+\item \textbf{Lípidos.} Reducción relativa del colesterol LDL como principal si la indicación se limita al efecto hipolipemiante; para morbimortalidad, compuesta de muerte cardiovascular o por cualquier causa, infarto no mortal e ictus no mortal, adjudicada por comité ciego.
+\item \textbf{Control de peso.} Pérdida de peso corregida por placebo de al menos el 5 \% a 12 meses, absoluta y relativa, con respondedores del 5 \% y del 10 \%; abandonos antes de 12 meses, no respondedores; el valor predictivo de la pérdida a corto plazo sobre la eficacia a largo plazo se documenta para fijar reglas de parada.
+\item \textbf{Alzheimer.} Cognición y función o impresión global en planteamiento coprimario en la enfermedad leve a moderada; en fases prodrómicas se admite una escala compuesta de cognición y función como única principal; secundarias de calidad de vida y síntomas conductuales.
+\end{itemize}
+
+\section*{ANEXO B --- Lectura del resultado y destino documental de la evaluación}
+
+\noindent\textbf{Lectura fina de la estimación.} El estimador puntual es la media de la diferencia en variables normales y la razón de oportunidades en proporciones, y pierde precisión con muestras pequeñas. Un intervalo bilateral del 95 \% deja fuera la diferencia real con probabilidad del 2,5 \% por cada lado. El valor p se comunica exacto, «p = 0,034»; los contrastes son bilaterales salvo justificación clara y los unilaterales se fijan por adelantado con la mitad del error de tipo I.
+
+\medskip
+\noindent\textbf{Dónde se vuelca.} El anexo I de la \textbf{Directiva 2001/83/CE}, código comunitario sobre medicamentos para uso humano, exige que el protocolo describa los métodos estadísticos, el número de pacientes y el nivel de significación.  La lectura crítica se sitúa en la \textbf{visión general clínica}, módulo 2.5 del Documento Técnico Común (CTD), que analiza los datos del módulo 5 e interpreta cómo las conclusiones de eficacia y seguridad justifican la dosis y las indicaciones. El informe del estudio clínico de la solicitud se prepara conforme a ese módulo 5. En veterinaria, la parte II.4B2.2 del anexo II del Reglamento (UE) 2019/6 exige una evaluación estadística de los resultados y conclusiones sobre eficacia y seguridad. 
+
+\medskip
+\noindent\textbf{Evidencia exigida a un solo estudio pivotal.} Validez interna y externa; relevancia clínica; significación muy superior a p < 0,05 con intervalos estrechos; calidad de los datos; consistencia entre subpoblaciones; ningún centro dominante; hipótesis plausible.
+
+\medskip
+\noindent\textbf{La misma cifra, dos lecturas.}
+\begin{itemize}
+\item \textbf{Medida relativa.} Un cociente de riesgos de 0,75 es reducción importante si los acontecimientos bajan del 80 \% al 60 \%, y pequeña del 4 \% al 3 \%.
+\item \textbf{Medida absoluta.} Una diferencia de dos puntos es un cambio pequeño del 58 \% al 60 \%, y proporcionalmente mucho mayor del 1 \% al 3 \%.
+\end{itemize}
+
+\section*{ANEXO C --- La subrogación puesta a prueba: colesterol LDL frente a marcadores de imagen}
+
+\noindent\textbf{Los criterios, sobre el colesterol LDL.}
+\begin{itemize}
+\item \textbf{Plausibilidad y valor pronóstico.} La evidencia epidemiológica demuestra una correlación positiva fuerte y una relación causal entre el colesterol LDL sérico y el riesgo de cardiopatía coronaria; otras manifestaciones de la aterosclerosis, como el ictus o la enfermedad vascular periférica, aparecen ligadas a sus niveles.
+\item \textbf{Evidencia de ensayos.} Los ensayos han mostrado que el tratamiento hipolipemiante con inhibidores de la HMG-CoA reductasa reduce el riesgo de cardiopatía coronaria.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Los dos riesgos, en dos casos.}
+\begin{itemize}
+\item \textbf{Marcador que no predice.} Los marcadores de imagen de la aterosclerosis, como el grosor íntima-media o el volumen de la placa, sirven en fases de desarrollo para seguir el proceso aterosclerótico, y carecen de base de evidencia que sugiera que un cambio pequeño en ellos influya en el desenlace. En la enfermedad de Alzheimer ningún biomarcador puede considerarse todavía una variable subrogada válida.
+\item \textbf{Beneficio no ponderable.} La reducción del colesterol LDL vale como variable principal con la indicación limitada al efecto hipolipemiante; reclamar beneficio sobre la morbimortalidad cardiovascular exige una variable combinada de acontecimientos cardiovasculares mayores adjudicada por un comité ciego e independiente.
+\end{itemize}
+
+\section*{ANEXO D --- Tres cuentas sobre la potencia y el error}
+
+\noindent\textbf{Por qué varios contrastes obligan a repartir el error.} Un ensayo con tres variables principales contrastadas cada una al 5 \% tiene tres ocasiones de salir significativo por azar, de modo que el riesgo de que al menos una lo sea sin efecto real sube por encima del 14 \%. Repartir el error entre los tres contrastes lo devuelve al 5 \% del conjunto, y a cambio cada contraste exige una diferencia mayor para superar su umbral.
+
+\medskip
+\noindent\textbf{Por qué la combinación gana potencia.} Si la muerte cardiovascular ocurriera en dos de cada cien pacientes y el infarto no mortal en otros tres, analizar cada componente por separado dejaría dos y tres acontecimientos por cada cien. Contar como suceso el primero de los dos lleva a cinco por cada cien. La comparación se juega sobre los pacientes que sufren el acontecimiento, de modo que multiplicarlos por dos y medio permite demostrar el mismo efecto con bastantes menos pacientes reclutados.
+
+\medskip
+\noindent\textbf{Qué se justifica de una escala de valoración.} Su validez de contenido, su fiabilidad entre evaluadores y su capacidad de detectar cambios.
+
+\medskip
+\noindent\textbf{Por qué dicotomizar pierde potencia.} Una escala de dolor de cero a diez con el umbral de respuesta en dos puntos trata igual al paciente que mejora dos puntos y al que mejora ocho, y trata igual al que mejora uno y al que no mejora nada. La comparación de medias aprovecha esos puntos de diferencia; la de proporciones los descarta, y recuperar la información perdida exige más pacientes.
+
+\section*{ANEXO E --- Un ejemplo por cada condición de la variable combinada}
+
+\noindent El algoritmo prefijado lo exige la ICH E9 a toda variable combinada, incluidas las escalas de valoración. Las otras tres condiciones proceden de los puntos a considerar de la EMA sobre multiplicidad, que dejan fuera la escala de valoración y tratan solo el tiempo hasta el primer acontecimiento. Las cifras de los ejemplos son supuestas.
+
+\begin{itemize}
+\item \textbf{Algoritmo prefijado.} Una escala de artritis suma dolor, rigidez y función. El protocolo fija apartados, puntuación y cuántos puntos de diferencia entre brazos equivalen a una mejora que el paciente nota, por ejemplo tres. Así nadie puede, después de ver los datos, retirar el apartado que salió mal ni rebajar el umbral. En el tiempo hasta el primer acontecimiento el algoritmo es la lista predefinida de componentes y el tiempo hasta el primero que ocurra.
+\item \textbf{Componentes en el mismo sentido.} El infarto afecta a tres de cada cien con el control y a dos con el fármaco. Se añade la hospitalización por cualquier causa, que el fármaco no modifica y afecta a diez de cada cien en ambos brazos. La combinada suma trece con el control y doce con el fármaco. La diferencia sigue siendo un paciente de cada cien, pero en términos relativos pasa de un tercio menos de acontecimientos a apenas un 8 \% menos. Esa diferencia queda perdida entre muchos acontecimientos que ocurren igual en los dos brazos, cuesta más distinguirla del azar y demostrarla exige unas cuatro veces y media más pacientes. La combinación gana potencia, como en el anexo D, solo cuando el tratamiento actúa también sobre el componente añadido. En no inferioridad, un componente que empeora deja el resultado difícil de interpretar.
+\item \textbf{Análisis separado.} En «muerte u hospitalización por insuficiencia cardiaca», un fármaco baja las hospitalizaciones de veinte a doce por cada cien y sube las muertes de cinco a siete. La combinada mejora de veinticinco a diecinueve, y solo el análisis de la mortalidad destapa que mueren más. Un exceso de muertes que no llega a ser significativo tampoco prueba que el fármaco sea seguro, porque la muestra puede ser pequeña para verlo. Como no hay acuerdo sobre cuánto exceso sin significación basta para sospechar un daño, la confianza en su ausencia se prepara desde la planificación, en dos tiempos:
+\begin{enumerate}
+\item \textbf{Antes del ensayo.} El plan calcula qué aumento de la mortalidad podrá descartarse con los pacientes previstos, por ejemplo un 20 \% con 5.000 pacientes.
+\item \textbf{En el informe.} Se da la estimación con su intervalo de confianza. Si el riesgo de morir con el fármaco es 1,02 veces el del control, con un intervalo de 0,90 a 1,15, el límite superior no llega a 1,20 y el aumento del 20 \% queda descartado. Con un intervalo de 0,95 a 1,40 no podría descartarse.
+\end{enumerate}
+\item \textbf{Indicación fiel.} La indicación es el texto autorizado que dice para qué sirve el medicamento, y solo puede afirmar lo que los datos respaldan. Un ensayo en una enfermedad hepática grave usa la combinada «muerte o trasplante hepático» y registra cien acontecimientos, noventa y cinco trasplantes y cinco muertes. El fármaco reduce la combinada y el ensayo gana.
+\begin{itemize}
+\item \textbf{Lo que no cabe.} Una indicación que diga «reduce la mortalidad y la necesidad de trasplante». Casi todo el beneficio procede de los trasplantes evitados, y con cinco muertes el efecto sobre la mortalidad descansa en una base débil.
+\item \textbf{Lo que sí cabe.} Una redacción que refleje que se usó una variable combinada y evite sugerir un efecto sobre la mortalidad.
+\item \textbf{Por qué la muerte sigue.} Quitarla de la combinada tampoco resuelve el problema, porque el trasplante quedaría incompleto sin los desenlaces al menos tan graves como él. El paciente que muere antes de poder trasplantarse no contaría como fracaso.
+\end{itemize}
+\end{itemize}
+
+\section*{ANEXO F --- Variables coprimarias, con ejemplos}
+
+\noindent Las potencias y los niveles son supuestos.
+\begin{itemize}
+\item \textbf{Sobre todas.} En la enfermedad de Alzheimer leve a moderada, el efecto sobre la cognición se acepta si su relevancia clínica la confirma un efecto sobre la función o la impresión global, en planteamiento coprimario. El ensayo gana solo si mejoran las dos, cada una contrastada al 5 \%, y por eso el error de tipo I no se ajusta y se vigilan el error de tipo II y el tamaño muestral. Con una potencia del 90 \% en cada variable, y si fueran independientes, la de ganar en ambas baja al 81 \%.
+\item \textbf{Sobre una cualquiera.} Un ensayo de artritis gana si mejora el dolor o la función. Con dos ocasiones de ganar, el protocolo explica el efecto sobre el error de tipo I y da el método para controlarlo, por ejemplo contrastar cada variable al 2,5 \%.
+\item \textbf{Frente a la combinada.} Cada coprimaria conserva su escala. En las fases prodrómicas del Alzheimer se admite una escala compuesta de cognición y función como única principal.
+\end{itemize}
+
+\section*{ANEXO G --- Por qué en no inferioridad se miran los dos conjuntos}
+
+\noindent Con cifras supuestas, un nuevo tratamiento es en realidad diez puntos peor que el de referencia, y el margen de no inferioridad, la mayor desventaja que se acepta, es de ocho.
+\begin{itemize}
+\item \textbf{Conjunto completo.} Un tercio de los pacientes de cada brazo deja de tomar su tratamiento y responde igual en ambos brazos, porque ya no recibe ninguno. Solo los dos tercios restantes aportan diferencia, y la observada se encoge de diez a unos siete puntos. Siete queda dentro del margen de ocho, y el nuevo tratamiento parece no inferior.
+\item \textbf{Conjunto por protocolo.} Con solo los pacientes que cumplieron, la diferencia conserva los diez puntos, supera el margen y destapa la inferioridad.
+\end{itemize}
+Los dos análisis discrepan, y por eso la no inferioridad no puede darse por demostrada.
+
+\section*{ANEXO H --- El ensayo del antidiabético, con cifras}
+
+\noindent Las cifras son supuestas. Doscientos pacientes por brazo, variable principal el cambio de hemoglobina glicada a las 26 semanas; un descenso mayor es mejor.
+
+\medskip
+\noindent\textbf{Una pregunta, varias cifras.} En el brazo placebo se rescata con insulina a más pacientes, porque su glucosa se descontrola antes.
+\begin{itemize}
+\item \textbf{Política de tratamiento.} Se usan todas las glicadas, con o sin insulina. La insulina mejora sobre todo al grupo placebo y acerca los grupos: diferencia de 0,6 puntos a favor del fármaco.
+\item \textbf{Hipotética.} Se estima la glicada que habrían tenido los rescatados sin insulina. El grupo placebo empeora más y la diferencia sube a 0,8 puntos.
+\item \textbf{Variable compuesta.} Se define éxito como glicada por debajo del 7 \% sin haber necesitado rescate. El resultado es ahora una proporción, por ejemplo el 45 \% de éxitos con el fármaco frente al 25 \% con placebo.
+\end{itemize}
+Las tres cifras son correctas y responden a preguntas distintas. Por eso el estimando se fija antes de ver los datos; elegirlo después permitiría quedarse con la cifra más favorable.
+
+\medskip
+\noindent\textbf{La prueba de resistencia.} Con el estimando de política de tratamiento, el análisis principal da una diferencia de 0,6 puntos, con un intervalo de confianza del 95 \% de 0,3 a 0,9. Treinta pacientes del brazo del fármaco, el 15 \%, abandonaron y no volvieron, y el estimador principal supuso que evolucionaron como los que siguieron.
+\begin{itemize}
+\item \textbf{Supuesto pesimista.} Se repite el cálculo suponiendo que esos treinta tuvieron un punto de glicada peor de lo supuesto. La diferencia baja a unos 0,45 puntos y el intervalo sigue sin tocar el cero: la conclusión se mantiene.
+\item \textbf{Punto de inflexión.} Se aumenta el empeoramiento supuesto hasta que el intervalo toca el cero. Ocurre cuando esos treinta pacientes tienen unos dos puntos de glicada peor que los que siguieron. Un empeoramiento de ese tamaño en quien solo dejó de acudir es clínicamente inverosímil, y el resultado se considera robusto.
+\item \textbf{Si la inflexión fuera baja.} Si la conclusión se diera la vuelta con apenas medio punto, un empeoramiento perfectamente posible, el resultado sería frágil y la evaluación lo haría constar.
+\end{itemize}
+Cada cálculo cambia un solo supuesto, el de los treinta pacientes perdidos, y apunta al mismo estimando. El análisis por protocolo, que responde a otra pregunta, sería un análisis suplementario.
+\end{document}

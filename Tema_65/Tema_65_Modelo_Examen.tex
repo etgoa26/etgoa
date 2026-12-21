@@ -1,0 +1,372 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,decorations.pathmorphing}
+\newtcolorbox{defbox}[1][Definición]{colback=blue!4, colframe=blue!55!black, fonttitle=\bfseries\scriptsize, coltitle=white, title={#1}, boxrule=0.4pt, leftrule=3pt, arc=1pt, left=4pt, right=4pt, top=2pt, bottom=2pt, before skip=4pt, after skip=4pt}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 65}}
+\rhead{\small Última revisión: 12/11/2026 \quad\textbar\quad ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 65}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Vacunas mRNA de uso humano. Diseño, fabricación y experiencia de uso.}}\\
+    {\normalsize \textit{Aspectos aplicables a terapia RNA y vacunas DNA en veterinaria.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+\section*{INTRODUCCIÓN}
+
+\textit{Fuentes --- \textbf{Directiva 2001/83/CE}; \textbf{Reglamento (CE) 726/2004}; \textbf{Reglamento (UE) 2019/6}; capítulos generales de la \textbf{Farmacopea Europea}; borradores de guía de calidad de vacunas de ARN mensajero de la \textbf{Agencia Europea de Medicamentos}.}
+
+Una vacuna de ácido ribonucleico mensajero (ARNm) entrega a las células del vacunado la instrucción genética del antígeno en lugar del antígeno mismo. La célula lo traduce y el sistema inmunitario responde a una proteína fabricada por el propio organismo. Estas vacunas remedan la infección por un microorganismo vivo e inducen una respuesta del sistema inmunitario sin que haya agente infeccioso en el vial.
+
+La obligación de demostrar calidad, seguridad y eficacia nace de la \textbf{Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano}, y la vía de autorización, del \textbf{Reglamento (CE) 726/2004, por el que se establecen procedimientos de la Unión para la autorización y el control de los medicamentos de uso humano y por el que se crea la Agencia Europea de Medicamentos}; en el carril veterinario ese papel corresponde al \textbf{Reglamento (UE) 2019/6, sobre medicamentos veterinarios}. El \textbf{cómo} técnico lo desarrollan estos textos:
+
+\begin{itemize}
+\item \textbf{Farmacopea Europea.} Sus capítulos generales 5.36, sobre vacunas de ARNm de uso humano, 5.39, sobre sustancias de ARNm para producirlas, y 5.40, sobre moldes de ADN, se publicaron en julio de 2025.
+\item \textbf{Guía de uso humano.} El borrador de guía del Comité de Medicamentos de Uso Humano sobre los aspectos de calidad de las vacunas de ARNm (EMA/CHMP/BWP/82416/2025) remite a las demás guías europeas y del Consejo Internacional de Armonización (ICH) y a la Farmacopea Europea.
+\item \textbf{Guías veterinarias.} El borrador de guía del Comité de Medicamentos de Uso Veterinario sobre calidad de vacunas de ARNm (EMA/CVMP/IWP/128476/2025) remite a la Farmacopea Europea y a las guías europeas y de la Cooperación Internacional para la Armonización de los Requisitos Técnicos de Registro de Medicamentos Veterinarios (VICH), y la guía sobre vacunas de ADN plasmídico de uso veterinario (EMA/CVMP/IWP/365817/2022) rige desde julio de 2024.
+\end{itemize}
+
+El borrador de uso humano abarca las vacunas de ARNm frente a enfermedades infecciosas, incluidas las autoamplificables; los demás medicamentos basados en ARNm quedan fuera, aunque partes de la guía puedan aplicárseles.
+
+\section*{1. CONCEPTO Y ENCAJE JURÍDICO}
+
+\textit{Fuentes --- \textbf{Directiva 2001/83/CE} y \textbf{Directiva 2009/120/CE}; \textbf{Reglamento (CE) 726/2004}; \textbf{Directiva 2001/18/CE}; documento del Comité de Medicamentos de Uso Humano sobre el ámbito obligatorio del procedimiento centralizado; informes públicos de evaluación de \textbf{Comirnaty} y \textbf{Spikevax}.}
+
+\begin{defbox}[Def. --- Vacuna de ARN mensajero]
+Medicamento inmunológico cuya \textbf{sustancia activa es una molécula de ARN mensajero} monocatenaria, obtenida por transcripción \textit{in vitro} a partir de un molde de ADN, que codifica el antígeno buscado y se administra encapsulada en un vehículo que la protege y la introduce en el citosol. Solo el ARNm se considera sustancia activa.
+\end{defbox}
+
+La vacuna de ARNm es un \textbf{medicamento biológico}, porque lo es todo producto cuyo principio activo es biológico, y son biológicas las sustancias producidas o extraídas de una fuente biológica que necesitan, para determinar su calidad, ensayos fisicoquímicos y biológicos junto con el proceso de producción y su control; entre ellos se cuentan los medicamentos inmunológicos, categoría en la que se integran las vacunas. Tres delimitaciones fijan su régimen jurídico:
+
+\begin{itemize}
+\item \textbf{Excluida de la terapia génica.} La definición exige un ácido nucleico recombinante destinado a regular, reparar, sustituir, añadir o eliminar una secuencia génica, y los medicamentos de terapia génica no incluyen las vacunas contra enfermedades infecciosas. La exclusión alcanza a toda vacuna frente a una enfermedad infecciosa, cualquiera que sea su tecnología; una vacuna terapéutica frente a un tumor queda fuera de ella, y si su ARN mensajero expresa antígenos tumorales, la Agencia Europea de Medicamentos la clasifica como terapia génica.
+\item \textbf{Ajena a la liberación intencional.} Organismo es toda entidad biológica capaz de reproducirse o de transferir material genético, y una molécula de ARNm formulada en lípidos no reúne esa condición. La vacuna de vector adenoviral sí la reúne, y por eso arrastra el régimen de liberación intencional.
+\item \textbf{Procedimiento centralizado.} Lo impone el proceso de obtención. La vía es obligatoria para los medicamentos de uso humano desarrollados mediante la técnica del ADN recombinante, supuesto por el que se tramitaron Comirnaty y Spikevax; en la primera, el molde de ADN procede de un plásmido producido en \textit{Escherichia coli} transformada. La indicación vírica no sirve de fundamento a una vacuna profiláctica, porque los medicamentos de prevención primaria quedan fuera del supuesto de las sustancias activas nuevas destinadas al tratamiento de esas enfermedades, salvo que entren por otro punto del anexo. Si el molde se obtuviera sin ADN recombinante, la vacuna con sustancia activa nueva puede acogerse en todo caso a la vía centralizada de forma voluntaria.
+\end{itemize}
+
+\section*{2. DISEÑO DE LA MOLÉCULA Y DEL VEHÍCULO}
+
+\textit{Fuentes --- borrador de guía de calidad de vacunas de ARNm de la \textbf{Agencia Europea de Medicamentos}; informe público de evaluación y fichas técnicas de \textbf{Comirnaty}, \textbf{Spikevax}, \textbf{Kostaive} y \textbf{mNexspike}.}
+
+El diseño resuelve dos problemas sucesivos: que la molécula llegue intacta al citosol y que la célula traduzca mucho y durante bastante tiempo la proteína correcta.
+
+\subsection*{2.1. Elementos de la molécula}
+
+El expediente describe la secuencia completa del ARNm, con la caperuza, las regiones no traducidas y la cola de poliadenina, el antígeno codificado y las modificaciones introducidas en los nucleósidos. Cada elemento cumple una función y explica un control posterior:
+
+\begin{itemize}
+\item \textbf{Caperuza en cinco prima.} Es esencial para que el ribosoma inicie la traducción, protege al ARNm de la degradación y contribuye a evitar respuestas inmunitarias indeseadas. Se incorpora durante la transcripción \textit{in vitro} o después de ella.
+\item \textbf{Regiones no traducidas.} Flanquean la secuencia codificante y modulan la eficiencia de la traducción; en Comirnaty, los elementos estructurales del esqueleto se optimizaron para una traducción prolongada e intensa del ARN que codifica el antígeno.
+\item \textbf{Cola de poliadenina.} Aumenta la estabilidad del ARN y la eficiencia de traducción, y su longitud influye directamente en esa eficiencia, de modo que se caracteriza y se controla a fondo. Se codifica en el molde o se añade por una reacción enzimática posterior.
+\item \textbf{Nucleósidos modificados.} La sustitución de la uridina por N1-metilpseudouridina atenúa, sin suprimirla, la actividad adyuvante propia del ARN, mediada por su unión a sensores de la inmunidad innata como los receptores de tipo Toll 7 y 8. Puede provocar, eso sí, un desplazamiento del marco de lectura ribosómico en las secuencias resbaladizas del ribosoma, lo que se tiene en cuenta en la caracterización.
+\end{itemize}
+
+\subsection*{2.2. Arquitectura y antígeno}
+
+La molécula admite dos arquitecturas:
+
+\begin{itemize}
+\item \textbf{ARNm no replicante.} Lleva solo esos elementos. Es el de Comirnaty y Spikevax.
+\item \textbf{ARNm autoamplificable.} Codifica además los componentes de una replicasa capaz de dirigir la amplificación intracelular del ARNm. Esa replicasa procede en su mayoría de alfavirus, consta de cuatro proteínas no estructurales y, al replicar el ARN que codifica el antígeno, permite administrar dosis menores para la misma eficacia. Kostaive contiene 5 microgramos de zapomerán por dosis, frente a los 30 microgramos por dosis de Comirnaty. Este ARNm es mucho más largo, porque codifica también la replicasa, y su caracterización demuestra que replicasa y antígeno se expresan correctamente y que la replicasa aumenta la transcripción y la traducción del antígeno.
+\end{itemize}
+
+El antígeno codificado es otra variable de diseño. El ARNm de Comirnaty codifica la proteína S de la espícula del SARS-CoV-2 y el de Spikevax, la misma proteína, mientras que el de mNexspike codifica solo el dominio N-terminal y el de unión al receptor de la espícula. El antígeno también se modifica: en Comirnaty, la proteína S lleva dos mutaciones consecutivas a prolina que fijan el dominio de unión al receptor en la conformación previa a la fusión.
+
+\subsection*{2.3. El vehículo}
+
+La nanopartícula lipídica es el vehículo de referencia. La componen lípidos capaces de encapsular el ARNm por autoensamblado, y la encapsulación garantiza su estabilidad frente a la degradación enzimática y su entrega en el citosol. Comirnaty y Spikevax emplean cuatro lípidos cada una, con las mismas funciones y distintas moléculas. Comirnaty combina ALC-0315, ALC-0159, diestearoilfosfatidilcolina y colesterol; Spikevax combina SM-102, colesterol, diestearoilfosfatidilcolina y PEG2000-DMG. En Comirnaty cada lípido cumple una función:
+
+\begin{itemize}
+\item \textbf{Lípido ionizable.} Es el motor de la entrega, porque mantiene la partícula neutra en el medio fisiológico, lo que facilita su internalización, y en el endosoma, de carga positiva, desencadena el paso del ARN al citosol.
+\item \textbf{Fosfolípido y colesterol.} Son los lípidos estructurales.
+\item \textbf{Lípido pegilado.} Actúa como barrera estérica que controla el tamaño y la homogeneidad de la partícula y regula su asociación con las proteínas del plasma.
+\end{itemize}
+
+\section*{3. FABRICACIÓN Y CONTROL}
+
+\textit{Fuentes --- borrador de guía de calidad de vacunas de ARNm de la \textbf{Agencia Europea de Medicamentos}; capítulos generales 5.36, 5.39 y 5.40 de la \textbf{Farmacopea Europea}; guías \textbf{ICH Q5A}, \textbf{Q5C}, \textbf{Q6B}, \textbf{Q11} y \textbf{Q2(R2)}; nota explicativa \textbf{EMA/410/01}; \textbf{Real Decreto 1345/2007}.}
+
+\subsection*{3.1. Materiales de partida}
+
+Material de partida es todo componente que forma parte de la sustancia activa final; lo son los nucleótidos y la caperuza o los reactivos de encapuchado, y también el molde de ADN lineal, que sin formar parte de ella define su secuencia. Los demás reactivos del proceso, como las enzimas o los tampones, no se incorporan a la sustancia activa y son materias primas. Del molde se documentan cuatro bloques:
+
+\begin{itemize}
+\item Origen, proceso de fabricación y caracterización; cabe producirlo por un sistema basado en células o por síntesis enzimática.
+\item Secuencia entera, con los elementos funcionales y no funcionales anotados y justificados.
+\item Línea celular huésped, con origen, modificaciones de la cepa, transformación y purificación.
+\item Sistema de bancos celulares; cabe un banco maestro sin banco de trabajo si se justifica, por ejemplo si el plásmido solo sirve para una vacuna estacional.
+\end{itemize}
+
+Los ensayos del molde comprenden aspecto, pH, concentración de ADN, identidad y secuencia, integridad de la región que codifica la cola de poliadenina, porcentaje de plásmido linealizado, ADN genómico y ARN residuales, proteína residual, biocarga y endotoxinas. Los materiales de partida o materias primas de origen biológico, si se emplean, cumplen la nota explicativa de la Agencia Europea de Medicamentos para reducir al mínimo el riesgo de transmisión de los agentes de las encefalopatías espongiformes animales (EMA/410/01), y los documentos de seguridad viral de la propia Agencia, de la Farmacopea Europea y del ICH. La guía ICH Q5A sobre seguridad viral abarca los productos obtenidos de líneas celulares humanas o animales, y la sustancia activa de ARNm se obtiene por transcripción enzimática; por eso la vacuna queda formalmente fuera de su ámbito, aunque sus principios se aplican a las materias primas de origen humano o animal, y a los excipientes de ese origen también los de la guía ICH Q11, sobre fabricación de sustancias activas.
+
+\subsection*{3.2. Sustancia activa}
+
+La sustancia activa se obtiene por \textbf{transcripción \textit{in vitro}} del molde, una reacción enzimática y libre de células que emplea la ARN polimerasa del bacteriófago T7 y puede generar productos aberrantes, entre ellos ARN bicatenario. Después el molde se retira con desoxirribonucleasa y purificación, y su eliminación se demuestra por un método sensible como la reacción en cadena de la polimerasa cuantitativa.
+
+Su especificación de liberación incluye, al menos, identidad, eficiencia de encapuchado, presencia y longitud de la cola de poliadenina, contenido e integridad del ARNm, impurezas de producto y de proceso, funcionalidad, aspecto, pH, biocarga y endotoxinas. Sus límites se justifican clínicamente conforme a los principios de la guía ICH Q6B, y los materiales de referencia se establecen conforme a la ICH Q2(R2). La funcionalidad puede omitirse en este nivel, porque se confirma en el producto terminado, si los estudios de caracterización han demostrado la traducción a la proteína correcta y se controlan la secuencia y la integridad del ARNm. La impureza característica de esta fase es el \textbf{ARN bicatenario}, que provoca reacciones inmunógenas y puede inhibir la síntesis proteica; se controla por métodos inmunoquímicos con anticuerpos específicos, frente a un patrón de concentración conocida.
+
+\subsection*{3.3. Producto terminado}
+
+El producto terminado resulta de formular la sustancia activa con los lípidos, con agua para preparaciones inyectables de la Farmacopea Europea. Sus atributos críticos típicos son el tamaño y el índice de polidispersión de la nanopartícula, la potencia, la funcionalidad, el contenido de cada lípido y el de caperuza y cola de poliadenina. La potencia combina contenido de ARN, integridad y eficiencia de encapsulación, y la funcionalidad se comprueba con un ensayo celular específico de antígeno que confirma la captación de la partícula, la salida del ARNm del endosoma y su traducción; ambas se ensayan en la liberación y al final del período de validez.
+
+La impureza característica de esta fase son los \textbf{aductos de ARN y lípido}, que se forman cuando el ARN interacciona con impurezas de los lípidos, perjudican la traducción del ARNm íntegro y, por hidrófobos, se controlan por cromatografía y espectrometría de masas.
+
+Los \textbf{excipientes} siguen las reglas generales de la guía de la Agencia Europea de Medicamentos sobre excipientes en el expediente de autorización: si figuran en la Farmacopea Europea basta remitir a su monografía, con ensayos añadidos si su función lo exige, y si no figuran en ninguna farmacopea se establece una especificación propia; los lípidos sin uso previo son excipientes nuevos (anexo C). La tecnología añade tres exigencias:
+
+\begin{itemize}
+\item \textbf{Excipiente funcional.} Los lípidos construyen la nanopartícula, y por eso la identidad y el contenido de cada uno se confirman en la liberación del producto terminado.
+\item \textbf{Exigencias sobre la monografía.} Un lípido descrito en la farmacopea puede requerir atributos de calidad adicionales que aseguren la formación de nanopartículas estables.
+\item \textbf{Perfil de impurezas.} Junto a los aductos, el ARNm no encapsulado o fragmentado, las nanopartículas vacías y los productos de degradación de los lípidos pueden nacer de impurezas de los excipientes, de modo que su caracterización y control es esencial; el etanol residual de la formación de la nanopartícula se caracteriza y controla.
+\end{itemize}
+
+En una \textbf{vacuna bivalente o multivalente}, la composición se presenta en una tabla con el contenido de cada variante o antígeno, y el desarrollo farmacéutico justifica en qué etapa se ensayan los atributos críticos, según los ARNm se mezclen antes de encapsularlos o ya encapsulados. La identidad y el ensayo celular de funcionalidad han de detectar todos los antígenos, y en la liberación se añade un ensayo de la proporción entre los ARNm.
+
+\subsection*{3.4. Estabilidad}
+
+Rige en general la guía ICH Q5C sobre estabilidad de los productos biotecnológicos y biológicos, junto con las guías ICH de estabilidad de nuevas sustancias activas y productos. El programa atiende a la sensibilidad del ARNm a la temperatura y a sus cambios, y evalúa identidad, pureza con detección cuantitativa de la degradación y funcionalidad. Los estudios en uso importan de manera particular, porque comprueban el mantenimiento de la funcionalidad y el efecto de los ciclos de congelación y descongelación. La estabilidad del producto depende en parte de la de sus excipientes, y aquí los productos de degradación de los lípidos se caracterizan como impurezas del producto terminado. Los datos primarios del período de validez del producto terminado proceden siempre de estudios a largo plazo, en tiempo y condiciones reales. La validez se respalda con estudios consecutivos que reproducen todas las temperaturas intermedias de conservación propuestas, realizados al menos en el programa posterior a la autorización y en el anual, salvo justificación.
+
+\subsection*{3.5. Conocimiento previo de plataforma}
+
+El conocimiento previo de desarrollos anteriores, la llamada plataforma, puede apoyar una nueva autorización y reducir o centrar el desarrollo y la validación del proceso, la validación de métodos o la justificación del período de validez; el expediente sigue siendo específico del producto. Su aceptación se decide caso por caso, atendiendo a tres factores:
+
+\begin{itemize}
+\item el número de productos autorizados o desarrollados que puedan considerarse representativos;
+\item el conocimiento de qué parámetros dependen del producto y cuáles no;
+\item una evaluación de riesgos concluyente cuando se reducen u omiten datos propios del producto.
+\end{itemize}
+
+\subsection*{3.6. Control oficial de lotes}
+
+Lo regula el \textbf{Real Decreto 1345/2007, por el que se regula el procedimiento de autorización, registro y condiciones de dispensación de los medicamentos de uso humano fabricados industrialmente}. La Agencia Española de Medicamentos y Productos Sanitarios somete a autorización previa cada lote de producto terminado de vacunas y condiciona su comercialización a la conformidad, revisando los protocolos de producción y control y, en su caso, realizando los ensayos analíticos que considere oportunos.
+
+\section*{4. EXPERIENCIA DE USO}
+
+\textit{Fuentes --- \textbf{Reglamento (CE) 507/2006} y \textbf{Reglamento (UE) 2022/123}; página de vacunas autorizadas y fichas técnicas de la \textbf{Agencia Europea de Medicamentos}; nota sobre miocarditis de la \textbf{Agencia Española de Medicamentos y Productos Sanitarios}.}
+
+\subsection*{4.1. Del acceso acelerado a la autorización ordinaria}
+
+La pandemia se afrontó con dos herramientas de acceso acelerado. En la \textbf{revisión continua}, el Comité de Medicamentos de Uso Humano evalúa los datos según se generan en los estudios en curso, antes de la solicitud formal, que la compañía presenta cuando el comité concluye que hay datos suficientes. Le dio base jurídica el \textbf{Reglamento (UE) 2022/123, relativo al papel reforzado de la Agencia Europea de Medicamentos en la preparación y gestión de crisis con respecto a los medicamentos y los productos sanitarios}, que encarga al \textbf{Grupo de Trabajo sobre Emergencias} revisar los datos científicos disponibles sobre los medicamentos con potencial para responder a la emergencia.
+
+La \textbf{autorización condicional} del \textbf{Reglamento (CE) 507/2006, sobre la autorización condicional de comercialización de los medicamentos de uso humano que entran en el ámbito de aplicación del Reglamento (CE) 726/2004} exige cuatro criterios acumulativos:
+
+\begin{itemize}
+\item relación beneficio-riesgo positiva;
+\item probabilidad de que el solicitante pueda suministrar la totalidad de los datos clínicos;
+\item satisfacción de necesidades médicas no cubiertas;
+\item ventajas para la salud pública de la disponibilidad inmediata superiores al riesgo de que todavía se necesiten más datos.
+\end{itemize}
+
+La autorización es válida 1 año y renovable. Comirnaty y Spikevax pasaron a ordinaria al dejar de ser determinantes sus obligaciones específicas sobre los ensayos en curso y los datos de calidad del escalado.
+
+\subsection*{4.2. Vacunas autorizadas}
+
+Las vacunas de ARNm autorizadas en la Unión forman ya una familia:
+
+\begin{itemize}
+\item \textbf{Frente a la COVID-19.} Comirnaty y Spikevax, con versiones adaptadas a cada variante, Kostaive, de ARNm autoamplificable, y mNexspike, autorizada en 2026.
+\item \textbf{Frente al virus respiratorio sincitial.} mResvia, autorizada en 2024, codifica la glucoproteína F estabilizada en su conformación previa a la fusión.
+\item \textbf{Frente a gripe y COVID-19.} mCombriax, autorizada en 2026, reúne en una sola vacuna los ARNm de la hemaglutinina de tres cepas de gripe y de un fragmento de la espícula, y es por tanto multivalente.
+\end{itemize}
+
+Frente a la COVID-19 hay además dos vacunas de proteína recombinante con adyuvante, Nuvaxovid y Bimervax, y ninguna de virus vivos atenuados.
+
+\subsection*{4.3. Conservación de las vacunas autorizadas}
+
+Las condiciones de conservación varían de un producto a otro:
+
+\begin{itemize}
+\item Comirnaty, 18 meses entre noventa y sesenta grados bajo cero, y en ese período los viales descongelados admiten hasta 10 semanas entre dos y ocho grados;
+\item Spikevax, 9 meses entre cincuenta y quince grados bajo cero, con hasta 30 días entre dos y ocho grados protegido de la luz;
+\item mNexspike, mResvia y mCombriax, 1 año entre cuarenta y quince grados bajo cero;
+\item Kostaive, 2 años entre veinticinco y quince grados bajo cero.
+\end{itemize}
+
+\subsection*{4.4. Seguridad}
+
+La señal de seguridad característica es cardíaca. La miocarditis y la pericarditis aparecen sobre todo en varones jóvenes, tras la segunda dosis y en los 14 días siguientes, con frecuencia muy rara en la ficha técnica. Un estudio farmacoepidemiológico europeo estimó unos 0,265 casos adicionales por cada diez mil varones de doce a veintinueve años en los 7 días siguientes a la segunda dosis de Comirnaty. En España, hasta primeros de julio de 2021, se notificaron cuarenta y nueve casos con Comirnaty y doce con Spikevax, y el balance se mantuvo favorable.
+
+\subsection*{4.5. Actualización de cepa}
+
+La adaptación del antígeno a la variante circulante se tramita como \textbf{modificación de la autorización}, cuyos requisitos de calidad fija el borrador de guía de uso humano. Solo se introducen los cambios ligados a la nueva cepa, sin modificaciones en paralelo, y se aportan la validación de tres lotes de sustancia activa y de tres de producto terminado, la comparabilidad frente a las cepas anteriores y la validación de los métodos específicos de cepa.
+
+\section*{5. TERAPIA DE ARN Y VACUNAS DE ADN EN VETERINARIA}
+
+\textit{Fuentes --- \textbf{Reglamento (UE) 2019/6} y \textbf{Reglamento Delegado (UE) 2021/805}; borrador de guía del \textbf{Comité de Medicamentos de Uso Veterinario} sobre calidad de vacunas de ARNm y guía \textbf{EMA/CVMP/IWP/365817/2022} sobre vacunas de ADN plasmídico; \textbf{VICH GL17}.}
+
+\subsection*{5.1. Encaje en el carril veterinario}
+
+Las vacunas de ácidos nucleicos son \textbf{medicamentos veterinarios inmunológicos}, los destinados a ser administrados a un animal con objeto de producir una inmunidad activa o pasiva o de diagnosticar su estado de inmunidad, y su documentación de calidad va a la \textbf{sección IIIb del anexo II} del Reglamento (UE) 2019/6, en la redacción del \textbf{Reglamento Delegado (UE) 2021/805, por el que se modifica el anexo II del Reglamento (UE) 2019/6}. El procedimiento centralizado les alcanza por dos supuestos:
+
+\begin{itemize}
+\item \textbf{Proceso biotecnológico.} Es obligatorio para los medicamentos veterinarios desarrollados mediante la técnica del ADN recombinante, como en uso humano.
+\item \textbf{Nuevas terapias.} La terapia de ARN se encuadra en los \textbf{medicamentos veterinarios para nuevas terapias}, los concebidos para terapia génica, medicina regenerativa, ingeniería tisular, terapia de productos sanguíneos o terapia de fagos, y los generados a partir de nanotecnología, para los que el procedimiento centralizado es obligatorio. La nueva terapia podría entrar en cualquiera de las tres categorías de productos, inmunológicos incluidos, de modo que la condición de vacuna no excluye esa clasificación. El anexo recomienda pedir asesoramiento a la Agencia para clasificar el medicamento, determinar la estructura del expediente aplicable.
+\end{itemize}
+
+\subsection*{5.2. Vacunas de ARNm veterinarias}
+
+Las exigencias reproducen las de uso humano, con referencias propias del carril: la guía VICH GL17 de estabilidad de medicamentos veterinarios biotecnológicos y biológicos y, para los materiales de origen biológico, el capítulo 5.2.5 de la Farmacopea Europea y la nota explicativa EMA/410/01. El borrador de guía veterinaria destaca la ventaja de la tecnología, sin reversión a la virulencia, con poco o ningún material biológico y por tanto sin contaminación por agentes extraños, y con un proceso más adaptable, escalable y eficiente en coste, y concreta dos exigencias:
+
+\begin{itemize}
+\item \textbf{Descripción del producto.} Hay que dar el nombre de la sustancia activa y la concentración por dosis, «ARNm» o «saARN» no basta, y se indica la concentración mínima con la que se estableció la eficacia.
+\item \textbf{Consistencia de lotes.} Se demuestra con tres lotes consecutivos de producto terminado, representativos de la rutina y preparados a partir de al menos dos lotes de sustancia activa.
+\end{itemize}
+
+\subsection*{5.3. Tecnología de plataforma}
+
+El carril veterinario da a la plataforma un cauce normativo propio en el apartado V.4 del anexo II, que nombra de forma expresa las plataformas de vacunas de ADN, plataformas basadas en el ARNm, replicones (ARN autorreplicante). Los inmunológicos fabricados con tecnologías de plataforma vacunal pueden presentar un conjunto reducido de datos; el primer medicamento de un fabricante sobre una plataforma y para una especie exige expediente completo, y con él puede presentarse un archivo maestro de tecnología de plataforma. La Agencia lo evalúa y, si el resultado es positivo, expide un certificado válido en toda la Unión que sirve en las solicitudes posteriores sobre la misma plataforma y la misma especie.
+
+\subsection*{5.4. Vacunas de ADN plasmídico}
+
+Aquí el ácido nucleico es un plásmido que porta el gen del antígeno bajo un promotor que lo expresa en el animal vacunado. La guía del Comité de Medicamentos de Uso Veterinario sobre vacunas de ADN plasmídico cubre los plásmidos no amplificables en células eucariotas, bacterianos o sintéticos, y deja fuera el ADN vehiculizado por vectores vivos o capaz de amplificarse en el animal. Cinco cuestiones dominan su evaluación:
+
+\begin{itemize}
+\item \textbf{Integración y oncogénesis.} El riesgo de mutagénesis insercional es extremadamente bajo y hasta la fecha no se ha observado integración del plásmido en el ADN cromosómico de un animal vacunado, aunque no puede descartarse.
+\item \textbf{Autoinmunidad.} El ADN bacteriano puede ser mitogénico y el bicatenario induce respuestas innatas y mediadas por linfocitos T, lo que aporta efecto adyuvante y abre la posibilidad de activación autoinmunitaria.
+\item \textbf{Genes coestimuladores.} Los que codifican citocinas o quimiocinas pueden ser perjudiciales, sobre todo si la expresión del plásmido no puede detenerse, y se justifican desde la seguridad y desde la eficacia.
+\item \textbf{Antígeno expresado.} Puede tener actividad biológica indeseable, que se elimina por mutagénesis de deleción conservando la respuesta inmunitaria buscada.
+\item \textbf{Marcadores de selección.} Los genes de resistencia a antibióticos se evitan y, si sirven para seleccionar en la bacteria huésped, no han de ser funcionales en el animal ni transferibles a otros organismos; se evitan igualmente las repeticiones terminales largas de tipo retroviral y los oncogenes.
+\end{itemize}
+
+La fabricación descansa en lotes de siembra maestro y de trabajo. La secuencia del plásmido entero se confirma en ambos, con alineamiento idéntico al cien por cien en cada etapa hasta el producto terminado. El anexo II exige además, en la sección IIIb, para los materiales de partida procedentes de ingeniería genética, la construcción del vector de expresión (denominación, origen, función del replicón, estimulador del promotor y otros elementos reguladores), control de la secuencia de ADN o ARN insertada correctamente, el número de copias y la estabilidad genética. La seguridad añade dos estudios propios:
+
+\begin{itemize}
+\item la distribución del plásmido en el tejido diana, los circundantes y los ganglios linfáticos de drenaje, analizada el día 1, el día 7 y 1 mes tras la vacunación;
+\item su migración a los tejidos gonadales y la transferencia a la línea germinal, con eventual transmisión a la descendencia.
+\end{itemize}
+
+El anexo II sitúa el riesgo para la línea germinal en la evaluación del riesgo medioambiental del inmunológico (IIIb.3D), como un problema de seguridad específico de las vacunas de ADN. El solicitante evalúa los riesgos para la salud humana y el medio ambiente y, si los detecta, investiga las repercusiones de la vacuna según se utilice en animales de compañía o en animales productores de alimentos.
+
+Clynav fue la primera vacuna de ADN recomendada para autorización en la Unión Europea. Contiene el plásmido pUK-SPDV-poly2\#1, que codifica la poliproteína estructural del virus de la enfermedad pancreática del salmón, se administra por vía intramuscular al salmón atlántico y se autorizó en 2017.
+
+\subsection*{5.5. Terapias de ARN antisentido y de interferencia}
+
+La terapia de ARN que no busca inmunizar tiene en la sección V del anexo II, dentro de los medicamentos veterinarios para nuevas terapias, un bloque de requisitos propio, el apartado V.1.5.6, que su expediente contiene además de los requisitos comunes del apartado V.1. Estos medicamentos pueden generarse mediante síntesis o mediante técnicas recombinantes y actúan sobre el ARN mensajero por dos vías.
+
+\begin{itemize}
+\item \textbf{ARN antisentido.} Es un ARN monocatenario que es complementario a un ARN mensajero codificante de proteínas con el que se hibrida, bloqueando así su traducción en proteína.
+\item \textbf{ARN de interferencia.} Sus moléculas inhiben la expresión o la traducción de un gen mediante la neutralización de las moléculas de ARNm diana.
+\end{itemize}
+
+A los datos de la sección II o III se suman cuatro exigencias.
+
+\begin{itemize}
+\item \textbf{Producto terminado.} Se fija la cantidad mínima de segmentos de ARN por volumen y se confirma que su secuencia es correcta. Algunos productos antisentido de la sección II pueden necesitar además un bioanálisis de potencia para la liberación.
+\item \textbf{Estabilidad.} Una prueba específica controla la tasa de degradación de los segmentos de ARN a lo largo del tiempo.
+\item \textbf{Seguridad del antisentido.} Se abordan los efectos nocivos ligados o no a la diana, y los ajenos al mecanismo antisentido, como la acumulación, las respuestas proinflamatorias y la fijación aptamérica.
+\item \textbf{Seguridad del ARN de interferencia.} Se abordan las interferencias no intencionadas y la posibilidad de traspasar la barrera hematoencefálica y causar trastornos en el sistema nervioso central.
+\end{itemize}
+
+Cuando estos productos se destinan a terapia génica, se tendrán en cuenta los requisitos para los medicamentos veterinarios para terapia génica.
+
+\subsection*{5.6. La nanopartícula como vehículo}
+
+La sección V del anexo II trata la nanotecnología entre las nuevas terapias, en el apartado V.1.5.5, y señala que es preferible que los medicamentos de ARN mensajero (ARNm) estén encapsulados en sistema de administración por nanopartículas. A los datos de calidad de la sección II o III añade dos exigencias.
+
+\begin{itemize}
+\item \textbf{Tamaño.} Se determinará la granulometría de las partículas.
+\item \textbf{Función.} Un ensayo \textit{in vitro} demuestra su función y su capacidad de administración.
+\end{itemize}
+
+En seguridad, la toxicidad de la nanopartícula se valora junto a la del principio activo, porque introduce peligros propios.
+
+\begin{itemize}
+\item \textbf{Barreras fisiológicas.} Si las atraviesa, se investigará el impacto de las nanopartículas para la administración del medicamento en los órganos correspondientes.
+\item \textbf{Aglomerados.} Se estudia el impacto de los aglomerados en los diferentes órganos diana, con atención al riesgo de embolia en los vasos sanguíneos más pequeños.
+\item \textbf{Persistencia y citotoxicidad.} Se valoran la acumulación, el perfil de degradación y la persistencia en el organismo, y la citotoxicidad por agresión oxidativa cuando la célula no elimina la partícula.
+\item \textbf{Inmunoseguridad.} Se vigilan la inmunotoxicidad, la inmunoestimulación, la inmunosupresión y la inmunomodulación.
+\item \textbf{Hemocompatibilidad.} Se comprobará la hemocompatibilidad de las nanopartículas, por su capacidad de inducir reacciones inflamatorias en el torrente sanguíneo.
+\end{itemize}
+
+\section*{CONCLUSIÓN}
+
+Las vacunas de ARNm trasladan al vacunado la fabricación del antígeno, y con ella desplazan el control de calidad de un cultivo celular a una secuencia y a una nanopartícula. La misma lógica llega al carril veterinario tanto en la vacuna de ARNm, tratada como inmunológico, como en la de ADN plasmídico, que añade el examen de la integración y de la línea germinal.
+
+\end{multicols}
+
+\section*{ANEXO A --- Esquema de una vacuna de ARNm y función de cada parte}
+
+\begin{center}
+\begin{tikzpicture}[
+  seg/.style={draw, thick, minimum height=0.9cm, align=center, font=\footnotesize\bfseries},
+  fn/.style={align=left, font=\scriptsize, text width=#1, anchor=north},
+  fn/.default=3.1cm]
+\node[font=\small\bfseries, anchor=west] at (-0.2,1.3) {1. La molécula de ARNm (sustancia activa)};
+\node[seg, fill=red!25, minimum width=2.3cm] (cap) at (1.2,0) {Caperuza\\5'};
+\node[seg, fill=orange!25, minimum width=1.9cm, right=0pt of cap] (u5) {Región no\\traducida 5'};
+\node[seg, fill=blue!20, minimum width=5.6cm, right=0pt of u5] (cds) {Secuencia codificante del antígeno\\(con N1-metilpseudouridina)};
+\node[seg, fill=orange!25, minimum width=1.9cm, right=0pt of cds] (u3) {Región no\\traducida 3'};
+\node[seg, fill=green!25, minimum width=2.3cm, right=0pt of u3] (pa) {Cola de\\poliadenina};
+\node[fn=2.2cm] at ([yshift=-0.15cm]cap.south) {Inicia la traducción, protege de la degradación y evita respuestas inmunitarias indeseadas};
+\node[fn=1.9cm] at ([yshift=-0.15cm]u5.south) {Flanquean la secuencia codificante y modulan la eficiencia de traducción};
+\node[fn=5.4cm] at ([yshift=-0.15cm]cds.south) {Codifica el antígeno que fabricará la célula. El nucleósido modificado atenúa la activación de la inmunidad innata. En el ARNm autoamplificable va precedida de la replicasa (cuatro proteínas no estructurales de alfavirus), que multiplica el ARN del antígeno y permite dosis menores};
+\node[fn=1.9cm] at ([yshift=-0.15cm]u3.south) {Como la 5'};
+\node[fn=2.3cm] at ([yshift=-0.15cm]pa.south) {Aumenta la estabilidad y la eficiencia de traducción; su longitud se caracteriza y se controla};
+\begin{scope}[yshift=-1.4cm]
+\node[font=\small\bfseries, anchor=west] at (-0.2,-3.4) {2. La nanopartícula lipídica (vehículo)};
+\draw[thick, fill=yellow!12] (2.6,-5.6) circle (1.6cm);
+\draw[blue!70!black, thick, decorate, decoration={snake, amplitude=0.6mm, segment length=3mm}] (1.7,-5.6) -- (3.5,-5.6);
+\node[font=\scriptsize\bfseries, blue!70!black] at (2.6,-5.25) {ARNm};
+\foreach \a in {0,30,...,330} {\fill[purple!60] ($(2.6,-5.6)+(\a:1.6)$) circle (0.09);}
+\foreach \a in {15,75,...,315} {\draw[gray, thick] ($(2.6,-5.6)+(\a:1.6)$) -- ($(2.6,-5.6)+(\a:1.95)$);}
+\node[seg, fill=purple!20, minimum width=4.2cm, anchor=west] (li) at (5.2,-4.3) {Lípido ionizable};
+\node[fn=6.4cm, anchor=west] at (9.7,-4.3) {Motor de la entrega: partícula neutra en el medio fisiológico, lo que facilita la internalización; en el endosoma, de carga positiva, libera el ARN al citosol};
+\node[seg, fill=gray!15, minimum width=4.2cm, anchor=west] (fc) at (5.2,-5.6) {Fosfolípido y colesterol};
+\node[fn=6.4cm, anchor=west] at (9.7,-5.6) {Lípidos estructurales de la partícula};
+\node[seg, fill=gray!30, minimum width=4.2cm, anchor=west] (lp) at (5.2,-6.9) {Lípido pegilado};
+\node[fn=6.4cm, anchor=west] at (9.7,-6.9) {Barrera estérica: controla tamaño y homogeneidad y regula la asociación con las proteínas del plasma};
+\draw[->, thick] (li.west) -- ($(2.6,-5.6)+(40:1.6)$);
+\draw[->, thick] (fc.west) -- ($(2.6,-5.6)+(0:1.6)$);
+\draw[->, thick] (lp.west) -- ($(2.6,-5.6)+(-35:1.95)$);
+\node[fn=3.6cm, anchor=north] at (2.6,-7.35) {La encapsulación protege al ARNm de la degradación enzimática y lo entrega en el citosol};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section*{ANEXO B --- Sistemas de vehiculización alternativos a la nanopartícula lipídica}
+
+Se documentan como excipientes en el expediente y sus componentes se ensayan en la liberación del producto terminado. Se han empleado la nanoemulsión catiónica, basada en una emulsión de aceite en agua en la que un lípido catiónico como el DOTAP se sitúa en la fase oleosa para encapsular el ARNm de carga negativa; los polímeros catiónicos, como la polietilenimina o los dendrímeros de poliamidoamina, que condensan el ARN en complejos llamados poliplejos; y los péptidos catiónicos ricos en arginina y lisina, como la protamina, cuyos residuos de carga positiva forman complejos con las moléculas de ARN.
+
+\section*{ANEXO C --- Excipiente nuevo y riesgo de nitrosaminas}
+
+\begin{defbox}[Def. --- Excipiente nuevo]
+Excipiente que se emplea por primera vez en un producto terminado o por una vía de administración nueva; puede ser una entidad química nueva o una bien conocida no usada aún en administración humana o por esa vía. De él se aportan los detalles de fabricación, caracterización y controles, con remisión a los datos de seguridad, en el formato propio de una sustancia activa, conforme a la guía de la Agencia Europea de Medicamentos sobre excipientes en el expediente de autorización. Sus datos de estabilidad se aportan como los de una sustancia activa, conforme a la guía ICH Q1A.
+\end{defbox}
+
+La evaluación del riesgo de \textbf{nitrosaminas} alcanza a los biológicos por tres factores: los que contienen fragmentos obtenidos por síntesis química, los procesos en que se añaden deliberadamente reactivos nitrosantes y el acondicionamiento primario con materiales como la nitrocelulosa. En una vacuna de ARNm el primer factor apunta a los componentes de síntesis química, como los lípidos.
+
+\end{document}

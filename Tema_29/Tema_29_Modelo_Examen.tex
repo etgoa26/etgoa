@@ -1,0 +1,205 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\geometry{top=1.5cm, bottom=1cm, left=1cm, right=1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{0.6cm}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{darkgray}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=0pt, leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{MODELO DE EXAMEN --- TEMA 29}}
+\rhead{\small ETGOA}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{TEMA 29}}\\
+    \vspace{0.15cm}
+    {\normalsize \textit{<<Mecanismos generales de acción de los medicamentos de uso humano}}\\
+    {\normalsize \textit{y veterinarios. Interacciones fármaco-receptor.}}\\
+    {\normalsize \textit{Dianas y mecanismos moleculares.>>}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{multicols}{2}
+
+\section*{INTRODUCCIÓN}
+
+La \textbf{farmacodinamia} es la rama de la farmacología que estudia los \textbf{mecanismos de acción} de los fármacos sobre el organismo y la relación entre la concentración del fármaco y el \textbf{efecto biológico} producido. Junto con la farmacocinética constituye uno de los dos pilares de la farmacología: la farmacocinética describe lo que el organismo hace al fármaco (absorción, distribución, metabolismo y excreción) y la farmacodinamia, lo que el fármaco hace al organismo. La inmensa mayoría de los medicamentos ejercen su efecto mediante la \textbf{interacción con una macromolécula diana}, de naturaleza generalmente proteica, denominada \textbf{receptor en sentido amplio}; ello explica la \textbf{selectividad}, la \textbf{potencia} y la \textbf{eficacia} terapéuticas.
+
+Estos principios son \textbf{comunes a la medicina humana y a la veterinaria}, porque las dianas moleculares ---enzimas, transportadores, canales y receptores--- están \textbf{muy conservadas evolutivamente} entre especies. Las diferencias entre especies son sobre todo \textbf{cuantitativas} (densidad y distribución de receptores, afinidad, metabolismo) y explican tanto la \textbf{selectividad de especie} de algunos fármacos como ciertas idiosincrasias. El marco normativo refleja este paralelismo: el medicamento de uso humano se define en el texto refundido de la Ley de garantías y uso racional de los medicamentos y productos sanitarios (TRLGURMPS), aprobado por el Real Decreto Legislativo 1/2015, como toda sustancia que pueda administrarse a seres humanos con el fin de restaurar, corregir o modificar las funciones fisiológicas ejerciendo una acción farmacológica, inmunológica o metabólica; el medicamento veterinario se define con idéntica lógica en el Reglamento (UE) 2019/6 sobre medicamentos veterinarios, como toda sustancia destinada a usarse en animales con el fin de restaurar, corregir o modificar funciones fisiológicas al ejercer una acción farmacológica, inmunológica o metabólica, complementado en España por el Real Decreto 1157/2021, por el que se regulan los medicamentos veterinarios fabricados industrialmente. Comprender las bases moleculares de esa acción es imprescindible para racionalizar la elección terapéutica, prever las reacciones adversas y diseñar pautas posológicas en ambas medicinas.
+
+Atendiendo al mecanismo, los fármacos se dividen en dos grandes grupos:
+
+\begin{itemize}
+\item \textbf{Acción inespecífica.} Actúan por propiedades físico-químicas, sin diana molecular concreta, y suelen requerir dosis elevadas.
+\item \textbf{Acción específica.} Interactúan con \textbf{dianas moleculares precisas} ---enzimas, transportadores, canales iónicos o receptores fisiológicos--- y son potentes y selectivos.
+\end{itemize}
+
+Estos últimos vertebran el tema.
+
+\subsection*{Fármacos de acción inespecífica}
+
+Su efecto deriva de propiedades físicas o químicas del propio fármaco, sin reconocimiento molecular. Pertenecen a este grupo:
+
+\begin{itemize}
+\item \textbf{Antiácidos.} Bases débiles que neutralizan el HCl gástrico, como el hidróxido de aluminio o de magnesio.
+\item \textbf{Adsorbentes.} El carbón activo retiene tóxicos en su superficie.
+\item \textbf{Quelantes.} El EDTA y el dimercaprol forman complejos con metales pesados.
+\item \textbf{Mucolíticos.} La N-acetilcisteína rompe puentes disulfuro de las mucoproteínas.
+\item \textbf{Resinas de intercambio.} La colestiramina secuestra ácidos biliares en la luz intestinal.
+\end{itemize}
+
+Son fármacos de \textbf{baja selectividad} y \textbf{efecto mayoritariamente local}.
+
+\section*{1. DIANAS Y MECANISMOS MOLECULARES}
+
+La acción específica se ejerce sobre cuatro grandes familias de macromoléculas: \textbf{enzimas, transportadores, canales iónicos y receptores fisiológicos}.
+
+\subsection*{1.1. Enzimas}
+
+Las \textbf{enzimas} son catalizadores proteicos con un \textbf{centro activo} que une el sustrato y, con frecuencia, \textbf{centros alostéricos} de regulación. Su cinética sigue habitualmente el modelo de \textbf{Michaelis--Menten}:
+
+\[ V_{0}=\frac{V_{max}\,[S]}{K_{m}+[S]} \]
+
+donde $K_m$ es la concentración de sustrato a la que la velocidad alcanza la mitad de $V_{max}$; una $K_m$ baja indica \textbf{alta afinidad}. La reacción es \textbf{saturable}. Los fármacos actúan sobre enzimas por cuatro vías:
+
+\begin{enumerate}
+\item \textbf{Inhibición reversible.} Uniones débiles, normalmente competitivas con el sustrato: los \textbf{IECA} (captopril, enalapril) sobre la enzima convertidora de angiotensina y las \textbf{estatinas} sobre la HMG-CoA reductasa.
+\item \textbf{Inhibición irreversible.} Unión covalente, con prototipo en el \textbf{ácido acetilsalicílico}, que acetila la \textbf{ciclooxigenasa (COX)} plaquetaria y anula el tromboxano A$_2$ durante toda la vida de la plaqueta.
+\item \textbf{Inducción enzimática.} Aumenta la actividad catalítica: el \textbf{fenobarbital} y la \textbf{rifampicina} inducen los citocromos hepáticos.
+\item \textbf{Falsos sustratos.} Generan un metabolito anómalo: el \textbf{5-fluorouracilo} bloquea la timidilato sintasa.
+\end{enumerate}
+
+En medicina veterinaria, muchos \textbf{antiparasitarios} explotan enzimas del parásito ausentes o distintas en el hospedador, base de su selectividad.
+
+\subsection*{1.2. Moléculas transportadoras}
+
+Mueven iones o moléculas a través de la membrana, con frecuencia \textbf{en contra de gradiente}. Se distinguen dos modalidades:
+
+\begin{itemize}
+\item \textbf{Transporte activo primario.} La energía procede del ATP. Las bombas \textbf{Na$^+$/K$^+$-ATPasa}, \textbf{Ca$^{2+}$-ATPasa} y \textbf{H$^+$/K$^+$-ATPasa} son dianas de los \textbf{glucósidos cardiotónicos} (digoxina), que las inhiben y refuerzan el inotropismo, y de los \textbf{inhibidores de la bomba de protones} (omeprazol) sobre la célula parietal gástrica.
+\item \textbf{Transporte activo secundario.} La energía deriva del gradiente iónico. La \textbf{furosemida} bloquea el cotransportador \textbf{Na$^+$/K$^+$/2Cl$^-$} del asa de Henle, las \textbf{tiazidas} el \textbf{Na$^+$/Cl$^-$} distal y los \textbf{ISRS} el transportador SERT de recaptación de serotonina.
+\end{itemize}
+
+La \textbf{glicoproteína-P} (P-gp), transportador de expulsión de la barrera hematoencefálica, ilustra la relevancia veterinaria: los perros de razas tipo \textit{collie} con mutación del gen \textbf{MDR1 (ABCB1)} carecen de P-gp funcional y sufren \textbf{neurotoxicidad por ivermectina}, que en condiciones normales sería excluida del sistema nervioso central.
+
+\subsection*{1.3. Canales iónicos}
+
+Proteínas transmembrana que permiten el flujo de iones \textbf{a favor de gradiente electroquímico}. Se clasifican por el estímulo que regula su apertura:
+
+\begin{itemize}
+\item \textbf{Ligando-dependientes.} Llamados también \textbf{receptores ionotrópicos}, se abren al unirse un mensajero. El \textbf{receptor GABA$_A$}, canal pentamérico de cloro, es modulado positivamente por las \textbf{benzodiacepinas} (aumentan la frecuencia de apertura) y por los \textbf{barbitúricos} (prolongan su duración); pertenecen también al grupo el \textbf{receptor nicotínico} de la acetilcolina y el \textbf{receptor NMDA} del glutamato.
+\item \textbf{Voltaje-dependientes.} Responden al potencial de membrana: (i) los \textbf{anestésicos locales} (lidocaína) bloquean canales de \textbf{Na$^+$}; (ii) las \textbf{dihidropiridinas} (amlodipino), canales de \textbf{Ca$^{2+}$ tipo L} vascular; (iii) las \textbf{sulfonilureas} cierran canales de \textbf{K$^+$ ATP-dependientes} de la célula beta y liberan insulina.
+\item \textbf{Canales mecánicos.} Responden a presión o estiramiento.
+\end{itemize}
+
+Un ejemplo veterinario central son las \textbf{avermectinas} (ivermectina), que activan los \textbf{canales de cloro regulados por glutamato (GluCl)}, presentes en invertebrados y parásitos pero ausentes en los mamíferos: de ahí su elevada \textbf{selectividad antiparasitaria}.
+
+\subsection*{1.4. Receptores fisiológicos}
+
+Son el grupo más numeroso y relevante. Reconocen con \textbf{especificidad} un ligando endógeno (neurotransmisor, hormona, autacoide) y poseen \textbf{capacidad transductora}. Se distinguen tres familias.
+
+\textbf{Receptores acoplados a proteínas G (RAPG o metabotrópicos).} Familia más numerosa de receptores de membrana; siete dominios transmembrana. Al unirse el ligando activan una proteína G heterotrimérica ($\alpha\beta\gamma$) que intercambia GDP por GTP y modula \textbf{segundos mensajeros} (AMPc, IP$_3$, DAG, Ca$^{2+}$); respuesta en segundos. Se reconocen tres vías:
+
+\begin{itemize}
+\item \textbf{Vía G$_s$ (estimuladora).} Activa la \textbf{adenilato ciclasa}, eleva el AMPc y activa la \textbf{proteína cinasa A}. Es la vía de los \textbf{agonistas $\beta$-adrenérgicos}, como el salbutamol, que por el receptor beta-2 estimula la cascada y produce broncodilatación.
+\item \textbf{Vía G$_i$ (inhibidora).} Inhibe la adenilato ciclasa y reduce el AMPc. Es la vía de los \textbf{opioides} (morfina, receptor $\mu$) y de los \textbf{agonistas $\alpha_2$-adrenérgicos}. En clínica veterinaria, los $\alpha_2$-agonistas (\textbf{xilacina, detomidina, medetomidina}) son sedantes y analgésicos de primera línea precisamente por esta vía.
+\item \textbf{Vía G$_q$ (fosfolipasa).} Activa la \textbf{fosfolipasa C}, que genera \textbf{IP$_3$} (libera Ca$^{2+}$) y \textbf{DAG} (activa la PKC). Es la vía de los \textbf{agonistas $\alpha_1$-adrenérgicos} (fenilefrina) y de los \textbf{receptores muscarínicos M$_1$/M$_3$}.
+\end{itemize}
+
+\textbf{Receptores ligados a cinasas.} Poseen actividad enzimática y catalizan la \textbf{fosforilación de proteínas}. El prototipo es el \textbf{receptor de insulina}, una tirosina-cinasa que promueve la translocación de GLUT-4; otros son los receptores de factores de crecimiento (EGFR, diana de gefitinib) y de citocinas (vía JAK-STAT).
+
+\textbf{Receptores nucleares.} Intracelulares; unidos a su ligando lipófilo se translocan al núcleo y \textbf{regulan la transcripción génica}. Su efecto es \textbf{lento} (horas o días) pero prolongado: \textbf{glucocorticoides}, \textbf{esteroides sexuales}, \textbf{hormonas tiroideas}, \textbf{vitamina D} y \textbf{ácido retinoico}.
+
+\section*{2. INTERACCIÓN FÁRMACO-RECEPTOR: PARÁMETROS}
+
+La unión fármaco-receptor suele ser \textbf{reversible}, mediada por enlaces débiles (iónicos, puentes de hidrógeno, van der Waals), y se rige por la \textbf{ley de acción de masas}:
+
+\[ F + R \;\underset{k_{-1}}{\overset{k_{1}}{\rightleftharpoons}}\; FR \;\longrightarrow\; \text{Efecto} \]
+
+La \textbf{afinidad} mide la \textbf{fuerza de la unión} fármaco-receptor; se cuantifica con la \textbf{constante de disociación} $K_d$, concentración a la que se ocupa el 50\,\% de los receptores: a menor $K_d$, mayor afinidad.
+
+\[ K_d = \frac{k_{-1}}{k_{1}} = \frac{[F]\,[R]}{[FR]} \]
+
+Junto a la afinidad, otros cinco parámetros completan la descripción de la interacción:
+
+\begin{itemize}
+\item \textbf{Especificidad.} Capacidad del receptor de discriminar entre ligandos similares: la ``cerradura'' que elige la ``llave''.
+\item \textbf{Selectividad.} Tendencia del fármaco a unirse preferentemente a un subtipo de receptor o a un tejido. Mayor selectividad implica menos efectos adversos: el \textbf{salbutamol}, selectivo $\beta_2$, produce menos taquicardia que la \textbf{isoprenalina}, no selectiva.
+\item \textbf{Potencia.} Cantidad de fármaco necesaria para un efecto dado; se mide con la \textbf{$EC_{50}$}. Mayor potencia no implica mayor eficacia: el \textbf{fentanilo} es mucho más potente que la \textbf{morfina} y el efecto analgésico máximo es similar.
+\item \textbf{Eficacia.} Magnitud máxima del efecto alcanzable, con independencia de la dosis.
+\item \textbf{Actividad intrínseca.} Capacidad de activar el receptor una vez unido ($\alpha$, de $-1$ a $+1$); a diferencia de la eficacia, es una \textbf{propiedad molecular} del fármaco.
+\end{itemize}
+
+Representando el efecto frente al logaritmo de la dosis se obtienen las \textbf{curvas dosis-efecto sigmoideas}: (i) el agonista pleno alcanza el techo del sistema; (ii) el parcial se estabiliza por debajo; (iii) el antagonista, sin agonista presente, no produce efecto.
+
+\section*{3. AGONISTAS, ANTAGONISTAS Y REGULACIÓN}
+
+La distinción entre \textbf{agonista} y \textbf{antagonista} no reside en la afinidad ---ambos pueden unirse con afinidad elevada--- sino en la capacidad de \textbf{activar} el receptor tras la unión.
+
+\textbf{Agonistas (afinidad + actividad intrínseca).} Se distinguen tres:
+
+\begin{itemize}
+\item \textbf{Agonista pleno} ($\alpha = 1$). Produce el efecto máximo del sistema (morfina sobre $\mu$).
+\item \textbf{Agonista parcial} ($0 < \alpha < 1$). Tiene eficacia submáxima aun ocupando todos los receptores (buprenorfina sobre $\mu$ y aripiprazol sobre D$_2$); en presencia de un agonista pleno se comporta como \textbf{antagonista competitivo}.
+\item \textbf{Agonista inverso} ($\alpha < 0$). Estabiliza la forma inactiva del receptor y produce el efecto opuesto, solo observable en receptores con \textbf{actividad constitutiva} (basal).
+\end{itemize}
+
+\textbf{Antagonistas (afinidad sin actividad: $\alpha = 0$).} Impiden la acción de los agonistas y son de tres clases:
+
+\begin{itemize}
+\item \textbf{Antagonista competitivo.} Se une de forma reversible al \textbf{mismo sitio (ortostérico)} y es \textbf{superable}: desplaza la curva dosis-respuesta \textbf{a la derecha} sin reducir el efecto máximo (naloxona en intoxicación por opioides; la \textbf{bicalutamida} sobre el receptor androgénico).
+\item \textbf{Antagonista no competitivo.} Se une a un sitio \textbf{alostérico} o de forma \textbf{irreversible} y \textbf{no es superable}: reduce el efecto máximo (ketamina sobre NMDA; fenoxibenzamina sobre $\alpha$, irreversible).
+\item \textbf{Antagonista funcional.} Produce el efecto opuesto actuando en \emph{otro} receptor (la adrenalina antagoniza la broncoconstricción por histamina).
+\end{itemize}
+
+Gráficamente, el antagonista competitivo desplaza la curva del agonista hacia la derecha manteniendo el efecto máximo, mientras que el no competitivo rebaja ese techo.
+
+\subsection*{3.1. Regulación fisiológica de los receptores}
+
+Las células ajustan el \textbf{número y la sensibilidad} de sus receptores ante estímulos crónicos (adaptación homeostática). El sentido del ajuste depende del estímulo:
+
+\begin{itemize}
+\item \textbf{Exceso de agonista.} La \textbf{desensibilización} reduce la respuesta: cuando es muy rápida (minutos) se llama \textbf{taquifilaxia} (agonistas $\beta_2$ de acción corta) y cuando es lenta, \textbf{tolerancia} (morfina y opioides). La \textbf{regulación a la baja} (\emph{down-regulation}) disminuye el número total de receptores por internalización y degradación.
+\item \textbf{Falta de estímulo.} El bloqueo crónico o la denervación provocan \textbf{hipersensibilización} y \textbf{regulación al alza} (\emph{up-regulation}), que aumentan la sensibilidad y el número de receptores.
+\end{itemize}
+
+La consecuencia clínica es el \textbf{efecto rebote} al retirar bruscamente un antagonista crónico: la suspensión brusca de un \textbf{$\beta$-bloqueante} puede causar crisis hipertensivas y angina, de ahí la regla de retirar progresivamente todo antagonista crónico.
+
+\subsection*{3.2. Engarce regulatorio veterinario}
+
+Cuando para una indicación y especie no existe medicamento veterinario autorizado, el Reglamento (UE) 2019/6 permite el \textbf{uso en cascada}: el veterinario responsable, bajo su responsabilidad personal directa y para evitar un sufrimiento inaceptable, puede tratar excepcionalmente (i) con otro medicamento veterinario autorizado; (ii) en su defecto, con un medicamento de uso humano; (iii) en último término, con una fórmula magistral. En especies productoras de alimentos, las sustancias deben tener \textbf{límites máximos de residuos} establecidos. Las interacciones farmacodinámicas relevantes ---basadas en los mecanismos descritos--- se reflejan en el \textbf{apartado 4.5 de la ficha técnica}, tanto en uso humano como veterinario.
+
+\section*{CONCLUSIÓN}
+
+Los mecanismos de acción se articulan en torno a la \textbf{interacción fármaco-diana}, inespecífica o, más frecuentemente, específica sobre \textbf{enzimas, transportadores, canales y receptores}, dianas conservadas que dan unidad a la farmacología humana y veterinaria. Los parámetros de \textbf{afinidad}, \textbf{potencia}, \textbf{eficacia} y \textbf{actividad intrínseca} distinguen \textbf{agonistas} de \textbf{antagonistas} y fundamentan la elección terapéutica, mientras que la \textbf{plasticidad de los receptores} explica la tolerancia y el efecto rebote.
+
+\end{multicols}
+\end{document}
